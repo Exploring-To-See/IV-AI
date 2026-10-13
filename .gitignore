@@ -1,0 +1,6 @@
+.skills-cache/
+node_modules/
+**/snapshots/
+**/renders/
+audit/bundles/
+.DS_Store
