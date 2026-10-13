@@ -1,0 +1,15 @@
+  0.00-  2.76  Before you vibe code another app with Claude code, install these four
+  2.76-  4.00  plugins. One, the ponytail.
+  4.46-  6.88  It makes Claude write the least code that actually works.
+  7.22-  9.74  In the author's own test, that meant about half the code and
+  9.74- 11.30  around 20 % fewer tokens.
+ 11.72- 15.42  Two, OmniRoute. One free gateway that plugs Claude code into about 150
+ 15.42- 16.72  free AI providers.
+ 16.98- 19.36  When you hit a limit, it switches to another model automatically.
+ 19.84- 22.82  Three, Graphify. It turns your whole code base into a knowledge graph,
+ 22.96- 25.46  so your agent looks things up instead of rereading every file.
+ 25.72- 26.74  Four, Agent Skills.
+ 27.10- 29.28  From Adiosmani, a former director at Google.
+ 29.28- 33.48  25 skills for planning, building, testing, reviewing, and shipping, and they kick
+ 33.48- 34.86  in on their own at the right stage.
+ 35.14- 36.92  Comment, vibe, and I'll send you all four.

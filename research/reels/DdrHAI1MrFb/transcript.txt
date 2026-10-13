@@ -1,0 +1,72 @@
+  0.00-  1.28  System design 101.
+  2.02-  6.24  People hear words like load balancer, cache queue, database replica, CDN, sharding
+  6.24-  8.88  and it sounds like a giant collection of random infrastructure terms.
+  9.34- 10.84  But system design is really just this.
+ 11.14- 13.34  You start with a product requirement then figure out how to make
+ 13.34- 15.48  it work reliably when the number of users gets huge.
+ 15.76- 17.30  Let's build the mental model from scratch.
+ 17.62- 18.88  Imagine a simple social app.
+ 19.20- 22.06  A user opens it, loads their feed, likes a post, uploads a
+ 22.06- 23.02  photo, sends a message.
+ 23.28- 25.02  At first you run everything on one server.
+ 25.36- 27.36  One backend, one database, one machine.
+ 27.58- 29.36  For a thousand users that's completely fine.
+ 29.36- 30.40  Then traffic grows.
+ 30.58- 31.98  One server can't handle everything.
+ 32.20- 33.20  So you scale horizontally.
+ 33.64- 35.62  Instead of one backend server you run several.
+ 35.94- 37.68  But now users need somewhere to enter the system.
+ 37.82- 38.78  That's the load balancer.
+ 39.14- 41.86  It receives traffic and distributes requests across the healthy servers.
+ 42.14- 44.48  But all those servers hit the same database and it becomes the
+ 44.48- 48.24  bottleneck. So you reduce unnecessary reads, add a cache like Redis.
+ 48.62- 51.46  If the same profile gets requested 10 ,000 times, serve it from
+ 51.46- 53.60  memory instead of querying the database every time.
+ 53.60- 54.80  Reads keep growing.
+ 55.20- 56.42  So you add read replicas.
+ 56.58- 58.86  The primary handles writes replicas handle reads.
+ 59.60- 61.64  Eventually even one database cluster isn't enough.
+ 61.90- 62.88  So you partition the data.
+ 63.10- 64.64  Users in one range go to one database.
+ 64.94- 65.64  Others go elsewhere.
+ 66.12- 67.50  That's sharding. Now files.
+ 67.92- 70.78  You don't want profile pictures and videos inside your relational database.
+ 71.04- 73.50  Put them in object storage like CET3 or R2.
+ 73.92- 77.04  Then use a CDN to cache those files closer to users around
+ 77.04- 79.04  the world. Now someone uploads a video.
+ 79.44- 83.10  Should the user wait while the backend processes thumbnails, notifications, analytics and
+ 83.10- 85.58  transcoding? No. So you introduce a queue.
+ 86.02- 89.66  The request finishes quickly and background workers process the slow jobs asynchronously.
+ 89.90- 92.16  Next problem. What happens when one service crashes?
+ 92.50- 93.62  One database goes down.
+ 93.96- 94.68  One region disappears.
+ 95.18- 96.48  This is where redundancy matters.
+ 96.86- 99.98  Multiple servers, replicated data, health checks, retries, failover.
+100.50-102.00  The system should expect parts to break.
+102.32-103.72  The goal isn't nothing ever fails.
+103.86-105.94  It's failure in one part doesn't destroy everything.
+105.94-107.46  Now add observability.
+107.78-108.86  Logs tell you what happened.
+109.02-110.56  Metrics tell you how the system is behaving.
+111.02-113.34  Tracing tells you how one request moved across services.
+113.90-116.26  Without those debugging a distributed system is a nightmare.
+116.64-118.04  And here's where beginners make a mistake.
+118.30-121.28  They think system design means adding as much infrastructure as possible.
+121.48-124.06  Microservices, Kafka, Kubernetes, 10 databases.
+124.46-125.68  That's not good system design.
+126.00-127.42  Every component adds complexity.
+128.02-129.10  A cache can go stale.
+129.38-130.44  A queue can deliver twice.
+130.76-131.66  Replicas can lag.
+132.08-133.26  Sharding makes queries harder.
+133.72-135.40  Microservices introduce network failures.
+135.78-138.38  So you only add complexity when it solves a real bottleneck.
+138.50-139.76  That's the core of system design.
+140.04-141.60  Start simple. Find the bottleneck.
+141.94-143.80  Introduce the smallest component that solves it.
+144.02-144.96  Repeat as the system grows.
+145.34-148.68  So when you hear load balancer, cache, queue, CDN, replica, shard, don't
+148.68-150.14  memorize them as random technologies.
+150.48-151.14  Ask one question.
+151.48-153.54  What problem appeared that forced us to add this component?
+153.76-154.78  That's system design 101.

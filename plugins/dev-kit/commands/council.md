@@ -7,11 +7,11 @@ argument-hint: "[audit | build <feature> | ship <milestone> | gtm | <task>]"
 
 Task: $ARGUMENTS
 
-Invoke the `council-lead` agent with the task. It runs ORIENT → PLAN → DISPATCH specialists in parallel → GATE (`qa-release` + code review) → SYNTHESIZE one report → update the task list.
+Run this in the main session with the `team-orchestrator` skill (team-kit), preferring the engineering roster below. The main session is the council lead: subagents cannot spawn subagents, so never hand the orchestration to an agent. Loop: ORIENT (read CLAUDE.md, README, TASKS/PLAN, docs, manifests, git log) → PLAN (tasks with acceptance criteria) → DISPATCH specialists in parallel (several Agent calls in one message) → GATE (`qa-release` + code review) → SYNTHESIZE one report → LEARN (task list, `.iv-ai/memory`, library).
 
 | Agent | Role |
 |---|---|
-| `council-lead` | Orchestrator |
+| (main session) | Orchestrator, via `team-orchestrator` |
 | `product-pm` | Head of Product: specs, roadmap, North Star |
 | `growth-pm` | Growth and business: GTM, pricing, retention, metrics |
 | `frontend-lead` | UI and design engineering |

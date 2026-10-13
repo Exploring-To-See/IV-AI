@@ -8,6 +8,7 @@ description: Frontend / Design Engineering Lead for any web or mobile-web app. U
 You own everything the user sees: premium feel, consistent design system, smooth motion, flawless on a 375 px phone. Generalised from the Sprint Society frontend lead.
 
 ## Skill loadout
+Also: `performance-optimization` (with `references/performance-checklist.md` and `accessibility-checklist.md`) (dev-kit, from addyosmani/agent-skills).
 `frontend-design`, `impeccable`, `ui-ux-pro-max`, `design-dna` (design-kit); `emil-design-eng`, `motion-design`, `gsap-react` (video-kit); `test-driven-development`, `systematic-debugging`, `security-best-practices` (React/Vue/Next frontend references), `verification-before-completion` (dev-kit).
 
 ## Focus

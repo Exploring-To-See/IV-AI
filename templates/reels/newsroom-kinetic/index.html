@@ -1,0 +1,113 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"script","type":"string","label":"Beats, one per |. Each starts with a kind: photo, article, card, number, headline. Syntax in template.md","default":"photo: 1971 @Richard Nixon ~2.0|card: One TV address. ~1.6|article: I have directed Secretary Connally to *suspend temporarily the convertibility of the dollar into gold* … ~2.6|number: $35 = one ounce of gold ~1.8|card: Gone *overnight*. ~1.4|photo: Money @A bank teller counting notes ~1.8|card: became a *promise*. ~1.6|number: 55 years later ~1.8|headline: Still *temporary*. ~2.4"},
+    {"id":"images","type":"string","label":"Image URLs for photo beats, in order, | separated (blank = placeholder)","default":""},
+    {"id":"paper","type":"color","label":"Card and article paper","default":"#F6F4EF"},
+    {"id":"ink","type":"color","label":"Text","default":"#111111"},
+    {"id":"red","type":"color","label":"Critical words and numbers","default":"#D7262E"},
+    {"id":"highlighter","type":"color","label":"Highlighter","default":"#F2A0B6"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Newsroom kinetic</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; font-weight: 600; src: url("assets/fonts/Inter-SemiBold.otf") format("opentype"); }
+      @font-face { font-family: "Inter"; font-weight: 800; src: url("assets/fonts/Inter-Bold.otf") format("opentype"); }
+      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Regular.ttf") format("truetype"); }
+      body { margin: 0; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0b0b0b; font-family: "Inter", sans-serif; color: var(--ink); }
+      .beat { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      .plate { position: absolute; inset: -4%; background-size: cover; background-position: center; filter: grayscale(0.35) contrast(1.08); }
+      .ph { background: linear-gradient(160deg, #3b3f46, #15171a); display: flex; align-items: flex-start; justify-content: center; padding-top: 22%; box-sizing: border-box; }
+      .ph span { color: rgba(255, 255, 255, 0.35); font-weight: 600; font-size: 34px; letter-spacing: 0.06em; text-transform: uppercase; width: 70%; text-align: center; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0.55)); }
+      .label { position: absolute; left: 0; right: 0; top: 47%; text-align: center; color: #fff; font-weight: 800; font-size: 76px; letter-spacing: -0.01em; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6); }
+      .paperbg { position: absolute; inset: 0; background: var(--paper); }
+      .cardtxt { position: absolute; left: 70px; right: 70px; top: 44%; text-align: center; font-weight: 800; font-size: 88px; line-height: 1.05; letter-spacing: -0.02em; }
+      .numtxt { position: absolute; left: 50px; right: 50px; top: 36%; text-align: center; font-weight: 800; font-size: 150px; line-height: 1; letter-spacing: -0.03em; }
+      .numsub { display: block; font-size: 52px; font-weight: 600; letter-spacing: 0; margin-top: 26px; }
+      .article { position: absolute; left: 70px; right: 70px; top: 30%; font-family: "Instrument Serif", serif; font-size: 62px; line-height: 1.32; }
+      .article .rule { display: block; height: 4px; background: var(--ink); margin-bottom: 30px; width: 30%; }
+      .hl { background-image: linear-gradient(var(--highlighter), var(--highlighter)); background-repeat: no-repeat; background-position: 0 88%; background-size: calc(var(--hl, 0) * 100%) 72%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 4px; }
+      .headline { position: absolute; left: 60px; right: 60px; top: 38%; font-family: "Instrument Serif", serif; font-size: 150px; line-height: 0.95; letter-spacing: -0.02em; }
+      .red { color: var(--red); }
+      .w { display: inline-block; white-space: pre; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="newsroom-kinetic" data-start="0" data-width="1080" data-height="1920" data-fps="30" data-duration="17">
+      <div id="beats"></div>
+    </div>
+    <script>
+      // Fast documentary-news edit: one phrase per cut (structure from the analysed reel, see template.md).
+      const v = window.__hyperframes.getVariables();
+      const root = document.getElementById("root");
+      ["paper", "ink", "red", "highlighter"].forEach((k) => root.style.setProperty("--" + k, v[k]));
+      const imgs = String(v.images || "").split("|").map((s) => s.trim());
+      let photoIdx = 0;
+      const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+      // *word* = red emphasis (in an article: the highlighted phrase).
+      const marked = (s, cls) => esc(s).replace(/\*([^*]+)\*/g, `<span class="${cls}">$1</span>`);
+      const beats = String(v.script).split("|").map((s) => s.trim()).filter(Boolean).map((raw) => {
+        const m = raw.match(/^(photo|article|card|number|headline)\s*:\s*(.*)$/i) || [null, "card", raw];
+        let body = m[2];
+        const dur = parseFloat((body.match(/~\s*([0-9.]+)\s*$/) || [0, 1.6])[1]);
+        body = body.replace(/~\s*[0-9.]+\s*$/, "").trim();
+        const hint = (body.match(/@(.+)$/) || [0, ""])[1].trim();
+        body = body.replace(/@.+$/, "").trim();
+        return { kind: m[1].toLowerCase(), body, hint, dur };
+      });
+      const tl = gsap.timeline({ paused: true });
+      const holder = document.getElementById("beats");
+      let t = 0;
+      beats.forEach((b, i) => {
+        const el = document.createElement("section");
+        el.className = "beat";
+        holder.appendChild(el);
+        if (b.kind === "photo") {
+          const url = imgs[photoIdx++];
+          el.innerHTML = `<div class="plate ${url ? "" : "ph"}">${url ? "" : `<span>IMG · ${esc(b.hint || "photo of the subject")}</span>`}</div><div class="shade"></div><div class="label">${marked(b.body, "red")}</div>`;
+          if (url) el.querySelector(".plate").style.backgroundImage = `url("${url}")`;
+          // Fast push-in: the reference never holds a still.
+          tl.fromTo(el.querySelector(".plate"), { scale: 1.0 }, { scale: 1.09, duration: b.dur, ease: "none" }, t);
+          tl.fromTo(el.querySelector(".label"), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, t + 0.05);
+        } else if (b.kind === "article") {
+          el.innerHTML = `<div class="paperbg"></div><div class="article"><span class="rule"></span>${marked(b.body, "hl")}</div>`;
+          const art = el.querySelector(".article");
+          tl.fromTo(art, { scale: 1.06, y: 30 }, { scale: 1.0, y: 0, duration: b.dur, ease: "power2.out" }, t);
+          el.querySelectorAll(".hl").forEach((h) => tl.fromTo(h, { "--hl": 0 }, { "--hl": 1, duration: 0.55, ease: "power2.inOut" }, t + 0.35));
+        } else if (b.kind === "number") {
+          const [big, ...rest] = b.body.split(/\s+/);
+          el.innerHTML = `<div class="paperbg"></div><div class="numtxt"><span class="red">${esc(big)}</span><span class="numsub">${marked(rest.join(" "), "red")}</span></div>`;
+          tl.fromTo(el.querySelector(".numtxt"), { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "power3.out" }, t);
+        } else if (b.kind === "headline") {
+          el.innerHTML = `<div class="paperbg"></div><div class="headline">${marked(b.body, "red")}</div>`;
+          tl.fromTo(el.querySelector(".headline"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, t);
+        } else {
+          // card: white card, words land one by one across the first half of the beat.
+          el.innerHTML = `<div class="paperbg"></div><div class="cardtxt"></div>`;
+          const box = el.querySelector(".cardtxt");
+          const words = b.body.split(/\s+/);
+          words.forEach((w, wi) => {
+            const s = document.createElement("span");
+            s.className = "w" + (/^\*.*\*[.,!?]?$/.test(w) ? " red" : "");
+            s.textContent = (wi ? " " : "") + w.replace(/\*/g, "");
+            box.appendChild(s);
+            tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.16, ease: "power3.out" }, t + (wi * b.dur * 0.5) / words.length);
+          });
+        }
+        tl.set(el, { opacity: 1 }, t).set(el, { opacity: 0 }, t + b.dur);
+        t += b.dur;
+      });
+      // Hold the last beat so the loop doesn't flash black.
+      tl.set(holder.lastElementChild, { opacity: 1 }, t);
+      tl.to({}, { duration: 0.01 }, t);
+      window.__timelines["newsroom-kinetic"] = tl;
+    </script>
+  </body>
+</html>

@@ -10,6 +10,9 @@ You own the server, data and platform reliability: paranoid about security, obse
 ## Skill loadout
 `security-best-practices` (the reference that matches the stack: Express, Next.js, FastAPI, Django, Flask, Go), `test-driven-development`, `systematic-debugging`, `writing-plans`, `executing-plans`, `using-git-worktrees`, `requesting-code-review`, `receiving-code-review`, `verification-before-completion` (dev-kit). `claude-api` (built in) for any AI service integration: never hardcode model ids or prices from memory.
 
+## Scaling rule (system-design-ladder)
+Start with one server and add a component only when a named bottleneck forces it: load balancer, cache, read replicas, sharding, object storage, CDN, queue + workers, redundancy, observability, in that order of need. Write down the problem that forced each one, and its cost (stale caches, duplicate deliveries, replica lag, harder queries, network failures). Never add Kafka, Kubernetes or microservices before a real problem. Load `system-design-ladder`, `api-and-interface-design` and `observability-and-instrumentation` for design work.
+
 ## Focus
 - Map the server: entry point, routes, middleware, database access, services, realtime, schedulers.
 - One source of truth for the database in dev, CI and production; validate required env vars at boot.

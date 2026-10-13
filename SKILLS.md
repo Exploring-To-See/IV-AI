@@ -633,6 +633,82 @@
           "to": "security-best-practices"
         }
       ]
+    },
+    {
+      "id": "ponytail",
+      "repo": "DietrichGebert/ponytail",
+      "commit": "2961b52fc1fe6a5a87c7a959a79512e5c2f3ffe5",
+      "kit": "dev-kit",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "vetted": {
+        "by": "IV-AI, 2026-10-13 (from instagram.com/reel/DeNSNdCMxWb)",
+        "stars": null,
+        "lastCommit": "2026-10-13",
+        "note": "Skill only. Its SessionStart/SubagentStart/UserPromptSubmit hooks (local Node scripts writing ~/.config/ponytail) are left out: turn it on with /ponytail. Savings figures are the author's own benchmark on one model."
+      },
+      "skills": [
+        {
+          "from": "skills/ponytail",
+          "to": "ponytail"
+        }
+      ]
+    },
+    {
+      "id": "agent-skills",
+      "repo": "addyosmani/agent-skills",
+      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "kit": "dev-kit",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "vetted": {
+        "by": "IV-AI, 2026-10-13 (from instagram.com/reel/DeNSNdCMxWb)",
+        "stars": null,
+        "lastCommit": "2026-10-10",
+        "note": "9 of 25 skills: the ones Superpowers does not already cover (one skill per job). Its hooks, commands and agents are left out. references/ ships at the kit root because the skills link ../../references."
+      },
+      "skills": [
+        {
+          "from": "skills/interview-me",
+          "to": "interview-me"
+        },
+        {
+          "from": "skills/api-and-interface-design",
+          "to": "api-and-interface-design"
+        },
+        {
+          "from": "skills/observability-and-instrumentation",
+          "to": "observability-and-instrumentation"
+        },
+        {
+          "from": "skills/performance-optimization",
+          "to": "performance-optimization"
+        },
+        {
+          "from": "skills/ci-cd-and-automation",
+          "to": "ci-cd-and-automation"
+        },
+        {
+          "from": "skills/shipping-and-launch",
+          "to": "shipping-and-launch"
+        },
+        {
+          "from": "skills/documentation-and-adrs",
+          "to": "documentation-and-adrs"
+        },
+        {
+          "from": "skills/deprecation-and-migration",
+          "to": "deprecation-and-migration"
+        },
+        {
+          "from": "skills/context-engineering",
+          "to": "context-engineering"
+        },
+        {
+          "from": "references",
+          "to": "../references"
+        }
+      ]
     }
   ]
 }

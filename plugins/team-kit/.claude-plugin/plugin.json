@@ -1,0 +1,9 @@
+{
+  "name": "team-kit",
+  "version": "1.0.0",
+  "description": "IV-AI's /team: give it any task and it builds an AI team for it - searches the library, hires the right specialists with the right skills, runs them in parallel, gates on QA and your approval rules, reports once and remembers what it learned.",
+  "author": { "name": "Ishan Vashistha" },
+  "repository": "https://github.com/Exploring-To-See/IV-AI",
+  "license": "UNLICENSED (private)",
+  "keywords": ["team", "orchestration", "agents", "hive", "iv-ai"]
+}

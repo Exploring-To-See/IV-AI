@@ -1,0 +1,2 @@
+Integrated -14.1 LUFS, LRA 1.5 LU, true peak -0.8 dBFS
+Silences (-35 dB, >=0.4 s): []

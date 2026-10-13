@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "note": "Hireable roles for /team. agent = the Agent tool type; if it is missing, use general-purpose and paste the agent file from the kit. skills = what the specialist must load (names as listed in SKILLS.md).",
+  "roles": [
+    {
+      "id": "researcher",
+      "agent": "team-kit:researcher",
+      "owns": "Studies references and links: reel breakdowns (contact sheet, cuts, transcript, loudness), creator patterns, competitor scans, sources",
+      "skills": [
+        "reel-breakdown",
+        "watch",
+        "ig-viral",
+        "design-dna",
+        "platform-fluency"
+      ],
+      "hire_when": [
+        "research",
+        "reference",
+        "link",
+        "reel",
+        "analyse",
+        "competitor",
+        "learn from"
+      ]
+    },
+    {
+      "id": "scriptwriter",
+      "agent": "team-kit:scriptwriter",
+      "owns": "Scripts, beat sheets and voiceover lines in the house voice; BitSense pages via bitsense-scriptwriter",
+      "skills": [
+        "ig-reel",
+        "viral-short-form",
+        "storytelling-and-narrative",
+        "scripting-and-storyboarding",
+        "bitsense-scriptwriter",
+        "hook-library"
+      ],
+      "hire_when": [
+        "script",
+        "voiceover",
+        "VO",
+        "story",
+        "episode",
+        "beat sheet"
+      ]
+    },
+    {
+      "id": "hook-writer",
+      "agent": "team-kit:hook-writer",
+      "owns": "First 3 seconds: 6-10 hook variants in three layers (visual, spoken, on-screen), scored, with the formula named",
+      "skills": [
+        "hook-library",
+        "viral-hooks",
+        "ig-reel",
+        "marketing-psychology"
+      ],
+      "hire_when": [
+        "hook",
+        "opening",
+        "first line",
+        "retention",
+        "thumbnail text"
+      ]
+    },
+    {
+      "id": "designer",
+      "agent": "team-kit:designer",
+      "owns": "Look and tokens: style direction, palettes, type, frames, covers, posters, design DNA from references",
+      "skills": [
+        "style-library",
+        "design-dna",
+        "impeccable",
+        "ui-ux-pro-max",
+        "canvas-design",
+        "theme-factory",
+        "frontend-design"
+      ],
+      "hire_when": [
+        "design",
+        "look",
+        "style",
+        "poster",
+        "cover",
+        "thumbnail",
+        "brand",
+        "palette"
+      ]
+    },
+    {
+      "id": "motion-designer",
+      "agent": "team-kit:motion-designer",
+      "owns": "How things move: choreography, easing, transitions, kinetic type; no bounce on text",
+      "skills": [
+        "motion-design",
+        "emil-design-eng",
+        "animation-vocabulary",
+        "gsap-core",
+        "gsap-timeline",
+        "hyperframes-animation",
+        "hyperframes-keyframes",
+        "cast"
+      ],
+      "hire_when": [
+        "motion",
+        "animation",
+        "transition",
+        "kinetic",
+        "easing"
+      ]
+    },
+    {
+      "id": "video-editor",
+      "agent": "team-kit:video-editor",
+      "owns": "Builds and renders the video in code (HyperFrames by default, Remotion for BitSense): compositions, captions, audio mix, previews at 540x960",
+      "skills": [
+        "hyperframes",
+        "hyperframes-core",
+        "hyperframes-cli",
+        "hyperframes-audio",
+        "media-use (resolve only)",
+        "remotion-best-practices",
+        "remotion-captions"
+      ],
+      "hire_when": [
+        "edit",
+        "render",
+        "composition",
+        "captions",
+        "cut",
+        "preview",
+        "template"
+      ]
+    },
+    {
+      "id": "copywriter",
+      "agent": "team-kit:copywriter",
+      "owns": "Captions, CTAs, ad copy, landing copy, publish packs; strips AI tells",
+      "skills": [
+        "copywriting",
+        "copy-editing",
+        "ig-caption",
+        "ig-human",
+        "viral-captions-and-ctas",
+        "ad-creative",
+        "product-marketing"
+      ],
+      "hire_when": [
+        "caption",
+        "copy",
+        "CTA",
+        "ad",
+        "landing page",
+        "publish pack"
+      ]
+    },
+    {
+      "id": "social-strategist",
+      "agent": "team-kit:social-strategist",
+      "owns": "Platform fit, format choice, posting plan, series ideas, distribution and metrics",
+      "skills": [
+        "platform-fluency",
+        "content-calendar",
+        "viral-instagram-reels",
+        "viral-youtube-shorts",
+        "youtube",
+        "instagram-reels-publishing"
+      ],
+      "hire_when": [
+        "plan",
+        "calendar",
+        "strategy",
+        "series",
+        "distribution",
+        "platform"
+      ]
+    },
+    {
+      "id": "fact-checker",
+      "agent": "team-kit:fact-checker",
+      "owns": "Every number, date, name and claim checked against primary sources; money and Bitcoin via the educator skills; claims limits for brands",
+      "skills": [
+        "money-educator",
+        "bitcoin-educator",
+        "gated-production"
+      ],
+      "hire_when": [
+        "fact",
+        "claim",
+        "history",
+        "money",
+        "finance",
+        "health",
+        "beauty claim"
+      ]
+    },
+    {
+      "id": "producer",
+      "agent": "team-kit:producer",
+      "owns": "Paid production under the gates: HeyGen/voice tests, credit ledger, max 2 takes, cheapest preview first. Never spends without Ishan's yes",
+      "skills": [
+        "gated-production",
+        "heygen-playbook",
+        "heygen-avatar",
+        "heygen-video"
+      ],
+      "hire_when": [
+        "heygen",
+        "avatar",
+        "voice",
+        "generate",
+        "AI video",
+        "credits"
+      ]
+    },
+    {
+      "id": "creative-qa",
+      "agent": "team-kit:creative-qa",
+      "owns": "The creative gate: render-twice diff, stills at 390 px, muted watch, captions vs script, loudness, safe zones, brand and claims rules",
+      "skills": [
+        "gated-production",
+        "impeccable",
+        "review-animations (user-only: ask Ishan to run it)"
+      ],
+      "hire_when": [
+        "QA",
+        "review",
+        "check",
+        "final"
+      ]
+    },
+    {
+      "id": "librarian",
+      "agent": "team-kit:librarian",
+      "owns": "Searches the IV-AI library and files new links, prompts and lessons with keep-or-drop reasons",
+      "skills": [
+        "master-repo-librarian",
+        "skill-vetting"
+      ],
+      "hire_when": [
+        "library",
+        "file this",
+        "remember",
+        "what do I have",
+        "vet a skill"
+      ]
+    },
+    {
+      "id": "print-designer",
+      "agent": "team-kit:print-designer",
+      "owns": "Event print and bulk collateral in code at true size, PDF + PNG + contact sheet",
+      "skills": [
+        "print-pipeline",
+        "canvas-design",
+        "design-dna"
+      ],
+      "hire_when": [
+        "print",
+        "poster",
+        "standee",
+        "backdrop",
+        "scoresheet",
+        "sticker"
+      ]
+    },
+    {
+      "id": "product-pm",
+      "agent": "dev-kit:product-pm",
+      "owns": "Specs, roadmap, North Star; turns vision into acceptance criteria",
+      "skills": [
+        "brainstorming",
+        "writing-plans",
+        "interview-me",
+        "documentation-and-adrs"
+      ],
+      "hire_when": [
+        "spec",
+        "roadmap",
+        "feature",
+        "requirements",
+        "PRD"
+      ]
+    },
+    {
+      "id": "growth-pm",
+      "agent": "dev-kit:growth-pm",
+      "owns": "GTM, pricing, activation, retention, metrics",
+      "skills": [
+        "product-marketing",
+        "marketing-psychology",
+        "platform-fluency"
+      ],
+      "hire_when": [
+        "pricing",
+        "growth",
+        "launch plan",
+        "metrics",
+        "beta"
+      ]
+    },
+    {
+      "id": "frontend-lead",
+      "agent": "dev-kit:frontend-lead",
+      "owns": "UI, design system, accessibility, PWA, mobile 375 px",
+      "skills": [
+        "frontend-design",
+        "impeccable",
+        "ui-ux-pro-max",
+        "performance-optimization",
+        "test-driven-development"
+      ],
+      "hire_when": [
+        "UI",
+        "frontend",
+        "page",
+        "component",
+        "PWA"
+      ]
+    },
+    {
+      "id": "backend-lead",
+      "agent": "dev-kit:backend-lead",
+      "owns": "API, data, auth, payments, scaling (system-design-ladder), security",
+      "skills": [
+        "security-best-practices",
+        "system-design-ladder",
+        "api-and-interface-design",
+        "observability-and-instrumentation",
+        "test-driven-development"
+      ],
+      "hire_when": [
+        "API",
+        "backend",
+        "database",
+        "auth",
+        "payments",
+        "scale"
+      ]
+    },
+    {
+      "id": "ai-algo-lead",
+      "agent": "dev-kit:ai-algo-lead",
+      "owns": "Deterministic engines plus LLM features with guardrails and evals",
+      "skills": [
+        "claude-api",
+        "test-driven-development",
+        "systematic-debugging",
+        "context-engineering"
+      ],
+      "hire_when": [
+        "algorithm",
+        "AI feature",
+        "LLM",
+        "RAG",
+        "eval"
+      ]
+    },
+    {
+      "id": "qa-release",
+      "agent": "dev-kit:qa-release",
+      "owns": "The software gate: typecheck, lint, tests, build, run the app, security",
+      "skills": [
+        "verification-before-completion",
+        "systematic-debugging",
+        "shipping-and-launch",
+        "ci-cd-and-automation"
+      ],
+      "hire_when": [
+        "QA",
+        "release",
+        "ship",
+        "CI"
+      ]
+    },
+    {
+      "id": "brand-studio",
+      "agent": "dev-kit:brand-studio",
+      "owns": "Brand system and share assets for a product",
+      "skills": [
+        "design-dna",
+        "impeccable",
+        "hyperframes",
+        "ig-reel"
+      ],
+      "hire_when": [
+        "brand",
+        "share card",
+        "launch video"
+      ]
+    },
+    {
+      "id": "code-simplifier",
+      "agent": "dev-kit:code-simplifier",
+      "owns": "Shrinks a diff to the smallest change that works (Ponytail rules) before review",
+      "skills": [
+        "ponytail",
+        "requesting-code-review"
+      ],
+      "hire_when": [
+        "simplify",
+        "over-engineered",
+        "bloat",
+        "refactor"
+      ]
+    }
+  ]
+}
