@@ -1,0 +1,17 @@
+{
+  "name": "dev-kit",
+  "version": "1.0.0",
+  "description": "Building software with Claude Code: Superpowers, security-best-practices, skill-creator, codebase-audit, and the 8-agent product and engineering council with /council, /team-review, /audit and /pm.",
+  "author": {
+    "name": "Ishan Vashistha"
+  },
+  "repository": "https://github.com/Exploring-To-See/master-repo",
+  "license": "UNLICENSED (private; third-party skills keep their upstream licences)",
+  "keywords": [
+    "dev",
+    "superpowers",
+    "agents",
+    "audit",
+    "security"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "repo": "coreyhaines31/marketingskills",
+  "commit": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff",
+  "path": "skills/ad-creative",
+  "license": "MIT",
+  "excluded": [],
+  "installedBy": "scripts/skills-sync.mjs"
+}

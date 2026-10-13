@@ -1,0 +1,8 @@
+{
+  "repo": "social-media-skills/skills",
+  "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
+  "path": "skills/thumbnail-design",
+  "license": "MIT",
+  "excluded": [],
+  "installedBy": "scripts/skills-sync.mjs"
+}

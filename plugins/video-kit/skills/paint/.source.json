@@ -1,0 +1,8 @@
+{
+  "repo": "AThevon/genjutsu",
+  "commit": "e92bb1bdb79eafe7e0f512a01efd92ae5a0bddda",
+  "path": "skills/paint",
+  "license": "MIT",
+  "excluded": [],
+  "installedBy": "scripts/skills-sync.mjs"
+}

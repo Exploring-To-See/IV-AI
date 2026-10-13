@@ -1,0 +1,8 @@
+{
+  "repo": "openai/skills",
+  "commit": "5c8f1e26803bcfaffeceef1e7accbcf7e388417a",
+  "path": "skills/.curated/security-best-practices",
+  "license": "Apache-2.0",
+  "excluded": [],
+  "installedBy": "scripts/skills-sync.mjs"
+}

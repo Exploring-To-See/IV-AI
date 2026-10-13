@@ -1,0 +1,8 @@
+{
+  "repo": "LottieFiles/motion-design-skill",
+  "commit": "f9a8a041b85185ee4881b3471d3415e939aac772",
+  "path": "skills/motion-design",
+  "license": "MIT",
+  "excluded": [],
+  "installedBy": "scripts/skills-sync.mjs"
+}

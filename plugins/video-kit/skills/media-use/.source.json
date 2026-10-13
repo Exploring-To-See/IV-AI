@@ -1,0 +1,8 @@
+{
+  "repo": "heygen-com/hyperframes",
+  "commit": "a9823f719df9a18e1ed004bede9a138c8a9adfc5",
+  "path": "skills/media-use",
+  "license": "Apache-2.0",
+  "excluded": [],
+  "installedBy": "scripts/skills-sync.mjs"
+}

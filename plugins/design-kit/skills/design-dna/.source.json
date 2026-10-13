@@ -1,0 +1,8 @@
+{
+  "repo": "zanwei/design-dna",
+  "commit": "593e39bc9e3652734653bd75544a333d7d43615e",
+  "path": ".",
+  "license": "MIT",
+  "excluded": [],
+  "installedBy": "scripts/skills-sync.mjs"
+}

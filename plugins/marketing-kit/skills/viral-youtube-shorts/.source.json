@@ -1,0 +1,8 @@
+{
+  "repo": "vyralcontent/content-skills",
+  "commit": "349e495d97029a3e6303a7510e3f39c73f36d8fe",
+  "path": "skills/viral-youtube-shorts",
+  "license": "MIT",
+  "excluded": [],
+  "installedBy": "scripts/skills-sync.mjs"
+}

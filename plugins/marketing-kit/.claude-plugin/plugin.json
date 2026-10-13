@@ -1,0 +1,17 @@
+{
+  "name": "marketing-kit",
+  "version": "1.0.0",
+  "description": "Copy, hooks, captions and platform craft: marketingskills, the Instagram agent skills, social-media-skills, Vyral, YouTube and platform-fluency.",
+  "author": {
+    "name": "Ishan Vashistha"
+  },
+  "repository": "https://github.com/Exploring-To-See/master-repo",
+  "license": "UNLICENSED (private; third-party skills keep their upstream licences)",
+  "keywords": [
+    "marketing",
+    "instagram",
+    "copywriting",
+    "hooks",
+    "youtube"
+  ]
+}

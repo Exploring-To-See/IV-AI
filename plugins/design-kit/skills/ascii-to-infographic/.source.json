@@ -1,0 +1,8 @@
+{
+  "repo": "Exploring-To-See/Sprint-Society",
+  "commit": "119beb4e7be4b71c3ce3c89f58a74869181f28f1",
+  "path": ".claude/skills/ascii-to-infographic",
+  "license": "No licence published (Ishan's own repo)",
+  "excluded": [],
+  "installedBy": "scripts/skills-sync.mjs"
+}

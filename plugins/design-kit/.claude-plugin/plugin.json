@@ -1,0 +1,16 @@
+{
+  "name": "design-kit",
+  "version": "1.0.0",
+  "description": "Design taste and tokens: impeccable, design-dna, ui-ux-pro-max, Anthropic frontend-design, canvas-design and theme-factory, ascii-to-infographic.",
+  "author": {
+    "name": "Ishan Vashistha"
+  },
+  "repository": "https://github.com/Exploring-To-See/master-repo",
+  "license": "UNLICENSED (private; third-party skills keep their upstream licences)",
+  "keywords": [
+    "design",
+    "ui",
+    "tokens",
+    "critique"
+  ]
+}

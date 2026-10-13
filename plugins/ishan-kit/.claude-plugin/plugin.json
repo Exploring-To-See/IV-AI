@@ -1,0 +1,17 @@
+{
+  "name": "ishan-kit",
+  "version": "1.0.0",
+  "description": "Ishan's house skills: BitSense episode, script and research skills, money and Bitcoin educators, skill vetting, gated production, client proposals, the HeyGen playbook, the print pipeline and the Master Repo librarian.",
+  "author": {
+    "name": "Ishan Vashistha"
+  },
+  "repository": "https://github.com/Exploring-To-See/master-repo",
+  "license": "UNLICENSED (private; third-party skills keep their upstream licences)",
+  "keywords": [
+    "house-rules",
+    "bitsense",
+    "proposal",
+    "heygen",
+    "librarian"
+  ]
+}
