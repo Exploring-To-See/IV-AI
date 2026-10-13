@@ -126,4 +126,4 @@ for (const src of manifest.sources) {
     console.log(`installed ${(kit + "/" + sk.to).padEnd(44)} <- ${src.repo}@${src.commit.slice(0, 7)}/${sk.from}`);
   }
 }
-console.log(`\n${count} third-party skills installed into plugins/<kit>/skills/. Reinstall or update the kits (claude plugin update <kit>@master-repo) to load them.`);
+console.log(`\n${count} third-party skills installed into plugins/<kit>/skills/. Reinstall or update the kits (claude plugin update <kit>@iv-ai) to load them.`);

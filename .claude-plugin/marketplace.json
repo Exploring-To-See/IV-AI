@@ -1,10 +1,10 @@
 {
-  "name": "master-repo",
+  "name": "iv-ai",
   "owner": {
     "name": "Ishan"
   },
   "metadata": {
-    "description": "Ishan's Master Repo: every skill, agent, command, workflow and lesson he uses, packaged as five kits.",
+    "description": "IV-AI: Ishan's Master Repo. Every skill, agent, command, workflow and lesson he uses, packaged as kits, plus /team, which builds an AI team for any task.",
     "version": "1.0.0"
   },
   "plugins": [
