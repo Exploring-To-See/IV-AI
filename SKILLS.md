@@ -1,4 +1,212 @@
-# placeholder
+# IV-AI Skills Registry
+
+The one file for every skill IV-AI ships: what is installed, in which kit, what each is good at, and which one wins when two disagree. Format from the BitSense registry. 99 skills in 6 kits (plus genjutsu's `_jutsu` sub-skill library and the dev-kit checklists).
+
+- **Install or refresh every third-party skill:** `node scripts/skills-sync.mjs` (PowerShell or bash, from the repo root). Then `claude plugin marketplace update iv-ai` and reinstall the kits.
+- **Check for upstream updates:** `node scripts/skills-sync.mjs --check`. **Check installed pins:** `node scripts/skills-sync.mjs --verify`.
+- **Add a skill:** vet it (`ishan-kit:skill-vetting`), add a source to the manifest at the bottom with a full commit and a `vetted` block, run the sync, add a row below and a changelog line, and file it in the library (`ishan-kit:master-repo-librarian`).
+- House skills (Ishan's own, no manifest entry) are edited in place; the sync never touches them.
+
+Third-party folders carry `.source.json` (repo, pinned commit, licence) and their upstream licence (`LICENSE`, `LICENSE.txt` or `LICENSE.upstream`). The repo stays **private**: the Remotion licence limits company use and two sources publish no licence.
+
+---
+
+## 1. Priority: who wins when skills disagree
+
+| Rank | Layer | Skills | They own |
+|---|---|---|---|
+| **P0** | **Ishan's rules** | the project's own CLAUDE.md, brief and LEARNINGS, then the house skills (team-kit, ishan-kit, and project house skills such as bitsense-*) | everything; nothing overrides them |
+| **P1** | **Engines and process** | HyperFrames (default video engine), Remotion (BitSense), Superpowers (software process) | frame, timing and render mechanics; how software gets built |
+| **P2** | **Craft** | motion-design, emil-*, design-dna, frontend-design, the marketing, social and content skills, heygen-*, watch, security-best-practices, Ponytail, the agent-skills set | choreography, tokens, copy, hooks, scripts, platform craft, engineering practice |
+| **P3** | **Reviewers** | impeccable, ui-ux-pro-max, cast/paint (genjutsu), review-animations (user-only) | critique against generic output; they never overrule P0–P2 |
+| **P4** | **On demand** | GSAP, theme-factory, canvas-design, skill-creator, ascii-to-infographic | only when a task needs them |
+
+**Conflicts already resolved (keep these):**
+1. **Bounce.** Impeccable bans bounce; motion-design allows overshoot. Rule: no bounce or overshoot on text, cards or UI; physical objects may land with one damped bounce.
+2. **Em dashes.** Captions match the script exactly; write fewer in new scripts (ig-human flags them).
+3. **GSAP inside a video engine** never plays in real time: build a paused timeline and seek it per frame (HyperFrames does this natively).
+4. **Viral advice vs the brand.** Vyral, Shorts, Reels and hook advice never override education over hype: no bait-and-switch hooks, no invented stats.
+5. **Music** never sits under BitSense's Bit of Sense or the tease.
+6. **Web-UI skills on a video canvas** (ui-ux-pro-max, frontend-design, genjutsu): take their taste, type and colour; ignore hover, responsive and scrolling advice on a fixed 1080×1920 frame.
+7. **Paid generation.** `media-use` may only resolve and search; `heygen-video` never runs "Quick Shot"; nothing paid without Ishan's approval (`gated-production`).
+8. **HeyGen CLI.** The `curl | bash` installer the heygen-* skills suggest is banned; use the HeyGen MCP connector.
+9. **Watch.** Keep `GEMINI_API_KEY` unset so video analysis stays local.
+10. **Process overlap.** Superpowers owns planning, TDD, debugging, code review and git worktrees; the agent-skills set is installed only where it adds something Superpowers lacks.
+11. **Ponytail vs completeness.** Ponytail cuts code nobody asked for, never validation at trust boundaries, data-loss handling, security or accessibility.
+12. **Orchestration.** `/team` and `/council` orchestrate in the main session; a specialist never spawns or routes other specialists (depth 1).
+
+---
+
+## 2. team-kit (P0: IV-AI's /team)
+
+| Skill | Rank | Source | Licence | Excels at |
+|---|---|---|---|---|
+| `team-orchestrator` | P0 | house (Ishan) | — | The IV-AI orchestration procedure behind /team (and /council) |
+
+Agents: 13 creative specialists (`researcher`, `scriptwriter`, `hook-writer`, `designer`, `motion-designer`, `video-editor`, `copywriter`, `social-strategist`, `fact-checker`, `producer`, `creative-qa`, `librarian`, `print-designer`). Command: `/team`. Roster of all 21 hireable roles: `plugins/team-kit/skills/team-orchestrator/roster.json`.
+
+## 3. ishan-kit (P0: Ishan's house skills)
+
+| Skill | Rank | Source | Licence | Excels at |
+|---|---|---|---|---|
+| `bitcoin-educator` | P0 | house (Ishan) | — | Accurate, hype-free Bitcoin teaching for BitSense (Arcs 8–9, Ep 71–90, plus seeds planted earlier) |
+| `bitsense-episode` | P0 | house (Ishan) | — | The BitSense Money 101 episode build loop |
+| `bitsense-scriptwriter` | P0 | house (Ishan) | — | Writes, reviews and tightens BitSense Money 101 episode pages in the house format (YAML script lines with vo/caption/highlight/pause, scene directions, audio cues, fact s… |
+| `bitsense-template-research` | P0 | house (Ishan) | — | The self-improving loop for the BitSense episode template |
+| `client-proposal` | P0 | house (Ishan) | — | Writes Ishan's (Kendu Entertainment) client proposals for web app, website and platform builds in the Flexon format - scope, technical approach and commercials in one doc… |
+| `gated-production` | P0 | house (Ishan) | — | Ishan's rules for any agent-run creative production that costs money or ships to a brand or client - reels, ads, AI video, avatars, voiceover, images |
+| `heygen-playbook` | P0 | house (Ishan) | — | Ishan's HeyGen playbook - Claude writes, HeyGen produces - with the cost traps, voice and pronunciation fixes, Studio quirks and BitSense learnings |
+| `hook-library` | P0 | house (Ishan) | — | Ishan's analysed library of short-form hooks and CTAs, taken frame by frame from reels he saved, each with its formula, the three layers (frame 0 visual, spoken line, on-… |
+| `master-repo-librarian` | P0 | house (Ishan) | — | Searches Ishan's Master Repo library and files new things into it - GitHub links, skills, plugins, MCP servers, connectors, prompts that worked, setup guides, cheat codes… |
+| `money-educator` | P0 | house (Ishan) | — | Accuracy and teaching craft for money, banking, inflation, investing, global money and money-crisis topics aimed at Indian audiences (BitSense Arcs 1–7 and 10) |
+| `print-pipeline` | P0 | house (Ishan) | — | Ishan's code-first print and social collateral pipeline (used for every Monsoon Pickle League asset) - Python with ReportLab, Pillow, OpenCV, pypdf, pikepdf and fontTools… |
+| `reel-breakdown` | P0 | house (Ishan) | — | Breaks any short video (Instagram reel, Short, TikTok, ad, your own render) into evidence - a timestamped 1 fps contact sheet, a 2 fps hook sheet of the first 12 s, the c… |
+| `skill-vetting` | P0 | house (Ishan) | — | Ishan's method for vetting any third-party Claude skill, plugin or agent repo before it is installed |
+| `style-library` | P0 | house (Ishan) | — | Ishan's library of short-form video and post styles, each reverse-engineered from a reel he saved - layout, type, colour, captions, motion, audio, the template that build… |
+
+## 4. video-kit
+
+| Skill | Rank | Source | Licence | Excels at |
+|---|---|---|---|---|
+| `animation-vocabulary` | P2 | emilkowalski/skills@e8a175d | MIT | Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term ("the bouncy thing when a popover opens" → Pop in; "the iOS… |
+| `cast` | P3 | AThevon/genjutsu@e92bb1b | MIT | Cast genjutsu on a UI - creative coding for motion, micro-interactions, and wow-factor |
+| `emil-design-eng` | P2 | emilkowalski/skills@e8a175d | MIT | This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great |
+| `gsap-core` | P4 | greensock/gsap-skills@aed9cfd | MIT | Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduced-motion) |
+| `gsap-react` | P4 | greensock/gsap-skills@aed9cfd | MIT | Official GSAP skill for React — useGSAP hook, refs, gsap.context(), cleanup |
+| `gsap-timeline` | P4 | greensock/gsap-skills@aed9cfd | MIT | Official GSAP skill for timelines — gsap.timeline(), position parameter, nesting, playback |
+| `heygen-avatar` | P2 | heygen-com/skills@1bd5e4d | MIT | Create a persistent HeyGen avatar — a reusable face + voice identity for the agent, the user, or any named character — powered by HeyGen Avatar V technology |
+| `heygen-video` | P2 | heygen-com/skills@1bd5e4d | MIT | Generate HeyGen presenter videos via the v3 Video Agent pipeline — handles Frame Check (aspect ratio correction), prompt engineering, avatar resolution, and voice selecti… |
+| `hyperframes-animation` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | All animation knowledge for HyperFrames — atomic motion rules, multi-phase scene blueprints, scene transitions, broader motion-design techniques, AND the seven runtime ad… |
+| `hyperframes-audio` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | Use when audio already placed in a HyperFrames composition needs to be mixed: fade-in/fade-out, crossfade, track gain or volume, volume automation, ducking, a music bed t… |
+| `hyperframes-cli` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | Use the HyperFrames CLI development loop: init, add, catalog, capture, lint, check, snapshot, compare, grade-compare, preview, play, present, beats, keyframes, single or … |
+| `hyperframes-core` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | The HyperFrames composition contract — build one renderable project |
+| `hyperframes-creative` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | Non-animation creative direction for HyperFrames videos |
+| `hyperframes-keyframes` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | Use when a HyperFrames composition needs a punch-in, punch-out, zoom, reframe, Ken Burns treatment, camera move, visual match/whip handoff, or other seek-safe 2D/3D keyfr… |
+| `hyperframes` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | Mandatory entry point: read this first for any request to make, create, edit, animate, or render a video, animation, or motion graphic, including a promo, explainer, capt… |
+| `media-use` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | Agent Media OS for a HyperFrames project |
+| `motion-design` | P2 | LottieFiles/motion-design-skill@f9a8a04 | MIT | Applies motion design principles to create emotionally-driven, technically sound animations and transitions |
+| `paint` | P3 | AThevon/genjutsu@e92bb1b | MIT | Paint a complete visual universe with genjutsu - art direction brainstorm, design system, implementation, audit |
+| `remotion-best-practices` | P1 | remotion-dev/skills@cf49eff | Remotion License | Router for all Remotion skills |
+| `remotion-captions` | P1 | remotion-dev/skills@cf49eff | Remotion License | Transcribing, displaying and animating captions |
+| `remotion-docs` | P1 | remotion-dev/skills@cf49eff | Remotion License | Search Remotion documentation |
+| `remotion-render` | P1 | remotion-dev/skills@cf49eff | Remotion License | Export a Remotion video |
+| `review-animations` | P2 | emilkowalski/skills@e8a175d | MIT | Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy |
+| `watch` | P2 | bradautomates/claude-video@03ceb42 | MIT | Watch a video (URL or local path) |
+
+`_jutsu/` is genjutsu's sub-skill library that `cast` and `paint` load from `${CLAUDE_PLUGIN_ROOT}/skills/_jutsu`; it is not a skill itself.
+
+## 5. design-kit
+
+| Skill | Rank | Source | Licence | Excels at |
+|---|---|---|---|---|
+| `ascii-to-infographic` | P4 | Exploring-To-See/Sprint-Society@119beb4 | No licence published | Use when the user provides an ASCII or Unicode box-drawing diagram and wants a polished, styled PNG infographic — not a pixel-perfect text render |
+| `canvas-design` | P4 | anthropics/skills@3337550 | Apache-2.0 | Create beautiful visual art in .png and .pdf documents using design philosophy |
+| `design-dna` | P2 | zanwei/design-dna@593e39b | MIT | - Extract, define, and apply design DNA across three dimensions: design system (tokens), design style (qualitative feel), and visual effects (Canvas, WebGL, 3D, particles… |
+| `frontend-design` | P2 | anthropics/skills@3337550 | Apache-2.0 | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one |
+| `impeccable` | P3 | pbakaus/impeccable@d631a88 | Apache-2.0 | Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, distill, harden, optimize, adapt, animate, colorize, extract, or otherwise improve a… |
+| `theme-factory` | P4 | anthropics/skills@3337550 | Apache-2.0 | Toolkit for styling artifacts with a theme |
+| `ui-ux-pro-max` | P3 | nextlevelbuilder/ui-ux-pro-max-skill@09170ee | MIT | UI/UX design intelligence for web, mobile, and desktop |
+
+## 6. marketing-kit
+
+| Skill | Rank | Source | Licence | Excels at |
+|---|---|---|---|---|
+| `ad-creative` | P2 | coreyhaines31/marketingskills@1efedbc | MIT | When the user wants to generate, iterate, or scale ad creative — headlines, descriptions, primary text, or full ad variations — for any paid advertising platform |
+| `ai-music-and-sound` | P2 | social-media-skills/skills@6e30eeb | MIT | - The AI music + sound-design skill for social -- original/licensed audio beds and sound design for Reels/TikToks/Shorts/videos |
+| `behind-the-scenes-and-founder` | P2 | social-media-skills/skills@6e30eeb | MIT | - The transparency content type — turn what's actually happening inside the business into founder/personal-brand content that builds trust: build-in-public updates, found… |
+| `content-calendar` | P2 | social-media-skills/skills@6e30eeb | MIT | - Use to build a content calendar — a sustainable, repeatable posting rhythm and recurring structure (which pillars/formats post on which days, on which platforms), deriv… |
+| `copy-editing` | P2 | coreyhaines31/marketingskills@1efedbc | MIT | When the user wants to edit, review, or improve existing marketing copy, or refresh outdated content |
+| `copywriting` | P2 | coreyhaines31/marketingskills@1efedbc | MIT | When the user wants to write, rewrite, or improve marketing copy for any page, including homepage, landing pages, pricing pages, feature pages, about pages, or product pa… |
+| `educational-content-and-how-to` | P2 | social-media-skills/skills@6e30eeb | MIT | - The teach-to-grow content type -- pick a genuinely useful topic, teach ONE thing completely, structure it as a clear lesson, keep it accurate, and route it to the right… |
+| `ig-caption` | P2 | Jakeschincariol/instagram-agent-skill@d03c56b | MIT | - Write the Instagram caption - the line that survives the " |
+| `ig-human` | P2 | Jakeschincariol/instagram-agent-skill@d03c56b | MIT | - Strip the machine fingerprint out of any draft - em dashes, AI slop words, invisible watermark characters - and score it against a five-check detection panel before it … |
+| `ig-reel` | P2 | Jakeschincariol/instagram-agent-skill@d03c56b | MIT | - Write an Instagram Reel from a raw idea - hook options off 26 formulas, the spoken script, the on-screen text, and a timed beat sheet - in the user's own voice and scor… |
+| `ig-viral` | P2 | Jakeschincariol/instagram-agent-skill@d03c56b | MIT | - Go and find the reels that are actually working right now in the user's niche, rank them by how far each beat its own account, name the hook formula each one used, and … |
+| `instagram-reels-publishing` | P2 | social-media-skills/skills@6e30eeb | MIT | - The Instagram Reels publish-mechanics skill -- distinct from reels-script (the script), instagram-seo (the keyword caption), and platform-specs-and-validation (cross-pl… |
+| `marketing-psychology` | P2 | coreyhaines31/marketingskills@1efedbc | MIT | When the user wants to apply psychological principles, mental models, or behavioral science to marketing |
+| `platform-fluency` | P2 | scrollmark/social-skills@2979f25 | MIT | Use when you need to understand platform-specific conventions, algorithm behavior, content formats, or audience expectations for Instagram, TikTok, YouTube, X, or LinkedI… |
+| `product-marketing` | P2 | coreyhaines31/marketingskills@1efedbc | MIT | When the user wants to create or update their product marketing context document |
+| `scripting-and-storyboarding` | P2 | social-media-skills/skills@6e30eeb | MIT | - The pre-production system — turn a video idea into a shootable, editable plan: the two-column AV script, the storyboard as a decision document, the numbered shot list, … |
+| `storytelling-and-narrative` | P2 | social-media-skills/skills@6e30eeb | MIT | - The narrative-craft layer -- apply story structure (tension, transformation, resolution) to make any social content stick and travel |
+| `suno` | P2 | social-media-skills/skills@6e30eeb | MIT | - The Suno craft skill — generate full songs, brand music, and audio (vocals, lyrics, stems) with the right tier, honest rights, and structure control |
+| `thumbnail-design` | P2 | social-media-skills/skills@6e30eeb | MIT | - Design YouTube video thumbnails that earn the click — mobile-legible, one focal point, honest |
+| `viral-captions-and-ctas` | P2 | vyralcontent/content-skills@349e495 | MIT | Write captions, on-screen text, hashtags, and CTAs for short-form video that earn saves and sends without tripping engagement-bait penalties |
+| `viral-hooks` | P2 | vyralcontent/content-skills@349e495 | MIT | Write and critique viral hooks for short-form video: the opening 1 to 3 seconds that decide whether anything else gets seen |
+| `viral-instagram-reels` | P2 | vyralcontent/content-skills@349e495 | MIT | Plan, write, and diagnose Instagram Reels that earn cold-audience reach |
+| `viral-short-form` | P2 | vyralcontent/content-skills@349e495 | MIT | Brainstorm and write high-retention short-form video and carousel content for TikTok, Reels, and YouTube Shorts |
+| `viral-youtube-shorts` | P2 | vyralcontent/content-skills@349e495 | MIT | Write and diagnose YouTube Shorts that hold attention on the Shorts Feed and route viewers into your long-form |
+| `youtube` | P2 | AgriciDaniel/claude-youtube@84c3fa6 | MIT | The ultimate YouTube creator skill |
+
+## 7. dev-kit
+
+| Skill | Rank | Source | Licence | Excels at |
+|---|---|---|---|---|
+| `api-and-interface-design` | P2 | addyosmani/agent-skills@1be8e34 | MIT | Guides stable API and interface design |
+| `brainstorming` | P1 | obra/superpowers@bb92a77 | MIT | You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or ou… |
+| `ci-cd-and-automation` | P2 | addyosmani/agent-skills@1be8e34 | MIT | Automates CI/CD pipeline setup |
+| `codebase-audit` | P0 | house (Ishan) | — | Ishan's audit prompts turned into a repeatable process for any codebase - builds an audit bundle of the source and pairs it with paste-ready expert prompts for an algorit… |
+| `context-engineering` | P2 | addyosmani/agent-skills@1be8e34 | MIT | Optimizes agent context setup |
+| `deprecation-and-migration` | P2 | addyosmani/agent-skills@1be8e34 | MIT | Manages deprecation and migration |
+| `dispatching-parallel-agents` | P1 | obra/superpowers@bb92a77 | MIT | Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies |
+| `documentation-and-adrs` | P2 | addyosmani/agent-skills@1be8e34 | MIT | Records decisions and documentation |
+| `executing-plans` | P1 | obra/superpowers@bb92a77 | MIT | Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available |
+| `finishing-a-development-branch` | P1 | obra/superpowers@bb92a77 | MIT | Use when implementation is complete, all tests pass, and you need to decide how to integrate the work |
+| `interview-me` | P2 | addyosmani/agent-skills@1be8e34 | MIT | Extracts what the user actually wants instead of what they think they should want |
+| `observability-and-instrumentation` | P2 | addyosmani/agent-skills@1be8e34 | MIT | Instruments code so production behavior is visible and diagnosable |
+| `performance-optimization` | P2 | addyosmani/agent-skills@1be8e34 | MIT | Optimizes application performance across frontend, backend, queries, and databases |
+| `ponytail` | P2 | DietrichGebert/ponytail@2961b52 | MIT | Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read |
+| `receiving-code-review` | P1 | obra/superpowers@bb92a77 | MIT | Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and … |
+| `requesting-code-review` | P1 | obra/superpowers@bb92a77 | MIT | Use when completing tasks, implementing major features, or before merging to verify work meets requirements |
+| `security-best-practices` | P2 | openai/skills@5c8f1e2 | Apache-2.0 | Perform language and framework specific security best-practice reviews and suggest improvements |
+| `shipping-and-launch` | P2 | addyosmani/agent-skills@1be8e34 | MIT | Prepares production launches |
+| `skill-creator` | P4 | anthropics/skills@3337550 | Apache-2.0 | Create new skills, modify and improve existing skills, and measure skill performance |
+| `subagent-driven-development` | P1 | obra/superpowers@bb92a77 | MIT | Use when executing implementation plans with independent tasks in the current session |
+| `system-design-ladder` | P0 | house (Ishan) | — | System design taught as a ladder - start with one server and add each component only when a specific bottleneck forces it (load balancer, cache, read replicas, sharding, … |
+| `systematic-debugging` | P1 | obra/superpowers@bb92a77 | MIT | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes |
+| `test-driven-development` | P1 | obra/superpowers@bb92a77 | MIT | Use when implementing any feature or bugfix, before writing implementation code |
+| `using-git-worktrees` | P1 | obra/superpowers@bb92a77 | MIT | Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tool… |
+| `using-superpowers` | P1 | obra/superpowers@bb92a77 | MIT | Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions |
+| `verification-before-completion` | P1 | obra/superpowers@bb92a77 | MIT | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before makin… |
+| `writing-plans` | P1 | obra/superpowers@bb92a77 | MIT | Use when you have a spec or requirements for a multi-step task, before touching code |
+| `writing-skills` | P1 | obra/superpowers@bb92a77 | MIT | Use when creating new skills, editing existing skills, or verifying skills work before deployment |
+
+Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lead`, `qa-release`, `brand-studio`, `code-simplifier` (the Sprint Society council, generalised). Commands: `/council`, `/team-review`, `/audit`, `/pm`. `references/` holds agent-skills' checklists (definition of done, performance, accessibility, security, observability, testing, orchestration patterns).
+
+## 8. Dropped, not installed, or unvetted
+
+| Candidate | Status | Why |
+|---|---|---|
+| zubair-trabzada/ai-marketing-claude | Dropped | `curl \| bash` installer, no commits for about 7 months |
+| ericosiu/ai-marketing-skills | Dropped | B2B and SEO focus with many paid API keys; marketingskills covers it |
+| charlie947/social-media-skills | Dropped | Needs Apify and Gemini keys; LinkedIn-style hooks |
+| ScrapeCreators/social-media-research-skills | Dropped | Needs a paid API key; ig-viral covers niche research |
+| Leonxlnx/taste-skill (design-taste-frontend) | Dropped | Duplicates impeccable, the primary critic |
+| CloudAI-X/threejs-skills | Dropped | No licence; genjutsu's R3F and HyperFrames' Three.js adapter cover it |
+| Vincentwei1021/video-shotcraft | Dropped | Remotion shot cards for web products, 47 scripts; hyperframes-keyframes covers camera moves |
+| Sprint Society pdf, slides, spreadsheet copies | Dropped | Anthropic's built-in pdf, pptx and xlsx skills do the same |
+| Sprint Society ml-dl-rl | Dropped | A domain knowledge base for Sprint Society's ML research, not reusable |
+| obra/superpowers `diagnosing-superpowers` | Left out | Reads session transcripts to draft GitHub issues for the upstream repo |
+| heygen-com/skills `scripts/update-check.sh`, `heygen-translate` | Left out | Phones home for version checks; translation not needed yet |
+| diegosouzapw/OmniRoute | Dropped | A gateway app that sends code and prompts through ~150 third-party free-tier providers |
+| Graphify-Labs/graphify | On demand, not installed | Codebase knowledge-graph tool whose extraction calls external LLM APIs; `curl \| sh` install in its docs |
+| DietrichGebert/ponytail hooks and other skills | Left out | Always-on prompt hooks; the main `ponytail` skill is enough |
+| addyosmani/agent-skills (16 of 25) | Left out | Duplicate Superpowers (TDD, planning, review, debugging, git) or the design kit |
+| zhuyansen/awesome-claude-video-skills | Index only | A list, not a skill |
+| Sprint Society `/film`, `/video-edit`, `/kendu-ishu` | Not generalised | `/film` makes paid fal.ai calls; the other two are Sprint Society specific |
+
+---
+
+## 9. Changelog
+
+| Date | Change |
+|---|---|
+| 2026-10-13 | IV-AI: the Master Repo moved into Exploring-To-See/IV-AI (marketplace `iv-ai`). Added **team-kit** (`/team`, `team-orchestrator`, roster of 21 roles, 13 specialists) modelled on Munder Difflin's hive and agent-skills' orchestration patterns. Council-lead moved from an agent into the orchestrator (subagents can't spawn subagents). |
+| 2026-10-13 | Vetted and pinned Ponytail (skill only) and 9 agent-skills; dropped OmniRoute; Graphify on demand. New house skills: `system-design-ladder`, `reel-breakdown`, `hook-library`, `style-library`; new agent `code-simplifier`; new template `newsroom-kinetic`. |
+| 2026-10-12 | Registry created. 73 third-party skill folders from 21 sources pinned to the commits vetted in Unravel Gate 1 (2026-10-10) and the BitSense registry (2026-09-28); Superpowers, heygen-com/skills and openai/skills security-best-practices vetted and pinned here. House skills from BitSense, plus skill-vetting, gated-production, client-proposal, heygen-playbook, print-pipeline, master-repo-librarian and codebase-audit. |
+
+---
+
+## 10. Manifest (machine-readable; `scripts/skills-sync.mjs` reads this block)
 
 <!-- skills-manifest:start -->
 ```json

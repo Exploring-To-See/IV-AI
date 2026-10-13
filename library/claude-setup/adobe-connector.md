@@ -1,0 +1,38 @@
+# Adobe for creativity connector
+
+| Field | Value |
+|---|---|
+| id | adobe-connector |
+| url | — |
+| kind | connector |
+| bucket | Claude setup and features (`claude-setup`) |
+| status | active |
+| summary | Adobe Express designs from HTML, image edits (background removal, crops, adjustments), fonts, PDF tools and video quick cuts. |
+| useWhen | Delivering a poster, flyer, social graphic or edited image as an Adobe Express document or file. |
+| compare | Overlaps the Python print pipeline for single designs; Python wins for bulk print. |
+| tags | adobe, design, images, pdf |
+| kit | — |
+| repoPaths | — |
+| basis | pasted |
+| confidence | high |
+| health | — |
+| overlap | — |
+| addedBy | — |
+| addedAt | 2026-10-12 |
+| updatedAt | — |
+| prevStatus | — |
+| archivedAt | — |
+| archivedReason | — |
+| storedFiles | — |
+
+**Kept.** Overlaps the Python print pipeline for single designs; Python wins for bulk print.
+
+## How to use
+
+Authored HTML is exported to Express; run the readiness check before every export.
+
+## Install and setup
+
+```
+Connected in claude.ai Settings, Connectors.
+```

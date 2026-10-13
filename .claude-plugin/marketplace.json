@@ -9,6 +9,19 @@
   },
   "plugins": [
     {
+      "name": "team-kit",
+      "source": "./plugins/team-kit",
+      "description": "IV-AI's /team: give it any task and it builds an AI team for it - searches the library, hires the right specialists with the right skills, runs them in parallel, gates on QA and your approval rules, reports once and remembers what it learned.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": [
+        "team",
+        "orchestration",
+        "agents",
+        "iv-ai"
+      ]
+    },
+    {
       "name": "video-kit",
       "source": "./plugins/video-kit",
       "description": "Short-form video and motion: HyperFrames (8), Remotion (4), watch, HeyGen avatar and video, GSAP, motion-design, Emil Kowalski's motion taste, genjutsu.",
@@ -53,7 +66,7 @@
     {
       "name": "dev-kit",
       "source": "./plugins/dev-kit",
-      "description": "Building software with Claude Code: Superpowers, security-best-practices, skill-creator, codebase-audit, and the 8-agent product and engineering council with /council, /team-review, /audit and /pm.",
+      "description": "Building software with Claude Code: Superpowers, security-best-practices, skill-creator, codebase-audit, system-design-ladder, Ponytail, 9 of Addy Osmani's agent skills, and the engineering council agents with /council, /team-review, /audit and /pm.",
       "version": "1.0.0",
       "category": "productivity",
       "keywords": [
@@ -67,7 +80,7 @@
     {
       "name": "ishan-kit",
       "source": "./plugins/ishan-kit",
-      "description": "Ishan's house skills: BitSense episode, script and research skills, money and Bitcoin educators, skill vetting, gated production, client proposals, the HeyGen playbook, the print pipeline and the Master Repo librarian.",
+      "description": "Ishan's house skills: BitSense episode, script and research skills, money and Bitcoin educators, skill vetting, gated production, client proposals, the HeyGen playbook, the print pipeline, reel breakdowns, the hook and style libraries, and the IV-AI librarian.",
       "version": "1.0.0",
       "category": "productivity",
       "keywords": [
