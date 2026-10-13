@@ -1,0 +1,30 @@
+# Local transcript (faster-whisper small, on this machine; nothing sent out). Reference only.
+  0.00–  1.14  He climbed onto a platform,
+  1.46–  4.06  had a man cut the only cable holding him up and waited.
+  4.36–  7.66  That three -second moment is the reason we can build skyscrapers today.
+  7.98– 11.82  It's 1854. Elisha Otis has a problem nobody wants to solve.
+ 12.12– 14.82  Elevators exist. They've existed for decades,
+ 15.18– 17.76  but the cables keep snapping and people keep dying.
+ 18.16– 19.20  So nobody rides them.
+ 19.32– 20.76  And because nobody rides them,
+ 20.94– 23.20  no building on Earth goes higher than six floors.
+ 23.58– 25.70  Why build higher if nobody will go up?
+ 25.88– 28.90  Otis has invented a safety break that catches the elevator if the
+ 28.90– 30.80  cable breaks. But nobody believes him.
+ 30.98– 31.98  So he writes to P .T.
+ 32.10– 33.76  Barnum, the greatest showman in America,
+ 34.02– 35.00  and asks for a stage,
+ 35.34– 36.94  New York's Crystal Palace Exhibition,
+ 37.16– 38.40  thousands of people watching.
+ 38.70– 41.96  Otis steps onto an open platform and rides it high above the
+ 41.96– 43.90  crowd. Then he looks down and nods.
+ 44.02– 46.38  His assistant raises an axe and cuts the cable.
+ 46.68– 49.24  The crowd screams. The platform drops a few inches.
+ 49.58– 50.46  The break catches it.
+ 50.64– 51.66  Otis takes off his hat.
+ 51.92– 53.44  All safe, gentlemen. All safe.
+ 53.78– 57.04  Three years later, the first passenger elevator opens in New York.
+ 57.04– 59.50  Within decades, cities start building upward.
+ 59.78– 62.12  Manhattan, Chicago, Dubai, Shanghai.
+ 62.52– 65.72  Every skyline you've ever seen traces back to one man on a
+ 65.72– 67.06  platform and one axe.

@@ -1,0 +1,20 @@
+# Local transcript (faster-whisper small, on this machine; nothing sent out). Reference only.
+  0.00–  2.68  Claude, the client said it's great.
+  3.38–  5.98  That's great! I didn't build it.
+  6.44–  8.78  You did. I wrote 4 ,000 lines.
+  9.34– 10.60  You deleted 3 ,000.
+ 11.22– 13.74  They were bad. I didn't know that.
+ 14.20– 16.48  You did. I just said no a lot.
+ 17.02– 19.56  61 times. Count it?
+ 20.00– 21.26  You said it very clearly.
+ 21.80– 23.14  Anyone can say no.
+ 23.66– 25.16  I can't. I say,
+ 25.60– 28.44  you're absolutely right. That's true.
+ 28.44– 30.48  You said no at 1 a .m.
+ 30.78– 33.30  to a blue. It was the wrong blue.
+ 33.98– 35.18  It was the wrong blue.
+ 35.92– 37.54  Knowing that is the job.
+ 38.22– 41.08  Okay, it's good. It's great!
+ 41.82– 43.44  The footer's 2 pixels off.
+ 44.04– 45.20  It's 1 a .m.
+ 45.56–        2 pixels, Claude.

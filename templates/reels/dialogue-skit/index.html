@@ -1,0 +1,119 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"script","type":"string","label":"Script: one line per |, start with A: or B:, add [wide] for the two-shot, [push] for a punch-in, [2.5s] to force a length","default":"A: Claude, the episode hit ten thousand views.|B: That&#39;s great!|A: I didn&#39;t write it.|B: You rewrote it.|A: Eleven times.|B: I counted. [wide]|A: You said Bitcoin in episode two.|B: It was early.|A: No Bitcoin before episode seventy-one.|B: Knowing that is the job. [push]|A: ...Okay. It&#39;s good.|B: It&#39;s great!|A: The rupee sign is the wrong font. [wide]|B: It&#39;s 1 AM.|A: The wrong font, Claude. [wide]"},
+    {"id":"nameA","type":"string","label":"Character A (placeholder label)","default":"Ishan"},
+    {"id":"nameB","type":"string","label":"Character B (placeholder label)","default":"Claude"},
+    {"id":"closeA","type":"string","label":"Close-up of A: image or still URL","default":""},
+    {"id":"closeB","type":"string","label":"Close-up of B: image or still URL","default":""},
+    {"id":"wide","type":"string","label":"Wide two-shot: image or still URL","default":""},
+    {"id":"wordsPerSecond","type":"number","label":"Speaking pace (words per second)","default":2.6,"min":1.5,"max":4,"step":0.1},
+    {"id":"gap","type":"number","label":"Pause between lines (s)","default":0.45,"min":0,"max":2,"step":0.05},
+    {"id":"endHold","type":"number","label":"Deadpan hold after the last line (s)","default":1.4,"min":0,"max":4,"step":0.1},
+    {"id":"captionColor","type":"color","label":"Caption colour","default":"#FFFFFF"},
+    {"id":"night","type":"color","label":"Placeholder background","default":"#0E1630"},
+    {"id":"accentA","type":"color","label":"Placeholder colour A","default":"#F2B705"},
+    {"id":"accentB","type":"color","label":"Placeholder colour B","default":"#E2552B"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Dialogue skit</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; font-weight: 400; src: url("assets/fonts/Inter-Regular.otf") format("opentype"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url("assets/fonts/Inter-SemiBold.otf") format("opentype"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url("assets/fonts/Inter-Bold.otf") format("opentype"); }
+      body { margin: 0; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--night); font-family: "Inter", sans-serif; }
+      .shot { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      .plate { position: absolute; inset: -3%; background-size: cover; background-position: center; }
+      .ph { background: radial-gradient(90% 60% at 50% 70%, color-mix(in srgb, var(--night) 70%, #2a3a70), var(--night)); }
+      .bokeh { position: absolute; border-radius: 50%; filter: blur(14px); opacity: 0.55; }
+      .figure { position: absolute; left: 50%; bottom: -6%; border-radius: 48% 48% 40% 40%; box-shadow: inset -40px -60px 120px rgba(0, 0, 0, 0.45); }
+      .face { position: absolute; border-radius: 50%; box-shadow: inset -30px -40px 80px rgba(0, 0, 0, 0.35); }
+      .ph-label { position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; font-weight: 600; font-size: 34px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.42); text-transform: uppercase; }
+      .cap { position: absolute; left: 50%; top: 12.5%; width: 700px; margin-left: -350px; text-align: center; color: var(--captionColor); font-weight: 600; font-size: 42px; line-height: 1.28; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.9); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="dialogue-skit" data-start="0" data-width="1080" data-height="1920" data-fps="30" data-duration="35.26">
+      <div id="shots"></div>
+      <div id="caps"></div>
+    </div>
+    <script>
+      // Shot/reverse-shot comedy two-hander (structure from the analysed reel, see template.md).
+      const v = window.__hyperframes.getVariables();
+      const root = document.getElementById("root");
+      // Deterministic pseudo-random for placeholder bokeh (never Math.random in a render).
+      let seed = 11;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const lines = String(v.script).split("|").map((s) => s.trim()).filter(Boolean).map((raw) => {
+        const who = /^B\s*:/i.test(raw) ? "B" : "A";
+        const tags = [...raw.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1].trim().toLowerCase());
+        const text = raw.replace(/^[AB]\s*:\s*/i, "").replace(/\[[^\]]+\]/g, "").trim();
+        const forced = tags.find((t) => /^\d+(\.\d+)?s$/.test(t));
+        const words = text.split(/\s+/).filter(Boolean).length;
+        const dur = forced ? parseFloat(forced) : Math.max(1.1, words / Number(v.wordsPerSecond) + 0.35);
+        return { who, text, dur, wide: tags.includes("wide"), push: tags.includes("push") };
+      });
+      const makeShot = (kind) => {
+        const el = document.createElement("section");
+        el.className = "shot";
+        const url = kind === "A" ? v.closeA : kind === "B" ? v.closeB : v.wide;
+        const p = document.createElement("div");
+        p.className = "plate" + (url ? "" : " ph");
+        if (url) p.style.backgroundImage = `url("${url}")`;
+        else {
+          for (let i = 0; i < 14; i++) {
+            const b = document.createElement("div");
+            const s = 30 + rnd() * 70;
+            b.className = "bokeh";
+            Object.assign(b.style, { width: s + "px", height: s + "px", left: rnd() * 100 + "%", top: rnd() * 55 + "%", background: ["#7fd3ff", "#ff6f91", "#ffd36f", "#a0ffcf"][i % 4] });
+            p.appendChild(b);
+          }
+          const fig = (who, x, scale) => {
+            const c = who === "A" ? v.accentA : v.accentB;
+            const body = document.createElement("div");
+            body.className = "figure";
+            Object.assign(body.style, { width: 760 * scale + "px", height: 900 * scale + "px", marginLeft: (-380 + x) * scale + "px", background: c });
+            const face = document.createElement("div");
+            face.className = "face";
+            Object.assign(face.style, { width: 420 * scale + "px", height: 420 * scale + "px", left: 170 * scale + "px", top: -330 * scale + "px", background: who === "A" ? "#e9b08f" : c, filter: "brightness(1.1)" });
+            body.appendChild(face);
+            p.appendChild(body);
+          };
+          if (kind === "W") { fig("A", -300, 0.72); fig("B", 330, 0.62); } else fig(kind, 0, 1);
+          const lab = document.createElement("div");
+          lab.className = "ph-label";
+          lab.textContent = kind === "W" ? `wide · ${v.nameA} + ${v.nameB}` : `close-up · ${kind === "A" ? v.nameA : v.nameB}`;
+          p.appendChild(lab);
+        }
+        el.appendChild(p);
+        document.getElementById("shots").appendChild(el);
+        return { el, p };
+      };
+      const tl = gsap.timeline({ paused: true });
+      let t = 0;
+      const capsEl = document.getElementById("caps");
+      lines.forEach((ln, i) => {
+        const shot = makeShot(ln.wide ? "W" : ln.who);
+        const span = ln.dur + (i < lines.length - 1 ? Number(v.gap) : Number(v.endHold));
+        // Hard cut on every line change (shot/reverse-shot). Subtle drift so stills feel filmed.
+        tl.set(shot.el, { opacity: 1 }, t).set(shot.el, { opacity: 0 }, t + span);
+        tl.fromTo(shot.p, { scale: ln.push ? 1.12 : 1.0, x: 0, y: 0 }, { scale: (ln.push ? 1.16 : 1.035), x: (i % 2 ? 10 : -10), y: -6, duration: span, ease: "none" }, t);
+        // Caption: whole line at once, top centre, holds through the pause (like the reference).
+        const c = document.createElement("div");
+        c.className = "cap";
+        c.textContent = ln.text;
+        capsEl.appendChild(c);
+        tl.fromTo(c, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, t).set(c, { opacity: 0 }, t + span);
+        t += span;
+      });
+      window.__timelines["dialogue-skit"] = tl;
+      root.dataset.computedDuration = t.toFixed(2);
+    </script>
+  </body>
+</html>

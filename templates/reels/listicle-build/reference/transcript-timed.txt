@@ -1,0 +1,8 @@
+# Local transcript (faster-whisper small, on this machine; nothing sent out). Reference only.
+  0.00–  3.72  Minimalism, maximalism, surreal design,
+  4.42–  7.96  Swiss design, Y2K, editorial,
+  8.70– 10.88  pixel art, clay style,
+ 11.48– 15.00  glass morphism, cyberpunk, pop art,
+ 15.54– 18.98  retro, collage art, vector art,
+ 19.64– 23.76  futuristic, handwritten, bohemian, graffiti,
+ 24.46–        aurora, Victorian style,
