@@ -51,7 +51,7 @@ See `docs/ROADMAP.md` for the plan.
 
 1. **No finished production yet.** The Unravel mission is a plan and a browser animatic. The 4 templates render placeholder previews. Nothing has been delivered end to end through IV-AI.
 2. **The web app plans but cannot do.** Its agents are prompts inside one Claude call with no files, render or repo access. Execution only happens in Claude Code.
-3. **The plugin zip and MCP server from 13 Oct are missing from the repo.** If Ishan still has the zip, drop it into the repo (or a chat) and it gets merged into `plugins/` and `mcp/`.
+3. **The plugin zip and MCP server from 13 Oct are missing from the repo.** If Ishan still has the zip, drop it into the repo (or a chat) and it gets merged into `plugins/` and `mcp/`. Its contents, for a rebuild: plugin `iv-ai-plugin` with 6 agents (Librarian, Scout, Vetter, Composer, Orchestrator, Benchmarker), 6 commands (`/iv-ai:mission`, `compose`, `vet`, `scout`, `bench`, `file`), skill `iv-ai-library`, a zero-dependency stdio MCP server with 8 tools (`search_library`, `get_entry`, `list_buckets`, `compose_stack`, `list_packs`, `get_pack`, `vet_folder`, `reload_library`), `data/library.json` and `packs/*.md`. It passed `claude plugin validate`. Before selling it, strip private notes from the library or ship a pack-only export.
 4. **Two copies of the library must stay in sync.** Done by hand today; the scheduled read should do it automatically.
 5. **Open facts for Unravel:** jar size, price, ingredient list, certification, Instagram handle, product footage S1 to S7.
 6. **Library gaps the Unravel mission found:** no cosmetics claims skill, no music licensing source, no packshot guide for phone shoots, no Bengali voice or captions.
