@@ -18,6 +18,7 @@
 | confidence | high |
 | health | checkedAt: 2026-10-13; lastCommit: 2026-10-12; license: CC0-1.0; stars: 1 |
 | overlap | — |
+| origin | ishan |
 | addedBy | — |
 | addedAt | 2026-10-12 |
 | updatedAt | 2026-10-13 |

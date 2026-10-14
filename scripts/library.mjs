@@ -17,8 +17,8 @@ const LIB = path.join(root, "library", "library.json");
 const KINDS = ["skill", "plugin", "repo", "workflow", "agent", "mcp", "connector", "library", "prompt", "guide", "cheatcode", "learning", "template"];
 const KL = { skill: "Skill", plugin: "Plugin", repo: "Repo", workflow: "Workflow", agent: "Agent", mcp: "MCP", connector: "Connector", library: "Library", prompt: "Prompt", guide: "Guide", cheatcode: "Cheat code", learning: "Learning", template: "Template" };
 // Field order for entry files and new entries. Every entry carries every field.
-const FIELDS = ["id", "title", "url", "kind", "bucket", "status", "summary", "useWhen", "howToUse", "install", "compare", "tags", "priority", "kit", "repoPaths", "basis", "confidence", "health", "overlap", "content", "addedBy", "addedAt", "updatedAt", "prevStatus", "archivedAt", "archivedReason", "storedFiles"];
-const DEFAULTS = { url: "", summary: "", useWhen: "", howToUse: "", install: "", compare: "", tags: [], priority: 0, kit: null, repoPaths: [], basis: "pasted", confidence: "high", health: null, overlap: null, content: "", addedBy: null, prevStatus: null, archivedAt: null, archivedReason: null, storedFiles: [] };
+const FIELDS = ["id", "title", "url", "kind", "bucket", "status", "summary", "useWhen", "howToUse", "install", "compare", "tags", "priority", "kit", "repoPaths", "basis", "confidence", "health", "overlap", "content", "origin", "addedBy", "addedAt", "updatedAt", "prevStatus", "archivedAt", "archivedReason", "storedFiles"];
+const DEFAULTS = { url: "", summary: "", useWhen: "", howToUse: "", install: "", compare: "", tags: [], priority: 0, kit: null, repoPaths: [], basis: "pasted", confidence: "high", health: null, overlap: null, content: "", origin: "ishan", addedBy: null, prevStatus: null, archivedAt: null, archivedReason: null, storedFiles: [] };
 
 const load = () => JSON.parse(fs.readFileSync(LIB, "utf8"));
 const save = (lib) => fs.writeFileSync(LIB, JSON.stringify(lib, null, 2) + "\n");

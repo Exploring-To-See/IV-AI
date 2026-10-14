@@ -393,6 +393,8 @@ input,textarea{caret-color:var(--accent)}
               <option value="active">In use</option>
               <option value="decide">Needs a decision</option>
               <option value="queued">Awaiting read</option>
+              <option value="learn">Waiting to learn</option>
+              <option value="scout">Found by the Scout</option>
               <option value="archived">Archived</option>
               <option value="all">Everything</option>
             </select></div>
@@ -616,6 +618,8 @@ function filtered(){
     if(S.filter==='queued'&&i.status!=='queued')return false;
     if(S.filter==='archived'&&i.status!=='archived')return false;
     if(S.filter==='decide'&&!needsDecision(i))return false;
+    if(S.filter==='learn'&&!(i.learn&&['waiting','needs-sound'].includes(i.learn.state)))return false;
+    if(S.filter==='scout'&&(i.origin!=='scout'||i.status==='archived'))return false;
     if(S.bucket!=='all'&&i.bucket!==S.bucket)return false;
     if(q&&![i.title,i.summary,i.useWhen,i.url,arr(i.tags).join(' '),i.kind].join(' ').toLowerCase().includes(q))return false;
     return true;
@@ -659,6 +663,7 @@ function row(i){
   else if(ls==='needs-sound')pills+='<span class="pill flag">Needs a recording</span>';
   else if(ls==='blocked')pills+='<span class="pill bad">Blocked</span>';
   else if(i.basis==='unreadable')pills+='<span class="pill bad">Couldn\'t read link</span>';
+  if(i.origin==='scout')pills+='<span class="pill info">Found by Scout</span>';
   if(needsDecision(i))pills+='<span class="pill flag">Overlap</span>';
   if(i.confidence==='low'&&i.status!=='archived'&&i.basis!=='unreadable')pills+='<span class="pill bad">Low confidence</span>';
   if(i.addedAt&&Date.now()-i.addedAt<86400000)pills+='<span class="pill new">New</span>';

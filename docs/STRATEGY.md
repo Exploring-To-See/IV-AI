@@ -38,6 +38,15 @@ Then (13 Oct): move it to Claude Code as a repo, like his other projects, so Cla
 - One home: this repo plus Claude Code in the Master Repo project. Chats and the web app read from it; nothing important lives only in a chat.
 - IV-AI must help produce Ishan's real work (see `productions/README.md`), and its quality is judged by the quality of what it ships and of IV-AI itself.
 
+## 15 Oct: IV-AI's first job is IV-AI
+
+Ishan, in his words: "The first job this IV-AI succeeds at is the successful implementation of IV-AI itself. If it can achieve the capabilities of helping normal people connect to a powerful mediator tool that excels with all the necessary AI agentic team to execute the task. This AI agentic team is built by a collection of skills, MCPs, agents, setups, playbooks, past work and a self-improving AI agentic team that continues to search, research, add and improve its skills based on improvements happening in the AI tech world."
+
+What follows from it:
+- **IV-AI is the mediator.** A person brings a task; IV-AI assembles the team (skills, MCP servers, agents, setups, playbooks, past work) and runs it.
+- **It improves itself on a schedule,** at times when Ishan's Claude allowance would otherwise go unused (nightly, `ops/self-improve.md`): sync, scout the AI world, check its sources for updates, learn from past productions, fix one weakness, report.
+- **Every source is tracked by category and origin:** buckets for what it is, `origin` for who brought it (Ishan, the Scout, or IV-AI itself).
+
 ## Sources used in the deck
 
 - BCC Research, AI agents market $8.0B (2025) to $48.3B (2030), 43.3% CAGR: https://www.bccresearch.com/pressroom/ait/ai-agents-market-to-grow-433-annually

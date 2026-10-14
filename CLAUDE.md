@@ -29,7 +29,7 @@ IV-AI is Ishan's Master Repo: every skill, agent, command, workflow, template an
 - `docs/` — `STATUS.md` (one home, timeline, gaps), `STRATEGY.md` (vision and product decisions), `ROADMAP.md` (plan and quality bar)
 - `productions/README.md` — Ishan's live work, where it lives, last stage, next deliverable
 - `apps/web/` — the IV-AI web app source and its database layout · `data/webapp/` — mission and pack exports
-- `ops/` — scheduled tasks (`scheduled-read.md`)
+- `ops/` — scheduled tasks: `scheduled-read.md` (4-hourly library read), `mission-runner.md`, `link-learner.md`, `self-improve.md` (nightly self-improvement; log in `docs/IMPROVEMENTS.md`)
 
 ## Keep it one home
 - Anything durable made in a chat or the web app (a doc, a decision, a mission, a pack) is copied into this repo and committed. Chats are for talking; the repo is the record.

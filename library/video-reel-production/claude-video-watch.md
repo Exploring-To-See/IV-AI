@@ -18,6 +18,7 @@
 | confidence | high |
 | health | checkedAt: 2026-10-13; lastCommit: 2026-09-25; license: MIT; stars: 18400 |
 | overlap | — |
+| origin | ishan |
 | addedBy | — |
 | addedAt | 2026-10-12 |
 | updatedAt | 2026-10-13 |

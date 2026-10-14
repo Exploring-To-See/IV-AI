@@ -36,6 +36,9 @@ Repo is the source of truth; database merged; web app source, mission, packs, sc
 2. **Productions in the web app.** A Productions view that reads `productions/README.md` data: each production with its last stage, next deliverable and a "Start mission" button.
 3. **First real delivery.** Run one production end to end through the runner and fix whatever breaks. **Chosen 14 Oct: the Unravel reel**, now at Gate 7. Candidates: the Unravel reel (needs facts and footage), BitSense Ep 2 (all inputs exist), the HouseView proposal pack, or a Kendu tee-campaign reel from a template.
 
+### Self-improvement loop (from 15 Oct)
+- Nightly **IV-AI self-improvement** run (`ops/self-improve.md`, log in `docs/IMPROVEMENTS.md`): library sync, Scout (at most 8 new sources a night, `origin: scout`), pinned-source update checks prepared on `improve/<date>` branches, lessons from production repos, and one improvement from the Next passes list. Ishan's only touch point: "merge improvements" when a branch is waiting.
+
 ### Phase 2: make it excellent
 4. Rebuild the web app with its own `design-kit` (audit first, then fix), add a template gallery with real previews, and show every agent's output with the skills it used.
 5. Automate two-way sync in the scheduled read (database ⇄ `library/library.json`, newer copy wins, then commit and push).

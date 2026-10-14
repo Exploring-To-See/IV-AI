@@ -18,6 +18,7 @@
 | confidence | high |
 | health | checkedAt: 2026-10-13; lastCommit: 2026-10-12; license: Remotion License; stars: 4500 |
 | overlap | — |
+| origin | ishan |
 | addedBy | — |
 | addedAt | 2026-10-12 |
 | updatedAt | 2026-10-13 |

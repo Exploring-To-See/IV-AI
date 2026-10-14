@@ -18,6 +18,7 @@
 | confidence | high |
 | health | checkedAt: 2026-10-13; lastCommit: 2026-10-09; license: Apache-2.0 (document skills source-available); stars: 180300 |
 | overlap | — |
+| origin | ishan |
 | addedBy | — |
 | addedAt | 2026-10-12 |
 | updatedAt | 2026-10-13 |

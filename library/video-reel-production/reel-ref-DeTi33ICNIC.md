@@ -18,6 +18,7 @@
 | confidence | low |
 | health | — |
 | overlap | — |
+| origin | ishan |
 | addedBy | — |
 | addedAt | 2026-10-12 |
 | updatedAt | 2026-10-13 |
