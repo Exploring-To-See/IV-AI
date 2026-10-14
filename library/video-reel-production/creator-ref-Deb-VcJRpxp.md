@@ -1,4 +1,4 @@
-# Creator to study: video effects and edits breakdowns (Deb-VcJRpxp)
+# Creator to study: @willrvail (Will Vail), effects and edits breakdowns
 
 | Field | Value |
 |---|---|
@@ -31,3 +31,7 @@
 ## How to use
 
 Upload the reels (saved copies or screen recordings) into a Claude Code chat with the IV-AI repo, then run /iv-ai:study with the handle and links.
+
+## Captured text
+
+> Ishan's note: study @willrvail's whole page (instagram.com/willrvail). He breaks down how creators make striking effects and edits; learn each method and how to rebuild it in our stack. His breakdowns are voice-led, so the narration needs screen recordings with sound.

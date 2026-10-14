@@ -26,7 +26,7 @@ Setup in a cloud session (once): `env no_proxy=localhost,127.0.0.1 NO_PROXY=loca
 Pace channel downloads one at a time, 20 to 40 s apart, at most 40 per run. A 429, a bot check or a login wall: stop and report. Never use cookies or a login without Ishan's yes.
 
 ## 3. Refused sites: Ishan's browser or his uploads
-File the link in the library straight away (Ishan's instruction as captured text). Then use the first route the session has:
+File the link in the library straight away (Ishan's instruction as captured text) and, in the web app database, set `learn: {state: "waiting", at, route: "browser"}` so the nightly **IV-AI link learner** picks it up (`ops/link-learner.md`). If Ishan wants it sooner, use the first route the session has:
 - **A browser on Ishan's side** (the desktop app's built-in browser, or Claude in Chrome; read that browser's skill first). Browse like a viewer: open the profile, scroll the grid to list every post into `index.tsv`, open each one, read the caption, and step through the video taking screenshots (every 0.5 s for the first 12 s, then every 1 s) for the breakdown. Never log in on his behalf, never export cookies, never download the files.
 - **Uploads:** ask Ishan in one short message for saved copies or screen recordings (Instagram: Share, then Download, when the creator allows it). For a profile, ask for the 10 to 20 posts he rates most.
 - Either way, ask whether the creator also has a YouTube channel: that can be fetched in full.

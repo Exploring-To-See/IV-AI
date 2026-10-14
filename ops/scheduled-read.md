@@ -17,3 +17,7 @@ It does not sync with this repo. Until it does (roadmap Phase 2, item 5), run th
 
 ## Its prompt
 The full prompt is stored on the scheduled task; list it with the scheduling tools (`list_triggers`) and edit it with `update_trigger`. Keep this file in step when it changes.
+
+
+## 14 Oct update
+YouTube links are now read with yt-dlp (metadata, chapters and auto-subtitles; no video download). Instagram, X and any site WebFetch refuses are never fetched by another route: the read marks them `unreadable` with `learn: {state: "waiting"}` so the nightly IV-AI link learner (`ops/link-learner.md`) can look at them in Ishan's Chrome.
