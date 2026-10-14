@@ -1,9 +1,45 @@
 {
   "client": "Unravel Beauty Secrets",
   "cost": {
-    "estimate": "Plan and preview: 0 credits. Optional voice test: about 4 HeyGen credits. Full voiceover: priced after the test. No avatar or Seedance calls planned.",
-    "ledger": [],
-    "spentCredits": 0,
+    "estimate": "65 HeyGen credits used (product angles, clips A, B and C, voiceover); balance 265 after 12 Oct. Gate 8 needs no paid calls: the label fix and the master render are done locally.",
+    "ledger": [
+      {
+        "at": "12 Oct",
+        "credits": 9,
+        "what": "Product turntable, reference to video"
+      },
+      {
+        "at": "12 Oct",
+        "credits": 5,
+        "what": "Camera orbit, take 2"
+      },
+      {
+        "at": "12 Oct",
+        "credits": 5,
+        "what": "Clip A: oranges collide"
+      },
+      {
+        "at": "12 Oct",
+        "credits": 9,
+        "what": "Clip C: fingertip in cream"
+      },
+      {
+        "at": "12 Oct",
+        "credits": 18,
+        "what": "Clip B take 1 (rejected)"
+      },
+      {
+        "at": "12 Oct",
+        "credits": 18,
+        "what": "Clip B take 2 (kept)"
+      },
+      {
+        "at": "12 Oct",
+        "credits": 1,
+        "what": "Voiceover V2-A, Naina - Voice"
+      }
+    ],
+    "spentCredits": 65,
     "spentRupees": 0
   },
   "createdAt": 1791910000000,
@@ -21,7 +57,7 @@
     "Cost estimate",
     "Skill scorecard"
   ],
-  "demo": true,
+  "demo": false,
   "featured": true,
   "gaps": [
     "No skincare or cosmetics claims skill: claims were checked by hand against general advertising rules.",
@@ -32,29 +68,49 @@
   ],
   "gates": [
     {
+      "id": "g0",
+      "state": "approved",
+      "title": "Gate 0: setup and intake"
+    },
+    {
       "id": "g1",
       "state": "approved",
-      "title": "Approve brief, hook A and script"
+      "title": "Gate 1: skills shortlist"
     },
     {
       "id": "g2",
       "state": "approved",
-      "title": "Brand sends product footage (S1 to S7)"
+      "title": "Gate 2: research and design language"
     },
     {
       "id": "g3",
-      "state": "approved",
-      "title": "Approve free preview on phone"
+      "state": "review",
+      "title": "Gate 3: design picks (type A, end card E2, Warm Luxe grade, music A are in use as recommended; you have not picked)"
     },
     {
       "id": "g4",
       "state": "approved",
-      "title": "Approve any paid call (voice test, about 4 credits)"
+      "title": "Gate 4: story and script v2, The Orange Hour"
     },
     {
       "id": "g5",
       "state": "approved",
-      "title": "Approve final render"
+      "title": "Gate 5: test shot (clip A)"
+    },
+    {
+      "id": "g6",
+      "state": "approved",
+      "title": "Gate 6: AI video plates (clips A, B, C) and voiceover"
+    },
+    {
+      "id": "g7",
+      "state": "review",
+      "title": "Gate 7: rough cut v2 and QA report"
+    },
+    {
+      "id": "g8",
+      "state": "todo",
+      "title": "Gate 8: 1080×1920 master, captions, cover, caption and hashtags"
     }
   ],
   "picks": [
@@ -265,6 +321,101 @@
       }
     ]
   },
+  "production": {
+    "branch": "unravel-reel-01",
+    "repo": "Exploring-To-See/Unravel",
+    "rules": "CLAUDE.md and UNRAVEL_BRIEF.md in the repo",
+    "stage": "Gate 7: rough cut v2 and QA report ready for your review"
+  },
+  "run": {
+    "answers": {},
+    "commit": "27f44a2",
+    "finishedAt": 1791969607215,
+    "note": "Rough cut v2 fixes the cheek smear and hits -14.3 LUFS. One QA check still fails: the AI-drawn label in the lid-off shot (3.6 to 5.2 s). Answer the four questions, then press Continue.",
+    "outputs": [
+      {
+        "label": "Rough cut v2 (540×960, 15.1 s)",
+        "path": "exports/roughcut-v2-540.mp4",
+        "url": "https://github.com/Exploring-To-See/Unravel/blob/unravel-reel-01/exports/roughcut-v2-540.mp4"
+      },
+      {
+        "label": "Gate 7 QA report and your decisions",
+        "path": "production/qa/gate7/README.md",
+        "url": "https://github.com/Exploring-To-See/Unravel/blob/unravel-reel-01/production/qa/gate7/README.md"
+      },
+      {
+        "label": "Rough cut v2 frame sheet",
+        "path": "production/qa/gate7/roughcut-v2-sheet.jpg",
+        "url": "https://github.com/Exploring-To-See/Unravel/blob/unravel-reel-01/production/qa/gate7/roughcut-v2-sheet.jpg"
+      },
+      {
+        "label": "Smear fix, before and after (7.4 s)",
+        "path": "production/qa/gate7/fix1-smear-7.4s.jpg",
+        "url": "https://github.com/Exploring-To-See/Unravel/blob/unravel-reel-01/production/qa/gate7/fix1-smear-7.4s.jpg"
+      },
+      {
+        "label": "v1 issues: label, smear, end card",
+        "path": "production/qa/gate7/v1-issues-label-smear-endcard.jpg",
+        "url": "https://github.com/Exploring-To-See/Unravel/blob/unravel-reel-01/production/qa/gate7/v1-issues-label-smear-endcard.jpg"
+      },
+      {
+        "label": "Decision log",
+        "path": "production/decisions.md",
+        "url": "https://github.com/Exploring-To-See/Unravel/blob/unravel-reel-01/production/decisions.md"
+      },
+      {
+        "label": "Credit ledger",
+        "path": "production/ledger.md",
+        "url": "https://github.com/Exploring-To-See/Unravel/blob/unravel-reel-01/production/ledger.md"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "options": [
+          "Approve v2",
+          "Approve v2, but go back to v1 jar framing",
+          "Changes needed (write them in the note)"
+        ],
+        "recommended": 0,
+        "text": "Rough cut v2: use it as the cut for the final?"
+      },
+      {
+        "id": "q2",
+        "options": [
+          "Track the real label onto the jar (free)",
+          "Reframe tighter so the label leaves the frame",
+          "Replace with a real-jar composite, no hands"
+        ],
+        "recommended": 0,
+        "text": "AI-drawn label in the lid-off shot (3.6 to 5.2 s)"
+      },
+      {
+        "id": "q3",
+        "options": [
+          "Keep them all",
+          "Pick others (write them in the note)"
+        ],
+        "recommended": 0,
+        "text": "Gate 3 picks in the cut: type pairing A, end card E2, Warm Luxe grade, music A"
+      },
+      {
+        "id": "q4",
+        "options": [
+          "Add both",
+          "Full logo only",
+          "Anti-ageing only",
+          "Keep as is"
+        ],
+        "recommended": 0,
+        "text": "End card: add the approved \"Anti-ageing\" and the full logo with the gold ring and tree?"
+      }
+    ],
+    "request": null,
+    "requestedAt": null,
+    "startedAt": null,
+    "state": "waiting"
+  },
   "scoreNote": "Desk scores from the library data (fit for this task, maturity, risk; 1 to 5). Measured scores come when the Benchmarker runs the same brief through each engine.",
   "scorecard": [
     {
@@ -406,8 +557,8 @@
       "title": "Final render and QA"
     }
   ],
-  "status": "complete",
-  "summary": "A text-led, product-first 9:16 reel: a sleep-time hook, a macro texture reveal, two ingredient callouts with safe claim wording, a 3-step night ritual and a link-in-bio close. Built in HyperFrames with GSAP, from real product footage. Plan cost so far: 0 credits, Rs 0.",
-  "task": "Make a 30 second Instagram reel for Unravel Beauty Secrets' Vitamin C with Hyaluronic Acid Night Cream. Plan only: no paid generation until approved.",
-  "title": "Unravel Vitamin C night cream reel (30 s)"
+  "status": "waiting",
+  "summary": "\"The Orange Hour\": a 15 s night-ritual reel in one saffron colour world, with Naina's voiceover, three HeyGen clips, the real product.png jar wherever the label is readable, and a HyperFrames end card. Rough cut v2 is ready for Gate 7. 65 HeyGen credits used, none since 12 Oct. The 30 s plan under Plan and outputs was the first plan; the production follows the 15 s brief in the repo.",
+  "task": "Make Unravel Beauty Secrets' 15 s Instagram reel for the Brighten & Renew Vitamin C night cream, gate by gate, in the Unravel repo. No paid generation or final render without Ishan's approval.",
+  "title": "Unravel night cream reel (15 s)"
 }

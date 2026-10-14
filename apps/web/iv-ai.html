@@ -275,6 +275,17 @@ textarea{resize:vertical;line-height:1.45}
 .gates{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .gates li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding-block:8px;padding-inline:12px;font-size:.9rem}
 .gates li span{min-width:0;overflow-wrap:anywhere}
+.runp{display:grid;gap:10px;background:var(--raised);border:1px solid var(--line);border-radius:10px;padding-block:12px;padding-inline:14px;min-width:0}
+.runp .rh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+.runp .rh b{font-weight:600}
+.runp p{margin:0}
+.runp .outs{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.88rem}
+.runp .outs a{overflow-wrap:anywhere}
+.runp .q{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.runp .q p{font-weight:600;font-size:.9rem}
+.runp .q .chips .btn{white-space:normal;text-align:left}
+.runp .acts input{flex:1 1 220px;width:auto}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--raised)}
 .tbl table{border-collapse:collapse;width:100%;min-width:560px;font-size:.86rem}
 .tbl th,.tbl td{text-align:left;padding-block:7px;padding-inline:10px;border-top:1px solid var(--line);vertical-align:top}
@@ -942,7 +953,9 @@ const AGENTS=[
 const AGIDS=AGENTS.map(a=>a.id);
 const AGN=id=>(AGENTS.find(a=>a.id===id)||{name:'Team'}).name;
 const agChip=id=>'<span class="ag ag-'+esc(AGIDS.includes(id)?id:'librarian')+'">'+esc(AGN(id))+'</span>';
-const STATES={done:['good','Done'],'awaiting-approval':['flag','Awaiting approval'],approved:['good','Approved'],changes:['bad','Changes asked'],todo:['mute','To do'],planned:['info','Planned'],'in-progress':['info','In progress'],complete:['good','Complete']};
+const STATES={done:['good','Done'],'awaiting-approval':['flag','Awaiting approval'],approved:['good','Approved'],changes:['bad','Changes asked'],todo:['mute','To do'],planned:['info','Planned'],'in-progress':['info','In progress'],complete:['good','Complete'],
+  'in-production':['info','In production'],'plan-approved':['good','Plan approved'],waiting:['flag','Waiting for you'],review:['flag','Ready for your review'],
+  requested:['info','Run requested'],running:['info','Running in Claude Code'],blocked:['bad','Blocked'],failed:['bad','Run failed']};
 const pillFor=s=>{const p=STATES[s]||['mute',s||'To do'];return '<span class="pill '+p[0]+'">'+esc(p[1])+'</span>'};
 const mission=id=>S.missions.find(m=>m.id===id);
 const TIERS={starter:'Starter',pro:'Pro',team:'Team',service:'Done for you'};
@@ -979,7 +992,7 @@ function renderMissions(){
   if(!S.ready&&db){el.innerHTML=h+'<div class="empty"><p>Loading missions…</p></div>';return}
   if(!S.missions.length){el.innerHTML=h+'<div class="empty"><h3>No missions yet</h3><p>Describe a job above. The Orchestrator returns a full plan with stages, gates, a cost estimate and a scorecard, and saves it here.</p></div>';return}
   const f=S.missions.find(m=>m.featured);
-  if(f){const g=gateStats(f);h+='<article class="feat"><span class="lbl">Live demo</span><h3>'+esc(f.title)+'</h3><p>'+esc(f.summary||'')+'</p><div class="acts">'+pillFor(f.status)+'<span class="note">'+g.ok+' of '+g.n+' gates approved · '+arr(f.picks).length+' library picks · '+arr(f.stages).length+' stages</span><button class="btn sm primary" data-mopen="'+esc(f.id)+'">Open mission</button></div></article>'}
+  if(f){const g=gateStats(f);h+='<article class="feat"><span class="lbl">'+(f.production?'In production':'Live demo')+'</span><h3>'+esc(f.title)+'</h3><p>'+esc(f.summary||'')+'</p><div class="acts">'+pillFor(f.status)+'<span class="note">'+g.ok+' of '+g.n+' gates approved · '+arr(f.picks).length+' library picks · '+arr(f.stages).length+' stages</span><button class="btn sm primary" data-mopen="'+esc(f.id)+'">Open mission</button></div></article>'}
   const rest=S.missions.filter(m=>m!==f);
   if(rest.length){h+='<h3 class="sect">All missions</h3>';rest.forEach(m=>{const g=gateStats(m);h+='<button class="mrow" data-mopen="'+esc(m.id)+'"><span class="t">'+esc(m.title)+'</span><span class="meta">'+agChip(m.planner||'orchestrator')+pillFor(m.status)+'<span>'+g.ok+' of '+g.n+' gates</span><span>'+arr(m.stages).length+' stages</span>'+(m.createdAt?'<span>'+esc(ago(m.createdAt))+'</span>':'')+'</span></button>'})}
   el.innerHTML=h;
@@ -995,6 +1008,7 @@ function missionDetail(m){
   h+='</header><div class="meter"><div><b>'+g.ok+' / '+g.n+'</b><span>gates approved</span></div><div><b>'+st.filter(s=>s.state==='done'||s.state==='approved').length+' / '+st.length+'</b><span>stages written</span></div><div><b>'+arr(m.picks).length+'</b><span>library picks</span></div><div><b>'+Number(cost.spentCredits||0).toLocaleString()+'</b><span>credits spent</span></div></div>';
   const next=arr(m.gates).find(x=>x.state!=='approved');
   if(next)h+='<div class="nextgate"><span><span class="lbl">Next decision</span> '+esc(next.title)+'</span><button class="btn sm" data-mtab="gates">Review gates</button></div>';
+  h+=runPanel(m);
   h+='<div class="mtabs" role="tablist">'+tabs.map(([id,l])=>'<button role="tab" data-mtab="'+id+'" aria-selected="'+(S.mtab===id)+'">'+esc(l)+'</button>').join('')+'</div>';
   if(S.mtab==='preview')h+=previewTab(m);
   if(S.mtab==='plan'){
@@ -1014,15 +1028,77 @@ function missionDetail(m){
   h+='<div class="acts mfoot"><button class="btn sm primary" data-mcopy="'+esc(m.id)+'">Copy mission brief</button><button class="btn sm" data-mdl="'+esc(m.id)+'">Download .md</button>'+(w?'<button class="btn sm danger" data-mdel="'+esc(m.id)+'">'+(S.confirm==='mdel:'+m.id?'Confirm delete':'Delete mission')+'</button>':'')+'</div>';
   return h+'</div>';
 }
+/* production runs: the Run button hands a mission to the IV-AI mission runner (a Claude Code scheduled task) */
+function ghUrl(repo,branch,path){
+  if(!/^[\w.-]+\/[\w.-]+$/.test(String(repo||'')))return '';
+  const b=String(branch||'main').split('/').map(encodeURIComponent).join('/');
+  return 'https://github.com/'+repo+(path?'/blob/'+b+'/'+String(path).split('/').map(encodeURIComponent).join('/'):'/tree/'+b);
+}
+const RUN_STALE=3*3600e3;
+function runPanel(m){
+  const p=m.production,r=m.run||{};
+  if(!p&&!r.state)return '<div class="strip info"><span>Plan only. No production repo is linked, so nothing has been produced yet.</span></div>';
+  const canRun=S.isOwner&&mcp&&S.config.runnerId,canAnswer=S.isOwner&&db;
+  const t0=r.startedAt||r.requestedAt||0,live=(r.state==='requested'||r.state==='running');
+  const stale=live&&t0&&Date.now()-t0>RUN_STALE,busy=S.mrunBusy===m.id||(live&&!stale);
+  const repoUrl=p?ghUrl(p.repo,p.branch):'';
+  let h='<section class="runp" aria-label="Production">';
+  h+='<div class="rh"><span><span class="lbl">Production</span> '+(repoUrl?'<a href="'+esc(repoUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(p.repo+' · '+(p.branch||'main'))+'</a>':esc(p&&p.repo||'Not linked'))+'</span>'+(r.state?pillFor(r.state):'')+'</div>';
+  if(p&&p.stage)h+='<p><b>Now:</b> '+esc(p.stage)+'</p>';
+  if(r.note)h+='<p>'+esc(r.note)+'</p>';
+  const when=r.finishedAt||t0;
+  if(when)h+='<p class="note">'+(r.finishedAt&&!live?'Last run finished ':'Run requested ')+esc(ago(when))+(r.commit?' · commit '+esc(r.commit):'')+'</p>';
+  if(stale)h+='<p class="note">This run hasn\'t reported back in 3 hours. It may have stopped; you can start it again.</p>';
+  const outs=arr(r.outputs).map(o=>{const u=safeUrl(o.url)||(p?ghUrl(p.repo,p.branch,o.path):'');return u?'<li><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(o.label||o.path||u)+'</a></li>':''}).join('');
+  if(outs)h+='<div><span class="fl">Outputs</span><ul class="outs">'+outs+'</ul></div>';
+  arr(r.questions).forEach(q=>{
+    const ans=(r.answers||{})[q.id],rec=q.recommended==null?0:Number(q.recommended);
+    h+='<div class="q"><p>'+esc(q.text)+'</p><div class="chips">'+arr(q.options).map((o,i)=>{const lab=o+(i===rec?' (recommended)':'');
+      return canAnswer?'<button class="btn sm" data-mans="'+esc(m.id+'|'+q.id+'|'+i)+'" aria-pressed="'+(ans===o)+'">'+esc(lab)+'</button>':'<span class="pill '+(ans===o?'new':'mute')+'">'+esc(lab)+'</span>'}).join('')+'</div></div>';
+  });
+  if(p){
+    if(canRun)h+='<div class="acts"><input type="text" id="mRunNote" maxlength="600" placeholder="Note for Claude Code (optional)" aria-label="Note for Claude Code" value="'+esc(S.mRunNote||'')+'"'+(busy?' disabled':'')+'><button class="btn sm primary" data-mrun="'+esc(m.id)+'"'+(busy?' disabled':'')+'>'+(busy?'Running…':r.state==='waiting'?'Continue in Claude Code':'Run next step in Claude Code')+'</button></div>';
+    else if(S.isOwner&&S.config.runnerId&&!mcp)h+='<p class="note">Starting a run needs the Claude Code Remote connection on this page.</p>';
+    else if(!S.isOwner)h+='<p class="note">Only the owner can start runs and answer these questions.</p>';
+  }
+  return h+'</section>';
+}
+async function runMission(mid){
+  const m=mission(mid);if(!m||!db||!mcp||!S.config.runnerId||!S.isOwner)return;
+  const note=String(S.mRunNote||'').trim().slice(0,600),prev=m.run||null;
+  S.mrunBusy=mid;renderMissions();
+  try{await db.doc('missions/'+mid).update({run:Object.assign({},prev||{},{state:'requested',requestedAt:Date.now(),startedAt:null,finishedAt:null,request:note||null,by:S.uid||null})})}
+  catch(e){S.mrunBusy=null;renderMissions();toast('Couldn\'t save the run request. Check you can edit this web app.');return}
+  try{
+    await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:S.config.runnerId,text:'mission '+mid+(note?'\nIshan\'s note: '+note:'')});
+    S.mRunNote='';
+    toast('Claude Code is on it. This page updates when it reports back, and your phone gets a notification.');
+  }catch(e){
+    const c=e&&e.code;
+    try{await db.doc('missions/'+mid).update({run:prev})}catch(_){}
+    toast(({server_not_connected:'Running needs the Claude Code Remote connection on your account.',not_in_manifest:'Running isn\'t allowed for this page. Allow Claude Code Remote in the page permissions.',needs_reauth:'Reconnect Claude Code Remote in claude.ai Settings, Connectors.',tool_error:'The run couldn\'t be started: '+((e&&e.message)||'unknown reason')+'.',approval_required:'Approve the request to start the run, then try again.'})[c]||'Couldn\'t start the run.');
+  }
+  S.mrunBusy=null;renderMissions();
+}
+async function answerQ(mid,qid,idx){
+  const m=mission(mid);if(!m||!db||!S.isOwner)return;
+  const r=m.run||{},q=arr(r.questions).find(x=>x.id===qid);if(!q)return;
+  const opt=arr(q.options)[Number(idx)];if(opt==null)return;
+  const answers=Object.assign({},r.answers||{});
+  if(answers[qid]===opt)delete answers[qid];else answers[qid]=opt;
+  try{await db.doc('missions/'+mid).update({run:Object.assign({},r,{answers,answeredAt:Date.now(),answeredBy:S.uid||null})})}catch(e){toast('Couldn\'t save that answer.')}
+}
 async function setGate(mid,gid,state,field){
   const m=mission(mid);if(!m||!db)return;
-  const list=arr(m[field]).map(x=>x.id===gid?Object.assign({},x,{state}):x);
+  const list=arr(m[field]).map(x=>x.id===gid?Object.assign({},x,{state,by:S.uid||null,owner:!!S.isOwner,at:Date.now()}):x);
   const patch={};patch[field]=list;
   const g=field==='gates'?list:arr(m.gates);
-  if(g.length&&g.every(x=>x.state==='approved'))patch.status='complete';
+  /* a mission is complete only when its production delivered; a plan with every gate approved is just an approved plan */
+  if(g.length&&g.every(x=>x.state==='approved'))patch.status=m.production?(m.run&&m.run.delivered?'complete':'in-production'):'plan-approved';
   else if(g.some(x=>x.state==='changes'))patch.status='changes';
+  else if(m.production)patch.status=g.some(x=>x.state==='review')?'waiting':'in-production';
   else patch.status='awaiting-approval';
-  try{await db.doc('missions/'+mid).update(patch)}catch(e){toast('Couldn\'t save that. Check you can edit this web app.')}
+  try{await db.doc('missions/'+mid).update(patch);if(m.production&&field==='gates'&&S.isOwner&&mcp&&S.config.runnerId)toast('Saved. Press Continue in Claude Code when you want the next step to start.')}catch(e){toast('Couldn\'t save that. Check you can edit this web app.')}
 }
 function missionMd(m){
   const L=['# '+m.title,''];
@@ -1174,7 +1250,7 @@ function vetBlock(i){
 function bindTeam(){
   $('#v-agents').addEventListener('click',e=>{const b=e.target.closest('[data-askag],[data-goview]');if(!b)return;if(b.dataset.goview)setView(b.dataset.goview);else askChat(b.dataset.askag)});
   $('#v-missions').addEventListener('submit',e=>{e.preventDefault();const v=($('#mTask')||{}).value||'';planMission(v.trim())});
-  $('#v-missions').addEventListener('input',e=>{if(e.target.id==='mTask')S.mDraft=e.target.value;if(e.target.id==='pvScrub'){PV.playing=false;const b=$('#pvPlay');if(b)b.textContent='Play';pvSeek(e.target.value)}});
+  $('#v-missions').addEventListener('input',e=>{if(e.target.id==='mTask')S.mDraft=e.target.value;if(e.target.id==='mRunNote')S.mRunNote=e.target.value;if(e.target.id==='pvScrub'){PV.playing=false;const b=$('#pvPlay');if(b)b.textContent='Play';pvSeek(e.target.value)}});
   $('#v-missions').addEventListener('change',e=>{if(e.target.id==='pvSafeChk'){PV.safe=e.target.checked;const s=$('#pvSafe');if(s)s.hidden=!PV.safe}if(e.target.id==='pvFile'&&e.target.files&&e.target.files[0])pvUpload(e.target.dataset.shot,e.target.files[0])});
   $('#v-missions').addEventListener('focusout',()=>setTimeout(()=>{if(!focusIn('#v-missions'))renderMissions()},0));
   $('#v-missions').addEventListener('click',e=>{
@@ -1187,6 +1263,8 @@ function bindTeam(){
     if((b=t.closest('[data-pvadd]'))){const f=$('#pvFile');if(f){f.dataset.shot=b.dataset.pvadd;f.value='';f.click()}return}
     if((b=t.closest('[data-pvdel]'))){pvRemove(b.dataset.pvdel);return}
     if((b=t.closest('[data-mback]'))){S.mopen=null;renderMissions();return}
+    if((b=t.closest('[data-mrun]'))){b.disabled=true;runMission(b.dataset.mrun);return}
+    if((b=t.closest('[data-mans]'))){const [m,q,i]=b.dataset.mans.split('|');b.disabled=true;answerQ(m,q,i);return}
     if((b=t.closest('[data-gate]'))){const [m,g,s]=b.dataset.gate.split('|');b.disabled=true;setGate(m,g,s,'gates');return}
     if((b=t.closest('[data-stage]'))){const [m,g,s]=b.dataset.stage.split('|');b.disabled=true;setGate(m,g,s,'stages');return}
     if((b=t.closest('[data-jump]'))){jump(b.dataset.jump);return}

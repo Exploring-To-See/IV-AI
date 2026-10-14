@@ -32,8 +32,9 @@ Repo is the source of truth; database merged; web app source, mission, packs, sc
 
 ### Phase 1: make it produce
 1. **Mission runner.** A scheduled task with no schedule, started by a "Run in Claude Code" button on a mission (the web app already calls scheduled tasks for Read now). It clones this repo and the production's repo, works through the mission with `/team` and the kits, stops at each gate, commits outputs under `missions/<id>/` in the production repo, uploads previews to the web app, and writes progress back to the mission. Approving a gate in the web app starts the next run.
+   **Done 14 Oct:** scheduled task "IV-AI mission runner" (`ops/mission-runner.md`) and the web app's Production panel (Run next step, outputs, multiple-choice questions). Differences from the plan: outputs are committed in the production repo's own layout (its house rules win), previews are linked from GitHub rather than uploaded, and Ishan presses Continue after approving rather than an approval starting a run by itself.
 2. **Productions in the web app.** A Productions view that reads `productions/README.md` data: each production with its last stage, next deliverable and a "Start mission" button.
-3. **First real delivery.** Run one production end to end through the runner and fix whatever breaks. Candidates: the Unravel reel (needs facts and footage), BitSense Ep 2 (all inputs exist), the HouseView proposal pack, or a Kendu tee-campaign reel from a template.
+3. **First real delivery.** Run one production end to end through the runner and fix whatever breaks. **Chosen 14 Oct: the Unravel reel**, now at Gate 7. Candidates: the Unravel reel (needs facts and footage), BitSense Ep 2 (all inputs exist), the HouseView proposal pack, or a Kendu tee-campaign reel from a template.
 
 ### Phase 2: make it excellent
 4. Rebuild the web app with its own `design-kit` (audit first, then fix), add a template gallery with real previews, and show every agent's output with the skills it used.
@@ -42,5 +43,5 @@ Repo is the source of truth; database merged; web app source, mission, packs, sc
 7. First Benchmarker runs (HyperFrames vs Remotion on the same reel brief).
 
 ### Phase 3: make it sellable
-8. Put the plugin and MCP server into this repo (`mcp/`, from the 13 Oct zip if Ishan still has it, otherwise rebuilt from `scripts/library.mjs`), with a pack-only export that strips private notes.
+8. **Done 14 Oct** (rebuilt in `plugins/iv-ai/`, `scripts/build_plugin.mjs --public` for the export). Was: put the plugin and MCP server into this repo (`mcp/`, from the 13 Oct zip if Ishan still has it, otherwise rebuilt from `scripts/library.mjs`), with a pack-only export that strips private notes.
 9. Set prices, fill the deck placeholders, and add a hosted MCP connector for marketplaces that need one.
