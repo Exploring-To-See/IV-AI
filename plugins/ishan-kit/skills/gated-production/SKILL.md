@@ -49,4 +49,7 @@ Distilled from Unravel's `CLAUDE.md` (Exploring-To-See/unravel, branch unravel-r
 - Every fix ships with a before/after frame pair.
 - Copy: never put the full voiceover line on screen; on-screen text anchors key words only.
 - Captions: burned in for sound-off viewing, plus a `.srt`; no more than 3 flashes per second.
-- Sound: one motif returns on the key idea; true peak ≤ −1.5 dBTP; integrated loudness −14 LUFS (measure with ffmpeg `loudnorm` in print mode).
+- Sound: one motif returns on the key idea; true peak ≤ −1.5 dBTP; integrated loudness −14 LUFS (measure with ffmpeg `loudnorm` in print mode). If the second `loudnorm` pass still falls short, add a gain-and-limiter pass (Unravel Gate 7: −14.8 to −14.3 LUFS at −1.6 dBTP).
+- A gate's QA report ships with the gate's output, not after it (Unravel: the 12 Oct rough cut went out without its Gate 7 report).
+- Commit every generated intermediate a cut depends on, or a script that rebuilds it from committed inputs; otherwise the cut cannot be re-rendered (Unravel: the jar sequence was never committed; `tools/jar_seq.py` now rebuilds it from `product.png`).
+- AI clips of a product being applied: end the shot before the product turns into a patch or smear and give the time to another shot (Unravel v2: apply shot cut at 3.05 s of clip B).

@@ -1,6 +1,6 @@
 {
   "name": "iv-ai",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "IV-AI's agent team on Ishan's library: Librarian, Scout, Vetter, Composer, Orchestrator and Benchmarker, with an MCP server (search_library, get_entry, list_buckets, compose_stack, list_packs, get_pack, vet_folder, reload_library) and commands for missions, stacks, vetting, scouting, benchmarks, filing and studying creators.",
   "author": { "name": "Ishan Vashistha" },
   "repository": "https://github.com/Exploring-To-See/IV-AI",

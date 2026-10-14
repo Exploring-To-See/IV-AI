@@ -20,7 +20,8 @@ if (pub) {
   items = items
     .filter((e) => e.status !== "archived")
     .map(({ content, storedFiles, addedBy, prevStatus, archivedAt, archivedReason, repoPaths, ...e }) => e)
-    .filter((e) => !String(e.url || "").includes("github.com/Exploring-To-See") && !String(e.url || "").includes("github.com/rg6830303"));
+    // GitHub owners are case-insensitive, so match the private owners case-insensitively.
+    .filter((e) => !/github\.com\/(exploring-to-see|rg6830303)\b/i.test(String(e.url || "")));
 }
 const data = { source: "IV-AI (github.com/Exploring-To-See/IV-AI)", builtAt: new Date().toISOString(), edition: pub ? "public" : "private", buckets: lib.buckets, items };
 

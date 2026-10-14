@@ -33,6 +33,8 @@ function check(lib) {
   const urls = new Map();
   for (const e of lib.items) {
     if (!e.id || ids.has(e.id)) errs.push(`duplicate or missing id: ${e.id}`);
+    // Ids become file names (library/<bucket>/<id>.md) and some arrive from the web app database, so keep them to one safe path segment.
+    else if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$/.test(e.id)) errs.push(`${e.id}: id must be letters, digits, dot, dash or underscore`);
     ids.add(e.id);
     if (!bucketIds.has(e.bucket)) errs.push(`${e.id}: unknown bucket ${e.bucket}`);
     if (!KINDS.includes(e.kind)) errs.push(`${e.id}: unknown kind ${e.kind}`);

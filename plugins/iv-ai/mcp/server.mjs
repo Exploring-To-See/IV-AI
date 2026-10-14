@@ -10,7 +10,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const pluginRoot = path.resolve(here, "..");
 const LIB_PATH = process.env.IV_AI_LIBRARY || path.join(pluginRoot, "data", "library.json");
 const PACKS_PATH = process.env.IV_AI_PACKS || path.join(pluginRoot, "data", "packs.json");
-const VERSION = "1.1.0";
+const VERSION = "1.1.1";
 
 let LIB = { buckets: [], items: [] };
 let PACKS = [];
@@ -38,6 +38,7 @@ function variants(t) {
   return [...v];
 }
 const bucketName = (id) => (LIB.buckets.find((b) => b.id === id) || {}).name || id;
+const clampLimit = (n, dflt, max = 50) => Math.max(1, Math.min(max, Math.floor(Number(n)) || dflt));
 const brief = (e) => ({ id: e.id, title: e.title, kind: e.kind, bucket: bucketName(e.bucket), status: e.status, summary: e.summary, useWhen: e.useWhen, url: e.url || undefined, kit: e.kit || undefined });
 
 function score(e, ts) {
@@ -73,7 +74,7 @@ function search({ query = "", bucket, kind, status = "live", limit = 10 }) {
   if (bucket) pool = pool.filter((e) => e.bucket === bucket || bucketName(e.bucket).toLowerCase() === String(bucket).toLowerCase());
   if (kind) pool = pool.filter((e) => e.kind === kind);
   const ranked = ts.length ? pool.map((e) => ({ e, ...score(e, ts) })).filter((r) => r.s > 0).sort((a, b) => b.s - a.s) : pool.map((e) => ({ e, s: 0, hit: [] }));
-  return ranked.slice(0, Math.max(1, Math.min(50, limit))).map((r) => ({ ...brief(r.e), matched: r.hit }));
+  return ranked.slice(0, clampLimit(limit, 10)).map((r) => ({ ...brief(r.e), matched: r.hit }));
 }
 
 function compose({ task, limit = 8 }) {
@@ -82,7 +83,7 @@ function compose({ task, limit = 8 }) {
   // Reference reels and creator links are evidence, not tools: list them after the tools they support.
   const isRef = (e) => /^(reel-ref-|creator-ref-)/.test(e.id) || e.basis === "unreadable";
   const ordered = [...ranked.filter((r) => !isRef(r.e)), ...ranked.filter((r) => isRef(r.e))];
-  const picks = ordered.slice(0, limit).map((r) => ({ ...brief(r.e), howToUse: r.e.howToUse || undefined, install: r.e.install || undefined, why: `matches: ${r.hit.join(", ")}` }));
+  const picks = ordered.slice(0, clampLimit(limit, 8)).map((r) => ({ ...brief(r.e), howToUse: r.e.howToUse || undefined, install: r.e.install || undefined, why: `matches: ${r.hit.join(", ")}` }));
   const covered = new Set(picks.flatMap((p) => p.why.replace("matches: ", "").split(", ")));
   const gaps = ts.filter((t) => !covered.has(t) && t.length > 3);
   return {
@@ -100,6 +101,9 @@ const RISK = [
   { id: "secret-env", sev: "medium", re: /(process\.env|os\.environ)[^\n]{0,40}(KEY|TOKEN|SECRET|PASSWORD)/i, why: "reads a secret from the environment (check where it is sent)" },
   { id: "obfuscation", sev: "medium", re: /[A-Za-z0-9+/=]{300,}/, why: "very long encoded blob" },
 ];
+// Mask the middle of anything that looks like a credential so a scan report never repeats a live secret.
+const SECRET_ALL = new RegExp(RISK.find((r) => r.id === "secret").re.source, "g");
+const redact = (ln) => ln.replace(SECRET_ALL, (m) => `${m.slice(0, 4)}…[redacted ${m.length} chars]`);
 const TEXT_EXT = new Set([".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".py", ".sh", ".bash", ".zsh", ".ps1", ".bat", ".cmd", ".rb", ".go", ".rs", ".json", ".md", ".yaml", ".yml", ".toml", ".txt", ""]);
 
 function vetFolder({ path: dir, maxFiles = 2000 }) {
@@ -113,16 +117,20 @@ function vetFolder({ path: dir, maxFiles = 2000 }) {
       if (files >= maxFiles) return;
       if ([".git", "node_modules", "__pycache__", ".venv", "dist", "build"].includes(ent.name)) continue;
       const p = path.join(d, ent.name);
-      if (ent.isDirectory()) { walk(p); continue; }
-      if (!TEXT_EXT.has(path.extname(ent.name).toLowerCase())) continue;
-      const st = fs.statSync(p);
-      if (st.size > 2_000_000) continue;
-      files++;
       const rel = path.relative(root, p);
-      const text = fs.readFileSync(p, "utf8");
+      // Never follow links: a planted symlink could point outside the folder (a home directory, a key file).
+      if (ent.isSymbolicLink()) { findings.push({ file: rel, line: 0, risk: "symlink", severity: "medium", why: "symbolic link; not followed (check where it points before installing)", text: "" }); continue; }
+      if (ent.isDirectory()) { walk(p); continue; }
+      if (!ent.isFile() || !TEXT_EXT.has(path.extname(ent.name).toLowerCase())) continue;
+      let text;
+      try {
+        if (fs.statSync(p).size > 2_000_000) continue;
+        text = fs.readFileSync(p, "utf8");
+      } catch (err) { findings.push({ file: rel, line: 0, risk: "unreadable", severity: "medium", why: `could not read: ${err.code || err.message}`, text: "" }); continue; }
+      files++;
       const lines = text.split(/\r?\n/);
       lines.forEach((ln, i) => {
-        for (const r of RISK) if (r.re.test(ln)) findings.push({ file: rel, line: i + 1, risk: r.id, severity: r.sev, why: r.why, text: ln.trim().slice(0, 160) });
+        for (const r of RISK) if (r.re.test(ln)) findings.push({ file: rel, line: i + 1, risk: r.id, severity: r.sev, why: r.why, text: redact(ln.trim()).slice(0, 160) });
         for (const m of ln.matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) domains.set(m[1].toLowerCase(), (domains.get(m[1].toLowerCase()) || 0) + 1);
       });
       if (ent.name === "package.json") {
