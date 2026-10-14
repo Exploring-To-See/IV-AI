@@ -203,6 +203,7 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
 
 | Date | Change |
 |---|---|
+| 2026-10-15 | Nightly self-improvement run: pins moved to upstream HEAD after a read-only diff and scan of the pinned skill folders (no install hooks, no curl or wget into a shell, no secrets, no runtime fetches): hyperframes (media-use transcript-cut and TTS fixes, storyboard format), remotion (best-practices docs reorganised, captions and whisper-webgpu pages), impeccable, ui-ux-pro-max, social-media-skills (WoopSocial analytics), agent-skills (doc labels); emil, anthropic, scrollmark and openai-skills had no change in the pinned folders. Held for Ishan: genjutsu v4 (large rewrite with browser and build workflows) and marketingskills 2.11.30 (adds a referral link to the maintainer’s product in ad-creative). |
 | 2026-10-13 | IV-AI: the Master Repo moved into Exploring-To-See/IV-AI (marketplace `iv-ai`). Added **team-kit** (`/team`, `team-orchestrator`, roster of 21 roles, 13 specialists) modelled on Munder Difflin's hive and agent-skills' orchestration patterns. Council-lead moved from an agent into the orchestrator (subagents can't spawn subagents). |
 | 2026-10-13 | Vetted and pinned Ponytail (skill only) and 9 agent-skills; dropped OmniRoute; Graphify on demand. New house skills: `system-design-ladder`, `reel-breakdown`, `hook-library`, `style-library`; new agent `code-simplifier`; new template `newsroom-kinetic`. |
 | 2026-10-12 | Registry created. 73 third-party skill folders from 21 sources pinned to the commits vetted in Unravel Gate 1 (2026-10-10) and the BitSense registry (2026-09-28); Superpowers, heygen-com/skills and openai/skills security-best-practices vetted and pinned here. House skills from BitSense, plus skill-vetting, gated-production, client-proposal, heygen-playbook, print-pipeline, master-repo-librarian and codebase-audit. |
@@ -218,14 +219,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "hyperframes",
       "repo": "heygen-com/hyperframes",
-      "commit": "a9823f719df9a18e1ed004bede9a138c8a9adfc5",
+      "commit": "8f0bcadcd32893d3ad5231f33b210c410096281f",
       "kit": "video-kit",
       "license": "Apache-2.0",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "Unravel Gate 1, 2026-10-10 (research/skills-shortlist.md)",
+        "by": "IV-AI self-improvement run 2026-10-15: read-only diff of pinned skill folders a9823f7..8f0bcad, scan clean",
         "stars": 60100,
-        "lastCommit": "2026-10-10"
+        "lastCommit": "2026-10-14"
       },
       "skills": [
         {
@@ -265,15 +266,15 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "remotion",
       "repo": "remotion-dev/skills",
-      "commit": "cf49eff5d4463b33966b6618c83f7295797dd028",
+      "commit": "7ba4dcf8ebe1626b00baa41e1f2478113719b60b",
       "kit": "video-kit",
       "license": "Remotion License (free for individuals and companies of up to 3 people)",
       "licenseFile": null,
       "licenseNote": "The remotion-dev/skills repo publishes no LICENSE file. Remotion is under the Remotion License (https://www.remotion.dev/license): free for individuals and companies of up to 3 people; larger companies need a company licence. Keep this repo private.",
       "vetted": {
-        "by": "BitSense registry, 2026-09-28 (SKILLS.md)",
+        "by": "IV-AI self-improvement run 2026-10-15: read-only diff of pinned skill folders cf49eff..7ba4dcf, scan clean",
         "stars": 5000,
-        "lastCommit": "2026-10-07"
+        "lastCommit": "2026-10-12"
       },
       "skills": [
         {
@@ -395,14 +396,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "emil",
       "repo": "emilkowalski/skills",
-      "commit": "e8a175de22ae1e49370fc144c1f3bb9aeedf988d",
+      "commit": "2d228630ba1446365f614a108cb8252f1feda202",
       "kit": "video-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "Unravel Gate 1, 2026-10-10 (research/skills-shortlist.md) (newer than BitSense's d16ebe6; emil-design-eng is byte-identical)",
+        "by": "IV-AI self-improvement run 2026-10-15: read-only diff of pinned skill folders e8a175d..2d22863, scan clean",
         "stars": 45000,
-        "lastCommit": "2026-10-02"
+        "lastCommit": "2026-10-11"
       },
       "skills": [
         {
@@ -450,14 +451,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "d631a8827f99414d2b6daba4ef08b7f8701751d7",
+      "commit": "262267f410c8742e735fb2d7c512ee0d699b87df",
       "kit": "design-kit",
       "license": "Apache-2.0",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "Unravel Gate 1, 2026-10-10 (research/skills-shortlist.md) (newer than BitSense's 9d715cc)",
+        "by": "IV-AI self-improvement run 2026-10-15: read-only diff of pinned skill folders d631a88..262267f, scan clean",
         "stars": 79400,
-        "lastCommit": "2026-10-08"
+        "lastCommit": "2026-10-14"
       },
       "skills": [
         {
@@ -494,14 +495,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "ui-ux-pro-max",
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "commit": "09170eec67eefd46a7ae85de61b40c194020f997",
+      "commit": "616663179c5f9b5e2b3e07cab23ac9cad76378f3",
       "kit": "design-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "BitSense registry, 2026-09-28 (SKILLS.md)",
+        "by": "IV-AI self-improvement run 2026-10-15: read-only diff of pinned skill folders 09170ee..6166631, scan clean",
         "stars": 134500,
-        "lastCommit": "2026-10-09"
+        "lastCommit": "2026-10-15"
       },
       "skills": [
         {
@@ -513,12 +514,12 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "anthropic",
       "repo": "anthropics/skills",
-      "commit": "33375500bcea98d610eb30ce10ac4e59b89c390d",
+      "commit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
       "kit": "design-kit",
       "license": "Apache-2.0 (per-skill LICENSE.txt)",
       "licenseFile": null,
       "vetted": {
-        "by": "BitSense registry, 2026-09-28 (SKILLS.md)",
+        "by": "IV-AI self-improvement run 2026-10-15: read-only diff of pinned skill folders 3337550..dbd4588, scan clean",
         "stars": 180300,
         "lastCommit": "2026-10-09"
       },
@@ -632,14 +633,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "social",
       "repo": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
+      "commit": "e2c549d3570be11412d749dee6192857fe256483",
       "kit": "marketing-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "Unravel Gate 1, 2026-10-10 (research/skills-shortlist.md) and BitSense registry, 2026-09-28 (SKILLS.md)",
+        "by": "IV-AI self-improvement run 2026-10-15: read-only diff of pinned skill folders 6e30eeb..e2c549d, scan clean",
         "stars": 137,
-        "lastCommit": "2026-07-19"
+        "lastCommit": "2026-10-14"
       },
       "skills": [
         {
@@ -737,14 +738,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "scrollmark",
       "repo": "scrollmark/social-skills",
-      "commit": "2979f25050d3dd4b5c0f3f89c200f1db5aa19d53",
+      "commit": "cb5d10f788e0c82ae10106f0d905bf75153e8d20",
       "kit": "marketing-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "BitSense registry, 2026-09-28 (SKILLS.md)",
+        "by": "IV-AI self-improvement run 2026-10-15: read-only diff of pinned skill folders 2979f25..cb5d10f, scan clean",
         "stars": null,
-        "lastCommit": "2026-09-18"
+        "lastCommit": "2026-10-14"
       },
       "skills": [
         {
@@ -828,14 +829,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "openai-skills",
       "repo": "openai/skills",
-      "commit": "5c8f1e26803bcfaffeceef1e7accbcf7e388417a",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
       "kit": "dev-kit",
       "license": "Apache-2.0",
       "licenseFile": null,
       "vetted": {
-        "by": "Master Repo, 2026-10-12 (this file, section 6)",
+        "by": "IV-AI self-improvement run 2026-10-15: read-only diff of pinned skill folders 5c8f1e2..49f948f, scan clean",
         "stars": null,
-        "lastCommit": "2026-02-02",
+        "lastCommit": "2026-06-23",
         "note": "Byte-identical to the copy in Sprint-Society; that is the last commit touching the skill."
       },
       "skills": [
@@ -868,14 +869,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "agent-skills",
       "repo": "addyosmani/agent-skills",
-      "commit": "1be8e34187e34647bb83adc3a1323b26ae6f6abe",
+      "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
       "kit": "dev-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI, 2026-10-13 (from instagram.com/reel/DeNSNdCMxWb)",
+        "by": "IV-AI self-improvement run 2026-10-15: read-only diff of pinned skill folders 1be8e34..aeac41d, scan clean",
         "stars": null,
-        "lastCommit": "2026-10-10",
+        "lastCommit": "2026-10-13",
         "note": "9 of 25 skills: the ones Superpowers does not already cover (one skill per job). Its hooks, commands and agents are left out. references/ ships at the kit root because the skills link ../../references."
       },
       "skills": [
