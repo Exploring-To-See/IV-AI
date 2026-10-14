@@ -16,7 +16,7 @@ IV-AI is Ishan's Master Repo: every skill, agent, command, workflow, template an
 - Keep the repo private (Remotion licence; some sources publish no licence). Keep each upstream licence next to its skills.
 - No invented facts or stats. Verify before claiming done. Never commit keys; never write a model identifier into files or commits.
 - HyperFrames CLI: `npx hyperframes@0.8.150` with `DO_NOT_TRACK=1` and `HYPERFRAMES_NO_TELEMETRY=1`. Previews at 540×960 before any final render.
-- Links: any link Ishan pastes goes through `ishan-kit:link-learn` (fetch everything, learn, file). WebFetch it first: Instagram and X refuse automated readers, so read them in a browser on Ishan's side (built-in browser or Claude in Chrome, never logging in for him) or from his uploads, and never download them by another route. YouTube: `yt-dlp` without login; a 429, bot check or login wall means stop and report, never cookies without asking.
+- Links: any link Ishan pastes goes through `ishan-kit:link-learn` (fetch everything, learn, file). WebFetch it first: Instagram and X refuse automated readers, so read them in a browser on Ishan's side (built-in browser or Claude in Chrome, never logging in for him) or from his uploads, and never download them by another route. "Learn my links" = `link-learn` batch mode on the queued links. YouTube: `yt-dlp` without login; a 429, bot check or login wall means stop and report, never cookies without asking.
 
 ## Layout
 - `.claude-plugin/marketplace.json` — the `iv-ai` marketplace (7 plugins)

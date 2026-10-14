@@ -1,5 +1,7 @@
 # IV-AI link learner
 
+**14 Oct, later: switched to batch mode.** Ishan can't keep his computer on at a fixed time, so the nightly task is disabled. The queue is now worked through whenever he says "learn my links" (or `/iv-ai:learn-queue`) in a chat open in the Claude desktop app; see `link-learn` step 3b. The scheduled task stays stored (disabled) in case a fixed time suits later.
+
 A nightly scheduled task that runs on Ishan's computer and learns the links Claude can't read from the cloud (Instagram, X): it opens each one in Ishan's own Chrome through the Claude extension, looks at the post like a viewer, and files what it teaches. Ishan just pastes links (in any Claude chat with the IV-AI repo, or in the web app's Team chat).
 
 - Scheduled task: **IV-AI link learner**, every night at 21:59 IST, needs Ishan's computer on with the Claude desktop app and Chrome (Claude extension) running
