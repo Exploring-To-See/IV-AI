@@ -15,6 +15,8 @@ Turns one creator's page into skills the team can use. Runs on Ishan's computer:
 - From a reel link, get the handle: `yt-dlp --skip-download --print "%(uploader_id)s %(channel)s" "<reel url>"`.
 - List the videos: `yt-dlp --flat-playlist --print "%(id)s|%(title)s|%(upload_date)s" "https://www.instagram.com/<handle>/reels/"` into `index.tsv`. No login and no cookies (house rule). If Instagram answers 429 or a login wall, stop and ask Ishan, multiple choice: (a) share 10 to 20 specific reel links (recommended), (b) let you use a cookies.txt he exports, (c) skip. Never use browser cookies without his yes.
 - Pace downloads: one at a time, 20 to 40 s apart, at most 40 per run; resume from `index.tsv` on the next run.
+- Cloud sessions: even with the environment's network access open, Instagram answers yt-dlp from cloud addresses with a login wall ("Instagram sent an empty media response", seen 14 Oct 2026 on a public reel). Treat that like a 429: stop, and offer Ishan (a) uploading the videos (saved copies or screen recordings) into the chat, which gives the best frame-level evidence (recommended), (b) the creator's handle so you can look for the same tutorials on YouTube, TikTok or his website, or (c) skip.
+- Uploaded videos: put each in `research/creators/<handle>/<n>/` and continue at step 3; ask for the handle and the reel links so every recipe keeps its source.
 
 ## 2. Pick what to study
 Rank by relevance to Ishan's productions (`productions/README.md`): effects and edits he can use in reels (Unravel, BitSense, Kendu, events) first; pure promotion or sponsorship last. Study the top 15 to 25, newest first within ties. Record the choice in `index.tsv` (`studied` column).

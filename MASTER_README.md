@@ -519,9 +519,9 @@ Reach for it when you are making, editing or reviewing a video, reel, voiceover 
 ### Creator to study: video effects and edits breakdowns (Deb-VcJRpxp)
 - Type: Learning · Entry: [library/video-reel-production/creator-ref-Deb-VcJRpxp.md](library/video-reel-production/creator-ref-Deb-VcJRpxp.md)
 - Link: https://www.instagram.com/reel/Deb-VcJRpxp/
-- What it is: A creator who breaks down how to make striking video effects and edits. Ishan asked (14 Oct 2026) to study his whole page and teach the agents his techniques. Not studied yet: Instagram blocks cloud sessions.
-- Use when: Run /iv-ai:study on this link from Claude Code on Ishan's computer; the results go into effects-playbook.
-- How to use: /iv-ai:study https://www.instagram.com/reel/Deb-VcJRpxp/
+- What it is: A creator who breaks down how to make striking video effects and edits. Ishan asked (14 Oct 2026) to study his whole page and teach the agents his techniques. Not studied yet: Instagram shows cloud sessions a login wall.
+- Use when: Study with creator-study once Ishan uploads his reels (Instagram shows cloud sessions a login wall); the results go into effects-playbook.
+- How to use: Upload the reels (saved copies or screen recordings) into a Claude Code chat with the IV-AI repo, then run /iv-ai:study with the handle and links.
 - Tags: creator, effects, edits, instagram, to-study
 
 ### Dialogue skit template

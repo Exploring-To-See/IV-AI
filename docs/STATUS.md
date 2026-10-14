@@ -16,7 +16,7 @@ Updated 14 Oct 2026. This file is the one place that says what IV-AI is, where e
 
 Work on IV-AI happens in Claude Code against this repo (the Master Repo project's code session), which has the most freedom: it can clone repos, run scripts, render video and push. The web app hands production work to Claude Code through the mission runner.
 
-**Network:** cloud sessions in this project run in a cloud environment whose network access decides what they can reach. As of 14 Oct the project's environment blocks instagram.com (the gateway answers 403), while the 13 Oct session reached it. To read Instagram from here, set the environment's network access to Custom and allow `instagram.com`, `*.instagram.com`, `*.cdninstagram.com`, `*.fbcdn.net` plus the default list.
+**Network:** cloud sessions in this project run in a cloud environment whose network access decides what they can reach. Ishan set it to Full on 14 Oct (it blocked instagram.com before). Instagram itself still shows cloud sessions a login wall, so reels come in as uploads.
 
 ## What exists (14 Oct, evening)
 
@@ -61,4 +61,4 @@ See `docs/ROADMAP.md` for the plan.
 4. **Two copies of the library must stay in sync.** Done by hand today; the scheduled read should do it automatically.
 5. **Open facts for Unravel:** jar size, price, ingredient list, certification, Instagram handle, product footage S1 to S7.
 6. **Library gaps the Unravel mission found:** no cosmetics claims skill, no music licensing source, no packshot guide for phone shoots, no Bengali voice or captions.
-7. **Instagram is blocked in this project's environment** (see Network above). The Deb-VcJRpxp creator study and the jason_swet profile (rate-limited without login on 13 Oct) wait on that, or on a session in an environment that allows Instagram.
+7. **Instagram needs a login from the cloud.** Ishan opened the environment's network access on 14 Oct (Full), so instagram.com is reachable, but Instagram answers yt-dlp with a login wall even for public reels. The Deb-VcJRpxp creator study and the jason_swet profile wait on uploaded videos or another source (see `creator-study`).
