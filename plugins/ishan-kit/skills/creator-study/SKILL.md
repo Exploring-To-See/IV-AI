@@ -5,18 +5,20 @@ description: Study a creator's whole page (Instagram, YouTube, TikTok) - list ev
 
 # Creator study
 
-Turns one creator's page into skills the team can use. Runs on Ishan's computer: Instagram blocks cloud sessions (the proxy returns 403), and yt-dlp needs a normal home connection. Nothing is uploaded; nothing paid runs.
+Turns one creator's page into skills the team can use. Nothing is uploaded; nothing paid runs.
 
-## 0. Setup (Windows, PowerShell)
-- `winget install yt-dlp.yt-dlp Gyan.FFmpeg` if missing; Python with `faster-whisper` for transcripts (as in `reel-breakdown`).
+**Which pages can be fetched:** run WebFetch on the link first. YouTube is allowed, so a whole channel can be listed and downloaded. Instagram and X refuse automated readers (WebFetch returns `ROBOTS_DISALLOWED`): never download them by another route (yt-dlp, curl, scripts, mirrors, embed pages). For those, use a browser on Ishan's side when the session has one (built-in browser or Claude in Chrome: list the grid, open each post, screenshot frames; never log in for him or download files), otherwise ask him to upload 10 to 20 of the creator's videos; either way ask whether they have a YouTube channel. See `link-learn` step 3. `link-learn` is the entry point for any link.
+
+## 0. Setup
+- Windows: `winget install yt-dlp.yt-dlp Gyan.FFmpeg`; Python with `faster-whisper` for transcripts (as in `reel-breakdown`).
+- Cloud session: `env no_proxy=localhost,127.0.0.1 NO_PROXY=localhost,127.0.0.1 pip install --break-system-packages -U --pre "yt-dlp[default]" faster-whisper`; add `--js-runtimes node` for YouTube.
 - Work in `research/creators/<handle>/` in the IV-AI repo. One folder per video: `research/creators/<handle>/<video-id>/`.
 
-## 1. List the page
-- From a reel link, get the handle: `yt-dlp --skip-download --print "%(uploader_id)s %(channel)s" "<reel url>"`.
-- List the videos: `yt-dlp --flat-playlist --print "%(id)s|%(title)s|%(upload_date)s" "https://www.instagram.com/<handle>/reels/"` into `index.tsv`. No login and no cookies (house rule). If Instagram answers 429 or a login wall, stop and ask Ishan, multiple choice: (a) share 10 to 20 specific reel links (recommended), (b) let you use a cookies.txt he exports, (c) skip. Never use browser cookies without his yes.
+## 1. List the page (allowed sites only)
+- YouTube: `yt-dlp --js-runtimes node --flat-playlist --print "%(id)s|%(title)s|%(upload_date)s|%(duration)s|%(view_count)s" "https://www.youtube.com/@<handle>/videos"` (and `/shorts`) into `index.tsv`.
 - Pace downloads: one at a time, 20 to 40 s apart, at most 40 per run; resume from `index.tsv` on the next run.
-- Cloud sessions: even with the environment's network access open, Instagram answers yt-dlp from cloud addresses with a login wall ("Instagram sent an empty media response", seen 14 Oct 2026 on a public reel). Treat that like a 429: stop, and offer Ishan (a) uploading the videos (saved copies or screen recordings) into the chat, which gives the best frame-level evidence (recommended), (b) the creator's handle so you can look for the same tutorials on YouTube, TikTok or his website, or (c) skip.
-- Uploaded videos: put each in `research/creators/<handle>/<n>/` and continue at step 3; ask for the handle and the reel links so every recipe keeps its source.
+- A 429, a bot check or a login wall: stop and ask Ishan, multiple choice: (a) upload the videos (recommended), (b) skip. Never use cookies or a login without his yes.
+- Uploaded videos: put each in `research/creators/<handle>/<n>/` and continue at step 3; ask for the handle and the original links so every recipe keeps its source.
 
 ## 2. Pick what to study
 Rank by relevance to Ishan's productions (`productions/README.md`): effects and edits he can use in reels (Unravel, BitSense, Kendu, events) first; pure promotion or sponsorship last. Study the top 15 to 25, newest first within ties. Record the choice in `index.tsv` (`studied` column).

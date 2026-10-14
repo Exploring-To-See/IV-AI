@@ -54,9 +54,12 @@ Agents: 13 creative specialists (`researcher`, `scriptwriter`, `hook-writer`, `d
 | `bitsense-scriptwriter` | P0 | house (Ishan) | — | Writes, reviews and tightens BitSense Money 101 episode pages in the house format (YAML script lines with vo/caption/highlight/pause, scene directions, audio cues, fact s… |
 | `bitsense-template-research` | P0 | house (Ishan) | — | The self-improving loop for the BitSense episode template |
 | `client-proposal` | P0 | house (Ishan) | — | Writes Ishan's (Kendu Entertainment) client proposals for web app, website and platform builds in the Flexon format - scope, technical approach and commercials in one doc… |
+| `creator-study` | P0 | house (Ishan) | — | Studies a creator's whole page (YouTube in full; Instagram and X from Ishan's uploads) and turns their techniques into playbook recipes, hooks, styles and templates |
+| `effects-playbook` | P0 | house (Ishan) | — | The video effects, edits and motion techniques IV-AI has learned from reference creators, each with a HyperFrames/GSAP/ffmpeg rebuild and when to use it |
 | `gated-production` | P0 | house (Ishan) | — | Ishan's rules for any agent-run creative production that costs money or ships to a brand or client - reels, ads, AI video, avatars, voiceover, images |
 | `heygen-playbook` | P0 | house (Ishan) | — | Ishan's HeyGen playbook - Claude writes, HeyGen produces - with the cost traps, voice and pronunciation fixes, Studio quirks and BitSense learnings |
 | `hook-library` | P0 | house (Ishan) | — | Ishan's analysed library of short-form hooks and CTAs, taken frame by frame from reels he saved, each with its formula, the three layers (frame 0 visual, spoken line, on-… |
+| `link-learn` | P0 | house (Ishan) | — | The entry point for any link Ishan pastes: checks the site allows readers, fetches everything (whole channels), learns what he asks and files it where the team will use it |
 | `master-repo-librarian` | P0 | house (Ishan) | — | Searches Ishan's Master Repo library and files new things into it - GitHub links, skills, plugins, MCP servers, connectors, prompts that worked, setup guides, cheat codes… |
 | `money-educator` | P0 | house (Ishan) | — | Accuracy and teaching craft for money, banking, inflation, investing, global money and money-crisis topics aimed at Indian audiences (BitSense Arcs 1–7 and 10) |
 | `print-pipeline` | P0 | house (Ishan) | — | Ishan's code-first print and social collateral pipeline (used for every Monsoon Pickle League asset) - Python with ReportLab, Pillow, OpenCV, pypdf, pikepdf and fontTools… |

@@ -3224,6 +3224,43 @@
       "archivedAt": null,
       "archivedReason": null,
       "storedFiles": []
+    },
+    {
+      "id": "link-learn",
+      "title": "link-learn (house skill): learn from any link",
+      "url": "https://github.com/Exploring-To-See/IV-AI/tree/main/plugins/ishan-kit/skills/link-learn",
+      "kind": "skill",
+      "bucket": "claude-setup",
+      "status": "active",
+      "summary": "Entry point for every link Ishan pastes: checks the site allows readers, fetches everything (whole YouTube channels), learns what he asks and files it into the library and playbooks.",
+      "useWhen": "Ishan pastes any link (YouTube, Instagram, X, GitHub, article) with or without instructions, or uploads videos he saved from a link.",
+      "howToUse": "/iv-ai:learn <link> [what to learn]. YouTube is fetched in full; Instagram and X go through a browser on Ishan's side or his uploads; GitHub through the librarian and vetting.",
+      "install": "Part of ishan-kit in the IV-AI marketplace.",
+      "compare": "Routes to creator-study (whole pages), reel-breakdown (one video) and master-repo-librarian (repos, prompts, lessons).",
+      "tags": [
+        "links",
+        "learning",
+        "youtube",
+        "instagram",
+        "router"
+      ],
+      "priority": 3,
+      "kit": "ishan-kit",
+      "repoPaths": [
+        "plugins/ishan-kit/skills/creator-study"
+      ],
+      "basis": "read",
+      "confidence": "high",
+      "health": null,
+      "overlap": null,
+      "content": "",
+      "addedBy": null,
+      "addedAt": 1791972514674,
+      "updatedAt": 1791972514674,
+      "prevStatus": null,
+      "archivedAt": null,
+      "archivedReason": null,
+      "storedFiles": []
     }
   ]
 }

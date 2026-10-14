@@ -7,7 +7,7 @@ description: IV-AI's playbook of video effects, edits and motion techniques lear
 
 Every entry was seen in a real reference (source given). Rebuilds use IV-AI's stack: HyperFrames compositions with a paused GSAP timeline (seek-safe, deterministic), ffmpeg for grading and assembly, free assets before paid generation. House rules still win: no bounce or overshoot on text, logo or UI; real product pixels for labels; claims only from approved copy; previews at 540×960 first.
 
-New techniques arrive through `creator-study`. Add them in the same format; keep the list grouped.
+New techniques arrive through `link-learn` and `creator-study`. Add them in the same format; keep the list grouped.
 
 ## Hooks and openings
 
@@ -103,5 +103,5 @@ New techniques arrive through `creator-study`. Add them in the same format; keep
 
 ## Learning queue
 Creators to study next with `creator-study` (on Ishan's computer):
-- instagram.com/reel/Deb-VcJRpxp: creator who breaks down how to make effects and edits. Ishan asked (14 Oct 2026) to study the whole page and add his techniques here.
-- jason_swet profile: rate-limited without login on 13 Oct; needs specific reel links or Ishan's yes to cookies.
+- @willrvail (Will Vail), from instagram.com/reel/Deb-VcJRpxp: breaks down how other creators' effects and edits are made. Ishan asked (14 Oct 2026) to study the whole page and add his techniques here. Instagram refuses automated readers, so this waits on Ishan uploading 10 to 20 of his breakdowns (or a YouTube channel if he has one).
+- jason_swet profile: Instagram, so it also waits on uploads.

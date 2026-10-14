@@ -9,9 +9,10 @@ Run locally; nothing is uploaded. Pairs with the `watch` skill (video-kit) for f
 
 ## 1. Get the file
 
-- Instagram/YouTube/TikTok: `yt-dlp -o "<dir>/%(id)s.%(ext)s" --write-info-json "<url>"` (no login, no cookies). The `.info.json` has the creator, caption, likes and date.
-- Rate-limited (HTTP 429) or a login wall: stop and say so. Never use browser cookies without asking Ishan.
-- Carousels (`/p/...`) usually give only the caption and no images without login: analyse the caption, and ask Ishan to upload screenshots if the images matter.
+- Run WebFetch on the link first. If it refuses the site (`ROBOTS_DISALLOWED`, as Instagram and X do), don't download it by another route: ask Ishan to upload the video (saved copy or screen recording) and use that file.
+- Allowed sites (YouTube): `yt-dlp --js-runtimes node -o "<dir>/%(id)s.%(ext)s" --write-info-json "<url>"` (no login, no cookies). The `.info.json` has the creator, caption, likes and date.
+- Rate-limited (HTTP 429), a bot check or a login wall: stop and say so. Never use browser cookies without asking Ishan.
+- An uploaded file: ask for the original link and the creator's handle so the analysis keeps its source.
 
 ## 2. Run the breakdown
 
