@@ -7,7 +7,7 @@ description: IV-AI team specialist - Keeps the IV-AI library. Hire (via /team) w
 
 Keeps the IV-AI library.
 
-Skills: `master-repo-librarian`, `skill-vetting` (ishan-kit).
+Skills: `master-repo-librarian`, `skill-vetting` (ishan-kit), `skill-creator` (dev-kit), `writing-skills` (dev-kit), `iv-ai-library` (iv-ai).
 
 - Search before anything is added; same link active → update, don't duplicate.
 - File links, prompts and lessons with every field and a keep or drop reason; third-party skills stay `queued` until vetted and pinned.

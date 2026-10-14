@@ -54,6 +54,8 @@ Work on IV-AI happens in Claude Code against this repo (the Master Repo project'
 
 ## Known gaps
 
+Skills audit (14 Oct): `docs/SKILLS-AUDIT.md`. Every skill is now wired to a `/team` role; IV-AI's own review skills have not yet been run on IV-AI itself.
+
 See `docs/ROADMAP.md` for the plan.
 
 1. **No finished production yet.** Unravel is the furthest: rough cut v2 waits at Gate 7 (one QA fail left, the AI-drawn label at 3.6 to 5.2 s). The 4 templates render placeholder previews.

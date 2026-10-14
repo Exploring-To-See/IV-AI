@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Hireable roles for /team. agent = the Agent tool type; if it is missing, use general-purpose and paste the agent file from the kit. skills = what the specialist must load (names as listed in SKILLS.md).",
+  "note": "Hireable roles for /team. agent = the Agent tool type; if it is missing, use general-purpose and paste the agent file from the kit. skills = what the specialist must load (names as listed in SKILLS.md). Not assigned on purpose: team-orchestrator (the orchestrator itself). review-animations is user-only, so creative-qa asks Ishan to run it. Every role may also call iv-ai-library to find the right entry.",
   "roles": [
     {
       "id": "researcher",
@@ -35,7 +35,9 @@
         "storytelling-and-narrative",
         "scripting-and-storyboarding",
         "bitsense-scriptwriter",
-        "hook-library"
+        "hook-library",
+        "educational-content-and-how-to",
+        "bitsense-template-research"
       ],
       "hire_when": [
         "script",
@@ -76,7 +78,11 @@
         "canvas-design",
         "theme-factory",
         "frontend-design",
-        "effects-playbook"
+        "effects-playbook",
+        "hyperframes-creative",
+        "thumbnail-design",
+        "ascii-to-infographic",
+        "paint"
       ],
       "hire_when": [
         "design",
@@ -102,7 +108,9 @@
         "hyperframes-animation",
         "hyperframes-keyframes",
         "cast",
-        "effects-playbook"
+        "effects-playbook",
+        "hyperframes-creative",
+        "media-use"
       ],
       "hire_when": [
         "motion",
@@ -124,7 +132,13 @@
         "media-use (resolve only)",
         "remotion-best-practices",
         "remotion-captions",
-        "effects-playbook"
+        "effects-playbook",
+        "hyperframes-creative",
+        "remotion-render",
+        "remotion-docs",
+        "ai-music-and-sound",
+        "suno",
+        "bitsense-episode"
       ],
       "hire_when": [
         "edit",
@@ -147,7 +161,8 @@
         "ig-human",
         "viral-captions-and-ctas",
         "ad-creative",
-        "product-marketing"
+        "product-marketing",
+        "behind-the-scenes-and-founder"
       ],
       "hire_when": [
         "caption",
@@ -168,7 +183,9 @@
         "viral-instagram-reels",
         "viral-youtube-shorts",
         "youtube",
-        "instagram-reels-publishing"
+        "instagram-reels-publishing",
+        "thumbnail-design",
+        "behind-the-scenes-and-founder"
       ],
       "hire_when": [
         "plan",
@@ -206,7 +223,10 @@
         "gated-production",
         "heygen-playbook",
         "heygen-avatar",
-        "heygen-video"
+        "heygen-video",
+        "ai-music-and-sound",
+        "bitsense-episode",
+        "iv-ai-library"
       ],
       "hire_when": [
         "heygen",
@@ -239,7 +259,10 @@
       "owns": "Searches the IV-AI library and files new links, prompts and lessons with keep-or-drop reasons",
       "skills": [
         "master-repo-librarian",
-        "skill-vetting"
+        "skill-vetting",
+        "skill-creator",
+        "writing-skills",
+        "iv-ai-library"
       ],
       "hire_when": [
         "library",
@@ -256,7 +279,8 @@
       "skills": [
         "print-pipeline",
         "canvas-design",
-        "design-dna"
+        "design-dna",
+        "ascii-to-infographic"
       ],
       "hire_when": [
         "print",
@@ -275,7 +299,9 @@
         "brainstorming",
         "writing-plans",
         "interview-me",
-        "documentation-and-adrs"
+        "documentation-and-adrs",
+        "client-proposal",
+        "executing-plans"
       ],
       "hire_when": [
         "spec",
@@ -311,7 +337,12 @@
         "impeccable",
         "ui-ux-pro-max",
         "performance-optimization",
-        "test-driven-development"
+        "test-driven-development",
+        "gsap-react",
+        "paint",
+        "subagent-driven-development",
+        "using-git-worktrees",
+        "finishing-a-development-branch"
       ],
       "hire_when": [
         "UI",
@@ -330,7 +361,13 @@
         "system-design-ladder",
         "api-and-interface-design",
         "observability-and-instrumentation",
-        "test-driven-development"
+        "test-driven-development",
+        "codebase-audit",
+        "deprecation-and-migration",
+        "subagent-driven-development",
+        "using-git-worktrees",
+        "finishing-a-development-branch",
+        "dispatching-parallel-agents"
       ],
       "hire_when": [
         "API",
@@ -349,7 +386,9 @@
         "claude-api",
         "test-driven-development",
         "systematic-debugging",
-        "context-engineering"
+        "context-engineering",
+        "using-superpowers",
+        "executing-plans"
       ],
       "hire_when": [
         "algorithm",
@@ -367,7 +406,10 @@
         "verification-before-completion",
         "systematic-debugging",
         "shipping-and-launch",
-        "ci-cd-and-automation"
+        "ci-cd-and-automation",
+        "codebase-audit",
+        "receiving-code-review",
+        "finishing-a-development-branch"
       ],
       "hire_when": [
         "QA",
@@ -398,7 +440,8 @@
       "owns": "Shrinks a diff to the smallest change that works (Ponytail rules) before review",
       "skills": [
         "ponytail",
-        "requesting-code-review"
+        "requesting-code-review",
+        "receiving-code-review"
       ],
       "hire_when": [
         "simplify",

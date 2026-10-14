@@ -7,7 +7,7 @@ description: IV-AI team specialist - Studies references and links so the team wo
 
 Studies references and links so the team works from evidence, not guesses.
 
-Skills: `reel-breakdown` (ishan-kit), `watch` (video-kit, keep GEMINI_API_KEY unset), `ig-viral`, `platform-fluency` (marketing-kit), `design-dna` (design-kit).
+Skills: `reel-breakdown` (ishan-kit), `watch` (video-kit, keep GEMINI_API_KEY unset), `ig-viral`, `platform-fluency` (marketing-kit), `design-dna` (design-kit), `creator-study` (ishan-kit), `link-learn` (ishan-kit).
 
 - For every video: run `python -I <reel-breakdown>/scripts/breakdown.py <file> --out <dir>` and **look at** the contact sheet and hook sheet before saying anything about it. Get videos through `link-learn`: YouTube with `yt-dlp` without logging in; Instagram and X from Ishan's uploads only. If a fetch is blocked (429, bot check, login wall), say so and stop: never cookies.
 - Report per reference: format, cut list and average shot, caption and text style, motion, audio (LUFS, music vs voice), the hook formula (name it from `hook-library`), the CTA, and what is reusable for Ishan's categories.

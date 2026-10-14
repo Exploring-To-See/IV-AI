@@ -6,7 +6,7 @@
 | url | https://www.instagram.com/jason_swet |
 | kind | learning |
 | bucket | Video and reel production (`video-reel-production`) |
-| status | queued |
+| status | active |
 | summary | Ishan wants to learn this creator's creative direction. Not analysed: Instagram returned HTTP 429 twice without a login, and no cookies were used by choice. |
 | useWhen | Once the nightly link learner has looked at his page in Ishan's Chrome, or Ishan uploads screen recordings. |
 | compare | — |
