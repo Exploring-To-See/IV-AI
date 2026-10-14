@@ -7,15 +7,15 @@
 | kind | skill |
 | bucket | Motion and animation craft (`motion-animation`) |
 | status | active |
-| summary | emil-design-eng (UI polish and animation taste), animation-vocabulary (names the technique you are describing) and review-animations (a strict motion review you run yourself). |
+| summary | Emil Kowalski's 15 UI and motion skills: emil-design-eng, animate, animate-expo, animation-vocabulary, animation-performance, improve-animations, review-animations, apple-design, break-ui and more. |
 | useWhen | Polishing UI or motion, or when you can describe an effect but not name it. |
-| compare | Complements motion-design; stricter taste, no bounce. |
-| tags | motion, ui-polish, animation |
+| compare | Complements motion-design (principles) and gsap-skills (API) with stricter taste and no bounce. Overlaps genjutsu on web motion; genjutsu goes wider on native platforms. |
+| tags | motion, ui-polish, animation, react-native |
 | kit | video-kit |
 | repoPaths | `plugins/video-kit/skills/emil-design-eng` |
 | basis | read |
 | confidence | high |
-| health | checkedAt: 2026-10-13; stars: 45000; lastCommit: 2026-10-02; license: MIT; pinned: e8a175de22ae1e49370fc144c1f3bb9aeedf988d |
+| health | checkedAt: 2026-10-13; lastCommit: 2026-10-11; license: MIT; stars: 45000 |
 | overlap | — |
 | addedBy | — |
 | addedAt | 2026-10-12 |
@@ -25,14 +25,14 @@
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** Complements motion-design; stricter taste, no bounce.
+**Kept.** Complements motion-design (principles) and gsap-skills (API) with stricter taste and no bounce. Overlaps genjutsu on web motion; genjutsu goes wider on native platforms.
 
 ## How to use
 
-review-animations is user-only: type /review-animations after a draft render; Claude cannot run it.
+Use emil-design-eng for taste and animate to build a specific animation. animation-vocabulary names an effect. review-animations is user-only: type /review-animations after a draft render; Claude cannot run it.
 
 ## Install and setup
 
 ```
-/plugin install video-kit@iv-ai   (pinned emilkowalski/skills@e8a175d; refresh with node scripts/skills-sync.mjs --only emil)
+npx skills@latest add emilkowalski/skills
 ```

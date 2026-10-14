@@ -7,15 +7,15 @@
 | kind | skill |
 | bucket | Social content and marketing (`social-marketing`) |
 | status | active |
-| summary | Marketing skill pack. You use product-marketing (context doc), copywriting, copy-editing, marketing-psychology and ad-creative; the pack has more (social, video, content-strategy). |
-| useWhen | Writing or editing marketing copy, positioning, ads or CTAs for any brand. |
-| compare | Best general marketing pack you vetted. Chosen over ericosiu/ai-marketing-skills and zubair-trabzada/ai-marketing-claude. |
-| tags | marketing, copywriting, ads, positioning |
+| summary | Large marketing skill pack (CRO, copywriting, copy editing, psychology, ads, SEO, email, analytics, social, video and more). product-marketing writes a context doc that every other skill reads first. |
+| useWhen | Writing or editing marketing copy, positioning, ads, emails or CTAs for any brand. |
+| compare | Best general marketing pack you vetted; chosen over the archived ericosiu/ai-marketing-skills and zubair-trabzada/ai-marketing-claude. social-media-skills covers platform content in more depth. |
+| tags | marketing, copywriting, ads, positioning, cro |
 | kit | marketing-kit |
 | repoPaths | `plugins/marketing-kit/skills/copywriting` |
 | basis | read |
 | confidence | high |
-| health | checkedAt: 2026-10-13; stars: 54100; lastCommit: 2026-10-08; license: MIT; pinned: 1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff |
+| health | checkedAt: 2026-10-13; lastCommit: 2026-10-12; license: MIT; stars: 54100 |
 | overlap | — |
 | addedBy | — |
 | addedAt | 2026-10-12 |
@@ -25,14 +25,18 @@
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** Best general marketing pack you vetted. Chosen over ericosiu/ai-marketing-skills and zubair-trabzada/ai-marketing-claude.
+**Kept.** Best general marketing pack you vetted; chosen over the archived ericosiu/ai-marketing-skills and zubair-trabzada/ai-marketing-claude. social-media-skills covers platform content in more depth.
 
 ## How to use
 
-Run product-marketing first so the others read the context doc. Its drafts avoid AI tells.
+1. Run product-marketing to build the context doc. 2. Use copywriting, then copy-editing. 3. Add marketing-psychology or ad-creative as needed. Install single skills with --skill to keep the set small.
 
 ## Install and setup
 
 ```
-/plugin install marketing-kit@iv-ai   (pinned coreyhaines31/marketingskills@1efedbc; refresh with node scripts/skills-sync.mjs --only marketingskills)
+npx skills add coreyhaines31/marketingskills
+npx skills add coreyhaines31/marketingskills --skill cro copywriting
+# or: /plugin marketplace add coreyhaines31/marketingskills
+#     /plugin install marketing-skills
+# your pin: commit 1efedbc
 ```

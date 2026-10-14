@@ -22,7 +22,9 @@ Then install the kits the project needs (`video-kit`, `design-kit`, `marketing-k
 | `dev-kit` | 28 | 8 | `/council` `/team-review` `/audit` `/pm` | Superpowers, security, codebase-audit, system-design-ladder, Ponytail, Addy Osmani's agent skills, the engineering council |
 | `ishan-kit` | 14 | — | — | BitSense skills, money and Bitcoin educators, skill vetting, gated production, client proposals, HeyGen playbook, print pipeline, reel breakdown, hook and style libraries, librarian |
 
-- **Start here:** `CLAUDE.md` (standing instructions), `MASTER_README.md` (the library index), `SKILLS.md` (registry, priorities, pinned sources).
+- **Start here:** `docs/STATUS.md` (where everything lives and what's next), `CLAUDE.md` (standing instructions), `MASTER_README.md` (the library index), `SKILLS.md` (registry, priorities, pinned sources).
+- **Plan:** `docs/ROADMAP.md` · **Vision and product:** `docs/STRATEGY.md` · **Live work:** `productions/README.md`
+- **Web app:** https://claude.ai/artifact/PWMEeMP65ZbZhY7GNcdGqL (source in `apps/web/`)
 - **Reel templates:** `templates/reels/` (history-mini-doc, dialogue-skit, listicle-build, newsroom-kinetic), each with `template.md` and a 540×960 preview.
 - **Research:** `research/reels/` (breakdowns of every reference reel).
 - **claude.ai:** `dist/` holds one upload-ready zip per chat-friendly skill.

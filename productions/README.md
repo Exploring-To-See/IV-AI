@@ -1,0 +1,37 @@
+# Productions
+
+Ishan's live work, so IV-AI knows what it is producing for. One row per production: where its files live, the last known stage, and the next deliverable IV-AI could run as a mission. Update a row when its stage changes. "Last known" comes from the dated source in brackets; confirm before acting on it.
+
+## Content and brand
+
+| Production | Lives in | Last known stage | Next deliverable for IV-AI |
+|---|---|---|---|
+| **Unravel Beauty Secrets**: Vitamin C with Hyaluronic Acid night cream reel (30 s) | Repo `Exploring-To-See/unravel`, branch `unravel-reel-01` (brief, gates, ledger, 27 skills). Web app mission `unravel-vitc-night-cream-30s`. Artifact "Unravel Reel Gate 3" | Gate 3 options shown (10 Oct). Mission plan and animatic ready. Missing: jar size, price, ingredients, certification, IG handle, footage S1 to S7 (13 Oct) | Gate 4 storyboard, then a 540×960 animatic with real footage, then the final render |
+| **BitSense Money 101**, Season 1 (101 Hinglish shorts) | Repo `Exploring-To-See/Bitsense`, branch `claude/content-creation-skills-1txz28` (house skills, LEARNINGS, HeyGen playbook). Artifacts "Introduction to BitSense", "Ep 2 Script Draft", "Ep 3 Script Draft" | Ep 1 v6 template built; Ep 2 and Ep 3 scripts drafted (10 to 12 Oct) | Ep 2 through the HeyGen playbook: voice test, hook batch, storyboard, Video Agent prompt. The newsroom-kinetic template is the chosen BitSense look |
+| **Kendu Entertainment** brand (@kendu.entertainment) | Memory; posters in earlier chats | "YOU KENDU IT" posters; Buy 1 Give 1 tee with SOKO, 100 pieces via Instagram DM (27 Sep) | Reels and posts for the tee campaign from the reel templates |
+| **Hashtag Fridays** party IP (name open: Desi House, Desi Warehouse, Bolly Rot, Ufff) | Memory | Pitching an 8-event alternate-Friday run at Hashtag, Kolkata, with Reverb; budget under ₹2L per event (31 Aug) | The 2 to 3 page pitch deck, then the DJ desk, backdrop and lighting concept |
+
+## Client builds
+
+| Production | Lives in | Last known stage | Next deliverable for IV-AI |
+|---|---|---|---|
+| **HouseView** (houseview.in): website redesign, listings admin console, scraping lead generator | Artifacts "HouseView Console", "HouseView Pune" | Proposal in the Flexon format: 45 days, 4 × 25%, "quiet luxury monograph" direction (12 Oct) | Proposal and PRD pack; then build with `dev-kit` and `design-kit` |
+| **Flexon Sports Hub**: pickleball tournament platform (one web app, three views) | Artifacts: proposal, public view, admin and referee view, team owner view | Proposal sent: ₹80k core + ₹20k additions, 45 days, 4 × 25%, no DUPR integration (30 Sep to 1 Oct) | Build plan once approved, starting from `champions-league-repo` and `pickleball-tournament-repo` |
+| **Travel and MICE portal** (Sojourn) | Artifacts: proposal, PRD and discovery, mobile design concept, clickable prototype, walkthrough | Mobile design approval stage (22 to 23 Sep) | Build once the mobile design is approved |
+
+## Events and sports
+
+| Production | Lives in | Last known stage | Next deliverable for IV-AI |
+|---|---|---|---|
+| **Sprint Society Season 1** (Run · Rave · Repeat) with Mirage, Stadel. | Artifacts: run club proposal, execution plan, season page, bootcamp proposal | 10-run season Oct to Dec; Kendu takes 25% of net; booking prototype planned for Vercel, Razorpay later; bootcamps Nov to Jan at ₹500 to 1,000 (3 Oct) | Booking web app from `sprint-society-repo`; event reels from the templates |
+| **Sprint Society** web app (AI run club) | Repo `Exploring-To-See/Sprint-Society`; coach library `rg6830303/Ishan-AI-Coach` | V1 on Vercel and Supabase; redesign onto the `ss-base` system in progress (FABLE-BRIEF) | Finish the redesign with `/council` |
+| **Turf Slam**: Madora × Mavericks | Artifact "Turf Slam – Madora X Mavericks Retentions" | Retentions published (9 Oct) | Auction and match-day kit from `champions-league-repo` and `print-pipeline` |
+| **1727 Champions League 2.0** auction | Repo `Exploring-To-See/Champions-League-Project` | Auction platform with admin, owner and big-screen consoles (28 Aug) | Reuse for the next auction |
+| **Thirty Three Showdown** (Breathe Pickleball × Pickle Buddies) | Memory | Schedule and scoreboard sheet (3 Oct) | Scoreboard and schedule from the MPL stack |
+
+## Done (kept for reuse)
+
+| Production | What to reuse |
+|---|---|
+| Monsoon Pickle League S1 (23 Aug) | `pickleball-tournament-repo`, `print-pipeline`, mplstats scoreboard |
+| Twin Strings at Hashtag (25 Sep) | Event promo assets |

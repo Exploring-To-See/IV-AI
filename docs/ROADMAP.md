@@ -1,0 +1,46 @@
+# IV-AI roadmap
+
+Written 14 Oct 2026 after collecting every session's work into this repo. IV-AI is judged by what it ships, so the plan is built around finished production.
+
+## Honest assessment
+
+IV-AI has more capability than it uses. It holds 100 skills, 21 agents, 4 templates and a vetted library, but it has not finished one piece of real work yet. These are the reasons:
+
+1. **It plans but does not produce.** The web app's agents are prompts inside one Claude call: they can write a plan, a script or a shot list, but they cannot read a repo, render a frame or commit a file. The Unravel mission is "complete" with every gate ticked, yet no reel exists. Real execution (`/team`, HyperFrames renders, reel analysis) only happened when Claude Code ran on Ishan's computer.
+2. **It does not know Ishan's work.** Until today there was no list of live productions, so every mission started from zero instead of from Unravel's brief, BitSense's house rules or HouseView's proposal.
+3. **Its pieces drifted.** The library existed in three shapes (web app database, repo, plugin zip) that nobody kept in sync. Fixed by hand today; not yet automatic.
+4. **The product layer got ahead of the engine.** A pitch deck, packs and a plugin with an MCP server exist before a single measured result. Buyers will ask for proof, and the proof is shipped work plus Benchmarker numbers.
+5. **The web app grew by bolt-ons.** Three rebuilds in two days into one 128 KB page. It works, but it has not been audited against its own design kit.
+
+## What "much better" means
+
+IV-AI is good when, for any production in `productions/README.md`, Ishan can open a mission, approve gates from his phone, and receive the finished deliverable (a rendered reel, a deck, a proposal, a deployed page) with the skills used and the costs logged. Concretely:
+
+| Check | Target |
+|---|---|
+| Missions that end in a delivered file | Every mission; "complete" means a file exists, not a plan |
+| Each reel template | One real rendered example, not placeholders |
+| Gates | Approved from the web app; the work continues without Ishan opening Claude Code |
+| Library and repo | Same 82+ entries everywhere, synced automatically |
+| The web app itself | Passes an `impeccable` audit with no critical issues |
+| Claims about IV-AI | Backed by Benchmarker runs (same brief, two stacks, scored) |
+
+## Plan
+
+### Phase 0: one home (done 14 Oct)
+Repo is the source of truth; database merged; web app source, mission, packs, scheduled-task setup, status, strategy and productions are all here; the project docs point here.
+
+### Phase 1: make it produce
+1. **Mission runner.** A scheduled task with no schedule, started by a "Run in Claude Code" button on a mission (the web app already calls scheduled tasks for Read now). It clones this repo and the production's repo, works through the mission with `/team` and the kits, stops at each gate, commits outputs under `missions/<id>/` in the production repo, uploads previews to the web app, and writes progress back to the mission. Approving a gate in the web app starts the next run.
+2. **Productions in the web app.** A Productions view that reads `productions/README.md` data: each production with its last stage, next deliverable and a "Start mission" button.
+3. **First real delivery.** Run one production end to end through the runner and fix whatever breaks. Candidates: the Unravel reel (needs facts and footage), BitSense Ep 2 (all inputs exist), the HouseView proposal pack, or a Kendu tee-campaign reel from a template.
+
+### Phase 2: make it excellent
+4. Rebuild the web app with its own `design-kit` (audit first, then fix), add a template gallery with real previews, and show every agent's output with the skills it used.
+5. Automate two-way sync in the scheduled read (database ⇄ `library/library.json`, newer copy wins, then commit and push).
+6. Fill the gaps the Unravel mission found: a cosmetics claims checker, a music licensing source, a phone packshot guide, Bengali voice and captions.
+7. First Benchmarker runs (HyperFrames vs Remotion on the same reel brief).
+
+### Phase 3: make it sellable
+8. Put the plugin and MCP server into this repo (`mcp/`, from the 13 Oct zip if Ishan still has it, otherwise rebuilt from `scripts/library.mjs`), with a pack-only export that strips private notes.
+9. Set prices, fill the deck placeholders, and add a hosted MCP connector for marketplaces that need one.

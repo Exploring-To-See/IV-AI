@@ -7,15 +7,15 @@
 | kind | skill |
 | bucket | Design and UI taste (`design-ui-taste`) |
 | status | active |
-| summary | Design critique and polish for any frontend: audit, typeset, colorize, layout, quieter or bolder, live browser iteration, and a banned-patterns list. |
+| summary | Design guidance for agents: one skill with 24 commands (init, audit, critique, polish, typeset, layout, bolder, quieter and more), live browser iteration and 59 detector rules for AI-looking UI. |
 | useWhen | Designing, auditing or polishing a web app, landing page, dashboard or video frame. |
-| compare | Your primary design critic. Supersedes taste-skill for critique. |
+| compare | Your primary design critic; grew out of Anthropic frontend-design and supersedes the archived taste-skill. genjutsu bunshin defers to it for direction. ui-ux-pro-max is a catalogue, not a critic. |
 | tags | design, critique, ui, typography |
 | kit | design-kit |
 | repoPaths | `plugins/design-kit/skills/impeccable` |
 | basis | read |
 | confidence | high |
-| health | checkedAt: 2026-10-13; stars: 79400; lastCommit: 2026-10-08; license: Apache-2.0; pinned: d631a8827f99414d2b6daba4ef08b7f8701751d7 |
+| health | checkedAt: 2026-10-13; lastCommit: 2026-10-12; license: Apache-2.0; stars: 79400 |
 | overlap | — |
 | addedBy | — |
 | addedAt | 2026-10-12 |
@@ -25,14 +25,17 @@
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** Your primary design critic. Supersedes taste-skill for critique.
+**Kept.** Your primary design critic; grew out of Anthropic frontend-design and supersedes the archived taste-skill. genjutsu bunshin defers to it for direction. ui-ux-pro-max is a catalogue, not a critic.
 
 ## How to use
 
-Run /impeccable audit, then the specific command (typeset, layout, polish). It bans bounce easing, which matches your text rule.
+1. Run npx impeccable install in the project. 2. Run /impeccable init to write PRODUCT.md. 3. Run /impeccable audit, then the specific command (typeset, layout, polish). It bans bounce easing, which matches your text rule.
 
 ## Install and setup
 
 ```
-/plugin install design-kit@iv-ai   (pinned pbakaus/impeccable@d631a88; refresh with node scripts/skills-sync.mjs --only impeccable)
+npx impeccable install
+# then in Claude Code: /impeccable init
+# or: /plugin marketplace add pbakaus/impeccable
+# your pin: commit d631a88
 ```

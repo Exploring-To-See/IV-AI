@@ -1,0 +1,24 @@
+{
+  "agents": [
+    "composer",
+    "orchestrator",
+    "vetter"
+  ],
+  "audience": "Freelancers and small agencies selling web apps and creative work.",
+  "createdAt": 1791910001000,
+  "createdBy": null,
+  "itemIds": [
+    "client-proposal-format",
+    "unravel-gated-production",
+    "superpowers",
+    "sprint-society-audit-prompts",
+    "security-best-practices",
+    "impeccable"
+  ],
+  "licence": "Links to sources plus IV-AI notes, install steps and rankings. No third-party code is copied.",
+  "name": "Client Delivery Stack",
+  "proof": "Used for Flexon Sports Hub and HouseView proposals.",
+  "source": "seed",
+  "tagline": "Scope, propose, gate and ship client builds the same way every time.",
+  "tier": "pro"
+}

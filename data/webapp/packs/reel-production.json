@@ -1,0 +1,29 @@
+{
+  "agents": [
+    "orchestrator",
+    "composer",
+    "vetter",
+    "benchmarker"
+  ],
+  "audience": "Creators, brand studios and agencies making short-form video.",
+  "createdAt": 1791910000000,
+  "createdBy": null,
+  "itemIds": [
+    "unravel-gated-production",
+    "hyperframes-skills",
+    "gsap-skills",
+    "motion-design-skill",
+    "design-dna",
+    "instagram-agent-skill",
+    "claude-video-watch",
+    "heygen-cost-trap",
+    "heygen-mcp",
+    "impeccable"
+  ],
+  "licence": "Links to sources plus IV-AI notes, install steps and rankings. No third-party code is copied.",
+  "name": "Reel Production Stack",
+  "proof": "Proven on the Unravel night cream reel plan.",
+  "source": "seed",
+  "tagline": "From brief to rendered reel with free previews and gated paid calls.",
+  "tier": "pro"
+}

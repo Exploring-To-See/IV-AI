@@ -7,15 +7,15 @@
 | kind | skill |
 | bucket | Video and reel production (`video-reel-production`) |
 | status | active |
-| summary | Official HeyGen skill pack for building, previewing and rendering HTML-based videos locally: hyperframes (entry point), -cli, -core, -animation, -keyframes, -audio, -creative and media-use. |
-| useWhen | Any reel, explainer, promo, captioned clip or motion graphic you want rendered in code, especially from Claude Code where the hosted HyperFrames connector cannot compose or render. |
-| compare | Default video engine for new work (Unravel). Remotion is the older engine behind BitSense; the HyperFrames by HeyGen connector is the hosted version for claude.ai chats. |
+| summary | Official HeyGen skills for HyperFrames, an HTML-to-MP4 video framework: a router, core, cli, animation, keyframes, audio, creative, media-use, registry and studio, plus 11 workflow skills (21 in all). |
+| useWhen | Any reel, explainer, promo, captioned clip or motion graphic rendered in code, especially from Claude Code where the hosted connector cannot compose or render. |
+| compare | Default video engine for new work (Unravel). Remotion official skills are the older engine behind BitSense; the HyperFrames by HeyGen connector is the hosted version. Animation layer builds on GSAP official skills. |
 | tags | video, hyperframes, heygen, reels, render |
 | kit | video-kit |
 | repoPaths | `plugins/video-kit/skills/hyperframes`, `plugins/video-kit/skills/media-use` |
 | basis | read |
 | confidence | high |
-| health | checkedAt: 2026-10-13; stars: 60100; lastCommit: 2026-10-10; license: Apache-2.0; pinned: a9823f719df9a18e1ed004bede9a138c8a9adfc5 |
+| health | checkedAt: 2026-10-13; lastCommit: 2026-10-13; license: Apache-2.0; stars: 61600 |
 | overlap | — |
 | addedBy | — |
 | addedAt | 2026-10-12 |
@@ -25,14 +25,21 @@
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** Default video engine for new work (Unravel). Remotion is the older engine behind BitSense; the HyperFrames by HeyGen connector is the hosted version for claude.ai chats.
+**Kept.** Default video engine for new work (Unravel). Remotion official skills are the older engine behind BitSense; the HyperFrames by HeyGen connector is the hosted version. Animation layer builds on GSAP official skills.
 
 ## How to use
 
-Start every video task with the hyperframes skill; it routes to the others. Render locally with hyperframes-cli. Use media-use only for resolve/search unless a paid generation has been approved.
+Start with /hyperframes; it picks a workflow and installs it on demand. Lint, preview and render with the hyperframes CLI. Use media-use only to resolve or search assets until a paid generation is approved.
 
 ## Install and setup
 
 ```
-/plugin install video-kit@iv-ai   (pinned heygen-com/hyperframes@a9823f7; refresh with node scripts/skills-sync.mjs --only hyperframes)
+# Claude Code plugin
+claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes
+# standalone core set (agents, non-interactive)
+npx hyperframes skills update
+# interactive picker
+npx skills add heygen-com/hyperframes
+# needs Node >= 22; your pin: commit a9823f7
 ```

@@ -7,15 +7,15 @@
 | kind | skill |
 | bucket | Dev workflow and code quality (`dev-workflow`) |
 | status | active |
-| summary | Dev-process skills installed in Sprint Society: brainstorming, writing-plans, executing-plans, subagent-driven-development, dispatching-parallel-agents, test-driven-development, systematic-debugging, verification-before-completion, code review, git worktrees, writing-skills. |
+| summary | Software development method for coding agents: 15 composable skills covering brainstorming, plans, subagent execution, TDD, debugging, code review, worktrees and verification. |
 | useWhen | Any software build in Claude Code: planning a feature, debugging, reviewing, or running parallel subagents. |
-| compare | Covers the process side; impeccable and the design skills cover the UI side. |
+| compare | Covers the process side of a build; impeccable and the design skills cover the UI side. Your Sprint Society agent council is a team of roles, while Superpowers is the method those roles can follow. |
 | tags | dev, planning, tdd, debugging, subagents |
 | kit | dev-kit |
 | repoPaths | `plugins/dev-kit/skills/brainstorming`, `plugins/dev-kit/skills/writing-plans` |
 | basis | read |
-| confidence | medium |
-| health | checkedAt: 2026-10-13; stars: 298100; lastCommit: 2026-10-09; license: MIT; pinned: bb92a77741419a4ab5f06e711a283343f1ada0c3 |
+| confidence | high |
+| health | checkedAt: 2026-10-13; lastCommit: 2026-10-09; license: MIT |
 | overlap | — |
 | addedBy | — |
 | addedAt | 2026-10-12 |
@@ -25,14 +25,17 @@
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** Covers the process side; impeccable and the design skills cover the UI side.
+**Kept.** Covers the process side of a build; impeccable and the design skills cover the UI side. Your Sprint Society agent council is a team of roles, while Superpowers is the method those roles can follow.
 
 ## How to use
 
-Brainstorm, then write a plan, then execute it with subagents. Verify before claiming done.
+1. Install the plugin. 2. Brainstorm the feature, then run writing-plans. 3. Execute with subagent-driven-development or executing-plans. 4. Use systematic-debugging for bugs and verification-before-completion before claiming done.
 
 ## Install and setup
 
 ```
-/plugin install dev-kit@iv-ai   (pinned obra/superpowers@bb92a77; refresh with node scripts/skills-sync.mjs --only superpowers)
+/plugin install superpowers@claude-plugins-official
+# or
+/plugin marketplace add obra/superpowers-marketplace
+/plugin install superpowers@superpowers-marketplace
 ```

@@ -1,0 +1,23 @@
+{
+  "agents": [
+    "composer",
+    "scout"
+  ],
+  "audience": "Creators, marketers and social teams.",
+  "createdAt": 1791910003000,
+  "createdBy": null,
+  "itemIds": [
+    "instagram-agent-skill",
+    "marketingskills",
+    "platform-fluency",
+    "vyral-content-skills",
+    "claude-youtube",
+    "social-media-skills"
+  ],
+  "licence": "Links to sources plus IV-AI notes, install steps and rankings. No third-party code is copied.",
+  "name": "Social Growth Stack",
+  "proof": "One pick per platform, with the overlaps already resolved.",
+  "source": "seed",
+  "tagline": "Hooks, captions, platform rules and content plans for any brand.",
+  "tier": "starter"
+}

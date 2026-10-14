@@ -7,15 +7,15 @@
 | kind | skill |
 | bucket | Motion and animation craft (`motion-animation`) |
 | status | active |
-| summary | Official GreenSock skills: gsap-core (tweens, easing, matchMedia, reduced motion), gsap-timeline (sequencing) and gsap-react. |
+| summary | Official GreenSock skills: gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-react, gsap-frameworks, gsap-utils and gsap-performance. All GSAP plugins are now free. |
 | useWhen | Choreographing text beats, timelines or UI animation in HyperFrames, Remotion or a web app. |
-| compare | Detailed API layer under hyperframes-animation and motion-design. |
-| tags | gsap, animation, timeline |
+| compare | The detailed API layer under hyperframes-animation and motion-design. genjutsu has its own gsap sub-skill; prefer this official one for API accuracy. |
+| tags | gsap, animation, timeline, scrolltrigger |
 | kit | video-kit |
 | repoPaths | `plugins/video-kit/skills/gsap-core` |
 | basis | read |
 | confidence | high |
-| health | checkedAt: 2026-10-13; stars: 16100; lastCommit: 2026-04-21; license: MIT; pinned: aed9cfd3277740755f6bfc1155c7aa645403b760 |
+| health | checkedAt: 2026-10-13; lastCommit: 2026-04-21; license: MIT; stars: 16100 |
 | overlap | — |
 | addedBy | — |
 | addedAt | 2026-10-12 |
@@ -25,14 +25,15 @@
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** Detailed API layer under hyperframes-animation and motion-design.
+**Kept.** The detailed API layer under hyperframes-animation and motion-design. genjutsu has its own gsap sub-skill; prefer this official one for API accuracy.
 
 ## How to use
 
-Inside a video engine, build a paused timeline and seek it per frame.
+Install the set. Use gsap-core and gsap-timeline for sequencing, gsap-react in React. Inside a video engine, build a paused timeline and seek it per frame.
 
 ## Install and setup
 
 ```
-/plugin install video-kit@iv-ai   (pinned greensock/gsap-skills@aed9cfd; refresh with node scripts/skills-sync.mjs --only gsap)
+npx skills add https://github.com/greensock/gsap-skills
+# your pin: commit aed9cfd
 ```

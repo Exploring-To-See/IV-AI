@@ -7,15 +7,15 @@
 | kind | skill |
 | bucket | Design and UI taste (`design-ui-taste`) |
 | status | active |
-| summary | A large searchable database of styles, palettes and font pairings (scripts/search.py) plus web UI design-system guidance. |
-| useWhen | Picking a palette or font pairing fast, or exploring styles for a new brand. |
-| compare | Heavy (138 scripts) and overlaps impeccable for critique. Kept only for its palette and font database. |
-| tags | design, palettes, fonts |
+| summary | UI/UX design intelligence with a searchable local database of styles, palettes, font pairings and UX rules, plus companion skills for brand, design system, banners, slides and UI styling. |
+| useWhen | Picking a palette or font pairing fast, or exploring styles for a new brand or design system. |
+| compare | Heavy and overlaps impeccable for critique; kept for its palette and font database. design-dna captures a style from references, while this one searches a fixed catalogue. genjutsu bundles a copy as a sub-skill. |
+| tags | design, palettes, fonts, design-system |
 | kit | design-kit |
 | repoPaths | `plugins/design-kit/skills/ui-ux-pro-max` |
 | basis | read |
-| confidence | medium |
-| health | checkedAt: 2026-10-13; stars: 134500; lastCommit: 2026-10-09; license: MIT; pinned: 09170eec67eefd46a7ae85de61b40c194020f997 |
+| confidence | high |
+| health | checkedAt: 2026-10-13; lastCommit: 2026-10-12; license: MIT; stars: 134500 |
 | overlap | — |
 | addedBy | — |
 | addedAt | 2026-10-12 |
@@ -25,14 +25,17 @@
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** Heavy (138 scripts) and overlaps impeccable for critique. Kept only for its palette and font database.
+**Kept.** Heavy and overlaps impeccable for critique; kept for its palette and font database. design-dna captures a style from references, while this one searches a fixed catalogue. genjutsu bundles a copy as a sub-skill.
 
 ## How to use
 
-Use the search script for palettes and fonts; ignore its web-only advice when designing video frames.
+Install the plugin, then let it run its search script for a style, palette or font pairing. Take the tokens; ignore its web-only advice when designing video frames. Use impeccable for critique.
 
 ## Install and setup
 
 ```
-/plugin install design-kit@iv-ai   (pinned nextlevelbuilder/ui-ux-pro-max-skill@09170ee; refresh with node scripts/skills-sync.mjs --only ui-ux-pro-max)
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+# or the CLI: npm install -g ui-ux-pro-max-cli
+# BitSense pins commit 09170ee
 ```

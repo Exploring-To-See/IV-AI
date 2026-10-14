@@ -7,15 +7,15 @@
 | kind | skill |
 | bucket | Design and UI taste (`design-ui-taste`) |
 | status | active |
-| summary | Extracts a design system, qualitative style and visual effects from reference images or URLs into a JSON profile, then generates designs from it. |
+| summary | Extracts a visual identity from reference images or URLs into a JSON "Design DNA" (tokens, qualitative style, visual effects), then generates new designs from that profile. |
 | useWhen | You have reference screenshots or reels and want their style captured as reusable tokens. |
-| compare | Unique: nothing else in the library turns references into tokens. |
+| compare | Unique: nothing else in the library turns references into tokens. ui-ux-pro-max searches a fixed catalogue instead; impeccable critiques the result. |
 | tags | design, tokens, reference, style |
 | kit | design-kit |
 | repoPaths | `plugins/design-kit/skills/design-dna` |
 | basis | read |
 | confidence | high |
-| health | checkedAt: 2026-10-13; stars: 1900; lastCommit: 2026-08-28; license: MIT; pinned: 593e39bc9e3652734653bd75544a333d7d43615e |
+| health | checkedAt: 2026-10-13; lastCommit: 2026-08-28; license: MIT; stars: 1900 |
 | overlap | — |
 | addedBy | — |
 | addedAt | 2026-10-12 |
@@ -25,14 +25,16 @@
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** Unique: nothing else in the library turns references into tokens.
+**Kept.** Unique: nothing else in the library turns references into tokens. ui-ux-pro-max searches a fixed catalogue instead; impeccable critiques the result.
 
 ## How to use
 
-Feed it reference frames, keep the JSON in the project, and have other skills build from it.
+1. Install it. 2. Give it reference frames or URLs and save the JSON profile in the project. 3. Ask it, or other design skills, to build from that profile.
 
 ## Install and setup
 
 ```
-/plugin install design-kit@iv-ai   (pinned zanwei/design-dna@593e39b; refresh with node scripts/skills-sync.mjs --only design-dna)
+npx skills add zanwei/design-dna -a claude-code -g -y
+# helper scripts: npm install --prefix ./scripts
+# your pin: commit 593e39b
 ```

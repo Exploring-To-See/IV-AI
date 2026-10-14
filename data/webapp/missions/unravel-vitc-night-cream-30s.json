@@ -1,0 +1,413 @@
+{
+  "client": "Unravel Beauty Secrets",
+  "cost": {
+    "estimate": "Plan and preview: 0 credits. Optional voice test: about 4 HeyGen credits. Full voiceover: priced after the test. No avatar or Seedance calls planned.",
+    "ledger": [],
+    "spentCredits": 0,
+    "spentRupees": 0
+  },
+  "createdAt": 1791910000000,
+  "createdBy": null,
+  "deliverables": [
+    "Brief",
+    "3 hooks",
+    "30 s script with timings",
+    "Caption",
+    "Claims check",
+    "Shot list",
+    "Motion plan",
+    "Voice plan",
+    "Gate list",
+    "Cost estimate",
+    "Skill scorecard"
+  ],
+  "demo": true,
+  "featured": true,
+  "gaps": [
+    "No skincare or cosmetics claims skill: claims were checked by hand against general advertising rules.",
+    "The three saved reel references are not analysed yet: attach the video files so the watch skill can turn them into a template.",
+    "No music licensing source in the library for commercial reels.",
+    "No packshot or product photography guide for phone shoots.",
+    "No Bengali voice or caption skill for a local-language cut."
+  ],
+  "gates": [
+    {
+      "id": "g1",
+      "state": "approved",
+      "title": "Approve brief, hook A and script"
+    },
+    {
+      "id": "g2",
+      "state": "approved",
+      "title": "Brand sends product footage (S1 to S7)"
+    },
+    {
+      "id": "g3",
+      "state": "approved",
+      "title": "Approve free preview on phone"
+    },
+    {
+      "id": "g4",
+      "state": "approved",
+      "title": "Approve any paid call (voice test, about 4 credits)"
+    },
+    {
+      "id": "g5",
+      "state": "approved",
+      "title": "Approve final render"
+    }
+  ],
+  "picks": [
+    {
+      "id": "unravel-gated-production",
+      "role": "orchestrator",
+      "why": "House rules for this client: approval gates, no paid calls before approval, cheapest preview first, ledger, real product pixels, claims limits."
+    },
+    {
+      "id": "instagram-agent-skill",
+      "role": "composer",
+      "why": "Your chosen Instagram skill for Unravel: ig-reel hook formulas and ig-caption for the post copy."
+    },
+    {
+      "id": "platform-fluency",
+      "role": "composer",
+      "why": "Current Reels conventions: safe zones, length, caption and cover rules."
+    },
+    {
+      "id": "hyperframes-skills",
+      "role": "orchestrator",
+      "why": "Default video engine for Unravel: HTML to MP4, free local renders for previews."
+    },
+    {
+      "id": "gsap-skills",
+      "role": "orchestrator",
+      "why": "Timelines for the text beats and ingredient callouts inside HyperFrames."
+    },
+    {
+      "id": "motion-design-skill",
+      "role": "orchestrator",
+      "why": "Decides timing and easing before code. Overshoot is off: your no-bounce rule for text wins."
+    },
+    {
+      "id": "design-dna",
+      "role": "composer",
+      "why": "Turns Unravel's packaging and feed screenshots into reusable tokens so every reel looks like the brand."
+    },
+    {
+      "id": "impeccable",
+      "role": "vetter",
+      "why": "Frame critique before render: typography, contrast and the generic-AI look."
+    },
+    {
+      "id": "claude-video-watch",
+      "role": "benchmarker",
+      "why": "Watches the preview render frame by frame for QA, and the three saved reference reels once they are attached."
+    },
+    {
+      "id": "heygen-cost-trap",
+      "role": "vetter",
+      "why": "Only relevant if a voiceover is approved: voice test first, pitch check, no Seedance."
+    },
+    {
+      "id": "skill-vetting-method",
+      "role": "vetter",
+      "why": "Every skill above is installed from its pinned commit after a vetting pass."
+    }
+  ],
+  "planner": "orchestrator",
+  "preview": {
+    "beats": [
+      {
+        "label": "Hook",
+        "t": 0
+      },
+      {
+        "label": "Problem",
+        "t": 2.5
+      },
+      {
+        "label": "Reveal",
+        "t": 7
+      },
+      {
+        "label": "Ingredients",
+        "t": 13
+      },
+      {
+        "label": "Ritual",
+        "t": 19
+      },
+      {
+        "label": "Close",
+        "t": 26
+      }
+    ],
+    "duration": 30,
+    "shots": [
+      {
+        "id": "S1",
+        "note": "Bedside lamp switches on, warm light, jar soft in frame",
+        "t": 0,
+        "tone": "lamp"
+      },
+      {
+        "id": "S2",
+        "note": "City dusk through a window, hands removing earrings",
+        "t": 2.5,
+        "tone": "dusk"
+      },
+      {
+        "id": "S3",
+        "note": "Jar hero, slow turn on linen, label sharp",
+        "t": 7,
+        "tone": "linen"
+      },
+      {
+        "id": "S4",
+        "note": "Lid off, macro of the cream, finger swirl",
+        "t": 10,
+        "tone": "macro"
+      },
+      {
+        "id": "S5",
+        "note": "Texture smear on the back of a hand, side light",
+        "t": 13,
+        "tone": "skin"
+      },
+      {
+        "id": "S6",
+        "note": "Cleanse, then upward massage, consented model",
+        "t": 19,
+        "tone": "skin"
+      },
+      {
+        "id": "S7",
+        "note": "Jar beside the switched-off lamp, end card",
+        "t": 26,
+        "tone": "night"
+      }
+    ],
+    "texts": [
+      {
+        "lines": [
+          "Your skin does its best work",
+          "after 11 pm."
+        ],
+        "stagger": 0.35,
+        "style": "hook",
+        "t0": 0.3,
+        "t1": 2.4
+      },
+      {
+        "lines": [
+          "Sun.",
+          "Humidity.",
+          "Screens.",
+          "Long day."
+        ],
+        "stagger": 0.9,
+        "style": "list",
+        "t0": 2.7,
+        "t1": 6.9
+      },
+      {
+        "lines": [
+          "Unravel",
+          "Vitamin C Night Cream"
+        ],
+        "stagger": 0.5,
+        "style": "brand",
+        "t0": 7.4,
+        "t1": 12.9
+      },
+      {
+        "lines": [
+          "Vitamin C",
+          "for brighter-looking skin"
+        ],
+        "stagger": 0.3,
+        "style": "callout",
+        "t0": 13.2,
+        "t1": 15.9
+      },
+      {
+        "lines": [
+          "Hyaluronic Acid",
+          "helps hold in moisture"
+        ],
+        "stagger": 0.3,
+        "style": "callout",
+        "t0": 16.1,
+        "t1": 18.9
+      },
+      {
+        "lines": [
+          "1  Cleanse",
+          "2  A pea-sized amount",
+          "3  Massage upwards",
+          "Sleep."
+        ],
+        "stagger": 1.4,
+        "style": "steps",
+        "t0": 19.3,
+        "t1": 25.8
+      },
+      {
+        "lines": [
+          "Wake up to brighter-looking skin.",
+          "Unravel Beauty Secrets",
+          "Link in bio"
+        ],
+        "stagger": 0.5,
+        "style": "cta",
+        "t0": 26.2,
+        "t1": 30
+      }
+    ]
+  },
+  "scoreNote": "Desk scores from the library data (fit for this task, maturity, risk; 1 to 5). Measured scores come when the Benchmarker runs the same brief through each engine.",
+  "scorecard": [
+    {
+      "fit": 5,
+      "id": "hyperframes-skills",
+      "maturity": 4,
+      "note": "Free local renders and your default engine. Needs Node 22 and the pinned commit.",
+      "risk": 2
+    },
+    {
+      "fit": 5,
+      "id": "instagram-agent-skill",
+      "maturity": 3,
+      "note": "Built for Reels hooks and captions; ig-viral cannot fetch Instagram data from the cloud.",
+      "risk": 2
+    },
+    {
+      "fit": 4,
+      "id": "gsap-skills",
+      "maturity": 5,
+      "note": "Official, well maintained; does the text timing.",
+      "risk": 1
+    },
+    {
+      "fit": 4,
+      "id": "motion-design-skill",
+      "maturity": 3,
+      "note": "Good for timing choices; its overshoot default is switched off here.",
+      "risk": 1
+    },
+    {
+      "fit": 4,
+      "id": "design-dna",
+      "maturity": 3,
+      "note": "Only tool in the library that turns brand references into tokens.",
+      "risk": 2
+    },
+    {
+      "fit": 3,
+      "id": "impeccable",
+      "maturity": 4,
+      "note": "Made for web UI; still useful for frame typography and contrast.",
+      "risk": 1
+    },
+    {
+      "fit": 4,
+      "id": "claude-video-watch",
+      "maturity": 4,
+      "note": "Keep API keys unset so media stays local.",
+      "risk": 2
+    },
+    {
+      "fit": 2,
+      "id": "remotion-skills",
+      "maturity": 5,
+      "note": "Not picked: BitSense engine; HyperFrames is the house choice for new work.",
+      "risk": 1
+    },
+    {
+      "fit": 1,
+      "id": "heygen-official-skills",
+      "maturity": 3,
+      "note": "Not picked: avatar video does not suit a product-only reel and is the costliest path.",
+      "risk": 4
+    }
+  ],
+  "shotMedia": {},
+  "stages": [
+    {
+      "agent": "composer",
+      "gate": false,
+      "id": "brief",
+      "output": "Goal: make the night cream the last step of a calm bedtime routine, and get taps on the link in bio.\nAudience: women 22 to 40 in Kolkata and metro India who already use a moisturiser and want brighter-looking skin without harsh products.\nOne message: your skin repairs while you sleep; give it Vitamin C and Hyaluronic Acid at night.\nTone: quiet, warm, unhurried. Lamp-light, not studio-white. No before-and-after.\nFormat: 9:16, 1080x1920, 30 fps, 30 s, sound-off first (every line readable as on-screen text), optional soft voiceover.\nMandatories: real product shots only, brand name and jar on screen by 8 s, link-in-bio close.\nTo confirm with the brand: jar size and price, full ingredient list, whether 'organic' is certified, and Instagram handle.",
+      "state": "done",
+      "title": "Creative brief"
+    },
+    {
+      "agent": "composer",
+      "gate": false,
+      "id": "hooks",
+      "output": "A. Your skin does its best work after 11 pm. Help it.\nB. The last thing your skin touches tonight matters most.\nC. Kolkata humidity all day. This, all night.\nRecommendation: A for the first post (curiosity plus a clear time cue), C as a local variant for a second cut.",
+      "state": "done",
+      "title": "Hook options (pick one)"
+    },
+    {
+      "agent": "composer",
+      "gate": false,
+      "id": "script",
+      "output": "0.0 to 2.5 s | HOOK | Text: Your skin does its best work after 11 pm. | VO (optional): Your skin does its best work while you sleep.\n2.5 to 7.0 s | PROBLEM | Text: Sun. Humidity. Screens. Long day. | VO: After a long day of sun and city air, it needs more than water.\n7.0 to 13.0 s | REVEAL | Text: Unravel Vitamin C Night Cream | VO: Meet the Unravel Vitamin C Night Cream.\n13.0 to 19.0 s | INGREDIENTS | Callout 1: Vitamin C, for brighter-looking skin. Callout 2: Hyaluronic Acid, helps hold in moisture. | VO: Vitamin C for a brighter look, Hyaluronic Acid to keep skin hydrated overnight.\n19.0 to 26.0 s | RITUAL | Text: 1 Cleanse. 2 A pea-sized amount. 3 Massage upwards. Sleep. | VO: Cleanse, smooth on a little, and sleep.\n26.0 to 30.0 s | CLOSE | Text: Wake up to brighter-looking skin. Unravel Beauty Secrets. Link in bio. | VO: Wake up to skin that looks rested. Unravel.\nCaption draft (ig-caption): Bedtime, but make it skincare. Our Vitamin C Night Cream pairs Vitamin C with Hyaluronic Acid for brighter-looking, hydrated skin by morning. Patch test first. Link in bio. #nightroutine #skincareindia #vitaminc",
+      "state": "done",
+      "title": "Script and on-screen text (30 s)"
+    },
+    {
+      "agent": "vetter",
+      "gate": false,
+      "id": "claims",
+      "output": "Kept: brighter-looking, helps hold in moisture, hydrated, looks rested. These describe appearance and feel, which a cosmetic can claim with ordinary substantiation.\nRemoved: removes pigmentation, reverses ageing, dermatologist approved, clinically proven, 100% natural. Each needs proof the brand has not supplied, and some read as drug claims.\nNeeds the brand's evidence before use: organic (certificate), any percentage of Vitamin C, any time claim like 'in 7 days'.\nAdded: 'Patch test first' in the caption.\nThis is a production check, not legal advice: the brand signs off the final wording.",
+      "state": "done",
+      "title": "Claims check"
+    },
+    {
+      "agent": "orchestrator",
+      "gate": false,
+      "id": "shots",
+      "output": "S1 0.0 s | Bedside lamp switching on, warm light, blurred jar in frame | brand phone shoot, 4 s, vertical\nS2 2.5 s | City dusk or a window with rain, then hands removing earrings | brand shoot or licensed stock, 4 s\nS3 7.0 s | Jar hero, slow 10 degree turn on a linen cloth, label sharp | brand shoot, 6 s, tripod\nS4 10.0 s | Lid off, macro of the cream surface, finger swirl | brand shoot, 3 s, macro or phone 2x\nS5 13.0 s | Texture smear on the back of a hand, side light | brand shoot, 6 s\nS6 19.0 s | Face, cleanse then upward massage, no before-and-after | brand shoot with consented model, 7 s\nS7 26.0 s | Jar beside the switched-off lamp, end card | brand shoot, 4 s\nPhone settings: 4K 30 fps, locked exposure, lamp at 2700 to 3000 K, no beauty filters.\nIf footage is late: build the full preview with greyed placeholder boxes labelled with each shot number, so timing can be approved first.",
+      "state": "done",
+      "title": "Shot list (real product pixels only)"
+    },
+    {
+      "agent": "orchestrator",
+      "gate": false,
+      "id": "motion",
+      "output": "Engine: HyperFrames composition, GSAP timelines, rendered locally (free).\nTokens: run design-dna on the jar label and the last 9 feed posts; until then use the label's own colours, one serif for the brand line and one clean sans for callouts.\nType: text enters with a 300 ms fade and 12 px rise, ease power2.out. No bounce, no overshoot on text (your rule overrides motion-design's default).\nIngredient callouts: a thin line draws from the jar to the label text, 400 ms, then holds 2 s.\nCuts: on the beat every 2 to 3 s; one slow push-in on S3.\nSafe zones: keep text out of the top 250 px and bottom 340 px of 1920, and 60 px from the sides, so Reels UI never covers it.\nAudio: soft lo-fi or piano bed at -18 LUFS under VO, ambience never drops to silence.\nCritique: run impeccable audit on frames at 0, 8, 15, 22 and 29 s before the first render.",
+      "state": "done",
+      "title": "Motion and design plan"
+    },
+    {
+      "agent": "orchestrator",
+      "gate": true,
+      "id": "voice",
+      "output": "Default: no voiceover; the reel works sound-off with text and music.\nIf you approve a voice: one create_speech test on the full script through the HeyGen connector (about 4 credits, per your cost-trap entry) to check pace and length, then a per-line pitch check and re-voice any line more than 4 semitones off its neighbours.\nNot used: avatar video, Video Agent and Seedance cinematic avatar (177 credits for one 7 s clip last time). HeyGen official skills say skip for product-only reels like this one.\nLanguage: English first; a Bengali or Hinglish cut is a second, separate approval.",
+      "state": "approved",
+      "title": "Voice plan (optional, paid)"
+    },
+    {
+      "agent": "orchestrator",
+      "gate": true,
+      "id": "preview",
+      "output": "Now: a free browser animatic in the Preview tab plays the full 30 s at 9:16 with the planned timing, on-screen text, ingredient callouts, slow push-ins and Reels safe zones. Grey cards stand in for S1 to S7 until the brand's photos or clips are added to each shot.\nNext, after the footage gate: render a 540x960 preview locally with HyperFrames (0 credits) from the same timeline.\nReview on a phone, not a laptop, at full brightness and at 50%.\nThen claude-video-watch checks the render: every text beat readable for at least 1.5 s, nothing inside the Reels UI zones, no frame where the jar label is unreadable.",
+      "state": "approved",
+      "title": "Free preview render"
+    },
+    {
+      "agent": "benchmarker",
+      "gate": true,
+      "id": "final",
+      "output": "Render 1080x1920 twice and compare file hashes and a frame at each beat (render-twice QA from your Unravel rules).\nLog the decision and any paid calls in production/ledger.md and production/decisions.md.\nDeliver: MP4, cover frame at 7.5 s, caption, 3 hook variants for testing.",
+      "state": "approved",
+      "title": "Final render and QA"
+    }
+  ],
+  "status": "complete",
+  "summary": "A text-led, product-first 9:16 reel: a sleep-time hook, a macro texture reveal, two ingredient callouts with safe claim wording, a 3-step night ritual and a link-in-bio close. Built in HyperFrames with GSAP, from real product footage. Plan cost so far: 0 credits, Rs 0.",
+  "task": "Make a 30 second Instagram reel for Unravel Beauty Secrets' Vitamin C with Hyaluronic Acid Night Cream. Plan only: no paid generation until approved.",
+  "title": "Unravel Vitamin C night cream reel (30 s)"
+}

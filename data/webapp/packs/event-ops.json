@@ -1,0 +1,22 @@
+{
+  "agents": [
+    "orchestrator",
+    "composer"
+  ],
+  "audience": "Event organisers and sports leagues (done-for-you service).",
+  "createdAt": 1791910004000,
+  "createdBy": null,
+  "itemIds": [
+    "champions-league-repo",
+    "pickleball-tournament-repo",
+    "print-pipeline",
+    "ishan-ai-coach",
+    "sprint-society-repo"
+  ],
+  "licence": "Your own code. Licence it directly or deliver it as a service.",
+  "name": "Event Ops Stack",
+  "proof": "Built from your own repos: sell as a service or licence, not as third-party content.",
+  "source": "seed",
+  "tagline": "Registration, auctions, print kits and AI coaching for sports events.",
+  "tier": "service"
+}

@@ -3,7 +3,7 @@
 IV-AI is Ishan's Master Repo: every skill, agent, command, workflow, template and lesson he uses, packaged as a Claude Code plugin marketplace (`iv-ai`), plus `/team`, which builds an AI team for any task.
 
 ## Start of every session
-1. Read `MASTER_README.md` (the library index: what exists and when to use it) and `SKILLS.md` (which skill wins when two disagree).
+1. Read `docs/STATUS.md` (where every IV-AI piece lives, what happened in each session, known gaps), `MASTER_README.md` (the library index: what exists and when to use it) and `SKILLS.md` (which skill wins when two disagree). For production work, find the production in `productions/README.md` and open its repo or artifacts first.
 2. For the task at hand, use every entry and skill whose "Use when" fits. Project house rules (that project's CLAUDE.md, brief, LEARNINGS) are P0 and outrank anything here.
 3. If the task needs more than one specialist, run `/team <task>` (team-kit). The main session orchestrates; specialists never spawn other specialists.
 4. **Say which entries and skills you used**, at the end of your reply.
@@ -26,3 +26,12 @@ IV-AI is Ishan's Master Repo: every skill, agent, command, workflow, template an
 - `templates/reels/<name>/` — HyperFrames reel templates with `template.md` and a 540×960 preview
 - `research/reels/<id>/` — reel breakdowns (contact sheet, cuts, transcript, analysis)
 - `dist/` — one zip per skill for uploading to claude.ai (see `dist/README.md`)
+- `docs/` — `STATUS.md` (one home, timeline, gaps), `STRATEGY.md` (vision and product decisions), `ROADMAP.md` (plan and quality bar)
+- `productions/README.md` — Ishan's live work, where it lives, last stage, next deliverable
+- `apps/web/` — the IV-AI web app source and its database layout · `data/webapp/` — mission and pack exports
+- `ops/` — scheduled tasks (`scheduled-read.md`)
+
+## Keep it one home
+- Anything durable made in a chat or the web app (a doc, a decision, a mission, a pack) is copied into this repo and committed. Chats are for talking; the repo is the record.
+- After changing `library/library.json` or the web app database, sync the other side (newer copy of each entry wins) until the scheduled read does it automatically.
+- After a status change, update `docs/STATUS.md` and the matching row in `productions/README.md`, and refresh the project doc `claude/IV_AI_STATUS.md`.

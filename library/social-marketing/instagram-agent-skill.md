@@ -7,15 +7,15 @@
 | kind | skill |
 | bucket | Social content and marketing (`social-marketing`) |
 | status | active |
-| summary | Reel scripts with hooks from 26 scored formulas, captions with a linter, viral-reel research into a swipe file, and a humanizer that strips AI tells. |
-| useWhen | Writing an Instagram reel, caption or hook, or researching what works in a niche. |
-| compare | Your newer pick for Instagram (Unravel, Oct 10). Use it over vyral content-skills for Instagram. |
+| summary | 13 Instagram skills: reel scripts from 26 scored hook formulas, captions, carousels, stories, DMs, replies, profile audit, weekly plan, viral-reel research and a humanizer that strips AI tells. |
+| useWhen | Writing an Instagram reel, caption, carousel or hook, or researching what works in a niche. |
+| compare | Your newer pick for Instagram (Unravel). Use it over vyral content-skills and social-media-skills for Instagram scripts and captions; vyral stays for Shorts. |
 | tags | instagram, reels, captions, hooks |
 | kit | marketing-kit |
 | repoPaths | `plugins/marketing-kit/skills/ig-reel` |
 | basis | read |
 | confidence | high |
-| health | checkedAt: 2026-10-13; stars: 828; lastCommit: 2026-09-13; license: MIT; pinned: d03c56bb598be770c60b201f94237e5d1a4268a6 |
+| health | checkedAt: 2026-10-13; lastCommit: 2026-09-13; license: MIT; stars: 828 |
 | overlap | — |
 | addedBy | — |
 | addedAt | 2026-10-12 |
@@ -25,14 +25,18 @@
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** Your newer pick for Instagram (Unravel, Oct 10). Use it over vyral content-skills for Instagram.
+**Kept.** Your newer pick for Instagram (Unravel). Use it over vyral content-skills and social-media-skills for Instagram scripts and captions; vyral stays for Shorts.
 
 ## How to use
 
-ig-reel and ig-caption call ig-human automatically. ig-viral relies on uploads where Instagram is blocked.
+Copy the ig-* skills, then run /ig-reel, /ig-caption or /ig-plan. ig-human runs on drafts automatically. ig-viral needs reel data, which cloud sandboxes cannot fetch from Instagram. Nothing posts without you.
 
 ## Install and setup
 
 ```
-/plugin install marketing-kit@iv-ai   (pinned Jakeschincariol/instagram-agent-skill@d03c56b; refresh with node scripts/skills-sync.mjs --only instagram)
+git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
+cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/
+# or: /plugin marketplace add Jakeschincariol/instagram-agent-skill
+#     /plugin install instagram-agent
+# your pin: commit d03c56b
 ```

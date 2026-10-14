@@ -7,15 +7,15 @@
 | kind | skill |
 | bucket | Social content and marketing (`social-marketing`) |
 | status | active |
-| summary | Large content-type pack. You use instagram-reels-publishing, behind-the-scenes-and-founder, ai-music-and-sound, suno, educational-content-and-how-to, storytelling-and-narrative, scripting-and-storyboarding, thumbnail-design and content-calendar. |
+| summary | 106 social media skills across 14 topics: brand and voice, planning, writing, video, music, design, growth, community and analytics. Each reads your brand profile first; nothing posts without your go. |
 | useWhen | Planning content types, storyboards, thumbnails, music beds or a release calendar. |
-| compare | Low stars but text-only and broad. Overlaps instagram-agent-skill on scripts and captions; use ig-* for those. |
-| tags | social, content, storyboard, music |
+| compare | Broadest pack here. Overlaps instagram-agent-skill on Reels scripts and captions (use ig-* there) and marketingskills on strategy. Unique for music, storyboard and thumbnail skills. |
+| tags | social, content, storyboard, music, calendar |
 | kit | marketing-kit |
 | repoPaths | `plugins/marketing-kit/skills/scripting-and-storyboarding` |
 | basis | read |
 | confidence | high |
-| health | checkedAt: 2026-10-13; stars: 137; lastCommit: 2026-07-19; license: MIT; pinned: 6e30eeb2f6736bda8683b6bbaa674af3641d7945 |
+| health | checkedAt: 2026-10-13; lastCommit: 2026-07-19; license: MIT; stars: 137 |
 | overlap | — |
 | addedBy | — |
 | addedAt | 2026-10-12 |
@@ -25,14 +25,18 @@
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** Low stars but text-only and broad. Overlaps instagram-agent-skill on scripts and captions; use ig-* for those.
+**Kept.** Broadest pack here. Overlaps instagram-agent-skill on Reels scripts and captions (use ig-* there) and marketingskills on strategy. Unique for music, storyboard and thumbnail skills.
 
 ## How to use
 
-Pick the content-type skill that matches the post. Its before-after skill is risky for skincare claims; avoid it for Unravel.
+Run brand-profile first so the others read it. Then pick the matching skill (scripting-and-storyboarding, content-calendar, thumbnail-design, ai-music-and-sound). Avoid before-after-and-transformation for skincare claims.
 
 ## Install and setup
 
 ```
-/plugin install marketing-kit@iv-ai   (pinned social-media-skills/skills@6e30eeb; refresh with node scripts/skills-sync.mjs --only social)
+npx skills add social-media-skills/skills -g -a claude-code -s '*' -y
+# one skill: -s <skill-name>
+# or: /plugin marketplace add social-media-skills/skills
+#     /plugin install social-media-skills@social-media-skills
+# your pin: commit 6e30eeb
 ```

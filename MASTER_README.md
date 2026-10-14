@@ -52,13 +52,13 @@ Reach for it when you need to know what Claude itself can do or how a connector 
 ### Anthropic official skills
 - Type: Skill · Entry: [library/claude-setup/anthropic-skills.md](library/claude-setup/anthropic-skills.md)
 - Link: https://github.com/anthropics/skills
-- What it is: Official skills from Anthropic: frontend-design, canvas-design, theme-factory, skill-creator, and the document skills (pdf, docx, pptx, xlsx). IV-AI installs frontend-design, canvas-design and theme-factory (design-kit) and skill-creator (dev-kit); the document skills are built into Claude.
-- Use when: Writing a new house skill (skill-creator), or giving Claude Code the same document and design skills claude.ai already has.
-- How to use: In claude.ai these are built in. In Claude Code, install only the ones a project needs.
-- Compared with alternatives: Its pdf, pptx and xlsx skills supersede the copies in Sprint Society. frontend-design overlaps impeccable; keep impeccable as the critic.
+- What it is: Anthropic skills repo: examples (frontend-design, canvas-design, theme-factory, skill-creator, mcp-builder, webapp-testing) plus the docx, pdf, pptx and xlsx skills behind Claude's file features.
+- Use when: Writing a new house skill (skill-creator), building an MCP server, or giving Claude Code the document and design skills claude.ai already has.
+- How to use: In claude.ai these are built in. In Claude Code, add the marketplace and install document-skills or example-skills, or copy only the folders a project needs. Use template/SKILL.md as the starting point for new skills.
+- Compared with alternatives: Its pdf, pptx and xlsx skills supersede the archived Sprint Society copies. frontend-design is the base impeccable grew from; keep impeccable as the critic.
 - In this repo: kit `design-kit`, `plugins/design-kit/skills/frontend-design`, `plugins/dev-kit/skills/skill-creator`
-- Repo health: 180300 stars, last commit 2026-10-09, Apache-2.0, pinned 3337550
-- Tags: anthropic, official, skill-creator, documents
+- Repo health: 180300 stars, last commit 2026-10-09, Apache-2.0 (document skills source-available)
+- Tags: anthropic, official, skill-creator, documents, mcp
 
 ### Claude Dispatch (phone to desktop)
 - Type: Guide · Entry: [library/claude-setup/claude-dispatch.md](library/claude-setup/claude-dispatch.md)
@@ -120,35 +120,35 @@ Reach for it when you are designing or polishing a web app, landing page, deck o
 ### design-dna
 - Type: Skill · Entry: [library/design-ui-taste/design-dna.md](library/design-ui-taste/design-dna.md)
 - Link: https://github.com/zanwei/design-dna
-- What it is: Extracts a design system, qualitative style and visual effects from reference images or URLs into a JSON profile, then generates designs from it.
+- What it is: Extracts a visual identity from reference images or URLs into a JSON "Design DNA" (tokens, qualitative style, visual effects), then generates new designs from that profile.
 - Use when: You have reference screenshots or reels and want their style captured as reusable tokens.
-- How to use: Feed it reference frames, keep the JSON in the project, and have other skills build from it.
-- Compared with alternatives: Unique: nothing else in the library turns references into tokens.
+- How to use: 1. Install it. 2. Give it reference frames or URLs and save the JSON profile in the project. 3. Ask it, or other design skills, to build from that profile.
+- Compared with alternatives: Unique: nothing else in the library turns references into tokens. ui-ux-pro-max searches a fixed catalogue instead; impeccable critiques the result.
 - In this repo: kit `design-kit`, `plugins/design-kit/skills/design-dna`
-- Repo health: 1900 stars, last commit 2026-08-28, MIT, pinned 593e39b
+- Repo health: 1900 stars, last commit 2026-08-28, MIT
 - Tags: design, tokens, reference, style
 
 ### impeccable
 - Type: Skill · Entry: [library/design-ui-taste/impeccable.md](library/design-ui-taste/impeccable.md)
 - Link: https://github.com/pbakaus/impeccable
-- What it is: Design critique and polish for any frontend: audit, typeset, colorize, layout, quieter or bolder, live browser iteration, and a banned-patterns list.
+- What it is: Design guidance for agents: one skill with 24 commands (init, audit, critique, polish, typeset, layout, bolder, quieter and more), live browser iteration and 59 detector rules for AI-looking UI.
 - Use when: Designing, auditing or polishing a web app, landing page, dashboard or video frame.
-- How to use: Run /impeccable audit, then the specific command (typeset, layout, polish). It bans bounce easing, which matches your text rule.
-- Compared with alternatives: Your primary design critic. Supersedes taste-skill for critique.
+- How to use: 1. Run npx impeccable install in the project. 2. Run /impeccable init to write PRODUCT.md. 3. Run /impeccable audit, then the specific command (typeset, layout, polish). It bans bounce easing, which matches your text rule.
+- Compared with alternatives: Your primary design critic; grew out of Anthropic frontend-design and supersedes the archived taste-skill. genjutsu bunshin defers to it for direction. ui-ux-pro-max is a catalogue, not a critic.
 - In this repo: kit `design-kit`, `plugins/design-kit/skills/impeccable`
-- Repo health: 79400 stars, last commit 2026-10-08, Apache-2.0, pinned d631a88
+- Repo health: 79400 stars, last commit 2026-10-12, Apache-2.0
 - Tags: design, critique, ui, typography
 
 ### ui-ux-pro-max
 - Type: Skill · Entry: [library/design-ui-taste/ui-ux-pro-max.md](library/design-ui-taste/ui-ux-pro-max.md)
 - Link: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
-- What it is: A large searchable database of styles, palettes and font pairings (scripts/search.py) plus web UI design-system guidance.
-- Use when: Picking a palette or font pairing fast, or exploring styles for a new brand.
-- How to use: Use the search script for palettes and fonts; ignore its web-only advice when designing video frames.
-- Compared with alternatives: Heavy (138 scripts) and overlaps impeccable for critique. Kept only for its palette and font database.
+- What it is: UI/UX design intelligence with a searchable local database of styles, palettes, font pairings and UX rules, plus companion skills for brand, design system, banners, slides and UI styling.
+- Use when: Picking a palette or font pairing fast, or exploring styles for a new brand or design system.
+- How to use: Install the plugin, then let it run its search script for a style, palette or font pairing. Take the tokens; ignore its web-only advice when designing video frames. Use impeccable for critique.
+- Compared with alternatives: Heavy and overlaps impeccable for critique; kept for its palette and font database. design-dna captures a style from references, while this one searches a fixed catalogue. genjutsu bundles a copy as a sub-skill.
 - In this repo: kit `design-kit`, `plugins/design-kit/skills/ui-ux-pro-max`
-- Repo health: 134500 stars, last commit 2026-10-09, MIT, pinned 09170ee
-- Tags: design, palettes, fonts
+- Repo health: 134500 stars, last commit 2026-10-12, MIT
+- Tags: design, palettes, fonts, design-system
 
 
 ## Dev workflow and code quality
@@ -262,12 +262,12 @@ Reach for it when you are planning, building, debugging, reviewing or auditing c
 ### Superpowers (obra)
 - Type: Skill · Entry: [library/dev-workflow/superpowers.md](library/dev-workflow/superpowers.md)
 - Link: https://github.com/obra/superpowers
-- What it is: Dev-process skills installed in Sprint Society: brainstorming, writing-plans, executing-plans, subagent-driven-development, dispatching-parallel-agents, test-driven-development, systematic-debugging, verification-before-completion, code review, git worktrees, writing-skills.
+- What it is: Software development method for coding agents: 15 composable skills covering brainstorming, plans, subagent execution, TDD, debugging, code review, worktrees and verification.
 - Use when: Any software build in Claude Code: planning a feature, debugging, reviewing, or running parallel subagents.
-- How to use: Brainstorm, then write a plan, then execute it with subagents. Verify before claiming done.
-- Compared with alternatives: Covers the process side; impeccable and the design skills cover the UI side.
+- How to use: 1. Install the plugin. 2. Brainstorm the feature, then run writing-plans. 3. Execute with subagent-driven-development or executing-plans. 4. Use systematic-debugging for bugs and verification-before-completion before claiming done.
+- Compared with alternatives: Covers the process side of a build; impeccable and the design skills cover the UI side. Your Sprint Society agent council is a team of roles, while Superpowers is the method those roles can follow.
 - In this repo: kit `dev-kit`, `plugins/dev-kit/skills/brainstorming`, `plugins/dev-kit/skills/writing-plans`
-- Repo health: 298100 stars, last commit 2026-10-09, MIT, pinned bb92a77
+- Repo health: last commit 2026-10-09, MIT
 - Tags: dev, planning, tdd, debugging, subagents
 
 ### System design ladder
@@ -340,45 +340,45 @@ Reach for it when a scene or interface needs movement that feels deliberate and 
 ### Emil Kowalski skills
 - Type: Skill · Entry: [library/motion-animation/emil-skills.md](library/motion-animation/emil-skills.md)
 - Link: https://github.com/emilkowalski/skills
-- What it is: emil-design-eng (UI polish and animation taste), animation-vocabulary (names the technique you are describing) and review-animations (a strict motion review you run yourself).
+- What it is: Emil Kowalski's 15 UI and motion skills: emil-design-eng, animate, animate-expo, animation-vocabulary, animation-performance, improve-animations, review-animations, apple-design, break-ui and more.
 - Use when: Polishing UI or motion, or when you can describe an effect but not name it.
-- How to use: review-animations is user-only: type /review-animations after a draft render; Claude cannot run it.
-- Compared with alternatives: Complements motion-design; stricter taste, no bounce.
+- How to use: Use emil-design-eng for taste and animate to build a specific animation. animation-vocabulary names an effect. review-animations is user-only: type /review-animations after a draft render; Claude cannot run it.
+- Compared with alternatives: Complements motion-design (principles) and gsap-skills (API) with stricter taste and no bounce. Overlaps genjutsu on web motion; genjutsu goes wider on native platforms.
 - In this repo: kit `video-kit`, `plugins/video-kit/skills/emil-design-eng`
-- Repo health: 45000 stars, last commit 2026-10-02, MIT, pinned e8a175d
-- Tags: motion, ui-polish, animation
+- Repo health: 45000 stars, last commit 2026-10-11, MIT
+- Tags: motion, ui-polish, animation, react-native
 
 ### genjutsu (cast, paint and the jutsu library)
 - Type: Skill · Entry: [library/motion-animation/genjutsu.md](library/motion-animation/genjutsu.md)
 - Link: https://github.com/AThevon/genjutsu
-- What it is: Creative motion thesis (cast), an art-direction pipeline (paint), and a sub-skill library covering framer-motion, GSAP, three.js/R3F, CSS-native motion, canvas generative art, SwiftUI and Jetpack Compose motion.
-- Use when: Motion for native apps (Sprint Society iOS/Android) or a platform-specific animation stack.
-- How to use: Take its taste and platform recipes; your P0 rules still win.
-- Compared with alternatives: Overlaps motion-design for principles. Its SwiftUI and Compose sub-skills are unique in your library.
+- What it is: Creative coding skills: cast (motion), paint (art direction to design system), bunshin (whole-site build), plus a library for GSAP, framer-motion, R3F, SwiftUI and Compose.
+- Use when: Motion for native apps (Sprint Society iOS/Android), a platform-specific animation stack, or a full site redesign with strong art direction.
+- How to use: Install with the URL so the modules come along. Describe the task or run /genjutsu (cast for motion, paint for a visual system, bunshin for a whole site). Your P0 rules still win over its taste.
+- Compared with alternatives: Overlaps motion-design for principles and gsap-skills for the API. Its SwiftUI and Compose sub-skills are unique here. bunshin hands direction to impeccable and bundles a ui-ux-pro-max copy.
 - In this repo: kit `video-kit`, `plugins/video-kit/skills/cast`, `plugins/video-kit/skills/_jutsu`
-- Repo health: last commit 2026-10-06, MIT, pinned e92bb1b
+- Repo health: last commit 2026-10-06, MIT
 - Tags: motion, swiftui, compose, framer-motion, r3f
 
 ### GSAP official skills
 - Type: Skill · Entry: [library/motion-animation/gsap-skills.md](library/motion-animation/gsap-skills.md)
 - Link: https://github.com/greensock/gsap-skills
-- What it is: Official GreenSock skills: gsap-core (tweens, easing, matchMedia, reduced motion), gsap-timeline (sequencing) and gsap-react.
+- What it is: Official GreenSock skills: gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-react, gsap-frameworks, gsap-utils and gsap-performance. All GSAP plugins are now free.
 - Use when: Choreographing text beats, timelines or UI animation in HyperFrames, Remotion or a web app.
-- How to use: Inside a video engine, build a paused timeline and seek it per frame.
-- Compared with alternatives: Detailed API layer under hyperframes-animation and motion-design.
+- How to use: Install the set. Use gsap-core and gsap-timeline for sequencing, gsap-react in React. Inside a video engine, build a paused timeline and seek it per frame.
+- Compared with alternatives: The detailed API layer under hyperframes-animation and motion-design. genjutsu has its own gsap sub-skill; prefer this official one for API accuracy.
 - In this repo: kit `video-kit`, `plugins/video-kit/skills/gsap-core`
-- Repo health: 16100 stars, last commit 2026-04-21, MIT, pinned aed9cfd
-- Tags: gsap, animation, timeline
+- Repo health: 16100 stars, last commit 2026-04-21, MIT
+- Tags: gsap, animation, timeline, scrolltrigger
 
 ### motion-design (LottieFiles)
 - Type: Skill · Entry: [library/motion-animation/motion-design-skill.md](library/motion-animation/motion-design-skill.md)
 - Link: https://github.com/LottieFiles/motion-design-skill
-- What it is: Motion principles: easing families, duration scales, stagger, choreography, Disney principles adapted for UI, plus a quality checklist.
+- What it is: Motion principles for agents: an 8-step checklist, personality archetypes, easing and duration tables, Disney principles for UI, choreography, emotion mapping, ready patterns and a quality checklist.
 - Use when: Deciding how something should move before writing animation code.
-- How to use: Use it for the why and the timing; let gsap or the engine skill handle the API.
-- Compared with alternatives: Text-only and low on stars, but chosen over iart-ai/motion-design-skills and charlie947/motion-graphics-skills. It allows overshoot, which conflicts with your no-bounce rule for text.
+- How to use: Use it for the why and the timing; let gsap-skills or the engine skill handle the API. Note it allows overshoot, which conflicts with your no-bounce rule for text.
+- Compared with alternatives: Chosen over iart-ai/motion-design-skills and charlie947/motion-graphics-skills. Principle layer above gsap-skills; emil-skills is stricter on taste; genjutsu motion-principles covers similar ground.
 - In this repo: kit `video-kit`, `plugins/video-kit/skills/motion-design`
-- Repo health: 131 stars, last commit 2026-05-18, MIT, pinned f9a8a04
+- Repo health: 131 stars, last commit 2026-05-18, MIT
 - Tags: motion, easing, choreography
 
 
@@ -390,66 +390,68 @@ Reach for it when you are writing marketing copy, captions, hooks or a content p
 ### claude-youtube
 - Type: Skill · Entry: [library/social-marketing/claude-youtube.md](library/social-marketing/claude-youtube.md)
 - Link: https://github.com/AgriciDaniel/claude-youtube
-- What it is: YouTube metadata, titles, descriptions, thumbnail briefs, channel audits and analytics.
-- Use when: Publishing or optimising on YouTube.
-- Compared with alternatives: No overlap.
+- What it is: YouTube growth skill with 14 /youtube commands: channel audit, video SEO, retention scripts, hooks, thumbnail briefs, Shorts, calendar, analytics, repurposing, monetisation and competitor analysis.
+- Use when: Publishing or optimising on YouTube: titles, descriptions, scripts, thumbnails, Shorts or a channel audit.
+- How to use: 1. Copy the skill into ~/.claude/skills. 2. Run /youtube with a sub-command such as seo, script, thumbnail or audit. 3. It works from data you paste; set YOUTUBE_API_KEY only if you want live channel data.
+- Compared with alternatives: The only YouTube-specific pack in the library. vyral viral-youtube-shorts goes deeper on Shorts hooks; marketingskills video is generic.
 - In this repo: kit `marketing-kit`, `plugins/marketing-kit/skills/youtube`
-- Repo health: last commit 2026-04-10, MIT, pinned 84c3fa6
-- Tags: youtube, seo, metadata
+- Repo health: last commit 2026-04-10, MIT
+- Tags: youtube, seo, metadata, thumbnails, shorts
 
 ### instagram-agent-skill (ig-reel, ig-caption, ig-viral, ig-human)
 - Type: Skill · Entry: [library/social-marketing/instagram-agent-skill.md](library/social-marketing/instagram-agent-skill.md)
 - Link: https://github.com/Jakeschincariol/instagram-agent-skill
-- What it is: Reel scripts with hooks from 26 scored formulas, captions with a linter, viral-reel research into a swipe file, and a humanizer that strips AI tells.
-- Use when: Writing an Instagram reel, caption or hook, or researching what works in a niche.
-- How to use: ig-reel and ig-caption call ig-human automatically. ig-viral relies on uploads where Instagram is blocked.
-- Compared with alternatives: Your newer pick for Instagram (Unravel, Oct 10). Use it over vyral content-skills for Instagram.
+- What it is: 13 Instagram skills: reel scripts from 26 scored hook formulas, captions, carousels, stories, DMs, replies, profile audit, weekly plan, viral-reel research and a humanizer that strips AI tells.
+- Use when: Writing an Instagram reel, caption, carousel or hook, or researching what works in a niche.
+- How to use: Copy the ig-* skills, then run /ig-reel, /ig-caption or /ig-plan. ig-human runs on drafts automatically. ig-viral needs reel data, which cloud sandboxes cannot fetch from Instagram. Nothing posts without you.
+- Compared with alternatives: Your newer pick for Instagram (Unravel). Use it over vyral content-skills and social-media-skills for Instagram scripts and captions; vyral stays for Shorts.
 - In this repo: kit `marketing-kit`, `plugins/marketing-kit/skills/ig-reel`
-- Repo health: 828 stars, last commit 2026-09-13, MIT, pinned d03c56b
+- Repo health: 828 stars, last commit 2026-09-13, MIT
 - Tags: instagram, reels, captions, hooks
 
 ### marketingskills (Corey Haines)
 - Type: Skill · Entry: [library/social-marketing/marketingskills.md](library/social-marketing/marketingskills.md)
 - Link: https://github.com/coreyhaines31/marketingskills
-- What it is: Marketing skill pack. You use product-marketing (context doc), copywriting, copy-editing, marketing-psychology and ad-creative; the pack has more (social, video, content-strategy).
-- Use when: Writing or editing marketing copy, positioning, ads or CTAs for any brand.
-- How to use: Run product-marketing first so the others read the context doc. Its drafts avoid AI tells.
-- Compared with alternatives: Best general marketing pack you vetted. Chosen over ericosiu/ai-marketing-skills and zubair-trabzada/ai-marketing-claude.
+- What it is: Large marketing skill pack (CRO, copywriting, copy editing, psychology, ads, SEO, email, analytics, social, video and more). product-marketing writes a context doc that every other skill reads first.
+- Use when: Writing or editing marketing copy, positioning, ads, emails or CTAs for any brand.
+- How to use: 1. Run product-marketing to build the context doc. 2. Use copywriting, then copy-editing. 3. Add marketing-psychology or ad-creative as needed. Install single skills with --skill to keep the set small.
+- Compared with alternatives: Best general marketing pack you vetted; chosen over the archived ericosiu/ai-marketing-skills and zubair-trabzada/ai-marketing-claude. social-media-skills covers platform content in more depth.
 - In this repo: kit `marketing-kit`, `plugins/marketing-kit/skills/copywriting`
-- Repo health: 54100 stars, last commit 2026-10-08, MIT, pinned 1efedbc
-- Tags: marketing, copywriting, ads, positioning
+- Repo health: 54100 stars, last commit 2026-10-12, MIT
+- Tags: marketing, copywriting, ads, positioning, cro
 
 ### platform-fluency (scrollmark)
 - Type: Skill · Entry: [library/social-marketing/platform-fluency.md](library/social-marketing/platform-fluency.md)
 - Link: https://github.com/scrollmark/social-skills
-- What it is: How Instagram, YouTube and X differ in discovery, lifespan and intent.
-- Use when: Adapting one piece of content across platforms.
-- Compared with alternatives: Small and unique.
+- What it is: One of 16 scrollmark social skills: how Instagram, TikTok, YouTube, X and LinkedIn differ in algorithm, formats, conventions and audience. The repo adds hook, trend, voice and video-production skills.
+- Use when: Adapting one piece of content across platforms, or checking a platform's current conventions before writing for it.
+- How to use: Install platform-fluency alone or the full set. Ask about the target platform before drafting. The sibling skills hook-anatomy, read-the-room and content-autopsy are prose-only; the video-production skills need the repo's Python engine.
+- Compared with alternatives: Small and unique for cross-platform rules. Its sibling hook-anatomy overlaps vyral viral-hooks and instagram-agent-skill hooks; use ig-* for Instagram writing.
 - In this repo: kit `marketing-kit`, `plugins/marketing-kit/skills/platform-fluency`
-- Repo health: last commit 2026-09-18, MIT, pinned 2979f25
-- Tags: social, platforms, distribution
+- Repo health: last commit 2026-09-18, MIT
+- Tags: social, platforms, distribution, hooks
 
 ### social-media-skills
 - Type: Skill · Entry: [library/social-marketing/social-media-skills.md](library/social-marketing/social-media-skills.md)
 - Link: https://github.com/social-media-skills/skills
-- What it is: Large content-type pack. You use instagram-reels-publishing, behind-the-scenes-and-founder, ai-music-and-sound, suno, educational-content-and-how-to, storytelling-and-narrative, scripting-and-storyboarding, thumbnail-design and content-calendar.
+- What it is: 106 social media skills across 14 topics: brand and voice, planning, writing, video, music, design, growth, community and analytics. Each reads your brand profile first; nothing posts without your go.
 - Use when: Planning content types, storyboards, thumbnails, music beds or a release calendar.
-- How to use: Pick the content-type skill that matches the post. Its before-after skill is risky for skincare claims; avoid it for Unravel.
-- Compared with alternatives: Low stars but text-only and broad. Overlaps instagram-agent-skill on scripts and captions; use ig-* for those.
+- How to use: Run brand-profile first so the others read it. Then pick the matching skill (scripting-and-storyboarding, content-calendar, thumbnail-design, ai-music-and-sound). Avoid before-after-and-transformation for skincare claims.
+- Compared with alternatives: Broadest pack here. Overlaps instagram-agent-skill on Reels scripts and captions (use ig-* there) and marketingskills on strategy. Unique for music, storyboard and thumbnail skills.
 - In this repo: kit `marketing-kit`, `plugins/marketing-kit/skills/scripting-and-storyboarding`
-- Repo health: 137 stars, last commit 2026-07-19, MIT, pinned 6e30eeb
-- Tags: social, content, storyboard, music
+- Repo health: 137 stars, last commit 2026-07-19, MIT
+- Tags: social, content, storyboard, music, calendar
 
 ### vyral content-skills
 - Type: Skill · Entry: [library/social-marketing/vyral-content-skills.md](library/social-marketing/vyral-content-skills.md)
 - Link: https://github.com/vyralcontent/content-skills
-- What it is: viral-short-form, viral-hooks, viral-instagram-reels, viral-youtube-shorts and viral-captions-and-ctas.
-- Use when: YouTube Shorts work, or a second opinion on short-form hooks.
-- How to use: Viral advice never overrides brand rules (no bait hooks, no invented stats).
-- Compared with alternatives: Overlaps instagram-agent-skill for Instagram; keep vyral for YouTube Shorts.
+- What it is: Seven short-form video skills from a study of viral TikToks, Reels and Shorts: an umbrella script and hook skill, hooks, captions and CTAs, ideas, and per-platform TikTok, Reels and Shorts skills.
+- Use when: YouTube Shorts or TikTok scripts and hooks, or a second opinion on short-form hooks and retention.
+- How to use: Install the skill you need. Start with viral-short-form for hooks and scripts, then the platform skill. Viral advice never overrides brand rules (no bait hooks, no invented stats).
+- Compared with alternatives: Overlaps instagram-agent-skill for Instagram; use ig-* there and keep vyral for YouTube Shorts and TikTok. Broader than scrollmark hook-anatomy on hooks.
 - In this repo: kit `marketing-kit`, `plugins/marketing-kit/skills/viral-hooks`
-- Repo health: last commit 2026-06-22, MIT, pinned 349e495
-- Tags: shorts, hooks, youtube, short-form
+- Repo health: last commit 2026-06-22, MIT
+- Tags: shorts, hooks, youtube, tiktok, short-form
 
 
 ## Video and reel production
@@ -457,14 +459,15 @@ Reach for it when you are writing marketing copy, captions, hooks or a content p
 Skills, connectors and playbooks for scripting, generating, editing and rendering short-form video (Reels, Shorts, explainers).
 Reach for it when you are making, editing or reviewing a video, reel, voiceover or motion composition.
 
-### awesome-claude-video-skills
-- Type: Guide · Entry: [library/video-reel-production/awesome-claude-video-skills.md](library/video-reel-production/awesome-claude-video-skills.md) · Status: not yet read
+### Awesome Claude Video Skills
+- Type: Guide · Entry: [library/video-reel-production/awesome-claude-video-skills.md](library/video-reel-production/awesome-claude-video-skills.md)
 - Link: https://github.com/zhuyansen/awesome-claude-video-skills
-- What it is: Curated index of Claude video skills with star counts. You used it as a source while vetting Unravel's skills.
-- Use when: Looking for a video skill you do not have yet.
-- How to use: Browse it, then vet any candidate the same way as Unravel Gate 1 before installing.
-- Compared with alternatives: An index, not a skill. Your vetted shortlist already covers its best entries.
-- Tags: video, index, awesome-list
+- What it is: Curated, regularly refreshed index of 283 open-source video skills for coding agents, grouped by type (promo, explainer, editing, shorts, avatar, motion), with a 16-skill end-to-end test.
+- Use when: Looking for a video skill you do not have yet, or checking how a candidate compared in their end-to-end test.
+- How to use: 1. Read the "Which one to install" picks and the tested table. 2. Browse the section for your video type. 3. Vet any candidate with the Skill vetting method (Unravel Gate 1) before installing.
+- Compared with alternatives: An index, not a skill. It ranks Remotion official skills as the pick for custom design work and notes HyperFrames was the slowest on a 15 s brief. Your library already holds those two plus watch.
+- Repo health: 1 stars, last commit 2026-10-12, CC0-1.0
+- Tags: video, index, awesome-list, discovery
 
 ### BitSense house skills
 - Type: Skill · Entry: [library/video-reel-production/bitsense-house-skills.md](library/video-reel-production/bitsense-house-skills.md)
@@ -530,16 +533,16 @@ Reach for it when you are making, editing or reviewing a video, reel, voiceover 
 - Compared with alternatives: The only HeyGen connector that can use your avatar. HyperFrames by HeyGen is a separate connector for motion graphics.
 - Tags: heygen, mcp, avatar, voice
 
-### HeyGen official skills (avatar and Video Agent)
+### HeyGen official skills (avatar, video, translate)
 - Type: Skill · Entry: [library/video-reel-production/heygen-official-skills.md](library/video-reel-production/heygen-official-skills.md)
 - Link: https://github.com/heygen-com/skills
-- What it is: Official HeyGen skills for avatar creation and scripted presenter video through HeyGen's Video Agent (heygen-video, heygen-avatar).
-- Use when: BitSense-style episodes where your talking photo avatar presents. Skip it for product-only reels like Unravel.
-- How to use: Use through the HeyGen MCP connector only. Never the curl / bash CLI installer, never Quick Shot mode, and no paid call without Ishan's approval (gated-production, heygen-playbook).
-- Compared with alternatives: Skipped for Unravel (no presenter) but listed as a BitSense candidate. Kept for avatar work now that the HeyGen MCP is connected.
+- What it is: Official HeyGen skills: heygen-avatar (reusable face and voice), heygen-video (presenter videos via the v3 Video Agent) and heygen-translate (dubbing with voice clone and lip-sync).
+- Use when: BitSense-style episodes where your avatar presents, or dubbing a finished video. Skip it for product-only reels like Unravel.
+- How to use: 1. Keep HEYGEN_API_KEY unset so the skills use the HeyGen MCP connector. 2. Run heygen-avatar once; it saves an AVATAR-<NAME>.md. 3. Use heygen-video for each script. 4. Use heygen-translate for other languages. Watch credits.
+- Compared with alternatives: Skill layer over the HeyGen MCP connector you already have. Pairs with the HeyGen playbook and HeyGen cost traps. HyperFrames skills cover code-built motion graphics, not avatars.
 - In this repo: kit `video-kit`, `plugins/video-kit/skills/heygen-avatar`, `plugins/video-kit/skills/heygen-video`
-- Repo health: 476 stars, last commit 2026-07-14, MIT, pinned 1bd5e4d
-- Tags: heygen, avatar, video-agent
+- Repo health: 443 stars, last commit 2026-07-14, MIT
+- Tags: heygen, avatar, video-agent, translation, dubbing
 
 ### HeyGen playbook: Claude writes, HeyGen produces
 - Type: Workflow · Entry: [library/video-reel-production/heygen-playbook.md](library/video-reel-production/heygen-playbook.md)
@@ -581,12 +584,12 @@ Reach for it when you are making, editing or reviewing a video, reel, voiceover 
 ### HyperFrames skills (HeyGen)
 - Type: Skill · Entry: [library/video-reel-production/hyperframes-skills.md](library/video-reel-production/hyperframes-skills.md)
 - Link: https://github.com/heygen-com/hyperframes
-- What it is: Official HeyGen skill pack for building, previewing and rendering HTML-based videos locally: hyperframes (entry point), -cli, -core, -animation, -keyframes, -audio, -creative and media-use.
-- Use when: Any reel, explainer, promo, captioned clip or motion graphic you want rendered in code, especially from Claude Code where the hosted HyperFrames connector cannot compose or render.
-- How to use: Start every video task with the hyperframes skill; it routes to the others. Render locally with hyperframes-cli. Use media-use only for resolve/search unless a paid generation has been approved.
-- Compared with alternatives: Default video engine for new work (Unravel). Remotion is the older engine behind BitSense; the HyperFrames by HeyGen connector is the hosted version for claude.ai chats.
+- What it is: Official HeyGen skills for HyperFrames, an HTML-to-MP4 video framework: a router, core, cli, animation, keyframes, audio, creative, media-use, registry and studio, plus 11 workflow skills (21 in all).
+- Use when: Any reel, explainer, promo, captioned clip or motion graphic rendered in code, especially from Claude Code where the hosted connector cannot compose or render.
+- How to use: Start with /hyperframes; it picks a workflow and installs it on demand. Lint, preview and render with the hyperframes CLI. Use media-use only to resolve or search assets until a paid generation is approved.
+- Compared with alternatives: Default video engine for new work (Unravel). Remotion official skills are the older engine behind BitSense; the HyperFrames by HeyGen connector is the hosted version. Animation layer builds on GSAP official skills.
 - In this repo: kit `video-kit`, `plugins/video-kit/skills/hyperframes`, `plugins/video-kit/skills/media-use`
-- Repo health: 60100 stars, last commit 2026-10-10, Apache-2.0, pinned a9823f7
+- Repo health: 61600 stars, last commit 2026-10-13, Apache-2.0
 - Tags: video, hyperframes, heygen, reels, render
 
 ### Listicle build template
@@ -718,13 +721,13 @@ Reach for it when you are making, editing or reviewing a video, reel, voiceover 
 ### Remotion official skills
 - Type: Skill · Entry: [library/video-reel-production/remotion-skills.md](library/video-reel-production/remotion-skills.md)
 - Link: https://github.com/remotion-dev/skills
-- What it is: Official Remotion skills: remotion-best-practices, remotion-captions, remotion-render and remotion-docs. They cover compositions, timing, fonts, audio, captions and rendering for React-based video.
+- What it is: Official Remotion skill set (12 skills): best-practices router, create, markup, studio, render, captions, maps, multimedia, interactivity, saas, docs and upgrade, for React-based video.
 - Use when: Working on BitSense episodes or any existing Remotion composition.
-- How to use: Read remotion-best-practices first for any Remotion work. Drive GSAP with a paused timeline seeked per frame; never let it play in real time.
-- Compared with alternatives: Overlaps HyperFrames as a code-video engine. Keep for BitSense; use HyperFrames for new projects. Remotion licence is free only for individuals and companies of up to 3 people.
+- How to use: Start with remotion-best-practices; it routes to the others. Preview in Studio (npx remotion studio) and render only when asked. Use remotion-captions for subtitles and remotion-docs for API lookups. Seek GSAP per frame.
+- Compared with alternatives: Overlaps HyperFrames skills as a code-video engine. Keep for BitSense; use HyperFrames for new work. The repo has no licence file; Remotion itself is free only for individuals and companies of up to 3 people.
 - In this repo: kit `video-kit`, `plugins/video-kit/skills/remotion-best-practices`
-- Repo health: 5000 stars, last commit 2026-10-07, Remotion License, pinned cf49eff
-- Tags: video, remotion, captions, render
+- Repo health: 4500 stars, last commit 2026-10-12, Remotion License
+- Tags: video, remotion, captions, render, react
 
 ### Style library
 - Type: Skill · Entry: [library/video-reel-production/style-library.md](library/video-reel-production/style-library.md)
@@ -738,13 +741,13 @@ Reach for it when you are making, editing or reviewing a video, reel, voiceover 
 ### watch: let Claude watch a video
 - Type: Skill · Entry: [library/video-reel-production/claude-video-watch.md](library/video-reel-production/claude-video-watch.md)
 - Link: https://github.com/bradautomates/claude-video
-- What it is: Downloads a video with yt-dlp, pulls frames with ffmpeg and gets the transcript from captions or local Whisper, so Claude can analyse what is in a reel or clip.
-- Use when: You need Claude to study a reference reel, a competitor video or your own render frame by frame.
-- How to use: Run it on a URL or local file. Keep GEMINI_API_KEY unset so nothing is sent to Google. Instagram is blocked from cloud sandboxes, so download reels yourself and pass the file.
-- Compared with alternatives: Chosen over khou/watch-video (5 stars) and Mharis-code/videoanalyzer (sends audio to OpenAI/Groq).
+- What it is: Skill that turns a video URL or local file into timestamped frames (ffmpeg) and a transcript (captions first, then local WhisperX or Groq/OpenAI), so the agent can answer questions about it.
+- Use when: You need Claude to study a reference reel, a competitor video or your own render frame by frame, from Claude Code.
+- How to use: 1. Install in Claude Code (not Chat or Cowork). 2. First run asks the engine; pick local and leave GEMINI_API_KEY, GROQ_API_KEY and OPENAI_API_KEY unset to keep media local. 3. Run /watch on a URL or file; for Instagram, download first.
+- Compared with alternatives: No other active entry analyses video. Chosen over khou/watch-video and Mharis-code/videoanalyzer. Complements HyperFrames and Remotion for checking renders.
 - In this repo: kit `video-kit`, `plugins/video-kit/skills/watch`
-- Repo health: 18300 stars, last commit 2026-09-25, MIT, pinned 03ceb42
-- Tags: video, analysis, ffmpeg, transcript
+- Repo health: 18400 stars, last commit 2026-09-25, MIT
+- Tags: video, analysis, ffmpeg, transcript, whisper
 
 
 ## Dropped entries (keep out unless something changes)
