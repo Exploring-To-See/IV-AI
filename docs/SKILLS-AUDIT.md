@@ -19,7 +19,7 @@ No, not before today. The skills were installed and vetted, but a third of them 
 
 | Part of IV-AI | Skills that fit | Used? |
 |---|---|---|
-| Web app (what Ishan uses daily) | `impeccable`, `design-taste-frontend`, `emil-design-eng`, `ui-ux-pro-max`, `frontend-design` | No. Built by hand and never audited (Roadmap Phase 2, item 4) |
+| Web app (what Ishan uses daily) | `impeccable`, `design-taste-frontend`, `emil-design-eng`, `ui-ux-pro-max`, `frontend-design` | **Done 14 Oct**: audit and fix pass, 14/20 to 17/20 (`apps/web/audit/2026-10-14.md`) |
 | Plugin, MCP server, web app code | `/council`, `codebase-audit`, `security-best-practices`, `code-simplifier` | No. Tested by hand only |
 | New house skills (`creator-study`, `effects-playbook`, `link-learn`, `iv-ai-library`) | `skill-creator`, `writing-skills` | No. Written without the test-and-eval loop |
 | Docs and messages | `ig-human`, `copy-editing` | No |
@@ -27,7 +27,7 @@ No, not before today. The skills were installed and vetted, but a third of them 
 | Productions (Unravel Gate 7) | `gated-production`, Unravel house rules, `reel-breakdown` method, HyperFrames | Yes |
 
 ## 3. Next passes, in order
-1. Audit and fix the web app with `impeccable` (audit first), `emil-design-eng` and `ui-ux-pro-max`.
+1. ~~Audit and fix the web app~~ (done 14 Oct).
 2. `/council` review of the plugin, MCP server and web app code with `codebase-audit` and `security-best-practices`.
 3. `skill-creator` eval pass on the four new house skills.
 4. First Benchmarker run on the Unravel brief.

@@ -1,6 +1,6 @@
 # IV-AI web app
 
-Live at https://claude.ai/artifact/PWMEeMP65ZbZhY7GNcdGqL (private to Ishan and the people he shares it with). `iv-ai.html` is the published source as of 14 Oct 2026 (version 1791969693-a854).
+Live at https://claude.ai/artifact/PWMEeMP65ZbZhY7GNcdGqL (private to Ishan and the people he shares it with). `iv-ai.html` is the published source as of 14 Oct 2026 (version 1792009004-185d). Audit history in `audit/`.
 
 ## Views
 Team chat (left) and, on the right: Missions, Agents, Library, Packs, README. Phones switch panes with a segmented control.

@@ -73,7 +73,7 @@ code{font-family:var(--f-mono);font-size:.86em;background:var(--bg);border:1px s
 .btn.sm{padding:5px 10px;font-size:.8rem}
 input[type=text],input[type=search],select,textarea{font:inherit;color:var(--ink);background:var(--raised);border:1px solid var(--line);border-radius:7px;padding:9px 11px;width:100%;min-width:0}
 textarea{resize:vertical;line-height:1.45}
-.fl{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.fl{display:block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 
 /* chat messages */
 .m{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -97,7 +97,7 @@ textarea{resize:vertical;line-height:1.45}
 .dest{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
 .dest strong{color:var(--ink);font-weight:600}
 .kv{font-size:.9rem;overflow-wrap:anywhere}
-.kv .k{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.kv .k{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-right:6px}
 .note{font-size:.83rem;color:var(--muted)}
 .conflict{background:var(--flag-soft);color:var(--flag);border-radius:7px;padding-block:8px;padding-inline:10px;font-size:.86rem;overflow-wrap:anywhere}
 .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -115,7 +115,7 @@ textarea{resize:vertical;line-height:1.45}
 .actlist{margin:0;padding-left:18px;display:grid;gap:4px;font-size:.9rem}
 .actlist .bad{color:var(--bad)}
 
-.kind{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--muted);font-weight:500;white-space:nowrap}
+.kind{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--muted);font-weight:500;white-space:nowrap}
 .pill{font-size:.7rem;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap}
 .pill.info{background:var(--info-soft);color:var(--info)}
 .pill.flag{background:var(--flag-soft);color:var(--flag)}
@@ -237,7 +237,7 @@ textarea{resize:vertical;line-height:1.45}
 .vhead h2{font-family:var(--f-display);font-stretch:118%;font-weight:800;font-size:1.45rem;letter-spacing:.005em}
 .vhead p{color:var(--muted)}
 .sect{font-family:var(--f-display);font-stretch:112%;font-weight:700;font-size:1.05rem;margin-block:26px 10px}
-.ag{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ag{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .ag::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--agc,var(--muted))}
 .ag-librarian{--agc:var(--accent)}.ag-scout{--agc:var(--info)}.ag-vetter{--agc:var(--bad)}.ag-composer{--agc:var(--good)}.ag-orchestrator{--agc:var(--flag)}.ag-benchmarker{--agc:var(--ink)}
 .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;counter-reset:f}
@@ -318,7 +318,42 @@ textarea{resize:vertical;line-height:1.45}
   .tools{grid-template-columns:minmax(0,1fr)}
   .edit .two{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* browser surfaces, press feedback, phone and touch (14 Oct audit) */
+::selection{background:var(--accent-soft);color:var(--ink)}
+html{scrollbar-color:var(--line) transparent}
+input,textarea{caret-color:var(--accent)}
+.btn,.chip,.bk,.seg button,.mtabs button{transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+.btn:active:not(:disabled),.chip:active,.bk:active,.seg button:active,.mtabs button:active{transform:scale(.97)}
+@media (hover:none){
+  .btn:hover:not(:disabled),.chip:hover{border-color:var(--line)}
+  .btn.primary:hover:not(:disabled){border-color:var(--accent);filter:none}
+  .btn.ghost:hover:not(:disabled){border-color:transparent;color:var(--muted)}
+}
+@media (pointer:coarse){
+  .btn,.btn.sm{min-height:44px}
+  .btn.sm{padding-inline:12px}
+  .chip{min-height:40px}
+  .mtabs button{min-height:44px}
+  .rowhead{padding-block:10px;margin-block:-10px}
+  .more{padding-block:10px;margin-block:-10px}
+}
+@media (max-width:900px){
+  .bar{padding-block:10px 8px;gap:8px}
+  .tagline{display:none}
+  .brand{width:100%;justify-content:space-between;align-items:baseline}
+  .seg{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;overscroll-behavior-x:contain}
+  .seg::-webkit-scrollbar{display:none}
+  .seg{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+  .seg.end{-webkit-mask-image:none;mask-image:none}
+  .seg button{flex:1 0 auto;min-height:44px;padding-inline:12px}
+}
+@container (max-width:639px){
+  .rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;overscroll-behavior-x:contain}
+  .rail::-webkit-scrollbar{display:none}
+  .bk{flex:0 0 auto;min-height:40px;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.btn:active:not(:disabled),.chip:active,.bk:active,.seg button:active,.mtabs button:active{transform:none}}
 </style>
 
 <div class="app" id="app" data-view="chat">
@@ -425,7 +460,7 @@ const findMsg=id=>msgs().find(m=>m.id===id);
 function aiErr(e){const c=e&&e.code;return ({not_granted:'Claude access was declined for this web app, so the librarian can\'t reply. Allow it from the page permissions to use the chat.',rate_limited:'Too many requests right now. Wait a minute, then try again.',invalid_json:'The reply came back in a shape the web app couldn\'t read. Try again, or send less at once.',prompt_too_large:'That message is too large. Split it into smaller pieces.',upstream_error:'The connection to Claude dropped. Try again.',refused:'Claude declined that message. Rephrase it and try again.',sampling_disabled:'Claude isn\'t available on this account.',session_expired:'Sign in to Claude again, then retry.',empty_completion:'Claude returned nothing. Try rephrasing.'})[c]||'Something went wrong. Try again.'}
 
 function rich(t){
-  const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,;:!?)]|$)/g,'$1<i>$2</i>');
   let out='',ul=false;
   for(const raw of String(t||'').split('\n')){
     const l=raw.trimEnd(),m=/^\s*[-•*]\s+(.*)$/.exec(l);
@@ -456,6 +491,7 @@ function renderAll(){
   $('#app').dataset.view=S.view;
   const side=S.view==='chat'?S.side:S.view;
   [...document.querySelectorAll('#seg button')].forEach(b=>{const v=b.dataset.view;b.setAttribute('aria-current',String(v===S.view||(v===side&&S.view==='chat'&&matchMedia('(min-width:901px)').matches)))});
+  if(S.lastView!==S.view){S.lastView=S.view;const sg=$('#seg'),a=sg.querySelector('[aria-current="true"]');if(a&&sg.scrollWidth>sg.clientWidth){const l=a.offsetLeft-sg.offsetLeft,r=l+a.offsetWidth;if(l<sg.scrollLeft)sg.scrollLeft=l-8;else if(r>sg.scrollLeft+sg.clientWidth)sg.scrollLeft=r-sg.clientWidth+28}segEnd()}
   SIDES.forEach(v=>{$('#v-'+v).hidden=side!==v});
   const L=live(),q=S.items.filter(i=>i.status==='queued').length;
   const used=new Set(L.map(i=>i.bucket)).size;
@@ -618,9 +654,13 @@ function row(i){
   const open=!!S.open[i.id];let pills='';
   if(i.status==='queued')pills+='<span class="pill info">Not yet read</span>';
   if(i.status==='archived')pills+='<span class="pill mute">Archived</span>';
-  if(i.basis==='unreadable')pills+='<span class="pill bad">Couldn\'t read link</span>';
+  const ls=i.learn&&i.learn.state;
+  if(ls==='waiting')pills+='<span class="pill info">Waiting to learn</span>';
+  else if(ls==='needs-sound')pills+='<span class="pill flag">Needs a recording</span>';
+  else if(ls==='blocked')pills+='<span class="pill bad">Blocked</span>';
+  else if(i.basis==='unreadable')pills+='<span class="pill bad">Couldn\'t read link</span>';
   if(needsDecision(i))pills+='<span class="pill flag">Overlap</span>';
-  if(i.confidence==='low'&&i.status!=='archived')pills+='<span class="pill bad">Low confidence</span>';
+  if(i.confidence==='low'&&i.status!=='archived'&&i.basis!=='unreadable')pills+='<span class="pill bad">Low confidence</span>';
   if(i.addedAt&&Date.now()-i.addedAt<86400000)pills+='<span class="pill new">New</span>';
   if(i.vet&&i.vet.at)pills+=i.vet.high?'<span class="pill bad">Vetter: '+i.vet.high+' to check</span>':'<span class="pill good">Vetted</span>';
   let h='<article class="row" data-id="'+esc(i.id)+'"><button class="rowhead" data-toggle="'+esc(i.id)+'" aria-expanded="'+open+'"><span class="kind">'+esc(KL[i.kind]||i.kind)+'</span><span class="t">'+esc(i.title)+'</span>'+pills+'</button>';
@@ -988,14 +1028,14 @@ function renderMissions(){
   let h='<header class="vhead"><h2>Missions</h2><p>Give the team a real job. The Orchestrator picks entries from your library, splits the work across agents, writes each stage, puts approval gates before paid calls, and scores the stack it chose.</p></header>';
   const can=sample&&db&&S.canWrite;
   const note=S.mbusy?esc(S.mstream||'The Orchestrator is planning…'):S.mErr?'<span class="err">'+esc(S.mErr)+'</span>':!sample?'Planning needs Claude access in this view. You can still read missions.':!S.canWrite?'View-only access: you can read missions but not plan new ones.':'Plans only. Nothing paid runs from here. Uses your own Claude usage.';
-  h+='<form class="compose" id="mForm"><label class="fl" for="mTask">Give the team a job</label><textarea id="mTask" rows="3" placeholder="Example: a 20 second launch reel for a pickleball tournament, Instagram first, no paid calls before I approve."'+(S.mbusy?' disabled':'')+'>'+esc(S.mDraft||'')+'</textarea><div class="acts"><span class="note" id="mNote">'+note+'</span><span class="acts">'+(S.mbusy?'<button class="btn" type="button" id="mStop">Stop</button>':'')+'<button class="btn primary" type="submit"'+(S.mbusy||!can?' disabled':'')+'>Plan mission</button></span></div></form>';
-  if(!S.ready&&db){el.innerHTML=h+'<div class="empty"><p>Loading missions…</p></div>';return}
-  if(!S.missions.length){el.innerHTML=h+'<div class="empty"><h3>No missions yet</h3><p>Describe a job above. The Orchestrator returns a full plan with stages, gates, a cost estimate and a scorecard, and saves it here.</p></div>';return}
+  const form='<form class="compose" id="mForm"><label class="fl" for="mTask">Give the team a job</label><textarea id="mTask" rows="3" placeholder="Example: a 20 second launch reel for a pickleball tournament, Instagram first, no paid calls before I approve."'+(S.mbusy?' disabled':'')+'>'+esc(S.mDraft||'')+'</textarea><div class="acts"><span class="note" id="mNote">'+note+'</span><span class="acts">'+(S.mbusy?'<button class="btn" type="button" id="mStop">Stop</button>':'')+'<button class="btn primary" type="submit"'+(S.mbusy||!can?' disabled':'')+'>Plan mission</button></span></div></form>';
+  if(!S.ready&&db){el.innerHTML=h+form+'<div class="empty"><p>Loading missions…</p></div>';return}
+  if(!S.missions.length){el.innerHTML=h+form+'<div class="empty"><h3>No missions yet</h3><p>Describe a job above. The Orchestrator returns a full plan with stages, gates, a cost estimate and a scorecard, and saves it here.</p></div>';return}
   const f=S.missions.find(m=>m.featured);
-  if(f){const g=gateStats(f);h+='<article class="feat"><span class="lbl">'+(f.production?'In production':'Live demo')+'</span><h3>'+esc(f.title)+'</h3><p>'+esc(f.summary||'')+'</p><div class="acts">'+pillFor(f.status)+'<span class="note">'+g.ok+' of '+g.n+' gates approved · '+arr(f.picks).length+' library picks · '+arr(f.stages).length+' stages</span><button class="btn sm primary" data-mopen="'+esc(f.id)+'">Open mission</button></div></article>'}
+  if(f){const g=gateStats(f);h+='<article class="feat"><span class="lbl">'+(f.production?'In production':'Live demo')+'</span><h3>'+esc(f.title)+'</h3><p>'+esc(f.summary||'')+'</p><div class="acts">'+pillFor(f.status)+'<span class="note">'+g.ok+' of '+g.n+' gates approved · '+(f.production?openQs(f)+' decisions waiting for you':arr(f.picks).length+' library picks · '+arr(f.stages).length+' stages')+'</span><button class="btn sm primary" data-mopen="'+esc(f.id)+'">Open mission</button></div></article>'}
   const rest=S.missions.filter(m=>m!==f);
   if(rest.length){h+='<h3 class="sect">All missions</h3>';rest.forEach(m=>{const g=gateStats(m);h+='<button class="mrow" data-mopen="'+esc(m.id)+'"><span class="t">'+esc(m.title)+'</span><span class="meta">'+agChip(m.planner||'orchestrator')+pillFor(m.status)+'<span>'+g.ok+' of '+g.n+' gates</span><span>'+arr(m.stages).length+' stages</span>'+(m.createdAt?'<span>'+esc(ago(m.createdAt))+'</span>':'')+'</span></button>'})}
-  el.innerHTML=h;
+  el.innerHTML=h+'<h3 class="sect">Give the team a new job</h3>'+form;
 }
 function missionDetail(m){
   const w=S.canWrite,g=gateStats(m),st=arr(m.stages),cost=m.cost||{},hasPv=!!pvData(m);
@@ -1005,10 +1045,12 @@ function missionDetail(m){
   h+='<header class="mtop">'+(m.client?'<span class="lbl">'+esc(m.client)+'</span>':'')+'<h2>'+esc(m.title)+'</h2><div class="acts">'+pillFor(m.status)+(m.demo?'<span class="pill new">Demo run</span>':'')+agChip(m.planner||'orchestrator')+'</div>';
   if(m.task)h+='<p class="note">Job: '+esc(m.task)+'</p>';
   if(m.summary)h+='<p>'+esc(m.summary)+'</p>';
-  h+='</header><div class="meter"><div><b>'+g.ok+' / '+g.n+'</b><span>gates approved</span></div><div><b>'+st.filter(s=>s.state==='done'||s.state==='approved').length+' / '+st.length+'</b><span>stages written</span></div><div><b>'+arr(m.picks).length+'</b><span>library picks</span></div><div><b>'+Number(cost.spentCredits||0).toLocaleString()+'</b><span>credits spent</span></div></div>';
-  const next=arr(m.gates).find(x=>x.state!=='approved');
-  if(next)h+='<div class="nextgate"><span><span class="lbl">Next decision</span> '+esc(next.title)+'</span><button class="btn sm" data-mtab="gates">Review gates</button></div>';
+  h+='</header>';
+  const oq=openQs(m),next=arr(m.gates).find(x=>x.state!=='approved');
+  if(m.production&&oq)h+='<div class="nextgate"><span><span class="lbl">Your move</span> '+oq+' '+(oq===1?'decision is':'decisions are')+' waiting below</span><button class="btn sm" data-mjump="runp">Answer</button></div>';
+  else if(next&&!m.production)h+='<div class="nextgate"><span><span class="lbl">Next decision</span> '+esc(next.title)+'</span><button class="btn sm" data-mtab="gates">Review gates</button></div>';
   h+=runPanel(m);
+  h+='<div class="meter"><div><b>'+g.ok+' / '+g.n+'</b><span>gates approved</span></div>'+(m.production?'<div><b>'+arr((m.run||{}).outputs).length+'</b><span>outputs to review</span></div>':'<div><b>'+st.filter(s=>s.state==='done'||s.state==='approved').length+' / '+st.length+'</b><span>stages written</span></div>')+'<div><b>'+arr(m.picks).length+'</b><span>library picks</span></div><div><b>'+Number(cost.spentCredits||0).toLocaleString()+'</b><span>credits spent</span></div></div>';
   h+='<div class="mtabs" role="tablist">'+tabs.map(([id,l])=>'<button role="tab" data-mtab="'+id+'" aria-selected="'+(S.mtab===id)+'">'+esc(l)+'</button>').join('')+'</div>';
   if(S.mtab==='preview')h+=previewTab(m);
   if(S.mtab==='plan'){
@@ -1035,6 +1077,7 @@ function ghUrl(repo,branch,path){
   return 'https://github.com/'+repo+(path?'/blob/'+b+'/'+String(path).split('/').map(encodeURIComponent).join('/'):'/tree/'+b);
 }
 const RUN_STALE=3*3600e3;
+const openQs=m=>{const r=m.run||{},a=r.answers||{};return arr(r.questions).filter(q=>!a[q.id]).length};
 function runPanel(m){
   const p=m.production,r=m.run||{};
   if(!p&&!r.state)return '<div class="strip info"><span>Plan only. No production repo is linked, so nothing has been produced yet.</span></div>';
@@ -1042,7 +1085,7 @@ function runPanel(m){
   const t0=r.startedAt||r.requestedAt||0,live=(r.state==='requested'||r.state==='running');
   const stale=live&&t0&&Date.now()-t0>RUN_STALE,busy=S.mrunBusy===m.id||(live&&!stale);
   const repoUrl=p?ghUrl(p.repo,p.branch):'';
-  let h='<section class="runp" aria-label="Production">';
+  let h='<section class="runp" id="runp" aria-label="Production">';
   h+='<div class="rh"><span><span class="lbl">Production</span> '+(repoUrl?'<a href="'+esc(repoUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(p.repo+' · '+(p.branch||'main'))+'</a>':esc(p&&p.repo||'Not linked'))+'</span>'+(r.state?pillFor(r.state):'')+'</div>';
   if(p&&p.stage)h+='<p><b>Now:</b> '+esc(p.stage)+'</p>';
   if(r.note)h+='<p>'+esc(r.note)+'</p>';
@@ -1263,6 +1306,7 @@ function bindTeam(){
     if((b=t.closest('[data-pvadd]'))){const f=$('#pvFile');if(f){f.dataset.shot=b.dataset.pvadd;f.value='';f.click()}return}
     if((b=t.closest('[data-pvdel]'))){pvRemove(b.dataset.pvdel);return}
     if((b=t.closest('[data-mback]'))){S.mopen=null;renderMissions();return}
+    if((b=t.closest('[data-mjump]'))){const el=document.getElementById(b.dataset.mjump);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
     if((b=t.closest('[data-mrun]'))){b.disabled=true;runMission(b.dataset.mrun);return}
     if((b=t.closest('[data-mans]'))){const [m,q,i]=b.dataset.mans.split('|');b.disabled=true;answerQ(m,q,i);return}
     if((b=t.closest('[data-gate]'))){const [m,g,s]=b.dataset.gate.split('|');b.disabled=true;setGate(m,g,s,'gates');return}
@@ -1380,7 +1424,9 @@ async function pvRemove(shotId){
 function autosize(){const t=$('#inp');t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,window.innerHeight*0.4)+'px'}
 function setView(v){S.view=v;if(SIDES.includes(v))S.side=v;try{localStorage.setItem('iv-view',v);localStorage.setItem('iv-side',S.side)}catch(e){}render()}
 function jump(id){S.filter='all';S.bucket='all';S.q='';$('#q').value='';$('#filter').value='all';S.open[id]=true;loadFiles(id);setView('library');setTimeout(()=>{const r=document.querySelector('.row[data-id="'+CSS.escape(id)+'"]');if(r)r.scrollIntoView({block:'center'})},60)}
+function segEnd(){const sg=$('#seg');if(sg)sg.classList.toggle('end',sg.scrollLeft+sg.clientWidth>=sg.scrollWidth-2)}
 function bind(){
+  $('#seg').addEventListener('scroll',segEnd,{passive:true});addEventListener('resize',segEnd);
   $('#seg').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)setView(b.dataset.view)});
   $('#composer').addEventListener('submit',e=>{e.preventDefault();send()});
   $('#inp').addEventListener('input',autosize);
