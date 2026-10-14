@@ -11,6 +11,7 @@
 | useWhen | Writing or choosing a hook or CTA. |
 | compare | House skill (P0). |
 | tags | house-skill, hook-library |
+| priority | 0 |
 | kit | ishan-kit |
 | repoPaths | `plugins/ishan-kit/skills/hook-library` |
 | basis | read |

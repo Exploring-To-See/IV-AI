@@ -11,6 +11,7 @@
 | useWhen | Personal-brand and Claude workflow content. |
 | compare | See hook-library and style-library. |
 | tags | reel-reference, split-screen, claude-code |
+| priority | 0 |
 | kit | — |
 | repoPaths | `research/reels/DbJ0mp1sbGL` |
 | basis | read |

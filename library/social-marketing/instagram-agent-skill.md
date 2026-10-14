@@ -11,6 +11,7 @@
 | useWhen | Writing an Instagram reel, caption, carousel or hook, or researching what works in a niche. |
 | compare | Your newer pick for Instagram (Unravel). Use it over vyral content-skills and social-media-skills for Instagram scripts and captions; vyral stays for Shorts. |
 | tags | instagram, reels, captions, hooks |
+| priority | 2 |
 | kit | marketing-kit |
 | repoPaths | `plugins/marketing-kit/skills/ig-reel` |
 | basis | read |

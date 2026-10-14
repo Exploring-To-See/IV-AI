@@ -11,6 +11,7 @@
 | useWhen | API design, observability, performance, CI/CD, launches, ADRs, migrations, or setting up an agent's context. |
 | compare | Its TDD, planning, review and debugging skills duplicate Superpowers and are left out. Its orchestration-patterns reference shaped /team. |
 | tags | engineering, lifecycle, checklists |
+| priority | 0 |
 | kit | dev-kit |
 | repoPaths | `plugins/dev-kit/skills/interview-me`, `plugins/dev-kit/references` |
 | basis | read |

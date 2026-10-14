@@ -11,6 +11,7 @@
 | useWhen | A diff looks bloated, or you want the simplest working solution. |
 | compare | The author's "about half the code" is their own benchmark on one model; judge by the diff. |
 | tags | simplicity, yagni, code-review |
+| priority | 0 |
 | kit | dev-kit |
 | repoPaths | `plugins/dev-kit/skills/ponytail`, `plugins/dev-kit/agents/code-simplifier.md` |
 | basis | read |

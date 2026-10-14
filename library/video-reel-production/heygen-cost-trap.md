@@ -11,6 +11,7 @@
 | useWhen | Before any paid HeyGen call or new HeyGen model. |
 | compare | Distilled from BitSense learnings. |
 | tags | heygen, credits, cost, voice |
+| priority | 1 |
 | kit | ishan-kit |
 | repoPaths | `plugins/ishan-kit/skills/heygen-playbook` |
 | basis | pasted |

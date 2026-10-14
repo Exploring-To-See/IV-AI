@@ -11,6 +11,7 @@
 | useWhen | A comedy skit or build-in-public moment between two characters. |
 | compare | — |
 | tags | reel-reference, instagram, template |
+| priority | 0 |
 | kit | — |
 | repoPaths | `templates/reels/dialogue-skit` |
 | basis | read |

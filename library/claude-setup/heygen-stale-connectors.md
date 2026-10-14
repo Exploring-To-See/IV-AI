@@ -11,6 +11,7 @@
 | useWhen | — |
 | compare | — |
 | tags | heygen, cleanup |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | pasted |

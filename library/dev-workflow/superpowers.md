@@ -11,6 +11,7 @@
 | useWhen | Any software build in Claude Code: planning a feature, debugging, reviewing, or running parallel subagents. |
 | compare | Covers the process side of a build; impeccable and the design skills cover the UI side. Your Sprint Society agent council is a team of roles, while Superpowers is the method those roles can follow. |
 | tags | dev, planning, tdd, debugging, subagents |
+| priority | 2 |
 | kit | dev-kit |
 | repoPaths | `plugins/dev-kit/skills/brainstorming`, `plugins/dev-kit/skills/writing-plans` |
 | basis | read |

@@ -11,6 +11,7 @@
 | useWhen | A 60-70 s narrated history or origin story. |
 | compare | Style library: see ishan-kit:style-library. |
 | tags | template, hyperframes, reel |
+| priority | 0 |
 | kit | — |
 | repoPaths | `templates/reels/history-mini-doc` |
 | basis | read |

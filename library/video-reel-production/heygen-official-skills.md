@@ -11,6 +11,7 @@
 | useWhen | BitSense-style episodes where your avatar presents, or dubbing a finished video. Skip it for product-only reels like Unravel. |
 | compare | Skill layer over the HeyGen MCP connector you already have. Pairs with the HeyGen playbook and HeyGen cost traps. HyperFrames skills cover code-built motion graphics, not avatars. |
 | tags | heygen, avatar, video-agent, translation, dubbing |
+| priority | 0 |
 | kit | video-kit |
 | repoPaths | `plugins/video-kit/skills/heygen-avatar`, `plugins/video-kit/skills/heygen-video` |
 | basis | read |

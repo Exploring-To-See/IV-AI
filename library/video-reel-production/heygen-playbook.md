@@ -11,6 +11,7 @@
 | useWhen | Planning any HeyGen Video Agent episode or reel where Claude writes and HeyGen renders. |
 | compare | Pairs with BitSense learnings (gotchas) and the HeyGen MCP connector. |
 | tags | heygen, workflow, bitsense, video-agent |
+| priority | 1 |
 | kit | ishan-kit |
 | repoPaths | `plugins/ishan-kit/skills/heygen-playbook` |
 | basis | read |

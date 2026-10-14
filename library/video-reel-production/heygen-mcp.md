@@ -11,6 +11,7 @@
 | useWhen | Putting your face or voice in a video, testing a voiceover, or running HeyGen's Video Agent. |
 | compare | The only HeyGen connector that can use your avatar. HyperFrames by HeyGen is a separate connector for motion graphics. |
 | tags | heygen, mcp, avatar, voice |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | pasted |

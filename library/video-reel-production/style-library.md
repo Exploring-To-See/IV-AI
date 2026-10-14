@@ -11,6 +11,7 @@
 | useWhen | Choosing a look for a reel, episode, carousel or ad. |
 | compare | House skill (P0). |
 | tags | house-skill, style-library |
+| priority | 0 |
 | kit | ishan-kit |
 | repoPaths | `plugins/ishan-kit/skills/style-library` |
 | basis | read |

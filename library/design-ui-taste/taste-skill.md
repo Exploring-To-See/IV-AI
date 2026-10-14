@@ -11,6 +11,7 @@
 | useWhen | Spotting generic AI-looking web pages. |
 | compare | — |
 | tags | design, landing-page |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | read |

@@ -11,6 +11,7 @@
 | useWhen | A fast finance or news explainer (BitSense first choice). |
 | compare | Style library: see ishan-kit:style-library. |
 | tags | template, hyperframes, reel |
+| priority | 0 |
 | kit | — |
 | repoPaths | `templates/reels/newsroom-kinetic` |
 | basis | read |

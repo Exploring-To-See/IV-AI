@@ -90,6 +90,20 @@
         "heygen",
         "librarian"
       ]
+    },
+    {
+      "name": "iv-ai",
+      "source": "./plugins/iv-ai",
+      "description": "IV-AI's agent team on Ishan's library: Librarian, Scout, Vetter, Composer, Orchestrator, Benchmarker, an MCP server with 8 library tools, and /iv-ai:mission, compose, vet, scout, bench, file and study.",
+      "version": "1.1.0",
+      "category": "productivity",
+      "keywords": [
+        "iv-ai",
+        "library",
+        "mcp",
+        "agents",
+        "missions"
+      ]
     }
   ]
 }

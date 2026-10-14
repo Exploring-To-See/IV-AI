@@ -11,6 +11,7 @@
 | useWhen | Designing, auditing or polishing a web app, landing page, dashboard or video frame. |
 | compare | Your primary design critic; grew out of Anthropic frontend-design and supersedes the archived taste-skill. genjutsu bunshin defers to it for direction. ui-ux-pro-max is a catalogue, not a critic. |
 | tags | design, critique, ui, typography |
+| priority | 2 |
 | kit | design-kit |
 | repoPaths | `plugins/design-kit/skills/impeccable` |
 | basis | read |

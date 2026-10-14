@@ -11,6 +11,7 @@
 | useWhen | An agent needs a document or sheet from your Drive. |
 | compare | — |
 | tags | drive, files |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | pasted |

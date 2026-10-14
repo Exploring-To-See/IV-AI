@@ -1,0 +1,107 @@
+---
+name: effects-playbook
+description: IV-AI's playbook of video effects, edits and motion techniques learned from reference creators, each with how to rebuild it in HyperFrames/GSAP/ffmpeg and when to use it. Use when planning or building a reel, short, ad or motion graphic and choosing effects, transitions, caption styles or edit rhythms; when a brief says "make it look like", "add a cool effect", "crazy edits"; and whenever creator-study adds techniques.
+---
+
+# Effects playbook
+
+Every entry was seen in a real reference (source given). Rebuilds use IV-AI's stack: HyperFrames compositions with a paused GSAP timeline (seek-safe, deterministic), ffmpeg for grading and assembly, free assets before paid generation. House rules still win: no bounce or overshoot on text, logo or UI; real product pixels for labels; claims only from approved copy; previews at 540×960 first.
+
+New techniques arrive through `creator-study`. Add them in the same format; keep the list grouped.
+
+## Hooks and openings
+
+### Cold open on the climax, then loop
+- **Looks like:** the first frame is the story's most dramatic moment; the last shot returns to it so the reel loops.
+- **Seen in:** Hex Creatives history mini-doc (instagram.com/reel/DeTi33ICNIC).
+- **Rebuild:** template `history-mini-doc`; put the climax plate at 0 s and repeat it as the final shot with the same framing so the loop is seamless.
+- **Use when:** stories with a payoff (money history for BitSense, brand origin stories). Not for product demos.
+
+### Text behind the subject
+- **Looks like:** a huge title sits behind the speaker's head, in front of the background.
+- **Seen in:** Johannes Forseth's "CLAUDE CODE" opener (instagram.com/reel/DbJ0mp1sbGL).
+- **Rebuild:** cut the subject out (`hyperframes-cli remove-background`, local), stack background → title → subject cutout in the composition; animate the title with an ease-out scale.
+- **Use when:** talking-head openers and founder content. Difficulty: medium.
+
+## Cutting and rhythm
+
+### Cut on every spoken phrase
+- **Looks like:** a new image on each phrase, averaging 1.6 s per shot, never on silence.
+- **Seen in:** asylum_decoded newsroom edit (instagram.com/reel/DeG7Hy4sKVi).
+- **Rebuild:** template `newsroom-kinetic`; derive cut points from the word-timed transcript (phrase ends), not from a fixed beat.
+- **Use when:** fast explainers and BitSense market topics. Too busy for calm brand reels like Unravel.
+
+### Motion inside a held shot
+- **Looks like:** few cuts, but collage pieces keep drifting, sliding and stacking inside each shot.
+- **Seen in:** Kyle McCarthy archival collage (instagram.com/reel/DdUeIGQJzOM).
+- **Rebuild:** each cutout as its own layer with a slow GSAP x/y/rotation drift (sine.inOut, 3 to 6 s); new pieces enter on the keyword.
+- **Use when:** voiceover reels made from stills or archive material.
+
+## Text and captions
+
+### One huge keyword, the rest small
+- **Looks like:** one heavy white word per beat, the rest of the sentence in small words scattered around it.
+- **Seen in:** Kyle McCarthy (DdUeIGQJzOM).
+- **Rebuild:** split the transcript per beat; the stressed word gets the display style, the others a small style placed around it; enter with ease-out, no bounce.
+
+### Highlighter sweep on quoted text
+- **Looks like:** a pink highlighter draws across a line of newspaper text as it is read.
+- **Seen in:** asylum_decoded (DeG7Hy4sKVi).
+- **Rebuild:** a rectangle behind the text with `scaleX` 0 → 1 from the left (power2.out, 0.4 s), timed to the spoken words.
+
+### Word-by-word captions on coloured tabs
+- **Looks like:** serif caption words appear one at a time on solid tabs.
+- **Seen in:** Hex Creatives (DeTi33ICNIC).
+- **Rebuild:** template `history-mini-doc` caption track; one tab per word from the word timings.
+
+### List that fills in as it's read
+- **Looks like:** an empty numbered list is visible from frame 0; each item's name appears as it is spoken while an example card swaps beside it.
+- **Seen in:** Let's Design (instagram.com/reel/Dcv4bXgqYLT).
+- **Rebuild:** template `listicle-build`.
+- **Use when:** "N things" reels; strong for saves.
+
+### Karaoke captions with a highlighted keyword
+- **Looks like:** captions follow the voice word by word; the keyword turns yellow.
+- **Seen in:** RickTheEngineer diagram explainer (instagram.com/reel/DdrHAI1MrFb).
+- **Rebuild:** caption track from word timings; colour the keyword with a GSAP `color` tween at its start time.
+
+## Layouts
+
+### Split talking head (Kallaway style)
+- **Looks like:** top half is a white canvas with animated cards and big type; bottom half is the facecam; short captions at the split.
+- **Seen in:** Johannes Forseth (DbJ0mp1sbGL), style S7.
+- **Rebuild:** two regions in one composition; the motion lives in the top half; the speaker's footage is masked to the bottom half.
+
+### Shot and reverse shot with top-centre captions
+- **Looks like:** a two-character deadpan dialogue, cutting between speakers, captions top centre.
+- **Seen in:** Can We Build This? (instagram.com/reel/DePGWqgThxq).
+- **Rebuild:** template `dialogue-skit`.
+
+### Diagram that builds itself
+- **Looks like:** one continuous board where component cards appear and connect as they are explained; no cuts.
+- **Seen in:** RickTheEngineer (DdrHAI1MrFb), style S8.
+- **Rebuild:** SVG cards and connector paths drawn with a stroke-dashoffset tween; camera pans with a seek-safe keyframe (`hyperframes-keyframes`).
+
+## Effects
+
+### Neon scribbles and mixed media
+- **Looks like:** hand-drawn neon scribble bursts, red silhouettes, glossy 3D type, surreal composites, VHS colour blooms.
+- **Seen in:** Ewerton Junior (instagram.com/reel/DdMbG47xUDK), style S6.
+- **Rebuild:** scribbles as SVG paths drawn on with stroke-dashoffset; silhouettes from a cutout filled with a flat colour; VHS bloom with ffmpeg (`gblur` + `colorbalance`, slight chroma shift). The surreal composites in the original came from an AI tool: treat them as a paid plate needing approval.
+- **Use when:** energetic promo and event reels (Kendu, Hashtag Fridays). Never on Unravel (premium, calm).
+
+### Ken Burns on still plates
+- **Looks like:** slow push-ins and drifts that give period photos or product stills motion.
+- **Seen in:** Hex Creatives (DeTi33ICNIC); Unravel reel jar reveal.
+- **Rebuild:** `hyperframes-keyframes` scale 1.0 → 1.08 over the shot with a slight x/y drift, ease-out; one direction per shot.
+
+### Real-pixel product over an AI plate
+- **Looks like:** an AI-generated scene with the real product composited in, so the label is always correct.
+- **Seen in:** Unravel rough cut (burst 1.6 to 3.6 s, built by `tools/jar_seq.py` in the Unravel repo).
+- **Rebuild:** render the product PNG as an RGBA sequence with its own push-in, overlay it on the plate, and grade both together.
+- **Use when:** any brand reel with a readable label (house rule).
+
+## Learning queue
+Creators to study next with `creator-study` (on Ishan's computer):
+- instagram.com/reel/Deb-VcJRpxp: creator who breaks down how to make effects and edits. Ishan asked (14 Oct 2026) to study the whole page and add his techniques here.
+- jason_swet profile: rate-limited without login on 13 Oct; needs specific reel links or Ishan's yes to cookies.

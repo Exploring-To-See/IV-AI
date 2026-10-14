@@ -11,6 +11,7 @@
 | useWhen | Looking for a video skill you do not have yet, or checking how a candidate compared in their end-to-end test. |
 | compare | An index, not a skill. It ranks Remotion official skills as the pick for custom design work and notes HyperFrames was the slowest on a 15 s brief. Your library already holds those two plus watch. |
 | tags | video, index, awesome-list, discovery |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | read |

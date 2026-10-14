@@ -11,6 +11,7 @@
 | useWhen | Once specific reel links (or a cookies.txt Ishan approves) are available. |
 | compare | — |
 | tags | creator, creative-direction |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | unreadable |

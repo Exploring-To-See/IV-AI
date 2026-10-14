@@ -11,6 +11,7 @@
 | useWhen | Picking a palette or font pairing fast, or exploring styles for a new brand or design system. |
 | compare | Heavy and overlaps impeccable for critique; kept for its palette and font database. design-dna captures a style from references, while this one searches a fixed catalogue. genjutsu bundles a copy as a sub-skill. |
 | tags | design, palettes, fonts, design-system |
+| priority | 0 |
 | kit | design-kit |
 | repoPaths | `plugins/design-kit/skills/ui-ux-pro-max` |
 | basis | read |

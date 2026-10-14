@@ -11,6 +11,7 @@
 | useWhen | Delivering a poster, flyer, social graphic or edited image as an Adobe Express document or file. |
 | compare | Overlaps the Python print pipeline for single designs; Python wins for bulk print. |
 | tags | adobe, design, images, pdf |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | pasted |

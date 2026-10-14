@@ -18,6 +18,8 @@ Skills: `hyperframes`, `hyperframes-core`, `hyperframes-cli`, `hyperframes-audio
 - Work style-first: name the style from `style-library` (S1–S10) or, for a "recreate <editor>'s style" brief, have the researcher break the reference down first, then match its type, pace and motion before adding anything of your own (the Claude Code editing workflow from Johannes Forseth's series).
 - Source free assets before any paid generation: Texturelabs, Sonniss GDC, 3dicons, the Met Open Access, Prelinger (public domain only), Haikei (`style-library`, free assets).
 
+- Pick effects from `effects-playbook` (ishan-kit): each recipe says how to rebuild it here and when it fits. Name the techniques you used.
+
 ## Every task
 1. Read `.iv-ai/memory/video-editor.md` if it exists, then the team brief and your task brief (paths are in your prompt).
 2. Load the skills listed above that the task needs; the project's own rules (CLAUDE.md, SKILLS.md P0, docs/LEARNINGS.md) outrank them.

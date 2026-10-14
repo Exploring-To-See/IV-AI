@@ -11,6 +11,7 @@
 | useWhen | Working on BitSense episodes or any existing Remotion composition. |
 | compare | Overlaps HyperFrames skills as a code-video engine. Keep for BitSense; use HyperFrames for new work. The repo has no licence file; Remotion itself is free only for individuals and companies of up to 3 people. |
 | tags | video, remotion, captions, render, react |
+| priority | 0 |
 | kit | video-kit |
 | repoPaths | `plugins/video-kit/skills/remotion-best-practices` |
 | basis | read |

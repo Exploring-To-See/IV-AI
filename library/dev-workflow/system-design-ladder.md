@@ -11,6 +11,7 @@
 | useWhen | Designing or reviewing an app's architecture or scoping infrastructure in a proposal. |
 | compare | House skill from RickTheEngineer's System design 101. Source: instagram.com/reel/DdrHAI1MrFb. |
 | tags | architecture, scaling, backend |
+| priority | 0 |
 | kit | dev-kit |
 | repoPaths | `plugins/dev-kit/skills/system-design-ladder` |
 | basis | read |

@@ -11,6 +11,7 @@
 | useWhen | Starting work from your phone while away from your computer. |
 | compare | Different from this cloud session, which runs without your computer. Dispatch needs your desktop on. |
 | tags | claude, mobile, dispatch, cowork |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | pasted |

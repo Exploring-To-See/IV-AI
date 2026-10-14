@@ -11,6 +11,7 @@
 | useWhen | — |
 | compare | — |
 | tags | running |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | read |

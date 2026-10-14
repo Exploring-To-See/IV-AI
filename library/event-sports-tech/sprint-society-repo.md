@@ -11,6 +11,7 @@
 | useWhen | Starting any community or membership web app with roles, AI features and a Supabase backend. |
 | compare | Your most complete full-stack template. |
 | tags | react, express, supabase, vercel, claude-api |
+| priority | 1 |
 | kit | — |
 | repoPaths | — |
 | basis | read |

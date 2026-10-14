@@ -11,6 +11,7 @@
 | useWhen | Publishing or optimising on YouTube: titles, descriptions, scripts, thumbnails, Shorts or a channel audit. |
 | compare | The only YouTube-specific pack in the library. vyral viral-youtube-shorts goes deeper on Shorts hooks; marketingskills video is generic. |
 | tags | youtube, seo, metadata, thumbnails, shorts |
+| priority | 0 |
 | kit | marketing-kit |
 | repoPaths | `plugins/marketing-kit/skills/youtube` |
 | basis | read |

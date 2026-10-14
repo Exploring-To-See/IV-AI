@@ -11,6 +11,7 @@
 | useWhen | Designing multi-agent teams or wanting a desktop "office" view of many agents on your own machine. |
 | compare | Reference design for /team. Not installed: a desktop app, MIT, Pro tier paid. |
 | tags | agents, orchestration, memory, reference |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | read |

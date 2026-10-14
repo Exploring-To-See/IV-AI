@@ -11,6 +11,7 @@
 | useWhen | Adapting one piece of content across platforms, or checking a platform's current conventions before writing for it. |
 | compare | Small and unique for cross-platform rules. Its sibling hook-anatomy overlaps vyral viral-hooks and instagram-agent-skill hooks; use ig-* for Instagram writing. |
 | tags | social, platforms, distribution, hooks |
+| priority | 0 |
 | kit | marketing-kit |
 | repoPaths | `plugins/marketing-kit/skills/platform-fluency` |
 | basis | read |

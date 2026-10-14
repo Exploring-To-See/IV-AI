@@ -11,6 +11,7 @@
 | useWhen | Running a multi-domain task (audit, feature end to end, milestone) on an app, or as a template for another project's agent team. |
 | compare | Your own orchestration pattern; uses Superpowers skills inside each agent. |
 | tags | agents, orchestration, council, slash-commands |
+| priority | 0 |
 | kit | dev-kit |
 | repoPaths | `plugins/dev-kit/agents`, `plugins/dev-kit/commands/council.md` |
 | basis | read |

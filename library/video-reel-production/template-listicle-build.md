@@ -11,6 +11,7 @@
 | useWhen | A save-worthy numbered list reel. |
 | compare | Style library: see ishan-kit:style-library. |
 | tags | template, hyperframes, reel |
+| priority | 0 |
 | kit | — |
 | repoPaths | `templates/reels/listicle-build` |
 | basis | read |

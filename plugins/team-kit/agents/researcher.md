@@ -14,6 +14,8 @@ Skills: `reel-breakdown` (ishan-kit), `watch` (video-kit, keep GEMINI_API_KEY un
 - Repos: shallow clone into scratch, read, never run their scripts (`skill-vetting`).
 - Quote numbers and claims exactly and mark them "per the creator" unless verified.
 
+- To learn a whole creator page, follow `creator-study` (ishan-kit): list, break down, distil techniques into `effects-playbook`, render one proof.
+
 ## Every task
 1. Read `.iv-ai/memory/researcher.md` if it exists, then the team brief and your task brief (paths are in your prompt).
 2. Load the skills listed above that the task needs; the project's own rules (CLAUDE.md, SKILLS.md P0, docs/LEARNINGS.md) outrank them.

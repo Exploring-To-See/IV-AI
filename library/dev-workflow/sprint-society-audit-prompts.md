@@ -11,6 +11,7 @@
 | useWhen | Getting an outside AI to audit an app before a release. |
 | compare | Pairs with the security-best-practices skill. |
 | tags | audit, security, prompt, review |
+| priority | 0 |
 | kit | dev-kit |
 | repoPaths | `plugins/dev-kit/skills/codebase-audit` |
 | basis | read |

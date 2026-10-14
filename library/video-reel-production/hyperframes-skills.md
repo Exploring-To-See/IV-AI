@@ -11,6 +11,7 @@
 | useWhen | Any reel, explainer, promo, captioned clip or motion graphic rendered in code, especially from Claude Code where the hosted connector cannot compose or render. |
 | compare | Default video engine for new work (Unravel). Remotion official skills are the older engine behind BitSense; the HyperFrames by HeyGen connector is the hosted version. Animation layer builds on GSAP official skills. |
 | tags | video, hyperframes, heygen, reels, render |
+| priority | 3 |
 | kit | video-kit |
 | repoPaths | `plugins/video-kit/skills/hyperframes`, `plugins/video-kit/skills/media-use` |
 | basis | read |

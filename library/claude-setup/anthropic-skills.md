@@ -11,6 +11,7 @@
 | useWhen | Writing a new house skill (skill-creator), building an MCP server, or giving Claude Code the document and design skills claude.ai already has. |
 | compare | Its pdf, pptx and xlsx skills supersede the archived Sprint Society copies. frontend-design is the base impeccable grew from; keep impeccable as the critic. |
 | tags | anthropic, official, skill-creator, documents, mcp |
+| priority | 0 |
 | kit | design-kit |
 | repoPaths | `plugins/design-kit/skills/frontend-design`, `plugins/dev-kit/skills/skill-creator` |
 | basis | read |

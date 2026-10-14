@@ -11,6 +11,7 @@
 | useWhen | A history or origin story told in 60-70 s (BitSense money history). |
 | compare | — |
 | tags | reel-reference, instagram, template |
+| priority | 0 |
 | kit | — |
 | repoPaths | `templates/reels/history-mini-doc` |
 | basis | read |

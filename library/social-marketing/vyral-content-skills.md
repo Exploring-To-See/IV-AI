@@ -11,6 +11,7 @@
 | useWhen | YouTube Shorts or TikTok scripts and hooks, or a second opinion on short-form hooks and retention. |
 | compare | Overlaps instagram-agent-skill for Instagram; use ig-* there and keep vyral for YouTube Shorts and TikTok. Broader than scrollmark hook-anatomy on hooks. |
 | tags | shorts, hooks, youtube, tiktok, short-form |
+| priority | 0 |
 | kit | marketing-kit |
 | repoPaths | `plugins/marketing-kit/skills/viral-hooks` |
 | basis | read |

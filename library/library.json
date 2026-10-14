@@ -86,6 +86,7 @@
         "images",
         "pdf"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "pasted",
@@ -116,6 +117,7 @@
       "tags": [
         "rejected"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -151,6 +153,7 @@
       "tags": [
         "rejected"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -190,6 +193,7 @@
         "documents",
         "mcp"
       ],
+      "priority": 0,
       "kit": "design-kit",
       "repoPaths": [
         "plugins/design-kit/skills/frontend-design",
@@ -229,6 +233,7 @@
         "diagram",
         "infographic"
       ],
+      "priority": 0,
       "kit": "design-kit",
       "repoPaths": [
         "plugins/design-kit/skills/ascii-to-infographic"
@@ -270,6 +275,7 @@
         "awesome-list",
         "discovery"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -308,6 +314,7 @@
         "finance",
         "scripts"
       ],
+      "priority": 0,
       "kit": "ishan-kit",
       "repoPaths": [
         "plugins/ishan-kit/skills/bitsense-episode"
@@ -344,6 +351,7 @@
         "voice",
         "captions"
       ],
+      "priority": 0,
       "kit": "ishan-kit",
       "repoPaths": [
         "plugins/ishan-kit/skills/heygen-playbook/references/BITSENSE-LEARNINGS.md"
@@ -379,6 +387,7 @@
         "supabase",
         "tournament"
       ],
+      "priority": 1,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -409,6 +418,7 @@
       "tags": [
         "rejected"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -447,6 +457,7 @@
         "dispatch",
         "cowork"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "pasted",
@@ -481,6 +492,7 @@
         "transcript",
         "whisper"
       ],
+      "priority": 0,
       "kit": "video-kit",
       "repoPaths": [
         "plugins/video-kit/skills/watch"
@@ -522,6 +534,7 @@
         "thumbnails",
         "shorts"
       ],
+      "priority": 0,
       "kit": "marketing-kit",
       "repoPaths": [
         "plugins/marketing-kit/skills/youtube"
@@ -561,6 +574,7 @@
         "client",
         "scope"
       ],
+      "priority": 2,
       "kit": "ishan-kit",
       "repoPaths": [
         "plugins/ishan-kit/skills/client-proposal"
@@ -596,6 +610,7 @@
         "reference",
         "style"
       ],
+      "priority": 1,
       "kit": "design-kit",
       "repoPaths": [
         "plugins/design-kit/skills/design-dna"
@@ -636,6 +651,7 @@
         "animation",
         "react-native"
       ],
+      "priority": 0,
       "kit": "video-kit",
       "repoPaths": [
         "plugins/video-kit/skills/emil-design-eng"
@@ -673,6 +689,7 @@
       "tags": [
         "empty"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -707,6 +724,7 @@
         "framer-motion",
         "r3f"
       ],
+      "priority": 0,
       "kit": "video-kit",
       "repoPaths": [
         "plugins/video-kit/skills/cast",
@@ -745,6 +763,7 @@
         "drive",
         "files"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "pasted",
@@ -778,6 +797,7 @@
         "timeline",
         "scrolltrigger"
       ],
+      "priority": 1,
       "kit": "video-kit",
       "repoPaths": [
         "plugins/video-kit/skills/gsap-core"
@@ -818,6 +838,7 @@
         "cost",
         "voice"
       ],
+      "priority": 1,
       "kit": "ishan-kit",
       "repoPaths": [
         "plugins/ishan-kit/skills/heygen-playbook"
@@ -853,6 +874,7 @@
         "avatar",
         "voice"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "pasted",
@@ -887,6 +909,7 @@
         "translation",
         "dubbing"
       ],
+      "priority": 0,
       "kit": "video-kit",
       "repoPaths": [
         "plugins/video-kit/skills/heygen-avatar",
@@ -928,6 +951,7 @@
         "bitsense",
         "video-agent"
       ],
+      "priority": 1,
       "kit": "ishan-kit",
       "repoPaths": [
         "plugins/ishan-kit/skills/heygen-playbook"
@@ -961,6 +985,7 @@
         "heygen",
         "cleanup"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "pasted",
@@ -993,6 +1018,7 @@
         "hyperframes",
         "mcp"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "pasted",
@@ -1027,6 +1053,7 @@
         "reels",
         "render"
       ],
+      "priority": 3,
       "kit": "video-kit",
       "repoPaths": [
         "plugins/video-kit/skills/hyperframes",
@@ -1068,6 +1095,7 @@
         "ui",
         "typography"
       ],
+      "priority": 2,
       "kit": "design-kit",
       "repoPaths": [
         "plugins/design-kit/skills/impeccable"
@@ -1108,6 +1136,7 @@
         "captions",
         "hooks"
       ],
+      "priority": 2,
       "kit": "marketing-kit",
       "repoPaths": [
         "plugins/marketing-kit/skills/ig-reel"
@@ -1145,6 +1174,7 @@
       "tags": [
         "auction"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -1178,6 +1208,7 @@
         "eval",
         "running"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -1212,6 +1243,7 @@
         "positioning",
         "cro"
       ],
+      "priority": 1,
       "kit": "marketing-kit",
       "repoPaths": [
         "plugins/marketing-kit/skills/copywriting"
@@ -1249,6 +1281,7 @@
       "tags": [
         "empty"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -1279,6 +1312,7 @@
       "tags": [
         "rejected"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -1311,6 +1345,7 @@
         "easing",
         "choreography"
       ],
+      "priority": 1,
       "kit": "video-kit",
       "repoPaths": [
         "plugins/video-kit/skills/motion-design"
@@ -1352,6 +1387,7 @@
         "vercel",
         "event"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -1385,6 +1421,7 @@
         "distribution",
         "hooks"
       ],
+      "priority": 0,
       "kit": "marketing-kit",
       "repoPaths": [
         "plugins/marketing-kit/skills/platform-fluency"
@@ -1425,6 +1462,7 @@
         "event",
         "collateral"
       ],
+      "priority": 1,
       "kit": "ishan-kit",
       "repoPaths": [
         "plugins/ishan-kit/skills/print-pipeline"
@@ -1459,6 +1497,7 @@
         "instagram",
         "template"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "templates/reels/listicle-build"
@@ -1493,6 +1532,7 @@
         "instagram",
         "template"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "templates/reels/dialogue-skit"
@@ -1527,6 +1567,7 @@
         "instagram",
         "template"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "templates/reels/history-mini-doc"
@@ -1563,6 +1604,7 @@
         "render",
         "react"
       ],
+      "priority": 0,
       "kit": "video-kit",
       "repoPaths": [
         "plugins/video-kit/skills/remotion-best-practices"
@@ -1600,6 +1642,7 @@
       "tags": [
         "rejected"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -1636,6 +1679,7 @@
         "security",
         "review"
       ],
+      "priority": 0,
       "kit": "dev-kit",
       "repoPaths": [
         "plugins/dev-kit/skills/security-best-practices"
@@ -1677,6 +1721,7 @@
         "vetting",
         "supply-chain"
       ],
+      "priority": 2,
       "kit": "ishan-kit",
       "repoPaths": [
         "plugins/ishan-kit/skills/skill-vetting"
@@ -1712,6 +1757,7 @@
         "pinning",
         "conflicts"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "SKILLS.md",
@@ -1749,6 +1795,7 @@
         "music",
         "calendar"
       ],
+      "priority": 0,
       "kit": "marketing-kit",
       "repoPaths": [
         "plugins/marketing-kit/skills/scripting-and-storyboarding"
@@ -1786,6 +1833,7 @@
       "tags": [
         "rejected"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -1819,6 +1867,7 @@
         "council",
         "slash-commands"
       ],
+      "priority": 0,
       "kit": "dev-kit",
       "repoPaths": [
         "plugins/dev-kit/agents",
@@ -1852,6 +1901,7 @@
       "tags": [
         "running"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -1885,6 +1935,7 @@
         "prompt",
         "review"
       ],
+      "priority": 0,
       "kit": "dev-kit",
       "repoPaths": [
         "plugins/dev-kit/skills/codebase-audit"
@@ -1921,6 +1972,7 @@
         "vercel",
         "claude-api"
       ],
+      "priority": 1,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -1955,6 +2007,7 @@
         "debugging",
         "subagents"
       ],
+      "priority": 2,
       "kit": "dev-kit",
       "repoPaths": [
         "plugins/dev-kit/skills/brainstorming",
@@ -1993,6 +2046,7 @@
         "design",
         "landing-page"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -2029,6 +2083,7 @@
         "threejs",
         "3d"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -2062,6 +2117,7 @@
         "fonts",
         "design-system"
       ],
+      "priority": 0,
       "kit": "design-kit",
       "repoPaths": [
         "plugins/design-kit/skills/ui-ux-pro-max"
@@ -2103,6 +2159,7 @@
         "qa",
         "brand"
       ],
+      "priority": 2,
       "kit": "ishan-kit",
       "repoPaths": [
         "plugins/ishan-kit/skills/gated-production"
@@ -2135,6 +2192,7 @@
       "tags": [
         "rejected"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -2174,6 +2232,7 @@
         "tiktok",
         "short-form"
       ],
+      "priority": 0,
       "kit": "marketing-kit",
       "repoPaths": [
         "plugins/marketing-kit/skills/viral-hooks"
@@ -2213,6 +2272,7 @@
         "agents",
         "iv-ai"
       ],
+      "priority": 2,
       "kit": "team-kit",
       "repoPaths": [
         "plugins/team-kit"
@@ -2248,6 +2308,7 @@
         "memory",
         "reference"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -2286,6 +2347,7 @@
         "yagni",
         "code-review"
       ],
+      "priority": 0,
       "kit": "dev-kit",
       "repoPaths": [
         "plugins/dev-kit/skills/ponytail",
@@ -2327,6 +2389,7 @@
         "lifecycle",
         "checklists"
       ],
+      "priority": 0,
       "kit": "dev-kit",
       "repoPaths": [
         "plugins/dev-kit/skills/interview-me",
@@ -2366,6 +2429,7 @@
       "tags": [
         "rejected"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -2403,6 +2467,7 @@
         "graph",
         "context"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "read",
@@ -2440,6 +2505,7 @@
         "hyperframes",
         "reel"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "templates/reels/history-mini-doc"
@@ -2474,6 +2540,7 @@
         "hyperframes",
         "reel"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "templates/reels/dialogue-skit"
@@ -2508,6 +2575,7 @@
         "hyperframes",
         "reel"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "templates/reels/listicle-build"
@@ -2542,6 +2610,7 @@
         "hyperframes",
         "reel"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "templates/reels/newsroom-kinetic"
@@ -2575,6 +2644,7 @@
         "house-skill",
         "hook-library"
       ],
+      "priority": 0,
       "kit": "ishan-kit",
       "repoPaths": [
         "plugins/ishan-kit/skills/hook-library"
@@ -2608,6 +2678,7 @@
         "house-skill",
         "style-library"
       ],
+      "priority": 0,
       "kit": "ishan-kit",
       "repoPaths": [
         "plugins/ishan-kit/skills/style-library"
@@ -2641,6 +2712,7 @@
         "house-skill",
         "reel-breakdown"
       ],
+      "priority": 2,
       "kit": "ishan-kit",
       "repoPaths": [
         "plugins/ishan-kit/skills/reel-breakdown"
@@ -2675,6 +2747,7 @@
         "scaling",
         "backend"
       ],
+      "priority": 0,
       "kit": "dev-kit",
       "repoPaths": [
         "plugins/dev-kit/skills/system-design-ladder"
@@ -2709,6 +2782,7 @@
         "hooks",
         "collage"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "research/reels/DdUeIGQJzOM"
@@ -2743,6 +2817,7 @@
         "finance",
         "newsroom"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "research/reels/DeG7Hy4sKVi"
@@ -2777,6 +2852,7 @@
         "mixed-media",
         "neon"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "research/reels/DdMbG47xUDK"
@@ -2811,6 +2887,7 @@
         "split-screen",
         "claude-code"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "research/reels/DbJ0mp1sbGL"
@@ -2845,6 +2922,7 @@
         "system-design",
         "diagram"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "research/reels/DdrHAI1MrFb"
@@ -2879,6 +2957,7 @@
         "plugins",
         "tool-list"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "research/reels/DeNSNdCMxWb"
@@ -2913,6 +2992,7 @@
         "carousel",
         "free-assets"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "research/reels/DeFBWx2E95r"
@@ -2948,6 +3028,7 @@
         "textures",
         "public-domain"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [
         "plugins/ishan-kit/skills/style-library"
@@ -2981,6 +3062,7 @@
         "creator",
         "creative-direction"
       ],
+      "priority": 0,
       "kit": null,
       "repoPaths": [],
       "basis": "unreadable",
@@ -2991,6 +3073,153 @@
       "addedBy": null,
       "addedAt": 1791850000000,
       "updatedAt": 1791850000000,
+      "prevStatus": null,
+      "archivedAt": null,
+      "archivedReason": null,
+      "storedFiles": []
+    },
+    {
+      "id": "iv-ai-plugin",
+      "title": "IV-AI plugin and MCP server",
+      "url": "",
+      "kind": "plugin",
+      "bucket": "dev-workflow",
+      "status": "active",
+      "summary": "IV-AI's six agents (Librarian, Scout, Vetter, Composer, Orchestrator, Benchmarker), seven commands and a zero-dependency MCP server with 8 library tools: search, get entry, buckets, compose a stack, packs, vet a folder, reload.",
+      "useWhen": "Any Claude Code session that should use Ishan's library first, run a mission on a production, or vet a skill before installing it.",
+      "howToUse": "Install, then /iv-ai:mission <production>, /iv-ai:compose <task>, /iv-ai:vet <repo>, /iv-ai:study <creator>. Rebuild its data after library changes: node scripts/build_plugin.mjs.",
+      "install": "/plugin marketplace add Exploring-To-See/IV-AI\n/plugin install iv-ai@iv-ai",
+      "compare": "Rebuilt 14 Oct 2026 from the 13 Oct chat's plugin (which was lost with that chat), now generated from library/library.json so it can't drift. Complements team-kit's /team, which does the execution.",
+      "tags": [
+        "iv-ai",
+        "mcp",
+        "plugin",
+        "agents",
+        "library"
+      ],
+      "priority": 2,
+      "kit": "iv-ai",
+      "repoPaths": [
+        "plugins/iv-ai",
+        "scripts/build_plugin.mjs"
+      ],
+      "basis": "read",
+      "confidence": "high",
+      "health": null,
+      "overlap": null,
+      "content": "",
+      "addedBy": null,
+      "addedAt": 1791962325620,
+      "updatedAt": 1791962325763,
+      "prevStatus": null,
+      "archivedAt": null,
+      "archivedReason": null,
+      "storedFiles": []
+    },
+    {
+      "id": "creator-study",
+      "title": "Creator study (learn a whole creator page)",
+      "url": "",
+      "kind": "workflow",
+      "bucket": "video-reel-production",
+      "status": "active",
+      "summary": "House skill that lists a creator's videos, breaks down the 15 to 25 most useful with evidence, and distils their techniques into effects-playbook recipes, hooks, styles, a template and a rendered proof.",
+      "useWhen": "Ishan shares a creator and wants the agents to learn their edits, effects or content format.",
+      "howToUse": "On Ishan's computer (Instagram blocks the cloud): /iv-ai:study <profile or reel>. No cookies without his yes; stop on a 429 or login wall.",
+      "install": "Part of ishan-kit: /plugin install ishan-kit@iv-ai",
+      "compare": "Builds on reel-breakdown (one video) and watch; adds page listing, technique distillation and a proof render.",
+      "tags": [
+        "creators",
+        "research",
+        "effects",
+        "instagram",
+        "learning"
+      ],
+      "priority": 2,
+      "kit": "ishan-kit",
+      "repoPaths": [
+        "plugins/ishan-kit/skills/creator-study"
+      ],
+      "basis": "read",
+      "confidence": "high",
+      "health": null,
+      "overlap": null,
+      "content": "",
+      "addedBy": null,
+      "addedAt": 1791962325620,
+      "updatedAt": 1791962325915,
+      "prevStatus": null,
+      "archivedAt": null,
+      "archivedReason": null,
+      "storedFiles": []
+    },
+    {
+      "id": "effects-playbook",
+      "title": "Effects playbook (video techniques)",
+      "url": "",
+      "kind": "skill",
+      "bucket": "video-reel-production",
+      "status": "active",
+      "summary": "House skill holding the video effects, edits, caption styles and layouts learned from reference creators, each with its source, how to rebuild it in HyperFrames/GSAP/ffmpeg and when to use it. Seeded with 15 techniques from the 10 reels already studied.",
+      "useWhen": "Choosing effects, transitions, caption styles or edit rhythm for any reel, short, ad or motion graphic.",
+      "howToUse": "The video-editor, motion-designer and designer agents load it. New techniques arrive through creator-study.",
+      "install": "Part of ishan-kit: /plugin install ishan-kit@iv-ai",
+      "compare": "Specific to what Ishan's references actually showed; style-library holds whole looks (S1 to S10), this holds individual techniques.",
+      "tags": [
+        "effects",
+        "edits",
+        "motion",
+        "captions",
+        "hyperframes"
+      ],
+      "priority": 2,
+      "kit": "ishan-kit",
+      "repoPaths": [
+        "plugins/ishan-kit/skills/effects-playbook"
+      ],
+      "basis": "read",
+      "confidence": "high",
+      "health": null,
+      "overlap": null,
+      "content": "",
+      "addedBy": null,
+      "addedAt": 1791962325620,
+      "updatedAt": 1791962326014,
+      "prevStatus": null,
+      "archivedAt": null,
+      "archivedReason": null,
+      "storedFiles": []
+    },
+    {
+      "id": "creator-ref-Deb-VcJRpxp",
+      "title": "Creator to study: video effects and edits breakdowns (Deb-VcJRpxp)",
+      "url": "https://www.instagram.com/reel/Deb-VcJRpxp/",
+      "kind": "learning",
+      "bucket": "video-reel-production",
+      "status": "active",
+      "summary": "A creator who breaks down how to make striking video effects and edits. Ishan asked (14 Oct 2026) to study his whole page and teach the agents his techniques. Not studied yet: Instagram blocks cloud sessions.",
+      "useWhen": "Run /iv-ai:study on this link from Claude Code on Ishan's computer; the results go into effects-playbook.",
+      "howToUse": "/iv-ai:study https://www.instagram.com/reel/Deb-VcJRpxp/",
+      "install": "",
+      "compare": "",
+      "tags": [
+        "creator",
+        "effects",
+        "edits",
+        "instagram",
+        "to-study"
+      ],
+      "priority": 0,
+      "kit": null,
+      "repoPaths": [],
+      "basis": "unreadable",
+      "confidence": "low",
+      "health": null,
+      "overlap": null,
+      "content": "",
+      "addedBy": null,
+      "addedAt": 1791962325620,
+      "updatedAt": 1791962326098,
       "prevStatus": null,
       "archivedAt": null,
       "archivedReason": null,

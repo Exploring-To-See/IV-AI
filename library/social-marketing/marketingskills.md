@@ -11,6 +11,7 @@
 | useWhen | Writing or editing marketing copy, positioning, ads, emails or CTAs for any brand. |
 | compare | Best general marketing pack you vetted; chosen over the archived ericosiu/ai-marketing-skills and zubair-trabzada/ai-marketing-claude. social-media-skills covers platform content in more depth. |
 | tags | marketing, copywriting, ads, positioning, cro |
+| priority | 1 |
 | kit | marketing-kit |
 | repoPaths | `plugins/marketing-kit/skills/copywriting` |
 | basis | read |

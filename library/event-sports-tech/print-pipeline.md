@@ -11,6 +11,7 @@
 | useWhen | Producing posters, sponsor boards, gates, backdrops, stickers, scoresheets or matchday decks for an event. |
 | compare | Code-first alternative to Adobe Express for bulk, data-driven print. |
 | tags | print, python, reportlab, event, collateral |
+| priority | 1 |
 | kit | ishan-kit |
 | repoPaths | `plugins/ishan-kit/skills/print-pipeline` |
 | basis | pasted |

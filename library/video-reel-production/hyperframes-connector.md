@@ -11,6 +11,7 @@
 | useWhen | Building a shareable HeyGen-hosted motion project from a claude.ai chat. |
 | compare | Hosted counterpart of the HyperFrames skills. |
 | tags | heygen, hyperframes, mcp |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | pasted |

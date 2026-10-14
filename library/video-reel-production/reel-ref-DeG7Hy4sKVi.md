@@ -11,6 +11,7 @@
 | useWhen | Finance and news explainers. |
 | compare | See hook-library and style-library. |
 | tags | reel-reference, finance, newsroom |
+| priority | 0 |
 | kit | — |
 | repoPaths | `research/reels/DeG7Hy4sKVi` |
 | basis | read |

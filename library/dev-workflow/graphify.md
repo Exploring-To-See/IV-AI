@@ -11,6 +11,7 @@
 | useWhen | A very large codebase where agents keep re-reading files. |
 | compare | Not installed. |
 | tags | codebase, graph, context |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | read |

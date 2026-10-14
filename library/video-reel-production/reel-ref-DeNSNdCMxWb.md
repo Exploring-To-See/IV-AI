@@ -11,6 +11,7 @@
 | useWhen | Tool roundups. |
 | compare | See hook-library and style-library. |
 | tags | reel-reference, plugins, tool-list |
+| priority | 0 |
 | kit | — |
 | repoPaths | `research/reels/DeNSNdCMxWb` |
 | basis | read |

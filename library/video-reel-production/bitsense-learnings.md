@@ -11,6 +11,7 @@
 | useWhen | Before any Remotion, HeyGen or Hinglish voiceover work, so the same mistakes are not repeated. |
 | compare | Unique to your projects; nothing in the public skills covers these specifics. |
 | tags | learnings, remotion, heygen, voice, captions |
+| priority | 0 |
 | kit | ishan-kit |
 | repoPaths | `plugins/ishan-kit/skills/heygen-playbook/references/BITSENSE-LEARNINGS.md` |
 | basis | read |

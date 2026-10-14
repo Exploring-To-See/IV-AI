@@ -11,6 +11,7 @@
 | useWhen | Setting up skills for any new project with more than a handful of skills. |
 | compare | Pairs with the skill vetting method (Unravel) for deciding what goes in. |
 | tags | skills, registry, pinning, conflicts |
+| priority | 0 |
 | kit | — |
 | repoPaths | `SKILLS.md`, `scripts/skills-sync.mjs` |
 | basis | read |

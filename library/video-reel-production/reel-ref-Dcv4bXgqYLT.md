@@ -11,6 +11,7 @@
 | useWhen | A save-worthy "N things" list. |
 | compare | — |
 | tags | reel-reference, instagram, template |
+| priority | 0 |
 | kit | — |
 | repoPaths | `templates/reels/listicle-build` |
 | basis | read |

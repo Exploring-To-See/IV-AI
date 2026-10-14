@@ -1,0 +1,125 @@
+[
+ {
+  "id": "agentic-dev",
+  "agents": [
+   "vetter",
+   "composer",
+   "orchestrator"
+  ],
+  "audience": "Developer teams running Claude Code or other coding agents.",
+  "createdAt": 1791910002000,
+  "itemIds": [
+   "superpowers",
+   "skills-registry-pattern",
+   "skill-vetting-method",
+   "anthropic-skills",
+   "sprint-society-agent-team",
+   "sprint-society-audit-prompts",
+   "security-best-practices"
+  ],
+  "licence": "Links to sources plus IV-AI notes, install steps and rankings. No third-party code is copied.",
+  "name": "Agentic Dev Stack",
+  "proof": "The governance layer: pinned commits, priority ladder and a vetting gate.",
+  "source": "seed",
+  "tagline": "A governed skill set for coding agents: method, registry, vetting and audits.",
+  "tier": "team"
+ },
+ {
+  "id": "client-delivery",
+  "agents": [
+   "composer",
+   "orchestrator",
+   "vetter"
+  ],
+  "audience": "Freelancers and small agencies selling web apps and creative work.",
+  "createdAt": 1791910001000,
+  "itemIds": [
+   "client-proposal-format",
+   "unravel-gated-production",
+   "superpowers",
+   "sprint-society-audit-prompts",
+   "security-best-practices",
+   "impeccable"
+  ],
+  "licence": "Links to sources plus IV-AI notes, install steps and rankings. No third-party code is copied.",
+  "name": "Client Delivery Stack",
+  "proof": "Used for Flexon Sports Hub and HouseView proposals.",
+  "source": "seed",
+  "tagline": "Scope, propose, gate and ship client builds the same way every time.",
+  "tier": "pro"
+ },
+ {
+  "id": "event-ops",
+  "agents": [
+   "orchestrator",
+   "composer"
+  ],
+  "audience": "Event organisers and sports leagues (done-for-you service).",
+  "createdAt": 1791910004000,
+  "itemIds": [
+   "champions-league-repo",
+   "pickleball-tournament-repo",
+   "print-pipeline",
+   "ishan-ai-coach",
+   "sprint-society-repo"
+  ],
+  "licence": "Your own code. Licence it directly or deliver it as a service.",
+  "name": "Event Ops Stack",
+  "proof": "Built from your own repos: sell as a service or licence, not as third-party content.",
+  "source": "seed",
+  "tagline": "Registration, auctions, print kits and AI coaching for sports events.",
+  "tier": "service"
+ },
+ {
+  "id": "reel-production",
+  "agents": [
+   "orchestrator",
+   "composer",
+   "vetter",
+   "benchmarker"
+  ],
+  "audience": "Creators, brand studios and agencies making short-form video.",
+  "createdAt": 1791910000000,
+  "itemIds": [
+   "unravel-gated-production",
+   "hyperframes-skills",
+   "gsap-skills",
+   "motion-design-skill",
+   "design-dna",
+   "instagram-agent-skill",
+   "claude-video-watch",
+   "heygen-cost-trap",
+   "heygen-mcp",
+   "impeccable"
+  ],
+  "licence": "Links to sources plus IV-AI notes, install steps and rankings. No third-party code is copied.",
+  "name": "Reel Production Stack",
+  "proof": "Used to plan the Unravel night cream reel; the reel itself is still in production.",
+  "source": "seed",
+  "tagline": "From brief to rendered reel with free previews and gated paid calls.",
+  "tier": "pro"
+ },
+ {
+  "id": "social-growth",
+  "agents": [
+   "composer",
+   "scout"
+  ],
+  "audience": "Creators, marketers and social teams.",
+  "createdAt": 1791910003000,
+  "itemIds": [
+   "instagram-agent-skill",
+   "marketingskills",
+   "platform-fluency",
+   "vyral-content-skills",
+   "claude-youtube",
+   "social-media-skills"
+  ],
+  "licence": "Links to sources plus IV-AI notes, install steps and rankings. No third-party code is copied.",
+  "name": "Social Growth Stack",
+  "proof": "One pick per platform, with the overlaps already resolved.",
+  "source": "seed",
+  "tagline": "Hooks, captions, platform rules and content plans for any brand.",
+  "tier": "starter"
+ }
+]

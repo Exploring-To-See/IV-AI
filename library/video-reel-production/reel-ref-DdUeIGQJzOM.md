@@ -11,6 +11,7 @@
 | useWhen | A reference for hooks and the archival collage look. |
 | compare | See hook-library and style-library. |
 | tags | reel-reference, hooks, collage |
+| priority | 0 |
 | kit | — |
 | repoPaths | `research/reels/DdUeIGQJzOM` |
 | basis | read |

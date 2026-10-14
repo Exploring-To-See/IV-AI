@@ -11,6 +11,7 @@
 | useWhen | Building a registration site with UPI payment screenshots, jersey preview and an admin console for any tournament. |
 | compare | Simpler static stack than Sprint Society; best for one-off events. |
 | tags | pickleball, registration, supabase, vercel, event |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | read |

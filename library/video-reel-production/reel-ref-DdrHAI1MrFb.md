@@ -11,6 +11,7 @@
 | useWhen | Dev education and mechanism explainers. |
 | compare | See hook-library and style-library. |
 | tags | reel-reference, system-design, diagram |
+| priority | 0 |
 | kit | — |
 | repoPaths | `research/reels/DdrHAI1MrFb` |
 | basis | read |

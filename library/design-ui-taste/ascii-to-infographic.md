@@ -11,6 +11,7 @@
 | useWhen | You sketched a flow or architecture in text and want a shareable image. |
 | compare | No overlap in the library. |
 | tags | diagram, infographic |
+| priority | 0 |
 | kit | design-kit |
 | repoPaths | `plugins/design-kit/skills/ascii-to-infographic` |
 | basis | read |

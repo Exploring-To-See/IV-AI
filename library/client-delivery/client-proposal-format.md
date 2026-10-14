@@ -11,6 +11,7 @@
 | useWhen | Pitching a new web app or website build (used for Flexon Sports Hub and HouseView). |
 | compare | Works with the Travel and MICE sequence: proposal, then PRD and discovery, then mobile design approval, then build. |
 | tags | proposal, pricing, client, scope |
+| priority | 2 |
 | kit | ishan-kit |
 | repoPaths | `plugins/ishan-kit/skills/client-proposal` |
 | basis | pasted |

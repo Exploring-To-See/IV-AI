@@ -11,6 +11,7 @@
 | useWhen | Real 3D moments. |
 | compare | — |
 | tags | threejs, 3d |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | read |

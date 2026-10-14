@@ -11,6 +11,7 @@
 | useWhen | You need Claude to study a reference reel, a competitor video or your own render frame by frame, from Claude Code. |
 | compare | No other active entry analyses video. Chosen over khou/watch-video and Mharis-code/videoanalyzer. Complements HyperFrames and Remotion for checking renders. |
 | tags | video, analysis, ffmpeg, transcript, whisper |
+| priority | 0 |
 | kit | video-kit |
 | repoPaths | `plugins/video-kit/skills/watch` |
 | basis | read |

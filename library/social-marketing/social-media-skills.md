@@ -11,6 +11,7 @@
 | useWhen | Planning content types, storyboards, thumbnails, music beds or a release calendar. |
 | compare | Broadest pack here. Overlaps instagram-agent-skill on Reels scripts and captions (use ig-* there) and marketingskills on strategy. Unique for music, storyboard and thumbnail skills. |
 | tags | social, content, storyboard, music, calendar |
+| priority | 0 |
 | kit | marketing-kit |
 | repoPaths | `plugins/marketing-kit/skills/scripting-and-storyboarding` |
 | basis | read |

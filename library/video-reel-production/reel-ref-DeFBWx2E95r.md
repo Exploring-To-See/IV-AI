@@ -11,6 +11,7 @@
 | useWhen | Resource carousels and free assets. |
 | compare | See hook-library and style-library. |
 | tags | reel-reference, carousel, free-assets |
+| priority | 0 |
 | kit | — |
 | repoPaths | `research/reels/DeFBWx2E95r` |
 | basis | read |

@@ -11,6 +11,7 @@
 | useWhen | Running a franchise auction or multi-sport registration (1727 CL, PCC, Turf Slam). |
 | compare | Supersedes IPL-Fantasy as the auction starting point. |
 | tags | auction, registration, supabase, tournament |
+| priority | 1 |
 | kit | — |
 | repoPaths | — |
 | basis | read |

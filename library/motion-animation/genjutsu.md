@@ -11,6 +11,7 @@
 | useWhen | Motion for native apps (Sprint Society iOS/Android), a platform-specific animation stack, or a full site redesign with strong art direction. |
 | compare | Overlaps motion-design for principles and gsap-skills for the API. Its SwiftUI and Compose sub-skills are unique here. bunshin hands direction to impeccable and bundles a ui-ux-pro-max copy. |
 | tags | motion, swiftui, compose, framer-motion, r3f |
+| priority | 0 |
 | kit | video-kit |
 | repoPaths | `plugins/video-kit/skills/cast`, `plugins/video-kit/skills/_jutsu` |
 | basis | read |

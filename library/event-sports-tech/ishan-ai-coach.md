@@ -11,6 +11,7 @@
 | useWhen | Adding AI coaching or any "numbers from code, words from AI" feature to an app. |
 | compare | Supersedes sprint-society-ai-coach (the older Streamlit version). |
 | tags | python, ai-coach, eval, running |
+| priority | 0 |
 | kit | — |
 | repoPaths | — |
 | basis | read |

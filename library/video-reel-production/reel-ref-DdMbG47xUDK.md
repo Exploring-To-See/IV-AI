@@ -11,6 +11,7 @@
 | useWhen | High-energy product or tool reveals. |
 | compare | See hook-library and style-library. |
 | tags | reel-reference, mixed-media, neon |
+| priority | 0 |
 | kit | — |
 | repoPaths | `research/reels/DdMbG47xUDK` |
 | basis | read |

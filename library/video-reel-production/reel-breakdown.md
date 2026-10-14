@@ -11,6 +11,7 @@
 | useWhen | Studying a reference reel or your own render. |
 | compare | House skill (P0). |
 | tags | house-skill, reel-breakdown |
+| priority | 2 |
 | kit | ishan-kit |
 | repoPaths | `plugins/ishan-kit/skills/reel-breakdown` |
 | basis | read |

@@ -11,6 +11,7 @@
 | useWhen | A two-character comedy or build-in-public skit. |
 | compare | Style library: see ishan-kit:style-library. |
 | tags | template, hyperframes, reel |
+| priority | 0 |
 | kit | — |
 | repoPaths | `templates/reels/dialogue-skit` |
 | basis | read |

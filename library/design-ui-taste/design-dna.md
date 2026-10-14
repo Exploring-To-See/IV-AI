@@ -11,6 +11,7 @@
 | useWhen | You have reference screenshots or reels and want their style captured as reusable tokens. |
 | compare | Unique: nothing else in the library turns references into tokens. ui-ux-pro-max searches a fixed catalogue instead; impeccable critiques the result. |
 | tags | design, tokens, reference, style |
+| priority | 1 |
 | kit | design-kit |
 | repoPaths | `plugins/design-kit/skills/design-dna` |
 | basis | read |

@@ -11,6 +11,7 @@
 | useWhen | Any BitSense episode, script, fact-check or template review, or as a model for writing house skills for a new series. |
 | compare | Project-specific. money-educator and bitcoin-educator are reusable for any Indian finance content. |
 | tags | bitsense, house-skills, finance, scripts |
+| priority | 0 |
 | kit | ishan-kit |
 | repoPaths | `plugins/ishan-kit/skills/bitsense-episode` |
 | basis | read |

@@ -11,6 +11,7 @@
 | useWhen | Before installing any skill from GitHub. |
 | compare | The library's Read now and overlap checks follow the same rules. |
 | tags | skills, security, vetting, supply-chain |
+| priority | 2 |
 | kit | ishan-kit |
 | repoPaths | `plugins/ishan-kit/skills/skill-vetting` |
 | basis | read |

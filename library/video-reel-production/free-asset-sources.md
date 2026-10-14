@@ -11,6 +11,7 @@
 | useWhen | Before paying for or generating SFX, textures, icons, archive footage or backgrounds. |
 | compare | Free first; paid generation only after approval. Source: instagram.com/p/DeFBWx2E95r. |
 | tags | assets, sfx, textures, public-domain |
+| priority | 0 |
 | kit | — |
 | repoPaths | `plugins/ishan-kit/skills/style-library` |
 | basis | read |

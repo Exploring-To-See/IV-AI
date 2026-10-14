@@ -11,6 +11,7 @@
 | useWhen | Running any paid AI production (video, images, voice) for a brand or client. |
 | compare | Pairs with the HeyGen playbook and cost traps. |
 | tags | workflow, approval-gates, credits, qa, brand |
+| priority | 2 |
 | kit | ishan-kit |
 | repoPaths | `plugins/ishan-kit/skills/gated-production` |
 | basis | read |

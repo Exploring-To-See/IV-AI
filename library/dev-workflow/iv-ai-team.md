@@ -11,6 +11,7 @@
 | useWhen | Any task that needs more than one specialist: a reel or episode, a feature, a campaign, an audit, a proposal, or learning from links. |
 | compare | Generalises the Sprint Society council and Munder Difflin's hive to Claude Code (orchestration stays in the main session, depth 1). |
 | tags | team, orchestration, agents, iv-ai |
+| priority | 2 |
 | kit | team-kit |
 | repoPaths | `plugins/team-kit` |
 | basis | read |

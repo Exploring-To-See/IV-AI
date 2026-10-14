@@ -11,6 +11,7 @@
 | useWhen | Choreographing text beats, timelines or UI animation in HyperFrames, Remotion or a web app. |
 | compare | The detailed API layer under hyperframes-animation and motion-design. genjutsu has its own gsap sub-skill; prefer this official one for API accuracy. |
 | tags | gsap, animation, timeline, scrolltrigger |
+| priority | 1 |
 | kit | video-kit |
 | repoPaths | `plugins/video-kit/skills/gsap-core` |
 | basis | read |

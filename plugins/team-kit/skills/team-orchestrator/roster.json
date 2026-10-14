@@ -11,7 +11,8 @@
         "watch",
         "ig-viral",
         "design-dna",
-        "platform-fluency"
+        "platform-fluency",
+        "creator-study"
       ],
       "hire_when": [
         "research",
@@ -73,7 +74,8 @@
         "ui-ux-pro-max",
         "canvas-design",
         "theme-factory",
-        "frontend-design"
+        "frontend-design",
+        "effects-playbook"
       ],
       "hire_when": [
         "design",
@@ -98,7 +100,8 @@
         "gsap-timeline",
         "hyperframes-animation",
         "hyperframes-keyframes",
-        "cast"
+        "cast",
+        "effects-playbook"
       ],
       "hire_when": [
         "motion",
@@ -119,7 +122,8 @@
         "hyperframes-audio",
         "media-use (resolve only)",
         "remotion-best-practices",
-        "remotion-captions"
+        "remotion-captions",
+        "effects-playbook"
       ],
       "hire_when": [
         "edit",

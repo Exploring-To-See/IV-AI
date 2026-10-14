@@ -11,6 +11,7 @@
 | useWhen | Before shipping a web app that handles logins, payments or personal data. |
 | compare | Upstream is openai/skills (pinned 5c8f1e2, byte-identical to the Sprint Society copy). Pairs with codebase-audit. |
 | tags | security, review |
+| priority | 0 |
 | kit | dev-kit |
 | repoPaths | `plugins/dev-kit/skills/security-best-practices` |
 | basis | read |

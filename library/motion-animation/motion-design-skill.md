@@ -11,6 +11,7 @@
 | useWhen | Deciding how something should move before writing animation code. |
 | compare | Chosen over iart-ai/motion-design-skills and charlie947/motion-graphics-skills. Principle layer above gsap-skills; emil-skills is stricter on taste; genjutsu motion-principles covers similar ground. |
 | tags | motion, easing, choreography |
+| priority | 1 |
 | kit | video-kit |
 | repoPaths | `plugins/video-kit/skills/motion-design` |
 | basis | read |

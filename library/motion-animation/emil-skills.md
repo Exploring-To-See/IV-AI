@@ -11,6 +11,7 @@
 | useWhen | Polishing UI or motion, or when you can describe an effect but not name it. |
 | compare | Complements motion-design (principles) and gsap-skills (API) with stricter taste and no bounce. Overlaps genjutsu on web motion; genjutsu goes wider on native platforms. |
 | tags | motion, ui-polish, animation, react-native |
+| priority | 0 |
 | kit | video-kit |
 | repoPaths | `plugins/video-kit/skills/emil-design-eng` |
 | basis | read |
