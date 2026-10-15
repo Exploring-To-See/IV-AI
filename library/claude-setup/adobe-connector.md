@@ -9,7 +9,7 @@
 | status | active |
 | summary | Adobe Express designs from HTML, image edits (background removal, crops, adjustments), fonts, PDF tools and video quick cuts. |
 | useWhen | Delivering a poster, flyer, social graphic or edited image as an Adobe Express document or file. |
-| compare | Overlaps the Python print pipeline for single designs; Python wins for bulk print. |
+| compare | Overlaps the Python print pipeline for single designs; Python wins for bulk print. For offline desktop work the open-source Craft apps (craft-apps skill) are free stand-ins for Photoshop, Illustrator, Premiere, After Effects, Lightroom, Acrobat and InDesign. |
 | tags | adobe, design, images, pdf |
 | priority | 0 |
 | kit | — |
@@ -21,13 +21,13 @@
 | origin | ishan |
 | addedBy | — |
 | addedAt | 2026-10-12 |
-| updatedAt | — |
+| updatedAt | 2026-10-15 |
 | prevStatus | — |
 | archivedAt | — |
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** Overlaps the Python print pipeline for single designs; Python wins for bulk print.
+**Kept.** Overlaps the Python print pipeline for single designs; Python wins for bulk print. For offline desktop work the open-source Craft apps (craft-apps skill) are free stand-ins for Photoshop, Illustrator, Premiere, After Effects, Lightroom, Acrobat and InDesign.
 
 ## How to use
 

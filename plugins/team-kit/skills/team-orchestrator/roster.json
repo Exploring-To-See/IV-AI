@@ -82,7 +82,8 @@
         "hyperframes-creative",
         "thumbnail-design",
         "ascii-to-infographic",
-        "paint"
+        "paint",
+        "craft-apps"
       ],
       "hire_when": [
         "design",
@@ -110,7 +111,8 @@
         "cast",
         "effects-playbook",
         "hyperframes-creative",
-        "media-use"
+        "media-use",
+        "craft-apps"
       ],
       "hire_when": [
         "motion",
@@ -138,7 +140,8 @@
         "remotion-docs",
         "ai-music-and-sound",
         "suno",
-        "bitsense-episode"
+        "bitsense-episode",
+        "craft-apps"
       ],
       "hire_when": [
         "edit",
@@ -280,7 +283,8 @@
         "print-pipeline",
         "canvas-design",
         "design-dna",
-        "ascii-to-infographic"
+        "ascii-to-infographic",
+        "craft-apps"
       ],
       "hire_when": [
         "print",
@@ -301,7 +305,8 @@
         "interview-me",
         "documentation-and-adrs",
         "client-proposal",
-        "executing-plans"
+        "executing-plans",
+        "craft-apps"
       ],
       "hire_when": [
         "spec",
@@ -342,7 +347,8 @@
         "paint",
         "subagent-driven-development",
         "using-git-worktrees",
-        "finishing-a-development-branch"
+        "finishing-a-development-branch",
+        "craft-apps"
       ],
       "hire_when": [
         "UI",
@@ -426,7 +432,8 @@
         "design-dna",
         "impeccable",
         "hyperframes",
-        "ig-reel"
+        "ig-reel",
+        "craft-apps"
       ],
       "hire_when": [
         "brand",

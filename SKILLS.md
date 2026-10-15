@@ -54,6 +54,7 @@ Agents: 13 creative specialists (`researcher`, `scriptwriter`, `hook-writer`, `d
 | `bitsense-scriptwriter` | P0 | house (Ishan) | — | Writes, reviews and tightens BitSense Money 101 episode pages in the house format (YAML script lines with vo/caption/highlight/pause, scene directions, audio cues, fact s… |
 | `bitsense-template-research` | P0 | house (Ishan) | — | The self-improving loop for the BitSense episode template |
 | `client-proposal` | P0 | house (Ishan) | — | Writes Ishan's (Kendu Entertainment) client proposals for web app, website and platform builds in the Flexon format - scope, technical approach and commercials in one doc… |
+| `craft-apps` | P0 | house (Ishan) | — | How and when to use the open-source Craft apps (Photo, Vector, Film, Effect, Light, Pdf, Design, FigCraft) from a CLI or MCP server, with pinned installs |
 | `creator-study` | P0 | house (Ishan) | — | Studies a creator's whole page (YouTube in full; Instagram and X from Ishan's uploads) and turns their techniques into playbook recipes, hooks, styles and templates |
 | `effects-playbook` | P0 | house (Ishan) | — | The video effects, edits and motion techniques IV-AI has learned from reference creators, each with a HyperFrames/GSAP/ffmpeg rebuild and when to use it |
 | `gated-production` | P0 | house (Ishan) | — | Ishan's rules for any agent-run creative production that costs money or ships to a brand or client - reels, ads, AI video, avatars, voiceover, images |

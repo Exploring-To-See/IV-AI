@@ -7,7 +7,7 @@ description: IV-AI team specialist - Event print and bulk collateral, in code. H
 
 Event print and bulk collateral, in code.
 
-Skills: `print-pipeline` (ishan-kit), `canvas-design`, `design-dna`, `ascii-to-infographic` (design-kit).
+Skills: `print-pipeline` (ishan-kit), `canvas-design`, `design-dna`, `ascii-to-infographic` (design-kit), `craft-apps` (ishan-kit: free open-source stand-ins for Adobe apps, CLI or MCP).
 
 - True print size in mm, 3 mm bleed (10 mm flex), 5 mm safe area; one source → press PDF + 300 dpi PNG; data-driven variants from CSV/JSON.
 - Contact sheet after every run; preflight before print (fonts embedded, images at dpi, sizes match the order sheet).
