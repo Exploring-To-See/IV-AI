@@ -6,16 +6,16 @@
 | url | https://www.epidemicsound.com/tools/mcp/ |
 | kind | connector |
 | bucket | Video and reel production (`video-reel-production`) |
-| status | queued |
-| summary | Epidemic Sound's MCP: search music by mood, BPM, genre or reference track, recut tracks to a target length with stems, and AI voiceovers. Search is free; downloads need a paid subscription. Custom connector URL on the page; Claude Code uses an API key. |
-| useWhen | Picking and cutting licensed music for a reel when a subscription is in place. |
-| compare | — |
-| tags | music, licensing, mcp, connector, sound |
+| status | active |
+| summary | Epidemic Sound's beta MCP and Claude directory connector: search music and SFX by mood, BPM, genre, key or reference track, recut tracks to length with stems, and AI voiceovers in 70+ languages. |
+| useWhen | Picking and cutting licensed music or SFX for a reel to a set runtime, once a paid Epidemic Sound subscription is in place. |
+| compare | Licensed alternative to Free asset sources for editors (free SFX and textures, no music cuts). Its voiceovers overlap HeyGen MCP connector create_speech; HeyGen already holds your voices, so use Epidemic for music. |
+| tags | music, licensing, sfx, connector, voiceover |
 | priority | 0 |
 | kit | — |
 | repoPaths | — |
-| basis | pasted |
-| confidence | low |
+| basis | read |
+| confidence | high |
 | health | — |
 | overlap | — |
 | origin | scout |
@@ -27,7 +27,19 @@
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** In use.
+**Kept.** Licensed alternative to Free asset sources for editors (free SFX and textures, no music cuts). Its voiceovers overlap HeyGen MCP connector create_speech; HeyGen already holds your voices, so use Epidemic for music.
+
+## How to use
+
+1. Add the connector and sign in. 2. Describe the brief, mood and runtime. 3. Preview matches, then ask for a cut to the reel length. 4. Downloads and publishing need an active subscription; voiceovers need the manual connector.
+
+## Install and setup
+
+```
+One click: Claude connector directory, search Epidemic Sound, add, sign in.
+Manual (needed for Voices): Settings > Connectors > Add custom connector, name Epidemic Sound, URL https://www.epidemicsound.com/a/mcp-service/mcp, then log in.
+Claude Code: generate an API key in account settings and follow developers.epidemicsound.com/docs/mcp/#claude-code.
+```
 
 ## Captured text
 
