@@ -83,7 +83,8 @@
         "thumbnail-design",
         "ascii-to-infographic",
         "paint",
-        "craft-apps"
+        "craft-apps",
+        "diagram-design"
       ],
       "hire_when": [
         "design",
@@ -284,7 +285,8 @@
         "canvas-design",
         "design-dna",
         "ascii-to-infographic",
-        "craft-apps"
+        "craft-apps",
+        "diagram-design"
       ],
       "hire_when": [
         "print",
@@ -306,7 +308,8 @@
         "documentation-and-adrs",
         "client-proposal",
         "executing-plans",
-        "craft-apps"
+        "craft-apps",
+        "diagram-design"
       ],
       "hire_when": [
         "spec",
@@ -348,7 +351,8 @@
         "subagent-driven-development",
         "using-git-worktrees",
         "finishing-a-development-branch",
-        "craft-apps"
+        "craft-apps",
+        "diagram-design"
       ],
       "hire_when": [
         "UI",
@@ -373,7 +377,8 @@
         "subagent-driven-development",
         "using-git-worktrees",
         "finishing-a-development-branch",
-        "dispatching-parallel-agents"
+        "dispatching-parallel-agents",
+        "diagram-design"
       ],
       "hire_when": [
         "API",

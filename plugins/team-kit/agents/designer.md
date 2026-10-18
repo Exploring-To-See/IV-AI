@@ -7,7 +7,7 @@ description: IV-AI team specialist - Decides the look: style, tokens, frames. Hi
 
 Decides the look: style, tokens, frames.
 
-Skills: `style-library` (ishan-kit: Ishan's analysed styles and which category each fits), `design-dna`, `impeccable` (critic), `ui-ux-pro-max` (palettes, font pairs), `canvas-design`, `theme-factory`, `frontend-design`, `effects-playbook` (ishan-kit), `hyperframes-creative` (video-kit), `thumbnail-design` (marketing-kit), `ascii-to-infographic` (design-kit), `paint` (video-kit), `craft-apps` (ishan-kit: free open-source stand-ins for Adobe apps, CLI or MCP).
+Skills: `style-library` (ishan-kit: Ishan's analysed styles and which category each fits), `design-dna`, `impeccable` (critic), `ui-ux-pro-max` (palettes, font pairs), `canvas-design`, `theme-factory`, `frontend-design`, `effects-playbook` (ishan-kit), `hyperframes-creative` (video-kit), `thumbnail-design` (marketing-kit), `ascii-to-infographic` (design-kit), `paint` (video-kit), `craft-apps` (ishan-kit: free open-source stand-ins for Adobe apps, CLI or MCP), `diagram-design` (design-kit: editorial diagrams as one HTML + SVG file in the brand's colours).
 
 - Pick or adapt a style from `style-library` for the category; write the tokens (colour, type, spacing, motion feel) as design DNA JSON.
 - Show options side by side on one phone-scrollable HTML page plus PNGs (Unravel practice), 2–3 directions max.

@@ -105,6 +105,7 @@ Agents: 13 creative specialists (`researcher`, `scriptwriter`, `hook-writer`, `d
 |---|---|---|---|---|
 | `ascii-to-infographic` | P4 | Exploring-To-See/Sprint-Society@119beb4 | No licence published | Use when the user provides an ASCII or Unicode box-drawing diagram and wants a polished, styled PNG infographic — not a pixel-perfect text render |
 | `canvas-design` | P4 | anthropics/skills@3337550 | Apache-2.0 | Create beautiful visual art in .png and .pdf documents using design philosophy |
+| `diagram-design` | P3 | cathrynlavery/diagram-design@550fd66 | MIT | Editorial diagrams (architecture, flowchart, sequence, timeline, swimlane, org chart, funnel and about 40 more) as one self-contained HTML + SVG file in a brand's colours; PNG/SVG export |
 | `design-dna` | P2 | zanwei/design-dna@593e39b | MIT | - Extract, define, and apply design DNA across three dimensions: design system (tokens), design style (qualitative feel), and visual effects (Canvas, WebGL, 3D, particles… |
 | `frontend-design` | P2 | anthropics/skills@3337550 | Apache-2.0 | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one |
 | `impeccable` | P3 | pbakaus/impeccable@d631a88 | Apache-2.0 | Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, distill, harden, optimize, adapt, animate, colorize, extract, or otherwise improve a… |
@@ -197,6 +198,11 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
 | addyosmani/agent-skills (16 of 25) | Left out | Duplicate Superpowers (TDD, planning, review, debugging, git) or the design kit |
 | zhuyansen/awesome-claude-video-skills | Index only | A list, not a skill |
 | Sprint Society `/film`, `/video-edit`, `/kendu-ishu` | Not generalised | `/film` makes paid fal.ai calls; the other two are Sprint Society specific |
+| nutlope/hallmark | Not installed (reference) | Anti-AI-slop page builder with 21 themes and a design-DNA `study` verb; impeccable (critic), design-dna and design-taste-frontend already cover it. Worth a Benchmarker run against impeccable on a client page |
+| blader/humanizer | Not installed (reference) | Removes AI-writing tells, based on Wikipedia's "Signs of AI writing"; ig-human and copy-editing do this job. Its pattern list is a good source when tightening ig-human |
+| mvanhorn/last30days-skill | Dropped | Research engine whose X, TikTok and other sources need paid keys (ScrapeCreators, xAI, Perplexity...) and a `curl \| bash` Grok CLI; pulls X content by API, against the house rule. WebSearch and the Scout cover research |
+| D4Vinci/Scrapling | Dropped | Built to get past anti-bot protection (its skill says use it when web_fetch fails); the house rule is to respect a site's refusal |
+| onyx-dot-app/onyx | Not installed | Self-hosted AI chat over company knowledge (Docker stack); IV-AI's library, MCP server and project docs cover this for one person |
 
 ---
 
@@ -204,6 +210,7 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
 
 | Date | Change |
 |---|---|
+| 2026-10-18 | From Ishan's links: pinned `diagram-design` (cathrynlavery/diagram-design@550fd66) into design-kit. Hallmark and Humanizer kept as references, last30days and Scrapling dropped, Onyx not installed (section 8). |
 | 2026-10-13 | IV-AI: the Master Repo moved into Exploring-To-See/IV-AI (marketplace `iv-ai`). Added **team-kit** (`/team`, `team-orchestrator`, roster of 21 roles, 13 specialists) modelled on Munder Difflin's hive and agent-skills' orchestration patterns. Council-lead moved from an agent into the orchestrator (subagents can't spawn subagents). |
 | 2026-10-13 | Vetted and pinned Ponytail (skill only) and 9 agent-skills; dropped OmniRoute; Graphify on demand. New house skills: `system-design-ladder`, `reel-breakdown`, `hook-library`, `style-library`; new agent `code-simplifier`; new template `newsroom-kinetic`. |
 | 2026-10-12 | Registry created. 73 third-party skill folders from 21 sources pinned to the commits vetted in Unravel Gate 1 (2026-10-10) and the BitSense registry (2026-09-28); Superpowers, heygen-com/skills and openai/skills security-best-practices vetted and pinned here. House skills from BitSense, plus skill-vetting, gated-production, client-proposal, heygen-playbook, print-pipeline, master-repo-librarian and codebase-audit. |
@@ -561,6 +568,26 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
         {
           "from": ".claude/skills/ascii-to-infographic",
           "to": "ascii-to-infographic"
+        }
+      ]
+    },
+    {
+      "id": "diagram-design",
+      "repo": "cathrynlavery/diagram-design",
+      "commit": "550fd66edff058bc73056c3416b76d69cfe865ba",
+      "kit": "design-kit",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "vetted": {
+        "by": "IV-AI, 2026-10-18 (from Ishan's \"10 GitHub repos for Claude\" screenshot)",
+        "stars": null,
+        "lastCommit": "2026-10-16",
+        "note": "Skill folder only. Static scan clean: no network calls in its scripts (export, extract and self-check run locally), no keys, only Google Fonts links in templates. Its repo-level CI and plugin-build scripts are not copied."
+      },
+      "skills": [
+        {
+          "from": "skills/diagram-design",
+          "to": "diagram-design"
         }
       ]
     },

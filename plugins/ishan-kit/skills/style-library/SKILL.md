@@ -74,6 +74,10 @@ Each style is a set of decisions you can reuse, not a creator's look to copy. Re
 
 Sonniss GDC bundles (pro SFX, free yearly bundles), Texturelabs (film, grain, paper, ink and lens textures), Noto Animated Emoji (CC BY 4.0, credit Google), 3dicons (1,440+ 3D icons, CC0), the Met Open Access (public-domain art, tick Open Access), Haikei (wave, blob and gradient generators), Prelinger Archives (old ads and home movies; use only items marked public domain), Eyecannndy (a library of named visual techniques). Also D-Stock (public-domain video finder, from DdUeIGQJzOM).
 
+## Long-form editing styles waiting to be sampled
+
+`research/styles/README.md` holds cards for 15 named YouTube editing styles (Vox, Johnny Harris, MagnatesMedia, Iman Gadzhi, Ali Abdaal, Imperial, Devin Jatho, Arsacre, Natt Jongsala, Gawx, Sam Kolder, Kurzgesagt, LEMMiNO; Maximize and Metro Media not identified). They come from what the channels are known for, not from measured frames, so they are not S-numbers yet. Quick picks until then: LEMMiNO for Unravel's calm premium motion, Kurzgesagt or Johnny Harris for BitSense concept and history episodes, Sam Kolder for Sprint Society and party aftermovies, Devin Jatho captions for Ishan's own talking-head reels.
+
 ## Adding a style
 
 Break the reference down with `reel-breakdown`, add a section here (next S-number) with look, type, pace and fit, add it to the category table, and file the reel in the library.
