@@ -21,7 +21,7 @@ No, not before today. The skills were installed and vetted, but a third of them 
 |---|---|---|
 | Web app (what Ishan uses daily) | `impeccable`, `design-taste-frontend`, `emil-design-eng`, `ui-ux-pro-max`, `frontend-design` | **Done 14 Oct**: audit and fix pass, 14/20 to 17/20 (`apps/web/audit/2026-10-14.md`) |
 | Plugin, MCP server, web app code | `/council`, `codebase-audit`, `security-best-practices`, `code-simplifier` | Plugin, MCP server and scripts reviewed 15 Oct, web app code 17 Oct (nightly runs) |
-| New house skills (`creator-study`, `effects-playbook`, `link-learn`, `iv-ai-library`) | `skill-creator`, `writing-skills` | No. Written without the test-and-eval loop |
+| New house skills (`creator-study`, `effects-playbook`, `link-learn`, `iv-ai-library`) | `skill-creator`, `writing-skills` | `effects-playbook` tested 18 Oct; the other three not yet |
 | Docs and messages | `ig-human`, `copy-editing` | No |
 | Whether the picks are right | Benchmarker (`/iv-ai:bench`) | Never run |
 | Productions (Unravel Gate 7) | `gated-production`, Unravel house rules, `reel-breakdown` method, HyperFrames | Yes |
@@ -29,5 +29,5 @@ No, not before today. The skills were installed and vetted, but a third of them 
 ## 3. Next passes, in order
 1. ~~Audit and fix the web app~~ (done 14 Oct).
 2. ~~Review of the plugin, MCP server and scripts with `codebase-audit` and `security-best-practices`~~ (done 15 Oct by the nightly run: `vet_folder` no longer follows symlinks or crashes on one, redacts secrets it finds, and survives unreadable files; tool limits are clamped; library ids are checked as safe file names; the public build matches private owners case-insensitively). ~~The same review of the web app code (`apps/web/iv-ai.html`)~~ (done 17 Oct by the nightly run: no critical or high issues; two low fixes prepared on `improve/2026-10-17` for republishing; database write rules for link viewers left as a question for Ishan. See `apps/web/audit/2026-10-17-code.md`).
-3. `skill-creator` eval pass on the four new house skills.
+3. `skill-creator` eval pass on the four new house skills. `effects-playbook` done 18 Oct by the nightly run (3 production briefs: 15/15 with the skill vs 9/15 without; tone map, gap flagging and approvals list added; `effects-playbook/evals/RESULTS.md`). Left: `creator-study`, `link-learn`, `iv-ai-library`.
 4. First Benchmarker run on the Unravel brief.

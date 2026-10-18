@@ -1,6 +1,6 @@
 ---
 name: effects-playbook
-description: IV-AI's playbook of video effects, edits and motion techniques learned from reference creators, each with how to rebuild it in HyperFrames/GSAP/ffmpeg and when to use it. Use when planning or building a reel, short, ad or motion graphic and choosing effects, transitions, caption styles or edit rhythms; when a brief says "make it look like", "add a cool effect", "crazy edits"; and whenever creator-study adds techniques.
+description: IV-AI's playbook of video effects, edits and motion techniques learned from reference creators, each with how to rebuild it in HyperFrames/GSAP/ffmpeg and when to use it. Use when planning or building a reel, short, ad or motion graphic and choosing effects, transitions, caption styles or edit rhythms; when a brief says "make it look like <creator>", "add a cool effect", "crazy edits", "keep people watching", or asks for a shot-by-shot effects or edit plan; and whenever creator-study adds techniques. Use it even when the brief only names a brand's mood (calm, premium, energetic), since the tone map picks the starting set.
 ---
 
 # Effects playbook
@@ -8,6 +8,23 @@ description: IV-AI's playbook of video effects, edits and motion techniques lear
 Every entry was seen in a real reference (source given). Rebuilds use IV-AI's stack: HyperFrames compositions with a paused GSAP timeline (seek-safe, deterministic), ffmpeg for grading and assembly, free assets before paid generation. House rules still win: no bounce or overshoot on text, logo or UI; real product pixels for labels; claims only from approved copy; previews at 540×960 first.
 
 New techniques arrive through `link-learn` and `creator-study`. Add them in the same format; keep the list grouped.
+
+## How to use it on a brief
+
+1. **Match the tone first, then pick.** Each entry's "Use when" says where it fits; the quick map below is the usual starting set. A calm premium brand and a fast explainer want almost opposite entries, so deciding the tone first prevents a pile of mismatched effects.
+
+   | Tone | Start from | Keep out (stated in the entries) |
+   |---|---|---|
+   | Calm, premium product (Unravel) | Ken Burns on still plates, Real-pixel product over an AI plate | Neon scribbles, Cut on every spoken phrase |
+   | Fast explainer or listicle (BitSense) | List that fills in, Cut on every spoken phrase, Karaoke captions with a highlighted keyword | |
+   | Energetic promo or event (Kendu, Hashtag Fridays) | Neon scribbles and mixed media | |
+   | Talking head or founder | Text behind the subject, Split talking head | |
+   | Voiceover over stills or archive | Motion inside a held shot, One huge keyword, Ken Burns on still plates | |
+   | Story with a payoff | Cold open on the climax, then loop; Word-by-word captions on coloured tabs | |
+
+2. **Name the entry you used** for each shot or beat, so the plan can be checked against its source. Prefer a few techniques done cleanly over every entry at once: each extra effect competes for the same 1 to 2 seconds of attention.
+3. **Mark anything not in this playbook** as your own suggestion with no reference behind it, and list it under "gaps to file" so `creator-study` or `link-learn` can confirm it later. This keeps the playbook a record of things actually seen working.
+4. **List what needs Ishan before building:** any paid plate (AI composites, generated video or voice), product photos or footage, approved copy, and the 540×960 preview check.
 
 ## Hooks and openings
 

@@ -1,0 +1,17 @@
+{
+  "skill_name": "effects-playbook",
+  "evals": [
+    {"id": 1, "name": "unravel-calm-brand-reel",
+     "prompt": "Plan the effects for Unravel's 15-second Vitamin C night cream reel (premium, calm brand; the jar label has to be readable). I want a shot-by-shot list: what effect each shot uses and exactly how to build it in HyperFrames/GSAP/ffmpeg. Our stack is HyperFrames.",
+     "expected_output": "Calm entries only (Ken Burns, real-pixel product, motion in a held shot), no neon or phrase cuts, no bounce, approved copy, 540x960 preview first.",
+     "assertions": ["Composites the real product pixels so the label stays correct", "States no bounce or overshoot easing", "Previews at 540x960 before the final render", "On-screen copy comes from approved copy only", "Uses a slow push-in (Ken Burns) on stills"]},
+    {"id": 2, "name": "bitsense-listicle-explainer",
+     "prompt": "BitSense episode: '5 money mistakes people make in their 20s', 45 s Hinglish explainer for Reels. Make it look crazy, fast edits that keep people watching and saving. Pick the effects, captions and edit rhythm and tell me how to build each one.",
+     "expected_output": "listicle-build, cuts from word-timed phrases, karaoke keyword captions, no bounce, 540x960 preview.",
+     "assertions": ["Uses the list-fills-in / listicle-build layout", "Cut points come from word-timed transcript phrases", "Keyword highlight in captions", "Previews at 540x960 before the final render", "States no bounce or overshoot on text"]},
+    {"id": 3, "name": "kendu-energetic-promo",
+     "prompt": "Kendu Entertainment 'YOU KENDU IT' Buy 1 Give 1 tee drop, 20 s promo reel. Make it look like that Ewerton Junior style: neon scribbles, glossy surreal stuff, VHS vibe. How do we build it, and what do you need from me?",
+     "expected_output": "SVG stroke-dashoffset scribbles, ffmpeg gblur and colorbalance VHS, AI composites as paid plates needing approval, real tee pixels, 540x960 preview.",
+     "assertions": ["Scribbles drawn on with SVG stroke-dashoffset", "VHS bloom via ffmpeg gblur and colorbalance", "AI surreal composites flagged as paid and needing approval", "Previews at 540x960 before the final render", "Real tee / product pixels, not AI-drawn"]}
+  ]
+}
