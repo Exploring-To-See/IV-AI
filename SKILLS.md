@@ -210,6 +210,7 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
 
 | Date | Change |
 |---|---|
+| 2026-10-18 | Nightly self-improvement run (`improve/2026-10-18`, includes and supersedes `improve/2026-10-17`): impeccable moved to 2f46b7a after a read-only diff and scan of the pinned folder (typeset reference additions; live-browser copy falls back to a selected textarea on plain-HTTP origins; no install hooks, no shell pipes, no secrets, no new runtime fetches). Held: hyperframes adb7a6c (media-use now fetches sound effects from api.openverse.org at runtime, a new outside URL; also a Windows non-ASCII folder fix for `init`), genjutsu v4, marketingskills. Ponytail moved upstream outside the pinned folder only. |
 | 2026-10-18 | From Ishan's links: pinned `diagram-design` (cathrynlavery/diagram-design@550fd66) into design-kit. Hallmark and Humanizer kept as references, last30days and Scrapling dropped, Onyx not installed (section 8). |
 | 2026-10-17 | Nightly self-improvement run (supersedes `improve/2026-10-15`): pins moved to upstream HEAD after a read-only diff and scan of the pinned skill folders (no install hooks, no curl or wget into a shell, no secrets, no new runtime fetches): hyperframes (check pixels at full size, not just contact sheets; `beats` uses ffmpeg instead of Chrome; nested-clip and shader lint; `HYPERFRAMES_SKIP_SKILLS` keeps pinned installs pinned), remotion (template restructure; colour correction and LUT pages), impeccable 4.6.0 (desktop-app audits over CDP, native-platform critique, launcher staging fix), ponytail (`off` level), plus the 15 Oct moves for emil, ui-ux-pro-max, anthropic, social-media-skills, scrollmark, openai-skills and agent-skills. Still held for Ishan: genjutsu v4 and marketingskills. |
 | 2026-10-13 | IV-AI: the Master Repo moved into Exploring-To-See/IV-AI (marketplace `iv-ai`). Added **team-kit** (`/team`, `team-orchestrator`, roster of 21 roles, 13 specialists) modelled on Munder Difflin's hive and agent-skills' orchestration patterns. Council-lead moved from an agent into the orchestrator (subagents can't spawn subagents). |
@@ -459,14 +460,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "08d5b470495d242ca0470f4aeae1956c3a074f83",
+      "commit": "2f46b7a8b059af00d20dd13b64dbe165e7c6a742",
       "kit": "design-kit",
       "license": "Apache-2.0",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-10-17: read-only diff of pinned skill folders d631a88..08d5b47, scan clean",
+        "by": "IV-AI self-improvement run 2026-10-18: read-only diff of pinned skill folders 08d5b47..2f46b7a, scan clean",
         "stars": 79400,
-        "lastCommit": "2026-10-17"
+        "lastCommit": "2026-10-19"
       },
       "skills": [
         {
