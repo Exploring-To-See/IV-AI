@@ -275,6 +275,24 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 .foot { padding-block: 8px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; color: var(--muted); font-size: 0.88rem; }
 .foot svg { width: 13px; height: 15px; color: var(--lime); vertical-align: -2px; margin-right: 8px; }
 
+/* ---------- Ball throw on click ---------- */
+.throw-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; contain: strict; }
+.tball {
+  position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #f4ffc4 0, #d4f54e 22%, #a9d01f 58%, #5d7a0c 100%);
+  box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.6);
+  will-change: transform, opacity;
+}
+.tball::before {
+  content: ""; position: absolute; inset: 1px 6px; border-radius: 50%;
+  border-left: 1.5px dashed rgba(16, 20, 10, 0.55); border-right: 1.5px dashed rgba(16, 20, 10, 0.55);
+}
+.tring {
+  position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+  border: 2px solid var(--lime); will-change: transform, opacity;
+}
+.tfleck { position: absolute; left: 0; top: 0; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 1px; background: var(--lime); will-change: transform, opacity; }
+
 /* ---------- Narrow screens ---------- */
 @media (max-width: 640px) {
   .stage { margin-top: -130px; }
@@ -910,5 +928,92 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 
   sheetReady = true;
   updateOver();
+})();
+</script>
+
+<script>
+/* Motion: every click or tap throws a cricket ball from the logo's ball to the point pressed.
+   Decorative only: pointer-events none, capped, skipped entirely under prefers-reduced-motion. */
+(() => {
+  "use strict";
+  if (!("animate" in Element.prototype)) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const layer = document.createElement("div");
+  layer.className = "throw-layer";
+  layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+  const logo = document.querySelector(".brand img");
+
+  function origin(ex, ey) {
+    if (logo) {
+      const r = logo.getBoundingClientRect();
+      // the ball sits at about 70% across and 33% down the cleaned logo
+      if (r.bottom > 0 && r.top < innerHeight) return [r.left + r.width * 0.695, r.top + r.height * 0.33];
+    }
+    const side = ex < innerWidth / 2 ? 1 : -1;
+    return [ex - side * Math.min(220, innerWidth * 0.4), innerHeight + 30];
+  }
+
+  function throwTo(ex, ey) {
+    if (reduce.matches || layer.childElementCount > 9) return;
+    const [sx, sy] = origin(ex, ey);
+    const dist = Math.hypot(ex - sx, ey - sy);
+    if (dist < 24) return;
+    const apex = Math.min(240, dist * 0.42) + 50;
+    const flight = Math.min(760, 360 + dist * 0.45);
+    const spin = (ex > sx ? 1 : -1) * (540 + dist * 0.6);
+
+    const frames = [];
+    const N = 16;
+    for (let i = 0; i <= N; i++) {
+      const t = i / N;
+      const x = sx + (ex - sx) * t;
+      const y = sy + (ey - sy) * t - apex * 4 * t * (1 - t);
+      const sc = 0.72 + 0.28 * t;
+      frames.push({ transform: `translate(${x}px, ${y}px) rotate(${spin * t}deg) scale(${sc})`, opacity: 1, offset: t * 0.8 });
+    }
+    // pitch, one small hop, fade
+    frames.push({ transform: `translate(${ex + (ex - sx) * 0.04}px, ${ey - 16}px) rotate(${spin * 1.08}deg) scale(0.92)`, opacity: 0.9, offset: 0.9 });
+    frames.push({ transform: `translate(${ex + (ex - sx) * 0.07}px, ${ey}px) rotate(${spin * 1.14}deg) scale(0.85)`, opacity: 0, offset: 1 });
+
+    const ball = document.createElement("i");
+    ball.className = "tball";
+    layer.appendChild(ball);
+    const total = flight / 0.8;
+    ball.animate(frames, { duration: total, easing: "linear", fill: "forwards" }).finished.then(() => ball.remove(), () => ball.remove());
+
+    setTimeout(() => {
+      const ring = document.createElement("i");
+      ring.className = "tring";
+      layer.appendChild(ring);
+      ring.animate([
+        { transform: `translate(${ex}px, ${ey}px) scale(0.25)`, opacity: 0.9 },
+        { transform: `translate(${ex}px, ${ey}px) scale(1.5)`, opacity: 0 }
+      ], { duration: 420, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }).finished.then(() => ring.remove(), () => ring.remove());
+      for (let k = 0; k < 4; k++) {
+        const f = document.createElement("i");
+        f.className = "tfleck";
+        layer.appendChild(f);
+        const a = -Math.PI / 2 + (k - 1.5) * 0.55;
+        const d = 16 + k * 4;
+        f.animate([
+          { transform: `translate(${ex}px, ${ey}px) scale(1)`, opacity: 0.95 },
+          { transform: `translate(${ex + Math.cos(a) * d}px, ${ey + Math.sin(a) * d}px) scale(0.4)`, opacity: 0 }
+        ], { duration: 380, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }).finished.then(() => f.remove(), () => f.remove());
+      }
+    }, flight);
+  }
+
+  document.addEventListener("click", (e) => {
+    let x = e.clientX, y = e.clientY;
+    if (e.detail === 0 || (x === 0 && y === 0)) {
+      // keyboard activation: land on the control that was pressed
+      const el = e.target instanceof Element ? e.target.closest("button, a, label, input, select, .drop") || e.target : null;
+      if (!el || !el.getBoundingClientRect) return;
+      const r = el.getBoundingClientRect();
+      x = r.left + r.width / 2; y = r.top + r.height / 2;
+    }
+    throwTo(x, y);
+  }, { passive: true });
 })();
 </script>
