@@ -85,12 +85,25 @@ html { scroll-padding-top: calc(var(--top-h) + 14px); }
 .icon3d .face { position: relative; transform: translateZ(1px); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .icon3d .depth, .icon3d .back { position: absolute; left: 0; top: 0; }
 .icon3d .depth { transform: translateZ(calc(var(--i) * -1.1px)); filter: brightness(0.42) sepia(0.6) saturate(1.5); }
+/* the logo's ball, rendered as a real sphere (see the ball renderer script) */
+.ball3d { position: absolute; left: 62.08%; top: 14.05%; width: 14.83%; aspect-ratio: 1; transform: translateZ(-8px) rotateX(-4deg) rotateY(14deg); }
+.ball3d canvas { display: block; width: 100%; height: 100%; }
 .icon3d .back { transform: translateZ(-16.5px) rotateY(180deg); filter: brightness(0.85); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .float { animation: bob 5s ease-in-out infinite alternate; }
   .icon3d { animation: turntable 12s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
   @keyframes bob { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
   /* hold and sway, one full turn, settle */
+  .ball3d { animation: turntable-inv 12s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+  /* exact inverse of the turntable, so the sphere always faces the camera while it orbits with the logo */
+  @keyframes turntable-inv {
+    0%   { transform: translateZ(-8px) rotateX(-4deg) rotateY(14deg); }
+    22%  { transform: translateZ(-8px) rotateX(-2deg) rotateY(-12deg); }
+    44%  { transform: translateZ(-8px) rotateX(-4deg) rotateY(14deg); }
+    74%  { transform: translateZ(-8px) rotateX(-4deg) rotateY(-346deg); }
+    82%  { transform: translateZ(-8px) rotateX(-3deg) rotateY(-350deg); }
+    100% { transform: translateZ(-8px) rotateX(-4deg) rotateY(-346deg); }
+  }
   @keyframes turntable {
     0%   { transform: rotateY(-14deg) rotateX(4deg); }
     22%  { transform: rotateY(12deg) rotateX(2deg); }
@@ -434,6 +447,35 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 .tfleck { position: absolute; left: 0; top: 0; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #fffdf4; will-change: transform, opacity; }
 .tbail { position: absolute; left: 0; top: 0; width: 18px; height: 5px; margin: -2.5px 0 0 -9px; border-radius: 3px; background: var(--bail-img, none) center / 100% 100% no-repeat, #e7c27a; will-change: transform, opacity; }
 
+
+/* ---------- The coach: a ball with a face that guides each entry ---------- */
+.coach { position: absolute; left: 0; top: 0; z-index: 3; width: var(--cs); height: var(--cs); --cs: 60px; pointer-events: none; opacity: 0; will-change: transform; }
+.coach.on { opacity: 1; }
+.coach-body { position: absolute; inset: 0; pointer-events: auto; cursor: pointer; }
+.coach-body canvas { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)); }
+.coach-face { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.coach-face .eye { fill: #fffdf6; stroke: #1d2a0c; stroke-width: 1.4; }
+.coach-face .pupil { fill: #10160a; transition: transform 220ms var(--ease); }
+.coach-face .lid { transform-box: fill-box; transform-origin: center; transition: transform 90ms linear; }
+.coach.blink .coach-face .lid { transform: scaleY(0.12); }
+.coach-face .brow { fill: none; stroke: #1d2a0c; stroke-width: 2.2; stroke-linecap: round; transition: d 220ms var(--ease); }
+.coach-face .mouth { fill: #6a1610; stroke: #1d2a0c; stroke-width: 1.6; stroke-linejoin: round; transition: d 160ms var(--ease); }
+.coach-shadow { position: absolute; left: 12%; right: 12%; bottom: -9px; height: 8px; border-radius: 50%; background: rgba(0, 0, 0, 0.35); filter: blur(2px); }
+.bubble {
+  position: absolute; right: calc(100% - 8px); bottom: calc(100% - 6px); width: max-content; max-width: var(--bw, 240px);
+  background: #fffdf6; color: #17200d; border-radius: 16px 16px 4px 16px; padding: 10px 13px;
+  font: 600 0.92rem/1.35 var(--f-body); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+  transform-origin: 100% 100%; transition: opacity 180ms var(--ease), transform 220ms var(--ease);
+}
+.bubble p { margin: 0; }
+.coach.quiet .bubble { opacity: 0; transform: scale(0.85); }
+.coach.dock { position: fixed; z-index: 6; }
+.coach.dock .bubble { right: calc(100% + 6px); bottom: auto; top: 6px; border-radius: 16px 4px 16px 16px; transform-origin: 100% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .coach.on .coach-body { animation: coachbob 2.6s ease-in-out infinite alternate; }
+  @keyframes coachbob { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
+}
+
 /* ---------- Narrow screens ---------- */
 @media (max-width: 640px) {
   .card { border-radius: 18px; }
@@ -482,23 +524,24 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   <div class="wrap">
     <a class="brand" href="#top" id="top" aria-label="The Turf Slam">
       <span class="float"><span class="icon3d">
-        <img class="face" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="The Turf Slam" fetchpriority="high">
-        <img class="depth" style="--i:1" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:2" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:3" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:4" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:5" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:6" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:7" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:8" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:9" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:10" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:11" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:12" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:13" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:14" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:15" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <img class="back" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="face" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="The Turf Slam" fetchpriority="high">
+        <span class="ball3d" aria-hidden="true"><canvas></canvas></span>
+        <img class="depth" style="--i:1" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:2" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:3" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:4" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:5" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:6" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:7" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:8" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:9" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:10" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:11" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:12" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:13" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:14" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:15" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        <img class="back" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
       </span></span>
     </a>
   </div>
@@ -697,6 +740,18 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
       </div>
       <div class="pitch-end bottom" aria-hidden="true"><i class="bc"></i><i class="pc"></i><i class="rcl"></i><i class="rcr"></i><svg viewBox="0 0 62 26" aria-hidden="true"><ellipse cx="31" cy="20" rx="26" ry="4" fill="rgba(60,40,15,0.25)"/><g class="stumpset"><g fill="#fffdf4" stroke="#7a5a2a" stroke-width="1"><circle cx="17" cy="12" r="5"/><circle cx="31" cy="12" r="5"/><circle cx="45" cy="12" r="5"/></g><g class="bails" stroke="#e7c27a" stroke-width="3" stroke-linecap="round"><path d="M18 12h12M32 12h12"/></g></g></svg></div>
     </section>
+  </div>
+  <div class="coach" aria-hidden="true">
+    <div class="coach-shadow"></div>
+    <div class="coach-body"><canvas></canvas>
+        <svg class="coach-face" viewBox="-32 -32 64 64" aria-hidden="true">
+          <path class="brow b-l" d="M-16 -17 Q-10 -20 -4 -17"/><path class="brow b-r" d="M4 -17 Q10 -20 16 -17"/>
+          <g class="lid"><ellipse class="eye" cx="-10" cy="-6" rx="6.5" ry="7.5"/><ellipse class="eye" cx="10" cy="-6" rx="6.5" ry="7.5"/>
+          <circle class="pupil" cx="-10" cy="-5" r="3.2"/><circle class="pupil" cx="10" cy="-5" r="3.2"/></g>
+          <path class="mouth" d="M-9 8 Q0 15 9 8 Q0 11 -9 8 Z"/>
+        </svg>
+    </div>
+    <div class="bubble"><p></p></div>
   </div>
 </main>
 
@@ -1141,6 +1196,8 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   const done = (a, e) => a.finished.then(() => e.remove(), () => e.remove());
 
   function from() {
+    const coach = document.querySelector(".coach.on .coach-body");
+    if (coach) { const c = coach.getBoundingClientRect(); if (c.bottom > 0 && c.top < innerHeight) return [c.left + c.width / 2, c.top + c.height / 2]; }
     if (logo) { const r = logo.getBoundingClientRect(); return [r.left + r.width * 0.695, r.top + r.height * 0.33]; }
     return [innerWidth / 2, 0];
   }
@@ -1287,5 +1344,358 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
     img.onload = () => { root.style.setProperty(`--${key}-img`, `url("${url}")`); root.setAttribute(`data-has-${key}`, ""); };
     img.src = url;
   }
+})();
+</script>
+<script>
+/* Ball renderer: a real sphere drawn pixel by pixel (leather grain, stitched seam on a great circle,
+   light from the top left), used for the logo's ball and for the coach. */
+(() => {
+  "use strict";
+  const LIGHT = (() => { const v = [-0.45, -0.6, 0.66]; const n = Math.hypot(...v); return v.map((x) => x / n); })();
+  const SEAM = (() => { const v = [1, 0.18, 0.32]; const n = Math.hypot(...v); return v.map((x) => x / n); })();
+  // two unit vectors in the seam plane, for the stitch pattern
+  const E1 = (() => { const v = [-SEAM[1], SEAM[0], 0]; const n = Math.hypot(...v); return v.map((x) => x / n); })();
+  const E2 = [SEAM[1] * E1[2] - SEAM[2] * E1[1], SEAM[2] * E1[0] - SEAM[0] * E1[2], SEAM[0] * E1[1] - SEAM[1] * E1[0]];
+  const AXIS = (() => { const v = [0.22, 1, 0.12]; const n = Math.hypot(...v); return v.map((x) => x / n); })();
+  const hash = (x, y, z) => { const h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); };
+
+  function Ball(canvas) {
+    const ctx = canvas.getContext("2d");
+    let N = 0, img = null, pts = null;
+    function size() {
+      const cssW = canvas.getBoundingClientRect().width || 60;
+      const n = Math.max(24, Math.round(cssW * Math.min(2, window.devicePixelRatio || 1)));
+      if (n === N) return;
+      N = n; canvas.width = canvas.height = N;
+      img = ctx.createImageData(N, N);
+      pts = [];
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        const nx = ((x + 0.5) / N) * 2 - 1, ny = ((y + 0.5) / N) * 2 - 1, r2 = nx * nx + ny * ny;
+        if (r2 > 1) continue;
+        const nz = Math.sqrt(1 - r2);
+        const a = Math.min(1, (1 - Math.sqrt(r2)) * N * 0.5);
+        const diff = Math.max(0, nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]);
+        const rz = 2 * diff * nz - LIGHT[2];
+        const spec = Math.pow(Math.max(0, rz), 28) * 0.55;
+        const shade = 0.30 + 0.80 * diff - 0.18 * Math.pow(1 - nz, 3);
+        pts.push(((y * N + x) << 2), nx, ny, nz, a, shade, spec);
+      }
+    }
+    // yaw: turn of the logo (radians); spin: the ball's own rotation about its tilted axis
+    function draw(yaw, spin) {
+      size();
+      const d = img.data;
+      const cy = Math.cos(-yaw), sy = Math.sin(-yaw);
+      const c = Math.cos(-spin), s = Math.sin(-spin), t = 1 - c, [ax, ay, az] = AXIS;
+      for (let i = 0; i < pts.length; i += 7) {
+        const o = pts[i]; let x = pts[i + 1], y = pts[i + 2], z = pts[i + 3];
+        // undo the logo yaw (about the vertical axis)
+        let x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y1 = y;
+        // undo the spin (Rodrigues)
+        const dt = ax * x1 + ay * y1 + az * z1;
+        const u = x1 * c + (ay * z1 - az * y1) * s + ax * dt * t;
+        const v = y1 * c + (az * x1 - ax * z1) * s + ay * dt * t;
+        const w = z1 * c + (ax * y1 - ay * x1) * s + az * dt * t;
+        // lime leather with fine grain
+        const g = (hash(Math.floor(u * 38), Math.floor(v * 38), Math.floor(w * 38)) - 0.5) * 18;
+        let R = 182 + g, G = 208 + g, B = 34 + g * 0.4;
+        const sd = u * SEAM[0] + v * SEAM[1] + w * SEAM[2];
+        const ad = Math.abs(sd);
+        if (ad < 0.05) { R = 34; G = 60; B = 12; }
+        else if (ad > 0.075 && ad < 0.115) {
+          const th = Math.atan2(u * E1[0] + v * E1[1] + w * E1[2], u * E2[0] + v * E2[1] + w * E2[2]);
+          if (((th * 20 / Math.PI) % 2 + 2) % 2 < 1.05) { R = 238; G = 242; B = 214; }
+        }
+        const sh = pts[i + 5], sp = pts[i + 6] * 255, a = pts[i + 4] * 255;
+        d[o] = Math.min(255, R * sh + sp); d[o + 1] = Math.min(255, G * sh + sp); d[o + 2] = Math.min(255, B * sh + sp); d[o + 3] = a;
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+    return { draw, size: () => { N = 0; size(); } };
+  }
+  window.TurfBall = Ball;
+})();
+</script>
+
+<script>
+/* The logo's ball: orbits with the turning logo, always faces the camera, spins on its own axis. */
+(() => {
+  "use strict";
+  const wrap = document.querySelector(".ball3d");
+  const icon = document.querySelector(".icon3d");
+  if (!wrap || !icon || !window.TurfBall) return;
+  const ball = window.TurfBall(wrap.querySelector("canvas"));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const FRONT = "62.08%", BACK = "23.09%";
+  let raf = 0, t0 = performance.now();
+  function yawOf() {
+    const m = new DOMMatrix(getComputedStyle(icon).transform);
+    return Math.atan2(m.m31, m.m33);
+  }
+  function frame(now) {
+    const yaw = yawOf();
+    // on the back half of the turn the ball sits on the mirrored side, where the back face's ball is
+    wrap.style.left = Math.cos(yaw) < 0 ? BACK : FRONT;
+    ball.draw(yaw, ((now - t0) / 1000) * 1.6);
+    raf = reduce.matches ? 0 : requestAnimationFrame(frame);
+  }
+  function start() { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(raf); else start(); });
+  addEventListener("resize", () => { ball.size(); start(); }, { passive: true });
+  start();
+})();
+</script>
+
+<script>
+/* The coach: a ball with a face that drops from the logo, follows the entry being filled,
+   says what to enter, cheers correct entries, helps with errors and celebrates the registration.
+   Decorative only (aria-hidden): the form's own labels, hints and errors stay the accessible source. */
+(() => {
+  "use strict";
+  const coach = document.querySelector(".coach");
+  const stage = document.querySelector(".stage");
+  const card = document.querySelector(".card");
+  const logoBall = document.querySelector(".ball3d");
+  if (!coach || !stage || !card || !window.TurfBall) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const body = coach.querySelector(".coach-body");
+  const bubble = coach.querySelector(".bubble p");
+  const mouth = coach.querySelector(".mouth");
+  const browL = coach.querySelector(".b-l"), browR = coach.querySelector(".b-r");
+  const pupils = [...coach.querySelectorAll(".pupil")];
+  const ball = window.TurfBall(body.querySelector("canvas"));
+
+  const LINES = {
+    hello: "Hi! I'm your bowler today. Let's get you registered. Start with your name.",
+    name: "Your full name, as your team knows you.",
+    age: "How old are you? Just the number.",
+    phone: "Your mobile number, so the organisers can reach you.",
+    role: "Only batter, only bowler, all rounder or keeper. What's your game?",
+    played: "Which tournaments have you played? New to this? Write ‘First tournament’.",
+    crichero: "Got a CricHeroes profile? Paste the link. No profile? Skip this one.",
+    photo: "A clear photo of you, face showing.",
+    payment: "Now the screenshot of your payment confirmation.",
+    consent: "Last ball: tick to confirm your details are right.",
+    allIn: "That's all seven in! Tick the box and hit Submit registration.",
+    fix: "A few boxes need a look. I'll stand by the first one.",
+    previewDone: "Everything checks out! This page is a preview, so nothing was sent.",
+    done: "Registration received! Keep your reference handy. Well played!",
+  };
+  const PRAISE = ["Well played!", "That's a boundary!", "Lovely shot!", "Right in the slot!", "Clean hit!", "Perfect length!"];
+  const MOUTH = {
+    smile: "M-9 8 Q0 15 9 8 Q0 11 -9 8 Z",
+    talk: "M-7 7 Q0 17 7 7 Q0 9 -7 7 Z",
+    grin: "M-11 5 Q0 20 11 5 Q0 9 -11 5 Z",
+    worry: "M-8 12 Q0 6 8 12 Q0 10 -8 12 Z",
+    o: "M-4 9 Q0 15 4 9 Q0 4 -4 9 Z",
+  };
+  const BROW = {
+    calm: ["M-16 -17 Q-10 -20 -4 -17", "M4 -17 Q10 -20 16 -17"],
+    up: ["M-16 -20 Q-10 -24 -4 -20", "M4 -20 Q10 -24 16 -20"],
+    worry: ["M-16 -15 Q-10 -19 -4 -20", "M4 -20 Q10 -19 16 -15"],
+  };
+  function face(mouthKey, browKey) {
+    mouth.setAttribute("d", MOUTH[mouthKey]);
+    browL.setAttribute("d", BROW[browKey][0]); browR.setAttribute("d", BROW[browKey][1]);
+  }
+
+  // ---------- speech ----------
+  let typing = 0, talkFlap = 0, restFace = ["smile", "calm"];
+  function say(text, mood = "smile", brow = "calm") {
+    restFace = [mood, brow];
+    coach.classList.remove("quiet");
+    clearInterval(typing); clearInterval(talkFlap);
+    if (reduce.matches) { bubble.textContent = text; face(mood, brow); return; }
+    let i = 0; bubble.textContent = "";
+    let open = false;
+    talkFlap = setInterval(() => { open = !open; face(open ? "talk" : mood, brow); }, 110);
+    typing = setInterval(() => {
+      i += 2; bubble.textContent = text.slice(0, i);
+      if (i >= text.length) { clearInterval(typing); clearInterval(talkFlap); face(mood, brow); }
+    }, 22);
+  }
+  body.addEventListener("click", () => coach.classList.toggle("quiet"));
+
+  // ---------- blinking and looking ----------
+  (function blinkLoop() {
+    setTimeout(() => {
+      coach.classList.add("blink");
+      setTimeout(() => { coach.classList.remove("blink"); blinkLoop(); }, 130);
+    }, 2400 + Math.random() * 3600);
+  })();
+  function lookAt(el) {
+    if (!el) { pupils.forEach((p) => (p.style.transform = "")); return; }
+    const a = body.getBoundingClientRect(), b = el.getBoundingClientRect();
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    const n = Math.hypot(dx, dy) || 1;
+    pupils.forEach((p) => (p.style.transform = `translate(${(dx / n) * 2.6}px, ${(dy / n) * 2.4}px)`));
+  }
+
+  // ---------- where the coach stands ----------
+  let pos = [0, 0], dock = false, current = null;
+  const place = (x, y) => { pos = [x, y]; coach.style.transform = `translate(${x}px, ${y}px)`; };
+  function layout() {
+    const cr = card.getBoundingClientRect();
+    const gutter = cr.left;
+    const cs = gutter >= 230 ? 64 : 54;
+    coach.style.setProperty("--cs", cs + "px");
+    const wantDock = gutter < 230;
+    if (wantDock !== dock) {
+      dock = wantDock; coach.classList.toggle("dock", dock);
+      coach.style.transition = "none";
+    }
+    if (dock) {
+      const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || document.querySelector(".top").getBoundingClientRect().height;
+      const bandH = document.querySelector(".top").getBoundingClientRect().height || top;
+      coach.style.setProperty("--bw", Math.min(250, innerWidth - cs - 40) + "px");
+      place(innerWidth - cs - Math.max(12, (innerWidth - cr.right) + 8), bandH + 4);
+    } else {
+      coach.style.setProperty("--bw", Math.min(250, gutter - 40) + "px");
+      if (current) moveTo(current, false);
+    }
+  }
+  function targetFor(el) {
+    const sr = stage.getBoundingClientRect(), cr = card.getBoundingClientRect();
+    const host = el.closest(".field") || el;
+    const hr = (host.querySelector(".ctl, .drop, .check") || host).getBoundingClientRect();
+    const cs = parseFloat(getComputedStyle(coach).width);
+    return [cr.left - sr.left - cs - 26, hr.top - sr.top + hr.height / 2 - cs / 2];
+  }
+  function hop(to, ms = 520, lift = 60) {
+    const [x0, y0] = pos, [x1, y1] = to;
+    pos = to;
+    if (reduce.matches) { coach.style.transform = `translate(${x1}px, ${y1}px)`; return Promise.resolve(); }
+    const frames = [];
+    for (let k = 0; k <= 12; k++) {
+      const q = k / 12;
+      frames.push({ transform: `translate(${x0 + (x1 - x0) * q}px, ${y0 + (y1 - y0) * q - lift * 4 * q * (1 - q)}px)` });
+    }
+    const a = coach.animate(frames, { duration: ms, easing: "cubic-bezier(0.3, 0, 0.3, 1)" });
+    coach.style.transform = `translate(${x1}px, ${y1}px)`;
+    return a.finished.catch(() => {});
+  }
+  function moveTo(el, animate = true) {
+    current = el;
+    if (dock) { lookAt(el); return; }
+    const t = targetFor(el);
+    if (animate) hop(t, 480, Math.min(70, Math.abs(t[1] - pos[1]) * 0.3 + 20)).then(() => lookAt(el));
+    else { place(...t); lookAt(el); }
+  }
+
+  // ---------- the drop from the logo ----------
+  function dropIn() {
+    layout();
+    const first = document.getElementById("name");
+    const sr = stage.getBoundingClientRect();
+    let start = pos;
+    if (logoBall) {
+      const lb = logoBall.getBoundingClientRect(), cs = parseFloat(getComputedStyle(coach).width);
+      start = dock ? [lb.left + lb.width / 2 - cs / 2, lb.top + lb.height / 2 - cs / 2]
+                   : [lb.left - sr.left + lb.width / 2 - cs / 2, lb.top - sr.top + lb.height / 2 - cs / 2];
+    }
+    const end = dock ? pos : targetFor(first);
+    current = first;
+    coach.classList.add("on");
+    face("o", "up");
+    if (reduce.matches) { place(...end); say(LINES.hello, "smile", "up"); lookAt(first); return; }
+    place(...start);
+    const [x0, y0] = start, [x1, y1] = end;
+    const frames = [];
+    // fall with gravity, then two bounces
+    const steps = 22;
+    for (let k = 0; k <= steps; k++) {
+      const q = k / steps;
+      frames.push({ transform: `translate(${x0 + (x1 - x0) * q}px, ${y0 + (y1 - y0) * q * q}px)`, offset: q * 0.62 });
+    }
+    frames.push({ transform: `translate(${x1}px, ${y1 - 34}px)`, offset: 0.76 });
+    frames.push({ transform: `translate(${x1}px, ${y1}px)`, offset: 0.88 });
+    frames.push({ transform: `translate(${x1}px, ${y1 - 10}px)`, offset: 0.94 });
+    frames.push({ transform: `translate(${x1}px, ${y1}px)`, offset: 1 });
+    pos = end;
+    coach.style.transform = `translate(${x1}px, ${y1}px)`;
+    coach.animate(frames, { duration: 1300, easing: "linear" }).finished.then(() => {
+      say(LINES.hello, "smile", "up"); lookAt(first);
+    }, () => {});
+  }
+
+  // ---------- following the form ----------
+  const KEYS = { name: "name", age: "age", phone: "phone", role: "role", played: "played", crichero: "crichero", photo: "photo", payment: "payment", consent: "consent" };
+  let lastKey = "";
+  document.getElementById("reg").addEventListener("focusin", (e) => {
+    const id = e.target.id; const key = KEYS[id];
+    if (!key || !coach.classList.contains("on")) return;
+    moveTo(e.target);
+    const err = document.getElementById(key + "-error");
+    if (err && err.textContent) { say("Hmm. " + err.textContent, "worry", "worry"); lastKey = key; return; }
+    if (key !== lastKey) say(LINES[key]);
+    lastKey = key;
+  });
+
+  // praise when an entry turns correct, help when it errors
+  const fields = [...document.querySelectorAll("#reg .field")];
+  const okBefore = new Map(fields.map((f) => [f, f.classList.contains("ok")]));
+  new MutationObserver(() => {
+    for (const f of fields) {
+      const ok = f.classList.contains("ok");
+      if (ok && !okBefore.get(f) && coach.classList.contains("on")) {
+        say(PRAISE[Math.floor(Math.random() * PRAISE.length)], "grin", "up");
+        if (!reduce.matches) body.animate([{ transform: "translateY(0)" }, { transform: "translateY(-16px)" }, { transform: "translateY(0)" }], { duration: 420, easing: "ease-out" });
+      }
+      okBefore.set(f, ok);
+    }
+  }).observe(document.getElementById("reg"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+  document.querySelectorAll("#reg .error").forEach((errEl) => {
+    new MutationObserver(() => {
+      if (!errEl.textContent || !coach.classList.contains("on")) return;
+      const key = errEl.id.replace(/-error$/, "");
+      if (current && current.id === key || document.activeElement && document.activeElement.id === key) say("Hmm. " + errEl.textContent, "worry", "worry");
+    }).observe(errEl, { childList: true, characterData: true, subtree: true });
+  });
+
+  // all seven required entries in
+  const doneN = document.getElementById("done-n");
+  let allIn = false;
+  if (doneN) new MutationObserver(() => {
+    const full = doneN.textContent.trim() === "7";
+    if (full && !allIn) say(LINES.allIn, "grin", "up");
+    allIn = full;
+  }).observe(doneN, { childList: true, characterData: true, subtree: true });
+
+  // submit outcomes
+  const summary = document.getElementById("summary");
+  const notice = document.getElementById("notice");
+  const doneView = document.getElementById("done-view");
+  if (summary) new MutationObserver(() => {
+    if (!summary.hidden) {
+      say(LINES.fix, "worry", "worry");
+      const firstBad = document.querySelector('#reg [aria-invalid="true"]');
+      if (firstBad) moveTo(firstBad);
+    }
+  }).observe(summary, { attributes: true, attributeFilter: ["hidden"] });
+  function celebrate(text) {
+    say(text, "grin", "up");
+    if (reduce.matches) return;
+    body.animate([
+      { transform: "translateY(0) rotate(0)" }, { transform: "translateY(-30px) rotate(-180deg)" },
+      { transform: "translateY(0) rotate(-360deg)" }, { transform: "translateY(-12px) rotate(-360deg)" }, { transform: "translateY(0) rotate(-360deg)" }
+    ], { duration: 1100, easing: "ease-out" });
+  }
+  if (notice) new MutationObserver(() => {
+    if (!notice.hidden && !notice.classList.contains("bad") && /checks out/i.test(notice.textContent)) celebrate(LINES.previewDone);
+  }).observe(notice, { attributes: true, childList: true, subtree: true, attributeFilter: ["hidden", "class"] });
+  if (doneView) new MutationObserver(() => {
+    if (!doneView.hidden) { moveTo(doneView.querySelector("h2") || doneView); celebrate(LINES.done); }
+  }).observe(doneView, { attributes: true, attributeFilter: ["hidden"] });
+
+  // ---------- render loop for the coach's ball ----------
+  let raf = 0; const t0 = performance.now();
+  function frame(now) { ball.draw(0, ((now - t0) / 1000) * 1.2); raf = reduce.matches ? 0 : requestAnimationFrame(frame); }
+  function startLoop() { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(raf); else startLoop(); });
+  addEventListener("resize", () => { layout(); ball.size(); startLoop(); }, { passive: true });
+  addEventListener("scroll", () => { if (dock && current) lookAt(current); }, { passive: true });
+
+  startLoop();
+  setTimeout(dropIn, reduce.matches ? 300 : 1400);
 })();
 </script>
