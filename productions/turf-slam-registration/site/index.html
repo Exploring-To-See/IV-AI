@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08112a">
+<link rel="icon" type="image/png" href="assets/turf-slam-logo-1200.png">
+<script src="config.js"></script>
+<title>Turf Slam Registration</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Player registration for The Turf Slam cricket tournament.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<style>
+/* Layout: night turf photo fixed behind everything; masthead = logo (1/4) + giant heading (3/4);
+   below it a short intro column beside an ivory scorecard-style form. Single committed dark world. */
+:root {
+  color-scheme: dark;
+  --night: #08112a;
+  --night-2: #0f1d3f;
+  --ivory: #f6f1e4;
+  --ivory-2: #ece5d3;
+  --ink: #0b1633;
+  --ink-soft: #3d4866;
+  --turf: #a6cb45;
+  --turf-deep: #2f6a1e;
+  --gold: #e2b23c;
+  --gold-deep: #8a5d00;
+  --chalk: #e9e4d6;
+  --chalk-soft: #b9c0d3;
+  --danger: #b42318;
+  --danger-bg: #fbe9e6;
+  --rule: rgba(11, 22, 51, 0.16);
+  --rule-strong: rgba(11, 22, 51, 0.42);
+
+  --f-display: "Big Shoulders Display", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --f-cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 16px;
+  --field-h: 54px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--chalk);
+  font: 400 1rem/1.55 var(--f-body);
+  overflow-x: hidden;
+}
+::selection { background: var(--turf); color: var(--ink); }
+img { max-width: 100%; }
+
+/* ---------- Atmosphere ---------- */
+.bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8,17,42,0.94) 0%, rgba(8,17,42,0.62) 24%, rgba(8,17,42,0.30) 52%, rgba(8,17,42,0.88) 100%),
+    linear-gradient(90deg, rgba(8,17,42,0.82) 0%, rgba(8,17,42,0.30) 48%, rgba(8,17,42,0.55) 100%),
+    url("assets/turf-night-2244.webp") center 60% / cover no-repeat,
+    var(--night);
+}
+@media (max-width: 760px) {
+  .bg {
+    background:
+      linear-gradient(180deg, rgba(8,17,42,0.90) 0%, rgba(8,17,42,0.45) 30%, rgba(8,17,42,0.70) 70%, rgba(8,17,42,0.95) 100%),
+      url("assets/turf-night-1122.webp") center 35% / cover no-repeat,
+      var(--night);
+  }
+}
+.page {
+  position: relative; z-index: 1;
+  max-width: 1360px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: clamp(20px, 4vw, 48px) 24px;
+}
+@media (min-width: 900px) {
+  .page {
+    padding-left: max(48px, env(safe-area-inset-left, 0px));
+    padding-right: max(48px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* ---------- Masthead ---------- */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(24px, 3.5vw, 56px);
+}
+.brand { display: block; }
+.brand img {
+  display: block; width: 100%; max-width: 340px; height: auto;
+  filter: drop-shadow(0 18px 30px rgba(0,0,0,0.45));
+}
+.headline { min-width: 0; }
+h1 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(3.1rem, 7.4vw, 6rem);
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+  color: var(--ivory);
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.35);
+}
+.crease {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: clamp(14px, 1.6vw, 22px);
+  max-width: 100%;
+}
+.crease svg.line { flex: 1 1 auto; height: 14px; min-width: 0; overflow: visible; }
+.crease svg.line path { stroke: var(--ivory); stroke-width: 2; fill: none; opacity: 0.85; }
+.crease svg.line .tick { stroke: var(--turf); stroke-width: 2; }
+.tagline {
+  flex: 0 0 auto;
+  font: 600 clamp(1rem, 1.25vw, 1.2rem)/1.2 var(--f-cond);
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--turf);
+}
+@media (prefers-reduced-motion: no-preference) {
+  h1 { animation: rise 900ms var(--ease-out) both; }
+  .crease svg.line { transform-origin: left center; animation: draw 1100ms 120ms var(--ease-out) both; }
+  @keyframes rise { from { transform: translateY(14px); } to { transform: none; } }
+  @keyframes draw { from { transform: scaleX(0.04); } to { transform: none; } }
+}
+
+/* ---------- Main ---------- */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: start;
+  margin-top: clamp(32px, 5vw, 72px);
+}
+.intro { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 32px); min-width: 0; }
+.intro h2 {
+  margin: 0 0 14px;
+  font: 800 clamp(1.9rem, 2.8vw, 2.6rem)/1 var(--f-display);
+  text-transform: uppercase; color: var(--ivory); text-wrap: balance;
+}
+.intro p { margin: 0; color: var(--chalk); max-width: 40ch; font-size: 1.06rem; }
+.kit { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 0; max-width: 42ch; }
+.kit li {
+  display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; align-items: start;
+  padding: 14px 0; border-top: 1px solid rgba(233,228,214,0.18); color: var(--chalk);
+}
+.kit li:last-child { border-bottom: 1px solid rgba(233,228,214,0.18); }
+.kit svg { width: 24px; height: 24px; color: var(--turf); margin-top: 1px; }
+.kit strong { display: block; color: var(--ivory); font-weight: 600; }
+.kit span { color: var(--chalk-soft); font-size: 0.95rem; }
+
+/* ---------- Form card ---------- */
+.card {
+  color-scheme: light;
+  position: relative;
+  background: var(--ivory);
+  color: var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,0.75), 0 2px 6px rgba(0,0,0,0.25);
+  padding: clamp(22px, 3.2vw, 44px);
+  min-width: 0;
+}
+.card ::selection { background: var(--ink); color: var(--ivory); }
+.card-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 16px 24px; padding-bottom: 22px; border-bottom: 2px solid var(--ink);
+}
+.card-head h2 { margin: 0; font: 800 1.9rem/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.01em; }
+.card-head p { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+.over { display: grid; justify-items: end; gap: 6px; }
+.over-label { font: 600 0.8rem/1 var(--f-cond); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.over-row { display: flex; align-items: center; gap: 10px; }
+.balls { display: flex; gap: 5px; }
+.balls i {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1.5px solid var(--rule-strong); background: transparent;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+.balls i.on { background: var(--turf-deep); border-color: var(--turf-deep); }
+.over-count {
+  font: 700 1.35rem/1 var(--f-cond); font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+  background: var(--ink); color: var(--turf); padding: 5px 9px 4px; border-radius: 6px; min-width: 4.4ch; text-align: center;
+}
+
+.preview-note {
+  display: flex; gap: 12px; align-items: flex-start;
+  margin-top: 20px; padding: 12px 14px; border-radius: 10px;
+  background: var(--ivory-2); color: var(--ink); font-size: 0.93rem; border: 1px dashed var(--rule-strong);
+}
+.preview-note svg { width: 20px; height: 20px; flex: 0 0 auto; margin-top: 2px; color: var(--gold-deep); }
+
+.summary {
+  margin-top: 20px; padding: 14px 16px; border-radius: 10px;
+  background: var(--danger-bg); color: var(--ink); border: 1px solid rgba(180,35,24,0.35);
+}
+.summary:focus { outline: 3px solid var(--danger); outline-offset: 2px; }
+.summary h3 { margin: 0 0 6px; font: 700 1.05rem/1.3 var(--f-body); color: var(--danger); }
+.summary ul { margin: 0; padding-left: 1.1em; }
+.summary a { color: var(--ink); text-underline-offset: 3px; }
+.notice {
+  margin-top: 20px; padding: 14px 16px; border-radius: 10px; background: var(--ivory-2); color: var(--ink);
+  border: 1px solid var(--rule-strong);
+}
+.notice strong { display: block; margin-bottom: 2px; }
+.notice.bad { background: var(--danger-bg); border-color: rgba(180,35,24,0.35); }
+
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.section { padding-top: 32px; }
+.section + .section { margin-top: 8px; }
+legend {
+  float: left; width: 100%;
+  display: flex; align-items: center; gap: 12px; padding: 0; margin-bottom: 20px;
+  font: 800 1.35rem/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.02em;
+}
+.num {
+  font: 700 0.95rem/1 var(--f-cond); font-variant-numeric: tabular-nums;
+  background: var(--ink); color: var(--turf); border-radius: 5px; padding: 5px 7px 4px;
+}
+.fields { display: grid; gap: 22px; clear: both; }
+.row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; }
+.uploads { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; clear: both; }
+.field { display: grid; gap: 7px; min-width: 0; align-content: start; }
+.label { font: 600 1rem/1.25 var(--f-body); color: var(--ink); }
+.req { color: var(--gold-deep); font-weight: 700; margin-left: 2px; }
+.opt { color: var(--ink-soft); font-weight: 500; font-size: 0.9rem; }
+.hint { margin: -2px 0 0; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.4; }
+.input, .select {
+  width: 100%; height: var(--field-h);
+  font: 500 1.0625rem/1.2 var(--f-body); /* >=16px keeps iOS from zooming */
+  color: var(--ink); background: #fffdf7;
+  border: 1.5px solid var(--rule-strong); border-radius: 10px;
+  padding: 0 14px;
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.input::placeholder { color: #6b7389; opacity: 1; }
+.input:hover, .select:hover { border-color: var(--ink); }
+.input:focus-visible, .select:focus-visible, .check input:focus-visible + .box, .btn:focus-visible, .mini:focus-visible, .drop:focus-within {
+  outline: 3px solid var(--turf-deep); outline-offset: 2px;
+}
+.input:focus, .select:focus { border-color: var(--ink); }
+.select {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230b1633' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+.select.placeholder { color: #6b7389; }
+[aria-invalid="true"] { border-color: var(--danger) !important; background-color: #fffaf8; }
+.error { margin: 0; min-height: 0; color: var(--danger); font-size: 0.92rem; font-weight: 500; display: flex; gap: 6px; align-items: flex-start; }
+.error:empty { display: none; }
+
+/* uploads */
+.drop {
+  position: relative; border-radius: 12px; min-height: 148px;
+  border: 1.5px dashed var(--rule-strong); background: #fffdf7;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.drop:hover { border-color: var(--ink); }
+.drop.dragging { border-color: var(--turf-deep); border-style: solid; background: #eef4df; }
+.drop.invalid { border-color: var(--danger); }
+.drop .file-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.drop.filled .file-input { pointer-events: none; }
+.drop-empty { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 22px 16px; pointer-events: none; }
+.drop-empty svg { width: 34px; height: 34px; color: var(--turf-deep); }
+.drop-empty b { font-weight: 600; font-size: 1rem; }
+.drop-empty small { color: var(--ink-soft); font-size: 0.85rem; }
+.drop-empty .dt { display: none; }
+@media (hover: hover) and (pointer: fine) { .drop-empty .dt { display: inline; } }
+.drop-filled { display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 14px; padding: 14px; align-items: center; }
+.drop-filled img {
+  width: 84px; height: 84px; object-fit: cover; border-radius: 8px; display: block; background: var(--ivory-2);
+  border: 1px solid var(--rule);
+}
+.fmeta { min-width: 0; display: grid; gap: 2px; }
+.fname { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fsize { color: var(--ink-soft); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.factions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.mini {
+  min-height: 44px; padding: 0 14px; border-radius: 8px; cursor: pointer;
+  font: 600 0.95rem/1 var(--f-body); color: var(--ink); background: transparent; border: 1.5px solid var(--rule-strong);
+}
+.mini:hover { border-color: var(--ink); background: var(--ivory-2); }
+.mini.ghost { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding: 0 8px; }
+.mini.ghost:hover { background: transparent; color: var(--danger); }
+
+/* consent + submit */
+.consent { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); display: grid; gap: 8px; }
+.check { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 12px; align-items: start; cursor: pointer; }
+.check input { position: absolute; opacity: 0; width: 26px; height: 26px; margin: 0; }
+.check .box {
+  width: 26px; height: 26px; border-radius: 6px; border: 1.5px solid var(--rule-strong); background: #fffdf7;
+  display: grid; place-items: center; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.check .box svg { width: 16px; height: 16px; color: var(--ivory); opacity: 0; transform: scale(0.6); transition: opacity 160ms, transform 200ms var(--ease-out); }
+.check input:checked + .box { background: var(--turf-deep); border-color: var(--turf-deep); }
+.check input:checked + .box svg { opacity: 1; transform: none; }
+.check input[aria-invalid="true"] + .box { border-color: var(--danger); }
+.check-text { font-size: 0.98rem; line-height: 1.45; color: var(--ink); }
+
+.actions { margin-top: 26px; display: grid; gap: 12px; }
+.btn {
+  position: relative; width: 100%; min-height: 60px; border: 0; border-radius: 12px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  background: var(--ink); color: var(--ivory);
+  font: 800 1.45rem/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.03em;
+  box-shadow: 0 10px 24px -12px rgba(11,22,51,0.7);
+  transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+  overflow: hidden;
+}
+.btn:hover { background: #142553; }
+.btn:active { transform: translateY(1px); }
+.btn svg.stumps { width: 22px; height: 26px; color: var(--turf); }
+.btn[aria-busy="true"] { cursor: progress; background: #1a2a55; }
+.btn[disabled] { cursor: not-allowed; }
+.btn .bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--turf); transition: width 220ms linear; }
+.spinner { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid rgba(246,241,228,0.35); border-top-color: var(--turf); animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+.fine { margin: 0; color: var(--ink-soft); font-size: 0.88rem; text-align: center; }
+
+/* confirmation */
+.done { display: grid; gap: 22px; }
+.done-top { display: flex; gap: 16px; align-items: center; }
+.done-top svg { width: 44px; height: 52px; color: var(--turf-deep); flex: 0 0 auto; }
+.done h2 { margin: 0; font: 900 clamp(2.2rem, 4vw, 3.2rem)/0.9 var(--f-display); text-transform: uppercase; }
+.done:focus { outline: none; }
+.ref {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+  background: var(--ink); color: var(--ivory); border-radius: 12px; padding: 16px 20px;
+}
+.ref small { display: block; font: 600 0.8rem/1 var(--f-cond); letter-spacing: 0.1em; text-transform: uppercase; color: var(--chalk-soft); margin-bottom: 6px; }
+.ref output { font: 700 clamp(2rem, 5vw, 2.8rem)/1 var(--f-cond); letter-spacing: 0.08em; color: var(--turf); font-variant-numeric: tabular-nums; }
+.ref .mini { color: var(--ivory); border-color: rgba(246,241,228,0.45); }
+.ref .mini:hover { background: rgba(246,241,228,0.1); border-color: var(--ivory); }
+.done p { margin: 0; max-width: 60ch; }
+.facts { margin: 0; display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 10px 20px; border-top: 1px solid var(--rule); padding-top: 18px; }
+.facts dt { color: var(--ink-soft); font-size: 0.92rem; }
+.facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.pill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--gold-deep); }
+.done-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* footer */
+.foot {
+  margin-top: clamp(40px, 6vw, 80px); padding-top: 18px; border-top: 1px solid rgba(233,228,214,0.18);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--chalk-soft); font: 500 0.9rem/1.4 var(--f-cond); letter-spacing: 0.06em; text-transform: uppercase;
+}
+.foot svg { width: 14px; height: 16px; color: var(--turf); vertical-align: -2px; margin-right: 8px; }
+.sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .intro { position: static; }
+  .intro .kit { display: none; }
+}
+@media (max-width: 760px) {
+  .masthead { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .brand img { max-width: min(230px, 62vw); }
+  h1 { font-size: clamp(2.9rem, 14.5vw, 4.4rem); }
+  .tagline { font-size: 0.95rem; }
+  .main { margin-top: 22px; gap: 18px; }
+  .intro h2 { font-size: 1.5rem; margin-bottom: 0; }
+  .intro p { display: none; }
+  .row-2, .uploads { grid-template-columns: minmax(0, 1fr); }
+  .over { justify-items: start; }
+  .card-head { align-items: flex-start; }
+}
+@media print {
+  .bg, .masthead .crease, .intro, .foot, .done-actions, .ref .mini { display: none !important; }
+  body, .page { background: #fff; color: #000; }
+  .main { display: block; margin: 0; }
+  .card { box-shadow: none; padding: 0; background: #fff; }
+  .brand img { max-width: 200px; filter: none; }
+  h1 { color: #000; text-shadow: none; font-size: 2.4rem; }
+  .ref { background: #fff; color: #000; border: 2px solid #000; }
+  .ref output { color: #000; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-stumps" viewBox="0 0 22 26"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6v19M11 6v19M18 6v19"/><path d="M3 3h7.5M11.5 3H19" stroke-width="1.8"/></g></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6"/></g></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5l-5-4.5-6 6"/><path d="M3 18l4-3.5 2.5 2"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></g></symbol>
+</svg>
+
+<div class="bg" aria-hidden="true"></div>
+
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="#top" id="top" aria-label="The Turf Slam">
+      <img src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="The Turf Slam" decoding="async" fetchpriority="high">
+    </a>
+    <div class="headline">
+      <h1>Registration form</h1>
+      <div class="crease">
+        <svg class="line" viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 7H600"/>
+          <path class="tick" d="M2 0V14"/>
+        </svg>
+        <span class="tagline">Your next innings starts here.</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="intro" aria-labelledby="intro-h">
+      <h2 id="intro-h">Bring your game. We’ll set the stage.</h2>
+      <p>Seven quick details and two images. Have them ready and you’ll be done in a couple of minutes.</p>
+      <ul class="kit">
+        <li><svg aria-hidden="true"><use href="#i-person"/></svg><div><strong>A clear photo of yourself</strong><span>JPG, PNG or WebP, up to 8 MB.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-receipt"/></svg><div><strong>Your payment screenshot</strong><span>The confirmation screen from your payment app. The organisers review it by hand.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-link"/></svg><div><strong>Your CricHeroes link</strong><span>Optional. Your profile or a share link.</span></div></li>
+      </ul>
+    </aside>
+
+    <section class="card" aria-labelledby="card-h" id="card">
+      <div id="form-view">
+        <div class="card-head">
+          <div>
+            <h2 id="card-h">Player registration</h2>
+            <p>Fields marked <span class="req" aria-hidden="true">*</span><span class="sr">with an asterisk</span> are required.</p>
+          </div>
+          <div class="over" aria-live="polite">
+            <span class="over-label" id="over-label">Required fields done</span>
+            <div class="over-row">
+              <div class="balls" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="over-count" id="over-count" aria-describedby="over-label"><span id="done-n">0</span>/6</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-note" id="preview-note" hidden>
+          <svg aria-hidden="true"><use href="#i-info"/></svg>
+          <span><strong>Preview.</strong> This copy of the page is not connected to the registration server, so nothing you enter here is sent or stored.</span>
+        </div>
+
+        <div class="summary" id="summary" role="alert" tabindex="-1" hidden>
+          <h3 id="summary-h">Check these before submitting</h3>
+          <ul id="summary-list"></ul>
+        </div>
+
+        <form id="reg" novalidate>
+          <fieldset class="section">
+            <legend><span class="num" aria-hidden="true">01</span>Player details</legend>
+            <div class="fields">
+              <div class="field">
+                <label class="label" for="name">Name <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Your full name" required aria-describedby="name-error">
+                <p class="error" id="name-error"></p>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label class="label" for="age">Age <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="age" name="age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="e.g. 24" required aria-describedby="age-error">
+                  <p class="error" id="age-error"></p>
+                </div>
+                <div class="field">
+                  <label class="label" for="role">Role <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select placeholder" id="role" name="role" required aria-describedby="role-error">
+                    <option value="" selected disabled>Select your playing role</option>
+                    <option>Batsman</option>
+                    <option>Wicket keeper</option>
+                    <option>Allrounder</option>
+                    <option>Bowler</option>
+                  </select>
+                  <p class="error" id="role-error"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="crichero">CricHero link <span class="opt">(optional)</span></label>
+                <p class="hint" id="crichero-hint">Paste your CricHeroes player-profile link or a share link from the app.</p>
+                <input class="input" id="crichero" name="crichero_url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://cricheroes.com/player-profile/…" aria-describedby="crichero-hint crichero-error">
+                <p class="error" id="crichero-error"></p>
+              </div>
+              <div class="field">
+                <label class="label" for="last">Last Tournament Played <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="last-hint">New to tournaments? Enter ‘First tournament’.</p>
+                <input class="input" id="last" name="last_tournament" type="text" autocomplete="off" maxlength="120" placeholder="Tournament name" required aria-describedby="last-hint last-error">
+                <p class="error" id="last-error"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="section">
+            <legend><span class="num" aria-hidden="true">02</span>Your uploads</legend>
+            <div class="uploads">
+              <div class="field" data-upload="photo">
+                <label class="label" for="photo">Image <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="photo-hint">Upload a clear photo of yourself.</p>
+                <div class="drop" id="photo-drop">
+                  <input class="file-input" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="photo-hint photo-meta photo-error">
+                  <div class="drop-empty">
+                    <svg aria-hidden="true"><use href="#i-upload"/></svg>
+                    <b>Choose a photo<span class="dt"> or drag it here</span></b>
+                    <small id="photo-meta">JPG, PNG or WebP · up to 8 MB</small>
+                  </div>
+                  <div class="drop-filled" hidden>
+                    <img alt="" width="84" height="84">
+                    <div class="fmeta">
+                      <span class="fname"></span><span class="fsize"></span>
+                      <div class="factions">
+                        <button type="button" class="mini" data-act="replace">Replace</button>
+                        <button type="button" class="mini ghost" data-act="remove">Remove</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="error" id="photo-error"></p>
+              </div>
+              <div class="field" data-upload="payment">
+                <label class="label" for="payment">Payment Screenshot <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="payment-hint">Upload your payment confirmation screenshot.</p>
+                <div class="drop" id="payment-drop">
+                  <input class="file-input" id="payment" name="payment" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="payment-hint payment-meta payment-error">
+                  <div class="drop-empty">
+                    <svg aria-hidden="true"><use href="#i-receipt"/></svg>
+                    <b>Choose a screenshot<span class="dt"> or drag it here</span></b>
+                    <small id="payment-meta">JPG, PNG or WebP · up to 8 MB</small>
+                  </div>
+                  <div class="drop-filled" hidden>
+                    <img alt="" width="84" height="84">
+                    <div class="fmeta">
+                      <span class="fname"></span><span class="fsize"></span>
+                      <div class="factions">
+                        <button type="button" class="mini" data-act="replace">Replace</button>
+                        <button type="button" class="mini ghost" data-act="remove">Remove</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="error" id="payment-error"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="consent field">
+            <label class="check" for="consent">
+              <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+              <span class="box" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+              <span class="check-text">I confirm these details are correct and agree to share my information and uploads with the tournament organisers for registration and payment verification.</span>
+            </label>
+            <p class="error" id="consent-error"></p>
+          </div>
+
+          <div class="notice" id="notice" role="status" hidden></div>
+
+          <div class="actions">
+            <button class="btn" type="submit" id="submit">
+              <svg class="stumps" aria-hidden="true"><use href="#i-stumps"/></svg>
+              <span id="submit-label">Submit registration</span>
+              <span class="bar" id="bar"></span>
+            </button>
+            <p class="fine">Your photo and payment screenshot are stored privately and seen only by the organisers.</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="done" id="done-view" tabindex="-1" hidden>
+        <div class="done-top">
+          <svg aria-hidden="true" viewBox="0 0 22 26"><use href="#i-stumps"/></svg>
+          <h2>Registration received</h2>
+        </div>
+        <div class="ref">
+          <div><small>Your reference</small><output id="ref-out"></output></div>
+          <button type="button" class="mini" id="copy-ref">Copy reference</button>
+        </div>
+        <p>Your registration has been received. Keep your reference for future communication. Your payment screenshot will be reviewed by the organisers.</p>
+        <dl class="facts">
+          <dt>Player</dt><dd id="f-name"></dd>
+          <dt>Role</dt><dd id="f-role"></dd>
+          <dt>Uploads</dt><dd>Player photo and payment screenshot received</dd>
+          <dt>Payment</dt><dd><span class="pill">Awaiting organiser review</span></dd>
+          <dt>Submitted</dt><dd id="f-time"></dd>
+        </dl>
+        <p class="hint">Payment has not been verified yet, and a playing spot is confirmed only by the organisers.</p>
+        <div class="done-actions">
+          <button type="button" class="mini" id="print-btn">Print or save as PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span><svg aria-hidden="true" viewBox="0 0 22 26"><use href="#i-stumps"/></svg>The Turf Slam · Player registration</span>
+    <span id="foot-mode"></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const CFG = window.TURF_SLAM_CONFIG;
+  const LIVE = !!(CFG && typeof CFG.apiBase === "string");
+  const API = LIVE ? CFG.apiBase.replace(/\/$/, "") : "";
+  const MAX = 8 * 1024 * 1024;
+  const ROLES = ["Batsman", "Wicket keeper", "Allrounder", "Bowler"];
+  const $ = (s, r = document) => r.querySelector(s);
+
+  const form = $("#reg");
+  const els = {
+    name: $("#name"), age: $("#age"), role: $("#role"),
+    crichero: $("#crichero"), last: $("#last"), consent: $("#consent"),
+  };
+  const files = { photo: null, payment: null };
+  const touched = new Set();
+  let busy = false;
+  let pending = null; // {id, upload_token} after uploads succeed but completion did not
+
+  if (!LIVE) {
+    $("#preview-note").hidden = false;
+    $("#foot-mode").textContent = "Preview";
+  }
+
+  // ---------- helpers ----------
+  const tidy = (s) => s.replace(/\s+/g, " ").trim();
+  const fmtSize = (n) => n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1024 / 1024).toFixed(1) + " MB";
+  function uuid() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const b = crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+    return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+  }
+  let clientToken;
+  try { clientToken = sessionStorage.getItem("ts-client-token"); } catch (_) {}
+  if (!clientToken) { clientToken = uuid(); try { sessionStorage.setItem("ts-client-token", clientToken); } catch (_) {} }
+
+  // ---------- validators (mirror api/_lib/validate.js) ----------
+  const NAME_RE = /^\p{L}[\p{L}\p{M}'’.\- ]*$/u;
+  function normCric(v) {
+    let s = v.trim();
+    if (!s) return { value: null };
+    if (s.length > 300) return { error: "That link is too long. Paste the link from CricHeroes." };
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = "https://" + s;
+    let u;
+    try { u = new URL(s); } catch (_) { return { error: "Enter a full link, like https://cricheroes.com/player-profile/…" }; }
+    if (u.protocol !== "https:" && u.protocol !== "http:") return { error: "Enter a web link that starts with https://" };
+    const host = u.hostname.toLowerCase();
+    const ok = host === "cricheroes.com" || host === "cricheroes.in" || host.endsWith(".cricheroes.com") || host.endsWith(".cricheroes.in") || host.includes("cricheroes");
+    if (!ok) return { error: "This doesn’t look like a CricHeroes link. Copy it from your CricHeroes profile." };
+    u.protocol = "https:";
+    return { value: u.toString() };
+  }
+  const rules = {
+    name() {
+      const v = tidy(els.name.value);
+      if (!v) return "Enter your full name.";
+      if (v.length < 2) return "Enter your full name, at least 2 letters.";
+      if (!NAME_RE.test(v)) return "Use letters, spaces, apostrophes, hyphens or full stops only.";
+      return "";
+    },
+    age() {
+      const v = els.age.value.trim();
+      if (!v) return "Enter your age.";
+      if (!/^\d+$/.test(v)) return "Enter your age as a whole number, like 24.";
+      const n = +v;
+      if (n < 5 || n > 99) return "Enter an age between 5 and 99.";
+      return "";
+    },
+    role() { return ROLES.includes(els.role.value) ? "" : "Select your playing role."; },
+    crichero() { return normCric(els.crichero.value).error || ""; },
+    last() {
+      const v = tidy(els.last.value);
+      if (!v) return "Enter your last tournament, or ‘First tournament’.";
+      if (v.length < 2) return "Enter the tournament name.";
+      return "";
+    },
+    photo() { return files.photo ? "" : "Upload a clear photo of yourself."; },
+    payment() { return files.payment ? "" : "Upload your payment screenshot."; },
+    consent() { return els.consent.checked ? "" : "Tick the box to confirm your details and agree to share them."; },
+  };
+  const order = ["name", "age", "role", "crichero", "last", "photo", "payment", "consent"];
+  const labels = { name: "Name", age: "Age", role: "Role", crichero: "CricHero link", last: "Last Tournament Played", photo: "Image", payment: "Payment Screenshot", consent: "Confirmation" };
+  const inputFor = (k) => k === "photo" || k === "payment" ? $("#" + k) : els[k];
+
+  function setError(k, msg) {
+    const input = inputFor(k);
+    const out = $("#" + k + "-error");
+    out.textContent = msg || "";
+    input.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (k === "photo" || k === "payment") $("#" + k + "-drop").classList.toggle("invalid", !!msg);
+  }
+  function check(k) { const m = rules[k](); setError(k, m); return m; }
+
+  // ---------- completion indicator ----------
+  const REQUIRED = ["name", "age", "role", "last", "photo", "payment"];
+  const balls = [...document.querySelectorAll(".balls i")];
+  function updateOver() {
+    const n = REQUIRED.filter((k) => !rules[k]()).length;
+    $("#done-n").textContent = n;
+    balls.forEach((b, i) => b.classList.toggle("on", i < n));
+  }
+
+  // ---------- field events ----------
+  for (const k of ["name", "age", "crichero", "last"]) {
+    els[k].addEventListener("blur", () => { touched.add(k); if (els[k].value.trim() || k !== "crichero") check(k); updateOver(); });
+    els[k].addEventListener("input", () => { if (touched.has(k) && $("#" + k + "-error").textContent) check(k); updateOver(); });
+  }
+  els.age.addEventListener("input", () => { const d = els.age.value.replace(/\D+/g, ""); if (d !== els.age.value) els.age.value = d; });
+  els.role.addEventListener("change", () => { els.role.classList.toggle("placeholder", !els.role.value); check("role"); updateOver(); });
+  els.consent.addEventListener("change", () => { if ($("#consent-error").textContent) check("consent"); });
+
+  // ---------- uploads ----------
+  async function sniff(file) {
+    const b = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
+    if ([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a].every((x, i) => b[i] === x)) return "image/png";
+    const s = String.fromCharCode(...b);
+    if (s.slice(0, 4) === "RIFF" && s.slice(8, 12) === "WEBP") return "image/webp";
+    return null;
+  }
+  function setupUpload(key) {
+    const input = $("#" + key);
+    const drop = $("#" + key + "-drop");
+    const empty = $(".drop-empty", drop);
+    const filled = $(".drop-filled", drop);
+    const img = $("img", filled);
+    let url = null;
+
+    function render() {
+      const f = files[key];
+      if (url) { URL.revokeObjectURL(url); url = null; }
+      drop.classList.toggle("filled", !!f);
+      empty.hidden = !!f; filled.hidden = !f;
+      if (f) {
+        url = URL.createObjectURL(f.file);
+        img.src = url;
+        img.alt = key === "photo" ? "Preview of your photo" : "Preview of your payment screenshot";
+        $(".fname", filled).textContent = f.file.name || (key + ".jpg");
+        $(".fsize", filled).textContent = fmtSize(f.file.size) + " · " + f.type.replace("image/", "").toUpperCase();
+      } else { img.removeAttribute("src"); }
+      updateOver();
+    }
+    async function take(file) {
+      if (!file) return;
+      let msg = "";
+      if (file.size === 0) msg = "That file is empty. Choose another image.";
+      else if (file.size > MAX) msg = `That image is ${fmtSize(file.size)}. Choose one under 8 MB.`;
+      let type = null;
+      if (!msg) {
+        type = await sniff(file).catch(() => null);
+        if (!type) msg = "Use a JPG, PNG or WebP image. On iPhone, a photo from your library works.";
+      }
+      if (msg) { setError(key, msg); input.value = ""; return; }
+      if (pending) { abortPending(); }
+      files[key] = { file, type };
+      setError(key, "");
+      render();
+    }
+    input.addEventListener("change", () => take(input.files && input.files[0]));
+    filled.addEventListener("click", (e) => {
+      const act = e.target.closest("[data-act]")?.dataset.act;
+      if (act === "replace") { input.value = ""; input.click(); }
+      if (act === "remove") {
+        files[key] = null; input.value = ""; render();
+        if (pending) abortPending();
+        input.focus({ preventScroll: true });
+      }
+    });
+    ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("dragging"); }));
+    ["dragleave", "dragend"].forEach((t) => drop.addEventListener(t, (e) => { if (!drop.contains(e.relatedTarget)) drop.classList.remove("dragging"); }));
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault(); drop.classList.remove("dragging");
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) take(f);
+    });
+  }
+  setupUpload("photo"); setupUpload("payment");
+  // Dropping a file outside a drop zone must not navigate away from a half-filled form.
+  ["dragover", "drop"].forEach((t) => window.addEventListener(t, (e) => { if (!e.target.closest || !e.target.closest(".drop")) e.preventDefault(); }));
+
+  // ---------- submit ----------
+  const btn = $("#submit"), btnLabel = $("#submit-label"), bar = $("#bar"), notice = $("#notice");
+  function setBusy(on, text) {
+    busy = on;
+    btn.setAttribute("aria-busy", on ? "true" : "false");
+    btn.disabled = on;
+    btnLabel.textContent = text || "Submit registration";
+    const sp = btn.querySelector(".spinner"), st = btn.querySelector(".stumps");
+    if (on && !sp) { const s = document.createElement("span"); s.className = "spinner"; s.setAttribute("aria-hidden", "true"); btn.insertBefore(s, btnLabel); st.style.display = "none"; }
+    if (!on) { sp && sp.remove(); st.style.display = ""; bar.style.width = "0"; }
+  }
+  function showNotice(title, body, bad) {
+    notice.hidden = false;
+    notice.className = "notice" + (bad ? " bad" : "");
+    notice.innerHTML = "";
+    const s = document.createElement("strong"); s.textContent = title;
+    const p = document.createElement("span"); p.textContent = body;
+    notice.append(s, p);
+  }
+  function showSummary(errs) {
+    const box = $("#summary"), list = $("#summary-list");
+    list.innerHTML = "";
+    if (!errs.length) { box.hidden = true; return; }
+    $("#summary-h").textContent = errs.length === 1 ? "Check this before submitting" : `Check these ${errs.length} things before submitting`;
+    for (const [k, m] of errs) {
+      const li = document.createElement("li"); const a = document.createElement("a");
+      a.href = "#" + inputFor(k).id; a.textContent = `${labels[k]}: ${m}`;
+      a.addEventListener("click", (e) => { e.preventDefault(); const el = inputFor(k); el.focus({ preventScroll: true }); el.closest(".field").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); });
+      li.append(a); list.append(li);
+    }
+    box.hidden = false; box.focus();
+  }
+  function applyServerErrors(errors) {
+    const map = { crichero_url: "crichero", last_tournament: "last" };
+    const list = [];
+    for (const [f, m] of Object.entries(errors || {})) {
+      const k = map[f] || f;
+      if (rules[k]) { setError(k, m); list.push([k, m]); }
+    }
+    if (list.length) showSummary(list);
+    return list.length;
+  }
+
+  async function postJSON(path, body) {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 30000);
+    try {
+      const r = await fetch(API + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: ctl.signal });
+      let data = null; try { data = await r.json(); } catch (_) {}
+      return { status: r.status, data: data || { ok: false, message: "The server sent an unexpected reply." } };
+    } catch (e) {
+      return { status: 0, data: { ok: false, message: e.name === "AbortError" ? "The server took too long to reply." : "Couldn’t reach the server. Check your connection." } };
+    } finally { clearTimeout(t); }
+  }
+  function putFile(signedUrl, f, onProgress) {
+    // Browser → private Supabase Storage through a one-time signed upload URL issued by /api/register/start.
+    return new Promise((resolve) => {
+      const x = new XMLHttpRequest();
+      x.open("PUT", signedUrl);
+      x.setRequestHeader("content-type", f.type);
+      x.setRequestHeader("x-upsert", "false");
+      x.setRequestHeader("cache-control", "max-age=3600");
+      x.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(e.loaded); };
+      x.onload = () => resolve(x.status >= 200 && x.status < 300);
+      x.onerror = x.ontimeout = () => resolve(false);
+      x.timeout = 120000;
+      x.send(f.file);
+    });
+  }
+  function abortPending() {
+    const p = pending; pending = null;
+    if (p && LIVE) postJSON("/api/register/abort", p);
+  }
+
+  function payload() {
+    return {
+      client_token: clientToken,
+      name: tidy(els.name.value),
+      age: els.age.value.trim(),
+      role: els.role.value,
+      crichero_url: normCric(els.crichero.value).value,
+      last_tournament: tidy(els.last.value),
+      consent: els.consent.checked,
+      photo: { type: files.photo.type, size: files.photo.file.size },
+      payment: { type: files.payment.type, size: files.payment.file.size },
+    };
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    notice.hidden = true;
+    const errs = [];
+    for (const k of order) { const m = check(k); if (m) errs.push([k, m]); }
+    order.forEach((k) => touched.add(k));
+    if (errs.length) { showSummary(errs); return; }
+    $("#summary").hidden = true;
+
+    if (!LIVE) {
+      showNotice("Everything checks out.", "This is a preview, so nothing was submitted. Real registrations go through once the page is connected to its server.", false);
+      notice.scrollIntoView({ block: "nearest" });
+      return;
+    }
+
+    const body = payload();
+    try {
+      let completeWith = pending;
+      if (!completeWith) {
+        setBusy(true, "Checking details…");
+        const s = await postJSON("/api/register/start", body);
+        if (!s.data.ok) {
+          setBusy(false);
+          if (!applyServerErrors(s.data.errors)) showNotice("Registration not sent.", s.data.message || "Something went wrong. Your details are still here, so try again.", true);
+          return;
+        }
+        if (s.data.already && s.data.reference) { setBusy(false); return succeed(s.data.reference, s.data.created_at, body); }
+        const total = files.photo.file.size + files.payment.file.size;
+        const loaded = { photo: 0, payment: 0 };
+        const prog = () => {
+          const pct = Math.min(99, Math.round(((loaded.photo + loaded.payment) / total) * 100));
+          bar.style.width = pct + "%"; btnLabel.textContent = `Uploading images · ${pct}%`;
+        };
+        setBusy(true, "Uploading images · 0%");
+        const ups = s.data.uploads;
+        const [a, b] = await Promise.all([
+          putFile(ups.photo.signedUrl, files.photo, (n) => { loaded.photo = n; prog(); }),
+          putFile(ups.payment.signedUrl, files.payment, (n) => { loaded.payment = n; prog(); }),
+        ]);
+        if (!a || !b) {
+          postJSON("/api/register/abort", { id: s.data.id, upload_token: s.data.upload_token });
+          setBusy(false);
+          showNotice("Upload didn’t finish.", "Your images didn’t reach the server, so nothing was saved. Check your connection and submit again. Your details are still filled in.", true);
+          return;
+        }
+        completeWith = { id: s.data.id, upload_token: s.data.upload_token };
+        pending = completeWith;
+      }
+      setBusy(true, "Saving registration…");
+      bar.style.width = "100%";
+      const c = await postJSON("/api/register/complete", completeWith);
+      if (!c.data.ok) {
+        setBusy(false);
+        if (c.status && c.status < 500) { pending = null; }
+        if (!applyServerErrors(c.data.errors)) showNotice("Registration not confirmed yet.", (c.data.message || "The server didn’t confirm your registration.") + " Submit again to retry. Your details are still here.", true);
+        return;
+      }
+      pending = null;
+      setBusy(false);
+      succeed(c.data.reference, c.data.created_at, body);
+    } catch (err) {
+      setBusy(false);
+      showNotice("Registration not sent.", "Something went wrong on this page. Your details are still here, so try again.", true);
+    }
+  });
+
+  function succeed(reference, createdAt, body) {
+    $("#ref-out").textContent = reference;
+    $("#f-name").textContent = body.name;
+    $("#f-role").textContent = body.role;
+    const d = createdAt ? new Date(createdAt) : new Date();
+    $("#f-time").textContent = d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+    $("#form-view").hidden = true;
+    const dv = $("#done-view"); dv.hidden = false; dv.focus();
+    dv.scrollIntoView({ block: "start" });
+    try { sessionStorage.removeItem("ts-client-token"); } catch (_) {}
+  }
+  $("#copy-ref").addEventListener("click", async (e) => {
+    const t = $("#ref-out").textContent;
+    try { await navigator.clipboard.writeText(t); e.target.textContent = "Copied"; setTimeout(() => (e.target.textContent = "Copy reference"), 1800); }
+    catch (_) { const r = document.createRange(); r.selectNodeContents($("#ref-out")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
+  const printBtn = $("#print-btn");
+  if (!LIVE) printBtn.closest(".done-actions").hidden = true;
+  printBtn.addEventListener("click", () => window.print());
+
+  updateOver();
+})();
+</script>
+</body>
+</html>
