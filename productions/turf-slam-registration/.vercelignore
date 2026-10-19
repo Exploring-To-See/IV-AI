@@ -6,3 +6,6 @@ brand
 README.md
 .env
 .env.*
+
+# Design variants are artifact-only pages
+site/design-*.html
