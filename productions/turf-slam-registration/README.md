@@ -157,6 +157,7 @@ Three alternative looks for the same page, built from Ishan's "15 editing styles
 |---|---|---|
 | `site/design-lemmino.html` | LEMMiNO: letterboxed cinematic dark, one gold accent, chapter cards | https://claude.ai/artifact/3AGWwAZASJUWctWdzetvho |
 | `site/design-kurzgesagt.html` | Kurzgesagt: flat-vector floodlit stadium over the real photo | https://claude.ai/artifact/Vj4xVey6a43kbv6NZk7u7F |
+| `site/design-floodlit.html` | Floodlit: match-night poster from Ishan's reference screenshot, quiet serif line, dark card, lime button | https://claude.ai/artifact/UeiT5Zshs3tdB88bNsxuuQ |
 | `site/design-johnnyharris.html` | Johnny Harris: the ground as a marked-up map, seven-stop route, dossier form | https://claude.ai/artifact/2sXZPHAbSA1mGXfwTorYey |
 
 To make one of them the live page: copy it over `site/page.html`, self-host that edition's own Google Fonts in `site/fonts/` (the build swaps the Google Fonts link for `fonts/fonts.css`, which today holds only Barlow, Barlow Condensed and Big Shoulders Display), then run `node scripts/build-site.mjs` and rerun the checks.
