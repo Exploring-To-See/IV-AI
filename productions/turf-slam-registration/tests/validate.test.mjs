@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  validateName, validateAge, validateRole, validateCricheroesUrl, validateLastTournament,
+  validateName, validateAge, validateRole, validateCricheroesUrl, validateTournamentsPlayed, validatePhone, PHONE_MSG, TOURNAMENTS_MSG,
   validateConsent, validateFileMeta, validateRegistration, sniffImageType, generateReference,
   REFERENCE_RE, REFERENCE_ALPHABET, MAX_FILE_BYTES, storagePaths, isUuidV4, isUploadToken, randomToken,
 } from '../api/_lib/validate.js';
@@ -44,8 +44,34 @@ test('age: integers 5–99 as number or digit string', () => {
 });
 
 test('role: exactly one of the four', () => {
-  for (const r of ['Batsman', 'Wicket keeper', 'Allrounder', 'Bowler']) assert.equal(ok(validateRole(r)), r);
-  for (const r of ['batsman', 'Wicketkeeper', 'All-rounder', 'Captain', '', null, ['Bowler']]) bad(validateRole(r));
+  for (const r of ['Only batter', 'Only bowler', 'All rounder', 'Wicket keeper']) assert.equal(ok(validateRole(r)), r);
+  for (const r of ['Batsman', 'Bowler', 'Allrounder', 'only batter', 'Wicketkeeper', 'All-rounder', 'Captain', '', null, ['Only bowler']]) {
+    bad(validateRole(r));
+  }
+  assert.equal(validateRole('Batsman').error, 'Choose one role.');
+});
+
+test('phone: Indian mobiles and +country numbers normalise to E.164', () => {
+  assert.equal(ok(validatePhone('9876543210')), '+919876543210');
+  assert.equal(ok(validatePhone('+91 98765 43210')), '+919876543210');
+  assert.equal(ok(validatePhone('09876543210')), '+919876543210');
+  assert.equal(ok(validatePhone('919876543210')), '+919876543210');
+  assert.equal(ok(validatePhone('+447700900123')), '+447700900123');
+  assert.equal(ok(validatePhone('0044 7700 900123')), '+447700900123');
+  assert.equal(ok(validatePhone(' (987) 654-32.10 ')), '+919876543210');
+  assert.equal(ok(validatePhone('6000000000')), '+916000000000');
+  assert.equal(ok(validatePhone('+12025550123')), '+12025550123');
+});
+
+test('phone: rejects everything else with the contract message', () => {
+  for (const v of [
+    '12345', '5876543210', '05876543215', '915876543210', '98765abc10', 'nine876543210', '+0123456789',
+    '+1234567', '+1234567890123456', '98765432101', '987654321', '', '   ', null, undefined, 9876543210, '+91 98765 43210'.padEnd(33, ' '),
+  ]) {
+    const r = validatePhone(v);
+    bad(r);
+    assert.equal(r.error, PHONE_MSG);
+  }
 });
 
 test('crichero_url: accepted forms are normalised to https', () => {
@@ -86,13 +112,16 @@ test('crichero_url: rejects other hosts and dangerous schemes', () => {
   bad(validateCricheroesUrl(12345));
 });
 
-test('last_tournament: trimmed 2–120', () => {
-  assert.equal(ok(validateLastTournament('  Monsoon   Cup 2025 ')), 'Monsoon Cup 2025');
-  bad(validateLastTournament('x'));
-  bad(validateLastTournament(''));
-  bad(validateLastTournament('a'.repeat(121)));
-  bad(validateLastTournament(null));
-  assert.equal(ok(validateLastTournament('a'.repeat(120))).length, 120);
+test('tournaments_played: trimmed, collapsed, 2–300', () => {
+  assert.equal(ok(validateTournamentsPlayed('  Monsoon   Cup 2025,\n City League ')), 'Monsoon Cup 2025, City League');
+  assert.equal(ok(validateTournamentsPlayed('First tournament')), 'First tournament');
+  assert.equal(ok(validateTournamentsPlayed('ab')), 'ab');
+  assert.equal(ok(validateTournamentsPlayed('a'.repeat(300))).length, 300);
+  bad(validateTournamentsPlayed('x'));
+  bad(validateTournamentsPlayed('a'.repeat(301)));
+  assert.equal(validateTournamentsPlayed('').error, TOURNAMENTS_MSG);
+  assert.equal(validateTournamentsPlayed('   ').error, TOURNAMENTS_MSG);
+  assert.equal(validateTournamentsPlayed(null).error, TOURNAMENTS_MSG);
 });
 
 test('consent must be literally true', () => {
@@ -116,16 +145,19 @@ test('file meta: mime and size limits', () => {
 });
 
 test('validateRegistration: collects errors under the contract field keys', () => {
-  const r = validateRegistration({ name: '1', age: 3, role: 'x', crichero_url: 'javascript:1', last_tournament: '', consent: false, photo: {}, payment: null });
+  const r = validateRegistration({ name: '1', age: 3, phone: '12345', role: 'Batsman', crichero_url: 'javascript:1', tournaments_played: '', consent: false, photo: {}, payment: null });
   assert.equal(r.ok, false);
-  assert.deepEqual(Object.keys(r.errors).sort(), ['age', 'consent', 'crichero_url', 'last_tournament', 'name', 'payment', 'photo', 'role']);
+  assert.deepEqual(Object.keys(r.errors).sort(), ['age', 'consent', 'crichero_url', 'name', 'payment', 'phone', 'photo', 'role', 'tournaments_played']);
   const good = validateRegistration({
-    name: 'Ravi Kumar', age: '28', role: 'Allrounder', crichero_url: '', last_tournament: 'City League',
+    name: 'Ravi Kumar', age: '28', phone: '098765 43210', role: 'All rounder', crichero_url: '', tournaments_played: 'City League',
     consent: true, photo: { type: 'image/jpeg', size: 1000 }, payment: { type: 'image/png', size: 2000 },
   });
   assert.equal(good.ok, true);
   assert.equal(good.value.age, 28);
   assert.equal(good.value.crichero_url, null);
+  assert.equal(good.value.phone, '+919876543210');
+  assert.equal(good.value.tournaments_played, 'City League');
+  assert.equal('last_tournament' in good.value, false);
   assert.equal(validateRegistration(null).ok, false);
 });
 

@@ -74,8 +74,8 @@ function call(handler, { method = 'POST', body, headers = {} } = {}) {
 
 const form = (over = {}) => ({
   client_token: crypto.randomUUID(),
-  name: 'Ravi Kumar', age: '28', role: 'Bowler', crichero_url: 'cricheroes.com/player-profile/1/ravi',
-  last_tournament: 'City League 2025', consent: true,
+  name: 'Ravi Kumar', age: '28', phone: '+91 98765 43210', role: 'Only bowler', crichero_url: 'cricheroes.com/player-profile/1/ravi',
+  tournaments_played: 'City League 2025, Monsoon Cup 2024', consent: true,
   photo: { type: 'image/jpeg', size: JPEG.length }, payment: { type: 'image/png', size: PNG.length },
   ...over,
 });
@@ -95,6 +95,10 @@ test('happy path: start → upload → complete, and complete is idempotent', as
   const row = be.rows.get(id);
   assert.equal(row.status, 'uploading');
   assert.equal(row.crichero_url, 'https://cricheroes.com/player-profile/1/ravi');
+  assert.equal(row.phone, '+919876543210');
+  assert.equal(row.role, 'Only bowler');
+  assert.equal(row.tournaments_played, 'City League 2025, Monsoon Cup 2024');
+  assert.equal('last_tournament' in row, false);
   assert.notEqual(row.upload_token_hash, upload_token);
   assert.equal(row.upload_token_hash.length, 64);
 
@@ -121,11 +125,32 @@ test('start: validation errors use the contract keys and 400', async () => {
   assert.deepEqual(Object.keys(r.json.errors).sort(), ['name', 'photo', 'role']);
 });
 
+test('start: new fields phone, role values and tournaments_played are enforced', async () => {
+  const r = await call(start, { body: form({ phone: '5876543210', role: 'Batsman', tournaments_played: 'x' }) });
+  assert.equal(r.status, 400);
+  assert.deepEqual(Object.keys(r.json.errors).sort(), ['phone', 'role', 'tournaments_played']);
+  assert.equal(r.json.errors.phone, 'Enter a 10-digit mobile number, or include your country code with +.');
+  assert.equal(r.json.errors.role, 'Choose one role.');
+
+  const missing = form();
+  delete missing.phone;
+  delete missing.tournaments_played;
+  const m = await call(start, { body: { ...missing, last_tournament: 'City League' } });
+  assert.equal(m.status, 400);
+  assert.deepEqual(Object.keys(m.json.errors).sort(), ['phone', 'tournaments_played']);
+  assert.equal(m.json.errors.tournaments_played, 'List the tournaments you have played, or enter ‘First tournament’.');
+  assert.equal(be.rows.size, 0);
+
+  const intl = await call(start, { body: form({ phone: '+447700900123', role: 'Wicket keeper', tournaments_played: 'First tournament' }) });
+  assert.equal(intl.status, 200, JSON.stringify(intl.json));
+  assert.equal(be.rows.get(intl.json.id).phone, '+447700900123');
+});
+
 test('start: rejects bad client_token, non-JSON, oversized body and GET', async () => {
   assert.equal((await call(start, { body: form({ client_token: 'abc' }) })).status, 400);
   assert.equal((await call(start, { body: '{nope', headers: {} })).status, 400);
   assert.equal((await call(start, { body: form(), headers: { 'content-type': 'text/plain' } })).status, 415);
-  const big = form({ last_tournament: 'x'.repeat(11 * 1024) });
+  const big = form({ tournaments_played: 'x'.repeat(11 * 1024) });
   assert.equal((await call(start, { body: big })).status, 413);
   const bigNoLen = await call(start, { body: big, headers: { 'content-length': '' } });
   assert.equal(bigNoLen.status, 413);

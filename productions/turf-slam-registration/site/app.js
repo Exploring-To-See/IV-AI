@@ -4,13 +4,13 @@
   const LIVE = !!(CFG && typeof CFG.apiBase === "string");
   const API = LIVE ? CFG.apiBase.replace(/\/$/, "") : "";
   const MAX = 8 * 1024 * 1024;
-  const ROLES = ["Batsman", "Wicket keeper", "Allrounder", "Bowler"];
+  const ROLES = ["Only batter", "Only bowler", "All rounder", "Wicket keeper"];
   const $ = (s, r = document) => r.querySelector(s);
 
   const form = $("#reg");
   const els = {
     name: $("#name"), age: $("#age"), role: $("#role"),
-    crichero: $("#crichero"), last: $("#last"), consent: $("#consent"),
+    phone: $("#phone"), crichero: $("#crichero"), played: $("#played"), consent: $("#consent"),
   };
   const files = { photo: null, payment: null };
   const touched = new Set();
@@ -52,6 +52,20 @@
     u.protocol = "https:";
     return { value: u.toString() };
   }
+  // Phone: Indian mobile (with or without +91 / 91 / 0) or any number with a + country code. Mirrors api/_lib/validate.js.
+  function normPhone(v) {
+    let s = v.trim();
+    if (!s) return { error: "Enter your phone number." };
+    if (s.length > 32) return { error: "Enter a 10-digit mobile number, or include your country code with +." };
+    s = s.replace(/[\s\-.()]/g, "");
+    if (s.startsWith("00")) s = "+" + s.slice(2);
+    let m;
+    if (/^[6-9]\d{9}$/.test(s)) return { value: "+91" + s };
+    if ((m = s.match(/^0([6-9]\d{9})$/))) return { value: "+91" + m[1] };
+    if ((m = s.match(/^91([6-9]\d{9})$/))) return { value: "+91" + m[1] };
+    if (/^\+[1-9]\d{7,14}$/.test(s)) return { value: s };
+    return { error: "Enter a 10-digit mobile number, or include your country code with +." };
+  }
   const rules = {
     name() {
       const v = tidy(els.name.value);
@@ -68,20 +82,22 @@
       if (n < 5 || n > 99) return "Enter an age between 5 and 99.";
       return "";
     },
+    phone() { return normPhone(els.phone.value).error || ""; },
     role() { return ROLES.includes(els.role.value) ? "" : "Select your playing role."; },
     crichero() { return normCric(els.crichero.value).error || ""; },
-    last() {
-      const v = tidy(els.last.value);
-      if (!v) return "Enter your last tournament, or ‘First tournament’.";
-      if (v.length < 2) return "Enter the tournament name.";
+    played() {
+      const v = tidy(els.played.value);
+      if (!v) return "List the tournaments you have played, or enter ‘First tournament’.";
+      if (v.length < 2) return "Enter at least one tournament name.";
+      if (v.length > 300) return "Keep this under 300 characters.";
       return "";
     },
     photo() { return files.photo ? "" : "Upload a clear photo of yourself."; },
     payment() { return files.payment ? "" : "Upload your payment screenshot."; },
     consent() { return els.consent.checked ? "" : "Tick the box to confirm your details and agree to share them."; },
   };
-  const order = ["name", "age", "role", "crichero", "last", "photo", "payment", "consent"];
-  const labels = { name: "Name", age: "Age", role: "Role", crichero: "CricHero link", last: "Last Tournament Played", photo: "Image", payment: "Payment Screenshot", consent: "Confirmation" };
+  const order = ["name", "age", "phone", "role", "played", "crichero", "photo", "payment", "consent"];
+  const labels = { name: "Name", age: "Age", phone: "Phone number", role: "Role", played: "Tournaments played", crichero: "CricHeroes profile link", photo: "Photograph", payment: "Payment screenshot", consent: "Confirmation" };
   const inputFor = (k) => k === "photo" || k === "payment" ? $("#" + k) : els[k];
 
   function setError(k, msg) {
@@ -96,13 +112,14 @@
   function check(k) { const m = rules[k](); setError(k, m); return m; }
 
   // ---------- completion indicator ----------
-  const REQUIRED = ["name", "age", "role", "last", "photo", "payment"];
+  const REQUIRED = ["name", "age", "phone", "role", "played", "photo", "payment"];
   const balls = [...document.querySelectorAll(".balls i")];
-  const SHEET = ["name", "age", "role", "crichero", "last", "photo", "payment"];
+  const SHEET = ["name", "age", "phone", "role", "played", "crichero", "photo", "payment"];
   const blank = {};
   document.querySelectorAll(".sheet li").forEach((li) => { blank[li.dataset.row] = $(".v", li).textContent; });
   function sheetValue(k) {
-    if (k === "name" || k === "last") return tidy(els[k].value);
+    if (k === "name" || k === "played") return tidy(els[k].value);
+    if (k === "phone") return normPhone(els.phone.value).value || "";
     if (k === "age") return els.age.value.trim() ? "Age " + els.age.value.trim() : "";
     if (k === "role") return els.role.value;
     if (k === "crichero") { const r = normCric(els.crichero.value); return r.value ? r.value.replace(/^https:\/\/(www\.)?/, "") : ""; }
@@ -136,7 +153,7 @@
   }));
 
   // ---------- field events ----------
-  for (const k of ["name", "age", "crichero", "last"]) {
+  for (const k of ["name", "age", "phone", "played", "crichero"]) {
     els[k].addEventListener("blur", () => { touched.add(k); if (els[k].value.trim() || k !== "crichero") check(k); updateOver(); });
     els[k].addEventListener("input", () => { if (touched.has(k) && $("#" + k + "-error").textContent) check(k); updateOver(); });
   }
@@ -246,7 +263,7 @@
     box.hidden = false; box.focus();
   }
   function applyServerErrors(errors) {
-    const map = { crichero_url: "crichero", last_tournament: "last" };
+    const map = { crichero_url: "crichero", tournaments_played: "played" };
     const list = [];
     for (const [f, m] of Object.entries(errors || {})) {
       const k = map[f] || f;
@@ -291,9 +308,10 @@
       client_token: clientToken,
       name: tidy(els.name.value),
       age: els.age.value.trim(),
+      phone: normPhone(els.phone.value).value,
       role: els.role.value,
+      tournaments_played: tidy(els.played.value),
       crichero_url: normCric(els.crichero.value).value,
-      last_tournament: tidy(els.last.value),
       consent: els.consent.checked,
       photo: { type: files.photo.type, size: files.photo.file.size },
       payment: { type: files.payment.type, size: files.payment.file.size },

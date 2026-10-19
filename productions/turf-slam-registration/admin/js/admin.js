@@ -11,7 +11,7 @@
   var CFG = window.TURF_SLAM_ADMIN_CONFIG || {};
   var BUCKET = CFG.BUCKET || 'registration-uploads';
   var COLUMNS =
-    'id, reference, name, age, role, crichero_url, last_tournament, consent_at, photo_path, payment_path, ' +
+    'id, reference, name, age, phone, role, crichero_url, tournaments_played, consent_at, photo_path, payment_path, ' +
     'status, organiser_note, created_at, completed_at, reviewed_at, reviewed_by';
   var STATUS_LABEL = {
     uploading: 'Uploading',
@@ -164,8 +164,10 @@
       if (!matchesStatus(row, fs)) return false;
       if (fr && row.role !== fr) return false;
       if (q) {
-        var hay = ((row.name || '') + ' ' + (row.reference || '')).toLowerCase();
-        if (hay.indexOf(q) === -1) return false;
+        var hay = ((row.name || '') + ' ' + (row.reference || '') + ' ' + (row.phone || '')).toLowerCase();
+        var qDigits = q.replace(/[^0-9]/g, '');
+        var phoneHit = qDigits.length >= 3 && (row.phone || '').replace(/[^0-9]/g, '').indexOf(qDigits) !== -1;
+        if (hay.indexOf(q) === -1 && !phoneHit) return false;
       }
       return true;
     });
@@ -202,13 +204,14 @@
     var tbody = $('rows');
     clear(tbody);
     if (!state.filtered.length) {
-      tbody.appendChild(el('tr', null, [el('td', { colspan: '6', className: 'empty', text: 'No registrations match these filters.' })]));
+      tbody.appendChild(el('tr', null, [el('td', { colspan: '7', className: 'empty', text: 'No registrations match these filters.' })]));
     }
     state.filtered.forEach(function (row) {
       var tr = el('tr', { tabindex: '0', className: 'row' }, [
         el('td', { className: 'mono', text: row.reference || '—' }),
         el('td', { text: row.name || '' }),
         el('td', { text: row.age != null ? String(row.age) : '' }),
+        el('td', { className: 'mono', text: row.phone || '' }),
         el('td', { text: row.role || '' }),
         el('td', null, [statusPill(row.status)]),
         el('td', { text: fmtDate(row.completed_at || row.created_at) }),
@@ -254,13 +257,17 @@
     var linkNode = link
       ? el('a', { href: link, target: '_blank', rel: 'noopener noreferrer', text: link })
       : txt(null);
+    var phoneNode = row.phone && /^\+[1-9][0-9]{7,14}$/.test(row.phone)
+      ? el('a', { href: 'tel:' + row.phone, text: row.phone })
+      : txt(row.phone);
     [
       fact('Status', statusPill(row.status)),
       fact('Name', txt(row.name)),
       fact('Age', txt(row.age)),
+      fact('Phone', phoneNode),
       fact('Role', txt(row.role)),
       fact('CricHeroes', linkNode),
-      fact('Last tournament', txt(row.last_tournament)),
+      fact('Tournaments played', txt(row.tournaments_played)),
       fact('Consent given', txt(fmtDate(row.consent_at))),
       fact('Started', txt(fmtDate(row.created_at))),
       fact('Submitted', txt(fmtDate(row.completed_at))),
@@ -350,7 +357,7 @@
 
   // ---------- CSV ----------
   var CSV_COLUMNS = [
-    'reference', 'name', 'age', 'role', 'crichero_url', 'last_tournament', 'status', 'organiser_note',
+    'reference', 'name', 'age', 'phone', 'role', 'crichero_url', 'tournaments_played', 'status', 'organiser_note',
     'consent_at', 'created_at', 'completed_at', 'reviewed_at', 'photo_path', 'payment_path', 'id',
   ];
   function csvCell(v) {

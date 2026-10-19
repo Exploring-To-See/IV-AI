@@ -6,7 +6,7 @@
  * the form, creates a row in status `uploading`, and returns one signed upload
  * URL per image (valid ~2 hours, single path, no overwrite).
  *
- * Request  {client_token, name, age, role, crichero_url, last_tournament, consent,
+ * Request  {client_token, name, age, phone, role, crichero_url, tournaments_played, consent,
  *           photo:{type,size}, payment:{type,size}}
  * Response {ok:true, id, upload_token, uploads:{photo:{signedUrl,path}, payment:{signedUrl,path}}}
  *          {ok:true, already:true, reference}       (this client_token already finished)
@@ -58,9 +58,10 @@ export default postHandler(async (req, res) => {
   const fields = {
     name: f.name,
     age: f.age,
+    phone: f.phone,
     role: f.role,
     crichero_url: f.crichero_url,
-    last_tournament: f.last_tournament,
+    tournaments_played: f.tournaments_played,
     consent_at: new Date().toISOString(),
     upload_token_hash: sha256Hex(uploadToken),
   };

@@ -20,7 +20,35 @@ Vercel caps a function's request body at 4.5 MB, and each image may be up to 8 M
 
 If an upload fails, the page calls **`POST /api/register/abort`** with `{id, upload_token}` to delete the half-made registration.
 
-Every error comes back as `{ "ok": false, "message": "...", "errors": { "field": "short message" } }`. The field keys are `name, age, role, crichero_url, last_tournament, consent, photo, payment`.
+The `start` request body (JSON, 10 KB max):
+
+```json
+{
+  "client_token": "uuid v4, one per form session",
+  "name": "Ravi Kumar",
+  "age": 28,
+  "phone": "98765 43210",
+  "role": "All rounder",
+  "crichero_url": "cricheroes.com/player-profile/123/ravi",
+  "tournaments_played": "City League 2025, Monsoon Cup 2024",
+  "consent": true,
+  "photo": { "type": "image/jpeg", "size": 123456 },
+  "payment": { "type": "image/png", "size": 234567 }
+}
+```
+
+| Field | Rule |
+|---|---|
+| `name` | Required. 2–80 characters: letters, spaces, apostrophes, hyphens, periods, starting with a letter. |
+| `age` | Required. Whole number 5–99 (number or digit string). |
+| `phone` | Required, 32 characters max. Spaces, hyphens, dots and brackets are ignored; a leading `00` counts as `+`. Accepted: a 10-digit Indian mobile starting 6–9 (optionally with `0` or `91` in front), stored as `+91…`; or `+` and 8–15 digits for any country, stored as is. Saved in E.164, e.g. `+919876543210`. |
+| `role` | Required. Exactly one of `Only batter`, `Only bowler`, `All rounder`, `Wicket keeper`. |
+| `crichero_url` | Optional. A cricheroes.com / cricheroes.in link, saved as `https://…`. |
+| `tournaments_played` | Required. Trimmed, inner spaces collapsed, 2–300 characters. Players new to tournaments enter `First tournament`. |
+| `consent` | Required. Must be `true`. |
+| `photo`, `payment` | Required. `type` is `image/jpeg`, `image/png` or `image/webp`; `size` 1 byte to 8 MB. |
+
+Every error comes back as `{ "ok": false, "message": "...", "errors": { "field": "short message" } }`. The field keys are `name, age, phone, role, crichero_url, tournaments_played, consent, photo, payment`.
 
 ### The exact browser upload call
 
@@ -54,7 +82,7 @@ The page creates a `client_token` (UUID v4) once per form session and sends it w
   - change only status and note, through `review_registration()`
   - view images through signed links that expire after **60 seconds**
 - **Upload tokens** are stored only as SHA-256 hashes, so a leaked database row can't be used to finish or abort someone's registration.
-- **CSV export** contains file paths, never image links.
+- **CSV export** contains file paths, never image links. It includes `phone` and `tournaments_played`. Any cell starting with `=`, `+`, `-` or `@` gets a leading `'` so a spreadsheet can't run it as a formula, which means phone numbers show as `'+919876543210`.
 - **Unfinished registrations** (still `uploading` after 1 hour) are deleted with their files by the daily cleanup.
 - **When the tournament is over:** export the CSV, then delete the rows and the bucket's files. That way phone photos and payment screenshots aren't kept longer than needed.
 - **Keep this repo private.** Never put the service-role key in any file, chat or commit.

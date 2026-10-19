@@ -129,7 +129,7 @@ html { scroll-padding-top: calc(var(--top-h) + 14px); }
 .balls i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); transition: background-color 200ms var(--ease); }
 .balls i.on { background: var(--lime); }
 .req-count strong { color: var(--text); font: 700 1rem/1 var(--f-display); font-variant-numeric: tabular-nums; }
-.sheet ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.sheet ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
 .sheet li { position: relative; }
 .sheet button {
   all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 48px;
@@ -466,6 +466,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h2M14 14h2M8 17.5h2"/></g></symbol>
   <symbol id="i-role" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20v-6M12 20V9M18 20V4"/></g></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></g></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></g></symbol>
   <symbol id="i-portrait" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18c.9-2.2 2.5-3.3 4.5-3.3s3.6 1.1 4.5 3.3"/></g></symbol>
   <symbol id="i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 11h6M9 14.5h6M9 18h4"/></g></symbol>
@@ -513,24 +514,25 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
         <div class="card-head">
           <h1 id="card-h">Registration form</h1>
           
-          <p>Five quick details and two images. Your next innings starts here.</p>
+          <p>Six quick details and two images. Your next innings starts here.</p>
         </div>
 
         <div class="progress">
           <div class="progress-top">
-            <p class="req-line" aria-live="polite"><strong id="over-count"><span id="done-n">0</span> of 6</strong> required entries in</p>
+            <p class="req-line" aria-live="polite"><strong id="over-count"><span id="done-n">0</span> of 7</strong> required entries in</p>
             <span id="sheet-chip" hidden aria-hidden="true">0 of 7 in</span>
-            <span class="balls" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="balls" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           </div>
           <nav class="sheet" aria-label="Jump to an entry">
             <ol>
               <li data-row="name"><button type="button" data-go="name"><span class="n" aria-hidden="true">1</span><span class="k"><span class="kf">Name</span><span class="ks">Name</span></span><span class="v">Your full name</span><span class="tag">Required</span></button></li>
               <li data-row="age"><button type="button" data-go="age"><span class="n" aria-hidden="true">2</span><span class="k"><span class="kf">Age</span><span class="ks">Age</span></span><span class="v">Whole number</span><span class="tag">Required</span></button></li>
-              <li data-row="role"><button type="button" data-go="role"><span class="n" aria-hidden="true">3</span><span class="k"><span class="kf">Role</span><span class="ks">Role</span></span><span class="v">Your playing role</span><span class="tag">Required</span></button></li>
-              <li data-row="crichero"><button type="button" data-go="crichero"><span class="n" aria-hidden="true">4</span><span class="k"><span class="kf">CricHero link</span><span class="ks">CricHeroes</span></span><span class="v">Optional</span><span class="tag">Optional</span></button></li>
-              <li data-row="last"><button type="button" data-go="last"><span class="n" aria-hidden="true">5</span><span class="k"><span class="kf">Last tournament</span><span class="ks">Last played</span></span><span class="v">Or ‘First tournament’</span><span class="tag">Required</span></button></li>
-              <li data-row="photo"><button type="button" data-go="photo"><span class="n" aria-hidden="true">6</span><span class="k"><span class="kf">Your photo</span><span class="ks">Photo</span></span><span class="v">Clear photo of yourself</span><span class="tag">Required</span></button></li>
-              <li data-row="payment"><button type="button" data-go="payment"><span class="n" aria-hidden="true">7</span><span class="k"><span class="kf">Payment screenshot</span><span class="ks">Payment</span></span><span class="v">Confirmation screen</span><span class="tag">Required</span></button></li>
+              <li data-row="phone"><button type="button" data-go="phone"><span class="n" aria-hidden="true">3</span><span class="k"><span class="kf">Phone number</span><span class="ks">Phone</span></span><span class="v">Mobile number</span><span class="tag">Required</span></button></li>
+              <li data-row="role"><button type="button" data-go="role"><span class="n" aria-hidden="true">4</span><span class="k"><span class="kf">Role</span><span class="ks">Role</span></span><span class="v">Your playing role</span><span class="tag">Required</span></button></li>
+              <li data-row="played"><button type="button" data-go="played"><span class="n" aria-hidden="true">5</span><span class="k"><span class="kf">Tournaments played</span><span class="ks">Played</span></span><span class="v">Or ‘First tournament’</span><span class="tag">Required</span></button></li>
+              <li data-row="crichero"><button type="button" data-go="crichero"><span class="n" aria-hidden="true">6</span><span class="k"><span class="kf">CricHeroes link</span><span class="ks">CricHeroes</span></span><span class="v">Optional</span><span class="tag">Optional</span></button></li>
+              <li data-row="photo"><button type="button" data-go="photo"><span class="n" aria-hidden="true">7</span><span class="k"><span class="kf">Photograph</span><span class="ks">Photo</span></span><span class="v">Clear photo of yourself</span><span class="tag">Required</span></button></li>
+              <li data-row="payment"><button type="button" data-go="payment"><span class="n" aria-hidden="true">8</span><span class="k"><span class="kf">Payment screenshot</span><span class="ks">Payment</span></span><span class="v">Confirmation screen</span><span class="tag">Required</span></button></li>
             </ol>
           </nav>
         </div>
@@ -562,30 +564,36 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
                 <p class="error" id="age-error"></p>
               </div>
               <div class="field" data-w="full-sm">
+                <label class="label" for="phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+                <div class="ctl"><svg aria-hidden="true"><use href="#i-phone"/></svg>
+                  <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="10-digit mobile number" required aria-describedby="phone-error"></div>
+                <p class="error" id="phone-error"></p>
+              </div>
+              <div class="field" data-w="full-sm">
                 <label class="label" for="role">Role <span class="req" aria-hidden="true">*</span></label>
                 <div class="ctl"><svg aria-hidden="true"><use href="#i-role"/></svg>
                   <select class="select placeholder" id="role" name="role" required aria-describedby="role-error">
                     <option value="" selected disabled>Select your playing role</option>
-                    <option>Batsman</option>
+                    <option>Only batter</option>
+                    <option>Only bowler</option>
+                    <option>All rounder</option>
                     <option>Wicket keeper</option>
-                    <option>Allrounder</option>
-                    <option>Bowler</option>
                   </select></div>
                 <p class="error" id="role-error"></p>
               </div>
-              <div class="field" data-w="full-sm">
-                <label class="label" for="crichero">CricHero link <span class="opt">(optional)</span></label>
+              <div class="field span-2">
+                <label class="label" for="played">Tournaments played <span class="req" aria-hidden="true">*</span></label>
+                <div class="ctl"><svg aria-hidden="true"><use href="#i-trophy"/></svg>
+                  <input class="input" id="played" name="tournaments_played" type="text" autocomplete="off" maxlength="300" placeholder="Tournament names, separated by commas" required aria-describedby="played-hint played-error"></div>
+                <p class="hint" id="played-hint">New to tournaments? Enter ‘First tournament’.</p>
+                <p class="error" id="played-error"></p>
+              </div>
+              <div class="field span-2">
+                <label class="label" for="crichero">CricHeroes profile link <span class="opt">(optional)</span></label>
                 <div class="ctl"><svg aria-hidden="true"><use href="#i-link"/></svg>
                   <input class="input" id="crichero" name="crichero_url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="cricheroes.com/player-profile/…" aria-describedby="crichero-hint crichero-error"></div>
                 <p class="hint" id="crichero-hint">Your CricHeroes profile or a share link from the app.</p>
                 <p class="error" id="crichero-error"></p>
-              </div>
-              <div class="field span-2">
-                <label class="label" for="last">Last Tournament Played <span class="req" aria-hidden="true">*</span></label>
-                <div class="ctl"><svg aria-hidden="true"><use href="#i-trophy"/></svg>
-                  <input class="input" id="last" name="last_tournament" type="text" autocomplete="off" maxlength="120" placeholder="Tournament name" required aria-describedby="last-hint last-error"></div>
-                <p class="hint" id="last-hint">New to tournaments? Enter ‘First tournament’.</p>
-                <p class="error" id="last-error"></p>
               </div>
             </div>
           </fieldset>
@@ -594,7 +602,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
             <legend>Your uploads</legend>
             <div class="uploads">
               <div class="field" data-upload="photo">
-                <label class="label" for="photo">Image <span class="req" aria-hidden="true">*</span></label>
+                <label class="label" for="photo">Photograph <span class="req" aria-hidden="true">*</span></label>
                 <p class="hint" id="photo-hint">Upload a clear photo of yourself.</p>
                 <div class="drop" id="photo-drop">
                   <input class="file-input" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="photo-hint photo-meta photo-error">
@@ -617,7 +625,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
                 <p class="error" id="photo-error"></p>
               </div>
               <div class="field" data-upload="payment">
-                <label class="label" for="payment">Payment Screenshot <span class="req" aria-hidden="true">*</span></label>
+                <label class="label" for="payment">Payment screenshot <span class="req" aria-hidden="true">*</span></label>
                 <p class="hint" id="payment-hint">Upload your payment confirmation screenshot.</p>
                 <div class="drop" id="payment-drop">
                   <input class="file-input" id="payment" name="payment" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="payment-hint payment-meta payment-error">
@@ -704,13 +712,13 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   const LIVE = !!(CFG && typeof CFG.apiBase === "string");
   const API = LIVE ? CFG.apiBase.replace(/\/$/, "") : "";
   const MAX = 8 * 1024 * 1024;
-  const ROLES = ["Batsman", "Wicket keeper", "Allrounder", "Bowler"];
+  const ROLES = ["Only batter", "Only bowler", "All rounder", "Wicket keeper"];
   const $ = (s, r = document) => r.querySelector(s);
 
   const form = $("#reg");
   const els = {
     name: $("#name"), age: $("#age"), role: $("#role"),
-    crichero: $("#crichero"), last: $("#last"), consent: $("#consent"),
+    phone: $("#phone"), crichero: $("#crichero"), played: $("#played"), consent: $("#consent"),
   };
   const files = { photo: null, payment: null };
   const touched = new Set();
@@ -752,6 +760,20 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
     u.protocol = "https:";
     return { value: u.toString() };
   }
+  // Phone: Indian mobile (with or without +91 / 91 / 0) or any number with a + country code. Mirrors api/_lib/validate.js.
+  function normPhone(v) {
+    let s = v.trim();
+    if (!s) return { error: "Enter your phone number." };
+    if (s.length > 32) return { error: "Enter a 10-digit mobile number, or include your country code with +." };
+    s = s.replace(/[\s\-.()]/g, "");
+    if (s.startsWith("00")) s = "+" + s.slice(2);
+    let m;
+    if (/^[6-9]\d{9}$/.test(s)) return { value: "+91" + s };
+    if ((m = s.match(/^0([6-9]\d{9})$/))) return { value: "+91" + m[1] };
+    if ((m = s.match(/^91([6-9]\d{9})$/))) return { value: "+91" + m[1] };
+    if (/^\+[1-9]\d{7,14}$/.test(s)) return { value: s };
+    return { error: "Enter a 10-digit mobile number, or include your country code with +." };
+  }
   const rules = {
     name() {
       const v = tidy(els.name.value);
@@ -768,20 +790,22 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
       if (n < 5 || n > 99) return "Enter an age between 5 and 99.";
       return "";
     },
+    phone() { return normPhone(els.phone.value).error || ""; },
     role() { return ROLES.includes(els.role.value) ? "" : "Select your playing role."; },
     crichero() { return normCric(els.crichero.value).error || ""; },
-    last() {
-      const v = tidy(els.last.value);
-      if (!v) return "Enter your last tournament, or ‘First tournament’.";
-      if (v.length < 2) return "Enter the tournament name.";
+    played() {
+      const v = tidy(els.played.value);
+      if (!v) return "List the tournaments you have played, or enter ‘First tournament’.";
+      if (v.length < 2) return "Enter at least one tournament name.";
+      if (v.length > 300) return "Keep this under 300 characters.";
       return "";
     },
     photo() { return files.photo ? "" : "Upload a clear photo of yourself."; },
     payment() { return files.payment ? "" : "Upload your payment screenshot."; },
     consent() { return els.consent.checked ? "" : "Tick the box to confirm your details and agree to share them."; },
   };
-  const order = ["name", "age", "role", "crichero", "last", "photo", "payment", "consent"];
-  const labels = { name: "Name", age: "Age", role: "Role", crichero: "CricHero link", last: "Last Tournament Played", photo: "Image", payment: "Payment Screenshot", consent: "Confirmation" };
+  const order = ["name", "age", "phone", "role", "played", "crichero", "photo", "payment", "consent"];
+  const labels = { name: "Name", age: "Age", phone: "Phone number", role: "Role", played: "Tournaments played", crichero: "CricHeroes profile link", photo: "Photograph", payment: "Payment screenshot", consent: "Confirmation" };
   const inputFor = (k) => k === "photo" || k === "payment" ? $("#" + k) : els[k];
 
   function setError(k, msg) {
@@ -796,13 +820,14 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   function check(k) { const m = rules[k](); setError(k, m); return m; }
 
   // ---------- completion indicator ----------
-  const REQUIRED = ["name", "age", "role", "last", "photo", "payment"];
+  const REQUIRED = ["name", "age", "phone", "role", "played", "photo", "payment"];
   const balls = [...document.querySelectorAll(".balls i")];
-  const SHEET = ["name", "age", "role", "crichero", "last", "photo", "payment"];
+  const SHEET = ["name", "age", "phone", "role", "played", "crichero", "photo", "payment"];
   const blank = {};
   document.querySelectorAll(".sheet li").forEach((li) => { blank[li.dataset.row] = $(".v", li).textContent; });
   function sheetValue(k) {
-    if (k === "name" || k === "last") return tidy(els[k].value);
+    if (k === "name" || k === "played") return tidy(els[k].value);
+    if (k === "phone") return normPhone(els.phone.value).value || "";
     if (k === "age") return els.age.value.trim() ? "Age " + els.age.value.trim() : "";
     if (k === "role") return els.role.value;
     if (k === "crichero") { const r = normCric(els.crichero.value); return r.value ? r.value.replace(/^https:\/\/(www\.)?/, "") : ""; }
@@ -836,7 +861,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   }));
 
   // ---------- field events ----------
-  for (const k of ["name", "age", "crichero", "last"]) {
+  for (const k of ["name", "age", "phone", "played", "crichero"]) {
     els[k].addEventListener("blur", () => { touched.add(k); if (els[k].value.trim() || k !== "crichero") check(k); updateOver(); });
     els[k].addEventListener("input", () => { if (touched.has(k) && $("#" + k + "-error").textContent) check(k); updateOver(); });
   }
@@ -946,7 +971,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
     box.hidden = false; box.focus();
   }
   function applyServerErrors(errors) {
-    const map = { crichero_url: "crichero", last_tournament: "last" };
+    const map = { crichero_url: "crichero", tournaments_played: "played" };
     const list = [];
     for (const [f, m] of Object.entries(errors || {})) {
       const k = map[f] || f;
@@ -991,9 +1016,10 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
       client_token: clientToken,
       name: tidy(els.name.value),
       age: els.age.value.trim(),
+      phone: normPhone(els.phone.value).value,
       role: els.role.value,
+      tournaments_played: tidy(els.played.value),
       crichero_url: normCric(els.crichero.value).value,
-      last_tournament: tidy(els.last.value),
       consent: els.consent.checked,
       photo: { type: files.photo.type, size: files.photo.file.size },
       payment: { type: files.payment.type, size: files.payment.file.size },
@@ -1198,7 +1224,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   const btn = document.getElementById("submit");
   let overDone = false;
   if (doneN && btn) new MutationObserver(() => {
-    const full = doneN.textContent.trim() === "6";
+    const full = doneN.textContent.trim() === "7";
     if (full && !overDone && !reduce.matches) { btn.classList.remove("ready"); void btn.offsetWidth; btn.classList.add("ready"); }
     overDone = full;
   }).observe(doneN, { childList: true, characterData: true, subtree: true });

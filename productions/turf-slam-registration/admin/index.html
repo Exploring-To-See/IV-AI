@@ -64,15 +64,15 @@
           <span>Role</span>
           <select id="filter-role">
             <option value="">All roles</option>
-            <option>Batsman</option>
+            <option>Only batter</option>
+            <option>Only bowler</option>
+            <option>All rounder</option>
             <option>Wicket keeper</option>
-            <option>Allrounder</option>
-            <option>Bowler</option>
           </select>
         </label>
         <label class="field grow">
           <span>Search</span>
-          <input id="filter-search" type="search" placeholder="Name or TS- reference" autocomplete="off">
+          <input id="filter-search" type="search" placeholder="Name, phone or TS- reference" autocomplete="off">
         </label>
         <div class="toolbar-buttons">
           <button type="button" class="btn btn-ghost" id="refresh">Refresh</button>
@@ -89,6 +89,7 @@
               <th scope="col">Reference</th>
               <th scope="col">Name</th>
               <th scope="col">Age</th>
+              <th scope="col">Phone</th>
               <th scope="col">Role</th>
               <th scope="col">Status</th>
               <th scope="col">Submitted</th>

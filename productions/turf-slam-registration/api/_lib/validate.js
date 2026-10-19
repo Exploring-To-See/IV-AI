@@ -4,7 +4,7 @@
 
 import { randomBytes } from 'node:crypto';
 
-export const ROLES = Object.freeze(['Batsman', 'Wicket keeper', 'Allrounder', 'Bowler']);
+export const ROLES = Object.freeze(['Only batter', 'Only bowler', 'All rounder', 'Wicket keeper']);
 export const ALLOWED_MIME = Object.freeze(['image/jpeg', 'image/png', 'image/webp']);
 export const MAX_FILE_BYTES = 8 * 1024 * 1024; // 8 MiB
 export const MAX_START_BODY_BYTES = 10 * 1024; // 10 KB
@@ -105,14 +105,35 @@ export function validateCricheroesUrl(raw) {
   return { value: out };
 }
 
-export function validateLastTournament(raw) {
-  if (typeof raw !== 'string') return { error: 'Tell us the last tournament you played.' };
+export const TOURNAMENTS_MSG = 'List the tournaments you have played, or enter ‘First tournament’.';
+
+export function validateTournamentsPlayed(raw) {
+  if (typeof raw !== 'string') return { error: TOURNAMENTS_MSG };
   const v = collapse(raw);
   if (CONTROL_RE.test(v)) return { error: 'Remove special control characters.' };
   const n = charLen(v);
-  if (n < 2) return { error: 'Tell us the last tournament you played.' };
-  if (n > 120) return { error: 'Keep it to 120 characters or fewer.' };
+  if (n === 0) return { error: TOURNAMENTS_MSG };
+  if (n < 2) return { error: 'Enter at least 2 characters.' };
+  if (n > 300) return { error: 'Keep it to 300 characters or fewer.' };
   return { value: v };
+}
+
+export const PHONE_MSG = 'Enter a 10-digit mobile number, or include your country code with +.';
+export const PHONE_E164_RE = /^\+[1-9][0-9]{7,14}$/;
+
+/**
+ * Mobile number → E.164. Spaces, hyphens, dots and parentheses are ignored;
+ * a leading "00" means "+". Bare Indian mobiles (10 digits starting 6–9, with
+ * an optional 0 or 91 in front) become +91…; anything with + is kept as is.
+ */
+export function validatePhone(raw) {
+  if (typeof raw !== 'string' || raw.length > 32) return { error: PHONE_MSG };
+  let v = raw.trim().replace(/[\s.()\-]/gu, '');
+  if (v.startsWith('00')) v = '+' + v.slice(2);
+  let m;
+  if ((m = /^(?:0|91)?([6-9][0-9]{9})$/.exec(v))) return { value: '+91' + m[1] };
+  if (PHONE_E164_RE.test(v)) return { value: v };
+  return { error: PHONE_MSG };
 }
 
 export function validateConsent(raw) {
@@ -145,9 +166,10 @@ export function validateRegistration(body) {
   const checks = {
     name: validateName(b.name),
     age: validateAge(b.age),
+    phone: validatePhone(b.phone),
     role: validateRole(b.role),
     crichero_url: validateCricheroesUrl(b.crichero_url),
-    last_tournament: validateLastTournament(b.last_tournament),
+    tournaments_played: validateTournamentsPlayed(b.tournaments_played),
     consent: validateConsent(b.consent),
     photo: validateFileMeta(b.photo, 'photo'),
     payment: validateFileMeta(b.payment, 'payment screenshot'),

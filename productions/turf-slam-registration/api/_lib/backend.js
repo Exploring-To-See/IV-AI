@@ -9,7 +9,7 @@ import { HttpError } from './http.js';
 export const BUCKET = 'registration-uploads';
 const TABLE = 'registrations';
 export const ROW_COLUMNS =
-  'id, reference, client_token, name, age, role, crichero_url, last_tournament, consent_at, photo_path, payment_path, upload_token_hash, status, created_at, completed_at';
+  'id, reference, client_token, name, age, phone, role, crichero_url, tournaments_played, consent_at, photo_path, payment_path, upload_token_hash, status, created_at, completed_at';
 
 let override = null;
 let cached = null;

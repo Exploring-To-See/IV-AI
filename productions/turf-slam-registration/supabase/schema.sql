@@ -25,11 +25,12 @@ create table if not exists public.registrations (
   client_token      uuid not null unique,
   name              text not null check (char_length(name) between 2 and 80),
   age               smallint not null check (age between 5 and 99),
+  phone             text not null check (phone ~ '^\+[1-9][0-9]{7,14}$'),
   role              text not null
-                    check (role in ('Batsman', 'Wicket keeper', 'Allrounder', 'Bowler')),
+                    check (role in ('Only batter', 'Only bowler', 'All rounder', 'Wicket keeper')),
   crichero_url      text
                     check (crichero_url is null or (char_length(crichero_url) <= 300 and crichero_url like 'https://%')),
-  last_tournament   text not null check (char_length(last_tournament) between 2 and 120),
+  tournaments_played text not null check (char_length(tournaments_played) between 2 and 300),
   consent_at        timestamptz not null,
   photo_path        text,
   payment_path      text,
@@ -77,7 +78,7 @@ revoke all on table public.organisers    from public, anon, authenticated;
 -- Organisers read every column except the upload secret.
 -- (Column grant: the console must name its columns; `select *` is refused.)
 grant select (
-  id, reference, client_token, name, age, role, crichero_url, last_tournament,
+  id, reference, client_token, name, age, phone, role, crichero_url, tournaments_played,
   consent_at, photo_path, payment_path, status, organiser_note,
   created_at, completed_at, reviewed_at, reviewed_by
 ) on table public.registrations to authenticated;
