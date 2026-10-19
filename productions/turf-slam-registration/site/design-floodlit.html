@@ -42,7 +42,7 @@ html { scroll-padding-top: calc(var(--top-h) + 14px); }
 /* Two identical photo copies (page background and inside the top band) so the form can slide under the band seamlessly */
 .photo {
   position: absolute; top: 0; left: 0; width: 100%; height: 100vh;
-  background: url("assets/turf-night-2244.webp") center 58% / cover no-repeat, var(--night);
+  background: var(--bg-d-img, url("assets/turf-night-2244.webp")) center 58% / cover no-repeat, var(--night);
 }
 .photo::after {
   content: ""; position: absolute; inset: 0;
@@ -51,7 +51,7 @@ html { scroll-padding-top: calc(var(--top-h) + 14px); }
     radial-gradient(130% 80% at 50% 45%, transparent 45%, rgba(6,8,12,0.55) 100%);
 }
 @media (max-width: 760px) {
-  .photo { background-image: url("assets/turf-night-1122.webp"); background-position: center 40%; }
+  .photo { background-image: var(--bg-m-img, url("assets/turf-night-1122.webp")); background-position: center 40%; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .photo { animation: drift 40s ease-out both; }
@@ -86,23 +86,9 @@ html { scroll-padding-top: calc(var(--top-h) + 14px); }
 .icon3d .depth, .icon3d .back { position: absolute; left: 0; top: 0; }
 .icon3d .depth { transform: translateZ(calc(var(--i) * -1.1px)); filter: brightness(0.42) sepia(0.6) saturate(1.5); }
 .icon3d .back { transform: translateZ(-16.5px) rotateY(180deg); filter: brightness(0.85); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.sheen {
-  display: block; -webkit-backface-visibility: hidden; backface-visibility: hidden;
-  position: absolute; inset: 0; transform: translateZ(1.5px); pointer-events: none; mix-blend-mode: screen;
-  background: linear-gradient(105deg, transparent 38%, rgba(255,250,225,0.75) 48%, transparent 58%) 120% 0 / 300% 100% no-repeat;
-  -webkit-mask: url("assets/turf-slam-logo-1200.webp") center / 100% 100% no-repeat;
-          mask: url("assets/turf-slam-logo-1200.webp") center / 100% 100% no-repeat;
-  opacity: 0.0;
-}
-.ground {
-  display: block; position: absolute; left: 18%; right: 18%; bottom: -18px; height: 18px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0,0,0,0.55), transparent); transform-origin: center;
-}
 @media (prefers-reduced-motion: no-preference) {
   .float { animation: bob 5s ease-in-out infinite alternate; }
   .icon3d { animation: turntable 12s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
-  .sheen { animation: glint 12s ease-in-out infinite; }
-  .ground { animation: shadow 12s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
   @keyframes bob { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
   /* hold and sway, one full turn, settle */
   @keyframes turntable {
@@ -112,18 +98,6 @@ html { scroll-padding-top: calc(var(--top-h) + 14px); }
     74%  { transform: rotateY(346deg) rotateX(4deg); }
     82%  { transform: rotateY(350deg) rotateX(3deg); }
     100% { transform: rotateY(346deg) rotateX(4deg); }
-  }
-  @keyframes glint {
-    0%, 8% { background-position: 120% 0; opacity: 0; }
-    14% { opacity: 1; }
-    28%, 100% { background-position: -20% 0; opacity: 0; }
-  }
-  @keyframes shadow {
-    0%, 44% { transform: scaleX(1); opacity: 1; }
-    51.5% { transform: scaleX(0.35); opacity: 0.6; }
-    59% { transform: scaleX(1); opacity: 1; }
-    66.5% { transform: scaleX(0.35); opacity: 0.6; }
-    74%, 100% { transform: scaleX(1); opacity: 1; }
   }
 }
 
@@ -136,21 +110,19 @@ html { scroll-padding-top: calc(var(--top-h) + 14px); }
   border: 1px solid rgba(232,238,244,0.20); border-radius: 22px;
   box-shadow: 0 40px 90px -30px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.10);
   padding: clamp(22px, 4vw, 48px);
-  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
 }
 .card-head { display: grid; gap: 10px; }
 .card-head h1 {
   margin: 0; font: 800 italic clamp(2.4rem, 7vw, 4rem)/0.92 var(--f-display);
   text-transform: uppercase; letter-spacing: 0.005em; color: var(--text);
 }
-.card-head h1 em { font-style: italic; color: var(--lime); }
-.rule { width: 92px; height: 4px; border-radius: 4px; background: var(--lime); margin-top: 6px; }
 .card-head p { margin: 4px 0 0; color: var(--muted); }
 
 /* progress strip: seven entries, lit as they fill */
 .progress { margin-top: 26px; display: grid; gap: 10px; }
 .progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.progress-top b { display: inline-flex; align-items: center; gap: 10px; font: 700 1rem/1 var(--f-display); letter-spacing: 0.04em; text-transform: uppercase; }
+.req-line { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.req-line strong { color: var(--text); font: 700 1.15rem/1 var(--f-display); font-variant-numeric: tabular-nums; margin-right: 2px; }
 .chip { font: 700 0.85rem/1 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--lime-ink); background: var(--lime); border-radius: 999px; padding: 5px 10px; }
 .req-count { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.9rem; }
 .balls { display: flex; gap: 4px; }
@@ -198,7 +170,7 @@ html { scroll-padding-top: calc(var(--top-h) + 14px); }
 /* ---------- Fields ---------- */
 form { margin-top: 26px; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.05rem/1 var(--f-display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.3rem/1 var(--f-display); letter-spacing: 0.01em; color: var(--muted); }
 .section + .section { margin-top: 28px; }
 .grid { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
 .span-2 { grid-column: 1 / -1; }
@@ -292,7 +264,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 .btn:hover { filter: brightness(1.06); }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-.btn svg.stumps { width: 22px; height: 22px; }
+.btn svg.stumps { display: none !important; }
 .btn[aria-busy="true"] { cursor: progress; filter: saturate(0.6); }
 .btn .bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--lime-ink); opacity: 0.55; transition: width 220ms linear; }
 .spinner { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid rgba(16,20,10,0.25); border-top-color: var(--lime-ink); animation: spin 800ms linear infinite; }
@@ -335,15 +307,8 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   padding-top: calc(clamp(22px, 4vw, 48px) + 92px);
   padding-bottom: calc(clamp(22px, 4vw, 48px) + 92px);
   border: 1px solid rgba(220, 245, 200, 0.35);
-  background:
-    radial-gradient(46% 7% at 50% 0%, rgba(200, 230, 150, 0.16), transparent 100%),
-    radial-gradient(46% 7% at 50% 100%, rgba(200, 230, 150, 0.16), transparent 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.16 0 0 0 0 0.03 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0 72px, transparent 72px 144px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.16), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.16)),
-    linear-gradient(180deg, rgba(42, 104, 36, 0.95), rgba(34, 88, 30, 0.95));
-  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: var(--turf-img, none) center top / 420px auto repeat, #2a6424;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8);
 }
 .card ::selection { background: #c8f03a; color: #10140a; }
 .card > #form-view, .card > #done-view { position: relative; z-index: 1; }
@@ -373,21 +338,20 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 .card .ctl::before {
   content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 44px; z-index: 1; pointer-events: none;
   border-radius: 9px 4px 4px 9px;
-  background: repeating-linear-gradient(90deg, #1f1c19 0 5px, #34302b 5px 7px);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 2px 0 0 rgba(60,40,15,0.25);
+  background: var(--grip-img, none) center / cover, #26231f;
 }
 .card .ctl > svg { z-index: 2; left: 12px; color: #e9d7ab; }
 .card .field.ok .ctl > svg { color: #c8f03a; }
 .card .input, .card .select {
   padding-left: 58px; color: #22180b;
-  background-color: #f3e2bb;
-  background-image: repeating-linear-gradient(90deg, rgba(150, 105, 45, 0.07) 0 1px, transparent 1px 7px, rgba(150, 105, 45, 0.05) 7px 8px, transparent 8px 19px), linear-gradient(180deg, #f8ebcb, #ecd6a6);
+  background: var(--willow-img, none) center / cover, #f0deb4;
   border: 1px solid #b48c4e; border-radius: 9px 30px 30px 9px;
-  box-shadow: inset 0 -2px 0 rgba(140, 95, 40, 0.18), 0 3px 8px -3px rgba(0, 25, 0, 0.55);
+  box-shadow: 0 2px 0 rgba(0, 25, 0, 0.35);
 }
 .card .select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2322180b' stroke-width='2'/%3E%3C/svg%3E"), repeating-linear-gradient(90deg, rgba(150, 105, 45, 0.07) 0 1px, transparent 1px 7px, rgba(150, 105, 45, 0.05) 7px 8px, transparent 8px 19px), linear-gradient(180deg, #f8ebcb, #ecd6a6);
-  background-repeat: no-repeat, repeat, no-repeat; background-position: right 22px center, 0 0, 0 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2322180b' stroke-width='2'/%3E%3C/svg%3E") right 22px center / 14px 9px no-repeat,
+    var(--willow-img, none) center / cover, #f0deb4;
 }
 .card .select option { color: #111; background: #fff; }
 .card .input::placeholder, .card .select.placeholder { color: #6b5533; }
@@ -404,39 +368,39 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 }
 .card .sheet li.filled button { background: transparent; }
 .card .sheet li.filled .n {
-  border: 0; color: #fff7ea; text-shadow: 0 1px 1px rgba(0,0,0,0.4);
-  background: radial-gradient(circle at 34% 30%, #e0645a 0, #b3261e 42%, #6f140f 100%);
-  box-shadow: 0 4px 8px -3px rgba(0, 20, 0, 0.6);
+  border: 0; color: #fff7ea; text-shadow: 0 1px 1px rgba(0,0,0,0.45);
+  background: var(--ball-img, none) center / cover, #b3261e;
 }
 .card .sheet li.filled .n::after {
   content: ""; position: absolute; inset: 3px 13px; border-radius: 50%;
   border-left: 1.5px dashed rgba(255, 245, 225, 0.85); border-right: 1.5px dashed rgba(255, 245, 225, 0.85);
 }
 /* while a delivery is in the air, the ring waits */
-.card .sheet li.filled[data-arriving] .n { background: rgba(255, 255, 255, 0.08); border: 2px dashed var(--chalk); color: var(--text); box-shadow: none; text-shadow: none; }
-.card .sheet li.filled[data-arriving] .n::after { display: none; }
+.card .sheet li.filled[data-arriving] .n { background: rgba(255, 255, 255, 0.08) !important; border: 2px dashed var(--chalk); color: var(--text); box-shadow: none; text-shadow: none; }
+.card .sheet li.filled[data-arriving] .n::after, [data-has-ball] .card .sheet li.filled .n::after { display: none; }
 .card .sheet li.landed .n { animation: landed 520ms var(--ease); }
 @keyframes landed { 0% { transform: scale(0.6) rotate(-90deg); } 60% { transform: scale(1.12) rotate(10deg); } 100% { transform: none; } }
+.card .sheet li[data-row="crichero"]:not(.filled) .n { border-style: dotted; }
 .card .sheet li.bad .n { border-color: #ff8f7a; color: #ffc4b8; }
 .card .sheet .k { color: var(--muted); }
 .card .sheet li.filled .k { color: var(--text); }
-.card .balls i { width: 10px; height: 10px; background: rgba(255, 255, 255, 0.1); border: 1.5px dashed var(--chalk); }
-.card .balls i.on { border: 0; background: radial-gradient(circle at 35% 30%, #e0645a, #b3261e 50%, #6f140f); }
 
 /* notes on the turf */
-.card .preview-note, .card .notice { background: rgba(8, 30, 8, 0.38); border: 1px dashed rgba(255, 255, 250, 0.6); color: var(--text); }
+.card .preview-note, .card .notice { background: none; border: 0; padding: 0; border-radius: 0; color: var(--muted); }
+.card .notice { color: var(--text); }
+.card .notice strong { color: var(--text); }
 .card .summary { background: var(--danger-bg); border: 1px solid rgba(255, 170, 150, 0.6); color: var(--text); }
-.card .summary h3 { color: #ffd7cf; }
+.card .summary h2 { margin: 0 0 6px; font: 600 1rem/1.3 var(--f-body); color: #ffd7cf; }
 .card .summary a { color: var(--text); }
 .card .summary ul { list-style: none; padding-left: 0; display: grid; gap: 4px; }
 .card .summary li { display: flex; gap: 8px; align-items: baseline; }
-.card .summary li::before { content: ""; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e0645a, #b3261e 55%, #6f140f); transform: translateY(-1px); }
+.card .summary li::before { content: ""; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--ball-img, none) center / cover, #b3261e; transform: translateY(-1px); }
 
 /* uploads: chalk crease boxes */
-.card .drop { background: rgba(255, 255, 255, 0.07); border: 2px dashed var(--chalk); }
-.card .drop:hover { background: rgba(255, 255, 255, 0.12); }
-.card .drop.dragging { border-color: var(--lime); background: rgba(200, 240, 58, 0.12); }
-.card .drop.invalid { border-color: #ff8f7a; }
+.card .drop { background: transparent; border: 0; border-radius: 0; outline: 0; box-shadow: inset 0 0 0 3px var(--chalk); }
+.card .drop:hover { box-shadow: inset 0 0 0 3px #fff; }
+.card .drop.dragging { box-shadow: inset 0 0 0 3px var(--lime); }
+.card .drop.invalid { box-shadow: inset 0 0 0 3px #ff8f7a; }
 .card .drop-empty svg { color: var(--text); }
 .card .drop-filled img { background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.3); }
 .card .mini { color: var(--text); border-color: rgba(255, 255, 250, 0.55); background: rgba(0, 20, 0, 0.2); }
@@ -458,17 +422,17 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 .throw-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; contain: strict; }
 .tball {
   position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #f08a80 0, #c0281e 40%, #6f140f 100%);
-  box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.6);
+  background: var(--ball-img, none) center / cover, #b3261e;
   will-change: transform, opacity;
 }
 .tball::before {
   content: ""; position: absolute; inset: 1px 6px; border-radius: 50%;
   border-left: 1.5px dashed rgba(255, 245, 225, 0.9); border-right: 1.5px dashed rgba(255, 245, 225, 0.9);
 }
+[data-has-ball] .tball::before { display: none; }
 .tring { position: absolute; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 2px solid #fffdf4; will-change: transform, opacity; }
 .tfleck { position: absolute; left: 0; top: 0; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #fffdf4; will-change: transform, opacity; }
-.tbail { position: absolute; left: 0; top: 0; width: 18px; height: 5px; margin: -2.5px 0 0 -9px; border-radius: 3px; background: #e7c27a; box-shadow: 0 1px 2px rgba(0,0,0,0.4); will-change: transform, opacity; }
+.tbail { position: absolute; left: 0; top: 0; width: 18px; height: 5px; margin: -2.5px 0 0 -9px; border-radius: 3px; background: var(--bail-img, none) center / 100% 100% no-repeat, #e7c27a; will-change: transform, opacity; }
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 640px) {
@@ -534,9 +498,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
         <img class="depth" style="--i:14" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
         <img class="depth" style="--i:15" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
         <img class="back" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
-        <span class="sheen" aria-hidden="true"></span>
       </span></span>
-      <span class="ground" aria-hidden="true"></span>
     </a>
   </div>
 </header>
@@ -549,15 +511,16 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
       <div class="pitch-end top" aria-hidden="true"><i class="bc"></i><i class="pc"></i><i class="rcl"></i><i class="rcr"></i><svg viewBox="0 0 62 26" aria-hidden="true"><ellipse cx="31" cy="20" rx="26" ry="4" fill="rgba(60,40,15,0.25)"/><g class="stumpset"><g fill="#fffdf4" stroke="#7a5a2a" stroke-width="1"><circle cx="17" cy="12" r="5"/><circle cx="31" cy="12" r="5"/><circle cx="45" cy="12" r="5"/></g><g class="bails" stroke="#e7c27a" stroke-width="3" stroke-linecap="round"><path d="M18 12h12M32 12h12"/></g></g></svg></div>
       <div id="form-view">
         <div class="card-head">
-          <h1 id="card-h">Registration <em>form</em></h1>
-          <div class="rule" aria-hidden="true"></div>
-          <p>Seven entries and two images. Your next innings starts here.</p>
+          <h1 id="card-h">Registration form</h1>
+          
+          <p>Five quick details and two images. Your next innings starts here.</p>
         </div>
 
         <div class="progress">
           <div class="progress-top">
-            <b>Your entries <span class="chip" id="sheet-chip">0 of 7 in</span></b>
-            <span class="req-count" aria-live="polite"><span class="balls" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Required</span><strong id="over-count"><span id="done-n">0</span>/6</strong></span>
+            <p class="req-line" aria-live="polite"><strong id="over-count"><span id="done-n">0</span> of 6</strong> required entries in</p>
+            <span id="sheet-chip" hidden aria-hidden="true">0 of 7 in</span>
+            <span class="balls" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
           </div>
           <nav class="sheet" aria-label="Jump to an entry">
             <ol>
@@ -578,7 +541,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
         </div>
 
         <div class="summary" id="summary" role="alert" tabindex="-1" hidden>
-          <h3 id="summary-h">Check these before submitting</h3>
+          <h2 id="summary-h">Check these before submitting</h2>
           <ul id="summary-list"></ul>
         </div>
 
@@ -693,7 +656,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
           <div class="actions">
             <button class="btn" type="submit" id="submit">
               <span id="submit-label">Submit registration</span>
-              <svg class="stumps" aria-hidden="true"><use href="#i-arrow"/></svg>
+              <svg class="stumps" aria-hidden="true"></svg>
               <span class="bar" id="bar"></span>
             </button>
             <p class="fine">Your photo and payment screenshot are stored privately and seen only by the organisers.</p>
@@ -1287,3 +1250,16 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 })();
 </script>
 
+<script>
+/* Rendered materials: if a file exists in assets/gen/, use it; otherwise the flat fallback stays. */
+(() => {
+  const root = document.documentElement;
+  const files = { ball: "ball.png", bail: "bail.png", willow: "willow.webp", grip: "grip.webp", turf: "turf.webp", "bg-d": "bg-desktop.webp", "bg-m": "bg-mobile.webp" };
+  for (const [key, file] of Object.entries(files)) {
+    const url = "assets/gen/" + file;
+    const img = new Image();
+    img.onload = () => { root.style.setProperty(`--${key}-img`, `url("${url}")`); root.setAttribute(`data-has-${key}`, ""); };
+    img.src = url;
+  }
+})();
+</script>
