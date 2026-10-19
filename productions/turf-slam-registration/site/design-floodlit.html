@@ -322,49 +322,51 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 .foot { position: relative; z-index: 1; padding-block: 8px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; color: var(--muted); font-size: 0.88rem; }
 .foot svg { width: 13px; height: 15px; color: var(--lime); vertical-align: -2px; margin-right: 8px; }
 
-/* ---------- The card is a pitch ----------
-   Top-down cricket pitch: clay strip, chalk creases and stumps at both ends.
+/* ---------- The card is a turf pitch ----------
+   Top-down artificial-turf strip: mown stripes, chalk creases and stumps at both ends.
    Text fields are bats (willow blade + grip handle), progress steps are balls,
    section bullets are wickets, uploads are chalk crease boxes. */
 .card {
-  --text: #22180b; --muted: #4a3a22; --line: rgba(60, 40, 15, 0.22); --line-2: rgba(60, 40, 15, 0.38);
-  --lime: #2f6a16; --lime-ink: #f7f3e4; --field: #f3e2bb;
-  --danger: #a3200f; --danger-bg: rgba(163, 32, 15, 0.08);
-  --chalk: rgba(255, 253, 244, 0.92);
-  color-scheme: light; color: var(--text);
+  --text: #f4f8ee; --muted: #d6e5c9; --line: rgba(255, 255, 255, 0.20); --line-2: rgba(255, 255, 255, 0.40);
+  --lime: #c8f03a; --lime-ink: #10140a;
+  --danger: #ffc4b8; --danger-bg: rgba(70, 10, 5, 0.45);
+  --chalk: rgba(255, 255, 250, 0.92);
+  color: var(--text);
   padding-top: calc(clamp(22px, 4vw, 48px) + 92px);
   padding-bottom: calc(clamp(22px, 4vw, 48px) + 92px);
-  border: 1px solid rgba(255, 246, 220, 0.55);
+  border: 1px solid rgba(220, 245, 200, 0.35);
   background:
-    radial-gradient(60% 9% at 50% 0%, rgba(120, 82, 36, 0.28), transparent 100%),
-    radial-gradient(60% 9% at 50% 100%, rgba(120, 82, 36, 0.28), transparent 100%),
-    radial-gradient(18% 6% at 42% 14%, rgba(110, 74, 30, 0.22), transparent 100%),
-    radial-gradient(18% 6% at 58% 86%, rgba(110, 74, 30, 0.22), transparent 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 0 0.12 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, rgba(222, 196, 146, 0.94), rgba(214, 186, 134, 0.94) 50%, rgba(222, 196, 146, 0.94));
-  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.75), inset 0 0 0 6px rgba(80, 120, 40, 0.10), inset 0 0 40px rgba(110, 74, 30, 0.25);
+    radial-gradient(46% 7% at 50% 0%, rgba(200, 230, 150, 0.16), transparent 100%),
+    radial-gradient(46% 7% at 50% 100%, rgba(200, 230, 150, 0.16), transparent 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.16 0 0 0 0 0.03 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0 72px, transparent 72px 144px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.16), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.16)),
+    linear-gradient(180deg, rgba(42, 104, 36, 0.95), rgba(34, 88, 30, 0.95));
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
-.card ::selection { background: #22180b; color: #f7f3e4; }
+.card ::selection { background: #c8f03a; color: #10140a; }
 .card > #form-view, .card > #done-view { position: relative; z-index: 1; }
+.card .card-head h1, .card legend { color: var(--text); text-shadow: 0 1px 2px rgba(0, 20, 0, 0.35); }
+.card .card-head p, .card .hint, .card .fine { color: var(--muted); }
 /* chalk markings at each end */
 .pitch-end { position: absolute; left: 0; right: 0; height: 92px; pointer-events: none; z-index: 0; }
 .pitch-end.top { top: 0; }
 .pitch-end.bottom { bottom: 0; transform: scaleY(-1); }
-.pitch-end i { position: absolute; background: var(--chalk); box-shadow: 0 0 1px rgba(255,255,255,0.6); }
+.pitch-end i { position: absolute; background: var(--chalk); box-shadow: 0 0 2px rgba(255, 255, 255, 0.5); }
 .pitch-end .bc { top: 34px; left: 26%; right: 26%; height: 3px; }
 .pitch-end .pc { top: 74px; left: 5%; right: 5%; height: 3px; }
 .pitch-end .rcl, .pitch-end .rcr { top: 6px; width: 3px; height: 71px; }
 .pitch-end .rcl { left: 26%; } .pitch-end .rcr { right: 26%; }
-.pitch-end svg { position: absolute; top: 18px; left: 50%; width: 84px; height: 35px; margin-left: -42px; }
+.pitch-end svg { position: absolute; top: 18px; left: 50%; width: 84px; height: 35px; margin-left: -42px; overflow: visible; }
+.pitch-end svg .stumpset { transform-box: fill-box; transform-origin: 50% 80%; }
 
 /* section bullets: wickets */
-.card legend { display: flex; align-items: center; gap: 10px; color: var(--text); }
+.card legend { display: flex; align-items: center; gap: 10px; }
 .card legend::before {
   content: ""; width: 16px; height: 20px; flex: 0 0 auto; background: var(--lime);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cg fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 6v19M11 6v19M18 6v19'/%3E%3Cpath d='M3 3h7.5M11.5 3H19'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cg fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 6v19M11 6v19M18 6v19'/%3E%3Cpath d='M3 3h7.5M11.5 3H19'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cg fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 6v19M11 6v19M18 6v19'/%3E%3Cpath d='M3 3h7.5M11.5 3H19'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cg fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 6v19M11 6v19M18 6v19'/%3E%3Cpath d='M3 3h7.5M11.5 3H19'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
 }
-.card .card-head h1 { color: var(--text); }
 .card .chip { background: var(--lime); color: var(--lime-ink); }
 
 /* text fields: bats (willow blade, rounded toe, rubber grip handle) */
@@ -377,95 +379,96 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 .card .ctl > svg { z-index: 2; left: 12px; color: #e9d7ab; }
 .card .field.ok .ctl > svg { color: #c8f03a; }
 .card .input, .card .select {
-  padding-left: 58px; color: var(--text);
+  padding-left: 58px; color: #22180b;
   background-color: #f3e2bb;
-  background-image:
-    repeating-linear-gradient(90deg, rgba(150, 105, 45, 0.07) 0 1px, transparent 1px 7px, rgba(150, 105, 45, 0.05) 7px 8px, transparent 8px 19px),
-    linear-gradient(180deg, #f8ebcb, #ecd6a6);
+  background-image: repeating-linear-gradient(90deg, rgba(150, 105, 45, 0.07) 0 1px, transparent 1px 7px, rgba(150, 105, 45, 0.05) 7px 8px, transparent 8px 19px), linear-gradient(180deg, #f8ebcb, #ecd6a6);
   border: 1px solid #b48c4e; border-radius: 9px 30px 30px 9px;
-  box-shadow: inset 0 -2px 0 rgba(140, 95, 40, 0.18), 0 2px 6px -3px rgba(60, 40, 15, 0.5);
+  box-shadow: inset 0 -2px 0 rgba(140, 95, 40, 0.18), 0 3px 8px -3px rgba(0, 25, 0, 0.55);
 }
 .card .select {
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2322180b' stroke-width='2'/%3E%3C/svg%3E"),
-    repeating-linear-gradient(90deg, rgba(150, 105, 45, 0.07) 0 1px, transparent 1px 7px, rgba(150, 105, 45, 0.05) 7px 8px, transparent 8px 19px),
-    linear-gradient(180deg, #f8ebcb, #ecd6a6);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2322180b' stroke-width='2'/%3E%3C/svg%3E"), repeating-linear-gradient(90deg, rgba(150, 105, 45, 0.07) 0 1px, transparent 1px 7px, rgba(150, 105, 45, 0.05) 7px 8px, transparent 8px 19px), linear-gradient(180deg, #f8ebcb, #ecd6a6);
   background-repeat: no-repeat, repeat, no-repeat; background-position: right 22px center, 0 0, 0 0;
 }
+.card .select option { color: #111; background: #fff; }
 .card .input::placeholder, .card .select.placeholder { color: #6b5533; }
 .card .input:hover, .card .select:hover { border-color: #8a6630; }
-.card .input:focus, .card .select:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(47, 106, 22, 0.28); }
-.card [aria-invalid="true"] { border-color: var(--danger) !important; }
+.card .input:focus, .card .select:focus { border-color: #c8f03a; box-shadow: 0 0 0 3px rgba(200, 240, 58, 0.5); }
+.card [aria-invalid="true"] { border-color: #ff8f7a !important; box-shadow: 0 0 0 2px rgba(255, 143, 122, 0.55) !important; }
 
 /* progress steps: balls (chalk ring, then red leather with a seam) */
 .card .sheet button { background: transparent; border: 0; min-height: 66px; padding: 2px; gap: 5px; }
 .card .sheet .n {
   position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-  border: 2px dashed var(--chalk); color: var(--text); background: rgba(255, 252, 240, 0.25);
+  border: 2px dashed var(--chalk); color: var(--text); background: rgba(255, 255, 255, 0.08);
   transition: background 260ms var(--ease), border-color 260ms var(--ease), color 260ms var(--ease);
 }
 .card .sheet li.filled button { background: transparent; }
 .card .sheet li.filled .n {
   border: 0; color: #fff7ea; text-shadow: 0 1px 1px rgba(0,0,0,0.4);
   background: radial-gradient(circle at 34% 30%, #e0645a 0, #b3261e 42%, #6f140f 100%);
-  box-shadow: 0 4px 8px -3px rgba(60, 20, 10, 0.6);
+  box-shadow: 0 4px 8px -3px rgba(0, 20, 0, 0.6);
 }
 .card .sheet li.filled .n::after {
   content: ""; position: absolute; inset: 3px 13px; border-radius: 50%;
   border-left: 1.5px dashed rgba(255, 245, 225, 0.85); border-right: 1.5px dashed rgba(255, 245, 225, 0.85);
 }
-.card .sheet li.bad .n { border-color: var(--danger); color: var(--danger); }
+/* while a delivery is in the air, the ring waits */
+.card .sheet li.filled[data-arriving] .n { background: rgba(255, 255, 255, 0.08); border: 2px dashed var(--chalk); color: var(--text); box-shadow: none; text-shadow: none; }
+.card .sheet li.filled[data-arriving] .n::after { display: none; }
+.card .sheet li.landed .n { animation: landed 520ms var(--ease); }
+@keyframes landed { 0% { transform: scale(0.6) rotate(-90deg); } 60% { transform: scale(1.12) rotate(10deg); } 100% { transform: none; } }
+.card .sheet li.bad .n { border-color: #ff8f7a; color: #ffc4b8; }
 .card .sheet .k { color: var(--muted); }
 .card .sheet li.filled .k { color: var(--text); }
-.card .balls i { width: 10px; height: 10px; background: rgba(255, 252, 240, 0.4); border: 1.5px dashed var(--chalk); }
+.card .balls i { width: 10px; height: 10px; background: rgba(255, 255, 255, 0.1); border: 1.5px dashed var(--chalk); }
 .card .balls i.on { border: 0; background: radial-gradient(circle at 35% 30%, #e0645a, #b3261e 50%, #6f140f); }
 
-/* notes on the pitch */
-.card .preview-note, .card .notice { background: rgba(255, 252, 240, 0.55); border: 1px dashed rgba(60, 40, 15, 0.45); color: var(--text); }
-.card .summary { background: rgba(255, 240, 230, 0.75); border: 1px solid rgba(163, 32, 15, 0.45); }
+/* notes on the turf */
+.card .preview-note, .card .notice { background: rgba(8, 30, 8, 0.38); border: 1px dashed rgba(255, 255, 250, 0.6); color: var(--text); }
+.card .summary { background: var(--danger-bg); border: 1px solid rgba(255, 170, 150, 0.6); color: var(--text); }
+.card .summary h3 { color: #ffd7cf; }
+.card .summary a { color: var(--text); }
 .card .summary ul { list-style: none; padding-left: 0; display: grid; gap: 4px; }
 .card .summary li { display: flex; gap: 8px; align-items: baseline; }
 .card .summary li::before { content: ""; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e0645a, #b3261e 55%, #6f140f); transform: translateY(-1px); }
 
 /* uploads: chalk crease boxes */
-.card .drop { background: rgba(255, 252, 240, 0.30); border: 2px dashed var(--chalk); }
-.card .drop:hover { border-color: #fff; background: rgba(255, 252, 240, 0.42); }
-.card .drop.dragging { border-color: var(--lime); background: rgba(47, 106, 22, 0.10); }
-.card .drop.invalid { border-color: var(--danger); }
+.card .drop { background: rgba(255, 255, 255, 0.07); border: 2px dashed var(--chalk); }
+.card .drop:hover { background: rgba(255, 255, 255, 0.12); }
+.card .drop.dragging { border-color: var(--lime); background: rgba(200, 240, 58, 0.12); }
+.card .drop.invalid { border-color: #ff8f7a; }
 .card .drop-empty svg { color: var(--text); }
-.card .drop-filled img { background: #f3e2bb; border-color: rgba(60,40,15,0.3); }
-.card .mini { color: var(--text); border-color: rgba(60, 40, 15, 0.45); background: rgba(255, 252, 240, 0.45); }
-.card .mini:hover { border-color: var(--text); }
+.card .drop-filled img { background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.3); }
+.card .mini { color: var(--text); border-color: rgba(255, 255, 250, 0.55); background: rgba(0, 20, 0, 0.2); }
+.card .mini:hover { border-color: #fff; }
 .card .mini.ghost { background: transparent; border-color: transparent; }
 
 /* consent + submit at the far crease */
-.card .check .box { background: rgba(255, 252, 240, 0.7); border-color: rgba(60, 40, 15, 0.5); }
+.card .check .box { background: rgba(0, 20, 0, 0.25); border-color: var(--chalk); }
 .card .consent { border-top: 3px solid var(--chalk); }
-.card .btn { background: #c8f03a; color: #10140a; box-shadow: 0 14px 28px -14px rgba(40, 60, 10, 0.7); }
-.card .btn:focus-visible { outline-color: #22180b; }
+.card .btn { background: #c8f03a; color: #10140a; box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.7); }
+.card .btn:focus-visible { outline-color: #fff; }
 .card .btn .bar { background: #10140a; }
-.card .spinner { border-color: rgba(16,20,10,0.25); border-top-color: #10140a; }
+.card .btn.ready { animation: ready 1200ms var(--ease) 1; }
+@keyframes ready { 0% { box-shadow: 0 0 0 0 rgba(200, 240, 58, 0.75); } 100% { box-shadow: 0 0 0 22px rgba(200, 240, 58, 0); } }
 .card .divider { display: none; }
-.card .fine { color: var(--muted); }
-.card .ref { background: #f3e2bb; border-color: #b48c4e; }
+.card .ref { background: rgba(0, 20, 0, 0.3); border-color: var(--chalk); }
 
-/* ---------- Ball throw on click ---------- */
+/* ---------- Deliveries (ball flights with a meaning) ---------- */
 .throw-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; contain: strict; }
 .tball {
   position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #f4ffc4 0, #d4f54e 22%, #a9d01f 58%, #5d7a0c 100%);
+  background: radial-gradient(circle at 34% 30%, #f08a80 0, #c0281e 40%, #6f140f 100%);
   box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.6);
   will-change: transform, opacity;
 }
 .tball::before {
   content: ""; position: absolute; inset: 1px 6px; border-radius: 50%;
-  border-left: 1.5px dashed rgba(16, 20, 10, 0.55); border-right: 1.5px dashed rgba(16, 20, 10, 0.55);
+  border-left: 1.5px dashed rgba(255, 245, 225, 0.9); border-right: 1.5px dashed rgba(255, 245, 225, 0.9);
 }
-.tring {
-  position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
-  border: 2px solid var(--lime); will-change: transform, opacity;
-}
-.tfleck { position: absolute; left: 0; top: 0; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 1px; background: var(--lime); will-change: transform, opacity; }
+.tring { position: absolute; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 2px solid #fffdf4; will-change: transform, opacity; }
+.tfleck { position: absolute; left: 0; top: 0; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #fffdf4; will-change: transform, opacity; }
+.tbail { position: absolute; left: 0; top: 0; width: 18px; height: 5px; margin: -2.5px 0 0 -9px; border-radius: 3px; background: #e7c27a; box-shadow: 0 1px 2px rgba(0,0,0,0.4); will-change: transform, opacity; }
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 640px) {
@@ -543,7 +546,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 <main class="stage">
   <div class="wrap">
     <section class="card" aria-labelledby="card-h">
-      <div class="pitch-end top" aria-hidden="true"><i class="bc"></i><i class="pc"></i><i class="rcl"></i><i class="rcr"></i><svg viewBox="0 0 62 26" aria-hidden="true"><ellipse cx="31" cy="20" rx="26" ry="4" fill="rgba(60,40,15,0.25)"/><g fill="#fffdf4" stroke="#7a5a2a" stroke-width="1"><circle cx="17" cy="12" r="5"/><circle cx="31" cy="12" r="5"/><circle cx="45" cy="12" r="5"/></g><g stroke="#e7c27a" stroke-width="3" stroke-linecap="round"><path d="M18 12h12M32 12h12"/></g></svg></div>
+      <div class="pitch-end top" aria-hidden="true"><i class="bc"></i><i class="pc"></i><i class="rcl"></i><i class="rcr"></i><svg viewBox="0 0 62 26" aria-hidden="true"><ellipse cx="31" cy="20" rx="26" ry="4" fill="rgba(60,40,15,0.25)"/><g class="stumpset"><g fill="#fffdf4" stroke="#7a5a2a" stroke-width="1"><circle cx="17" cy="12" r="5"/><circle cx="31" cy="12" r="5"/><circle cx="45" cy="12" r="5"/></g><g class="bails" stroke="#e7c27a" stroke-width="3" stroke-linecap="round"><path d="M18 12h12M32 12h12"/></g></g></svg></div>
       <div id="form-view">
         <div class="card-head">
           <h1 id="card-h">Registration <em>form</em></h1>
@@ -721,7 +724,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
           <button type="button" class="mini" id="print-btn">Print or save as PDF</button>
         </div>
       </div>
-      <div class="pitch-end bottom" aria-hidden="true"><i class="bc"></i><i class="pc"></i><i class="rcl"></i><i class="rcr"></i><svg viewBox="0 0 62 26" aria-hidden="true"><ellipse cx="31" cy="20" rx="26" ry="4" fill="rgba(60,40,15,0.25)"/><g fill="#fffdf4" stroke="#7a5a2a" stroke-width="1"><circle cx="17" cy="12" r="5"/><circle cx="31" cy="12" r="5"/><circle cx="45" cy="12" r="5"/></g><g stroke="#e7c27a" stroke-width="3" stroke-linecap="round"><path d="M18 12h12M32 12h12"/></g></svg></div>
+      <div class="pitch-end bottom" aria-hidden="true"><i class="bc"></i><i class="pc"></i><i class="rcl"></i><i class="rcr"></i><svg viewBox="0 0 62 26" aria-hidden="true"><ellipse cx="31" cy="20" rx="26" ry="4" fill="rgba(60,40,15,0.25)"/><g class="stumpset"><g fill="#fffdf4" stroke="#7a5a2a" stroke-width="1"><circle cx="17" cy="12" r="5"/><circle cx="31" cy="12" r="5"/><circle cx="45" cy="12" r="5"/></g><g class="bails" stroke="#e7c27a" stroke-width="3" stroke-linecap="round"><path d="M18 12h12M32 12h12"/></g></g></svg></div>
     </section>
   </div>
 </main>
@@ -1127,8 +1130,11 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 </script>
 
 <script>
-/* Motion: every click or tap throws a cricket ball from the logo's ball to the point pressed.
-   Decorative only: pointer-events none, capped, skipped entirely under prefers-reduced-motion. */
+/* Deliveries: a ball is only bowled when something happens.
+   - an entry becomes valid: one delivery from the logo's ball into that entry's numbered ring (or onto the field if the ring is out of view)
+   - all six required entries done: the over is complete, the submit button pulses once
+   - a valid submit: the ball is bowled at the far stumps and the bails fly
+   Decorative only: pointer-events none, skipped entirely under prefers-reduced-motion. */
 (() => {
   "use strict";
   if (!("animate" in Element.prototype)) return;
@@ -1137,79 +1143,147 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   layer.className = "throw-layer";
   layer.setAttribute("aria-hidden", "true");
   document.body.appendChild(layer);
-  const logo = document.querySelector(".brand img");
+  const logo = document.querySelector(".brand .face");
+  const band = document.querySelector(".top");
+  const bandBottom = () => (band ? band.getBoundingClientRect().bottom : 0);
+  const centre = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r]; };
+  const visible = (r) => r.top > bandBottom() - 4 && r.bottom < innerHeight && r.width > 0;
+  const add = (cls) => { const e = document.createElement("i"); e.className = cls; layer.appendChild(e); return e; };
+  const done = (a, e) => a.finished.then(() => e.remove(), () => e.remove());
 
-  function origin(ex, ey) {
-    if (logo) {
-      const r = logo.getBoundingClientRect();
-      // the ball sits at about 70% across and 33% down the cleaned logo
-      if (r.bottom > 0 && r.top < innerHeight) return [r.left + r.width * 0.695, r.top + r.height * 0.33];
-    }
-    const side = ex < innerWidth / 2 ? 1 : -1;
-    return [ex - side * Math.min(220, innerWidth * 0.4), innerHeight + 30];
+  function from() {
+    if (logo) { const r = logo.getBoundingClientRect(); return [r.left + r.width * 0.695, r.top + r.height * 0.33]; }
+    return [innerWidth / 2, 0];
   }
 
-  function throwTo(ex, ey) {
-    if (reduce.matches || layer.childElementCount > 9) return;
-    const [sx, sy] = origin(ex, ey);
-    const dist = Math.hypot(ex - sx, ey - sy);
-    if (dist < 24) return;
-    const apex = Math.min(240, dist * 0.42) + 50;
-    const flight = Math.min(760, 360 + dist * 0.45);
-    const spin = (ex > sx ? 1 : -1) * (540 + dist * 0.6);
-
-    const frames = [];
-    const N = 16;
-    for (let i = 0; i <= N; i++) {
-      const t = i / N;
-      const x = sx + (ex - sx) * t;
-      const y = sy + (ey - sy) * t - apex * 4 * t * (1 - t);
-      const sc = 0.72 + 0.28 * t;
-      frames.push({ transform: `translate(${x}px, ${y}px) rotate(${spin * t}deg) scale(${sc})`, opacity: 1, offset: t * 0.8 });
-    }
-    // pitch, one small hop, fade
-    frames.push({ transform: `translate(${ex + (ex - sx) * 0.04}px, ${ey - 16}px) rotate(${spin * 1.08}deg) scale(0.92)`, opacity: 0.9, offset: 0.9 });
-    frames.push({ transform: `translate(${ex + (ex - sx) * 0.07}px, ${ey}px) rotate(${spin * 1.14}deg) scale(0.85)`, opacity: 0, offset: 1 });
-
-    const ball = document.createElement("i");
-    ball.className = "tball";
-    layer.appendChild(ball);
-    const total = flight / 0.8;
-    ball.animate(frames, { duration: total, easing: "linear", fill: "forwards" }).finished.then(() => ball.remove(), () => ball.remove());
-
-    setTimeout(() => {
-      const ring = document.createElement("i");
-      ring.className = "tring";
-      layer.appendChild(ring);
-      ring.animate([
-        { transform: `translate(${ex}px, ${ey}px) scale(0.25)`, opacity: 0.9 },
-        { transform: `translate(${ex}px, ${ey}px) scale(1.5)`, opacity: 0 }
-      ], { duration: 420, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }).finished.then(() => ring.remove(), () => ring.remove());
-      for (let k = 0; k < 4; k++) {
-        const f = document.createElement("i");
-        f.className = "tfleck";
-        layer.appendChild(f);
-        const a = -Math.PI / 2 + (k - 1.5) * 0.55;
-        const d = 16 + k * 4;
-        f.animate([
-          { transform: `translate(${ex}px, ${ey}px) scale(1)`, opacity: 0.95 },
-          { transform: `translate(${ex + Math.cos(a) * d}px, ${ey + Math.sin(a) * d}px) scale(0.4)`, opacity: 0 }
-        ], { duration: 380, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }).finished.then(() => f.remove(), () => f.remove());
+  // one ball flight along a parabola; resolves on landing
+  function fly(sx, sy, ex, ey, { apexScale = 0.42, minApex = 50, spinDir = 1 } = {}) {
+    return new Promise((resolve) => {
+      const dist = Math.hypot(ex - sx, ey - sy);
+      const apex = Math.min(260, dist * apexScale) + minApex;
+      const flight = Math.min(820, 380 + dist * 0.45);
+      const spin = spinDir * (ex > sx ? 1 : -1) * (540 + dist * 0.6);
+      const frames = [];
+      for (let k = 0; k <= 18; k++) {
+        const t = k / 18;
+        const x = sx + (ex - sx) * t;
+        const y = sy + (ey - sy) * t - apex * 4 * t * (1 - t);
+        frames.push({ transform: `translate(${x}px, ${y}px) rotate(${spin * t}deg) scale(${0.7 + 0.3 * t})`, opacity: 1 });
       }
-    }, flight);
+      frames.push({ transform: `translate(${ex}px, ${ey}px) rotate(${spin}deg) scale(0.6)`, opacity: 0 });
+      const ball = add("tball");
+      const anim = ball.animate(frames, { duration: flight * 1.08, easing: "linear", fill: "forwards" });
+      done(anim, ball);
+      setTimeout(resolve, flight);
+    });
   }
 
-  document.addEventListener("click", (e) => {
-    let x = e.clientX, y = e.clientY;
-    if (e.detail === 0 || (x === 0 && y === 0)) {
-      // keyboard activation: land on the control that was pressed
-      const el = e.target instanceof Element ? e.target.closest("button, a, label, input, select, .drop") || e.target : null;
-      if (!el || !el.getBoundingClientRect) return;
-      const r = el.getBoundingClientRect();
-      x = r.left + r.width / 2; y = r.top + r.height / 2;
+  function impact(x, y, { flecks = 6, ringScale = 1.6 } = {}) {
+    const ring = add("tring");
+    done(ring.animate([
+      { transform: `translate(${x}px, ${y}px) scale(0.3)`, opacity: 0.95 },
+      { transform: `translate(${x}px, ${y}px) scale(${ringScale})`, opacity: 0 }
+    ], { duration: 520, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }), ring);
+    for (let k = 0; k < flecks; k++) {
+      const f = add("tfleck");
+      const a = (k / flecks) * Math.PI * 2 + 0.3;
+      const d = 18 + (k % 3) * 7;
+      done(f.animate([
+        { transform: `translate(${x}px, ${y}px) scale(1)`, opacity: 0.9 },
+        { transform: `translate(${x + Math.cos(a) * d}px, ${y + Math.sin(a) * d}px) scale(0.3)`, opacity: 0 }
+      ], { duration: 460, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }), f);
     }
-    throwTo(x, y);
-  }, { passive: true });
+  }
+
+  // 1. each completed entry is one delivery
+  function deliver(li) {
+    const ring = li.querySelector(".n");
+    const key = li.dataset.row;
+    let target = ring, [ex, ey, r] = centre(ring);
+    if (!visible(r)) {
+      const field = document.getElementById(key);
+      const host = field && (field.closest(".drop") || field);
+      if (!host) return;
+      const fr = host.getBoundingClientRect();
+      if (!visible(fr)) return;
+      target = null;
+      ex = host.classList.contains("drop") ? fr.left + fr.width / 2 : fr.left + 22;
+      ey = host.classList.contains("drop") ? fr.top + 24 : fr.top + fr.height / 2;
+    }
+    li.dataset.arriving = "1";
+    const [sx, sy] = from();
+    fly(sx, sy, ex, ey).then(() => {
+      delete li.dataset.arriving;
+      li.classList.remove("landed"); void li.offsetWidth; li.classList.add("landed");
+      impact(ex, ey, { flecks: target ? 6 : 4 });
+    });
+  }
+  const watched = [...document.querySelectorAll(".sheet li[data-row]")];
+  const was = new Map(watched.map((li) => [li, li.classList.contains("filled")]));
+  const mo = new MutationObserver(() => {
+    for (const li of watched) {
+      const now = li.classList.contains("filled");
+      if (now && !was.get(li) && !reduce.matches) deliver(li);
+      if (!now) delete li.dataset.arriving;
+      was.set(li, now);
+    }
+  });
+  watched.forEach((li) => mo.observe(li, { attributes: true, attributeFilter: ["class"] }));
+
+  // 2. over complete: six required entries in
+  const doneN = document.getElementById("done-n");
+  const btn = document.getElementById("submit");
+  let overDone = false;
+  if (doneN && btn) new MutationObserver(() => {
+    const full = doneN.textContent.trim() === "6";
+    if (full && !overDone && !reduce.matches) { btn.classList.remove("ready"); void btn.offsetWidth; btn.classList.add("ready"); }
+    overDone = full;
+  }).observe(doneN, { childList: true, characterData: true, subtree: true });
+
+  // 3. valid submit: bowl the far stumps, bails fly
+  function bowl() {
+    if (reduce.matches || !btn) return;
+    const stumps = document.querySelector(".pitch-end.bottom svg");
+    if (!stumps) return;
+    const r0 = stumps.getBoundingClientRect();
+    const need = r0.bottom + 36 - innerHeight;
+    if (need > 0 && need < 360) {
+      // bring the far stumps just into view, then bowl
+      window.scrollBy({ top: need, behavior: "smooth" });
+      setTimeout(() => bowlNow(stumps), 480);
+      return;
+    }
+    bowlNow(stumps);
+  }
+  function bowlNow(stumps) {
+    const [ex, ey, r] = centre(stumps);
+    if (!(r.bottom > 0 && r.top < innerHeight)) return;
+    const [sx, sy] = centre(btn);
+    fly(sx, sy - 10, ex, ey, { apexScale: 0.18, minApex: 26 }).then(() => {
+      impact(ex, ey, { flecks: 8, ringScale: 2.2 });
+      const set = stumps.querySelector(".stumpset");
+      if (set) set.animate([{ transform: "rotate(0)" }, { transform: "rotate(-7deg)" }, { transform: "rotate(5deg)" }, { transform: "rotate(-2deg)" }, { transform: "rotate(0)" }], { duration: 520, easing: "ease-out" });
+      [-1, 1].forEach((side) => {
+        const b = add("tbail");
+        const dx = side * (40 + Math.random() * 30), dy = -(70 + Math.random() * 40);
+        done(b.animate([
+          { transform: `translate(${ex + side * 7}px, ${ey}px) rotate(0deg)`, opacity: 1 },
+          { transform: `translate(${ex + dx * 0.6}px, ${ey + dy}px) rotate(${side * 220}deg)`, opacity: 1, offset: 0.5 },
+          { transform: `translate(${ex + dx}px, ${ey + dy * 0.2}px) rotate(${side * 420}deg)`, opacity: 0 }
+        ], { duration: 900, easing: "cubic-bezier(0.2, 0.7, 0.4, 1)", fill: "forwards" }), b);
+      });
+    });
+  }
+  const notice = document.getElementById("notice");
+  const doneView = document.getElementById("done-view");
+  let lastBowl = 0;
+  const outcome = () => {
+    if (Date.now() - lastBowl < 1500) return;
+    const ok = (notice && !notice.hidden && !notice.classList.contains("bad")) || (doneView && !doneView.hidden);
+    if (ok) { lastBowl = Date.now(); requestAnimationFrame(() => requestAnimationFrame(bowl)); }
+  };
+  if (notice) new MutationObserver(outcome).observe(notice, { attributes: true, attributeFilter: ["hidden", "class"], childList: true });
+  if (doneView) new MutationObserver(outcome).observe(doneView, { attributes: true, attributeFilter: ["hidden"] });
 })();
 </script>
 
