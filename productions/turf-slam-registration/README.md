@@ -159,4 +159,4 @@ Three alternative looks for the same page, built from Ishan's "15 editing styles
 | `site/design-kurzgesagt.html` | Kurzgesagt: flat-vector floodlit stadium over the real photo | https://claude.ai/artifact/Vj4xVey6a43kbv6NZk7u7F |
 | `site/design-johnnyharris.html` | Johnny Harris: the ground as a marked-up map, seven-stop route, dossier form | https://claude.ai/artifact/2sXZPHAbSA1mGXfwTorYey |
 
-To make one of them the live page, copy it over `site/page.html` and run `node scripts/build-site.mjs`.
+To make one of them the live page: copy it over `site/page.html`, self-host that edition's own Google Fonts in `site/fonts/` (the build swaps the Google Fonts link for `fonts/fonts.css`, which today holds only Barlow, Barlow Condensed and Big Shoulders Display), then run `node scripts/build-site.mjs` and rerun the checks.
