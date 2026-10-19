@@ -7,7 +7,11 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../site/", import.meta.url));
 const page = readFileSync(root + "page.html", "utf8");
 const cut = page.indexOf("<svg");
-const head = page.slice(0, cut).trim();
+// The deployed site self-hosts its fonts (site/fonts/), so a slow Google Fonts fetch never swaps in a wider fallback.
+const head = page.slice(0, cut).trim()
+  .replace(/<link rel="preconnect"[^>]*>\n?/g, "")
+  .replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/, '<link rel="preload" href="fonts/big-shoulders-display-latin-8a3351.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="fonts/fonts.css">');
+if (head.includes("fonts.googleapis.com")) throw new Error("Google Fonts link not replaced");
 let body = page.slice(cut).trim();
 
 // The live site's CSP is script-src 'self', so the inline script moves to site/app.js.

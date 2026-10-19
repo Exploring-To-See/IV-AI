@@ -90,17 +90,50 @@
     out.textContent = msg || "";
     input.setAttribute("aria-invalid", msg ? "true" : "false");
     if (k === "photo" || k === "payment") $("#" + k + "-drop").classList.toggle("invalid", !!msg);
+    if (typeof updateOver === "function" && sheetReady) updateOver();
   }
+  let sheetReady = false;
   function check(k) { const m = rules[k](); setError(k, m); return m; }
 
   // ---------- completion indicator ----------
   const REQUIRED = ["name", "age", "role", "last", "photo", "payment"];
   const balls = [...document.querySelectorAll(".balls i")];
+  const SHEET = ["name", "age", "role", "crichero", "last", "photo", "payment"];
+  const blank = {};
+  document.querySelectorAll(".sheet li").forEach((li) => { blank[li.dataset.row] = $(".v", li).textContent; });
+  function sheetValue(k) {
+    if (k === "name" || k === "last") return tidy(els[k].value);
+    if (k === "age") return els.age.value.trim() ? "Age " + els.age.value.trim() : "";
+    if (k === "role") return els.role.value;
+    if (k === "crichero") { const r = normCric(els.crichero.value); return r.value ? r.value.replace(/^https:\/\/(www\.)?/, "") : ""; }
+    if (k === "photo" || k === "payment") return files[k] ? files[k].file.name || "Added" : "";
+    return "";
+  }
   function updateOver() {
     const n = REQUIRED.filter((k) => !rules[k]()).length;
     $("#done-n").textContent = n;
     balls.forEach((b, i) => b.classList.toggle("on", i < n));
+    let inCount = 0;
+    for (const k of SHEET) {
+      const li = document.querySelector(`.sheet li[data-row="${k}"]`);
+      const ok = !rules[k]() && (k !== "crichero" || !!els.crichero.value.trim());
+      const val = ok ? sheetValue(k) : "";
+      const bad = !!$("#" + k + "-error").textContent;
+      if (ok) inCount++;
+      if (ok && !li.classList.contains("filled")) { li.classList.remove("pop"); void li.offsetWidth; li.classList.add("pop"); }
+      li.classList.toggle("filled", ok);
+      li.classList.toggle("bad", bad);
+      $(".v", li).textContent = val || blank[k];
+      $(".tag", li).textContent = bad ? "Check" : ok ? "In" : k === "crichero" ? "Optional" : "Required";
+      const f = inputFor(k).closest(".field"); if (f) f.classList.toggle("ok", ok);
+    }
+    $("#sheet-chip").textContent = `${inCount} of 7 in`;
   }
+  document.querySelectorAll(".sheet [data-go]").forEach((b) => b.addEventListener("click", () => {
+    const el = inputFor(b.dataset.go);
+    el.closest(".field").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    el.focus({ preventScroll: true });
+  }));
 
   // ---------- field events ----------
   for (const k of ["name", "age", "crichero", "last"]) {
@@ -138,7 +171,7 @@
         img.src = url;
         img.alt = key === "photo" ? "Preview of your photo" : "Preview of your payment screenshot";
         $(".fname", filled).textContent = f.file.name || (key + ".jpg");
-        $(".fsize", filled).textContent = fmtSize(f.file.size) + " · " + f.type.replace("image/", "").toUpperCase();
+        $(".fsize", filled).textContent = f.type.replace("image/", "").toUpperCase() + ", " + fmtSize(f.file.size);
       } else { img.removeAttribute("src"); }
       updateOver();
     }
@@ -354,5 +387,6 @@
   if (!LIVE) printBtn.closest(".done-actions").hidden = true;
   printBtn.addEventListener("click", () => window.print());
 
+  sheetReady = true;
   updateOver();
 })();

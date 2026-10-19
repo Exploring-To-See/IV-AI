@@ -9,9 +9,8 @@
 <title>Turf Slam Registration</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Player registration for The Turf Slam cricket tournament.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<link rel="preload" href="fonts/big-shoulders-display-latin-8a3351.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: night turf photo fixed behind everything; masthead = logo (1/4) + giant heading (3/4);
    below it a short intro column beside an ivory scorecard-style form. Single committed dark world. */
@@ -121,8 +120,8 @@ h1 {
 .crease svg.line .tick { stroke: var(--turf); stroke-width: 2; }
 .tagline {
   flex: 0 0 auto;
-  font: 600 clamp(1rem, 1.25vw, 1.2rem)/1.2 var(--f-cond);
-  letter-spacing: 0.06em; text-transform: uppercase; color: var(--turf);
+  font: 600 clamp(1.05rem, 1.35vw, 1.3rem)/1.2 var(--f-cond);
+  letter-spacing: 0.02em; color: var(--turf);
 }
 @media (prefers-reduced-motion: no-preference) {
   h1 { animation: rise 900ms var(--ease-out) both; }
@@ -146,15 +145,45 @@ h1 {
   text-transform: uppercase; color: var(--ivory); text-wrap: balance;
 }
 .intro p { margin: 0; color: var(--chalk); max-width: 40ch; font-size: 1.06rem; }
-.kit { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 0; max-width: 42ch; }
-.kit li {
-  display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; align-items: start;
-  padding: 14px 0; border-top: 1px solid rgba(233,228,214,0.18); color: var(--chalk);
+
+/* Team sheet: style S3 (numbered list that fills in as it is read) + S9 chip */
+.sheet { margin-top: 30px; max-width: 460px; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--ivory); }
+.sheet-head h3 { margin: 0; font: 900 2rem/0.9 var(--f-display); text-transform: uppercase; color: var(--ivory); }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  font: 600 0.85rem/1 var(--f-body); color: var(--ink); background: var(--turf);
+  border-radius: 999px; padding: 7px 12px 7px 10px;
 }
-.kit li:last-child { border-bottom: 1px solid rgba(233,228,214,0.18); }
-.kit svg { width: 24px; height: 24px; color: var(--turf); margin-top: 1px; }
-.kit strong { display: block; color: var(--ivory); font-weight: 600; }
-.kit span { color: var(--chalk-soft); font-size: 0.95rem; }
+.chip svg { width: 15px; height: 17px; }
+.sheet ol { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.sheet li { border-bottom: 1px solid rgba(233,228,214,0.16); }
+.sheet button {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 52px;
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 4px;
+  border-radius: 8px;
+}
+.sheet button:hover .slot { color: var(--ivory); }
+.sheet button:focus-visible { outline: 3px solid var(--turf); outline-offset: 2px; }
+.sheet .n {
+  font: 800 2rem/1 var(--f-display); font-variant-numeric: tabular-nums; color: rgba(233,228,214,0.32);
+  transition: color 260ms var(--ease-out), transform 360ms var(--ease-out);
+}
+.sheet .slot { min-width: 0; display: grid; gap: 1px; color: var(--chalk-soft); }
+.sheet .k { font: 600 0.84rem/1.2 var(--f-body); color: var(--chalk-soft); }
+.sheet .v { font: 600 1.06rem/1.25 var(--f-body); color: rgba(233,228,214,0.45); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet .tag { font: 500 0.8rem/1 var(--f-body); color: var(--chalk-soft); }
+.sheet .ks { display: none; }
+.sheet li.filled .n { color: var(--turf); }
+.sheet li.filled .v { color: var(--ivory); }
+.sheet li.filled .tag { color: var(--ink); background: var(--turf); border-radius: 999px; padding: 5px 10px; font-weight: 700; }
+.sheet li.bad .n { color: #ff8a7a; }
+.sheet li.bad .tag { color: #ff8a7a; }
+@media (prefers-reduced-motion: no-preference) {
+  .sheet li.pop .n { animation: pop 420ms var(--ease-out); }
+  @keyframes pop { 0% { transform: translateY(6px); } 100% { transform: none; } }
+}
+.sheet-note { margin: 18px 0 0; color: var(--chalk-soft); font-size: 0.92rem; }
 
 /* ---------- Form card ---------- */
 .card {
@@ -175,7 +204,7 @@ h1 {
 .card-head h2 { margin: 0; font: 800 1.9rem/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.01em; }
 .card-head p { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.95rem; }
 .over { display: grid; justify-items: end; gap: 6px; }
-.over-label { font: 600 0.8rem/1 var(--f-cond); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.over-label { font: 600 0.88rem/1 var(--f-body); color: var(--ink-soft); }
 .over-row { display: flex; align-items: center; gap: 10px; }
 .balls { display: flex; gap: 5px; }
 .balls i {
@@ -227,7 +256,13 @@ legend {
 .row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; }
 .uploads { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; clear: both; }
 .field { display: grid; gap: 7px; min-width: 0; align-content: start; }
-.label { font: 600 1rem/1.25 var(--f-body); color: var(--ink); }
+.label { font: 600 1rem/1.25 var(--f-body); color: var(--ink); display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; }
+.fn {
+  align-self: center; display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-right: 4px; border-radius: 6px;
+  font: 700 0.95rem/1 var(--f-cond); font-variant-numeric: tabular-nums; background: var(--ivory-2); color: var(--ink);
+  border: 1px solid var(--rule-strong); transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+.field.ok .fn { background: var(--ink); color: var(--turf); border-color: var(--ink); }
 .req { color: var(--gold-deep); font-weight: 700; margin-left: 2px; }
 .opt { color: var(--ink-soft); font-weight: 500; font-size: 0.9rem; }
 .hint { margin: -2px 0 0; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.4; }
@@ -269,7 +304,8 @@ legend {
 .drop-empty { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 22px 16px; pointer-events: none; }
 .drop-empty svg { width: 34px; height: 34px; color: var(--turf-deep); }
 .drop-empty b { font-weight: 600; font-size: 1rem; }
-.drop-empty small { color: var(--ink-soft); font-size: 0.85rem; }
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; }
+.pill-s { font: 600 0.82rem/1 var(--f-body); color: var(--ink); background: var(--ivory-2); border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 10px; }
 .drop-empty .dt { display: none; }
 @media (hover: hover) and (pointer: fine) { .drop-empty .dt { display: inline; } }
 .drop-filled { display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 14px; padding: 14px; align-items: center; }
@@ -334,7 +370,7 @@ legend {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
   background: var(--ink); color: var(--ivory); border-radius: 12px; padding: 16px 20px;
 }
-.ref small { display: block; font: 600 0.8rem/1 var(--f-cond); letter-spacing: 0.1em; text-transform: uppercase; color: var(--chalk-soft); margin-bottom: 6px; }
+.ref small { display: block; font: 600 0.9rem/1 var(--f-body); color: var(--chalk-soft); margin-bottom: 8px; }
 .ref output { font: 700 clamp(2rem, 5vw, 2.8rem)/1 var(--f-cond); letter-spacing: 0.08em; color: var(--turf); font-variant-numeric: tabular-nums; }
 .ref .mini { color: var(--ivory); border-color: rgba(246,241,228,0.45); }
 .ref .mini:hover { background: rgba(246,241,228,0.1); border-color: var(--ivory); }
@@ -350,7 +386,7 @@ legend {
 .foot {
   margin-top: clamp(40px, 6vw, 80px); padding-top: 18px; border-top: 1px solid rgba(233,228,214,0.18);
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
-  color: var(--chalk-soft); font: 500 0.9rem/1.4 var(--f-cond); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--chalk-soft); font: 500 0.95rem/1.4 var(--f-cond); letter-spacing: 0.02em;
 }
 .foot svg { width: 14px; height: 16px; color: var(--turf); vertical-align: -2px; margin-right: 8px; }
 .sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -359,16 +395,25 @@ legend {
 @media (max-width: 1080px) {
   .main { grid-template-columns: minmax(0, 1fr); }
   .intro { position: static; }
-  .intro .kit { display: none; }
+  .sheet { max-width: none; margin-top: 18px; }
+  .sheet-head, .sheet-note { display: none; }
+  .sheet ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .sheet li { border: 1px solid rgba(233,228,214,0.22); border-radius: 10px; background: rgba(8,17,42,0.55); }
+  .sheet li.filled { border-color: var(--turf); }
+  .sheet button { grid-template-columns: minmax(0,1fr); justify-items: center; text-align: center; gap: 2px; padding: 8px 4px; min-height: 64px; }
+  .sheet .v, .sheet .tag, .sheet .kf { display: none; }
+  .sheet .ks { display: inline; }
+  .sheet .n { font-size: 1.6rem; }
+  .sheet .k { font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 }
 @media (max-width: 760px) {
   .masthead { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .brand img { max-width: min(230px, 62vw); }
-  h1 { font-size: clamp(2.9rem, 14.5vw, 4.4rem); }
+  h1 { font-size: clamp(2.6rem, 12.8vw, 4.4rem); }
   .tagline { font-size: 0.95rem; }
   .main { margin-top: 22px; gap: 18px; }
   .intro h2 { font-size: 1.5rem; margin-bottom: 0; }
-  .intro p { display: none; }
+  .intro p, .sheet { display: none; }
   .row-2, .uploads { grid-template-columns: minmax(0, 1fr); }
   .over { justify-items: start; }
   .card-head { align-items: flex-start; }
@@ -410,7 +455,7 @@ legend {
           <path d="M0 7H600"/>
           <path class="tick" d="M2 0V14"/>
         </svg>
-        <span class="tagline">Your next innings starts here.</span>
+        <span class="tagline">Your next innings starts here</span>
       </div>
     </div>
   </header>
@@ -418,12 +463,23 @@ legend {
   <main class="main">
     <aside class="intro" aria-labelledby="intro-h">
       <h2 id="intro-h">Bring your game. We’ll set the stage.</h2>
-      <p>Seven quick details and two images. Have them ready and you’ll be done in a couple of minutes.</p>
-      <ul class="kit">
-        <li><svg aria-hidden="true"><use href="#i-person"/></svg><div><strong>A clear photo of yourself</strong><span>JPG, PNG or WebP, up to 8 MB.</span></div></li>
-        <li><svg aria-hidden="true"><use href="#i-receipt"/></svg><div><strong>Your payment screenshot</strong><span>The confirmation screen from your payment app. The organisers review it by hand.</span></div></li>
-        <li><svg aria-hidden="true"><use href="#i-link"/></svg><div><strong>Your CricHeroes link</strong><span>Optional. Your profile or a share link.</span></div></li>
-      </ul>
+      <p>Seven entries and two images. Your team sheet fills in as you go.</p>
+      <nav class="sheet" aria-label="Your team sheet">
+        <div class="sheet-head">
+          <h3>Team sheet</h3>
+          <span class="chip"><svg aria-hidden="true" viewBox="0 0 22 26"><use href="#i-stumps"/></svg><span id="sheet-chip">0 of 7 in</span></span>
+        </div>
+        <ol>
+          <li data-row="name"><button type="button" data-go="name"><span class="n" aria-hidden="true">1</span><span class="slot"><span class="k"><span class="kf">Name</span><span class="ks">Name</span></span><span class="v">Your full name</span></span><span class="tag">Required</span></button></li>
+          <li data-row="age"><button type="button" data-go="age"><span class="n" aria-hidden="true">2</span><span class="slot"><span class="k"><span class="kf">Age</span><span class="ks">Age</span></span><span class="v">Whole number</span></span><span class="tag">Required</span></button></li>
+          <li data-row="role"><button type="button" data-go="role"><span class="n" aria-hidden="true">3</span><span class="slot"><span class="k"><span class="kf">Role</span><span class="ks">Role</span></span><span class="v">Your playing role</span></span><span class="tag">Required</span></button></li>
+          <li data-row="crichero"><button type="button" data-go="crichero"><span class="n" aria-hidden="true">4</span><span class="slot"><span class="k"><span class="kf">CricHero link</span><span class="ks">CricHeroes</span></span><span class="v">Optional</span></span><span class="tag">Optional</span></button></li>
+          <li data-row="last"><button type="button" data-go="last"><span class="n" aria-hidden="true">5</span><span class="slot"><span class="k"><span class="kf">Last tournament</span><span class="ks">Last played</span></span><span class="v">Or ‘First tournament’</span></span><span class="tag">Required</span></button></li>
+          <li data-row="photo"><button type="button" data-go="photo"><span class="n" aria-hidden="true">6</span><span class="slot"><span class="k"><span class="kf">Your photo</span><span class="ks">Photo</span></span><span class="v">Clear photo of yourself</span></span><span class="tag">Required</span></button></li>
+          <li data-row="payment"><button type="button" data-go="payment"><span class="n" aria-hidden="true">7</span><span class="slot"><span class="k"><span class="kf">Payment screenshot</span><span class="ks">Payment</span></span><span class="v">Confirmation screen</span></span><span class="tag">Required</span></button></li>
+        </ol>
+        <p class="sheet-note">Images: JPG, PNG or WebP, up to 8 MB each. The organisers review payment screenshots by hand.</p>
+      </nav>
     </aside>
 
     <section class="card" aria-labelledby="card-h" id="card">
@@ -457,18 +513,18 @@ legend {
             <legend><span class="num" aria-hidden="true">01</span>Player details</legend>
             <div class="fields">
               <div class="field">
-                <label class="label" for="name">Name <span class="req" aria-hidden="true">*</span></label>
+                <label class="label" for="name"><span class="fn" aria-hidden="true">1</span>Name <span class="req" aria-hidden="true">*</span></label>
                 <input class="input" id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Your full name" required aria-describedby="name-error">
                 <p class="error" id="name-error"></p>
               </div>
               <div class="row-2">
                 <div class="field">
-                  <label class="label" for="age">Age <span class="req" aria-hidden="true">*</span></label>
+                  <label class="label" for="age"><span class="fn" aria-hidden="true">2</span>Age <span class="req" aria-hidden="true">*</span></label>
                   <input class="input" id="age" name="age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="e.g. 24" required aria-describedby="age-error">
                   <p class="error" id="age-error"></p>
                 </div>
                 <div class="field">
-                  <label class="label" for="role">Role <span class="req" aria-hidden="true">*</span></label>
+                  <label class="label" for="role"><span class="fn" aria-hidden="true">3</span>Role <span class="req" aria-hidden="true">*</span></label>
                   <select class="select placeholder" id="role" name="role" required aria-describedby="role-error">
                     <option value="" selected disabled>Select your playing role</option>
                     <option>Batsman</option>
@@ -480,13 +536,13 @@ legend {
                 </div>
               </div>
               <div class="field">
-                <label class="label" for="crichero">CricHero link <span class="opt">(optional)</span></label>
+                <label class="label" for="crichero"><span class="fn" aria-hidden="true">4</span>CricHero link <span class="opt">(optional)</span></label>
                 <p class="hint" id="crichero-hint">Paste your CricHeroes player-profile link or a share link from the app.</p>
                 <input class="input" id="crichero" name="crichero_url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://cricheroes.com/player-profile/…" aria-describedby="crichero-hint crichero-error">
                 <p class="error" id="crichero-error"></p>
               </div>
               <div class="field">
-                <label class="label" for="last">Last Tournament Played <span class="req" aria-hidden="true">*</span></label>
+                <label class="label" for="last"><span class="fn" aria-hidden="true">5</span>Last Tournament Played <span class="req" aria-hidden="true">*</span></label>
                 <p class="hint" id="last-hint">New to tournaments? Enter ‘First tournament’.</p>
                 <input class="input" id="last" name="last_tournament" type="text" autocomplete="off" maxlength="120" placeholder="Tournament name" required aria-describedby="last-hint last-error">
                 <p class="error" id="last-error"></p>
@@ -498,14 +554,14 @@ legend {
             <legend><span class="num" aria-hidden="true">02</span>Your uploads</legend>
             <div class="uploads">
               <div class="field" data-upload="photo">
-                <label class="label" for="photo">Image <span class="req" aria-hidden="true">*</span></label>
+                <label class="label" for="photo"><span class="fn" aria-hidden="true">6</span>Image <span class="req" aria-hidden="true">*</span></label>
                 <p class="hint" id="photo-hint">Upload a clear photo of yourself.</p>
                 <div class="drop" id="photo-drop">
                   <input class="file-input" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="photo-hint photo-meta photo-error">
                   <div class="drop-empty">
                     <svg aria-hidden="true"><use href="#i-upload"/></svg>
                     <b>Choose a photo<span class="dt"> or drag it here</span></b>
-                    <small id="photo-meta">JPG, PNG or WebP · up to 8 MB</small>
+                    <span class="pills" id="photo-meta"><span class="pill-s">JPG, PNG or WebP</span><span class="pill-s">Up to 8 MB</span></span>
                   </div>
                   <div class="drop-filled" hidden>
                     <img alt="" width="84" height="84">
@@ -521,14 +577,14 @@ legend {
                 <p class="error" id="photo-error"></p>
               </div>
               <div class="field" data-upload="payment">
-                <label class="label" for="payment">Payment Screenshot <span class="req" aria-hidden="true">*</span></label>
+                <label class="label" for="payment"><span class="fn" aria-hidden="true">7</span>Payment Screenshot <span class="req" aria-hidden="true">*</span></label>
                 <p class="hint" id="payment-hint">Upload your payment confirmation screenshot.</p>
                 <div class="drop" id="payment-drop">
                   <input class="file-input" id="payment" name="payment" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="payment-hint payment-meta payment-error">
                   <div class="drop-empty">
                     <svg aria-hidden="true"><use href="#i-receipt"/></svg>
                     <b>Choose a screenshot<span class="dt"> or drag it here</span></b>
-                    <small id="payment-meta">JPG, PNG or WebP · up to 8 MB</small>
+                    <span class="pills" id="payment-meta"><span class="pill-s">JPG, PNG or WebP</span><span class="pill-s">Up to 8 MB</span></span>
                   </div>
                   <div class="drop-filled" hidden>
                     <img alt="" width="84" height="84">
@@ -594,7 +650,7 @@ legend {
   </main>
 
   <footer class="foot">
-    <span><svg aria-hidden="true" viewBox="0 0 22 26"><use href="#i-stumps"/></svg>The Turf Slam · Player registration</span>
+    <span><svg aria-hidden="true" viewBox="0 0 22 26"><use href="#i-stumps"/></svg>The Turf Slam player registration</span>
     <span id="foot-mode"></span>
   </footer>
 </div>
