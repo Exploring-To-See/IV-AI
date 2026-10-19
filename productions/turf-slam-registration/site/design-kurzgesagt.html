@@ -1,0 +1,1132 @@
+<title>Turf Slam Kurzgesagt Edition</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Player registration for The Turf Slam cricket tournament.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Kurzgesagt edition: the real night-turf photo stays as the world behind everything; a hand-built flat-vector
+   version of the same ground (sky, skyline, tree line, floodlights, pitch) frames the top like an explainer scene.
+   The form is a moonlit card that sits over the scene's turf. Single committed dark world. */
+:root {
+  color-scheme: dark;
+  --night: #0b0e3a;
+  --night-2: #141a5c;
+  --indigo: #232877;
+  --violet: #7b5cf0;
+  --teal: #19b3a6;
+  --teal-deep: #0b6f68;
+  --turf: #34a352;
+  --lime: #b4e03c;
+  --gold: #f6b928;
+  --gold-hi: #ffc94d;
+  --gold-deep: #8a5d00;
+  --moon: #f5f3ff;
+  --moon-2: #e9e6fb;
+  --ink: #171a4a;
+  --ink-soft: #464b7c;
+  --chalk: #eceeff;
+  --chalk-soft: #bcc1ea;
+  --danger: #b42318;
+  --danger-bg: #fdecea;
+  --rule: rgba(23, 26, 74, 0.14);
+  --rule-strong: rgba(23, 26, 74, 0.38);
+
+  --f-display: "Fredoka", "Nunito", "Trebuchet MS", sans-serif;
+  --f-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 28px;
+  --field-h: 54px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: #3a3f9c var(--night); }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--chalk);
+  font: 400 1rem/1.55 var(--f-body);
+  overflow-x: hidden;
+  caret-color: var(--teal);
+}
+::selection { background: var(--gold); color: var(--ink); }
+img { max-width: 100%; }
+
+/* ---------- The world: photo behind, flat-vector scene on top ---------- */
+.bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(11,14,58,0.30) 0%, rgba(11,14,58,0.42) 45%, rgba(11,14,58,0.90) 100%),
+    linear-gradient(90deg, rgba(11,14,58,0.86) 0%, rgba(11,14,58,0.38) 46%, rgba(11,14,58,0.50) 100%),
+    url("assets/turf-night-2244.webp") center 62% / cover no-repeat,
+    var(--night);
+}
+@media (max-width: 760px) {
+  .bg {
+    background:
+      linear-gradient(180deg, rgba(11,14,58,0.55) 0%, rgba(11,14,58,0.40) 40%, rgba(11,14,58,0.78) 75%, rgba(11,14,58,0.95) 100%),
+      url("assets/turf-night-1122.webp") center 62% / cover no-repeat,
+      var(--night);
+  }
+}
+.hero {
+  position: relative; z-index: 1;
+  background:
+    radial-gradient(120% 70% at 50% 100%, rgba(123,92,240,0.30), rgba(123,92,240,0) 60%),
+    linear-gradient(180deg, rgba(11,14,58,0.94) 0%, rgba(17,21,80,0.80) 55%, rgba(17,21,80,0.25) 100%);
+}
+.sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sky-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.sky-svg .stars, .sky-svg .sparks { fill: #fff; }
+.sky-svg .sparks { fill: #ffe7a3; }
+.band {
+  position: relative; height: clamp(140px, 21vw, 310px); margin-top: clamp(-8px, -1vw, 0px);
+  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+}
+.band-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.band-svg .beams { mix-blend-mode: screen; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tw { animation: twinkle 3.4s ease-in-out infinite alternate; }
+  .tw.t2 { animation-duration: 4.6s; animation-delay: -1.2s; }
+  .tw.t3 { animation-duration: 2.8s; animation-delay: -2.1s; }
+  .tw.t4 { animation-duration: 5.4s; animation-delay: -0.6s; }
+  @keyframes twinkle { from { opacity: 1; } to { opacity: 0.18; } }
+  .cloud-in { animation: drift 38s ease-in-out infinite alternate; }
+  .c2 .cloud-in { animation-duration: 52s; animation-delay: -18s; }
+  .c3 .cloud-in { animation-duration: 44s; animation-delay: -30s; }
+  @keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(80px); } }
+  .beam { animation: shimmer 5.5s ease-in-out infinite alternate; }
+  .beam:nth-child(2n) { animation-delay: -2.4s; animation-duration: 6.8s; }
+  @keyframes shimmer { from { opacity: 1; } to { opacity: 0.62; } }
+  .glow { animation: shimmer 4.2s ease-in-out infinite alternate; }
+  .blink { animation: blink 2.6s steps(1, end) infinite; }
+  @keyframes blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.15; } }
+  .flick { animation: twinkle 7s ease-in-out infinite alternate; }
+}
+
+/* ---------- Page frame ---------- */
+.page {
+  position: relative; z-index: 1;
+  max-width: 1360px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page-top { padding-top: clamp(20px, 3.6vw, 48px); position: relative; }
+.page-main { padding-bottom: 24px; }
+@media (min-width: 900px) {
+  .page {
+    padding-left: max(48px, env(safe-area-inset-left, 0px));
+    padding-right: max(48px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* ---------- Masthead ---------- */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(24px, 3.5vw, 56px);
+}
+.brand { display: block; border-radius: 12px; }
+.brand:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; }
+.brand img {
+  display: block; width: 100%; max-width: 340px; height: auto;
+  filter: drop-shadow(0 14px 22px rgba(5,6,30,0.55));
+}
+.headline { min-width: 0; }
+h1 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 7.2vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.012em;
+  color: #fff;
+  text-wrap: balance;
+  text-shadow: 0 6px 30px rgba(11,14,58,0.6);
+}
+.crease {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: clamp(14px, 1.6vw, 22px);
+  max-width: 100%;
+}
+.crease svg.line { flex: 1 1 auto; height: 22px; min-width: 0; overflow: visible; }
+.crease svg.line path { stroke: var(--chalk-soft); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-dasharray: 0.5 9; opacity: 0.8; }
+.crease svg.line circle { fill: var(--lime); }
+.crease svg.line .seam { fill: none; stroke: #3b4a0a; stroke-width: 1.4; stroke-dasharray: none; opacity: 1; }
+.tagline {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px;
+  font: 600 clamp(1.05rem, 1.35vw, 1.3rem)/1.2 var(--f-display);
+  color: var(--gold-hi);
+}
+.tagline svg { width: 18px; height: 18px; color: var(--gold-hi); }
+@media (prefers-reduced-motion: no-preference) {
+  h1 { animation: rise 1000ms var(--ease-out) both; }
+  .crease svg.line { transform-origin: left center; animation: draw 1300ms 150ms var(--ease-out) both; }
+  @keyframes rise { from { transform: translateY(16px); } to { transform: none; } }
+  @keyframes draw { from { transform: scaleX(0.04); } to { transform: none; } }
+}
+
+/* ---------- Main ---------- */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: start;
+  margin-top: clamp(8px, 1.4vw, 20px);
+}
+.intro { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 28px); min-width: 0; }
+.intro h2 {
+  margin: 0 0 14px;
+  font: 700 clamp(1.9rem, 2.7vw, 2.55rem)/1.05 var(--f-display);
+  text-shadow: 0 2px 18px rgba(11,14,58,0.85);
+  color: #fff; text-wrap: balance;
+}
+.intro p { margin: 0; color: var(--chalk); max-width: 40ch; font-size: 1.08rem; }
+
+/* Team sheet as a constellation: each entry is a star that lights up gold once it is in. */
+.sheet { margin-top: 30px; max-width: 460px; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; }
+.sheet-head h3 { margin: 0; font: 700 1.7rem/1 var(--f-display); color: #fff; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  font: 700 0.88rem/1 var(--f-body); color: var(--ink); background: var(--lime);
+  border-radius: 999px; padding: 7px 12px 7px 10px;
+  box-shadow: inset 0 -3px 0 rgba(23,26,74,0.16);
+}
+.chip svg { width: 15px; height: 17px; }
+.sheet ol { list-style: none; margin: 0; padding: 0; position: relative; }
+.sheet ol::before {
+  content: ""; position: absolute; left: 21px; top: 30px; bottom: 30px; width: 0;
+  border-left: 2px dashed rgba(188,193,234,0.35);
+}
+.sheet li { position: relative; }
+.sheet button {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 54px;
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 6px 8px 6px 0;
+  border-radius: 14px;
+  transition: background-color 200ms var(--ease-out);
+}
+.sheet button:hover { background: rgba(236,238,255,0.06); }
+.sheet button:hover .v { color: var(--chalk); }
+.sheet button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.sheet .n {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  font: 600 1.05rem/1 var(--f-display); font-variant-numeric: tabular-nums;
+  color: var(--chalk-soft); background: #1a1f66; border: 2px solid rgba(188,193,234,0.38);
+  transition: background-color 300ms var(--ease-out), color 300ms var(--ease-out), border-color 300ms var(--ease-out), box-shadow 400ms var(--ease-out);
+}
+.sheet .slot { min-width: 0; display: grid; gap: 1px; color: var(--chalk-soft); }
+.sheet .k { font: 700 0.86rem/1.2 var(--f-body); color: var(--chalk-soft); }
+.sheet .v { font: 600 1.06rem/1.3 var(--f-body); color: rgba(236,238,255,0.62); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet .tag { font: 700 0.8rem/1 var(--f-body); color: var(--chalk-soft); }
+.sheet .ks { display: none; }
+.sheet li.filled .n { background: var(--gold); border-color: var(--gold-hi); color: var(--ink); box-shadow: 0 0 0 6px rgba(246,185,40,0.16), 0 4px 18px rgba(246,185,40,0.35); }
+.sheet li.filled .v { color: #fff; }
+.sheet li.filled .tag { color: var(--ink); background: var(--lime); border-radius: 999px; padding: 6px 10px; }
+.sheet li.bad .n { border-color: #ff9a8a; color: #ffb4a8; }
+.sheet li.bad .tag { color: #ffb4a8; }
+@media (prefers-reduced-motion: no-preference) {
+  .sheet li.pop .n { animation: pop 520ms var(--ease-out); }
+  @keyframes pop { 0% { transform: scale(0.82); } 100% { transform: none; } }
+}
+.sheet-note { margin: 18px 0 0; color: var(--chalk-soft); font-size: 0.94rem; max-width: 46ch; }
+
+/* ---------- Form card: moonlit flat panel ---------- */
+.card {
+  color-scheme: light;
+  position: relative;
+  background: var(--moon);
+  color: var(--ink);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 -8px 0 rgba(23,26,74,0.06),
+    0 36px 70px -28px rgba(3,4,26,0.85),
+    0 4px 10px rgba(3,4,26,0.25);
+  padding: clamp(22px, 3.2vw, 44px);
+  min-width: 0;
+}
+.card ::selection { background: var(--teal); color: #04201d; }
+@media (min-width: 1081px) {
+  .card { margin-top: calc(-1 * clamp(60px, 7vw, 110px)); }
+}
+.card-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 16px 24px; padding-bottom: 22px; border-bottom: 2px solid var(--rule);
+}
+.card-head h2 { margin: 0; font: 700 2rem/1 var(--f-display); color: var(--ink); }
+.card-head p { margin: 8px 0 0; color: var(--ink-soft); font-size: 0.96rem; }
+.over { display: grid; justify-items: end; gap: 7px; }
+.over-label { font: 700 0.88rem/1 var(--f-body); color: var(--ink-soft); }
+.over-row { display: flex; align-items: center; gap: 10px; }
+.balls { display: flex; gap: 6px; }
+.balls i {
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid var(--rule-strong); background: transparent;
+  transition: background-color 240ms var(--ease-out), border-color 240ms var(--ease-out), transform 300ms var(--ease-out);
+}
+.balls i.on {
+  border-color: #7fa619;
+  background:
+    linear-gradient(118deg, transparent 44%, #3b4a0a 44% 52%, transparent 52%),
+    var(--lime);
+  box-shadow: inset 0 -3px 0 rgba(23,26,74,0.18);
+}
+.over-count {
+  font: 600 1.3rem/1 var(--f-display); font-variant-numeric: tabular-nums;
+  background: var(--ink); color: var(--lime); padding: 6px 11px 5px; border-radius: 999px; min-width: 4.4ch; text-align: center;
+}
+
+.preview-note {
+  display: flex; gap: 12px; align-items: flex-start;
+  margin-top: 20px; padding: 12px 16px; border-radius: 16px;
+  background: var(--moon-2); color: var(--ink); font-size: 0.95rem; border: 1.5px dashed var(--rule-strong);
+}
+.preview-note svg { width: 20px; height: 20px; flex: 0 0 auto; margin-top: 2px; color: var(--gold-deep); }
+
+.summary {
+  margin-top: 20px; padding: 14px 18px; border-radius: 16px;
+  background: var(--danger-bg); color: var(--ink); border: 1.5px solid rgba(180,35,24,0.35);
+}
+.summary:focus { outline: 3px solid var(--danger); outline-offset: 2px; }
+.summary h3 { margin: 0 0 6px; font: 600 1.15rem/1.3 var(--f-display); color: var(--danger); }
+.summary ul { margin: 0; padding-left: 1.1em; }
+.summary a { color: var(--ink); text-underline-offset: 3px; }
+.notice {
+  margin-top: 20px; padding: 14px 18px; border-radius: 16px; background: #e3f6f3; color: var(--ink);
+  border: 1.5px solid rgba(11,111,104,0.35);
+}
+.notice strong { display: block; margin-bottom: 2px; font-family: var(--f-display); font-weight: 600; font-size: 1.08rem; }
+.notice.bad { background: var(--danger-bg); border-color: rgba(180,35,24,0.35); }
+
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.section { padding-top: 30px; }
+.section + .section { margin-top: 10px; }
+legend {
+  float: left; width: 100%;
+  display: flex; align-items: center; gap: 12px; padding: 0; margin-bottom: 20px;
+  font: 700 1.45rem/1 var(--f-display); color: var(--ink);
+}
+.badge { width: 42px; height: 42px; flex: 0 0 auto; }
+.fields { display: grid; gap: 22px; clear: both; }
+.row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; }
+.uploads { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; clear: both; }
+.field { display: grid; gap: 7px; min-width: 0; align-content: start; }
+.label { font: 700 1rem/1.25 var(--f-body); color: var(--ink); display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; }
+.fn {
+  align-self: center; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 4px; border-radius: 50%;
+  font: 600 0.9rem/1 var(--f-display); font-variant-numeric: tabular-nums; background: var(--moon-2); color: var(--ink);
+  border: 1.5px solid var(--rule-strong); transition: background-color 260ms var(--ease-out), color 260ms var(--ease-out), border-color 260ms var(--ease-out);
+}
+.field.ok .fn { background: var(--teal-deep); color: #fff; border-color: var(--teal-deep); }
+.req { color: var(--gold-deep); font-weight: 800; margin-left: 2px; }
+.opt { color: var(--ink-soft); font-weight: 600; font-size: 0.9rem; }
+.hint { margin: -2px 0 0; color: var(--ink-soft); font-size: 0.93rem; line-height: 1.4; }
+.input, .select {
+  width: 100%; height: var(--field-h);
+  font: 600 1.0625rem/1.2 var(--f-body); /* >=16px keeps iOS from zooming */
+  color: var(--ink); background: #fff;
+  border: 2px solid rgba(23,26,74,0.22); border-radius: 14px;
+  padding: 0 16px;
+  box-shadow: inset 0 3px 0 rgba(23,26,74,0.05);
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.input::placeholder { color: #666b93; opacity: 1; font-weight: 500; }
+.input:hover, .select:hover { border-color: rgba(23,26,74,0.5); }
+.input:focus-visible, .select:focus-visible, .check input:focus-visible + .box, .btn:focus-visible, .mini:focus-visible, .drop:focus-within {
+  outline: 3px solid var(--teal-deep); outline-offset: 2px;
+}
+.input:focus, .select:focus { border-color: var(--teal-deep); }
+.select {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 46px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5l5.5 5.5 5.5-5.5' fill='none' stroke='%23171a4a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 18px center;
+}
+.select.placeholder { color: #666b93; font-weight: 500; }
+[aria-invalid="true"] { border-color: var(--danger) !important; background-color: #fffafa; }
+.error { margin: 0; min-height: 0; color: var(--danger); font-size: 0.93rem; font-weight: 700; display: flex; gap: 6px; align-items: flex-start; }
+.error:empty { display: none; }
+
+/* uploads */
+.drop {
+  position: relative; border-radius: 20px; min-height: 164px;
+  border: 2px dashed rgba(23,26,74,0.3); background: #fff;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.drop:hover { border-color: var(--teal-deep); background: #fbfaff; }
+.drop.dragging { border-color: var(--teal-deep); border-style: solid; background: #e3f6f3; }
+.drop.invalid { border-color: var(--danger); }
+.drop .file-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.drop.filled .file-input { pointer-events: none; }
+.drop-empty { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 20px 16px; pointer-events: none; }
+.drop-empty svg { width: 64px; height: 64px; }
+.drop-empty b { font-weight: 700; font-size: 1rem; }
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; }
+.pill-s { font: 700 0.82rem/1 var(--f-body); color: var(--ink); background: var(--moon-2); border-radius: 999px; padding: 7px 11px; }
+.drop-empty .dt { display: none; }
+@media (hover: hover) and (pointer: fine) { .drop-empty .dt { display: inline; } }
+@media (prefers-reduced-motion: no-preference) {
+  .drop:hover .drop-empty svg { transform: translateY(-3px); }
+  .drop-empty svg { transition: transform 400ms var(--ease-out); }
+}
+.drop-filled { display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 14px; padding: 14px; align-items: center; }
+.drop-filled img {
+  width: 84px; height: 84px; object-fit: cover; border-radius: 14px; display: block; background: var(--moon-2);
+  border: 1px solid var(--rule);
+}
+.fmeta { min-width: 0; display: grid; gap: 2px; }
+.fname { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fsize { color: var(--ink-soft); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.factions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.mini {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  font: 700 0.95rem/1 var(--f-body); color: var(--ink); background: transparent; border: 2px solid var(--rule-strong);
+}
+.mini:hover { border-color: var(--ink); background: var(--moon-2); }
+.mini.ghost { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding: 0 8px; }
+.mini.ghost:hover { background: transparent; color: var(--danger); }
+
+/* consent + submit */
+.consent { margin-top: 28px; padding-top: 24px; border-top: 2px solid var(--rule); display: grid; gap: 8px; }
+.check { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; align-items: start; cursor: pointer; }
+.check input { position: absolute; opacity: 0; width: 28px; height: 28px; margin: 0; }
+.check .box {
+  width: 28px; height: 28px; border-radius: 9px; border: 2px solid var(--rule-strong); background: #fff;
+  display: grid; place-items: center; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.check .box svg { width: 16px; height: 16px; color: #fff; opacity: 0; transform: scale(0.6); transition: opacity 160ms, transform 220ms var(--ease-out); }
+.check input:checked + .box { background: var(--teal-deep); border-color: var(--teal-deep); }
+.check input:checked + .box svg { opacity: 1; transform: none; }
+.check input[aria-invalid="true"] + .box { border-color: var(--danger); }
+.check-text { font-size: 0.98rem; line-height: 1.5; color: var(--ink); }
+
+.actions { margin-top: 26px; display: grid; gap: 12px; }
+.btn {
+  position: relative; width: 100%; min-height: 62px; border: 0; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  background: var(--gold); color: var(--ink);
+  font: 700 1.4rem/1 var(--f-display);
+  box-shadow: inset 0 -5px 0 rgba(138,93,0,0.32), 0 14px 26px -14px rgba(138,93,0,0.75);
+  transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+  overflow: hidden;
+}
+.btn:hover { background: var(--gold-hi); }
+.btn:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 rgba(138,93,0,0.32), 0 8px 16px -12px rgba(138,93,0,0.75); }
+.btn svg.stumps { width: 22px; height: 26px; color: var(--ink); }
+.btn[aria-busy="true"] { cursor: progress; background: #f2cd74; }
+.btn[disabled] { cursor: not-allowed; }
+.btn .bar { position: absolute; left: 0; bottom: 0; height: 5px; width: 0; background: var(--ink); transition: width 220ms linear; }
+.spinner { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid rgba(23,26,74,0.25); border-top-color: var(--ink); animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+.fine { margin: 0; color: var(--ink-soft); font-size: 0.9rem; text-align: center; }
+
+/* confirmation */
+.done { display: grid; gap: 22px; }
+.done-top { display: flex; gap: 16px; align-items: center; }
+.done-top svg { width: 44px; height: 52px; color: var(--teal-deep); flex: 0 0 auto; }
+.done h2 { margin: 0; font: 700 clamp(2.1rem, 4vw, 3.1rem)/1 var(--f-display); }
+.done:focus { outline: none; }
+.ref {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+  background: var(--ink); color: #fff; border-radius: 20px; padding: 16px 22px;
+}
+.ref small { display: block; font: 700 0.9rem/1 var(--f-body); color: var(--chalk-soft); margin-bottom: 8px; }
+.ref output { font: 600 clamp(2rem, 5vw, 2.7rem)/1 var(--f-display); letter-spacing: 0.06em; color: var(--lime); font-variant-numeric: tabular-nums; }
+.ref .mini { color: #fff; border-color: rgba(255,255,255,0.45); }
+.ref .mini:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+.done p { margin: 0; max-width: 60ch; }
+.facts { margin: 0; display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 10px 20px; border-top: 2px solid var(--rule); padding-top: 18px; }
+.facts dt { color: var(--ink-soft); font-size: 0.93rem; }
+.facts dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.pill::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: inset 0 -2px 0 rgba(138,93,0,0.4); }
+.done-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* footer */
+.foot {
+  margin-top: clamp(40px, 6vw, 80px); padding-top: 18px; border-top: 2px dashed rgba(188,193,234,0.25);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--chalk-soft); font: 600 0.98rem/1.4 var(--f-display);
+}
+.foot svg { width: 14px; height: 16px; color: var(--lime); vertical-align: -2px; margin-right: 8px; }
+.sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .intro { position: static; }
+  .sheet { max-width: none; margin-top: 18px; }
+  .sheet-head, .sheet-note { display: none; }
+  .sheet ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .sheet ol::before { display: none; }
+  .sheet li { border: 2px solid rgba(188,193,234,0.25); border-radius: 16px; background: rgba(11,14,58,0.62); }
+  .sheet li.filled { border-color: var(--gold); }
+  .sheet button { grid-template-columns: minmax(0,1fr); justify-items: center; text-align: center; gap: 4px; padding: 8px 4px; min-height: 72px; }
+  .sheet .v, .sheet .tag, .sheet .kf { display: none; }
+  .sheet .ks { display: inline; }
+  .sheet .n { width: 34px; height: 34px; font-size: 0.95rem; }
+  .sheet li.filled .n { box-shadow: none; }
+  .sheet .k { font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+}
+@media (max-width: 760px) {
+  .masthead { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .brand { justify-self: start; }
+  .brand img { max-width: min(230px, 62vw); }
+  h1 { font-size: clamp(2.5rem, 12vw, 4.2rem); }
+  .tagline { font-size: 1rem; }
+  .main { margin-top: 4px; gap: 16px; }
+  .intro h2 { font-size: 1.5rem; margin-bottom: 0; }
+  .intro p, .sheet { display: none; }
+  .row-2, .uploads { grid-template-columns: minmax(0, 1fr); }
+  .over { justify-items: start; }
+  .card-head { align-items: flex-start; }
+  .card { border-radius: 24px; }
+  .card-head h2 { font-size: 1.75rem; }
+}
+@media print {
+  .bg, .sky, .band, .masthead .crease, .intro, .foot, .done-actions, .ref .mini { display: none !important; }
+  body, .page, .hero { background: #fff; color: #000; }
+  .main { display: block; margin: 0; }
+  .card { box-shadow: none; padding: 0; background: #fff; margin: 0; }
+  .brand img { max-width: 200px; filter: none; }
+  h1 { color: #000; text-shadow: none; font-size: 2.4rem; }
+  .ref { background: #fff; color: #000; border: 2px solid #000; }
+  .ref output { color: #000; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-stumps" viewBox="0 0 22 26"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6v19M11 6v19M18 6v19"/><path d="M3 3h7.5M11.5 3H19" stroke-width="2"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></g></symbol>
+  <symbol id="i-spark" viewBox="0 0 20 20"><path d="M10 1Q11.2 8.8 19 10Q11.2 11.2 10 19Q8.8 11.2 1 10Q8.8 8.8 10 1Z" fill="currentColor"/></symbol>
+  <!-- Flat badges: one shape language (circle plate, darker lower half, rounded white glyph) -->
+  <symbol id="b-player" viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="#19b3a6"/><path d="M0 21a21 21 0 0 0 42 0Z" fill="#0b6f68" opacity="0.55"/><circle cx="21" cy="16" r="6.5" fill="#fff"/><path d="M9.5 33c1.8-6 6.4-9 11.5-9s9.7 3 11.5 9a21 21 0 0 1-23 0Z" fill="#fff"/></symbol>
+  <symbol id="b-upload" viewBox="0 0 42 42"><circle cx="21" cy="21" r="21" fill="#f6b928"/><path d="M0 21a21 21 0 0 0 42 0Z" fill="#8a5d00" opacity="0.35"/><rect x="10" y="12" width="22" height="18" rx="4" fill="#fff"/><path d="M12 28l6-7 4 4 3-3 5 6Z" fill="#171a4a"/><circle cx="26" cy="17" r="2.4" fill="#f6b928"/></symbol>
+  <!-- Upload illustrations -->
+  <symbol id="il-photo" viewBox="0 0 64 64"><rect x="6" y="8" width="52" height="48" rx="12" fill="#232877"/><rect x="6" y="40" width="52" height="16" rx="0" fill="#1a1f66"/><path d="M6 44h52v0a12 12 0 0 1-12 12H18A12 12 0 0 1 6 44Z" fill="#34a352"/><circle cx="46" cy="20" r="5" fill="#f4efda"/><circle cx="16" cy="18" r="1.4" fill="#fff"/><circle cx="24" cy="13" r="1" fill="#fff"/><circle cx="32" cy="27" r="7" fill="#f6b928"/><path d="M20 50c1.5-7 6.3-11 12-11s10.5 4 12 11Z" fill="#f6b928"/><path d="M32 39c5.7 0 10.5 4 12 11h-12Z" fill="#d79a0f"/><path d="M32 20a7 7 0 0 1 0 14Z" fill="#d79a0f"/><rect x="6" y="8" width="52" height="48" rx="12" fill="none" stroke="#171a4a" stroke-width="0"/></symbol>
+  <symbol id="il-pay" viewBox="0 0 64 64"><rect x="16" y="4" width="32" height="56" rx="9" fill="#232877"/><path d="M32 4h7a9 9 0 0 1 9 9v38a9 9 0 0 1-9 9h-7Z" fill="#1a1f66"/><rect x="20" y="11" width="24" height="40" rx="4" fill="#f5f3ff"/><circle cx="32" cy="25" r="8" fill="#19b3a6"/><path d="M28.4 25.2l2.6 2.5 4.8-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="25" y="37" width="14" height="3" rx="1.5" fill="#bcc1ea"/><rect x="27" y="43" width="10" height="3" rx="1.5" fill="#bcc1ea"/><rect x="28" y="54" width="8" height="2.4" rx="1.2" fill="#464b7c"/><path d="M50 14l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z" fill="#f6b928"/></symbol>
+</svg>
+
+<div class="bg" aria-hidden="true"></div>
+
+<div class="hero">
+  <div class="sky" aria-hidden="true"><svg class="sky-svg" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><g class="stars"><circle cx="16.9" cy="31.7" r="2.2" opacity="0.7"/><circle class="tw t1" cx="671.4" cy="122.8" r="1.3" opacity="0.8"/><circle cx="746.5" cy="100.9" r="0.9" opacity="0.6"/><circle class="tw t1" cx="1408.2" cy="126.7" r="1.8" opacity="0.6"/><circle cx="789" cy="390.1" r="1.4" opacity="0.8"/><circle cx="979.3" cy="494.6" r="1.4" opacity="0.5"/><circle class="tw t4" cx="251.9" cy="182.8" r="0.7" opacity="0.6"/><circle cx="614.5" cy="240" r="2.2" opacity="0.6"/><circle class="tw t1" cx="513.1" cy="71.1" r="1.4" opacity="0.8"/><circle cx="485" cy="22.3" r="1.4" opacity="0.9"/><circle cx="943.6" cy="471" r="1.1" opacity="0.9"/><circle cx="1383.1" cy="429" r="1.5" opacity="0.7"/><circle cx="1178.7" cy="2.9" r="1" opacity="0.7"/><circle class="tw t3" cx="1087.8" cy="500.2" r="1.4" opacity="0.8"/><circle class="tw t4" cx="794.4" cy="159.9" r="0.7" opacity="0.9"/><circle cx="908.1" cy="7.4" r="1.2" opacity="0.9"/><circle cx="400.3" cy="505" r="1.3" opacity="0.9"/><circle class="tw t2" cx="200.3" cy="509" r="1.2" opacity="0.6"/><circle cx="1171.5" cy="441.1" r="1.2" opacity="0.8"/><circle cx="1060.5" cy="489.2" r="0.9" opacity="0.8"/><circle cx="1229.6" cy="97.2" r="1.1" opacity="0.5"/><circle class="tw t1" cx="360.9" cy="224.7" r="0.8" opacity="0.5"/><circle class="tw t2" cx="154.4" cy="448.7" r="1.6" opacity="0.7"/><circle cx="1054.6" cy="188.5" r="1.3" opacity="0.9"/><circle class="tw t3" cx="763.2" cy="408.7" r="1.2" opacity="0.8"/><circle cx="115.2" cy="129.1" r="1.4" opacity="0.7"/><circle cx="514" cy="471.2" r="1" opacity="0.9"/><circle class="tw t3" cx="581.8" cy="499" r="1" opacity="0.6"/><circle cx="1273.2" cy="293" r="2.3" opacity="0.7"/><circle class="tw t3" cx="1004.6" cy="476.7" r="1.2" opacity="0.6"/><circle class="tw t3" cx="878" cy="438.3" r="0.9" opacity="0.8"/><circle cx="1389.1" cy="162.5" r="0.8" opacity="0.9"/><circle cx="1129.2" cy="424.3" r="1.8" opacity="0.6"/><circle cx="775.3" cy="200.2" r="1.3" opacity="0.8"/><circle cx="895" cy="304.2" r="1.4" opacity="0.5"/><circle cx="1040.5" cy="237.5" r="1.1" opacity="0.9"/><circle class="tw t4" cx="220.7" cy="52.1" r="1.1" opacity="0.9"/><circle cx="763.4" cy="464.9" r="1.1" opacity="0.8"/><circle cx="1145.9" cy="170.8" r="2.4" opacity="0.5"/><circle cx="241.2" cy="385.3" r="0.8" opacity="0.6"/><circle class="tw t2" cx="848.6" cy="134.2" r="1.3" opacity="0.9"/><circle cx="118.6" cy="43.8" r="1.3" opacity="0.6"/><circle cx="716.5" cy="54.5" r="1" opacity="0.5"/><circle class="tw t1" cx="1112.1" cy="155.2" r="1.4" opacity="0.8"/><circle class="tw t1" cx="1285.8" cy="144.3" r="1.2" opacity="0.5"/><circle class="tw t3" cx="1423.3" cy="355" r="1.1" opacity="0.7"/><circle class="tw t1" cx="1122" cy="83.1" r="0.8" opacity="0.9"/><circle cx="44.4" cy="17.1" r="2.3" opacity="0.7"/><circle cx="1015.3" cy="87.4" r="0.8" opacity="0.8"/><circle class="tw t4" cx="1217.1" cy="35.7" r="1" opacity="0.6"/><circle cx="223.5" cy="145.2" r="1.3" opacity="0.9"/><circle cx="1113.9" cy="362.3" r="2.1" opacity="0.8"/><circle class="tw t2" cx="444.5" cy="206.5" r="1" opacity="0.7"/><circle cx="972.2" cy="218.4" r="0.9" opacity="0.7"/><circle cx="633.8" cy="200.5" r="0.8" opacity="0.7"/><circle cx="949.7" cy="321" r="1" opacity="0.8"/><circle class="tw t4" cx="737" cy="356" r="1.5" opacity="0.7"/><circle cx="323.3" cy="252" r="1.4" opacity="0.7"/><circle class="tw t3" cx="1360.5" cy="85.2" r="0.8" opacity="0.8"/><circle class="tw t3" cx="311" cy="3.4" r="1.2" opacity="0.9"/><circle class="tw t3" cx="423.3" cy="282.2" r="0.9" opacity="0.5"/><circle cx="787.4" cy="232.2" r="1.4" opacity="0.7"/><circle cx="1119" cy="269.8" r="1.2" opacity="0.7"/><circle cx="972.2" cy="391" r="1.4" opacity="0.8"/><circle class="tw t4" cx="902.5" cy="76.9" r="1.5" opacity="0.5"/><circle class="tw t2" cx="1075.9" cy="265.6" r="0.9" opacity="0.8"/><circle cx="930" cy="168" r="0.9" opacity="0.5"/><circle cx="217.7" cy="129.6" r="0.7" opacity="0.5"/><circle class="tw t4" cx="1405.9" cy="260" r="2.1" opacity="0.6"/><circle cx="528.8" cy="338.7" r="1.1" opacity="0.6"/><circle class="tw t4" cx="884.4" cy="126" r="1" opacity="0.5"/><circle cx="466.7" cy="50" r="1.4" opacity="0.7"/><circle class="tw t2" cx="1050.9" cy="441.6" r="0.9" opacity="0.7"/><circle class="tw t3" cx="219.9" cy="233.6" r="0.7" opacity="0.7"/><circle cx="433.7" cy="22" r="1.3" opacity="0.7"/><circle cx="1035.2" cy="504.7" r="1.9" opacity="0.9"/><circle class="tw t2" cx="1149.6" cy="479.5" r="1.3" opacity="0.8"/><circle cx="490.6" cy="390.2" r="1.2" opacity="0.6"/><circle class="tw t3" cx="660.5" cy="339.5" r="1.8" opacity="0.7"/><circle cx="63.2" cy="25.7" r="0.8" opacity="0.8"/><circle cx="1149.4" cy="395.2" r="1.1" opacity="0.9"/><circle cx="760.5" cy="484.1" r="1.9" opacity="0.8"/><circle cx="712.9" cy="204.6" r="1.1" opacity="0.8"/><circle cx="496.4" cy="389.7" r="1.2" opacity="0.8"/><circle class="tw t2" cx="1182.1" cy="43.1" r="1.4" opacity="0.8"/><circle cx="1119.5" cy="261.6" r="1.5" opacity="0.5"/><circle cx="947.3" cy="120.3" r="1.1" opacity="0.7"/><circle class="tw t4" cx="976.3" cy="310.8" r="0.8" opacity="0.5"/><circle cx="1175.2" cy="162.6" r="1" opacity="0.6"/><circle cx="211.1" cy="239.4" r="0.8" opacity="0.5"/><circle cx="900.1" cy="262.9" r="1.3" opacity="0.8"/><circle class="tw t2" cx="46.5" cy="94.6" r="0.9" opacity="0.5"/><circle cx="150.1" cy="244.9" r="1.5" opacity="0.8"/><circle cx="676.1" cy="180.7" r="1" opacity="0.8"/><circle cx="1288.7" cy="38" r="0.8" opacity="0.8"/><circle class="tw t4" cx="1344" cy="42.1" r="1.5" opacity="0.9"/><circle class="tw t2" cx="667.7" cy="27.1" r="1.3" opacity="0.8"/><circle cx="975.9" cy="210.3" r="1.3" opacity="0.8"/><circle class="tw t2" cx="415.5" cy="95" r="2.3" opacity="0.8"/><circle cx="1200.3" cy="49.9" r="0.9" opacity="0.9"/><circle class="tw t1" cx="1393" cy="403.8" r="1" opacity="0.7"/><circle class="tw t3" cx="280.1" cy="58.3" r="1.1" opacity="0.9"/><circle cx="1437.4" cy="38.7" r="2.3" opacity="0.9"/><circle class="tw t1" cx="647.1" cy="402.4" r="2.3" opacity="0.7"/><circle class="tw t2" cx="85.6" cy="12" r="0.8" opacity="0.6"/><circle class="tw t2" cx="1345.7" cy="362.3" r="1.5" opacity="0.7"/><circle cx="721.8" cy="488.5" r="0.7" opacity="0.9"/><circle cx="1148.4" cy="5.5" r="0.9" opacity="0.5"/><circle cx="228.5" cy="427" r="0.8" opacity="0.9"/><circle class="tw t1" cx="637.9" cy="450.7" r="1.9" opacity="0.7"/></g><g class="sparks"><path class="tw t1" d="M1338 340.4Q1339.1 345.2 1343.9 346.3Q1339.1 347.3 1338 352.2Q1337 347.3 1332.1 346.3Q1337 345.2 1338 340.4Z"/><path class="tw t2" d="M737 280.5Q738.3 286.3 744.1 287.5Q738.3 288.8 737 294.6Q735.7 288.8 729.9 287.5Q735.7 286.3 737 280.5Z"/><path class="tw t3" d="M580 40.3Q581.2 45.8 586.7 47Q581.2 48.2 580 53.7Q578.8 48.2 573.3 47Q578.8 45.8 580 40.3Z"/><path class="tw t4" d="M261.3 67.4Q262.4 72.3 267.3 73.4Q262.4 74.5 261.3 79.4Q260.2 74.5 255.3 73.4Q260.2 72.3 261.3 67.4Z"/><path class="tw t1" d="M803.5 17.3Q804.4 21.4 808.5 22.3Q804.4 23.2 803.5 27.3Q802.6 23.2 798.5 22.3Q802.6 21.4 803.5 17.3Z"/><path class="tw t2" d="M1382.9 230.3Q1384.2 236.1 1390 237.4Q1384.2 238.7 1382.9 244.5Q1381.6 238.7 1375.7 237.4Q1381.6 236.1 1382.9 230.3Z"/><path class="tw t3" d="M1238.6 268.6Q1239.6 273.3 1244.3 274.3Q1239.6 275.4 1238.6 280Q1237.6 275.4 1232.9 274.3Q1237.6 273.3 1238.6 268.6Z"/><path class="tw t4" d="M1195.7 186.2Q1196.9 192 1202.7 193.3Q1196.9 194.6 1195.7 200.4Q1194.4 194.6 1188.6 193.3Q1194.4 192 1195.7 186.2Z"/><path class="tw t1" d="M583 45.3Q584.3 51.2 590.3 52.6Q584.3 53.9 583 59.9Q581.7 53.9 575.7 52.6Q581.7 51.2 583 45.3Z"/></g><g class="moon" transform="translate(1302 92)"><circle r="34" fill="#f4efda"/><path d="M0-34A34 34 0 0 1 0 34A26 34 0 0 0 0-34Z" fill="#ddd4b4"/><circle cx="-11" cy="-9" r="6" fill="#e6dec3"/><circle cx="8" cy="12" r="4.5" fill="#e6dec3"/><circle cx="-4" cy="17" r="2.6" fill="#e6dec3"/></g><g class="cloud c1" transform="translate(260 150) scale(1)"><g class="cloud-in"><rect x="-70" y="0" width="160" height="26" rx="13" fill="#262a78"/><circle cx="-24" cy="2" r="24" fill="#262a78"/><circle cx="18" cy="-6" r="32" fill="#262a78"/><circle cx="54" cy="6" r="20" fill="#262a78"/><path d="M-70 14h160v12H-70z" fill="#1f236b"/><circle cx="14" cy="-14" r="12" fill="#30358b"/></g></g><g class="cloud c2" transform="translate(980 70) scale(0.75)"><g class="cloud-in"><rect x="-70" y="0" width="160" height="26" rx="13" fill="#262a78"/><circle cx="-24" cy="2" r="24" fill="#262a78"/><circle cx="18" cy="-6" r="32" fill="#262a78"/><circle cx="54" cy="6" r="20" fill="#262a78"/><path d="M-70 14h160v12H-70z" fill="#1f236b"/><circle cx="14" cy="-14" r="12" fill="#30358b"/></g></g><g class="cloud c3" transform="translate(640 300) scale(0.6)"><g class="cloud-in"><rect x="-70" y="0" width="160" height="26" rx="13" fill="#262a78"/><circle cx="-24" cy="2" r="24" fill="#262a78"/><circle cx="18" cy="-6" r="32" fill="#262a78"/><circle cx="54" cy="6" r="20" fill="#262a78"/><path d="M-70 14h160v12H-70z" fill="#1f236b"/><circle cx="14" cy="-14" r="12" fill="#30358b"/></g></g></svg></div>
+  <div class="page page-top">
+    <header class="masthead">
+      <a class="brand" href="#top" id="top" aria-label="The Turf Slam">
+        <img src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="The Turf Slam" decoding="async" fetchpriority="high">
+      </a>
+      <div class="headline">
+        <h1>Registration form</h1>
+        <div class="crease">
+          <svg class="line" viewBox="0 0 600 22" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 11H584"/>
+          </svg>
+          <span class="tagline"><svg aria-hidden="true"><use href="#i-spark"/></svg>Your next innings starts here</span>
+        </div>
+      </div>
+    </header>
+  </div>
+  <div class="band" aria-hidden="true"><svg class="band-svg" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="kz-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6" stop-opacity="0.4"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></linearGradient>
+<radialGradient id="kz-glow"><stop offset="0" stop-color="#fffbe6" stop-opacity="0.9"/><stop offset="0.35" stop-color="#fff3c4" stop-opacity="0.35"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+<radialGradient id="kz-horizon" cx="0.5" cy="1" r="0.8"><stop offset="0" stop-color="#7b5cf0" stop-opacity="0.55"/><stop offset="1" stop-color="#7b5cf0" stop-opacity="0"/></radialGradient>
+<clipPath id="kz-ground"><path d="M0 276Q720 250 1440 276V320H0Z"/></clipPath>
+</defs><rect x="0" y="80" width="1440" height="200" fill="url(#kz-horizon)"/><g fill="#2b2d7e"><rect x="-10" y="215.9" width="22.6" height="26.1" rx="2"/><rect x="15.6" y="195.1" width="30.1" height="46.9" rx="2"/><rect x="48.7" y="190.2" width="34.9" height="51.8" rx="2"/><rect x="86.5" y="209" width="48.1" height="33" rx="2"/><rect x="137.6" y="217.7" width="38.4" height="24.3" rx="2"/><rect x="179" y="187" width="24.2" height="55" rx="2"/><rect x="206.2" y="212.5" width="21.4" height="29.5" rx="2"/><rect x="230.6" y="215" width="52.8" height="27" rx="2"/><rect x="286.4" y="215.8" width="21.9" height="26.2" rx="2"/><rect x="311.4" y="192.8" width="52.9" height="49.2" rx="2"/><rect x="367.3" y="201.3" width="34.7" height="40.7" rx="2"/><rect x="405" y="184.9" width="54.1" height="57.1" rx="2"/><rect x="462.1" y="197.4" width="50.6" height="44.6" rx="2"/><rect x="515.6" y="189.1" width="39.4" height="52.9" rx="2"/><rect x="558.1" y="196.8" width="29.1" height="45.2" rx="2"/><rect x="590.2" y="193" width="39.3" height="49" rx="2"/><rect x="632.4" y="186.5" width="37" height="55.5" rx="2"/><rect x="672.4" y="207.4" width="20.2" height="34.6" rx="2"/><rect x="695.6" y="150" width="32.2" height="92" rx="2"/><rect x="730.8" y="191.1" width="24.5" height="50.9" rx="2"/><rect x="758.3" y="140" width="27.9" height="102" rx="2"/><rect x="789.2" y="141.7" width="42.4" height="100.3" rx="2"/><rect x="834.5" y="185" width="18.8" height="57" rx="2"/><rect x="856.4" y="185.1" width="27.1" height="56.9" rx="2"/><rect x="886.4" y="187.3" width="52.5" height="54.7" rx="2"/><rect x="941.9" y="210.3" width="35.1" height="31.7" rx="2"/><rect x="980.1" y="200.3" width="51.5" height="41.7" rx="2"/><rect x="1034.6" y="208.1" width="53.3" height="33.9" rx="2"/><rect x="1090.9" y="193.7" width="29.6" height="48.3" rx="2"/><rect x="1123.5" y="220.7" width="33.5" height="21.3" rx="2"/><rect x="1160" y="202.1" width="36.9" height="39.9" rx="2"/><rect x="1199.9" y="206" width="17" height="36" rx="2"/><rect x="1220" y="215.6" width="23.3" height="26.4" rx="2"/><rect x="1246.3" y="196.1" width="52.6" height="45.9" rx="2"/><rect x="1301.9" y="174.6" width="37.4" height="67.4" rx="2"/><rect x="1342.3" y="191.2" width="47" height="50.8" rx="2"/><rect x="1392.3" y="219.8" width="23.2" height="22.2" rx="2"/><rect x="1418.5" y="211.7" width="49" height="30.3" rx="2"/></g><g class="wins" fill="#ffd166" opacity="0.85"><rect x="3" y="231.9" width="3" height="4"/><rect class="flick" x="20.6" y="202.1" width="3" height="4"/><rect x="28.6" y="202.1" width="3" height="4"/><rect x="20.6" y="229.1" width="3" height="4"/><rect x="61.7" y="224.2" width="3" height="4"/><rect x="142.6" y="224.7" width="3" height="4"/><rect x="184" y="194" width="3" height="4"/><rect x="184" y="230" width="3" height="4"/><rect x="219.2" y="228.5" width="3" height="4"/><rect x="243.6" y="222" width="3" height="4"/><rect x="251.6" y="222" width="3" height="4"/><rect class="flick" x="299.4" y="222.8" width="3" height="4"/><rect x="299.4" y="231.8" width="3" height="4"/><rect x="324.4" y="199.8" width="3" height="4"/><rect x="356.4" y="199.8" width="3" height="4"/><rect x="356.4" y="217.8" width="3" height="4"/><rect x="388.3" y="217.3" width="3" height="4"/><rect x="372.3" y="226.3" width="3" height="4"/><rect x="410" y="200.9" width="3" height="4"/><rect x="434" y="209.9" width="3" height="4"/><rect x="450" y="209.9" width="3" height="4"/><rect x="418" y="218.9" width="3" height="4"/><rect x="434" y="218.9" width="3" height="4"/><rect x="434" y="227.9" width="3" height="4"/><rect x="467.1" y="204.4" width="3" height="4"/><rect x="475.1" y="222.4" width="3" height="4"/><rect x="467.1" y="231.4" width="3" height="4"/><rect x="483.1" y="231.4" width="3" height="4"/><rect x="491.1" y="231.4" width="3" height="4"/><rect x="520.6" y="214.1" width="3" height="4"/><rect x="544.6" y="223.1" width="3" height="4"/><rect x="563.1" y="230.8" width="3" height="4"/><rect class="flick" x="611.2" y="200" width="3" height="4"/><rect x="619.2" y="209" width="3" height="4"/><rect class="flick" x="611.2" y="218" width="3" height="4"/><rect x="661.4" y="202.5" width="3" height="4"/><rect x="661.4" y="211.5" width="3" height="4"/><rect x="677.4" y="214.4" width="3" height="4"/><rect x="685.4" y="214.4" width="3" height="4"/><rect x="677.4" y="223.4" width="3" height="4"/><rect x="685.4" y="223.4" width="3" height="4"/><rect class="flick" x="716.6" y="157" width="3" height="4"/><rect x="700.6" y="166" width="3" height="4"/><rect class="flick" x="716.6" y="184" width="3" height="4"/><rect x="708.6" y="211" width="3" height="4"/><rect x="735.8" y="207.1" width="3" height="4"/><rect x="779.3" y="183" width="3" height="4"/><rect x="779.3" y="201" width="3" height="4"/><rect x="763.3" y="219" width="3" height="4"/><rect x="794.2" y="148.7" width="3" height="4"/><rect class="flick" x="802.2" y="148.7" width="3" height="4"/><rect x="810.2" y="148.7" width="3" height="4"/><rect x="794.2" y="157.7" width="3" height="4"/><rect x="802.2" y="166.7" width="3" height="4"/><rect x="794.2" y="175.7" width="3" height="4"/><rect x="794.2" y="202.7" width="3" height="4"/><rect x="794.2" y="211.7" width="3" height="4"/><rect x="810.2" y="211.7" width="3" height="4"/><rect class="flick" x="802.2" y="220.7" width="3" height="4"/><rect x="810.2" y="220.7" width="3" height="4"/><rect x="810.2" y="229.7" width="3" height="4"/><rect x="839.5" y="219" width="3" height="4"/><rect x="869.4" y="201.1" width="3" height="4"/><rect x="869.4" y="219.1" width="3" height="4"/><rect x="877.4" y="228.1" width="3" height="4"/><rect x="891.4" y="194.3" width="3" height="4"/><rect x="891.4" y="203.3" width="3" height="4"/><rect x="907.4" y="203.3" width="3" height="4"/><rect class="flick" x="915.4" y="203.3" width="3" height="4"/><rect x="891.4" y="212.3" width="3" height="4"/><rect x="907.4" y="212.3" width="3" height="4"/><rect x="899.4" y="221.3" width="3" height="4"/><rect x="931.4" y="221.3" width="3" height="4"/><rect x="899.4" y="230.3" width="3" height="4"/><rect x="954.9" y="217.3" width="3" height="4"/><rect x="1025.1" y="207.3" width="3" height="4"/><rect x="993.1" y="216.3" width="3" height="4"/><rect x="1009.1" y="216.3" width="3" height="4"/><rect x="1009.1" y="225.3" width="3" height="4"/><rect x="1079.6" y="215.1" width="3" height="4"/><rect class="flick" x="1071.6" y="224.1" width="3" height="4"/><rect x="1079.6" y="224.1" width="3" height="4"/><rect x="1095.9" y="200.7" width="3" height="4"/><rect x="1111.9" y="200.7" width="3" height="4"/><rect x="1095.9" y="218.7" width="3" height="4"/><rect x="1111.9" y="218.7" width="3" height="4"/><rect x="1103.9" y="227.7" width="3" height="4"/><rect x="1173" y="227.1" width="3" height="4"/><rect x="1181" y="227.1" width="3" height="4"/><rect x="1251.3" y="203.1" width="3" height="4"/><rect x="1283.3" y="212.1" width="3" height="4"/><rect x="1251.3" y="221.1" width="3" height="4"/><rect x="1291.3" y="221.1" width="3" height="4"/><rect x="1251.3" y="230.1" width="3" height="4"/><rect x="1259.3" y="230.1" width="3" height="4"/><rect x="1267.3" y="230.1" width="3" height="4"/><rect x="1275.3" y="230.1" width="3" height="4"/><rect x="1283.3" y="230.1" width="3" height="4"/><rect x="1314.9" y="181.6" width="3" height="4"/><rect x="1322.9" y="181.6" width="3" height="4"/><rect x="1314.9" y="190.6" width="3" height="4"/><rect class="flick" x="1314.9" y="208.6" width="3" height="4"/><rect x="1322.9" y="217.6" width="3" height="4"/><rect x="1330.9" y="217.6" width="3" height="4"/><rect x="1371.3" y="207.2" width="3" height="4"/><rect x="1379.3" y="207.2" width="3" height="4"/><rect x="1379.3" y="225.2" width="3" height="4"/><rect x="1439.5" y="218.7" width="3" height="4"/><rect x="1455.5" y="218.7" width="3" height="4"/><rect x="1431.5" y="227.7" width="3" height="4"/></g><g fill="#ff6b6b"></g><g fill="#1a3b6e"><rect x="0" y="238" width="1440" height="60"/><circle cx="-10" cy="240.8" r="17.4"/><circle cx="7.9" cy="242.5" r="17.3"/><circle cx="25.2" cy="241.6" r="21.6"/><circle cx="43.4" cy="239.4" r="19.4"/><circle cx="62.7" cy="239.7" r="19.3"/><circle cx="83.3" cy="241.1" r="15.5"/><circle cx="102.7" cy="238.8" r="17"/><circle cx="124.8" cy="242.1" r="18.4"/><circle cx="141" cy="242.8" r="16.1"/><circle cx="163.4" cy="241.9" r="15.9"/><circle cx="184.9" cy="239" r="20"/><circle cx="207.6" cy="243.3" r="15.6"/><circle cx="222.7" cy="238.4" r="22"/><circle cx="241.1" cy="239.1" r="15.6"/><circle cx="258.2" cy="240.1" r="13.3"/><circle cx="277.6" cy="241.6" r="13.7"/><circle cx="296.3" cy="241" r="16"/><circle cx="317.5" cy="239.6" r="19.9"/><circle cx="338.6" cy="240.5" r="14.4"/><circle cx="362.3" cy="238.1" r="20.5"/><circle cx="377.8" cy="241.4" r="16"/><circle cx="392.5" cy="240.2" r="17.5"/><circle cx="410.8" cy="242.7" r="18.1"/><circle cx="427.7" cy="242.3" r="15.6"/><circle cx="449.4" cy="243.4" r="18.5"/><circle cx="470.6" cy="243.9" r="20.6"/><circle cx="487.3" cy="240.2" r="15.4"/><circle cx="504" cy="239.9" r="19.4"/><circle cx="522.3" cy="241.9" r="15.5"/><circle cx="544.3" cy="239" r="16.8"/><circle cx="567.9" cy="242" r="18.8"/><circle cx="590.9" cy="238.1" r="14.7"/><circle cx="614.8" cy="241.2" r="20.7"/><circle cx="631" cy="238.5" r="16.2"/><circle cx="655" cy="241.8" r="13.2"/><circle cx="671" cy="242" r="17.4"/><circle cx="685.3" cy="243" r="16.1"/><circle cx="700.2" cy="238.2" r="14"/><circle cx="718.6" cy="243.2" r="12.5"/><circle cx="741" cy="240.2" r="12.4"/><circle cx="762.5" cy="243.3" r="15.4"/><circle cx="776.9" cy="241.9" r="21.3"/><circle cx="796.7" cy="243.9" r="12.5"/><circle cx="817.7" cy="241.1" r="13.9"/><circle cx="834.1" cy="238.4" r="19"/><circle cx="849.2" cy="243.9" r="18.6"/><circle cx="869.9" cy="238.2" r="18.1"/><circle cx="889" cy="242.2" r="15.8"/><circle cx="903.4" cy="242" r="14.6"/><circle cx="921.3" cy="241.4" r="18.3"/><circle cx="938.2" cy="242.2" r="14.3"/><circle cx="952.8" cy="238.6" r="15.1"/><circle cx="973.7" cy="239.4" r="13.9"/><circle cx="988.4" cy="241.3" r="17.9"/><circle cx="1005" cy="241.6" r="19.3"/><circle cx="1027.9" cy="238.6" r="12.4"/><circle cx="1046.7" cy="238.8" r="12.7"/><circle cx="1066.9" cy="243" r="16.7"/><circle cx="1081.2" cy="243.1" r="21.1"/><circle cx="1098.1" cy="242" r="13.9"/><circle cx="1115.2" cy="241.3" r="17.5"/><circle cx="1130.4" cy="241.6" r="16"/><circle cx="1146.2" cy="240.5" r="13.3"/><circle cx="1162.6" cy="238.9" r="15.5"/><circle cx="1176.7" cy="238.4" r="17.3"/><circle cx="1193.2" cy="240.2" r="17.7"/><circle cx="1214.8" cy="242.2" r="19.5"/><circle cx="1234.9" cy="239.1" r="16.6"/><circle cx="1253.7" cy="240.3" r="12.4"/><circle cx="1275.3" cy="240.5" r="18.2"/><circle cx="1297.4" cy="239.3" r="12.3"/><circle cx="1321.2" cy="241.6" r="13"/><circle cx="1343.2" cy="243.7" r="20.6"/><circle cx="1361.2" cy="243.9" r="13.7"/><circle cx="1385.1" cy="243.2" r="21.9"/><circle cx="1403.4" cy="238.6" r="21.9"/><circle cx="1422.3" cy="242.7" r="13.6"/><circle cx="1437.2" cy="243.4" r="12"/><circle cx="1459.2" cy="241.2" r="12.1"/></g><g fill="url(#kz-beam)" class="beams"><path class="beam" d="M126 126L154 126L650 300L390 300Z"/><path class="beam" d="M406 64L434 64L770 300L510 300Z"/><path class="beam" d="M1006 64L1034 64L930 300L670 300Z"/><path class="beam" d="M1286 126L1314 126L1050 300L790 300Z"/></g><g fill="#141750"><path d="M137.5 120L142.5 120L145 284L135 284Z"/><path d="M417.5 58L422.5 58L425 284L415 284Z"/><path d="M1017.5 58L1022.5 58L1025 284L1015 284Z"/><path d="M1297.5 120L1302.5 120L1305 284L1295 284Z"/></g><g transform="translate(140 120)"><circle class="glow" r="46" fill="url(#kz-glow)"/><rect x="-19" y="-13" width="38" height="24" rx="5" fill="#1d2060"/><rect x="-19" y="5" width="38" height="6" rx="3" fill="#15184a"/><circle cx="-12" cy="-6" r="3" fill="#fffbe6"/><circle cx="-12" cy="2" r="3" fill="#fffbe6"/><circle cx="-4" cy="-6" r="3" fill="#fffbe6"/><circle cx="-4" cy="2" r="3" fill="#fffbe6"/><circle cx="4" cy="-6" r="3" fill="#fffbe6"/><circle cx="4" cy="2" r="3" fill="#fffbe6"/><circle cx="12" cy="-6" r="3" fill="#fffbe6"/><circle cx="12" cy="2" r="3" fill="#fffbe6"/></g><g transform="translate(420 58)"><circle class="glow" r="46" fill="url(#kz-glow)"/><rect x="-19" y="-13" width="38" height="24" rx="5" fill="#1d2060"/><rect x="-19" y="5" width="38" height="6" rx="3" fill="#15184a"/><circle cx="-12" cy="-6" r="3" fill="#fffbe6"/><circle cx="-12" cy="2" r="3" fill="#fffbe6"/><circle cx="-4" cy="-6" r="3" fill="#fffbe6"/><circle cx="-4" cy="2" r="3" fill="#fffbe6"/><circle cx="4" cy="-6" r="3" fill="#fffbe6"/><circle cx="4" cy="2" r="3" fill="#fffbe6"/><circle cx="12" cy="-6" r="3" fill="#fffbe6"/><circle cx="12" cy="2" r="3" fill="#fffbe6"/></g><g transform="translate(1020 58)"><circle class="glow" r="46" fill="url(#kz-glow)"/><rect x="-19" y="-13" width="38" height="24" rx="5" fill="#1d2060"/><rect x="-19" y="5" width="38" height="6" rx="3" fill="#15184a"/><circle cx="-12" cy="-6" r="3" fill="#fffbe6"/><circle cx="-12" cy="2" r="3" fill="#fffbe6"/><circle cx="-4" cy="-6" r="3" fill="#fffbe6"/><circle cx="-4" cy="2" r="3" fill="#fffbe6"/><circle cx="4" cy="-6" r="3" fill="#fffbe6"/><circle cx="4" cy="2" r="3" fill="#fffbe6"/><circle cx="12" cy="-6" r="3" fill="#fffbe6"/><circle cx="12" cy="2" r="3" fill="#fffbe6"/></g><g transform="translate(1300 120)"><circle class="glow" r="46" fill="url(#kz-glow)"/><rect x="-19" y="-13" width="38" height="24" rx="5" fill="#1d2060"/><rect x="-19" y="5" width="38" height="6" rx="3" fill="#15184a"/><circle cx="-12" cy="-6" r="3" fill="#fffbe6"/><circle cx="-12" cy="2" r="3" fill="#fffbe6"/><circle cx="-4" cy="-6" r="3" fill="#fffbe6"/><circle cx="-4" cy="2" r="3" fill="#fffbe6"/><circle cx="4" cy="-6" r="3" fill="#fffbe6"/><circle cx="4" cy="2" r="3" fill="#fffbe6"/><circle cx="12" cy="-6" r="3" fill="#fffbe6"/><circle cx="12" cy="2" r="3" fill="#fffbe6"/></g><g><rect x="8" y="255.7" width="4" height="14" fill="#123a3a"/><path d="M10 199.2L25.4 259.7Q10 265.7 -5.4 259.7Z" fill="#1d9a7a"/><path d="M10 199.2L25.4 259.7Q17.7 263.7 10 263.7Z" fill="#147a62"/><rect x="74.2" y="255.6" width="4" height="14" fill="#123a3a"/><path d="M76.2 200L95.4 259.6Q76.2 265.6 57 259.6Z" fill="#1d9a7a"/><path d="M76.2 200L95.4 259.6Q85.8 263.6 76.2 263.6Z" fill="#147a62"/><rect x="127.2" y="256.7" width="4" height="14" fill="#123a3a"/><path d="M129.2 214.6L146.1 260.7Q129.2 266.7 112.3 260.7Z" fill="#1d9a7a"/><path d="M129.2 214.6L146.1 260.7Q137.6 264.7 129.2 264.7Z" fill="#147a62"/><rect x="186.3" y="255.5" width="4" height="14" fill="#123a3a"/><path d="M188.3 223L202.7 259.5Q188.3 265.5 173.8 259.5Z" fill="#1d9a7a"/><path d="M188.3 223L202.7 259.5Q195.5 263.5 188.3 263.5Z" fill="#147a62"/><rect x="222" y="235.2" width="5" height="36.8" rx="2" fill="#123a3a"/><circle cx="224.5" cy="235.2" r="16.3" fill="#17836f"/><path d="M224.5 218.9A16.3 16.3 0 0 1 224.5 251.5Z" fill="#106b5c"/><rect x="261.6" y="227.3" width="5" height="43.9" rx="2" fill="#123a3a"/><circle cx="264.1" cy="227.3" r="25.1" fill="#17836f"/><path d="M264.1 202.1A25.1 25.1 0 0 1 264.1 252.4Z" fill="#106b5c"/><rect x="317.1" y="231.1" width="5" height="42.2" rx="2" fill="#123a3a"/><circle cx="319.6" cy="231.1" r="14.3" fill="#17836f"/><path d="M319.6 216.8A14.3 14.3 0 0 1 319.6 245.4Z" fill="#106b5c"/><rect x="357.2" y="256.9" width="4" height="14" fill="#123a3a"/><path d="M359.2 200.6L378.4 260.9Q359.2 266.9 340.1 260.9Z" fill="#1d9a7a"/><path d="M359.2 200.6L378.4 260.9Q368.8 264.9 359.2 264.9Z" fill="#147a62"/><rect x="413.7" y="253.8" width="4" height="14" fill="#123a3a"/><path d="M415.7 200.8L431.3 257.8Q415.7 263.8 400 257.8Z" fill="#1d9a7a"/><path d="M415.7 200.8L431.3 257.8Q423.5 261.8 415.7 261.8Z" fill="#147a62"/><rect x="478.6" y="226.4" width="5" height="46.8" rx="2" fill="#123a3a"/><circle cx="481.1" cy="226.4" r="20.7" fill="#17836f"/><path d="M481.1 205.7A20.7 20.7 0 0 1 481.1 247.1Z" fill="#106b5c"/><rect x="533.8" y="228.9" width="5" height="38.1" rx="2" fill="#123a3a"/><circle cx="536.3" cy="228.9" r="20" fill="#17836f"/><path d="M536.3 209A20 20 0 0 1 536.3 248.9Z" fill="#106b5c"/><rect x="904.1" y="212.8" width="5" height="54" rx="2" fill="#123a3a"/><circle cx="906.6" cy="212.8" r="25" fill="#17836f"/><path d="M906.6 187.8A25 25 0 0 1 906.6 237.8Z" fill="#106b5c"/><rect x="947.4" y="253.7" width="4" height="14" fill="#123a3a"/><path d="M949.4 212.1L966.8 257.7Q949.4 263.7 932.1 257.7Z" fill="#1d9a7a"/><path d="M949.4 212.1L966.8 257.7Q958.1 261.7 949.4 261.7Z" fill="#147a62"/><rect x="991.3" y="254" width="4" height="14" fill="#123a3a"/><path d="M993.3 207L1009.8 258Q993.3 264 976.8 258Z" fill="#1d9a7a"/><path d="M993.3 207L1009.8 258Q1001.6 262 993.3 262Z" fill="#147a62"/><rect x="1055.4" y="231" width="5" height="42.6" rx="2" fill="#123a3a"/><circle cx="1057.9" cy="231" r="24.2" fill="#17836f"/><path d="M1057.9 206.8A24.2 24.2 0 0 1 1057.9 255.2Z" fill="#106b5c"/><rect x="1097.8" y="231.5" width="5" height="38.8" rx="2" fill="#123a3a"/><circle cx="1100.3" cy="231.5" r="19.9" fill="#17836f"/><path d="M1100.3 211.5A19.9 19.9 0 0 1 1100.3 251.4Z" fill="#106b5c"/><rect x="1135.3" y="229.9" width="5" height="40.1" rx="2" fill="#123a3a"/><circle cx="1137.8" cy="229.9" r="22" fill="#17836f"/><path d="M1137.8 207.9A22 22 0 0 1 1137.8 251.9Z" fill="#106b5c"/><rect x="1182.6" y="213.9" width="5" height="55.7" rx="2" fill="#123a3a"/><circle cx="1185.1" cy="213.9" r="26" fill="#17836f"/><path d="M1185.1 187.9A26 26 0 0 1 1185.1 239.9Z" fill="#106b5c"/><rect x="1243.6" y="254.1" width="4" height="14" fill="#123a3a"/><path d="M1245.6 213L1264.8 258.1Q1245.6 264.1 1226.4 258.1Z" fill="#1d9a7a"/><path d="M1245.6 213L1264.8 258.1Q1255.2 262.1 1245.6 262.1Z" fill="#147a62"/><rect x="1295" y="220.4" width="5" height="45.8" rx="2" fill="#123a3a"/><circle cx="1297.5" cy="220.4" r="23" fill="#17836f"/><path d="M1297.5 197.5A23 23 0 0 1 1297.5 243.4Z" fill="#106b5c"/><rect x="1357.6" y="224.3" width="5" height="42.7" rx="2" fill="#123a3a"/><circle cx="1360.1" cy="224.3" r="23" fill="#17836f"/><path d="M1360.1 201.3A23 23 0 0 1 1360.1 247.3Z" fill="#106b5c"/><rect x="1421.7" y="230.7" width="5" height="41.5" rx="2" fill="#123a3a"/><circle cx="1424.2" cy="230.7" r="17.3" fill="#17836f"/><path d="M1424.2 213.4A17.3 17.3 0 0 1 1424.2 247.9Z" fill="#106b5c"/></g><path d="M0 276Q720 250 1440 276V320H0Z" fill="#2a8a45"/><g clip-path="url(#kz-ground)" fill="#34a352"><path d="M720 120L-260 330L-190 330Z"/><path d="M720 120L-120 330L-50 330Z"/><path d="M720 120L20 330L90 330Z"/><path d="M720 120L160 330L230 330Z"/><path d="M720 120L300 330L370 330Z"/><path d="M720 120L440 330L510 330Z"/><path d="M720 120L580 330L650 330Z"/><path d="M720 120L720 330L790 330Z"/><path d="M720 120L860 330L930 330Z"/><path d="M720 120L1000 330L1070 330Z"/><path d="M720 120L1140 330L1210 330Z"/><path d="M720 120L1280 330L1350 330Z"/><path d="M720 120L1420 330L1490 330Z"/><path d="M720 120L1560 330L1630 330Z"/></g><path d="M0 276Q720 250 1440 276" fill="none" stroke="#d6f0b8" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><g class="pitch"><path d="M703 262H737L772 316H668Z" fill="#e0c088"/><path d="M728 262H737L772 316H752Z" fill="#c9a66a"/><path d="M698 268H742M664 307H776" stroke="#fffaf0" stroke-width="2" stroke-linecap="round"/><g stroke="#fffaf0" stroke-linecap="round"><path d="M714 266V254M720 266V254M726 266V254" stroke-width="1.8"/><path d="M712 253H719M721 253H728" stroke-width="1.4"/><path d="M708 306V286M720 306V286M732 306V286" stroke-width="2.8"/><path d="M706 284H719M721 284H734" stroke-width="2"/></g><ellipse cx="720" cy="307" rx="34" ry="3" fill="#000" opacity="0.12"/></g></svg></div>
+</div>
+
+<div class="page page-main">
+  <main class="main">
+    <aside class="intro" aria-labelledby="intro-h">
+      <h2 id="intro-h">Bring your game. We’ll set the stage.</h2>
+      <p>Seven entries and two images. Your team sheet fills in as you go.</p>
+      <nav class="sheet" aria-label="Your team sheet">
+        <div class="sheet-head">
+          <h3>Team sheet</h3>
+          <span class="chip"><svg aria-hidden="true" viewBox="0 0 22 26"><use href="#i-stumps"/></svg><span id="sheet-chip">0 of 7 in</span></span>
+        </div>
+        <ol>
+          <li data-row="name"><button type="button" data-go="name"><span class="n" aria-hidden="true">1</span><span class="slot"><span class="k"><span class="kf">Name</span><span class="ks">Name</span></span><span class="v">Your full name</span></span><span class="tag">Required</span></button></li>
+          <li data-row="age"><button type="button" data-go="age"><span class="n" aria-hidden="true">2</span><span class="slot"><span class="k"><span class="kf">Age</span><span class="ks">Age</span></span><span class="v">Whole number</span></span><span class="tag">Required</span></button></li>
+          <li data-row="role"><button type="button" data-go="role"><span class="n" aria-hidden="true">3</span><span class="slot"><span class="k"><span class="kf">Role</span><span class="ks">Role</span></span><span class="v">Your playing role</span></span><span class="tag">Required</span></button></li>
+          <li data-row="crichero"><button type="button" data-go="crichero"><span class="n" aria-hidden="true">4</span><span class="slot"><span class="k"><span class="kf">CricHero link</span><span class="ks">CricHeroes</span></span><span class="v">Optional</span></span><span class="tag">Optional</span></button></li>
+          <li data-row="last"><button type="button" data-go="last"><span class="n" aria-hidden="true">5</span><span class="slot"><span class="k"><span class="kf">Last tournament</span><span class="ks">Last played</span></span><span class="v">Or ‘First tournament’</span></span><span class="tag">Required</span></button></li>
+          <li data-row="photo"><button type="button" data-go="photo"><span class="n" aria-hidden="true">6</span><span class="slot"><span class="k"><span class="kf">Your photo</span><span class="ks">Photo</span></span><span class="v">Clear photo of yourself</span></span><span class="tag">Required</span></button></li>
+          <li data-row="payment"><button type="button" data-go="payment"><span class="n" aria-hidden="true">7</span><span class="slot"><span class="k"><span class="kf">Payment screenshot</span><span class="ks">Payment</span></span><span class="v">Confirmation screen</span></span><span class="tag">Required</span></button></li>
+        </ol>
+        <p class="sheet-note">Images: JPG, PNG or WebP, up to 8 MB each. The organisers review payment screenshots by hand.</p>
+      </nav>
+    </aside>
+
+    <section class="card" aria-labelledby="card-h" id="card">
+      <div id="form-view">
+        <div class="card-head">
+          <div>
+            <h2 id="card-h">Player registration</h2>
+            <p>Fields marked <span class="req" aria-hidden="true">*</span><span class="sr">with an asterisk</span> are required.</p>
+          </div>
+          <div class="over" aria-live="polite">
+            <span class="over-label" id="over-label">Required fields done</span>
+            <div class="over-row">
+              <div class="balls" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="over-count" id="over-count" aria-describedby="over-label"><span id="done-n">0</span>/6</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-note" id="preview-note" hidden>
+          <svg aria-hidden="true"><use href="#i-info"/></svg>
+          <span><strong>Preview.</strong> This copy of the page is not connected to the registration server, so nothing you enter here is sent or stored.</span>
+        </div>
+
+        <div class="summary" id="summary" role="alert" tabindex="-1" hidden>
+          <h3 id="summary-h">Check these before submitting</h3>
+          <ul id="summary-list"></ul>
+        </div>
+
+        <form id="reg" novalidate>
+          <fieldset class="section">
+            <legend><svg class="badge" aria-hidden="true" viewBox="0 0 42 42"><use href="#b-player"/></svg>Player details</legend>
+            <div class="fields">
+              <div class="field">
+                <label class="label" for="name"><span class="fn" aria-hidden="true">1</span>Name <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Your full name" required aria-describedby="name-error">
+                <p class="error" id="name-error"></p>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label class="label" for="age"><span class="fn" aria-hidden="true">2</span>Age <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="age" name="age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="e.g. 24" required aria-describedby="age-error">
+                  <p class="error" id="age-error"></p>
+                </div>
+                <div class="field">
+                  <label class="label" for="role"><span class="fn" aria-hidden="true">3</span>Role <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select placeholder" id="role" name="role" required aria-describedby="role-error">
+                    <option value="" selected disabled>Select your playing role</option>
+                    <option>Batsman</option>
+                    <option>Wicket keeper</option>
+                    <option>Allrounder</option>
+                    <option>Bowler</option>
+                  </select>
+                  <p class="error" id="role-error"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="crichero"><span class="fn" aria-hidden="true">4</span>CricHero link <span class="opt">(optional)</span></label>
+                <p class="hint" id="crichero-hint">Paste your CricHeroes player-profile link or a share link from the app.</p>
+                <input class="input" id="crichero" name="crichero_url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://cricheroes.com/player-profile/…" aria-describedby="crichero-hint crichero-error">
+                <p class="error" id="crichero-error"></p>
+              </div>
+              <div class="field">
+                <label class="label" for="last"><span class="fn" aria-hidden="true">5</span>Last Tournament Played <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="last-hint">New to tournaments? Enter ‘First tournament’.</p>
+                <input class="input" id="last" name="last_tournament" type="text" autocomplete="off" maxlength="120" placeholder="Tournament name" required aria-describedby="last-hint last-error">
+                <p class="error" id="last-error"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="section">
+            <legend><svg class="badge" aria-hidden="true" viewBox="0 0 42 42"><use href="#b-upload"/></svg>Your uploads</legend>
+            <div class="uploads">
+              <div class="field" data-upload="photo">
+                <label class="label" for="photo"><span class="fn" aria-hidden="true">6</span>Image <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="photo-hint">Upload a clear photo of yourself.</p>
+                <div class="drop" id="photo-drop">
+                  <input class="file-input" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="photo-hint photo-meta photo-error">
+                  <div class="drop-empty">
+                    <svg aria-hidden="true" viewBox="0 0 64 64"><use href="#il-photo"/></svg>
+                    <b>Choose a photo<span class="dt"> or drag it here</span></b>
+                    <span class="pills" id="photo-meta"><span class="pill-s">JPG, PNG or WebP</span><span class="pill-s">Up to 8 MB</span></span>
+                  </div>
+                  <div class="drop-filled" hidden>
+                    <img alt="" width="84" height="84">
+                    <div class="fmeta">
+                      <span class="fname"></span><span class="fsize"></span>
+                      <div class="factions">
+                        <button type="button" class="mini" data-act="replace">Replace</button>
+                        <button type="button" class="mini ghost" data-act="remove">Remove</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="error" id="photo-error"></p>
+              </div>
+              <div class="field" data-upload="payment">
+                <label class="label" for="payment"><span class="fn" aria-hidden="true">7</span>Payment Screenshot <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="payment-hint">Upload your payment confirmation screenshot.</p>
+                <div class="drop" id="payment-drop">
+                  <input class="file-input" id="payment" name="payment" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="payment-hint payment-meta payment-error">
+                  <div class="drop-empty">
+                    <svg aria-hidden="true" viewBox="0 0 64 64"><use href="#il-pay"/></svg>
+                    <b>Choose a screenshot<span class="dt"> or drag it here</span></b>
+                    <span class="pills" id="payment-meta"><span class="pill-s">JPG, PNG or WebP</span><span class="pill-s">Up to 8 MB</span></span>
+                  </div>
+                  <div class="drop-filled" hidden>
+                    <img alt="" width="84" height="84">
+                    <div class="fmeta">
+                      <span class="fname"></span><span class="fsize"></span>
+                      <div class="factions">
+                        <button type="button" class="mini" data-act="replace">Replace</button>
+                        <button type="button" class="mini ghost" data-act="remove">Remove</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="error" id="payment-error"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="consent field">
+            <label class="check" for="consent">
+              <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+              <span class="box" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+              <span class="check-text">I confirm these details are correct and agree to share my information and uploads with the tournament organisers for registration and payment verification.</span>
+            </label>
+            <p class="error" id="consent-error"></p>
+          </div>
+
+          <div class="notice" id="notice" role="status" hidden></div>
+
+          <div class="actions">
+            <button class="btn" type="submit" id="submit">
+              <svg class="stumps" aria-hidden="true"><use href="#i-stumps"/></svg>
+              <span id="submit-label">Submit registration</span>
+              <span class="bar" id="bar"></span>
+            </button>
+            <p class="fine">Your photo and payment screenshot are stored privately and seen only by the organisers.</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="done" id="done-view" tabindex="-1" hidden>
+        <div class="done-top">
+          <svg aria-hidden="true" viewBox="0 0 22 26"><use href="#i-stumps"/></svg>
+          <h2>Registration received</h2>
+        </div>
+        <div class="ref">
+          <div><small>Your reference</small><output id="ref-out"></output></div>
+          <button type="button" class="mini" id="copy-ref">Copy reference</button>
+        </div>
+        <p>Your registration has been received. Keep your reference for future communication. Your payment screenshot will be reviewed by the organisers.</p>
+        <dl class="facts">
+          <dt>Player</dt><dd id="f-name"></dd>
+          <dt>Role</dt><dd id="f-role"></dd>
+          <dt>Uploads</dt><dd>Player photo and payment screenshot received</dd>
+          <dt>Payment</dt><dd><span class="pill">Awaiting organiser review</span></dd>
+          <dt>Submitted</dt><dd id="f-time"></dd>
+        </dl>
+        <p class="hint">Payment has not been verified yet, and a playing spot is confirmed only by the organisers.</p>
+        <div class="done-actions">
+          <button type="button" class="mini" id="print-btn">Print or save as PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span><svg aria-hidden="true" viewBox="0 0 22 26"><use href="#i-stumps"/></svg>The Turf Slam player registration</span>
+    <span id="foot-mode"></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const CFG = window.TURF_SLAM_CONFIG;
+  const LIVE = !!(CFG && typeof CFG.apiBase === "string");
+  const API = LIVE ? CFG.apiBase.replace(/\/$/, "") : "";
+  const MAX = 8 * 1024 * 1024;
+  const ROLES = ["Batsman", "Wicket keeper", "Allrounder", "Bowler"];
+  const $ = (s, r = document) => r.querySelector(s);
+
+  const form = $("#reg");
+  const els = {
+    name: $("#name"), age: $("#age"), role: $("#role"),
+    crichero: $("#crichero"), last: $("#last"), consent: $("#consent"),
+  };
+  const files = { photo: null, payment: null };
+  const touched = new Set();
+  let busy = false;
+  let pending = null; // {id, upload_token} after uploads succeed but completion did not
+
+  if (!LIVE) {
+    $("#preview-note").hidden = false;
+    $("#foot-mode").textContent = "Preview";
+  }
+
+  // ---------- helpers ----------
+  const tidy = (s) => s.replace(/\s+/g, " ").trim();
+  const fmtSize = (n) => n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1024 / 1024).toFixed(1) + " MB";
+  function uuid() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const b = crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+    return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+  }
+  let clientToken;
+  try { clientToken = sessionStorage.getItem("ts-client-token"); } catch (_) {}
+  if (!clientToken) { clientToken = uuid(); try { sessionStorage.setItem("ts-client-token", clientToken); } catch (_) {} }
+
+  // ---------- validators (mirror api/_lib/validate.js) ----------
+  const NAME_RE = /^\p{L}[\p{L}\p{M}'’.\- ]*$/u;
+  function normCric(v) {
+    let s = v.trim();
+    if (!s) return { value: null };
+    if (s.length > 300) return { error: "That link is too long. Paste the link from CricHeroes." };
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = "https://" + s;
+    let u;
+    try { u = new URL(s); } catch (_) { return { error: "Enter a full link, like https://cricheroes.com/player-profile/…" }; }
+    if (u.protocol !== "https:" && u.protocol !== "http:") return { error: "Enter a web link that starts with https://" };
+    const host = u.hostname.toLowerCase();
+    const ok = host === "cricheroes.com" || host === "cricheroes.in" || host.endsWith(".cricheroes.com") || host.endsWith(".cricheroes.in") || host.includes("cricheroes");
+    if (!ok) return { error: "This doesn’t look like a CricHeroes link. Copy it from your CricHeroes profile." };
+    u.protocol = "https:";
+    return { value: u.toString() };
+  }
+  const rules = {
+    name() {
+      const v = tidy(els.name.value);
+      if (!v) return "Enter your full name.";
+      if (v.length < 2) return "Enter your full name, at least 2 letters.";
+      if (!NAME_RE.test(v)) return "Use letters, spaces, apostrophes, hyphens or full stops only.";
+      return "";
+    },
+    age() {
+      const v = els.age.value.trim();
+      if (!v) return "Enter your age.";
+      if (!/^\d+$/.test(v)) return "Enter your age as a whole number, like 24.";
+      const n = +v;
+      if (n < 5 || n > 99) return "Enter an age between 5 and 99.";
+      return "";
+    },
+    role() { return ROLES.includes(els.role.value) ? "" : "Select your playing role."; },
+    crichero() { return normCric(els.crichero.value).error || ""; },
+    last() {
+      const v = tidy(els.last.value);
+      if (!v) return "Enter your last tournament, or ‘First tournament’.";
+      if (v.length < 2) return "Enter the tournament name.";
+      return "";
+    },
+    photo() { return files.photo ? "" : "Upload a clear photo of yourself."; },
+    payment() { return files.payment ? "" : "Upload your payment screenshot."; },
+    consent() { return els.consent.checked ? "" : "Tick the box to confirm your details and agree to share them."; },
+  };
+  const order = ["name", "age", "role", "crichero", "last", "photo", "payment", "consent"];
+  const labels = { name: "Name", age: "Age", role: "Role", crichero: "CricHero link", last: "Last Tournament Played", photo: "Image", payment: "Payment Screenshot", consent: "Confirmation" };
+  const inputFor = (k) => k === "photo" || k === "payment" ? $("#" + k) : els[k];
+
+  function setError(k, msg) {
+    const input = inputFor(k);
+    const out = $("#" + k + "-error");
+    out.textContent = msg || "";
+    input.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (k === "photo" || k === "payment") $("#" + k + "-drop").classList.toggle("invalid", !!msg);
+    if (typeof updateOver === "function" && sheetReady) updateOver();
+  }
+  let sheetReady = false;
+  function check(k) { const m = rules[k](); setError(k, m); return m; }
+
+  // ---------- completion indicator ----------
+  const REQUIRED = ["name", "age", "role", "last", "photo", "payment"];
+  const balls = [...document.querySelectorAll(".balls i")];
+  const SHEET = ["name", "age", "role", "crichero", "last", "photo", "payment"];
+  const blank = {};
+  document.querySelectorAll(".sheet li").forEach((li) => { blank[li.dataset.row] = $(".v", li).textContent; });
+  function sheetValue(k) {
+    if (k === "name" || k === "last") return tidy(els[k].value);
+    if (k === "age") return els.age.value.trim() ? "Age " + els.age.value.trim() : "";
+    if (k === "role") return els.role.value;
+    if (k === "crichero") { const r = normCric(els.crichero.value); return r.value ? r.value.replace(/^https:\/\/(www\.)?/, "") : ""; }
+    if (k === "photo" || k === "payment") return files[k] ? files[k].file.name || "Added" : "";
+    return "";
+  }
+  function updateOver() {
+    const n = REQUIRED.filter((k) => !rules[k]()).length;
+    $("#done-n").textContent = n;
+    balls.forEach((b, i) => b.classList.toggle("on", i < n));
+    let inCount = 0;
+    for (const k of SHEET) {
+      const li = document.querySelector(`.sheet li[data-row="${k}"]`);
+      const ok = !rules[k]() && (k !== "crichero" || !!els.crichero.value.trim());
+      const val = ok ? sheetValue(k) : "";
+      const bad = !!$("#" + k + "-error").textContent;
+      if (ok) inCount++;
+      if (ok && !li.classList.contains("filled")) { li.classList.remove("pop"); void li.offsetWidth; li.classList.add("pop"); }
+      li.classList.toggle("filled", ok);
+      li.classList.toggle("bad", bad);
+      $(".v", li).textContent = val || blank[k];
+      $(".tag", li).textContent = bad ? "Check" : ok ? "In" : k === "crichero" ? "Optional" : "Required";
+      const f = inputFor(k).closest(".field"); if (f) f.classList.toggle("ok", ok);
+    }
+    $("#sheet-chip").textContent = `${inCount} of 7 in`;
+  }
+  document.querySelectorAll(".sheet [data-go]").forEach((b) => b.addEventListener("click", () => {
+    const el = inputFor(b.dataset.go);
+    el.closest(".field").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    el.focus({ preventScroll: true });
+  }));
+
+  // ---------- field events ----------
+  for (const k of ["name", "age", "crichero", "last"]) {
+    els[k].addEventListener("blur", () => { touched.add(k); if (els[k].value.trim() || k !== "crichero") check(k); updateOver(); });
+    els[k].addEventListener("input", () => { if (touched.has(k) && $("#" + k + "-error").textContent) check(k); updateOver(); });
+  }
+  els.age.addEventListener("input", () => { const d = els.age.value.replace(/\D+/g, ""); if (d !== els.age.value) els.age.value = d; });
+  els.role.addEventListener("change", () => { els.role.classList.toggle("placeholder", !els.role.value); check("role"); updateOver(); });
+  els.consent.addEventListener("change", () => { if ($("#consent-error").textContent) check("consent"); });
+
+  // ---------- uploads ----------
+  async function sniff(file) {
+    const b = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
+    if ([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a].every((x, i) => b[i] === x)) return "image/png";
+    const s = String.fromCharCode(...b);
+    if (s.slice(0, 4) === "RIFF" && s.slice(8, 12) === "WEBP") return "image/webp";
+    return null;
+  }
+  function setupUpload(key) {
+    const input = $("#" + key);
+    const drop = $("#" + key + "-drop");
+    const empty = $(".drop-empty", drop);
+    const filled = $(".drop-filled", drop);
+    const img = $("img", filled);
+    let url = null;
+
+    function render() {
+      const f = files[key];
+      if (url) { URL.revokeObjectURL(url); url = null; }
+      drop.classList.toggle("filled", !!f);
+      empty.hidden = !!f; filled.hidden = !f;
+      if (f) {
+        url = URL.createObjectURL(f.file);
+        img.src = url;
+        img.alt = key === "photo" ? "Preview of your photo" : "Preview of your payment screenshot";
+        $(".fname", filled).textContent = f.file.name || (key + ".jpg");
+        $(".fsize", filled).textContent = f.type.replace("image/", "").toUpperCase() + ", " + fmtSize(f.file.size);
+      } else { img.removeAttribute("src"); }
+      updateOver();
+    }
+    async function take(file) {
+      if (!file) return;
+      let msg = "";
+      if (file.size === 0) msg = "That file is empty. Choose another image.";
+      else if (file.size > MAX) msg = `That image is ${fmtSize(file.size)}. Choose one under 8 MB.`;
+      let type = null;
+      if (!msg) {
+        type = await sniff(file).catch(() => null);
+        if (!type) msg = "Use a JPG, PNG or WebP image. On iPhone, a photo from your library works.";
+      }
+      if (msg) { setError(key, msg); input.value = ""; return; }
+      if (pending) { abortPending(); }
+      files[key] = { file, type };
+      setError(key, "");
+      render();
+    }
+    input.addEventListener("change", () => take(input.files && input.files[0]));
+    filled.addEventListener("click", (e) => {
+      const act = e.target.closest("[data-act]")?.dataset.act;
+      if (act === "replace") { input.value = ""; input.click(); }
+      if (act === "remove") {
+        files[key] = null; input.value = ""; render();
+        if (pending) abortPending();
+        input.focus({ preventScroll: true });
+      }
+    });
+    ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("dragging"); }));
+    ["dragleave", "dragend"].forEach((t) => drop.addEventListener(t, (e) => { if (!drop.contains(e.relatedTarget)) drop.classList.remove("dragging"); }));
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault(); drop.classList.remove("dragging");
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) take(f);
+    });
+  }
+  setupUpload("photo"); setupUpload("payment");
+  // Dropping a file outside a drop zone must not navigate away from a half-filled form.
+  ["dragover", "drop"].forEach((t) => window.addEventListener(t, (e) => { if (!e.target.closest || !e.target.closest(".drop")) e.preventDefault(); }));
+
+  // ---------- submit ----------
+  const btn = $("#submit"), btnLabel = $("#submit-label"), bar = $("#bar"), notice = $("#notice");
+  function setBusy(on, text) {
+    busy = on;
+    btn.setAttribute("aria-busy", on ? "true" : "false");
+    btn.disabled = on;
+    btnLabel.textContent = text || "Submit registration";
+    const sp = btn.querySelector(".spinner"), st = btn.querySelector(".stumps");
+    if (on && !sp) { const s = document.createElement("span"); s.className = "spinner"; s.setAttribute("aria-hidden", "true"); btn.insertBefore(s, btnLabel); st.style.display = "none"; }
+    if (!on) { sp && sp.remove(); st.style.display = ""; bar.style.width = "0"; }
+  }
+  function showNotice(title, body, bad) {
+    notice.hidden = false;
+    notice.className = "notice" + (bad ? " bad" : "");
+    notice.innerHTML = "";
+    const s = document.createElement("strong"); s.textContent = title;
+    const p = document.createElement("span"); p.textContent = body;
+    notice.append(s, p);
+  }
+  function showSummary(errs) {
+    const box = $("#summary"), list = $("#summary-list");
+    list.innerHTML = "";
+    if (!errs.length) { box.hidden = true; return; }
+    $("#summary-h").textContent = errs.length === 1 ? "Check this before submitting" : `Check these ${errs.length} things before submitting`;
+    for (const [k, m] of errs) {
+      const li = document.createElement("li"); const a = document.createElement("a");
+      a.href = "#" + inputFor(k).id; a.textContent = `${labels[k]}: ${m}`;
+      a.addEventListener("click", (e) => { e.preventDefault(); const el = inputFor(k); el.focus({ preventScroll: true }); el.closest(".field").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); });
+      li.append(a); list.append(li);
+    }
+    box.hidden = false; box.focus();
+  }
+  function applyServerErrors(errors) {
+    const map = { crichero_url: "crichero", last_tournament: "last" };
+    const list = [];
+    for (const [f, m] of Object.entries(errors || {})) {
+      const k = map[f] || f;
+      if (rules[k]) { setError(k, m); list.push([k, m]); }
+    }
+    if (list.length) showSummary(list);
+    return list.length;
+  }
+
+  async function postJSON(path, body) {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 30000);
+    try {
+      const r = await fetch(API + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: ctl.signal });
+      let data = null; try { data = await r.json(); } catch (_) {}
+      return { status: r.status, data: data || { ok: false, message: "The server sent an unexpected reply." } };
+    } catch (e) {
+      return { status: 0, data: { ok: false, message: e.name === "AbortError" ? "The server took too long to reply." : "Couldn’t reach the server. Check your connection." } };
+    } finally { clearTimeout(t); }
+  }
+  function putFile(signedUrl, f, onProgress) {
+    // Browser → private Supabase Storage through a one-time signed upload URL issued by /api/register/start.
+    return new Promise((resolve) => {
+      const x = new XMLHttpRequest();
+      x.open("PUT", signedUrl);
+      x.setRequestHeader("content-type", f.type);
+      x.setRequestHeader("x-upsert", "false");
+      x.setRequestHeader("cache-control", "max-age=3600");
+      x.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(e.loaded); };
+      x.onload = () => resolve(x.status >= 200 && x.status < 300);
+      x.onerror = x.ontimeout = () => resolve(false);
+      x.timeout = 120000;
+      x.send(f.file);
+    });
+  }
+  function abortPending() {
+    const p = pending; pending = null;
+    if (p && LIVE) postJSON("/api/register/abort", p);
+  }
+
+  function payload() {
+    return {
+      client_token: clientToken,
+      name: tidy(els.name.value),
+      age: els.age.value.trim(),
+      role: els.role.value,
+      crichero_url: normCric(els.crichero.value).value,
+      last_tournament: tidy(els.last.value),
+      consent: els.consent.checked,
+      photo: { type: files.photo.type, size: files.photo.file.size },
+      payment: { type: files.payment.type, size: files.payment.file.size },
+    };
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    notice.hidden = true;
+    const errs = [];
+    for (const k of order) { const m = check(k); if (m) errs.push([k, m]); }
+    order.forEach((k) => touched.add(k));
+    if (errs.length) { showSummary(errs); return; }
+    $("#summary").hidden = true;
+
+    if (!LIVE) {
+      showNotice("Everything checks out.", "This is a preview, so nothing was submitted. Real registrations go through once the page is connected to its server.", false);
+      notice.scrollIntoView({ block: "nearest" });
+      return;
+    }
+
+    const body = payload();
+    try {
+      let completeWith = pending;
+      if (!completeWith) {
+        setBusy(true, "Checking details…");
+        const s = await postJSON("/api/register/start", body);
+        if (!s.data.ok) {
+          setBusy(false);
+          if (!applyServerErrors(s.data.errors)) showNotice("Registration not sent.", s.data.message || "Something went wrong. Your details are still here, so try again.", true);
+          return;
+        }
+        if (s.data.already && s.data.reference) { setBusy(false); return succeed(s.data.reference, s.data.created_at, body); }
+        const total = files.photo.file.size + files.payment.file.size;
+        const loaded = { photo: 0, payment: 0 };
+        const prog = () => {
+          const pct = Math.min(99, Math.round(((loaded.photo + loaded.payment) / total) * 100));
+          bar.style.width = pct + "%"; btnLabel.textContent = `Uploading images · ${pct}%`;
+        };
+        setBusy(true, "Uploading images · 0%");
+        const ups = s.data.uploads;
+        const [a, b] = await Promise.all([
+          putFile(ups.photo.signedUrl, files.photo, (n) => { loaded.photo = n; prog(); }),
+          putFile(ups.payment.signedUrl, files.payment, (n) => { loaded.payment = n; prog(); }),
+        ]);
+        if (!a || !b) {
+          postJSON("/api/register/abort", { id: s.data.id, upload_token: s.data.upload_token });
+          setBusy(false);
+          showNotice("Upload didn’t finish.", "Your images didn’t reach the server, so nothing was saved. Check your connection and submit again. Your details are still filled in.", true);
+          return;
+        }
+        completeWith = { id: s.data.id, upload_token: s.data.upload_token };
+        pending = completeWith;
+      }
+      setBusy(true, "Saving registration…");
+      bar.style.width = "100%";
+      const c = await postJSON("/api/register/complete", completeWith);
+      if (!c.data.ok) {
+        setBusy(false);
+        if (c.status && c.status < 500) { pending = null; }
+        if (!applyServerErrors(c.data.errors)) showNotice("Registration not confirmed yet.", (c.data.message || "The server didn’t confirm your registration.") + " Submit again to retry. Your details are still here.", true);
+        return;
+      }
+      pending = null;
+      setBusy(false);
+      succeed(c.data.reference, c.data.created_at, body);
+    } catch (err) {
+      setBusy(false);
+      showNotice("Registration not sent.", "Something went wrong on this page. Your details are still here, so try again.", true);
+    }
+  });
+
+  function succeed(reference, createdAt, body) {
+    $("#ref-out").textContent = reference;
+    $("#f-name").textContent = body.name;
+    $("#f-role").textContent = body.role;
+    const d = createdAt ? new Date(createdAt) : new Date();
+    $("#f-time").textContent = d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+    $("#form-view").hidden = true;
+    const dv = $("#done-view"); dv.hidden = false; dv.focus();
+    dv.scrollIntoView({ block: "start" });
+    try { sessionStorage.removeItem("ts-client-token"); } catch (_) {}
+  }
+  $("#copy-ref").addEventListener("click", async (e) => {
+    const t = $("#ref-out").textContent;
+    try { await navigator.clipboard.writeText(t); e.target.textContent = "Copied"; setTimeout(() => (e.target.textContent = "Copy reference"), 1800); }
+    catch (_) { const r = document.createRange(); r.selectNodeContents($("#ref-out")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
+  const printBtn = $("#print-btn");
+  if (!LIVE) printBtn.closest(".done-actions").hidden = true;
+  printBtn.addEventListener("click", () => window.print());
+
+  sheetReady = true;
+  updateOver();
+})();
+</script>
