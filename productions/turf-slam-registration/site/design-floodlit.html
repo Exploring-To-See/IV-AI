@@ -3,7 +3,7 @@
 <meta name="description" content="Player registration for The Turf Slam cricket tournament.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600&display=swap">
 <style>
 /* Floodlit: a match-night poster. The turf photo is the hero, the logo owns the top,
    one quiet serif line sits in the sky, and a dark match-card form rises out of the grass.
@@ -25,10 +25,8 @@
 
   --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --f-body: "Barlow", "Segoe UI", system-ui, sans-serif;
-  --f-quote: "Instrument Serif", Georgia, "Times New Roman", serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --top-h: clamp(220px, 30vh, 330px);
-  --lamp: 62px;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -66,8 +64,8 @@ html { scroll-padding-top: calc(var(--top-h) + 14px); }
 }
 .top .wrap {
   position: relative; height: 100%;
-  display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  padding-block: max(14px, env(safe-area-inset-top, 0px)) 52px;
+  display: grid; place-items: center;
+  padding-block: max(14px, env(safe-area-inset-top, 0px)) 46px;
 }
 .wrap {
   max-width: 1200px; margin: 0 auto;
@@ -77,52 +75,58 @@ html { scroll-padding-top: calc(var(--top-h) + 14px); }
 @media (min-width: 900px) {
   .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); }
 }
-.brand { display: block; flex: 0 0 auto; }
-.brand img { display: block; width: clamp(170px, 22vw, 300px); height: auto; filter: drop-shadow(0 14px 26px rgba(0,0,0,0.55)); }
-.quote { text-align: right; min-width: 0; }
-.quote p {
-  margin: 0; font: 400 clamp(1.9rem, 4.2vw, 3.6rem)/1.02 var(--f-quote); font-style: italic;
-  color: var(--text); letter-spacing: -0.01em; text-shadow: 0 2px 26px rgba(0,0,0,0.6);
+/* 3D logo: CSS 3D transforms (hyperframes-animation techniques: perspective + preserve-3d).
+   A front face, a stack of darkened copies for a minted gold edge, and a back face that reads correctly,
+   so a full turntable spin looks like a rendered object. */
+.brand { display: block; perspective: 1100px; width: min(400px, 64vw); margin: 0 auto; position: relative; }
+.float { display: block; transform-style: preserve-3d; }
+.icon3d { display: block; position: relative; transform-style: preserve-3d; transform: rotateY(-14deg) rotateX(4deg); }
+.icon3d img { display: block; width: 100%; height: auto; }
+.icon3d .face { position: relative; transform: translateZ(1px); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.icon3d .depth, .icon3d .back { position: absolute; left: 0; top: 0; }
+.icon3d .depth { transform: translateZ(calc(var(--i) * -1.1px)); filter: brightness(0.42) sepia(0.6) saturate(1.5); }
+.icon3d .back { transform: translateZ(-16.5px) rotateY(180deg); filter: brightness(0.85); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.sheen {
+  display: block; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  position: absolute; inset: 0; transform: translateZ(1.5px); pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,250,225,0.75) 48%, transparent 58%) 120% 0 / 300% 100% no-repeat;
+  -webkit-mask: url("assets/turf-slam-logo-1200.webp") center / 100% 100% no-repeat;
+          mask: url("assets/turf-slam-logo-1200.webp") center / 100% 100% no-repeat;
+  opacity: 0.0;
 }
-.quote span {
-  display: block; margin-top: 12px;
-  font: 600 0.78rem/1 var(--f-body); letter-spacing: 0.38em; text-transform: uppercase; color: rgba(238,241,244,0.82);
-}
-@media (max-width: 760px) {
-  .top .wrap { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px; }
-  .quote { text-align: left; }
-  .quote p { font-size: clamp(1.8rem, 8.6vw, 2.4rem); }
-  .quote span { letter-spacing: 0.26em; font-size: 0.7rem; }
+.ground {
+  display: block; position: absolute; left: 18%; right: 18%; bottom: -18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,0.55), transparent); transform-origin: center;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .quote p { animation: settle 1100ms var(--ease) both; }
-  .quote span { animation: settle 1100ms 160ms var(--ease) both; }
-  @keyframes settle { from { transform: translateY(10px); opacity: 0.001; } to { transform: none; opacity: 1; } }
+  .float { animation: bob 5s ease-in-out infinite alternate; }
+  .icon3d { animation: turntable 12s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+  .sheen { animation: glint 12s ease-in-out infinite; }
+  .ground { animation: shadow 12s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+  @keyframes bob { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
+  /* hold and sway, one full turn, settle */
+  @keyframes turntable {
+    0%   { transform: rotateY(-14deg) rotateX(4deg); }
+    22%  { transform: rotateY(12deg) rotateX(2deg); }
+    44%  { transform: rotateY(-14deg) rotateX(4deg); }
+    74%  { transform: rotateY(346deg) rotateX(4deg); }
+    82%  { transform: rotateY(350deg) rotateX(3deg); }
+    100% { transform: rotateY(346deg) rotateX(4deg); }
+  }
+  @keyframes glint {
+    0%, 8% { background-position: 120% 0; opacity: 0; }
+    14% { opacity: 1; }
+    28%, 100% { background-position: -20% 0; opacity: 0; }
+  }
+  @keyframes shadow {
+    0%, 44% { transform: scaleX(1); opacity: 1; }
+    51.5% { transform: scaleX(0.35); opacity: 0.6; }
+    59% { transform: scaleX(1); opacity: 1; }
+    66.5% { transform: scaleX(0.35); opacity: 0.6; }
+    74%, 100% { transform: scaleX(1); opacity: 1; }
+  }
 }
 
-/* floodlights: four lamp heads at the screen corners, cones aimed at the form */
-.beams { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; mix-blend-mode: screen; }
-.beam { position: absolute; left: 0; top: 0; width: 150vmax; height: 52vmax; transform-origin: 0 50%; }
-.cone {
-  position: absolute; inset: 0; transform-origin: 0 50%;
-  background: linear-gradient(90deg, rgba(255,247,214,0.62) 0%, rgba(255,247,214,0.20) 30%, rgba(255,247,214,0.05) 60%, transparent 80%);
-  clip-path: polygon(0 47.5%, 100% 0, 100% 100%, 0 52.5%);
-  filter: blur(10px); opacity: var(--beam, 0.24);
-}
-@media (max-width: 760px) { .beams { --beam: 0.14; } }
-.lamps { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
-.lamp { position: absolute; width: var(--lamp); height: var(--lamp); margin: calc(var(--lamp) / -2) 0 0 calc(var(--lamp) / -2); left: 0; top: 0; }
-.lamp::before {
-  content: ""; position: absolute; inset: -110%; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,250,228,0.55) 0%, rgba(255,246,210,0.18) 30%, transparent 62%);
-}
-.lamp svg { position: relative; width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 10px rgba(255,250,230,0.9)); }
-@media (prefers-reduced-motion: no-preference) {
-  .lamp, .beam { animation: poweron 900ms steps(1, end) both; }
-  .cone { animation: sway 13s ease-in-out infinite alternate; }
-  @keyframes poweron { 0% { opacity: 0; } 18% { opacity: 1; } 30% { opacity: 0.25; } 44% { opacity: 1; } 56% { opacity: 0.6; } 70%, 100% { opacity: 1; } }
-  @keyframes sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
-}
 
 /* ---------- Card ---------- */
 .stage { position: relative; z-index: 1; padding-top: calc(var(--top-h) - 18px); padding-bottom: 32px; }
@@ -338,7 +342,6 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 640px) {
-  :root { --lamp: 44px; }
   .card { border-radius: 18px; }
   .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .grid .field[data-w="full-sm"] { grid-column: 1 / -1; }
@@ -354,7 +357,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   .drop-filled img { width: 76px; height: 76px; }
 }
 @media print {
-  .bg, .top, .beams, .lamps, .foot, .done-actions, .ref .mini, .divider { display: none !important; }
+  .bg, .top, .foot, .done-actions, .ref .mini, .divider { display: none !important; }
   .stage { padding-top: 0; }
   body { background: #fff; color: #000; }
   .stage { margin: 0; }
@@ -382,26 +385,33 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 <header class="top">
   <div class="photo" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="brand" href="#top" id="top"><img src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="The Turf Slam" fetchpriority="high"></a>
-    <div class="quote">
-      <p>Play under the lights.</p>
-      <span>Turf cricket, after dark</span>
-    </div>
+    <a class="brand" href="#top" id="top" aria-label="The Turf Slam">
+      <span class="float"><span class="icon3d">
+        <img class="face" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="The Turf Slam" fetchpriority="high">
+        <img class="depth" style="--i:1" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:2" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:3" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:4" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:5" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:6" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:7" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:8" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:9" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:10" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:11" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:12" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:13" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:14" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="depth" style="--i:15" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <img class="back" src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="">
+        <span class="sheen" aria-hidden="true"></span>
+      </span></span>
+      <span class="ground" aria-hidden="true"></span>
+    </a>
   </div>
 </header>
 
-<div class="beams" aria-hidden="true">
-  <div class="beam" data-c="tl"><div class="cone"></div></div>
-  <div class="beam" data-c="tr"><div class="cone"></div></div>
-  <div class="beam" data-c="bl"><div class="cone"></div></div>
-  <div class="beam" data-c="br"><div class="cone"></div></div>
-</div>
-<div class="lamps" aria-hidden="true">
-  <div class="lamp" data-c="tl"><svg viewBox="0 0 40 40"><rect x="3" y="7" width="34" height="26" rx="5" fill="#1b2027" stroke="#3a424d" stroke-width="1.5"/><g fill="#fffbea"><circle cx="11" cy="14" r="3.4"/><circle cx="20" cy="14" r="3.4"/><circle cx="29" cy="14" r="3.4"/><circle cx="11" cy="23" r="3.4"/><circle cx="20" cy="23" r="3.4"/><circle cx="29" cy="23" r="3.4"/></g></svg></div>
-  <div class="lamp" data-c="tr"><svg viewBox="0 0 40 40"><rect x="3" y="7" width="34" height="26" rx="5" fill="#1b2027" stroke="#3a424d" stroke-width="1.5"/><g fill="#fffbea"><circle cx="11" cy="14" r="3.4"/><circle cx="20" cy="14" r="3.4"/><circle cx="29" cy="14" r="3.4"/><circle cx="11" cy="23" r="3.4"/><circle cx="20" cy="23" r="3.4"/><circle cx="29" cy="23" r="3.4"/></g></svg></div>
-  <div class="lamp" data-c="bl"><svg viewBox="0 0 40 40"><rect x="3" y="7" width="34" height="26" rx="5" fill="#1b2027" stroke="#3a424d" stroke-width="1.5"/><g fill="#fffbea"><circle cx="11" cy="14" r="3.4"/><circle cx="20" cy="14" r="3.4"/><circle cx="29" cy="14" r="3.4"/><circle cx="11" cy="23" r="3.4"/><circle cx="20" cy="23" r="3.4"/><circle cx="29" cy="23" r="3.4"/></g></svg></div>
-  <div class="lamp" data-c="br"><svg viewBox="0 0 40 40"><rect x="3" y="7" width="34" height="26" rx="5" fill="#1b2027" stroke="#3a424d" stroke-width="1.5"/><g fill="#fffbea"><circle cx="11" cy="14" r="3.4"/><circle cx="20" cy="14" r="3.4"/><circle cx="29" cy="14" r="3.4"/><circle cx="11" cy="23" r="3.4"/><circle cx="20" cy="23" r="3.4"/><circle cx="29" cy="23" r="3.4"/></g></svg></div>
-</div>
+
 
 <main class="stage">
   <div class="wrap">
@@ -1074,27 +1084,3 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 })();
 </script>
 
-<script>
-/* Floodlights: place a lamp at each screen corner and aim its cone at the form's centre line. Decorative only. */
-(() => {
-  "use strict";
-  const lamps = [...document.querySelectorAll(".lamp")];
-  const beams = [...document.querySelectorAll(".beam")];
-  const delays = { tl: 0, tr: 160, br: 320, bl: 480 };
-  function place() {
-    const w = innerWidth, h = innerHeight;
-    const inset = Math.max(10, Math.min(22, w * 0.02));
-    const pos = { tl: [inset, inset], tr: [w - inset, inset], bl: [inset, h - inset], br: [w - inset, h - inset] };
-    const tx = w / 2, ty = h * 0.6;
-    for (const el of [...lamps, ...beams]) {
-      const [x, y] = pos[el.dataset.c];
-      const ang = Math.atan2(ty - y, tx - x) * 180 / Math.PI;
-      if (el.classList.contains("beam")) el.style.transform = `translate(${x}px, ${y}px) translateY(-50%) rotate(${ang}deg)`;
-      else el.style.transform = `translate(${x}px, ${y}px) rotate(${ang - 90}deg)`;
-      el.style.animationDelay = delays[el.dataset.c] + "ms";
-    }
-  }
-  place();
-  addEventListener("resize", place, { passive: true });
-})();
-</script>
