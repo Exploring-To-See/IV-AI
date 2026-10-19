@@ -1,0 +1,8 @@
+# Keep non-site files out of the deployment (Vercel would otherwise serve them as static files).
+node_modules
+tests
+supabase
+brand
+README.md
+.env
+.env.*

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Turf Slam Organiser Console</title>
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">TS</span><span class="brand-name">THE TURF SLAM</span><span class="brand-sub">Organiser console</span></div>
+    <div class="topbar-actions" id="session-bar" hidden>
+      <span class="who" id="who"></span>
+      <button type="button" class="btn btn-ghost" id="sign-out">Sign out</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Setup needed: config.js still has placeholders -->
+    <section class="panel narrow" id="view-setup" hidden>
+      <h1>Console not configured</h1>
+      <p>Open <code>admin/js/config.js</code> and paste the Supabase Project URL and the anon public key, then redeploy.</p>
+    </section>
+
+    <!-- Sign in -->
+    <section class="panel narrow" id="view-login" hidden>
+      <h1>Organiser sign in</h1>
+      <form id="login-form" novalidate>
+        <label for="login-email">Email</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary" id="login-submit">Sign in</button>
+      </form>
+    </section>
+
+    <!-- Signed in, but not on the organiser list -->
+    <section class="panel narrow" id="view-denied" hidden>
+      <h1>No access</h1>
+      <p>This account is not on the organiser list. Ask the tournament admin to add you, then sign in again.</p>
+      <button type="button" class="btn btn-ghost" id="denied-sign-out">Sign out</button>
+    </section>
+
+    <!-- Console -->
+    <section id="view-app" hidden>
+      <div class="counts" id="counts" aria-live="polite"></div>
+
+      <div class="toolbar">
+        <label class="field">
+          <span>Status</span>
+          <select id="filter-status">
+            <option value="submitted">All submitted</option>
+            <option value="pending_review">Pending review</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="incomplete">Incomplete uploads</option>
+            <option value="all">Everything</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Role</span>
+          <select id="filter-role">
+            <option value="">All roles</option>
+            <option>Batsman</option>
+            <option>Wicket keeper</option>
+            <option>Allrounder</option>
+            <option>Bowler</option>
+          </select>
+        </label>
+        <label class="field grow">
+          <span>Search</span>
+          <input id="filter-search" type="search" placeholder="Name or TS- reference" autocomplete="off">
+        </label>
+        <div class="toolbar-buttons">
+          <button type="button" class="btn btn-ghost" id="refresh">Refresh</button>
+          <button type="button" class="btn btn-primary" id="export-csv">Export CSV</button>
+        </div>
+      </div>
+
+      <p class="status-line" id="status-line" role="status"></p>
+
+      <div class="table-wrap">
+        <table class="grid">
+          <thead>
+            <tr>
+              <th scope="col">Reference</th>
+              <th scope="col">Name</th>
+              <th scope="col">Age</th>
+              <th scope="col">Role</th>
+              <th scope="col">Status</th>
+              <th scope="col">Submitted</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-labelledby="drawer-title" role="dialog" aria-modal="true" hidden>
+    <div class="drawer-head">
+      <h2 id="drawer-title">Registration</h2>
+      <button type="button" class="btn btn-ghost" id="drawer-close" aria-label="Close">Close</button>
+    </div>
+    <div class="drawer-body">
+      <dl class="facts" id="drawer-facts"></dl>
+      <div class="images">
+        <figure>
+          <figcaption>Player photo</figcaption>
+          <div class="img-slot" id="img-photo"></div>
+        </figure>
+        <figure>
+          <figcaption>Payment screenshot</figcaption>
+          <div class="img-slot" id="img-payment"></div>
+        </figure>
+      </div>
+      <p class="hint">Image links expire after 60 seconds. Reopen the registration to load them again.</p>
+      <div class="review" id="review">
+        <label for="review-note">Organiser note (optional, visible only to organisers)</label>
+        <textarea id="review-note" maxlength="1000" rows="3"></textarea>
+        <div class="review-buttons">
+          <button type="button" class="btn btn-approve" data-status="approved">Approve</button>
+          <button type="button" class="btn btn-reject" data-status="rejected">Reject</button>
+          <button type="button" class="btn btn-ghost" data-status="pending_review">Back to pending</button>
+        </div>
+        <p class="form-error" id="review-error" role="alert" hidden></p>
+      </div>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"
+          integrity="sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok"
+          crossorigin="anonymous"></script>
+  <script src="/admin/js/config.js"></script>
+  <script src="/admin/js/admin.js"></script>
+</body>
+</html>

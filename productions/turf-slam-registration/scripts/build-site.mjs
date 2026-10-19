@@ -1,5 +1,6 @@
 // Builds site/index.html (the deployed page) from site/page.html (the same page, published as the Claude artifact).
-// page.html carries no document skeleton; everything before the first <svg> moves into <head>.
+// page.html carries no document skeleton; everything before the first <svg> moves into <head>,
+// and the trailing inline <script> becomes site/app.js.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -7,7 +8,13 @@ const root = fileURLToPath(new URL("../site/", import.meta.url));
 const page = readFileSync(root + "page.html", "utf8");
 const cut = page.indexOf("<svg");
 const head = page.slice(0, cut).trim();
-const body = page.slice(cut).trim();
+let body = page.slice(cut).trim();
+
+// The live site's CSP is script-src 'self', so the inline script moves to site/app.js.
+const m = body.match(/<script>([\s\S]*?)<\/script>\s*$/);
+if (!m) throw new Error("page.html must end with its inline <script>");
+writeFileSync(root + "app.js", m[1].trim() + "\n");
+body = body.slice(0, m.index).trimEnd() + '\n<script src="app.js"></script>';
 
 const html = `<!doctype html>
 <html lang="en-IN">
