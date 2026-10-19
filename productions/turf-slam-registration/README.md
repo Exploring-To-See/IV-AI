@@ -148,3 +148,15 @@ npm test
 - The deployed page self-hosts its three fonts in `site/fonts/` (Barlow, Barlow Condensed, Big Shoulders Display; SIL Open Font License 1.1, latin and latin-ext), so a slow Google Fonts fetch never swaps in a wider fallback. The artifact copy still loads them from Google Fonts.
 - Design styles applied (IV-AI `style-library`): S3 Listicle build (the numbered team sheet that fills in as the player types, with matching numbers on each field) and S9 Tool-card list (the chip above the sheet and the chunky pills).
 - `brand/turf-night-original.png` is the supplied turf photo; the page uses WebP copies at 1122 px (phones) and a 2× upscale (desktop).
+
+## Design editions (artifacts only)
+
+Three alternative looks for the same page, built from Ishan's "15 editing styles" list (`research/styles/README.md`). Each keeps the seven fields and the page script byte for byte, and is excluded from the Vercel deploy by `.vercelignore`.
+
+| File | Style | Artifact |
+|---|---|---|
+| `site/design-lemmino.html` | LEMMiNO: letterboxed cinematic dark, one gold accent, chapter cards | https://claude.ai/artifact/3AGWwAZASJUWctWdzetvho |
+| `site/design-kurzgesagt.html` | Kurzgesagt: flat-vector floodlit stadium over the real photo | https://claude.ai/artifact/Vj4xVey6a43kbv6NZk7u7F |
+| `site/design-johnnyharris.html` | Johnny Harris: the ground as a marked-up map, seven-stop route, dossier form | https://claude.ai/artifact/2sXZPHAbSA1mGXfwTorYey |
+
+To make one of them the live page, copy it over `site/page.html` and run `node scripts/build-site.mjs`.

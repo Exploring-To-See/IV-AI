@@ -1,0 +1,1214 @@
+<title>Turf Slam Field Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Player registration for The Turf Slam cricket tournament.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Permanent+Marker&family=Special+Elite&display=swap">
+<style>
+/* Field Notes (Johnny Harris map storytelling).
+   World: a dark walnut desk with topo maps under the props. On it, a warm-graded print of the
+   night turf, marked up in marker: boundary, 30-yard circle, pitch, and a seven-stop route that
+   ends at the crease. The form is a typed dossier sheet taped to the desk. Inputs stay straight. */
+:root {
+  color-scheme: dark;
+  --desk: #231a13;
+  --desk-2: #2e2219;
+  --paper: #f3ead6;
+  --paper-2: #e9dec5;
+  --card: #fffaf0;
+  --ink: #231b14;
+  --ink-soft: #5a4d3e;
+  --cream: #f1e7d0;
+  --cream-soft: #cdbd9e;
+  --marker: #ffd36b;
+  --red: #b3261e;
+  --red-hot: #e2483c;
+  --pen: #2448a8;
+  --danger: #a3211a;
+  --danger-bg: #fbe6e1;
+  --rule: rgba(35, 27, 20, 0.16);
+  --rule-strong: rgba(35, 27, 20, 0.45);
+
+  --f-disp: "Archivo", "Arial Narrow", sans-serif;
+  --f-body: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --f-type: "Special Elite", "Courier New", serif;
+  --f-hand: "Permanent Marker", "Comic Sans MS", cursive;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --field-h: 54px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: #6e5843 #1a130d; }
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--cream);
+  font: 400 1rem/1.55 var(--f-body);
+  overflow-x: hidden;
+}
+::selection { background: var(--marker); color: var(--ink); }
+img { max-width: 100%; }
+
+/* ---------- The desk ---------- */
+.desk {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 18% 8%, rgba(255, 186, 102, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 60% at 90% 100%, rgba(0, 0, 0, 0.45), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='480'%3E%3Cg fill='none' stroke='%23f1d9a8' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M0 40Q160 6 320 40T640 40'/%3E%3Cpath d='M0 92Q160 60 320 92T640 92'/%3E%3Cpath d='M0 150Q160 196 320 150T640 150'/%3E%3Cpath d='M0 204Q160 244 320 204T640 204'/%3E%3Cpath d='M0 262Q160 230 320 262T640 262'/%3E%3Cpath d='M0 330Q160 286 320 330T640 330'/%3E%3Cpath d='M0 388Q160 420 320 388T640 388'/%3E%3Cpath d='M0 444Q160 470 320 444T640 444'/%3E%3C/g%3E%3C/svg%3E"),
+    var(--grain),
+    linear-gradient(160deg, var(--desk-2), var(--desk) 55%);
+}
+.page {
+  position: relative; z-index: 1;
+  max-width: 1360px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: clamp(20px, 4vw, 48px) 24px;
+}
+@media (min-width: 900px) {
+  .page {
+    padding-left: max(48px, env(safe-area-inset-left, 0px));
+    padding-right: max(48px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* ---------- Masthead ---------- */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(24px, 3.5vw, 56px);
+}
+.brand { display: block; border-radius: 8px; }
+.brand:focus-visible { outline: 3px solid var(--marker); outline-offset: 6px; }
+.brand img {
+  display: block; width: 100%; max-width: 340px; height: auto;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.55));
+}
+.headline { min-width: 0; }
+h1 {
+  margin: 0;
+  font-family: var(--f-disp);
+  font-weight: 850;
+  font-stretch: 68%;
+  font-size: clamp(3.2rem, 7.4vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.012em;
+  color: var(--cream);
+  text-wrap: balance;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.4);
+}
+.scrawl { display: block; width: min(560px, 72%); height: 22px; margin-top: 10px; overflow: visible; }
+.scrawl path { fill: none; stroke: var(--marker); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Main ---------- */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: start;
+  margin-top: clamp(32px, 4.4vw, 64px);
+}
+.intro { min-width: 0; align-self: stretch; }
+.intro h2 {
+  margin: 0 0 8px;
+  font: 800 clamp(1.7rem, 2.5vw, 2.3rem)/1.02 var(--f-disp); font-stretch: 72%;
+  color: var(--cream); text-wrap: balance;
+}
+.intro > p { margin: 0; color: var(--cream-soft); max-width: 42ch; font-size: 1.04rem; }
+.board { margin-top: 26px; }
+@media (min-width: 1081px) and (min-height: 880px) {
+  .board { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 22px); }
+}
+
+/* The map print */
+.plate {
+  margin: 0; position: relative;
+  background: #f4ecda; padding: 10px 10px 0;
+  border-radius: 2px;
+  box-shadow: 0 26px 50px -22px rgba(0, 0, 0, 0.85), 0 2px 5px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1.1deg);
+}
+.plate::before, .plate::after {
+  content: ""; position: absolute; z-index: 3; width: 92px; height: 26px;
+  background: rgba(236, 222, 176, 0.62) var(--grain);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.plate::before { top: -6px; left: -4px; transform: rotate(-28deg); }
+.plate::after { top: -6px; right: -4px; transform: rotate(26deg); }
+.map {
+  position: relative; overflow: hidden;
+  aspect-ratio: 1122 / 700;
+  background: #14100c;
+}
+.map img {
+  position: absolute; left: 0; top: -71.4286%; width: 100%; height: auto; max-width: none;
+  filter: sepia(0.32) saturate(1.12) contrast(1.08) brightness(0.8);
+}
+.map .grade { position: absolute; inset: 0; background: linear-gradient(170deg, rgba(255, 168, 70, 0.55), rgba(190, 90, 20, 0.35)); mix-blend-mode: soft-light; }
+.map .vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 55% 58%, transparent 48%, rgba(24, 12, 2, 0.62) 100%); }
+.map .fgrain { position: absolute; inset: 0; background: var(--grain); opacity: 0.55; mix-blend-mode: overlay; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.plate figcaption {
+  padding: 10px 6px 12px;
+  font: 400 1rem/1.3 var(--f-type); color: var(--ink);
+}
+
+/* map ink */
+.ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.chalk { stroke: #fff4dc; stroke-width: 6; opacity: 0.92; }
+.chalk.thin { stroke-width: 3; opacity: 0.55; }
+.pencil { stroke: #fff4dc; stroke-width: 3.5; opacity: 0.8; }
+.yel { stroke: var(--marker); stroke-width: 6; }
+.route-base { fill: none; stroke: #fff4dc; stroke-width: 3; stroke-dasharray: 4 13; stroke-linecap: round; opacity: 0.7; }
+.seg { fill: none; stroke: var(--red-hot); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pin circle { fill: #2a1f16; stroke: #fff4dc; stroke-width: 5; }
+.pin text { fill: #fff4dc; font: 800 40px var(--f-disp); font-stretch: 72%; text-anchor: middle; dominant-baseline: central; }
+.note-t { font: 400 62px var(--f-hand); fill: var(--marker); paint-order: stroke; stroke: #1c120a; stroke-width: 11px; stroke-linejoin: round; }
+.note-s { font: 400 36px var(--f-hand); fill: #fff4dc; paint-order: stroke; stroke: #1c120a; stroke-width: 7px; stroke-linejoin: round; }
+
+.page:has(.sheet li[data-row="name"].filled) .seg[data-seg="name"],
+.page:has(.sheet li[data-row="age"].filled) .seg[data-seg="age"],
+.page:has(.sheet li[data-row="role"].filled) .seg[data-seg="role"],
+.page:has(.sheet li[data-row="crichero"].filled) .seg[data-seg="crichero"],
+.page:has(.sheet li[data-row="last"].filled) .seg[data-seg="last"],
+.page:has(.sheet li[data-row="photo"].filled) .seg[data-seg="photo"] { stroke-dashoffset: 0; }
+.page:has(.sheet li[data-row="name"].filled) .pin[data-pin="name"] circle,
+.page:has(.sheet li[data-row="age"].filled) .pin[data-pin="age"] circle,
+.page:has(.sheet li[data-row="role"].filled) .pin[data-pin="role"] circle,
+.page:has(.sheet li[data-row="crichero"].filled) .pin[data-pin="crichero"] circle,
+.page:has(.sheet li[data-row="last"].filled) .pin[data-pin="last"] circle,
+.page:has(.sheet li[data-row="photo"].filled) .pin[data-pin="photo"] circle,
+.page:has(.sheet li[data-row="payment"].filled) .pin[data-pin="payment"] circle { fill: var(--red-hot); stroke: #fff4dc; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawon 1500ms var(--ease-out) var(--d, 0ms) forwards; }
+  .fadein { opacity: 0; animation: fade 700ms var(--ease-out) var(--d, 0ms) forwards; }
+  .seg { transition: stroke-dashoffset 800ms var(--ease-out); }
+  .pin circle { transition: fill 300ms var(--ease-out); }
+  @keyframes drawon { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+}
+
+/* ---------- The route (team sheet) ---------- */
+.sheet { margin-top: 26px; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1.5px solid rgba(241, 231, 208, 0.4); }
+.sheet-head h3 { margin: 0; font: 800 1.7rem/1 var(--f-disp); font-stretch: 72%; color: var(--cream); }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  font: 400 0.95rem/1 var(--f-type); color: var(--ink); background: var(--paper);
+  border-radius: 2px; padding: 7px 11px 6px 9px; transform: rotate(1.5deg);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+.chip svg { width: 15px; height: 17px; color: var(--red); }
+.sheet ol { list-style: none; margin: 0; padding: 4px 0 0; }
+.sheet li { position: relative; }
+.sheet li::before {
+  content: ""; position: absolute; left: 25px; top: calc(50% + 16px); height: calc(100% - 32px);
+  border-left: 2px dashed rgba(241, 231, 208, 0.38);
+}
+.sheet li:last-child::before { display: none; }
+.sheet li.filled::before { border-left: 3px solid var(--red-hot); left: 24.5px; }
+.sheet button {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 48px;
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 5px 4px;
+  border-radius: 6px;
+}
+.sheet button:hover .v { color: var(--cream); }
+.sheet button:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
+.sheet .n {
+  justify-self: center; display: grid; place-items: center; width: 32px; height: 32px;
+  border: 2px solid rgba(241, 231, 208, 0.55); border-radius: 52% 46% 50% 48% / 47% 53% 46% 54%;
+  background: var(--desk);
+  font: 800 1.05rem/1 var(--f-disp); font-stretch: 72%; font-variant-numeric: tabular-nums; color: var(--cream-soft);
+  transition: background-color 260ms var(--ease-out), border-color 260ms var(--ease-out), color 260ms var(--ease-out);
+}
+.sheet .slot { min-width: 0; display: grid; gap: 0; }
+.sheet .k { font: 600 0.84rem/1.2 var(--f-body); color: var(--cream-soft); }
+.sheet .v { font: 500 1.02rem/1.3 var(--f-body); color: rgba(241, 231, 208, 0.62); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet .tag { font: 400 0.86rem/1 var(--f-type); color: var(--cream-soft); }
+.sheet .ks { display: none; }
+.sheet li.filled .n { background: var(--red-hot); border-color: var(--red-hot); color: #fff8ea; }
+.sheet li.filled .v { color: var(--cream); }
+.sheet li.filled .tag { color: var(--marker); }
+.sheet li.bad .n { border-color: #ff9a8a; color: #ff9a8a; }
+.sheet li.bad .tag { color: #ff9a8a; }
+@media (prefers-reduced-motion: no-preference) {
+  .sheet li.pop .n { animation: pop 420ms var(--ease-out); }
+  @keyframes pop { 0% { transform: scale(0.7); } 100% { transform: none; } }
+}
+.sheet-note { margin: 14px 0 0; color: var(--cream-soft); font-size: 0.92rem; }
+
+/* ---------- The dossier sheet ---------- */
+.card {
+  color-scheme: light;
+  position: relative;
+  background-color: var(--paper);
+  background-image: var(--grain), linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 30%, rgba(120, 90, 50, 0.06));
+  color: var(--ink);
+  border-radius: 2px;
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.85), 0 2px 6px rgba(0, 0, 0, 0.3);
+  padding: clamp(24px, 3.2vw, 46px);
+  min-width: 0;
+  caret-color: var(--pen);
+  accent-color: var(--red);
+}
+.card::before {
+  content: ""; position: absolute; top: -15px; left: 50%; width: 150px; height: 34px; z-index: 2;
+  background: rgba(236, 222, 176, 0.7) var(--grain);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transform: translateX(-50%) rotate(-2.4deg);
+}
+.card::after {
+  content: ""; position: absolute; inset: 6px -8px -10px 10px; z-index: -1;
+  background: #ddd0b3; border-radius: 2px;
+  box-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.8);
+}
+@media (min-width: 900px) {
+  .card::after { transform: rotate(0.9deg); }
+  .card {
+    padding-left: 76px;
+    background-image: var(--grain),
+      linear-gradient(90deg, transparent 50px, rgba(179, 38, 30, 0.45) 50px, rgba(179, 38, 30, 0.45) 51.5px, transparent 51.5px, transparent 55px, rgba(179, 38, 30, 0.3) 55px, rgba(179, 38, 30, 0.3) 56px, transparent 56px),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 30%, rgba(120, 90, 50, 0.06));
+  }
+}
+.card ::selection { background: #f4d469; color: var(--ink); }
+.card-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 16px 24px; padding-bottom: 20px; border-bottom: 2px solid var(--ink);
+}
+.card-head h2 { margin: 0; font: 850 clamp(1.9rem, 3vw, 2.5rem)/0.95 var(--f-disp); font-stretch: 68%; letter-spacing: -0.005em; }
+.card-head p { margin: 8px 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+.over { display: grid; justify-items: end; gap: 8px; }
+.over-label { font: 600 0.88rem/1 var(--f-body); color: var(--ink-soft); }
+.over-row { display: flex; align-items: center; gap: 16px; }
+.balls { display: flex; gap: 5px; }
+.balls i {
+  width: 12px; height: 12px; border-radius: 50% 45% 52% 48%;
+  border: 1.5px solid var(--rule-strong); background: transparent;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+.balls i.on { background: var(--red); border-color: var(--red); }
+.count-wrap { position: relative; display: inline-block; padding: 0 4px; }
+.over-count {
+  position: relative; z-index: 1;
+  font: 400 1.75rem/1 var(--f-type); font-variant-numeric: tabular-nums; color: var(--ink);
+  min-width: 3ch; display: inline-block; text-align: center;
+}
+.ring { position: absolute; left: -16px; right: -16px; top: -13px; bottom: -13px; width: calc(100% + 32px); height: calc(100% + 26px); overflow: visible; pointer-events: none; }
+.ring path { fill: none; stroke: var(--red); stroke-width: 2.6; stroke-linecap: round; opacity: 0.9; }
+
+.preview-note {
+  position: relative;
+  display: flex; gap: 12px; align-items: flex-start;
+  margin-top: 24px; padding: 14px 16px;
+  background: #f6e08e var(--grain); color: var(--ink); font-size: 0.95rem;
+  box-shadow: 0 10px 18px -12px rgba(60, 40, 10, 0.6), 0 1px 2px rgba(60, 40, 10, 0.25);
+}
+.preview-note svg { width: 20px; height: 20px; flex: 0 0 auto; margin-top: 2px; color: var(--ink); }
+
+.summary {
+  margin-top: 20px; padding: 14px 16px; border-radius: 3px;
+  background: var(--danger-bg); color: var(--ink); border: 1.5px solid rgba(163, 33, 26, 0.5);
+}
+.summary:focus { outline: 3px solid var(--danger); outline-offset: 2px; }
+.summary h3 { margin: 0 0 6px; font: 700 1.05rem/1.3 var(--f-body); color: var(--danger); }
+.summary ul { margin: 0; padding-left: 1.1em; }
+.summary a { color: var(--ink); text-underline-offset: 3px; }
+.summary a:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+.notice {
+  margin-top: 20px; padding: 14px 16px; border-radius: 3px; background: var(--card); color: var(--ink);
+  border: 1.5px solid var(--rule-strong);
+}
+.notice strong { display: block; margin-bottom: 2px; }
+.notice.bad { background: var(--danger-bg); border-color: rgba(163, 33, 26, 0.5); }
+
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.section { padding-top: 34px; }
+.section + .section { margin-top: 8px; }
+legend {
+  float: left;
+  display: flex; align-items: center; gap: 12px; padding: 10px 18px 9px 12px; margin-bottom: 22px;
+  font: 400 1.3rem/1 var(--f-type); color: var(--ink);
+  background: var(--card);
+  border-top: 7px solid var(--card); outline: 0; background-clip: padding-box;
+  box-sizing: border-box;
+  box-shadow: inset 0 1.5px 0 rgba(179, 38, 30, 0.6), 0 6px 14px -8px rgba(60, 40, 10, 0.55), 0 1px 2px rgba(60, 40, 10, 0.2), 0 -7px 0 var(--card);
+  transform: rotate(-0.8deg);
+}
+.num {
+  font: 800 0.95rem/1 var(--f-disp); font-stretch: 72%; font-variant-numeric: tabular-nums;
+  background: var(--ink); color: var(--paper); border-radius: 50%; width: 30px; height: 30px; display: grid; place-items: center;
+}
+.fields { display: grid; gap: 22px; clear: both; }
+.row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; }
+.uploads { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; clear: both; }
+.field { display: grid; gap: 7px; min-width: 0; align-content: start; }
+.label { font: 600 1rem/1.25 var(--f-body); color: var(--ink); display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; }
+.fn {
+  position: relative;
+  align-self: center; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 6px;
+  border-radius: 52% 46% 50% 48% / 47% 53% 46% 54%;
+  font: 800 0.95rem/1 var(--f-disp); font-stretch: 72%; font-variant-numeric: tabular-nums; background: var(--ink); color: var(--paper);
+  transition: background-color 220ms var(--ease-out);
+}
+.fn::after {
+  content: ""; position: absolute; inset: -9px -11px; opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath d='M30 4C14 1 3 12 4 24c1 12 13 18 25 16 12-2 17-12 15-21C42 9 33 3 20 6' fill='none' stroke='%23b3261e' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  transition: opacity 200ms var(--ease-out);
+}
+.field:focus-within .fn::after { opacity: 1; }
+.field.ok .fn { background: var(--red); }
+.req { color: var(--red); font-weight: 700; margin-left: 2px; }
+.opt { color: var(--ink-soft); font-weight: 500; font-size: 0.9rem; }
+.hint { margin: -2px 0 0; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.4; }
+.input, .select {
+  width: 100%; height: var(--field-h);
+  font: 500 1.0625rem/1.2 var(--f-body); /* >=16px keeps iOS from zooming */
+  color: var(--ink); background: #fffdf8;
+  border: 1.5px solid var(--rule-strong); border-radius: 4px;
+  padding: 0 14px;
+  box-shadow: inset 0 1px 2px rgba(60, 40, 10, 0.08);
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.input::placeholder { color: #6e6253; opacity: 1; }
+.input:hover, .select:hover { border-color: var(--ink); }
+.input:focus-visible, .select:focus-visible, .check input:focus-visible + .box, .btn:focus-visible, .mini:focus-visible, .drop:focus-within {
+  outline: 3px solid var(--pen); outline-offset: 2px;
+}
+.input:focus, .select:focus { border-color: var(--ink); }
+.select {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23231b14' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+.select.placeholder { color: #6e6253; }
+[aria-invalid="true"] { border-color: var(--danger) !important; background-color: #fff8f5; }
+.error { margin: 0; min-height: 0; color: var(--danger); font-size: 0.92rem; font-weight: 500; display: flex; gap: 6px; align-items: flex-start; }
+.error:empty { display: none; }
+
+/* uploads: photo slots with corner mounts */
+.drop {
+  --mount: rgba(35, 27, 20, 0.5);
+  position: relative; border-radius: 3px; min-height: 148px;
+  border: 1.5px dashed var(--rule-strong);
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(135deg, var(--mount) 0 10px, transparent 10px),
+    linear-gradient(225deg, var(--mount) 0 10px, transparent 10px),
+    linear-gradient(45deg, var(--mount) 0 10px, transparent 10px),
+    linear-gradient(315deg, var(--mount) 0 10px, transparent 10px);
+  background-size: 18px 18px; background-repeat: no-repeat;
+  background-position: 4px 4px, calc(100% - 4px) 4px, 4px calc(100% - 4px), calc(100% - 4px) calc(100% - 4px);
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.drop:hover { border-color: var(--ink); }
+.drop.dragging { border-color: var(--pen); border-style: solid; background-color: #eef1fb; }
+.drop.invalid { border-color: var(--danger); }
+.drop .file-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.drop.filled .file-input { pointer-events: none; }
+.drop-empty { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 22px 16px; pointer-events: none; }
+.drop-empty svg { width: 34px; height: 34px; color: var(--red); }
+.drop-empty b { font-weight: 600; font-size: 1rem; }
+.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 4px; }
+.pill-s { font: 400 0.84rem/1 var(--f-type); color: var(--ink); background: var(--paper-2); border-radius: 2px; padding: 6px 9px 5px; }
+.drop-empty .dt { display: none; }
+@media (hover: hover) and (pointer: fine) { .drop-empty .dt { display: inline; } }
+.drop-filled { display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 14px; padding: 16px; align-items: center; }
+.drop-filled img {
+  width: 84px; height: 84px; object-fit: cover; display: block; background: var(--paper-2);
+  border: 4px solid #fff; box-shadow: 0 3px 8px rgba(60, 40, 10, 0.35);
+}
+.fmeta { min-width: 0; display: grid; gap: 2px; }
+.fname { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fsize { color: var(--ink-soft); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.factions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.mini {
+  min-height: 44px; padding: 0 14px; border-radius: 4px; cursor: pointer;
+  font: 600 0.95rem/1 var(--f-body); color: var(--ink); background: transparent; border: 1.5px solid var(--rule-strong);
+}
+.mini:hover { border-color: var(--ink); background: var(--paper-2); }
+.mini.ghost { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding: 0 8px; }
+.mini.ghost:hover { background: transparent; color: var(--danger); }
+
+/* consent + submit */
+.consent { margin-top: 28px; padding-top: 24px; border-top: 1px dashed var(--rule-strong); display: grid; gap: 8px; }
+.check { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 12px; align-items: start; cursor: pointer; }
+.check input { position: absolute; opacity: 0; width: 26px; height: 26px; margin: 0; }
+.check .box {
+  width: 26px; height: 26px; border-radius: 3px; border: 1.5px solid var(--rule-strong); background: #fffdf8;
+  display: grid; place-items: center; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.check .box svg { width: 16px; height: 16px; color: #fff8ea; opacity: 0; transform: scale(0.6); transition: opacity 160ms, transform 200ms var(--ease-out); }
+.check input:checked + .box { background: var(--red); border-color: var(--red); }
+.check input:checked + .box svg { opacity: 1; transform: none; }
+.check input[aria-invalid="true"] + .box { border-color: var(--danger); }
+.check-text { font-size: 0.98rem; line-height: 1.45; color: var(--ink); }
+
+.actions { margin-top: 26px; display: grid; gap: 12px; }
+.btn {
+  position: relative; width: 100%; min-height: 60px; border: 0; border-radius: 4px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  background: var(--ink); color: var(--paper);
+  font: 800 1.6rem/1 var(--f-disp); font-stretch: 70%; letter-spacing: 0.005em;
+  box-shadow: 0 12px 22px -12px rgba(35, 27, 20, 0.8);
+  transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+  overflow: hidden;
+}
+.btn:hover { background: #3a2c20; }
+.btn:active { transform: translateY(1px); }
+.btn svg.stumps { width: 22px; height: 26px; color: var(--marker); }
+.btn[aria-busy="true"] { cursor: progress; background: #3d3024; }
+.btn[disabled] { cursor: not-allowed; }
+.btn .bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--marker); transition: width 220ms linear; }
+.spinner { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid rgba(243, 234, 214, 0.35); border-top-color: var(--marker); animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+.fine { margin: 0; color: var(--ink-soft); font-size: 0.88rem; text-align: center; }
+
+/* confirmation */
+.done { display: grid; gap: 22px; }
+.done-top { display: flex; gap: 16px; align-items: center; }
+.done-top svg { width: 44px; height: 52px; color: var(--red); flex: 0 0 auto; }
+.done h2 { margin: 0; font: 850 clamp(2.2rem, 4vw, 3.2rem)/0.92 var(--f-disp); font-stretch: 68%; }
+.done:focus { outline: none; }
+.ref {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+  background: var(--ink); color: var(--paper); border-radius: 4px; padding: 16px 20px;
+}
+.ref small { display: block; font: 600 0.9rem/1 var(--f-body); color: var(--cream-soft); margin-bottom: 8px; }
+.ref output { font: 400 clamp(1.8rem, 4.6vw, 2.6rem)/1 var(--f-type); letter-spacing: 0.06em; color: var(--marker); font-variant-numeric: tabular-nums; }
+.ref .mini { color: var(--paper); border-color: rgba(243, 234, 214, 0.45); }
+.ref .mini:hover { background: rgba(243, 234, 214, 0.1); border-color: var(--paper); }
+.ref .mini:focus-visible { outline-color: var(--marker); }
+.done p { margin: 0; max-width: 60ch; }
+.facts { margin: 0; display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 10px 20px; border-top: 1px dashed var(--rule-strong); padding-top: 18px; }
+.facts dt { color: var(--ink-soft); font-size: 0.92rem; }
+.facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.pill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #9a6a00; }
+.done-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* footer */
+.foot {
+  margin-top: clamp(40px, 6vw, 80px); padding-top: 18px; border-top: 1px dashed rgba(241, 231, 208, 0.25);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  color: var(--cream-soft); font: 400 0.95rem/1.4 var(--f-type);
+}
+.foot svg { width: 14px; height: 16px; color: var(--marker); vertical-align: -2px; margin-right: 8px; }
+.sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .board { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+  .sheet { margin-top: 22px; }
+  .sheet-head, .sheet-note { display: none; }
+  .sheet ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 0; }
+  .sheet li::before { left: calc(50% + 19px); top: 22px; height: 0; width: calc(100% - 32px); border-left: 0; border-top: 2px dashed rgba(241, 231, 208, 0.38); }
+  .sheet li.filled::before { left: calc(50% + 19px); border-left: 0; border-top: 3px solid var(--red-hot); }
+  .sheet button { grid-template-columns: minmax(0,1fr); justify-items: center; text-align: center; gap: 4px; padding: 6px 2px; min-height: 64px; }
+  .sheet .v, .sheet .tag, .sheet .kf { display: none; }
+  .sheet .ks { display: inline; }
+  .sheet .k { font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+}
+@media (max-width: 760px) {
+  .masthead { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .brand img { max-width: min(230px, 62vw); }
+  h1 { font-size: clamp(2.6rem, 12.8vw, 4.4rem); }
+  .scrawl { width: 78%; height: 18px; margin-top: 6px; }
+  .main { margin-top: 26px; gap: 34px; }
+  .intro h2 { font-size: 1.5rem; margin-bottom: 0; }
+  .intro > p, .sheet { display: none; }
+  .board { margin-top: 18px; }
+  .plate { padding: 7px 7px 0; }
+  .plate figcaption { font-size: 0.92rem; padding: 8px 4px 10px; }
+  .row-2, .uploads { grid-template-columns: minmax(0, 1fr); }
+  .over { justify-items: start; }
+  .card-head { align-items: flex-start; }
+  .card::after { inset: 8px -4px -9px 8px; }
+  legend { font-size: 1.15rem; }
+}
+@media print {
+  .desk, .masthead .scrawl, .intro, .foot, .done-actions, .ref .mini, .card::before, .card::after { display: none !important; }
+  body, .page { background: #fff; color: #000; }
+  .main { display: block; margin: 0; }
+  .card { box-shadow: none; padding: 0; background: #fff; }
+  .brand img { max-width: 200px; filter: none; }
+  h1 { color: #000; text-shadow: none; font-size: 2.4rem; }
+  .ref { background: #fff; color: #000; border: 2px solid #000; }
+  .ref output { color: #000; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-stumps" viewBox="0 0 22 26"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6v19M11 6v19M18 6v19"/><path d="M3 3h7.5M11.5 3H19" stroke-width="1.8"/></g></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6"/></g></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></g></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5l-5-4.5-6 6"/><path d="M3 18l4-3.5 2.5 2"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></g></symbol>
+</svg>
+
+<div class="desk" aria-hidden="true"></div>
+
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="#top" id="top" aria-label="The Turf Slam">
+      <img src="assets/turf-slam-logo-1200.webp" width="1200" height="452" alt="The Turf Slam" decoding="async" fetchpriority="high">
+    </a>
+    <div class="headline">
+      <h1>Registration form</h1>
+      <svg class="scrawl" viewBox="0 0 560 22" preserveAspectRatio="none" aria-hidden="true">
+        <path class="draw" pathLength="1" style="--d:200ms" d="M4 14C90 8 190 6 300 9s190 4 252-2M30 19c110-5 260-7 380-4"/>
+      </svg>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="intro" aria-labelledby="intro-h">
+      <h2 id="intro-h">Bring your game. We’ll set the stage.</h2>
+      <p>Seven entries and two images. Your route across the ground fills in as you go.</p>
+      <div class="board">
+        <figure class="plate">
+          <div class="map">
+            <img src="assets/turf-night-1122.webp" srcset="assets/turf-night-1122.webp 1122w, assets/turf-night-2244.webp 2244w" sizes="(max-width: 1080px) 100vw, 42vw" width="1122" height="1402" alt="" decoding="async">
+            <div class="grade"></div>
+            <div class="vig"></div>
+            <div class="fgrain"></div>
+            <svg viewBox="0 500 1122 700" aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="n"/>
+                  <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+              </defs>
+              <g class="ink" filter="url(#rough)">
+                <ellipse class="chalk draw" pathLength="1" style="--d:150ms" cx="640" cy="905" rx="585" ry="262" transform="rotate(14 640 905)"/>
+                <ellipse class="chalk thin draw" pathLength="1" style="--d:420ms" cx="636" cy="900" rx="596" ry="254" transform="rotate(15.5 636 900)"/>
+                <ellipse class="pencil draw" pathLength="1" style="--d:650ms" cx="650" cy="882" rx="300" ry="132" transform="rotate(18 650 882)"/>
+                <path class="yel draw" pathLength="1" style="--d:900ms" d="M486 826L541 802L832 926L772 960Z"/>
+                <path class="yel draw" pathLength="1" style="--d:1150ms" d="M500 838L556 813M757 951L815 925"/>
+                <text class="note-s fadein" style="--d:1300ms" x="870" y="632" transform="rotate(12 870 632)">boundary</text>
+              </g>
+              <path class="route-base fadein" style="--d:1200ms" d="M150 1125C140 1030 160 960 205 905C250 850 300 800 380 760C470 715 560 700 660 705C780 712 900 740 960 790C1020 850 1040 960 1010 1040C975 1010 900 990 835 975"/>
+              <path class="seg" data-seg="name" pathLength="1" d="M150 1125C140 1030 160 960 205 905"/>
+              <path class="seg" data-seg="age" pathLength="1" d="M205 905C250 850 300 800 380 760"/>
+              <path class="seg" data-seg="role" pathLength="1" d="M380 760C470 715 560 700 660 705"/>
+              <path class="seg" data-seg="crichero" pathLength="1" d="M660 705C780 712 900 740 960 790"/>
+              <path class="seg" data-seg="last" pathLength="1" d="M960 790C1020 850 1040 960 1010 1040"/>
+              <path class="seg" data-seg="photo" pathLength="1" d="M1010 1040C975 1010 900 990 835 975"/>
+              <g class="pin" data-pin="name" transform="translate(150 1125)"><circle r="33"/><text>1</text></g>
+              <g class="pin" data-pin="age" transform="translate(205 905)"><circle r="33"/><text>2</text></g>
+              <g class="pin" data-pin="role" transform="translate(380 760)"><circle r="33"/><text>3</text></g>
+              <g class="pin" data-pin="crichero" transform="translate(660 705)"><circle r="33"/><text>4</text></g>
+              <g class="pin" data-pin="last" transform="translate(960 790)"><circle r="33"/><text>5</text></g>
+              <g class="pin" data-pin="photo" transform="translate(1010 1040)"><circle r="33"/><text>6</text></g>
+              <g class="pin" data-pin="payment" transform="translate(835 975)"><circle r="33"/><text>7</text></g>
+              <g class="fadein" style="--d:1500ms">
+                <text class="note-t" x="225" y="1135">your next innings</text>
+                <text class="note-t" x="395" y="1190">starts here</text>
+              </g>
+              <g class="ink" filter="url(#rough)">
+                <path class="yel draw" pathLength="1" style="--d:1700ms" d="M300 1078C320 1000 400 920 505 858"/>
+                <path class="yel draw" pathLength="1" style="--d:2300ms" d="M468 858L507 856L490 890"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption>The ground, marked up: seven stops from the boundary to the crease.</figcaption>
+        </figure>
+
+        <nav class="sheet" aria-label="Your team sheet">
+          <div class="sheet-head">
+            <h3>Your route</h3>
+            <span class="chip"><svg aria-hidden="true" viewBox="0 0 22 26"><use href="#i-stumps"/></svg><span id="sheet-chip">0 of 7 in</span></span>
+          </div>
+          <ol>
+            <li data-row="name"><button type="button" data-go="name"><span class="n" aria-hidden="true">1</span><span class="slot"><span class="k"><span class="kf">Name</span><span class="ks">Name</span></span><span class="v">Your full name</span></span><span class="tag">Required</span></button></li>
+            <li data-row="age"><button type="button" data-go="age"><span class="n" aria-hidden="true">2</span><span class="slot"><span class="k"><span class="kf">Age</span><span class="ks">Age</span></span><span class="v">Whole number</span></span><span class="tag">Required</span></button></li>
+            <li data-row="role"><button type="button" data-go="role"><span class="n" aria-hidden="true">3</span><span class="slot"><span class="k"><span class="kf">Role</span><span class="ks">Role</span></span><span class="v">Your playing role</span></span><span class="tag">Required</span></button></li>
+            <li data-row="crichero"><button type="button" data-go="crichero"><span class="n" aria-hidden="true">4</span><span class="slot"><span class="k"><span class="kf">CricHero link</span><span class="ks">CricHeroes</span></span><span class="v">Optional</span></span><span class="tag">Optional</span></button></li>
+            <li data-row="last"><button type="button" data-go="last"><span class="n" aria-hidden="true">5</span><span class="slot"><span class="k"><span class="kf">Last tournament</span><span class="ks">Last played</span></span><span class="v">Or ‘First tournament’</span></span><span class="tag">Required</span></button></li>
+            <li data-row="photo"><button type="button" data-go="photo"><span class="n" aria-hidden="true">6</span><span class="slot"><span class="k"><span class="kf">Your photo</span><span class="ks">Photo</span></span><span class="v">Clear photo of yourself</span></span><span class="tag">Required</span></button></li>
+            <li data-row="payment"><button type="button" data-go="payment"><span class="n" aria-hidden="true">7</span><span class="slot"><span class="k"><span class="kf">Payment screenshot</span><span class="ks">Payment</span></span><span class="v">Confirmation screen</span></span><span class="tag">Required</span></button></li>
+          </ol>
+          <p class="sheet-note">Images: JPG, PNG or WebP, up to 8 MB each. The organisers review payment screenshots by hand.</p>
+        </nav>
+      </div>
+    </aside>
+
+    <section class="card" aria-labelledby="card-h" id="card">
+      <div id="form-view">
+        <div class="card-head">
+          <div>
+            <h2 id="card-h">Player registration</h2>
+            <p>Fields marked <span class="req" aria-hidden="true">*</span><span class="sr">with an asterisk</span> are required.</p>
+          </div>
+          <div class="over" aria-live="polite">
+            <span class="over-label" id="over-label">Required fields done</span>
+            <div class="over-row">
+              <div class="balls" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="count-wrap">
+                <span class="over-count" id="over-count" aria-describedby="over-label"><span id="done-n">0</span>/6</span>
+                <svg class="ring" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="draw" pathLength="1" style="--d:700ms" d="M70 6C40 3 10 12 8 30c-2 16 26 25 56 24 30-1 52-9 50-27C112 11 86 4 52 9"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-note" id="preview-note" hidden>
+          <svg aria-hidden="true"><use href="#i-info"/></svg>
+          <span><strong>Preview.</strong> This copy of the page is not connected to the registration server, so nothing you enter here is sent or stored.</span>
+        </div>
+
+        <div class="summary" id="summary" role="alert" tabindex="-1" hidden>
+          <h3 id="summary-h">Check these before submitting</h3>
+          <ul id="summary-list"></ul>
+        </div>
+
+        <form id="reg" novalidate>
+          <fieldset class="section">
+            <legend><span class="num" aria-hidden="true">01</span>Player details</legend>
+            <div class="fields">
+              <div class="field">
+                <label class="label" for="name"><span class="fn" aria-hidden="true">1</span>Name <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Your full name" required aria-describedby="name-error">
+                <p class="error" id="name-error"></p>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label class="label" for="age"><span class="fn" aria-hidden="true">2</span>Age <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="age" name="age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="e.g. 24" required aria-describedby="age-error">
+                  <p class="error" id="age-error"></p>
+                </div>
+                <div class="field">
+                  <label class="label" for="role"><span class="fn" aria-hidden="true">3</span>Role <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select placeholder" id="role" name="role" required aria-describedby="role-error">
+                    <option value="" selected disabled>Select your playing role</option>
+                    <option>Batsman</option>
+                    <option>Wicket keeper</option>
+                    <option>Allrounder</option>
+                    <option>Bowler</option>
+                  </select>
+                  <p class="error" id="role-error"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="crichero"><span class="fn" aria-hidden="true">4</span>CricHero link <span class="opt">(optional)</span></label>
+                <p class="hint" id="crichero-hint">Paste your CricHeroes player-profile link or a share link from the app.</p>
+                <input class="input" id="crichero" name="crichero_url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://cricheroes.com/player-profile/…" aria-describedby="crichero-hint crichero-error">
+                <p class="error" id="crichero-error"></p>
+              </div>
+              <div class="field">
+                <label class="label" for="last"><span class="fn" aria-hidden="true">5</span>Last Tournament Played <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="last-hint">New to tournaments? Enter ‘First tournament’.</p>
+                <input class="input" id="last" name="last_tournament" type="text" autocomplete="off" maxlength="120" placeholder="Tournament name" required aria-describedby="last-hint last-error">
+                <p class="error" id="last-error"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="section">
+            <legend><span class="num" aria-hidden="true">02</span>Your uploads</legend>
+            <div class="uploads">
+              <div class="field" data-upload="photo">
+                <label class="label" for="photo"><span class="fn" aria-hidden="true">6</span>Image <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="photo-hint">Upload a clear photo of yourself.</p>
+                <div class="drop" id="photo-drop">
+                  <input class="file-input" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="photo-hint photo-meta photo-error">
+                  <div class="drop-empty">
+                    <svg aria-hidden="true"><use href="#i-upload"/></svg>
+                    <b>Choose a photo<span class="dt"> or drag it here</span></b>
+                    <span class="pills" id="photo-meta"><span class="pill-s">JPG, PNG or WebP</span><span class="pill-s">Up to 8 MB</span></span>
+                  </div>
+                  <div class="drop-filled" hidden>
+                    <img alt="" width="84" height="84">
+                    <div class="fmeta">
+                      <span class="fname"></span><span class="fsize"></span>
+                      <div class="factions">
+                        <button type="button" class="mini" data-act="replace">Replace</button>
+                        <button type="button" class="mini ghost" data-act="remove">Remove</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="error" id="photo-error"></p>
+              </div>
+              <div class="field" data-upload="payment">
+                <label class="label" for="payment"><span class="fn" aria-hidden="true">7</span>Payment Screenshot <span class="req" aria-hidden="true">*</span></label>
+                <p class="hint" id="payment-hint">Upload your payment confirmation screenshot.</p>
+                <div class="drop" id="payment-drop">
+                  <input class="file-input" id="payment" name="payment" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="payment-hint payment-meta payment-error">
+                  <div class="drop-empty">
+                    <svg aria-hidden="true"><use href="#i-receipt"/></svg>
+                    <b>Choose a screenshot<span class="dt"> or drag it here</span></b>
+                    <span class="pills" id="payment-meta"><span class="pill-s">JPG, PNG or WebP</span><span class="pill-s">Up to 8 MB</span></span>
+                  </div>
+                  <div class="drop-filled" hidden>
+                    <img alt="" width="84" height="84">
+                    <div class="fmeta">
+                      <span class="fname"></span><span class="fsize"></span>
+                      <div class="factions">
+                        <button type="button" class="mini" data-act="replace">Replace</button>
+                        <button type="button" class="mini ghost" data-act="remove">Remove</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <p class="error" id="payment-error"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="consent field">
+            <label class="check" for="consent">
+              <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+              <span class="box" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+              <span class="check-text">I confirm these details are correct and agree to share my information and uploads with the tournament organisers for registration and payment verification.</span>
+            </label>
+            <p class="error" id="consent-error"></p>
+          </div>
+
+          <div class="notice" id="notice" role="status" hidden></div>
+
+          <div class="actions">
+            <button class="btn" type="submit" id="submit">
+              <svg class="stumps" aria-hidden="true"><use href="#i-stumps"/></svg>
+              <span id="submit-label">Submit registration</span>
+              <span class="bar" id="bar"></span>
+            </button>
+            <p class="fine">Your photo and payment screenshot are stored privately and seen only by the organisers.</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="done" id="done-view" tabindex="-1" hidden>
+        <div class="done-top">
+          <svg aria-hidden="true" viewBox="0 0 22 26"><use href="#i-stumps"/></svg>
+          <h2>Registration received</h2>
+        </div>
+        <div class="ref">
+          <div><small>Your reference</small><output id="ref-out"></output></div>
+          <button type="button" class="mini" id="copy-ref">Copy reference</button>
+        </div>
+        <p>Your registration has been received. Keep your reference for future communication. Your payment screenshot will be reviewed by the organisers.</p>
+        <dl class="facts">
+          <dt>Player</dt><dd id="f-name"></dd>
+          <dt>Role</dt><dd id="f-role"></dd>
+          <dt>Uploads</dt><dd>Player photo and payment screenshot received</dd>
+          <dt>Payment</dt><dd><span class="pill">Awaiting organiser review</span></dd>
+          <dt>Submitted</dt><dd id="f-time"></dd>
+        </dl>
+        <p class="hint">Payment has not been verified yet, and a playing spot is confirmed only by the organisers.</p>
+        <div class="done-actions">
+          <button type="button" class="mini" id="print-btn">Print or save as PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span><svg aria-hidden="true" viewBox="0 0 22 26"><use href="#i-stumps"/></svg>The Turf Slam player registration</span>
+    <span id="foot-mode"></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const CFG = window.TURF_SLAM_CONFIG;
+  const LIVE = !!(CFG && typeof CFG.apiBase === "string");
+  const API = LIVE ? CFG.apiBase.replace(/\/$/, "") : "";
+  const MAX = 8 * 1024 * 1024;
+  const ROLES = ["Batsman", "Wicket keeper", "Allrounder", "Bowler"];
+  const $ = (s, r = document) => r.querySelector(s);
+
+  const form = $("#reg");
+  const els = {
+    name: $("#name"), age: $("#age"), role: $("#role"),
+    crichero: $("#crichero"), last: $("#last"), consent: $("#consent"),
+  };
+  const files = { photo: null, payment: null };
+  const touched = new Set();
+  let busy = false;
+  let pending = null; // {id, upload_token} after uploads succeed but completion did not
+
+  if (!LIVE) {
+    $("#preview-note").hidden = false;
+    $("#foot-mode").textContent = "Preview";
+  }
+
+  // ---------- helpers ----------
+  const tidy = (s) => s.replace(/\s+/g, " ").trim();
+  const fmtSize = (n) => n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1024 / 1024).toFixed(1) + " MB";
+  function uuid() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const b = crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+    return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+  }
+  let clientToken;
+  try { clientToken = sessionStorage.getItem("ts-client-token"); } catch (_) {}
+  if (!clientToken) { clientToken = uuid(); try { sessionStorage.setItem("ts-client-token", clientToken); } catch (_) {} }
+
+  // ---------- validators (mirror api/_lib/validate.js) ----------
+  const NAME_RE = /^\p{L}[\p{L}\p{M}'’.\- ]*$/u;
+  function normCric(v) {
+    let s = v.trim();
+    if (!s) return { value: null };
+    if (s.length > 300) return { error: "That link is too long. Paste the link from CricHeroes." };
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = "https://" + s;
+    let u;
+    try { u = new URL(s); } catch (_) { return { error: "Enter a full link, like https://cricheroes.com/player-profile/…" }; }
+    if (u.protocol !== "https:" && u.protocol !== "http:") return { error: "Enter a web link that starts with https://" };
+    const host = u.hostname.toLowerCase();
+    const ok = host === "cricheroes.com" || host === "cricheroes.in" || host.endsWith(".cricheroes.com") || host.endsWith(".cricheroes.in") || host.includes("cricheroes");
+    if (!ok) return { error: "This doesn’t look like a CricHeroes link. Copy it from your CricHeroes profile." };
+    u.protocol = "https:";
+    return { value: u.toString() };
+  }
+  const rules = {
+    name() {
+      const v = tidy(els.name.value);
+      if (!v) return "Enter your full name.";
+      if (v.length < 2) return "Enter your full name, at least 2 letters.";
+      if (!NAME_RE.test(v)) return "Use letters, spaces, apostrophes, hyphens or full stops only.";
+      return "";
+    },
+    age() {
+      const v = els.age.value.trim();
+      if (!v) return "Enter your age.";
+      if (!/^\d+$/.test(v)) return "Enter your age as a whole number, like 24.";
+      const n = +v;
+      if (n < 5 || n > 99) return "Enter an age between 5 and 99.";
+      return "";
+    },
+    role() { return ROLES.includes(els.role.value) ? "" : "Select your playing role."; },
+    crichero() { return normCric(els.crichero.value).error || ""; },
+    last() {
+      const v = tidy(els.last.value);
+      if (!v) return "Enter your last tournament, or ‘First tournament’.";
+      if (v.length < 2) return "Enter the tournament name.";
+      return "";
+    },
+    photo() { return files.photo ? "" : "Upload a clear photo of yourself."; },
+    payment() { return files.payment ? "" : "Upload your payment screenshot."; },
+    consent() { return els.consent.checked ? "" : "Tick the box to confirm your details and agree to share them."; },
+  };
+  const order = ["name", "age", "role", "crichero", "last", "photo", "payment", "consent"];
+  const labels = { name: "Name", age: "Age", role: "Role", crichero: "CricHero link", last: "Last Tournament Played", photo: "Image", payment: "Payment Screenshot", consent: "Confirmation" };
+  const inputFor = (k) => k === "photo" || k === "payment" ? $("#" + k) : els[k];
+
+  function setError(k, msg) {
+    const input = inputFor(k);
+    const out = $("#" + k + "-error");
+    out.textContent = msg || "";
+    input.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (k === "photo" || k === "payment") $("#" + k + "-drop").classList.toggle("invalid", !!msg);
+    if (typeof updateOver === "function" && sheetReady) updateOver();
+  }
+  let sheetReady = false;
+  function check(k) { const m = rules[k](); setError(k, m); return m; }
+
+  // ---------- completion indicator ----------
+  const REQUIRED = ["name", "age", "role", "last", "photo", "payment"];
+  const balls = [...document.querySelectorAll(".balls i")];
+  const SHEET = ["name", "age", "role", "crichero", "last", "photo", "payment"];
+  const blank = {};
+  document.querySelectorAll(".sheet li").forEach((li) => { blank[li.dataset.row] = $(".v", li).textContent; });
+  function sheetValue(k) {
+    if (k === "name" || k === "last") return tidy(els[k].value);
+    if (k === "age") return els.age.value.trim() ? "Age " + els.age.value.trim() : "";
+    if (k === "role") return els.role.value;
+    if (k === "crichero") { const r = normCric(els.crichero.value); return r.value ? r.value.replace(/^https:\/\/(www\.)?/, "") : ""; }
+    if (k === "photo" || k === "payment") return files[k] ? files[k].file.name || "Added" : "";
+    return "";
+  }
+  function updateOver() {
+    const n = REQUIRED.filter((k) => !rules[k]()).length;
+    $("#done-n").textContent = n;
+    balls.forEach((b, i) => b.classList.toggle("on", i < n));
+    let inCount = 0;
+    for (const k of SHEET) {
+      const li = document.querySelector(`.sheet li[data-row="${k}"]`);
+      const ok = !rules[k]() && (k !== "crichero" || !!els.crichero.value.trim());
+      const val = ok ? sheetValue(k) : "";
+      const bad = !!$("#" + k + "-error").textContent;
+      if (ok) inCount++;
+      if (ok && !li.classList.contains("filled")) { li.classList.remove("pop"); void li.offsetWidth; li.classList.add("pop"); }
+      li.classList.toggle("filled", ok);
+      li.classList.toggle("bad", bad);
+      $(".v", li).textContent = val || blank[k];
+      $(".tag", li).textContent = bad ? "Check" : ok ? "In" : k === "crichero" ? "Optional" : "Required";
+      const f = inputFor(k).closest(".field"); if (f) f.classList.toggle("ok", ok);
+    }
+    $("#sheet-chip").textContent = `${inCount} of 7 in`;
+  }
+  document.querySelectorAll(".sheet [data-go]").forEach((b) => b.addEventListener("click", () => {
+    const el = inputFor(b.dataset.go);
+    el.closest(".field").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    el.focus({ preventScroll: true });
+  }));
+
+  // ---------- field events ----------
+  for (const k of ["name", "age", "crichero", "last"]) {
+    els[k].addEventListener("blur", () => { touched.add(k); if (els[k].value.trim() || k !== "crichero") check(k); updateOver(); });
+    els[k].addEventListener("input", () => { if (touched.has(k) && $("#" + k + "-error").textContent) check(k); updateOver(); });
+  }
+  els.age.addEventListener("input", () => { const d = els.age.value.replace(/\D+/g, ""); if (d !== els.age.value) els.age.value = d; });
+  els.role.addEventListener("change", () => { els.role.classList.toggle("placeholder", !els.role.value); check("role"); updateOver(); });
+  els.consent.addEventListener("change", () => { if ($("#consent-error").textContent) check("consent"); });
+
+  // ---------- uploads ----------
+  async function sniff(file) {
+    const b = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
+    if ([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a].every((x, i) => b[i] === x)) return "image/png";
+    const s = String.fromCharCode(...b);
+    if (s.slice(0, 4) === "RIFF" && s.slice(8, 12) === "WEBP") return "image/webp";
+    return null;
+  }
+  function setupUpload(key) {
+    const input = $("#" + key);
+    const drop = $("#" + key + "-drop");
+    const empty = $(".drop-empty", drop);
+    const filled = $(".drop-filled", drop);
+    const img = $("img", filled);
+    let url = null;
+
+    function render() {
+      const f = files[key];
+      if (url) { URL.revokeObjectURL(url); url = null; }
+      drop.classList.toggle("filled", !!f);
+      empty.hidden = !!f; filled.hidden = !f;
+      if (f) {
+        url = URL.createObjectURL(f.file);
+        img.src = url;
+        img.alt = key === "photo" ? "Preview of your photo" : "Preview of your payment screenshot";
+        $(".fname", filled).textContent = f.file.name || (key + ".jpg");
+        $(".fsize", filled).textContent = f.type.replace("image/", "").toUpperCase() + ", " + fmtSize(f.file.size);
+      } else { img.removeAttribute("src"); }
+      updateOver();
+    }
+    async function take(file) {
+      if (!file) return;
+      let msg = "";
+      if (file.size === 0) msg = "That file is empty. Choose another image.";
+      else if (file.size > MAX) msg = `That image is ${fmtSize(file.size)}. Choose one under 8 MB.`;
+      let type = null;
+      if (!msg) {
+        type = await sniff(file).catch(() => null);
+        if (!type) msg = "Use a JPG, PNG or WebP image. On iPhone, a photo from your library works.";
+      }
+      if (msg) { setError(key, msg); input.value = ""; return; }
+      if (pending) { abortPending(); }
+      files[key] = { file, type };
+      setError(key, "");
+      render();
+    }
+    input.addEventListener("change", () => take(input.files && input.files[0]));
+    filled.addEventListener("click", (e) => {
+      const act = e.target.closest("[data-act]")?.dataset.act;
+      if (act === "replace") { input.value = ""; input.click(); }
+      if (act === "remove") {
+        files[key] = null; input.value = ""; render();
+        if (pending) abortPending();
+        input.focus({ preventScroll: true });
+      }
+    });
+    ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("dragging"); }));
+    ["dragleave", "dragend"].forEach((t) => drop.addEventListener(t, (e) => { if (!drop.contains(e.relatedTarget)) drop.classList.remove("dragging"); }));
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault(); drop.classList.remove("dragging");
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) take(f);
+    });
+  }
+  setupUpload("photo"); setupUpload("payment");
+  // Dropping a file outside a drop zone must not navigate away from a half-filled form.
+  ["dragover", "drop"].forEach((t) => window.addEventListener(t, (e) => { if (!e.target.closest || !e.target.closest(".drop")) e.preventDefault(); }));
+
+  // ---------- submit ----------
+  const btn = $("#submit"), btnLabel = $("#submit-label"), bar = $("#bar"), notice = $("#notice");
+  function setBusy(on, text) {
+    busy = on;
+    btn.setAttribute("aria-busy", on ? "true" : "false");
+    btn.disabled = on;
+    btnLabel.textContent = text || "Submit registration";
+    const sp = btn.querySelector(".spinner"), st = btn.querySelector(".stumps");
+    if (on && !sp) { const s = document.createElement("span"); s.className = "spinner"; s.setAttribute("aria-hidden", "true"); btn.insertBefore(s, btnLabel); st.style.display = "none"; }
+    if (!on) { sp && sp.remove(); st.style.display = ""; bar.style.width = "0"; }
+  }
+  function showNotice(title, body, bad) {
+    notice.hidden = false;
+    notice.className = "notice" + (bad ? " bad" : "");
+    notice.innerHTML = "";
+    const s = document.createElement("strong"); s.textContent = title;
+    const p = document.createElement("span"); p.textContent = body;
+    notice.append(s, p);
+  }
+  function showSummary(errs) {
+    const box = $("#summary"), list = $("#summary-list");
+    list.innerHTML = "";
+    if (!errs.length) { box.hidden = true; return; }
+    $("#summary-h").textContent = errs.length === 1 ? "Check this before submitting" : `Check these ${errs.length} things before submitting`;
+    for (const [k, m] of errs) {
+      const li = document.createElement("li"); const a = document.createElement("a");
+      a.href = "#" + inputFor(k).id; a.textContent = `${labels[k]}: ${m}`;
+      a.addEventListener("click", (e) => { e.preventDefault(); const el = inputFor(k); el.focus({ preventScroll: true }); el.closest(".field").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); });
+      li.append(a); list.append(li);
+    }
+    box.hidden = false; box.focus();
+  }
+  function applyServerErrors(errors) {
+    const map = { crichero_url: "crichero", last_tournament: "last" };
+    const list = [];
+    for (const [f, m] of Object.entries(errors || {})) {
+      const k = map[f] || f;
+      if (rules[k]) { setError(k, m); list.push([k, m]); }
+    }
+    if (list.length) showSummary(list);
+    return list.length;
+  }
+
+  async function postJSON(path, body) {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 30000);
+    try {
+      const r = await fetch(API + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: ctl.signal });
+      let data = null; try { data = await r.json(); } catch (_) {}
+      return { status: r.status, data: data || { ok: false, message: "The server sent an unexpected reply." } };
+    } catch (e) {
+      return { status: 0, data: { ok: false, message: e.name === "AbortError" ? "The server took too long to reply." : "Couldn’t reach the server. Check your connection." } };
+    } finally { clearTimeout(t); }
+  }
+  function putFile(signedUrl, f, onProgress) {
+    // Browser → private Supabase Storage through a one-time signed upload URL issued by /api/register/start.
+    return new Promise((resolve) => {
+      const x = new XMLHttpRequest();
+      x.open("PUT", signedUrl);
+      x.setRequestHeader("content-type", f.type);
+      x.setRequestHeader("x-upsert", "false");
+      x.setRequestHeader("cache-control", "max-age=3600");
+      x.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(e.loaded); };
+      x.onload = () => resolve(x.status >= 200 && x.status < 300);
+      x.onerror = x.ontimeout = () => resolve(false);
+      x.timeout = 120000;
+      x.send(f.file);
+    });
+  }
+  function abortPending() {
+    const p = pending; pending = null;
+    if (p && LIVE) postJSON("/api/register/abort", p);
+  }
+
+  function payload() {
+    return {
+      client_token: clientToken,
+      name: tidy(els.name.value),
+      age: els.age.value.trim(),
+      role: els.role.value,
+      crichero_url: normCric(els.crichero.value).value,
+      last_tournament: tidy(els.last.value),
+      consent: els.consent.checked,
+      photo: { type: files.photo.type, size: files.photo.file.size },
+      payment: { type: files.payment.type, size: files.payment.file.size },
+    };
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    notice.hidden = true;
+    const errs = [];
+    for (const k of order) { const m = check(k); if (m) errs.push([k, m]); }
+    order.forEach((k) => touched.add(k));
+    if (errs.length) { showSummary(errs); return; }
+    $("#summary").hidden = true;
+
+    if (!LIVE) {
+      showNotice("Everything checks out.", "This is a preview, so nothing was submitted. Real registrations go through once the page is connected to its server.", false);
+      notice.scrollIntoView({ block: "nearest" });
+      return;
+    }
+
+    const body = payload();
+    try {
+      let completeWith = pending;
+      if (!completeWith) {
+        setBusy(true, "Checking details…");
+        const s = await postJSON("/api/register/start", body);
+        if (!s.data.ok) {
+          setBusy(false);
+          if (!applyServerErrors(s.data.errors)) showNotice("Registration not sent.", s.data.message || "Something went wrong. Your details are still here, so try again.", true);
+          return;
+        }
+        if (s.data.already && s.data.reference) { setBusy(false); return succeed(s.data.reference, s.data.created_at, body); }
+        const total = files.photo.file.size + files.payment.file.size;
+        const loaded = { photo: 0, payment: 0 };
+        const prog = () => {
+          const pct = Math.min(99, Math.round(((loaded.photo + loaded.payment) / total) * 100));
+          bar.style.width = pct + "%"; btnLabel.textContent = `Uploading images · ${pct}%`;
+        };
+        setBusy(true, "Uploading images · 0%");
+        const ups = s.data.uploads;
+        const [a, b] = await Promise.all([
+          putFile(ups.photo.signedUrl, files.photo, (n) => { loaded.photo = n; prog(); }),
+          putFile(ups.payment.signedUrl, files.payment, (n) => { loaded.payment = n; prog(); }),
+        ]);
+        if (!a || !b) {
+          postJSON("/api/register/abort", { id: s.data.id, upload_token: s.data.upload_token });
+          setBusy(false);
+          showNotice("Upload didn’t finish.", "Your images didn’t reach the server, so nothing was saved. Check your connection and submit again. Your details are still filled in.", true);
+          return;
+        }
+        completeWith = { id: s.data.id, upload_token: s.data.upload_token };
+        pending = completeWith;
+      }
+      setBusy(true, "Saving registration…");
+      bar.style.width = "100%";
+      const c = await postJSON("/api/register/complete", completeWith);
+      if (!c.data.ok) {
+        setBusy(false);
+        if (c.status && c.status < 500) { pending = null; }
+        if (!applyServerErrors(c.data.errors)) showNotice("Registration not confirmed yet.", (c.data.message || "The server didn’t confirm your registration.") + " Submit again to retry. Your details are still here.", true);
+        return;
+      }
+      pending = null;
+      setBusy(false);
+      succeed(c.data.reference, c.data.created_at, body);
+    } catch (err) {
+      setBusy(false);
+      showNotice("Registration not sent.", "Something went wrong on this page. Your details are still here, so try again.", true);
+    }
+  });
+
+  function succeed(reference, createdAt, body) {
+    $("#ref-out").textContent = reference;
+    $("#f-name").textContent = body.name;
+    $("#f-role").textContent = body.role;
+    const d = createdAt ? new Date(createdAt) : new Date();
+    $("#f-time").textContent = d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+    $("#form-view").hidden = true;
+    const dv = $("#done-view"); dv.hidden = false; dv.focus();
+    dv.scrollIntoView({ block: "start" });
+    try { sessionStorage.removeItem("ts-client-token"); } catch (_) {}
+  }
+  $("#copy-ref").addEventListener("click", async (e) => {
+    const t = $("#ref-out").textContent;
+    try { await navigator.clipboard.writeText(t); e.target.textContent = "Copied"; setTimeout(() => (e.target.textContent = "Copy reference"), 1800); }
+    catch (_) { const r = document.createRange(); r.selectNodeContents($("#ref-out")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
+  const printBtn = $("#print-btn");
+  if (!LIVE) printBtn.closest(".done-actions").hidden = true;
+  printBtn.addEventListener("click", () => window.print());
+
+  sheetReady = true;
+  updateOver();
+})();
+</script>
