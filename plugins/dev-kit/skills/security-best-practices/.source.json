@@ -1,6 +1,6 @@
 {
   "repo": "openai/skills",
-  "commit": "5c8f1e26803bcfaffeceef1e7accbcf7e388417a",
+  "commit": "49f948faa9258a0c61caceaf225e179651397431",
   "path": "skills/.curated/security-best-practices",
   "license": "Apache-2.0",
   "excluded": [],

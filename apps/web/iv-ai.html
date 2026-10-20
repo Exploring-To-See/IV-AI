@@ -667,7 +667,7 @@ function row(i){
   if(needsDecision(i))pills+='<span class="pill flag">Overlap</span>';
   if(i.confidence==='low'&&i.status!=='archived'&&i.basis!=='unreadable')pills+='<span class="pill bad">Low confidence</span>';
   if(i.addedAt&&Date.now()-i.addedAt<86400000)pills+='<span class="pill new">New</span>';
-  if(i.vet&&i.vet.at)pills+=i.vet.high?'<span class="pill bad">Vetter: '+i.vet.high+' to check</span>':'<span class="pill good">Vetted</span>';
+  if(i.vet&&i.vet.at)pills+=i.vet.high?'<span class="pill bad">Vetter: '+(Number(i.vet.high)||0)+' to check</span>':'<span class="pill good">Vetted</span>';
   let h='<article class="row" data-id="'+esc(i.id)+'"><button class="rowhead" data-toggle="'+esc(i.id)+'" aria-expanded="'+open+'"><span class="kind">'+esc(KL[i.kind]||i.kind)+'</span><span class="t">'+esc(i.title)+'</span>'+pills+'</button>';
   if(i.summary)h+='<p class="sum">'+esc(i.summary)+'</p>';
   const by=i.addedBy&&S.names[i.addedBy];
@@ -948,7 +948,7 @@ async function overlapDecision(id,what){
   }catch(e){toast('Couldn\'t save that decision.')}
 }
 async function readNow(){
-  if(!mcp||!S.config.triggerId)return;
+  if(!mcp||!S.config.triggerId||!S.isOwner)return;
   S.kicking=true;render();
   try{
     await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:S.config.triggerId,text:'Started from the Read now button in the Master Repo web app.'});
