@@ -87,7 +87,7 @@ img { max-width: 100%; }
 .icon3d .depth, .icon3d .back { position: absolute; left: 0; top: 0; }
 .icon3d .depth { transform: translateZ(calc(var(--i) * -1.1px)); filter: brightness(0.42) sepia(0.6) saturate(1.5); }
 .ball3d { position: absolute; left: 62.08%; top: 14.05%; width: 14.83%; aspect-ratio: 1; transform: translateZ(-8px) rotateX(-4deg) rotateY(14deg); }
-.ball3d canvas { display: block; width: 100%; height: 100%; }
+.ball3d canvas { display: block; width: 100%; height: 100%; transform: scale(1.14); transform-origin: 50% 60%; }
 .icon3d .back { transform: translateZ(-16.5px) rotateY(180deg); filter: brightness(0.85); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .float { animation: bob 5s ease-in-out infinite alternate; }
@@ -1134,7 +1134,8 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
       }
     }
     // yaw: turn of the logo (radians); spin: the ball's own rotation about its tilted axis
-    function draw(yaw, spin) {
+    // quiet: fade the seam across the front of the ball, where a face is drawn over it
+    function draw(yaw, spin, quiet) {
       size();
       const d = img.data;
       const cy = Math.cos(-yaw), sy = Math.sin(-yaw);
@@ -1153,11 +1154,13 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
         let R = 182 + g, G = 208 + g, B = 34 + g * 0.4;
         const sd = u * SEAM[0] + v * SEAM[1] + w * SEAM[2];
         const ad = Math.abs(sd);
+        const R0 = R, G0 = G, B0 = B;
         if (ad < 0.05) { R = 34; G = 60; B = 12; }
         else if (ad > 0.075 && ad < 0.115) {
           const th = Math.atan2(u * E1[0] + v * E1[1] + w * E1[2], u * E2[0] + v * E2[1] + w * E2[2]);
           if (((th * 20 / Math.PI) % 2 + 2) % 2 < 1.05) { R = 238; G = 242; B = 214; }
         }
+        if (quiet && z > 0.5) { const f = Math.min(1, (z - 0.5) / 0.25) * 0.85; R += (R0 - R) * f; G += (G0 - G) * f; B += (B0 - B) * f; }
         const sh = pts[i + 5], sp = pts[i + 6] * 255, a = pts[i + 4] * 255;
         d[o] = Math.min(255, R * sh + sp); d[o + 1] = Math.min(255, G * sh + sp); d[o + 2] = Math.min(255, B * sh + sp); d[o + 3] = a;
       }
@@ -1169,31 +1172,199 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
 })();
 </script>
 <script>
-/* The logo's ball: orbits with the turning logo, always faces the camera, spins on its own axis. */
+/* The logo's ball is Bally: it orbits with the turning logo, always faces the camera and spins on its own axis,
+   and carries a face. Bally watches the pointer or the field in use, blinks, smiles, grins when an entry lands,
+   winces at an error and cheers on a valid submit. No words: the face is the whole reaction. */
 (() => {
   "use strict";
   const wrap = document.querySelector(".ball3d");
   const icon = document.querySelector(".icon3d");
   if (!wrap || !icon || !window.TurfBall) return;
-  const ball = window.TurfBall(wrap.querySelector("canvas"));
+  const canvas = wrap.querySelector("canvas");
+  const ball = window.TurfBall(canvas);
+  const ctx = canvas.getContext("2d");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const FRONT = "62.08%", BACK = "23.09%";
-  let raf = 0, t0 = performance.now();
+  const INK = "#173a0b", WHITE = "#fffdf4";
+  let raf = 0, t0 = performance.now(), last = t0;
+
+  // ---------- what Bally is looking at, and how Bally feels ----------
+  const gaze = { x: 0, y: 0.25, tx: 0, ty: 0.25 };
+  let target = null;            // [x, y] in the viewport, or null to look at the form
+  let lastPointer = 0, focusEl = null;
+  let mood = "smile", moodUntil = 0, cheerUntil = 0;
+  let blinkAt = t0 + 2200, blinkT = -1;
+  const spring = { y: 0, v: 0, sq: 0, sv: 0, shake: 0 };
+
+  function feel(m, ms, kick) {
+    const now = performance.now();
+    if (now < cheerUntil && m !== "cheer") return;  // the cheer wins until it is over
+    mood = m; moodUntil = now + ms;
+    if (m === "cheer") cheerUntil = now + ms;
+    if (kick && !reduce.matches) { spring.v -= kick; spring.sv += kick * 0.04; }
+    if (m === "worried" && !reduce.matches) spring.shake = 1;
+    if (reduce.matches) frame(now);
+  }
+  const ballCentre = () => { const r = wrap.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const centreOf = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  function aimAt(p) {
+    const [bx, by] = ballCentre();
+    const dx = p[0] - bx, dy = p[1] - by;
+    gaze.tx = dx / (Math.abs(dx) + 220);
+    gaze.ty = dy / (Math.abs(dy) + 220);
+  }
+  // with nothing else to watch, Bally keeps an eye on the next entry still to fill
+  function nextEntry() {
+    const li = document.querySelector(".sheet li:not(.filled)") || document.querySelector("#submit");
+    return li ? centreOf(li) : null;
+  }
+
+  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { target = [e.clientX, e.clientY]; lastPointer = performance.now(); } }, { passive: true });
+  document.addEventListener("focusin", (e) => {
+    const el = e.target;
+    if (el.matches && el.matches("input, select, textarea, button, [tabindex]")) { focusEl = el; if (reduce.matches) frame(performance.now()); }
+  });
+  document.addEventListener("focusout", () => { focusEl = null; });
+  document.addEventListener("input", (e) => { if (e.target === focusEl && mood === "smile") feel("focus", 700); });
+
+  // an entry lands (the deliveries script bowls into its ring at the same moment): grin
+  const seen = new WeakSet();
+  document.querySelectorAll(".sheet li[data-row]").forEach((li) => {
+    if (li.classList.contains("filled")) seen.add(li);
+    new MutationObserver(() => {
+      if (li.classList.contains("filled") && !seen.has(li)) { seen.add(li); feel("grin", 1300, 2.2); }
+      else if (!li.classList.contains("filled")) seen.delete(li);
+    }).observe(li, { attributes: true, attributeFilter: ["class"] });
+  });
+  // an error appears on a field: wince
+  document.querySelectorAll("#reg [aria-invalid], input[form=reg], #reg input, #reg select").forEach((el) => {
+    new MutationObserver(() => { if (el.getAttribute("aria-invalid") === "true") feel("worried", 1500); })
+      .observe(el, { attributes: true, attributeFilter: ["aria-invalid"] });
+  });
+  // the submit outcome: cheer on success, wince on the error summary
+  const doneView = document.getElementById("done-view"), summary = document.getElementById("summary"), notice = document.getElementById("notice");
+  let cheered = 0;
+  const outcome = () => {
+    const ok = (notice && !notice.hidden && !notice.classList.contains("bad")) || (doneView && !doneView.hidden);
+    if (ok && Date.now() - cheered > 1500) { cheered = Date.now(); feel("cheer", 4200, 4); }
+    else if (notice && !notice.hidden && notice.classList.contains("bad")) feel("worried", 1800);
+  };
+  if (notice) new MutationObserver(outcome).observe(notice, { attributes: true, attributeFilter: ["hidden", "class"], childList: true });
+  if (doneView) new MutationObserver(outcome).observe(doneView, { attributes: true, attributeFilter: ["hidden"] });
+  if (summary) new MutationObserver(() => { if (!summary.hidden) feel("worried", 1800); }).observe(summary, { attributes: true, attributeFilter: ["hidden"] });
+  // say hello: hover giggles, a tap gets a wink
+  const brand = document.querySelector(".brand");
+  if (brand) {
+    brand.addEventListener("pointerenter", () => feel("grin", 900, 1.4));
+    brand.addEventListener("pointerdown", () => feel("wink", 900, 2));
+  }
+
+  // ---------- the face, drawn over the rendered sphere ----------
+  function eye(x, y, rx, ry, open, px, py, happy) {
+    if (happy) {           // ^ shaped happy eye
+      ctx.beginPath(); ctx.moveTo(x - rx, y + ry * 0.25); ctx.quadraticCurveTo(x, y - ry * 0.9, x + rx, y + ry * 0.25); ctx.stroke();
+      return;
+    }
+    if (open < 0.18) {     // closed: a soft line
+      ctx.beginPath(); ctx.moveTo(x - rx, y); ctx.quadraticCurveTo(x, y + ry * 0.3, x + rx, y); ctx.stroke();
+      return;
+    }
+    ctx.beginPath(); ctx.ellipse(x, y, rx, ry * open, 0, 0, Math.PI * 2);
+    ctx.fillStyle = WHITE; ctx.fill(); ctx.stroke();
+    ctx.save(); ctx.clip();
+    const pr = rx * 0.62;
+    ctx.beginPath(); ctx.arc(x + px * rx * 0.42, y + py * ry * 0.38, pr, 0, Math.PI * 2); ctx.fillStyle = INK; ctx.fill();
+    ctx.beginPath(); ctx.arc(x + px * rx * 0.42 - pr * 0.35, y + py * ry * 0.38 - pr * 0.4, pr * 0.32, 0, Math.PI * 2); ctx.fillStyle = WHITE; ctx.fill();
+    ctx.restore();
+  }
+  function face(now) {
+    const N = canvas.width, R = N / 2;
+    const m = now < moodUntil ? mood : "smile";
+    ctx.save();
+    ctx.beginPath(); ctx.arc(R, R, R - 0.5, 0, Math.PI * 2); ctx.clip();
+    // the face turns a little toward what Bally looks at
+    const fx = R + gaze.x * R * 0.2, fy = R + gaze.y * R * 0.16 + R * 0.04;
+    const squeeze = 1 - Math.abs(gaze.x) * 0.18;
+    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(1.4, R * 0.075);
+    // cheeks
+    if (m === "grin" || m === "cheer" || m === "wink") {
+      ctx.fillStyle = "rgba(255, 110, 90, 0.38)";
+      for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(fx + s * R * 0.5 * squeeze, fy + R * 0.2, R * 0.13, R * 0.08, 0, 0, Math.PI * 2); ctx.fill(); }
+    }
+    // eyes
+    let open = 1;
+    if (blinkT >= 0) open = Math.abs(1 - blinkT * 2);  // 1 → 0 → 1
+    const happy = m === "grin" || m === "cheer";
+    const ex = R * 0.29 * squeeze, ey = fy - R * 0.16, rx = R * 0.17, ry = R * 0.23 * (m === "worried" ? 1.1 : 1);
+    const px = Math.max(-1, Math.min(1, gaze.x * 2.2)), py = Math.max(-1, Math.min(1, gaze.y * 2.2));
+    eye(fx - ex, ey, rx, ry, open, px, py, happy);
+    eye(fx + ex, ey, rx, ry, m === "wink" ? 0 : open, px, py, happy);
+    // brows when worried
+    if (m === "worried") {
+      ctx.beginPath(); ctx.moveTo(fx - ex - rx, ey - ry * 1.25); ctx.lineTo(fx - ex + rx * 0.8, ey - ry * 1.6); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(fx + ex + rx, ey - ry * 1.25); ctx.lineTo(fx + ex - rx * 0.8, ey - ry * 1.6); ctx.stroke();
+    }
+    // mouth
+    const my = fy + R * 0.3;
+    if (happy) {           // open grin
+      const w = R * (m === "cheer" ? 0.36 : 0.3);
+      ctx.beginPath(); ctx.moveTo(fx - w, my - R * 0.04); ctx.quadraticCurveTo(fx, my + w * 1.5, fx + w, my - R * 0.04); ctx.closePath();
+      ctx.fillStyle = INK; ctx.fill(); ctx.stroke();
+      ctx.save(); ctx.clip();
+      ctx.beginPath(); ctx.ellipse(fx, my + w * 0.75, w * 0.5, w * 0.32, 0, 0, Math.PI * 2); ctx.fillStyle = "#e0584a"; ctx.fill();
+      ctx.restore();
+    } else if (m === "worried") {
+      ctx.beginPath(); ctx.ellipse(fx, my + R * 0.06, R * 0.08, R * 0.1, 0, 0, Math.PI * 2); ctx.fillStyle = INK; ctx.fill();
+    } else if (m === "focus") {
+      ctx.beginPath(); ctx.moveTo(fx - R * 0.12, my + R * 0.04); ctx.quadraticCurveTo(fx, my + R * 0.1, fx + R * 0.14, my + R * 0.01); ctx.stroke();
+    } else {               // the resting smile
+      ctx.beginPath(); ctx.moveTo(fx - R * 0.24, my - R * 0.02); ctx.quadraticCurveTo(fx, my + R * 0.24, fx + R * 0.24, my - R * 0.02); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // ---------- motion ----------
   function yawOf() {
     const m = new DOMMatrix(getComputedStyle(icon).transform);
     return Math.atan2(m.m31, m.m33);
   }
   function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const still = reduce.matches;
+    // where to look: the field in use, else the pointer if it moved lately, else the next entry to fill
+    const p = focusEl ? centreOf(focusEl) : (target && now - lastPointer < 4000 ? target : nextEntry());
+    if (p) aimAt(p);
+    const k = still ? 1 : 1 - Math.exp(-dt * 9);
+    gaze.x += (gaze.tx - gaze.x) * k; gaze.y += (gaze.ty - gaze.y) * k;
+    // blinks every few seconds
+    if (!still) {
+      if (blinkT < 0 && now > blinkAt) blinkT = 0;
+      if (blinkT >= 0) { blinkT += dt / 0.16; if (blinkT >= 1) { blinkT = -1; blinkAt = now + 2200 + Math.random() * 3800; } }
+    }
+    // hop and squash on reactions, a quick shake when worried
+    let tx = 0, ty = 0, sx = 1, sy = 1;
+    if (!still) {
+      spring.v += (-spring.y * 260 - spring.v * 14) * dt; spring.y += spring.v * dt;
+      spring.sv += (-spring.sq * 300 - spring.sv * 12) * dt; spring.sq += spring.sv * dt;
+      if (now < cheerUntil) { ty = -Math.abs(Math.sin((now - t0) / 1000 * 9)) * 7; }
+      if (spring.shake > 0) { spring.shake = Math.max(0, spring.shake - dt * 2.2); tx = Math.sin(now / 1000 * 55) * 3 * spring.shake; }
+      ty += spring.y * 3; sx = 1 + spring.sq; sy = 1 - spring.sq;
+    }
+    canvas.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${(1.14 * sx).toFixed(3)}, ${(1.14 * sy).toFixed(3)})`;
     const yaw = yawOf();
     // on the back half of the turn the ball sits on the mirrored side, where the back face's ball is
     wrap.style.left = Math.cos(yaw) < 0 ? BACK : FRONT;
-    ball.draw(yaw, ((now - t0) / 1000) * 1.6);
-    raf = reduce.matches ? 0 : requestAnimationFrame(frame);
+    // the leather spins slower than before so the face reads; the face itself stays upright
+    ball.draw(yaw, ((now - t0) / 1000) * 0.9, true);
+    face(now);
+    raf = still ? 0 : requestAnimationFrame(frame);
   }
   function start() { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
   document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(raf); else start(); });
   addEventListener("resize", () => { ball.size(); start(); }, { passive: true });
+  reduce.addEventListener("change", start);
   start();
+  window.__bally = { mood: () => (performance.now() < moodUntil ? mood : "smile") };  // for tests
 })();
 </script>
 <script>
