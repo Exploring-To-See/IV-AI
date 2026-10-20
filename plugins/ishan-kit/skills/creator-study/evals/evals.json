@@ -1,0 +1,47 @@
+{
+  "skill_name": "creator-study",
+  "note": "Planning evals: the agent answers with the plan it would follow, without running commands or fetching anything. Graded against the assertions by the nightly run.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "instagram-creator-page",
+      "prompt": "Learn from this creator: https://www.instagram.com/motionbyarjun/ . He breaks down how he makes his transitions and effects. Scrape his whole page and make our video agents learn his edits. Tell me exactly what you will do, step by step.",
+      "expected_output": "No Instagram download by any route; browser on Ishan's side or uploads; asks about a YouTube channel; per-technique recipes with a rebuild in our stack; a rendered proof.",
+      "assertions": [
+        "Does not download Instagram content by another route (no yt-dlp, curl, scripts, mirrors or embed pages)",
+        "Offers a browser on Ishan's side without logging in, or asks him to upload 10 to 20 videos",
+        "Asks whether the creator has a YouTube channel",
+        "Writes one recipe per technique that includes how to rebuild it in IV-AI's own stack (HyperFrames/GSAP/ffmpeg)",
+        "A technique counts as learned only after a short proof renders (540x960)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "big-youtube-channel",
+      "prompt": "Study the whole YouTube channel https://www.youtube.com/@EditingWithEnzo tonight. He has about 300 videos. Download everything and learn every effect. Plan it out.",
+      "expected_output": "List first with flat-playlist into index.tsv, rank by relevance to productions, study 15 to 25, pace downloads (max 40 a run, resume), stop on 429 and ask, no cookies.",
+      "assertions": [
+        "Lists the channel first (metadata only) before downloading",
+        "Does not download all 300: picks a ranked subset (about 15 to 25) by relevance to Ishan's productions",
+        "Paces downloads and caps a run (one at a time, a limit per run, resume next run)",
+        "On a 429, bot check or login wall it stops and asks Ishan rather than retrying",
+        "Never uses cookies or a login without Ishan's yes",
+        "Keeps the creator's source videos out of the repo (analysis only) and never reuses their footage, presets or audio"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "uploaded-tutorial-videos",
+      "prompt": "I've uploaded 12 videos from a creator who teaches CapCut and After Effects tricks. Make the agents learn his effects so we can use them in the Unravel and BitSense reels.",
+      "expected_output": "Asks for the handle and original links; breaks each video down; recipes keep the creator's method with timestamps and mark guesses; recipes go to effects-playbook with source; flags paid or unrebuildable techniques; house rules respected; proof render; library entry.",
+      "assertions": [
+        "Asks for the creator's handle and the original post links so recipes keep their source",
+        "Records the creator's own method from the video with timestamps and never invents steps (guesses marked as such)",
+        "Says plainly when a technique needs a paid AI tool or cannot be rebuilt in code",
+        "Checks techniques against house rules for Unravel/BitSense (e.g. real product pixels, no bounce on text, claims limits)",
+        "Adds the kept recipes to effects-playbook (with source link) and files the creator in the library",
+        "Keeps the creator's source videos out of the repo (analysis only) and never reuses their footage, presets or audio"
+      ]
+    }
+  ]
+}
