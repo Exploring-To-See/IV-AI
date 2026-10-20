@@ -210,6 +210,7 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
 
 | Date | Change |
 |---|---|
+| 2026-10-20 | Nightly self-improvement run (`improve/2026-10-20`, includes and supersedes `improve/2026-10-18`): pins moved after a read-only diff and scan of the pinned folders (no install hooks, no shell pipes, no secrets, no new runtime fetches): impeccable dad8dbb (4.7.0: live-browser no longer raises the soft keyboard on touch devices), diagram-design f2f4d49 (SVG export keeps `@media`, `@layer` and `@container` grouping and namespaces keyframe names so inlined figures cannot clash; Mermaid header-semicolon import fix), remotion 039e8a2 (markup references reorganised; Arabic text, connected compositions and video-editing pages rewritten). Superpowers and ponytail moved upstream outside the pinned folders only. Held: hyperframes f440db9 (media-use still fetches sound effects from api.openverse.org at runtime), genjutsu v4, marketingskills. Craft: newer tags exist for seven apps (photocraft 0.11.1, vectorcraft 0.13.1, filmcraft 0.9.0, lightcraft 0.9.1, pdfcraft 0.9.0, designcraft 0.10.0, figcraft 0.8.0); release pages not readable from this run, not taken. |
 | 2026-10-18 | Nightly self-improvement run (`improve/2026-10-18`, includes and supersedes `improve/2026-10-17`): impeccable moved to 2f46b7a after a read-only diff and scan of the pinned folder (typeset reference additions; live-browser copy falls back to a selected textarea on plain-HTTP origins; no install hooks, no shell pipes, no secrets, no new runtime fetches). Held: hyperframes adb7a6c (media-use now fetches sound effects from api.openverse.org at runtime, a new outside URL; also a Windows non-ASCII folder fix for `init`), genjutsu v4, marketingskills. Ponytail moved upstream outside the pinned folder only. Craft: effectcraft 0.10.0 to 0.11.1 (footage paths followed only on this computer or the project share, Import Template writes media only into its item folders, mask and expression fixes; sha256 recorded, installed, MCP answers with 27 tools). The other seven Craft apps have fix releases (vectorcraft 0.13.1, photocraft 0.10.0, filmcraft 0.9.0, lightcraft 0.9.1, pdfcraft 0.9.0, designcraft 0.9.0, figcraft 0.7.0); release pages could not be read from this run, so they were not taken. |
 | 2026-10-18 | From Ishan's links: pinned `diagram-design` (cathrynlavery/diagram-design@550fd66) into design-kit. Hallmark and Humanizer kept as references, last30days and Scrapling dropped, Onyx not installed (section 8). |
 | 2026-10-17 | Nightly self-improvement run (supersedes `improve/2026-10-15`): pins moved to upstream HEAD after a read-only diff and scan of the pinned skill folders (no install hooks, no curl or wget into a shell, no secrets, no new runtime fetches): hyperframes (check pixels at full size, not just contact sheets; `beats` uses ffmpeg instead of Chrome; nested-clip and shader lint; `HYPERFRAMES_SKIP_SKILLS` keeps pinned installs pinned), remotion (template restructure; colour correction and LUT pages), impeccable 4.6.0 (desktop-app audits over CDP, native-platform critique, launcher staging fix), ponytail (`off` level), plus the 15 Oct moves for emil, ui-ux-pro-max, anthropic, social-media-skills, scrollmark, openai-skills and agent-skills. Still held for Ishan: genjutsu v4 and marketingskills. |
@@ -275,15 +276,15 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "remotion",
       "repo": "remotion-dev/skills",
-      "commit": "1441a11e95db35443bd76bb318386c0d3ca00053",
+      "commit": "039e8a2fc78b67efc228d5645367838b85818a1c",
       "kit": "video-kit",
       "license": "Remotion License (free for individuals and companies of up to 3 people)",
       "licenseFile": null,
       "licenseNote": "The remotion-dev/skills repo publishes no LICENSE file. Remotion is under the Remotion License (https://www.remotion.dev/license): free for individuals and companies of up to 3 people; larger companies need a company licence. Keep this repo private.",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-10-17: read-only diff of pinned skill folders cf49eff..1441a11, scan clean",
+        "by": "IV-AI self-improvement run 2026-10-20: read-only diff of pinned skill folders 1441a11..039e8a2, scan clean",
         "stars": 5000,
-        "lastCommit": "2026-10-16"
+        "lastCommit": "2026-10-19"
       },
       "skills": [
         {
@@ -460,14 +461,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "2f46b7a8b059af00d20dd13b64dbe165e7c6a742",
+      "commit": "dad8dbb3aac21ad1fa236c110315ef4abece23e8",
       "kit": "design-kit",
       "license": "Apache-2.0",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-10-18: read-only diff of pinned skill folders 08d5b47..2f46b7a, scan clean",
+        "by": "IV-AI self-improvement run 2026-10-20: read-only diff of pinned skill folders 2f46b7a..dad8dbb, scan clean",
         "stars": 79400,
-        "lastCommit": "2026-10-19"
+        "lastCommit": "2026-10-20"
       },
       "skills": [
         {
@@ -576,14 +577,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "diagram-design",
       "repo": "cathrynlavery/diagram-design",
-      "commit": "550fd66edff058bc73056c3416b76d69cfe865ba",
+      "commit": "f2f4d49ea8d632f17cf196ba26599277a93f767b",
       "kit": "design-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI, 2026-10-18 (from Ishan's \"10 GitHub repos for Claude\" screenshot)",
+        "by": "IV-AI, 2026-10-18 (from Ishan's \"10 GitHub repos for Claude\" screenshot); moved by the IV-AI self-improvement run 2026-10-20: read-only diff of pinned skill folders 550fd66..f2f4d49, scan clean",
         "stars": null,
-        "lastCommit": "2026-10-16",
+        "lastCommit": "2026-10-20",
         "note": "Skill folder only. Static scan clean: no network calls in its scripts (export, extract and self-check run locally), no keys, only Google Fonts links in templates. Its repo-level CI and plugin-build scripts are not copied."
       },
       "skills": [
@@ -786,14 +787,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "superpowers",
       "repo": "obra/superpowers",
-      "commit": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
+      "commit": "b739a8af570e10a95898f2bdf6cec97467fa6c12",
       "kit": "dev-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "Master Repo, 2026-10-12 (this file, section 6)",
+        "by": "Master Repo, 2026-10-12 (this file, section 6); IV-AI self-improvement run 2026-10-20: no change in the pinned skill folders bb92a77..b739a8a, pin moved to upstream HEAD",
         "stars": 298100,
-        "lastCommit": "2026-10-09",
+        "lastCommit": "2026-10-20",
         "note": "diagnosing-superpowers left out (it reads session transcripts to draft GitHub issues for the upstream repo). Scripts are local git helpers; the brainstorm server binds 127.0.0.1."
       },
       "skills": [
@@ -878,12 +879,12 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "ponytail",
       "repo": "DietrichGebert/ponytail",
-      "commit": "f7bfbb9aa5e84e72df17802f5dbec851311070b9",
+      "commit": "09c434ab73ca43761c5d8b0c5d341926c2fba710",
       "kit": "dev-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-10-17: read-only diff of pinned skill folders 2961b52..f7bfbb9, scan clean",
+        "by": "IV-AI self-improvement run 2026-10-20: no change in the pinned skill folders f7bfbb9..09c434a, pin moved to upstream HEAD",
         "stars": null,
         "lastCommit": "2026-10-18",
         "note": "Skill only. Its SessionStart/SubagentStart/UserPromptSubmit hooks (local Node scripts writing ~/.config/ponytail) are left out: turn it on with /ponytail. Savings figures are the author's own benchmark on one model."
