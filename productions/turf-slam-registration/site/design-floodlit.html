@@ -193,13 +193,13 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 .opt { color: var(--muted); font-weight: 500; font-size: 0.88rem; }
 .hint { margin: -2px 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
 .ctl { position: relative; }
-.ctl > svg {
+.ctl > svg.unused {
   position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%);
   color: var(--muted); pointer-events: none; transition: color 200ms var(--ease);
 }
 .field.ok .ctl > svg { color: var(--lime); }
 .input, .select {
-  width: 100%; height: 56px; padding: 0 16px 0 50px;
+  width: 100%; height: 56px; padding: 0 16px;
   font: 500 1.0625rem/1.2 var(--f-body); color: var(--text);
   background: var(--field); border: 1px solid var(--line-2); border-radius: 12px;
   transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
@@ -340,25 +340,14 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 .pitch-end svg .stumpset { transform-box: fill-box; transform-origin: 50% 80%; }
 
 /* section bullets: wickets */
-.card legend { display: flex; align-items: center; gap: 10px; }
-.card legend::before {
-  content: ""; width: 16px; height: 20px; flex: 0 0 auto; background: var(--lime);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cg fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 6v19M11 6v19M18 6v19'/%3E%3Cpath d='M3 3h7.5M11.5 3H19'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 26'%3E%3Cg fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 6v19M11 6v19M18 6v19'/%3E%3Cpath d='M3 3h7.5M11.5 3H19'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-}
+.card legend { display: block; }
 .card .chip { background: var(--lime); color: var(--lime-ink); }
 
-/* text fields: bats (willow blade, rounded toe, rubber grip handle) */
-.card .ctl::before {
-  content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 44px; z-index: 1; pointer-events: none;
-  border-radius: 9px 4px 4px 9px;
-  background: var(--grip-img, none) center / cover, #26231f;
-}
-.card .ctl > svg { z-index: 2; left: 12px; color: #e9d7ab; }
-.card .field.ok .ctl > svg { color: #c8f03a; }
+/* text fields: clean willow-tone boxes */
 .card .input, .card .select {
-  padding-left: 58px; color: #22180b;
-  background: var(--willow-img, none) center / cover, #f0deb4;
-  border: 1px solid #b48c4e; border-radius: 9px 30px 30px 9px;
+  padding-left: 16px; color: #22180b;
+  background: var(--willow-img, none) center / cover, #f3e4c0;
+  border: 1px solid #c49d5f; border-radius: 12px;
   box-shadow: 0 2px 0 rgba(0, 25, 0, 0.35);
 }
 .card .select {
@@ -410,10 +399,10 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 .card .summary li::before { content: ""; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--ball-img, none) center / cover, #b3261e; transform: translateY(-1px); }
 
 /* uploads: chalk crease boxes */
-.card .drop { background: transparent; border: 0; border-radius: 0; outline: 0; box-shadow: inset 0 0 0 3px var(--chalk); }
-.card .drop:hover { box-shadow: inset 0 0 0 3px #fff; }
-.card .drop.dragging { box-shadow: inset 0 0 0 3px var(--lime); }
-.card .drop.invalid { box-shadow: inset 0 0 0 3px #ff8f7a; }
+.card .drop { background: transparent; border: 2px dashed rgba(255, 255, 250, 0.7); border-radius: 0; outline: 0; box-shadow: none; }
+.card .drop:hover { border-color: #fff; }
+.card .drop.dragging { border-color: var(--lime); border-style: solid; }
+.card .drop.invalid { border-color: #ff8f7a; }
 .card .drop-empty svg { color: var(--text); }
 .card .drop-filled img { background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.3); }
 .card .mini { color: var(--text); border-color: rgba(255, 255, 250, 0.55); background: rgba(0, 20, 0, 0.2); }
@@ -422,7 +411,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 
 /* consent + submit at the far crease */
 .card .check .box { background: rgba(0, 20, 0, 0.25); border-color: var(--chalk); }
-.card .consent { border-top: 3px solid var(--chalk); }
+.card .consent { border-top: 1px solid rgba(255, 255, 250, 0.35); }
 .card .btn { background: #c8f03a; color: #10140a; box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.7); }
 .card .btn:focus-visible { outline-color: #fff; }
 .card .btn .bar { background: #10140a; }
@@ -450,6 +439,11 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 640px) {
+  .card .sheet ol { gap: 2px; }
+  .card .sheet .n { width: 30px; height: 30px; font-size: 0.95rem; border-width: 1.5px; }
+  .card .sheet li.filled .n::after { inset: 2px 9px; }
+  .card .sheet button { min-height: 40px; }
+  .actions { margin-bottom: 12px; }
   .card { border-radius: 18px; }
   .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .grid .field[data-w="full-sm"] { grid-column: 1 / -1; }
@@ -553,7 +547,6 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
         </div>
 
         <div class="preview-note" id="preview-note" hidden>
-          <svg aria-hidden="true"><use href="#i-info"/></svg>
           <span><strong>Preview.</strong> This copy of the page is not connected to the registration server, so nothing you enter here is sent or stored.</span>
         </div>
 
@@ -568,26 +561,22 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
             <div class="grid">
               <div class="field" data-w="full-sm">
                 <label class="label" for="name">Name <span class="req" aria-hidden="true">*</span></label>
-                <div class="ctl"><svg aria-hidden="true"><use href="#i-person"/></svg>
-                  <input class="input" id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Your full name" required aria-describedby="name-error"></div>
+                <div class="ctl"><input class="input" id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Your full name" required aria-describedby="name-error"></div>
                 <p class="error" id="name-error"></p>
               </div>
               <div class="field" data-w="full-sm">
                 <label class="label" for="age">Age <span class="req" aria-hidden="true">*</span></label>
-                <div class="ctl"><svg aria-hidden="true"><use href="#i-cal"/></svg>
-                  <input class="input" id="age" name="age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="e.g. 24" required aria-describedby="age-error"></div>
+                <div class="ctl"><input class="input" id="age" name="age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="e.g. 24" required aria-describedby="age-error"></div>
                 <p class="error" id="age-error"></p>
               </div>
               <div class="field" data-w="full-sm">
                 <label class="label" for="phone">Phone number <span class="req" aria-hidden="true">*</span></label>
-                <div class="ctl"><svg aria-hidden="true"><use href="#i-phone"/></svg>
-                  <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="10-digit mobile number" required aria-describedby="phone-error"></div>
+                <div class="ctl"><input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="10-digit mobile number" required aria-describedby="phone-error"></div>
                 <p class="error" id="phone-error"></p>
               </div>
               <div class="field" data-w="full-sm">
                 <label class="label" for="role">Role <span class="req" aria-hidden="true">*</span></label>
-                <div class="ctl"><svg aria-hidden="true"><use href="#i-role"/></svg>
-                  <select class="select placeholder" id="role" name="role" required aria-describedby="role-error">
+                <div class="ctl"><select class="select placeholder" id="role" name="role" required aria-describedby="role-error">
                     <option value="" selected disabled>Select your playing role</option>
                     <option>Only batter</option>
                     <option>Only bowler</option>
@@ -598,15 +587,13 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
               </div>
               <div class="field span-2">
                 <label class="label" for="played">Tournaments played <span class="req" aria-hidden="true">*</span></label>
-                <div class="ctl"><svg aria-hidden="true"><use href="#i-trophy"/></svg>
-                  <input class="input" id="played" name="tournaments_played" type="text" autocomplete="off" maxlength="300" placeholder="Tournament names, separated by commas" required aria-describedby="played-hint played-error"></div>
-                <p class="hint" id="played-hint">New to tournaments? Enter ‘First tournament’.</p>
+                <div class="ctl"><input class="input" id="played" name="tournaments_played" type="text" autocomplete="off" maxlength="300" placeholder="Tournament names" required aria-describedby="played-hint played-error"></div>
+                <p class="hint" id="played-hint">Separate names with commas. New to tournaments? Enter ‘First tournament’.</p>
                 <p class="error" id="played-error"></p>
               </div>
               <div class="field span-2">
                 <label class="label" for="crichero">CricHeroes profile link <span class="opt">(optional)</span></label>
-                <div class="ctl"><svg aria-hidden="true"><use href="#i-link"/></svg>
-                  <input class="input" id="crichero" name="crichero_url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="cricheroes.com/player-profile/…" aria-describedby="crichero-hint crichero-error"></div>
+                <div class="ctl"><input class="input" id="crichero" name="crichero_url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="cricheroes.com/player-profile/…" aria-describedby="crichero-hint crichero-error"></div>
                 <p class="hint" id="crichero-hint">Your CricHeroes profile or a share link from the app.</p>
                 <p class="error" id="crichero-error"></p>
               </div>
@@ -622,7 +609,6 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
                 <div class="drop" id="photo-drop">
                   <input class="file-input" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="photo-hint photo-meta photo-error">
                   <div class="drop-empty">
-                    <svg aria-hidden="true"><use href="#i-portrait"/></svg>
                     <b>Upload photo<span class="dt"> or drop it here</span></b>
                     <small id="photo-meta">JPG, PNG or WebP, max 8 MB</small>
                   </div>
@@ -645,7 +631,6 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
                 <div class="drop" id="payment-drop">
                   <input class="file-input" id="payment" name="payment" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="payment-hint payment-meta payment-error">
                   <div class="drop-empty">
-                    <svg aria-hidden="true"><use href="#i-receipt"/></svg>
                     <b>Payment screenshot<span class="dt"> or drop it here</span></b>
                     <small id="payment-meta">JPG, PNG or WebP, max 8 MB</small>
                   </div>
@@ -716,7 +701,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 </main>
 
 <footer class="foot wrap">
-  <span><svg aria-hidden="true" viewBox="0 0 22 26"><use href="#i-stumps"/></svg>The Turf Slam player registration</span>
+  <span>The Turf Slam player registration</span>
   <span id="foot-mode"></span>
 </footer>
 
