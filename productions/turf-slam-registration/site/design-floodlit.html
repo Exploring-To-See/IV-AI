@@ -448,34 +448,6 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 .tbail { position: absolute; left: 0; top: 0; width: 18px; height: 5px; margin: -2.5px 0 0 -9px; border-radius: 3px; background: var(--bail-img, none) center / 100% 100% no-repeat, #e7c27a; will-change: transform, opacity; }
 
 
-/* ---------- The coach: a ball with a face that guides each entry ---------- */
-.coach { position: absolute; left: 0; top: 0; z-index: 3; width: var(--cs); height: var(--cs); --cs: 60px; pointer-events: none; opacity: 0; will-change: transform; }
-.coach.on { opacity: 1; }
-.coach-body { position: absolute; inset: 0; pointer-events: auto; cursor: pointer; }
-.coach-body canvas { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45)); }
-.coach-face { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.coach-face .eye { fill: #fffdf6; stroke: #1d2a0c; stroke-width: 1.4; }
-.coach-face .pupil { fill: #10160a; transition: transform 220ms var(--ease); }
-.coach-face .lid { transform-box: fill-box; transform-origin: center; transition: transform 90ms linear; }
-.coach.blink .coach-face .lid { transform: scaleY(0.12); }
-.coach-face .brow { fill: none; stroke: #1d2a0c; stroke-width: 2.2; stroke-linecap: round; transition: d 220ms var(--ease); }
-.coach-face .mouth { fill: #6a1610; stroke: #1d2a0c; stroke-width: 1.6; stroke-linejoin: round; transition: d 160ms var(--ease); }
-.coach-shadow { position: absolute; left: 12%; right: 12%; bottom: -9px; height: 8px; border-radius: 50%; background: rgba(0, 0, 0, 0.35); filter: blur(2px); }
-.bubble {
-  position: absolute; right: calc(100% - 8px); bottom: calc(100% - 6px); width: max-content; max-width: var(--bw, 240px);
-  background: #fffdf6; color: #17200d; border-radius: 16px 16px 4px 16px; padding: 10px 13px;
-  font: 600 0.92rem/1.35 var(--f-body); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
-  transform-origin: 100% 100%; transition: opacity 180ms var(--ease), transform 220ms var(--ease);
-}
-.bubble p { margin: 0; }
-.coach.quiet .bubble { opacity: 0; transform: scale(0.85); }
-.coach.dock { position: fixed; z-index: 6; }
-.coach.dock .bubble { right: calc(100% + 6px); bottom: auto; top: 6px; border-radius: 16px 4px 16px 16px; transform-origin: 100% 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .coach.on .coach-body { animation: coachbob 2.6s ease-in-out infinite alternate; }
-  @keyframes coachbob { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
-}
-
 /* ---------- Narrow screens ---------- */
 @media (max-width: 640px) {
   .card { border-radius: 18px; }
@@ -740,18 +712,6 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
       </div>
       <div class="pitch-end bottom" aria-hidden="true"><i class="bc"></i><i class="pc"></i><i class="rcl"></i><i class="rcr"></i><svg viewBox="0 0 62 26" aria-hidden="true"><ellipse cx="31" cy="20" rx="26" ry="4" fill="rgba(60,40,15,0.25)"/><g class="stumpset"><g fill="#fffdf4" stroke="#7a5a2a" stroke-width="1"><circle cx="17" cy="12" r="5"/><circle cx="31" cy="12" r="5"/><circle cx="45" cy="12" r="5"/></g><g class="bails" stroke="#e7c27a" stroke-width="3" stroke-linecap="round"><path d="M18 12h12M32 12h12"/></g></g></svg></div>
     </section>
-  </div>
-  <div class="coach" aria-hidden="true">
-    <div class="coach-shadow"></div>
-    <div class="coach-body"><canvas></canvas>
-        <svg class="coach-face" viewBox="-32 -32 64 64" aria-hidden="true">
-          <path class="brow b-l" d="M-16 -17 Q-10 -20 -4 -17"/><path class="brow b-r" d="M4 -17 Q10 -20 16 -17"/>
-          <g class="lid"><ellipse class="eye" cx="-10" cy="-6" rx="6.5" ry="7.5"/><ellipse class="eye" cx="10" cy="-6" rx="6.5" ry="7.5"/>
-          <circle class="pupil" cx="-10" cy="-5" r="3.2"/><circle class="pupil" cx="10" cy="-5" r="3.2"/></g>
-          <path class="mouth" d="M-9 8 Q0 15 9 8 Q0 11 -9 8 Z"/>
-        </svg>
-    </div>
-    <div class="bubble"><p></p></div>
   </div>
 </main>
 
@@ -1196,8 +1156,6 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   const done = (a, e) => a.finished.then(() => e.remove(), () => e.remove());
 
   function from() {
-    const coach = document.querySelector(".coach.on .coach-body");
-    if (coach) { const c = coach.getBoundingClientRect(); if (c.bottom > 0 && c.top < innerHeight) return [c.left + c.width / 2, c.top + c.height / 2]; }
     if (logo) { const r = logo.getBoundingClientRect(); return [r.left + r.width * 0.695, r.top + r.height * 0.33]; }
     return [innerWidth / 2, 0];
   }
@@ -1348,7 +1306,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
 </script>
 <script>
 /* Ball renderer: a real sphere drawn pixel by pixel (leather grain, stitched seam on a great circle,
-   light from the top left), used for the logo's ball and for the coach. */
+   light from the top left), used for the logo's ball. */
 (() => {
   "use strict";
   const LIGHT = (() => { const v = [-0.45, -0.6, 0.66]; const n = Math.hypot(...v); return v.map((x) => x / n); })();
@@ -1443,259 +1401,5 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(raf); else start(); });
   addEventListener("resize", () => { ball.size(); start(); }, { passive: true });
   start();
-})();
-</script>
-
-<script>
-/* The coach: a ball with a face that drops from the logo, follows the entry being filled,
-   says what to enter, cheers correct entries, helps with errors and celebrates the registration.
-   Decorative only (aria-hidden): the form's own labels, hints and errors stay the accessible source. */
-(() => {
-  "use strict";
-  const coach = document.querySelector(".coach");
-  const stage = document.querySelector(".stage");
-  const card = document.querySelector(".card");
-  const logoBall = document.querySelector(".ball3d");
-  if (!coach || !stage || !card || !window.TurfBall) return;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const body = coach.querySelector(".coach-body");
-  const bubble = coach.querySelector(".bubble p");
-  const mouth = coach.querySelector(".mouth");
-  const browL = coach.querySelector(".b-l"), browR = coach.querySelector(".b-r");
-  const pupils = [...coach.querySelectorAll(".pupil")];
-  const ball = window.TurfBall(body.querySelector("canvas"));
-
-  const LINES = {
-    hello: "Hi! I'm your bowler today. Let's get you registered. Start with your name.",
-    name: "Your full name, as your team knows you.",
-    age: "How old are you? Just the number.",
-    phone: "Your mobile number, so the organisers can reach you.",
-    role: "Only batter, only bowler, all rounder or keeper. What's your game?",
-    played: "Which tournaments have you played? New to this? Write ‘First tournament’.",
-    crichero: "Got a CricHeroes profile? Paste the link. No profile? Skip this one.",
-    photo: "A clear photo of you, face showing.",
-    payment: "Now the screenshot of your payment confirmation.",
-    consent: "Last ball: tick to confirm your details are right.",
-    allIn: "That's all seven in! Tick the box and hit Submit registration.",
-    fix: "A few boxes need a look. I'll stand by the first one.",
-    previewDone: "Everything checks out! This page is a preview, so nothing was sent.",
-    done: "Registration received! Keep your reference handy. Well played!",
-  };
-  const PRAISE = ["Well played!", "That's a boundary!", "Lovely shot!", "Right in the slot!", "Clean hit!", "Perfect length!"];
-  const MOUTH = {
-    smile: "M-9 8 Q0 15 9 8 Q0 11 -9 8 Z",
-    talk: "M-7 7 Q0 17 7 7 Q0 9 -7 7 Z",
-    grin: "M-11 5 Q0 20 11 5 Q0 9 -11 5 Z",
-    worry: "M-8 12 Q0 6 8 12 Q0 10 -8 12 Z",
-    o: "M-4 9 Q0 15 4 9 Q0 4 -4 9 Z",
-  };
-  const BROW = {
-    calm: ["M-16 -17 Q-10 -20 -4 -17", "M4 -17 Q10 -20 16 -17"],
-    up: ["M-16 -20 Q-10 -24 -4 -20", "M4 -20 Q10 -24 16 -20"],
-    worry: ["M-16 -15 Q-10 -19 -4 -20", "M4 -20 Q10 -19 16 -15"],
-  };
-  function face(mouthKey, browKey) {
-    mouth.setAttribute("d", MOUTH[mouthKey]);
-    browL.setAttribute("d", BROW[browKey][0]); browR.setAttribute("d", BROW[browKey][1]);
-  }
-
-  // ---------- speech ----------
-  let typing = 0, talkFlap = 0, restFace = ["smile", "calm"];
-  function say(text, mood = "smile", brow = "calm") {
-    restFace = [mood, brow];
-    coach.classList.remove("quiet");
-    clearInterval(typing); clearInterval(talkFlap);
-    if (reduce.matches) { bubble.textContent = text; face(mood, brow); return; }
-    let i = 0; bubble.textContent = "";
-    let open = false;
-    talkFlap = setInterval(() => { open = !open; face(open ? "talk" : mood, brow); }, 110);
-    typing = setInterval(() => {
-      i += 2; bubble.textContent = text.slice(0, i);
-      if (i >= text.length) { clearInterval(typing); clearInterval(talkFlap); face(mood, brow); }
-    }, 22);
-  }
-  body.addEventListener("click", () => coach.classList.toggle("quiet"));
-
-  // ---------- blinking and looking ----------
-  (function blinkLoop() {
-    setTimeout(() => {
-      coach.classList.add("blink");
-      setTimeout(() => { coach.classList.remove("blink"); blinkLoop(); }, 130);
-    }, 2400 + Math.random() * 3600);
-  })();
-  function lookAt(el) {
-    if (!el) { pupils.forEach((p) => (p.style.transform = "")); return; }
-    const a = body.getBoundingClientRect(), b = el.getBoundingClientRect();
-    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-    const n = Math.hypot(dx, dy) || 1;
-    pupils.forEach((p) => (p.style.transform = `translate(${(dx / n) * 2.6}px, ${(dy / n) * 2.4}px)`));
-  }
-
-  // ---------- where the coach stands ----------
-  let pos = [0, 0], dock = false, current = null;
-  const place = (x, y) => { pos = [x, y]; coach.style.transform = `translate(${x}px, ${y}px)`; };
-  function layout() {
-    const cr = card.getBoundingClientRect();
-    const gutter = cr.left;
-    const cs = gutter >= 230 ? 64 : 54;
-    coach.style.setProperty("--cs", cs + "px");
-    const wantDock = gutter < 230;
-    if (wantDock !== dock) {
-      dock = wantDock; coach.classList.toggle("dock", dock);
-      coach.style.transition = "none";
-    }
-    if (dock) {
-      const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--top-h")) || document.querySelector(".top").getBoundingClientRect().height;
-      const bandH = document.querySelector(".top").getBoundingClientRect().height || top;
-      coach.style.setProperty("--bw", Math.min(250, innerWidth - cs - 40) + "px");
-      place(innerWidth - cs - Math.max(12, (innerWidth - cr.right) + 8), bandH + 4);
-    } else {
-      coach.style.setProperty("--bw", Math.min(250, gutter - 40) + "px");
-      if (current) moveTo(current, false);
-    }
-  }
-  function targetFor(el) {
-    const sr = stage.getBoundingClientRect(), cr = card.getBoundingClientRect();
-    const host = el.closest(".field") || el;
-    const hr = (host.querySelector(".ctl, .drop, .check") || host).getBoundingClientRect();
-    const cs = parseFloat(getComputedStyle(coach).width);
-    return [cr.left - sr.left - cs - 26, hr.top - sr.top + hr.height / 2 - cs / 2];
-  }
-  function hop(to, ms = 520, lift = 60) {
-    const [x0, y0] = pos, [x1, y1] = to;
-    pos = to;
-    if (reduce.matches) { coach.style.transform = `translate(${x1}px, ${y1}px)`; return Promise.resolve(); }
-    const frames = [];
-    for (let k = 0; k <= 12; k++) {
-      const q = k / 12;
-      frames.push({ transform: `translate(${x0 + (x1 - x0) * q}px, ${y0 + (y1 - y0) * q - lift * 4 * q * (1 - q)}px)` });
-    }
-    const a = coach.animate(frames, { duration: ms, easing: "cubic-bezier(0.3, 0, 0.3, 1)" });
-    coach.style.transform = `translate(${x1}px, ${y1}px)`;
-    return a.finished.catch(() => {});
-  }
-  function moveTo(el, animate = true) {
-    current = el;
-    if (dock) { lookAt(el); return; }
-    const t = targetFor(el);
-    if (animate) hop(t, 480, Math.min(70, Math.abs(t[1] - pos[1]) * 0.3 + 20)).then(() => lookAt(el));
-    else { place(...t); lookAt(el); }
-  }
-
-  // ---------- the drop from the logo ----------
-  function dropIn() {
-    layout();
-    const first = document.getElementById("name");
-    const sr = stage.getBoundingClientRect();
-    let start = pos;
-    if (logoBall) {
-      const lb = logoBall.getBoundingClientRect(), cs = parseFloat(getComputedStyle(coach).width);
-      start = dock ? [lb.left + lb.width / 2 - cs / 2, lb.top + lb.height / 2 - cs / 2]
-                   : [lb.left - sr.left + lb.width / 2 - cs / 2, lb.top - sr.top + lb.height / 2 - cs / 2];
-    }
-    const end = dock ? pos : targetFor(first);
-    current = first;
-    coach.classList.add("on");
-    face("o", "up");
-    if (reduce.matches) { place(...end); say(LINES.hello, "smile", "up"); lookAt(first); return; }
-    place(...start);
-    const [x0, y0] = start, [x1, y1] = end;
-    const frames = [];
-    // fall with gravity, then two bounces
-    const steps = 22;
-    for (let k = 0; k <= steps; k++) {
-      const q = k / steps;
-      frames.push({ transform: `translate(${x0 + (x1 - x0) * q}px, ${y0 + (y1 - y0) * q * q}px)`, offset: q * 0.62 });
-    }
-    frames.push({ transform: `translate(${x1}px, ${y1 - 34}px)`, offset: 0.76 });
-    frames.push({ transform: `translate(${x1}px, ${y1}px)`, offset: 0.88 });
-    frames.push({ transform: `translate(${x1}px, ${y1 - 10}px)`, offset: 0.94 });
-    frames.push({ transform: `translate(${x1}px, ${y1}px)`, offset: 1 });
-    pos = end;
-    coach.style.transform = `translate(${x1}px, ${y1}px)`;
-    coach.animate(frames, { duration: 1300, easing: "linear" }).finished.then(() => {
-      say(LINES.hello, "smile", "up"); lookAt(first);
-    }, () => {});
-  }
-
-  // ---------- following the form ----------
-  const KEYS = { name: "name", age: "age", phone: "phone", role: "role", played: "played", crichero: "crichero", photo: "photo", payment: "payment", consent: "consent" };
-  let lastKey = "";
-  document.getElementById("reg").addEventListener("focusin", (e) => {
-    const id = e.target.id; const key = KEYS[id];
-    if (!key || !coach.classList.contains("on")) return;
-    moveTo(e.target);
-    const err = document.getElementById(key + "-error");
-    if (err && err.textContent) { say("Hmm. " + err.textContent, "worry", "worry"); lastKey = key; return; }
-    if (key !== lastKey) say(LINES[key]);
-    lastKey = key;
-  });
-
-  // praise when an entry turns correct, help when it errors
-  const fields = [...document.querySelectorAll("#reg .field")];
-  const okBefore = new Map(fields.map((f) => [f, f.classList.contains("ok")]));
-  new MutationObserver(() => {
-    for (const f of fields) {
-      const ok = f.classList.contains("ok");
-      if (ok && !okBefore.get(f) && coach.classList.contains("on")) {
-        say(PRAISE[Math.floor(Math.random() * PRAISE.length)], "grin", "up");
-        if (!reduce.matches) body.animate([{ transform: "translateY(0)" }, { transform: "translateY(-16px)" }, { transform: "translateY(0)" }], { duration: 420, easing: "ease-out" });
-      }
-      okBefore.set(f, ok);
-    }
-  }).observe(document.getElementById("reg"), { subtree: true, attributes: true, attributeFilter: ["class"] });
-  document.querySelectorAll("#reg .error").forEach((errEl) => {
-    new MutationObserver(() => {
-      if (!errEl.textContent || !coach.classList.contains("on")) return;
-      const key = errEl.id.replace(/-error$/, "");
-      if (current && current.id === key || document.activeElement && document.activeElement.id === key) say("Hmm. " + errEl.textContent, "worry", "worry");
-    }).observe(errEl, { childList: true, characterData: true, subtree: true });
-  });
-
-  // all seven required entries in
-  const doneN = document.getElementById("done-n");
-  let allIn = false;
-  if (doneN) new MutationObserver(() => {
-    const full = doneN.textContent.trim() === "7";
-    if (full && !allIn) say(LINES.allIn, "grin", "up");
-    allIn = full;
-  }).observe(doneN, { childList: true, characterData: true, subtree: true });
-
-  // submit outcomes
-  const summary = document.getElementById("summary");
-  const notice = document.getElementById("notice");
-  const doneView = document.getElementById("done-view");
-  if (summary) new MutationObserver(() => {
-    if (!summary.hidden) {
-      say(LINES.fix, "worry", "worry");
-      const firstBad = document.querySelector('#reg [aria-invalid="true"]');
-      if (firstBad) moveTo(firstBad);
-    }
-  }).observe(summary, { attributes: true, attributeFilter: ["hidden"] });
-  function celebrate(text) {
-    say(text, "grin", "up");
-    if (reduce.matches) return;
-    body.animate([
-      { transform: "translateY(0) rotate(0)" }, { transform: "translateY(-30px) rotate(-180deg)" },
-      { transform: "translateY(0) rotate(-360deg)" }, { transform: "translateY(-12px) rotate(-360deg)" }, { transform: "translateY(0) rotate(-360deg)" }
-    ], { duration: 1100, easing: "ease-out" });
-  }
-  if (notice) new MutationObserver(() => {
-    if (!notice.hidden && !notice.classList.contains("bad") && /checks out/i.test(notice.textContent)) celebrate(LINES.previewDone);
-  }).observe(notice, { attributes: true, childList: true, subtree: true, attributeFilter: ["hidden", "class"] });
-  if (doneView) new MutationObserver(() => {
-    if (!doneView.hidden) { moveTo(doneView.querySelector("h2") || doneView); celebrate(LINES.done); }
-  }).observe(doneView, { attributes: true, attributeFilter: ["hidden"] });
-
-  // ---------- render loop for the coach's ball ----------
-  let raf = 0; const t0 = performance.now();
-  function frame(now) { ball.draw(0, ((now - t0) / 1000) * 1.2); raf = reduce.matches ? 0 : requestAnimationFrame(frame); }
-  function startLoop() { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
-  document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(raf); else startLoop(); });
-  addEventListener("resize", () => { layout(); ball.size(); startLoop(); }, { passive: true });
-  addEventListener("scroll", () => { if (dock && current) lookAt(current); }, { passive: true });
-
-  startLoop();
-  setTimeout(dropIn, reduce.matches ? 300 : 1400);
 })();
 </script>
