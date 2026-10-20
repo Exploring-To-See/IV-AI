@@ -1,537 +1,368 @@
-<title>Turf Slam Floodlit</title>
+<title>Turf Slam Registration</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Player registration for The Turf Slam cricket tournament.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600&display=swap">
 <style>
-/* Floodlit: a match-night poster. The turf photo is the hero, the logo owns the top,
-   one quiet serif line sits in the sky, and a dark match-card form rises out of the grass.
-   Lime is the only action colour; gold lives in the logo alone. */
+/* The Ground: one top-down view of a turf cricket ground. Mown outfield everywhere, the 22-yard strip
+   down the middle with chalk creases and stumps at both ends. Details live on the strip; payment on the
+   left of the outfield, uploads on the right. On narrow screens everything runs down the strip. */
 :root {
   color-scheme: dark;
-  --night: #06080c;
-  --card: #0e1319;
-  --card-2: #141a22;
-  --field: rgba(6, 9, 13, 0.58);
-  --line: rgba(232, 238, 244, 0.14);
-  --line-2: rgba(232, 238, 244, 0.26);
-  --text: #eef1f4;
-  --muted: #c2c9d1;
+  --outfield: #26642a;
+  --strip: #46742e;
+  --text: #f4f8ee;
+  --muted: #e8f0dd;
+  --chalk: rgba(255, 255, 250, 0.92);
+  --line: rgba(255, 255, 250, 0.22);
   --lime: #c8f03a;
   --lime-ink: #10140a;
-  --danger: #ff8f80;
-  --danger-bg: rgba(255, 110, 90, 0.10);
-
+  --ink: #17200d;
+  --willow: #f3e4c0;
+  --danger: #ffc4b8;
+  --danger-bg: rgba(70, 10, 5, 0.5);
   --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --f-body: "Barlow", "Segoe UI", system-ui, sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --top-h: clamp(220px, 30vh, 330px);
+  --strip-w: 600px;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--night); color: var(--text); font: 400 1rem/1.5 var(--f-body); overflow-x: hidden; }
+body {
+  margin: 0; color: var(--text); font: 400 1rem/1.5 var(--f-body); overflow-x: hidden;
+  background: url("assets/turf-outfield.webp") center top / 1024px auto repeat, var(--outfield);
+}
 ::selection { background: var(--lime); color: var(--lime-ink); }
 img { max-width: 100%; }
 .sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* ---------- Fixed stage: photo, pinned top band, floodlights ---------- */
-html { scroll-padding-top: calc(var(--top-h) + 14px); }
-.bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-/* Two identical photo copies (page background and inside the top band) so the form can slide under the band seamlessly */
-.photo {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100vh;
-  background: var(--bg-d-img, url("assets/turf-night-2244.webp")) center 58% / cover no-repeat, var(--night);
-}
-.photo::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(6,8,12,0.70) 0%, rgba(6,8,12,0.22) 34%, rgba(6,8,12,0.08) 60%, rgba(6,8,12,0.45) 100%),
-    radial-gradient(130% 80% at 50% 45%, transparent 45%, rgba(6,8,12,0.55) 100%);
-}
-@media (max-width: 760px) {
-  .photo { background-image: var(--bg-m-img, url("assets/turf-night-1122.webp")); background-position: center 40%; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .photo { animation: drift 40s ease-out both; }
-  @keyframes drift { from { transform: scale(1.06); } to { transform: scale(1); } }
-}
-.top {
-  position: fixed; top: 0; left: 0; right: 0; height: var(--top-h); z-index: 2; overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
-          mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
-}
-.top .wrap {
-  position: relative; height: 100%;
-  display: grid; place-items: center;
-  padding-block: max(14px, env(safe-area-inset-top, 0px)) 46px;
-}
-.wrap {
-  max-width: 1200px; margin: 0 auto;
+/* ---------- The ground ---------- */
+.ground {
+  position: relative; min-height: 100vh; overflow: hidden;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
 }
-@media (min-width: 900px) {
-  .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); }
+/* the 22-yard strip, full height, down the middle */
+.strip-bg {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: var(--strip-w); margin-left: calc(var(--strip-w) / -2); z-index: 0;
+  background: url("assets/turf-strip.webp") center top / 100% auto repeat-y, var(--strip);
+  box-shadow: 0 0 0 2px rgba(255, 255, 250, 0.10), 0 0 60px rgba(0, 0, 0, 0.25);
 }
-/* 3D logo: CSS 3D transforms (hyperframes-animation techniques: perspective + preserve-3d).
-   A front face, a stack of darkened copies for a minted gold edge, and a back face that reads correctly,
-   so a full turntable spin looks like a rendered object. */
-.brand { display: block; perspective: 1100px; width: min(400px, 64vw); margin: 0 auto; position: relative; }
+/* the 30-yard circle, in chalk on the outfield */
+.ring30 {
+  position: absolute; z-index: 0; left: 50%; top: 50%; width: min(1500px, 108vw); height: min(1000px, 112vh);
+  transform: translate(-50%, -50%); border: 2px dashed rgba(255, 255, 250, 0.16); border-radius: 50%; pointer-events: none;
+}
+.layout {
+  position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; min-height: 100vh;
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--strip-w) minmax(0, 1fr);
+  grid-template-areas: "pay strip up";
+  column-gap: 40px; align-items: center;
+}
+.side { padding-block: 32px; min-width: 0; }
+.side.pay { grid-area: pay; justify-self: end; width: min(330px, 100%); }
+.side.up { grid-area: up; justify-self: start; width: min(330px, 100%); }
+.on-strip { grid-area: strip; padding: 0 34px; min-width: 0; position: relative; align-self: stretch; display: flex; flex-direction: column; }
+
+/* chalk creases and stumps at both ends of the strip */
+.pitch-end { position: relative; height: 62px; pointer-events: none; flex: 0 0 auto; margin: 0 -34px; }
+.pitch-end.bottom { transform: scaleY(-1); margin-top: auto; }
+.pitch-end i { position: absolute; background: var(--chalk); }
+.pitch-end .bc { top: 22px; left: 30%; right: 30%; height: 3px; }
+.pitch-end .pc { top: 52px; left: 6%; right: 6%; height: 3px; }
+.pitch-end .rcl, .pitch-end .rcr { top: 2px; width: 3px; height: 53px; }
+.pitch-end .rcl { left: 30%; } .pitch-end .rcr { right: 30%; }
+.pitch-end svg { position: absolute; top: 6px; left: 50%; width: 84px; height: 35px; margin-left: -42px; overflow: visible; }
+.pitch-end svg .stumpset { transform-box: fill-box; transform-origin: 50% 80%; }
+
+/* ---------- Logo: 3D turntable, ball rendered as a sphere ---------- */
+.brand { display: block; perspective: 1100px; width: min(250px, 62vw); margin: 12px auto 0; position: relative; }
 .float { display: block; transform-style: preserve-3d; }
 .icon3d { display: block; position: relative; transform-style: preserve-3d; transform: rotateY(-14deg) rotateX(4deg); }
 .icon3d img { display: block; width: 100%; height: auto; }
 .icon3d .face { position: relative; transform: translateZ(1px); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .icon3d .depth, .icon3d .back { position: absolute; left: 0; top: 0; }
 .icon3d .depth { transform: translateZ(calc(var(--i) * -1.1px)); filter: brightness(0.42) sepia(0.6) saturate(1.5); }
-/* the logo's ball, rendered as a real sphere (see the ball renderer script) */
 .ball3d { position: absolute; left: 62.08%; top: 14.05%; width: 14.83%; aspect-ratio: 1; transform: translateZ(-8px) rotateX(-4deg) rotateY(14deg); }
 .ball3d canvas { display: block; width: 100%; height: 100%; }
 .icon3d .back { transform: translateZ(-16.5px) rotateY(180deg); filter: brightness(0.85); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .float { animation: bob 5s ease-in-out infinite alternate; }
   .icon3d { animation: turntable 12s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
-  @keyframes bob { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
-  /* hold and sway, one full turn, settle */
   .ball3d { animation: turntable-inv 12s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
-  /* exact inverse of the turntable, so the sphere always faces the camera while it orbits with the logo */
-  @keyframes turntable-inv {
-    0%   { transform: translateZ(-8px) rotateX(-4deg) rotateY(14deg); }
-    22%  { transform: translateZ(-8px) rotateX(-2deg) rotateY(-12deg); }
-    44%  { transform: translateZ(-8px) rotateX(-4deg) rotateY(14deg); }
-    74%  { transform: translateZ(-8px) rotateX(-4deg) rotateY(-346deg); }
-    82%  { transform: translateZ(-8px) rotateX(-3deg) rotateY(-350deg); }
-    100% { transform: translateZ(-8px) rotateX(-4deg) rotateY(-346deg); }
-  }
+  @keyframes bob { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
   @keyframes turntable {
-    0%   { transform: rotateY(-14deg) rotateX(4deg); }
-    22%  { transform: rotateY(12deg) rotateX(2deg); }
-    44%  { transform: rotateY(-14deg) rotateX(4deg); }
-    74%  { transform: rotateY(346deg) rotateX(4deg); }
-    82%  { transform: rotateY(350deg) rotateX(3deg); }
-    100% { transform: rotateY(346deg) rotateX(4deg); }
+    0% { transform: rotateY(-14deg) rotateX(4deg); } 22% { transform: rotateY(12deg) rotateX(2deg); }
+    44% { transform: rotateY(-14deg) rotateX(4deg); } 74% { transform: rotateY(346deg) rotateX(4deg); }
+    82% { transform: rotateY(350deg) rotateX(3deg); } 100% { transform: rotateY(346deg) rotateX(4deg); }
+  }
+  @keyframes turntable-inv {
+    0% { transform: translateZ(-8px) rotateX(-4deg) rotateY(14deg); } 22% { transform: translateZ(-8px) rotateX(-2deg) rotateY(-12deg); }
+    44% { transform: translateZ(-8px) rotateX(-4deg) rotateY(14deg); } 74% { transform: translateZ(-8px) rotateX(-4deg) rotateY(-346deg); }
+    82% { transform: translateZ(-8px) rotateX(-3deg) rotateY(-350deg); } 100% { transform: translateZ(-8px) rotateX(-4deg) rotateY(-346deg); }
   }
 }
 
+/* ---------- Heading and progress ---------- */
+.head { text-align: center; margin-top: 4px; }
+.head h1 { margin: 0; font: 800 italic clamp(2rem, 5.5vw, 2.7rem)/0.95 var(--f-display); text-transform: uppercase; letter-spacing: 0.01em; text-shadow: 0 2px 0 rgba(0, 30, 0, 0.35); }
+.req-line { margin: 8px 0 0; color: var(--muted); font-size: 0.92rem; }
+.req-line strong { color: var(--text); font: 700 1.05rem/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.sheet ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.sheet button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 44px; display: grid; justify-items: center; align-content: center; padding: 2px; }
+.sheet button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; border-radius: 8px; }
+.sheet .n {
+  position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  border: 2px dashed var(--chalk); font: 700 1rem/1 var(--f-display); color: var(--text);
+  transition: background 260ms var(--ease), border-color 260ms var(--ease);
+}
+.sheet .k, .sheet .v, .sheet .tag { display: none; }
+.sheet li[data-row="crichero"]:not(.filled) .n { border-style: dotted; }
+.sheet li.filled .n { border: 0; color: #fff7ea; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45); background: var(--ball-img, none) center / cover, #b3261e; }
+.sheet li.filled .n::after { content: ""; position: absolute; inset: 3px 11px; border-radius: 50%; border-left: 1.5px dashed rgba(255, 245, 225, 0.85); border-right: 1.5px dashed rgba(255, 245, 225, 0.85); }
+[data-has-ball] .sheet li.filled .n::after, .sheet li.filled[data-arriving] .n::after { display: none; }
+.sheet li.filled[data-arriving] .n { background: transparent !important; border: 2px dashed var(--chalk); text-shadow: none; }
+.sheet li.landed .n { animation: landed 520ms var(--ease); }
+@keyframes landed { 0% { transform: scale(0.6) rotate(-90deg); } 60% { transform: scale(1.12) rotate(10deg); } 100% { transform: none; } }
+.sheet li.bad .n { border-color: #ff8f7a; color: var(--danger); }
+.preview-note { margin: 10px 0 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
 
-/* ---------- Card ---------- */
-.stage { position: relative; z-index: 1; padding-top: calc(var(--top-h) - 18px); padding-bottom: 32px; }
-.card {
-  position: relative; max-width: 860px; margin: 0 auto;
-  background: linear-gradient(180deg, rgba(34,40,48,0.50), rgba(20,25,32,0.60));
-  border: 1px solid rgba(232,238,244,0.20); border-radius: 22px;
-  box-shadow: 0 40px 90px -30px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.10);
-  padding: clamp(22px, 4vw, 48px);
-}
-.card-head { display: grid; gap: 10px; }
-.card-head h1 {
-  margin: 0; font: 800 italic clamp(2.4rem, 7vw, 4rem)/0.92 var(--f-display);
-  text-transform: uppercase; letter-spacing: 0.005em; color: var(--text);
-}
-.card-head p { margin: 4px 0 0; color: var(--muted); }
-
-/* progress strip: seven entries, lit as they fill */
-.progress { margin-top: 26px; display: grid; gap: 10px; }
-.progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.req-line { margin: 0; color: var(--muted); font-size: 0.95rem; }
-.req-line strong { color: var(--text); font: 700 1.15rem/1 var(--f-display); font-variant-numeric: tabular-nums; margin-right: 2px; }
-.chip { font: 700 0.85rem/1 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--lime-ink); background: var(--lime); border-radius: 999px; padding: 5px 10px; }
-.req-count { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.9rem; }
-.balls { display: flex; gap: 4px; }
-.balls i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); transition: background-color 200ms var(--ease); }
-.balls i.on { background: var(--lime); }
-.req-count strong { color: var(--text); font: 700 1rem/1 var(--f-display); font-variant-numeric: tabular-nums; }
-.sheet ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
-.sheet li { position: relative; }
-.sheet button {
-  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 48px;
-  display: grid; justify-items: center; align-content: center; gap: 3px; padding: 6px 2px 8px;
-  border-radius: 10px; background: var(--field); border: 1px solid var(--line);
-  transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
-}
-.sheet button:hover { border-color: var(--line-2); }
-.sheet button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
-.sheet .n { font: 700 1.15rem/1 var(--f-display); color: var(--muted); font-variant-numeric: tabular-nums; }
-.sheet .k { font: 500 0.72rem/1.1 var(--f-body); color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sheet .kf, .sheet .v, .sheet .tag { display: none; }
-.sheet li.filled button { border-color: rgba(200,240,58,0.55); background: rgba(200,240,58,0.07); }
-.sheet li.filled .n { color: var(--lime); }
-.sheet li.filled .k { color: var(--text); }
-.sheet li.bad button { border-color: rgba(255,143,128,0.6); }
-.sheet li.bad .n { color: var(--danger); }
-@media (prefers-reduced-motion: no-preference) {
-  .sheet li.pop .n { animation: tick 360ms var(--ease); }
-  @keyframes tick { from { transform: translateY(5px); } to { transform: none; } }
-}
-
-/* notes */
-.preview-note, .summary, .notice {
-  display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; padding: 12px 14px; border-radius: 12px;
-  font-size: 0.93rem; border: 1px solid var(--line-2); background: rgba(255,255,255,0.03);
-}
-.preview-note svg { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 2px; color: var(--lime); }
-.summary { display: block; background: var(--danger-bg); border-color: rgba(255,143,128,0.45); }
-.summary:focus { outline: 2px solid var(--danger); outline-offset: 2px; }
-.summary h3 { margin: 0 0 6px; font: 600 1rem/1.3 var(--f-body); color: var(--danger); }
-.summary ul { margin: 0; padding-left: 1.1em; }
-.summary a { color: var(--text); text-underline-offset: 3px; }
-.notice { display: block; }
-.notice strong { display: block; margin-bottom: 2px; }
-.notice.bad { background: var(--danger-bg); border-color: rgba(255,143,128,0.45); }
-
-/* ---------- Fields ---------- */
-form { margin-top: 26px; }
+/* ---------- Fields (on the strip) ---------- */
+#reg { display: contents; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.3rem/1 var(--f-display); letter-spacing: 0.01em; color: var(--muted); }
-.section + .section { margin-top: 28px; }
-.grid { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.25rem/1 var(--f-display); letter-spacing: 0.01em; }
+.details { margin-top: 18px; }
+.grid { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
 .span-2 { grid-column: 1 / -1; }
-.field { display: grid; gap: 7px; min-width: 0; align-content: start; }
-.label { font: 600 0.95rem/1.25 var(--f-body); color: var(--text); }
+.field { display: grid; gap: 5px; min-width: 0; align-content: start; }
+.label { font: 600 0.92rem/1.25 var(--f-body); }
 .req { color: var(--lime); margin-left: 2px; }
-.opt { color: var(--muted); font-weight: 500; font-size: 0.88rem; }
-.hint { margin: -2px 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
-.ctl { position: relative; }
-.ctl > svg.unused {
-  position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%);
-  color: var(--muted); pointer-events: none; transition: color 200ms var(--ease);
-}
-.field.ok .ctl > svg { color: var(--lime); }
+.opt { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
+.hint { margin: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.35; }
 .input, .select {
-  width: 100%; height: 56px; padding: 0 16px;
-  font: 500 1.0625rem/1.2 var(--f-body); color: var(--text);
-  background: var(--field); border: 1px solid var(--line-2); border-radius: 12px;
-  transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+  width: 100%; height: 50px; padding: 0 14px; font: 500 1.0625rem/1.2 var(--f-body); color: var(--ink);
+  background: var(--willow-img, none) center / cover, var(--willow); border: 1px solid #c49d5f; border-radius: 12px;
+  box-shadow: 0 2px 0 rgba(0, 25, 0, 0.35); transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
 }
-.input::placeholder { color: #7f8893; opacity: 1; }
-.input:hover, .select:hover { border-color: rgba(232,238,244,0.42); }
-.input:focus, .select:focus { border-color: var(--lime); outline: none; box-shadow: 0 0 0 3px rgba(200,240,58,0.22); }
+.input::placeholder, .select.placeholder { color: #6b5533; opacity: 1; }
+.input:hover, .select:hover { border-color: #8a6630; }
+.input:focus, .select:focus { outline: none; border-color: var(--lime); box-shadow: 0 0 0 3px rgba(200, 240, 58, 0.5); }
 .select {
-  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23eef1f4' stroke-width='2'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 18px center;
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 42px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2317200d' stroke-width='2'/%3E%3C/svg%3E") right 16px center / 14px 9px no-repeat, var(--willow-img, none) center / cover, var(--willow);
 }
-.select.placeholder { color: #7f8893; }
 .select option { color: #111; background: #fff; }
-[aria-invalid="true"] { border-color: var(--danger) !important; }
-.error { margin: 0; color: var(--danger); font-size: 0.9rem; font-weight: 500; }
+[aria-invalid="true"] { border-color: #ff8f7a !important; box-shadow: 0 0 0 2px rgba(255, 143, 122, 0.55) !important; }
+.error { margin: 0; color: var(--danger); font-size: 0.86rem; font-weight: 500; }
 .error:empty { display: none; }
 
-/* uploads */
-.uploads { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.drop {
-  position: relative; border-radius: 14px; min-height: 150px;
-  border: 1.5px dashed var(--line-2); background: var(--field);
-  transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
-}
-.drop:hover { border-color: rgba(232,238,244,0.45); }
+/* ---------- Payment (left of the outfield) ---------- */
+.paycard { background: #fbfcf7; color: var(--ink); border-radius: 18px; padding: 20px 20px 18px; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.7); }
+.paycard h2 { margin: 0; font: 800 italic 1.9rem/1 var(--f-display); text-transform: uppercase; }
+.paycard h2 b { color: #1f6b19; font-style: inherit; }
+.paycard .sub { margin: 4px 0 12px; color: #3d4a2e; font-size: 0.9rem; }
+.qr { display: block; width: 100%; max-width: 230px; margin: 0 auto; aspect-ratio: 1; image-rendering: pixelated; }
+.upi { margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.upi code { font: 600 0.98rem/1.2 var(--f-body); color: var(--ink); background: #eef2e4; padding: 6px 10px; border-radius: 8px; user-select: all; }
+.copy { min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #b9c4a6; background: #fff; color: var(--ink); font: 600 0.88rem/1 var(--f-body); cursor: pointer; }
+.copy:hover { border-color: var(--ink); }
+.copy:focus-visible { outline: 2px solid #1f6b19; outline-offset: 2px; }
+.payee { margin: 6px 0 0; text-align: center; color: #3d4a2e; font-size: 0.85rem; }
+.steps { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid #dfe5d2; list-style: none; display: grid; gap: 6px; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: 0.9rem; color: var(--ink); counter-increment: s; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #1f6b19; color: #fff; font: 700 0.8rem/1 var(--f-body); }
+.paycard .note { margin: 10px 0 0; color: #3d4a2e; font-size: 0.8rem; }
+
+/* ---------- Uploads (right of the outfield) ---------- */
+.uploads { display: grid; gap: 16px; }
+.uploads legend { margin-bottom: 12px; }
+.drop { position: relative; min-height: 118px; border: 2px dashed rgba(255, 255, 250, 0.75); border-radius: 0; background: rgba(0, 30, 0, 0.18); transition: border-color 160ms var(--ease); }
+.drop:hover { border-color: #fff; }
 .drop:focus-within { outline: 2px solid var(--lime); outline-offset: 2px; }
-.drop.dragging { border-color: var(--lime); border-style: solid; background: rgba(200,240,58,0.06); }
-.drop.invalid { border-color: var(--danger); }
+.drop.dragging { border-color: var(--lime); border-style: solid; }
+.drop.invalid { border-color: #ff8f7a; }
 .drop .file-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 .drop.filled .file-input { pointer-events: none; }
-.drop-empty { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 24px 12px; pointer-events: none; }
-.drop-empty svg { width: 30px; height: 30px; color: var(--text); }
-.drop-empty b { font-weight: 600; font-size: 1rem; }
-.drop-empty small { color: var(--muted); font-size: 0.82rem; letter-spacing: 0.04em; }
+.drop-empty { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 22px 12px; pointer-events: none; }
+.drop-empty b { font-weight: 600; }
+.drop-empty small { color: var(--muted); font-size: 0.82rem; }
 .drop-empty .dt { display: none; }
 @media (hover: hover) and (pointer: fine) { .drop-empty .dt { display: inline; } }
-.drop-filled { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; padding: 14px; align-items: center; }
-.drop-filled img { width: 76px; height: 76px; object-fit: cover; border-radius: 10px; display: block; background: var(--card-2); border: 1px solid var(--line); }
+.drop-filled { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; padding: 12px; align-items: center; }
+.drop-filled img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; display: block; background: rgba(0, 0, 0, 0.2); }
 .fmeta { min-width: 0; display: grid; gap: 2px; }
 .fname { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fsize { color: var(--muted); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
-.factions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.mini {
-  min-height: 44px; padding: 0 14px; border-radius: 10px; cursor: pointer;
-  font: 600 0.92rem/1 var(--f-body); color: var(--text); background: transparent; border: 1px solid var(--line-2);
-}
-.mini:hover { border-color: var(--text); }
+.fsize { color: var(--muted); font-size: 0.84rem; }
+.factions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.mini { min-height: 40px; padding: 0 12px; border-radius: 10px; cursor: pointer; font: 600 0.9rem/1 var(--f-body); color: var(--text); background: rgba(0, 25, 0, 0.25); border: 1px solid rgba(255, 255, 250, 0.55); }
+.mini:hover { border-color: #fff; }
 .mini:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
-.mini.ghost { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding: 0 8px; }
-.mini.ghost:hover { color: var(--danger); }
+.mini.ghost { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
 
-/* consent */
-.consent { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
-.check { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; cursor: pointer; }
-.check input { position: absolute; opacity: 0; width: 26px; height: 26px; margin: 0; }
-.check .box { width: 26px; height: 26px; border-radius: 7px; border: 1.5px solid var(--line-2); background: var(--field); display: grid; place-items: center; transition: background-color 160ms var(--ease), border-color 160ms var(--ease); }
-.check .box svg { width: 16px; height: 16px; color: var(--lime-ink); opacity: 0; transition: opacity 160ms; }
+/* ---------- Consent, notes, submit ---------- */
+.consent { margin-top: 14px; display: grid; gap: 6px; }
+.check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; cursor: pointer; }
+.check input { position: absolute; opacity: 0; width: 24px; height: 24px; margin: 0; }
+.check .box { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid var(--chalk); background: rgba(0, 20, 0, 0.25); display: grid; place-items: center; }
+.check .box svg { width: 15px; height: 15px; color: var(--lime-ink); opacity: 0; }
 .check input:checked + .box { background: var(--lime); border-color: var(--lime); }
 .check input:checked + .box svg { opacity: 1; }
 .check input:focus-visible + .box { outline: 2px solid var(--lime); outline-offset: 2px; }
-.check input[aria-invalid="true"] + .box { border-color: var(--danger); }
-.check-text { font-size: 0.95rem; line-height: 1.45; color: var(--text); }
-
-/* submit */
-.actions { margin-top: 24px; display: grid; gap: 14px; }
+.check input[aria-invalid="true"] + .box { border-color: #ff8f7a; }
+.check-text { font-size: 0.88rem; line-height: 1.4; }
+.summary { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--danger-bg); border: 1px solid rgba(255, 170, 150, 0.6); }
+.summary:focus { outline: 2px solid var(--danger); outline-offset: 2px; }
+.summary h2 { margin: 0 0 4px; font: 600 0.95rem/1.3 var(--f-body); color: #ffd7cf; }
+.summary ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 3px; font-size: 0.88rem; }
+.summary a { color: var(--text); text-underline-offset: 3px; }
+.notice { margin-top: 10px; font-size: 0.9rem; }
+.notice strong { display: block; }
+.notice.bad { color: var(--danger); }
+.actions { margin-top: 14px; display: grid; gap: 8px; }
 .btn {
-  position: relative; overflow: hidden; width: 100%; min-height: 62px; border: 0; border-radius: 14px; cursor: pointer;
+  position: relative; overflow: hidden; width: 100%; min-height: 56px; border: 0; border-radius: 14px; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  background: var(--lime); color: var(--lime-ink);
-  font: 800 italic 1.55rem/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.03em;
-  box-shadow: 0 14px 30px -14px rgba(200,240,58,0.55);
-  transition: transform 160ms var(--ease), filter 160ms var(--ease);
+  background: var(--lime); color: var(--lime-ink); font: 800 italic 1.45rem/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.03em;
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.7); transition: transform 160ms var(--ease), filter 160ms var(--ease);
 }
 .btn:hover { filter: brightness(1.06); }
 .btn:active { transform: translateY(1px); }
-.btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .btn svg.stumps { display: none !important; }
 .btn[aria-busy="true"] { cursor: progress; filter: saturate(0.6); }
 .btn .bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--lime-ink); opacity: 0.55; transition: width 220ms linear; }
-.spinner { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid rgba(16,20,10,0.25); border-top-color: var(--lime-ink); animation: spin 800ms linear infinite; }
+.btn.ready { animation: ready 1200ms var(--ease) 1; }
+@keyframes ready { 0% { box-shadow: 0 0 0 0 rgba(200, 240, 58, 0.75); } 100% { box-shadow: 0 0 0 22px rgba(200, 240, 58, 0); } }
+.spinner { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid rgba(16, 20, 10, 0.25); border-top-color: var(--lime-ink); animation: spin 800ms linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.fine { margin: 0; text-align: center; color: var(--muted); font-size: 0.86rem; }
-.divider { display: flex; align-items: center; gap: 16px; margin-top: 6px; color: var(--lime); }
-.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line-2); }
-.divider svg { width: 20px; height: 24px; }
+.fine { margin: 0; text-align: center; color: var(--muted); font-size: 0.8rem; }
 
 /* confirmation */
-.done { display: grid; gap: 20px; }
+.done { display: grid; gap: 14px; margin-top: 18px; }
 .done:focus { outline: none; }
-.done h2 { margin: 0; font: 800 italic clamp(2.2rem, 6vw, 3.4rem)/0.92 var(--f-display); text-transform: uppercase; }
-.done-top { display: flex; align-items: center; gap: 14px; }
-.done-top svg { width: 36px; height: 42px; color: var(--lime); flex: 0 0 auto; }
-.ref { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; background: var(--field); border: 1px solid var(--line-2); border-radius: 14px; padding: 16px 20px; }
-.ref small { display: block; font-size: 0.86rem; color: var(--muted); margin-bottom: 6px; }
-.ref output { font: 700 clamp(2rem, 5vw, 2.6rem)/1 var(--f-display); letter-spacing: 0.08em; color: var(--lime); font-variant-numeric: tabular-nums; }
-.done p { margin: 0; max-width: 62ch; }
-.facts { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 20px; border-top: 1px solid var(--line); padding-top: 16px; }
-.facts dt { color: var(--muted); font-size: 0.92rem; }
+.done h2 { margin: 0; font: 800 italic 2.4rem/0.95 var(--f-display); text-transform: uppercase; text-align: center; }
+.done-top svg { display: none; }
+.ref { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; border: 2px dashed var(--chalk); padding: 14px 16px; }
+.ref small { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+.ref output { font: 700 2.2rem/1 var(--f-display); letter-spacing: 0.08em; color: var(--lime); }
+.done p { margin: 0; }
+.facts { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; }
+.facts dt { color: var(--muted); font-size: 0.9rem; }
 .facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
-.pill { display: inline-flex; align-items: center; gap: 8px; }
-.pill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #e9b43c; }
-.done-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #e9b43c; }
+.done-actions { display: flex; gap: 8px; }
 
-.foot { position: relative; z-index: 1; padding-block: 8px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; color: var(--muted); font-size: 0.88rem; }
-.foot svg { width: 13px; height: 15px; color: var(--lime); vertical-align: -2px; margin-right: 8px; }
+.foot { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 12px; padding: 10px 0 18px; color: var(--muted); font-size: 0.82rem; max-width: var(--strip-w); margin: 0 auto; padding-inline: 34px; }
 
-/* ---------- The card is a turf pitch ----------
-   Top-down artificial-turf strip: mown stripes, chalk creases and stumps at both ends.
-   Text fields are bats (willow blade + grip handle), progress steps are balls,
-   section bullets are wickets, uploads are chalk crease boxes. */
-.card {
-  --text: #f4f8ee; --muted: #d6e5c9; --line: rgba(255, 255, 255, 0.20); --line-2: rgba(255, 255, 255, 0.40);
-  --lime: #c8f03a; --lime-ink: #10140a;
-  --danger: #ffc4b8; --danger-bg: rgba(70, 10, 5, 0.45);
-  --chalk: rgba(255, 255, 250, 0.92);
-  color: var(--text);
-  padding-top: calc(clamp(22px, 4vw, 48px) + 92px);
-  padding-bottom: calc(clamp(22px, 4vw, 48px) + 92px);
-  border: 1px solid rgba(220, 245, 200, 0.35);
-  background: var(--turf-img, none) center top / 420px auto repeat, #2a6424;
-  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8);
-}
-.card ::selection { background: #c8f03a; color: #10140a; }
-.card > #form-view, .card > #done-view { position: relative; z-index: 1; }
-.card .card-head h1, .card legend { color: var(--text); text-shadow: 0 1px 2px rgba(0, 20, 0, 0.35); }
-.card .card-head p, .card .hint, .card .fine { color: var(--muted); }
-/* chalk markings at each end */
-.pitch-end { position: absolute; left: 0; right: 0; height: 92px; pointer-events: none; z-index: 0; }
-.pitch-end.top { top: 0; }
-.pitch-end.bottom { bottom: 0; transform: scaleY(-1); }
-.pitch-end i { position: absolute; background: var(--chalk); box-shadow: 0 0 2px rgba(255, 255, 255, 0.5); }
-.pitch-end .bc { top: 34px; left: 26%; right: 26%; height: 3px; }
-.pitch-end .pc { top: 74px; left: 5%; right: 5%; height: 3px; }
-.pitch-end .rcl, .pitch-end .rcr { top: 6px; width: 3px; height: 71px; }
-.pitch-end .rcl { left: 26%; } .pitch-end .rcr { right: 26%; }
-.pitch-end svg { position: absolute; top: 18px; left: 50%; width: 84px; height: 35px; margin-left: -42px; overflow: visible; }
-.pitch-end svg .stumpset { transform-box: fill-box; transform-origin: 50% 80%; }
-
-/* section bullets: wickets */
-.card legend { display: block; }
-.card .chip { background: var(--lime); color: var(--lime-ink); }
-
-/* text fields: clean willow-tone boxes */
-.card .input, .card .select {
-  padding-left: 16px; color: #22180b;
-  background: var(--willow-img, none) center / cover, #f3e4c0;
-  border: 1px solid #c49d5f; border-radius: 12px;
-  box-shadow: 0 2px 0 rgba(0, 25, 0, 0.35);
-}
-.card .select {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2322180b' stroke-width='2'/%3E%3C/svg%3E") right 22px center / 14px 9px no-repeat,
-    var(--willow-img, none) center / cover, #f0deb4;
-}
-.card .select option { color: #111; background: #fff; }
-.card .input::placeholder, .card .select.placeholder { color: #6b5533; }
-.card .input:hover, .card .select:hover { border-color: #8a6630; }
-.card .input:focus, .card .select:focus { border-color: #c8f03a; box-shadow: 0 0 0 3px rgba(200, 240, 58, 0.5); }
-.card [aria-invalid="true"] { border-color: #ff8f7a !important; box-shadow: 0 0 0 2px rgba(255, 143, 122, 0.55) !important; }
-
-/* progress steps: balls (chalk ring, then red leather with a seam) */
-.card .sheet button { background: transparent; border: 0; min-height: 66px; padding: 2px; gap: 5px; }
-.card .sheet .n {
-  position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-  border: 2px dashed var(--chalk); color: var(--text); background: rgba(255, 255, 255, 0.08);
-  transition: background 260ms var(--ease), border-color 260ms var(--ease), color 260ms var(--ease);
-}
-.card .sheet li.filled button { background: transparent; }
-.card .sheet li.filled .n {
-  border: 0; color: #fff7ea; text-shadow: 0 1px 1px rgba(0,0,0,0.45);
-  background: var(--ball-img, none) center / cover, #b3261e;
-}
-.card .sheet li.filled .n::after {
-  content: ""; position: absolute; inset: 3px 13px; border-radius: 50%;
-  border-left: 1.5px dashed rgba(255, 245, 225, 0.85); border-right: 1.5px dashed rgba(255, 245, 225, 0.85);
-}
-/* while a delivery is in the air, the ring waits */
-.card .sheet li.filled[data-arriving] .n { background: rgba(255, 255, 255, 0.08) !important; border: 2px dashed var(--chalk); color: var(--text); box-shadow: none; text-shadow: none; }
-.card .sheet li.filled[data-arriving] .n::after, [data-has-ball] .card .sheet li.filled .n::after { display: none; }
-.card .sheet li.landed .n { animation: landed 520ms var(--ease); }
-@keyframes landed { 0% { transform: scale(0.6) rotate(-90deg); } 60% { transform: scale(1.12) rotate(10deg); } 100% { transform: none; } }
-.card .sheet li[data-row="crichero"]:not(.filled) .n { border-style: dotted; }
-.card .sheet li.bad .n { border-color: #ff8f7a; color: #ffc4b8; }
-.card .sheet .k { color: var(--muted); }
-.card .sheet li.filled .k { color: var(--text); }
-
-/* notes on the turf */
-.card .preview-note, .card .notice { background: none; border: 0; padding: 0; border-radius: 0; color: var(--muted); }
-.card .notice { color: var(--text); }
-.card .notice strong { color: var(--text); }
-.card .summary { background: var(--danger-bg); border: 1px solid rgba(255, 170, 150, 0.6); color: var(--text); }
-.card .summary h2 { margin: 0 0 6px; font: 600 1rem/1.3 var(--f-body); color: #ffd7cf; }
-.card .summary a { color: var(--text); }
-.card .summary ul { list-style: none; padding-left: 0; display: grid; gap: 4px; }
-.card .summary li { display: flex; gap: 8px; align-items: baseline; }
-.card .summary li::before { content: ""; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--ball-img, none) center / cover, #b3261e; transform: translateY(-1px); }
-
-/* uploads: chalk crease boxes */
-.card .drop { background: transparent; border: 2px dashed rgba(255, 255, 250, 0.7); border-radius: 0; outline: 0; box-shadow: none; }
-.card .drop:hover { border-color: #fff; }
-.card .drop.dragging { border-color: var(--lime); border-style: solid; }
-.card .drop.invalid { border-color: #ff8f7a; }
-.card .drop-empty svg { color: var(--text); }
-.card .drop-filled img { background: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.3); }
-.card .mini { color: var(--text); border-color: rgba(255, 255, 250, 0.55); background: rgba(0, 20, 0, 0.2); }
-.card .mini:hover { border-color: #fff; }
-.card .mini.ghost { background: transparent; border-color: transparent; }
-
-/* consent + submit at the far crease */
-.card .check .box { background: rgba(0, 20, 0, 0.25); border-color: var(--chalk); }
-.card .consent { border-top: 1px solid rgba(255, 255, 250, 0.35); }
-.card .btn { background: #c8f03a; color: #10140a; box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.7); }
-.card .btn:focus-visible { outline-color: #fff; }
-.card .btn .bar { background: #10140a; }
-.card .btn.ready { animation: ready 1200ms var(--ease) 1; }
-@keyframes ready { 0% { box-shadow: 0 0 0 0 rgba(200, 240, 58, 0.75); } 100% { box-shadow: 0 0 0 22px rgba(200, 240, 58, 0); } }
-.card .divider { display: none; }
-.card .ref { background: rgba(0, 20, 0, 0.3); border-color: var(--chalk); }
-
-/* ---------- Deliveries (ball flights with a meaning) ---------- */
+/* ---------- Deliveries (ball flights) ---------- */
 .throw-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; contain: strict; }
-.tball {
-  position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
-  background: var(--ball-img, none) center / cover, #b3261e;
-  will-change: transform, opacity;
-}
-.tball::before {
-  content: ""; position: absolute; inset: 1px 6px; border-radius: 50%;
-  border-left: 1.5px dashed rgba(255, 245, 225, 0.9); border-right: 1.5px dashed rgba(255, 245, 225, 0.9);
-}
+.tball { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--ball-img, none) center / cover, #b3261e; will-change: transform, opacity; }
+.tball::before { content: ""; position: absolute; inset: 1px 6px; border-radius: 50%; border-left: 1.5px dashed rgba(255, 245, 225, 0.9); border-right: 1.5px dashed rgba(255, 245, 225, 0.9); }
 [data-has-ball] .tball::before { display: none; }
 .tring { position: absolute; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 2px solid #fffdf4; will-change: transform, opacity; }
 .tfleck { position: absolute; left: 0; top: 0; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #fffdf4; will-change: transform, opacity; }
 .tbail { position: absolute; left: 0; top: 0; width: 18px; height: 5px; margin: -2.5px 0 0 -9px; border-radius: 3px; background: var(--bail-img, none) center / 100% 100% no-repeat, #e7c27a; will-change: transform, opacity; }
 
-
-/* ---------- Narrow screens ---------- */
-@media (max-width: 640px) {
-  .card .sheet ol { gap: 2px; }
-  .card .sheet .n { width: 30px; height: 30px; font-size: 0.95rem; border-width: 1.5px; }
-  .card .sheet li.filled .n::after { inset: 2px 9px; }
-  .card .sheet button { min-height: 40px; }
-  .actions { margin-bottom: 12px; }
-  .card { border-radius: 18px; }
-  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .grid .field[data-w="full-sm"] { grid-column: 1 / -1; }
-  .sheet .k { display: none; }
-  .sheet button { min-height: 44px; }
-  .drop-filled { grid-template-columns: minmax(0, 1fr); justify-items: start; }
-  .drop-filled img { width: 100%; height: 110px; }
+/* ---------- Narrower screens: everything runs down the strip ---------- */
+@media (max-width: 1180px) {
+  :root { --strip-w: min(640px, 100%); }
+  .ring30 { display: none; }
+  .strip-bg { left: 0; right: 0; margin: 0 auto; width: min(640px, calc(100% - 24px)); }
+  .layout {
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "strip"; max-width: 640px; column-gap: 0;
+  }
+  .on-strip { padding: 0 22px; }
+  .pitch-end { margin: 0 -22px; }
+  .side { padding-block: 0; width: auto !important; justify-self: stretch !important; }
+  /* payment and uploads move onto the strip, between details and consent */
+  .side.pay, .side.up { grid-area: auto; }
+  .moved .paycard { margin-top: 18px; }
+  .moved .uploads { margin-top: 18px; }
+  .foot { padding-inline: 22px; }
 }
 @media (max-width: 520px) {
-  .uploads { grid-template-columns: minmax(0, 1fr); }
-  .drop { min-height: 120px; }
-  .drop-filled { grid-template-columns: 76px minmax(0, 1fr); }
-  .drop-filled img { width: 76px; height: 76px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .sheet .n { width: 30px; height: 30px; font-size: 0.92rem; border-width: 1.5px; }
+  .sheet li.filled .n::after { inset: 2px 9px; }
+  .on-strip { padding: 0 16px; }
+  .pitch-end { margin: 0 -16px; }
 }
 @media print {
-  .bg, .top, .foot, .done-actions, .ref .mini, .divider { display: none !important; }
-  .stage { padding-top: 0; }
+  .strip-bg, .ring30, .brand, .pitch-end, .foot, .done-actions, .ref .mini { display: none !important; }
   body { background: #fff; color: #000; }
-  .stage { margin: 0; }
-  .card { background: #fff; color: #000; border: 0; box-shadow: none; }
-  .ref { background: #fff; border: 2px solid #000; } .ref output { color: #000; }
 }
+@media (min-width: 1181px) {
+  /* desktop: the whole ground, footer included, fits one screen */
+  .layout { min-height: calc(100vh - 38px); }
+  .foot { padding-block: 4px 12px; }
+  .grid { row-gap: 10px; }
+  .input, .select { height: 44px; }
+  .details { margin-top: 12px; }
+}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-stumps" viewBox="0 0 22 26"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6v19M11 6v19M18 6v19"/><path d="M3 3h7.5M11.5 3H19" stroke-width="1.8"/></g></symbol>
-  <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6"/></g></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h2M14 14h2M8 17.5h2"/></g></symbol>
-  <symbol id="i-role" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20v-6M12 20V9M18 20V4"/></g></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></g></symbol>
-  <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></g></symbol>
-  <symbol id="i-portrait" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18c.9-2.2 2.5-3.3 4.5-3.3s3.6 1.1 4.5 3.3"/></g></symbol>
-  <symbol id="i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 11h6M9 14.5h6M9 18h4"/></g></symbol>
   <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-info" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></g></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="bg" aria-hidden="true"><div class="photo"></div></div>
+<main class="ground">
+  <div class="strip-bg" aria-hidden="true"></div>
+  <div class="ring30" aria-hidden="true"></div>
+  <div class="layout">
 
-<header class="top">
-  <div class="photo" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="brand" href="#top" id="top" aria-label="The Turf Slam">
-      <span class="float"><span class="icon3d">
-        <img class="face" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="The Turf Slam" fetchpriority="high">
-        <span class="ball3d" aria-hidden="true"><canvas></canvas></span>
-        <img class="depth" style="--i:1" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:2" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:3" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:4" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:5" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:6" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:7" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:8" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:9" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:10" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:11" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:12" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:13" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:14" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="depth" style="--i:15" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-        <img class="back" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
-      </span></span>
-    </a>
-  </div>
-</header>
+    <!-- left of the outfield: payment -->
+    <aside class="side pay" aria-labelledby="pay-h" id="pay-slot">
+      <div class="paycard" id="paycard">
+        <h2 id="pay-h">Pay <b>₹3,000</b></h2>
+        <p class="sub">Scan with any UPI app and pay the registration fee.</p>
+        <img class="qr" src="assets/upi-qr.svg" width="230" height="230" alt="UPI QR code to pay the Turf Slam registration fee">
+        <div class="upi"><code id="upi-id">9007531205@pthdfc</code><button type="button" class="copy" id="copy-upi">Copy UPI ID</button></div>
+        <p class="payee">Payee: Devansh Mittal</p>
+        <ol class="steps">
+          <li>Scan the code, or pay the UPI ID from your app, and enter ₹3,000.</li>
+          <li>Take a screenshot of the payment confirmation.</li>
+          <li>Upload it as your payment screenshot.</li>
+        </ol>
+        <p class="note">The organisers check every payment screenshot by hand.</p>
+      </div>
+    </aside>
 
-
-
-<main class="stage">
-  <div class="wrap">
-    <section class="card" aria-labelledby="card-h">
+    <!-- the strip: logo, details, consent, submit -->
+    <section class="on-strip" aria-labelledby="card-h">
+      <a class="brand" href="#top" id="top" aria-label="The Turf Slam">
+        <span class="float"><span class="icon3d">
+          <img class="face" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="The Turf Slam" fetchpriority="high">
+          <span class="ball3d" aria-hidden="true"><canvas></canvas></span>
+          <img class="depth" style="--i:1" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:2" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:3" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:4" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:5" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:6" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:7" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:8" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:9" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:10" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:11" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:12" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:13" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:14" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="depth" style="--i:15" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+          <img class="back" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="">
+        </span></span>
+      </a>
       <div class="pitch-end top" aria-hidden="true"><i class="bc"></i><i class="pc"></i><i class="rcl"></i><i class="rcr"></i><svg viewBox="0 0 62 26" aria-hidden="true"><ellipse cx="31" cy="20" rx="26" ry="4" fill="rgba(60,40,15,0.25)"/><g class="stumpset"><g fill="#fffdf4" stroke="#7a5a2a" stroke-width="1"><circle cx="17" cy="12" r="5"/><circle cx="31" cy="12" r="5"/><circle cx="45" cy="12" r="5"/></g><g class="bails" stroke="#e7c27a" stroke-width="3" stroke-linecap="round"><path d="M18 12h12M32 12h12"/></g></g></svg></div>
-      <div id="form-view">
-        <div class="card-head">
-          <h1 id="card-h">Registration form</h1>
-          
-          <p>Six quick details and two images. Your next innings starts here.</p>
-        </div>
 
-        <div class="progress">
-          <div class="progress-top">
-            <p class="req-line" aria-live="polite"><strong id="over-count"><span id="done-n">0</span> of 7</strong> required entries in</p>
-            <span id="sheet-chip" hidden aria-hidden="true">0 of 7 in</span>
-            <span class="balls" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          </div>
+      <div id="form-view">
+        <div class="head">
+          <h1 id="card-h">Registration form</h1>
+          <p class="req-line" aria-live="polite"><strong id="over-count"><span id="done-n">0</span> of 7</strong> required entries in</p>
+          <span id="sheet-chip" hidden aria-hidden="true">0 of 7 in</span>
+          <span class="balls" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <nav class="sheet" aria-label="Jump to an entry">
             <ol>
               <li data-row="name"><button type="button" data-go="name"><span class="n" aria-hidden="true">1</span><span class="k"><span class="kf">Name</span><span class="ks">Name</span></span><span class="v">Your full name</span><span class="tag">Required</span></button></li>
@@ -544,10 +375,7 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
               <li data-row="payment"><button type="button" data-go="payment"><span class="n" aria-hidden="true">8</span><span class="k"><span class="kf">Payment screenshot</span><span class="ks">Payment</span></span><span class="v">Confirmation screen</span><span class="tag">Required</span></button></li>
             </ol>
           </nav>
-        </div>
-
-        <div class="preview-note" id="preview-note" hidden>
-          <span><strong>Preview.</strong> This copy of the page is not connected to the registration server, so nothing you enter here is sent or stored.</span>
+          <p class="preview-note" id="preview-note" hidden><strong>Preview.</strong> This copy isn’t connected to the registration server, so nothing you enter is sent or stored.</p>
         </div>
 
         <div class="summary" id="summary" role="alert" tabindex="-1" hidden>
@@ -556,99 +384,51 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
         </div>
 
         <form id="reg" novalidate>
-          <fieldset class="section">
+          <fieldset class="details">
             <legend>Player details</legend>
             <div class="grid">
-              <div class="field" data-w="full-sm">
+              <div class="field">
                 <label class="label" for="name">Name <span class="req" aria-hidden="true">*</span></label>
                 <div class="ctl"><input class="input" id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Your full name" required aria-describedby="name-error"></div>
                 <p class="error" id="name-error"></p>
               </div>
-              <div class="field" data-w="full-sm">
+              <div class="field">
                 <label class="label" for="age">Age <span class="req" aria-hidden="true">*</span></label>
                 <div class="ctl"><input class="input" id="age" name="age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="e.g. 24" required aria-describedby="age-error"></div>
                 <p class="error" id="age-error"></p>
               </div>
-              <div class="field" data-w="full-sm">
+              <div class="field">
                 <label class="label" for="phone">Phone number <span class="req" aria-hidden="true">*</span></label>
                 <div class="ctl"><input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="10-digit mobile number" required aria-describedby="phone-error"></div>
                 <p class="error" id="phone-error"></p>
               </div>
-              <div class="field" data-w="full-sm">
+              <div class="field">
                 <label class="label" for="role">Role <span class="req" aria-hidden="true">*</span></label>
                 <div class="ctl"><select class="select placeholder" id="role" name="role" required aria-describedby="role-error">
-                    <option value="" selected disabled>Select your playing role</option>
-                    <option>Only batter</option>
-                    <option>Only bowler</option>
-                    <option>All rounder</option>
-                    <option>Wicket keeper</option>
-                  </select></div>
+                  <option value="" selected disabled>Select your playing role</option>
+                  <option>Only batter</option>
+                  <option>Only bowler</option>
+                  <option>All rounder</option>
+                  <option>Wicket keeper</option>
+                </select></div>
                 <p class="error" id="role-error"></p>
               </div>
-              <div class="field span-2">
+              <div class="field">
                 <label class="label" for="played">Tournaments played <span class="req" aria-hidden="true">*</span></label>
                 <div class="ctl"><input class="input" id="played" name="tournaments_played" type="text" autocomplete="off" maxlength="300" placeholder="Tournament names" required aria-describedby="played-hint played-error"></div>
-                <p class="hint" id="played-hint">Separate names with commas. New to tournaments? Enter ‘First tournament’.</p>
+                <p class="hint" id="played-hint">New? Enter ‘First tournament’.</p>
                 <p class="error" id="played-error"></p>
               </div>
-              <div class="field span-2">
-                <label class="label" for="crichero">CricHeroes profile link <span class="opt">(optional)</span></label>
-                <div class="ctl"><input class="input" id="crichero" name="crichero_url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="cricheroes.com/player-profile/…" aria-describedby="crichero-hint crichero-error"></div>
-                <p class="hint" id="crichero-hint">Your CricHeroes profile or a share link from the app.</p>
+              <div class="field">
+                <label class="label" for="crichero">CricHeroes link <span class="opt">(optional)</span></label>
+                <div class="ctl"><input class="input" id="crichero" name="crichero_url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="cricheroes.com/…" aria-describedby="crichero-hint crichero-error"></div>
+                <p class="hint" id="crichero-hint">Profile or share link.</p>
                 <p class="error" id="crichero-error"></p>
               </div>
             </div>
           </fieldset>
 
-          <fieldset class="section">
-            <legend>Your uploads</legend>
-            <div class="uploads">
-              <div class="field" data-upload="photo">
-                <label class="label" for="photo">Photograph <span class="req" aria-hidden="true">*</span></label>
-                <p class="hint" id="photo-hint">Upload a clear photo of yourself.</p>
-                <div class="drop" id="photo-drop">
-                  <input class="file-input" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="photo-hint photo-meta photo-error">
-                  <div class="drop-empty">
-                    <b>Upload photo<span class="dt"> or drop it here</span></b>
-                    <small id="photo-meta">JPG, PNG or WebP, max 8 MB</small>
-                  </div>
-                  <div class="drop-filled" hidden>
-                    <img alt="" width="76" height="76">
-                    <div class="fmeta">
-                      <span class="fname"></span><span class="fsize"></span>
-                      <div class="factions">
-                        <button type="button" class="mini" data-act="replace">Replace</button>
-                        <button type="button" class="mini ghost" data-act="remove">Remove</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <p class="error" id="photo-error"></p>
-              </div>
-              <div class="field" data-upload="payment">
-                <label class="label" for="payment">Payment screenshot <span class="req" aria-hidden="true">*</span></label>
-                <p class="hint" id="payment-hint">Upload your payment confirmation screenshot.</p>
-                <div class="drop" id="payment-drop">
-                  <input class="file-input" id="payment" name="payment" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="payment-hint payment-meta payment-error">
-                  <div class="drop-empty">
-                    <b>Payment screenshot<span class="dt"> or drop it here</span></b>
-                    <small id="payment-meta">JPG, PNG or WebP, max 8 MB</small>
-                  </div>
-                  <div class="drop-filled" hidden>
-                    <img alt="" width="76" height="76">
-                    <div class="fmeta">
-                      <span class="fname"></span><span class="fsize"></span>
-                      <div class="factions">
-                        <button type="button" class="mini" data-act="replace">Replace</button>
-                        <button type="button" class="mini ghost" data-act="remove">Remove</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <p class="error" id="payment-error"></p>
-              </div>
-            </div>
-          </fieldset>
+          <div class="moved" id="moved-slot"></div>
 
           <div class="consent field">
             <label class="check" for="consent">
@@ -668,16 +448,12 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
               <span class="bar" id="bar"></span>
             </button>
             <p class="fine">Your photo and payment screenshot are stored privately and seen only by the organisers.</p>
-            <div class="divider" aria-hidden="true"><svg viewBox="0 0 22 26"><use href="#i-stumps"/></svg></div>
           </div>
         </form>
       </div>
 
       <div class="done" id="done-view" tabindex="-1" hidden>
-        <div class="done-top">
-          <svg aria-hidden="true" viewBox="0 0 22 26"><use href="#i-stumps"/></svg>
-          <h2>Registration received</h2>
-        </div>
+        <div class="done-top"><svg aria-hidden="true"></svg><h2>Registration received</h2></div>
         <div class="ref">
           <div><small>Your reference</small><output id="ref-out"></output></div>
           <button type="button" class="mini" id="copy-ref">Copy reference</button>
@@ -686,24 +462,59 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
         <dl class="facts">
           <dt>Player</dt><dd id="f-name"></dd>
           <dt>Role</dt><dd id="f-role"></dd>
-          <dt>Uploads</dt><dd>Player photo and payment screenshot received</dd>
+          <dt>Uploads</dt><dd>Photograph and payment screenshot received</dd>
           <dt>Payment</dt><dd><span class="pill">Awaiting organiser review</span></dd>
           <dt>Submitted</dt><dd id="f-time"></dd>
         </dl>
         <p class="hint">Payment has not been verified yet, and a playing spot is confirmed only by the organisers.</p>
-        <div class="done-actions">
-          <button type="button" class="mini" id="print-btn">Print or save as PDF</button>
-        </div>
+        <div class="done-actions"><button type="button" class="mini" id="print-btn">Print or save as PDF</button></div>
       </div>
+
       <div class="pitch-end bottom" aria-hidden="true"><i class="bc"></i><i class="pc"></i><i class="rcl"></i><i class="rcr"></i><svg viewBox="0 0 62 26" aria-hidden="true"><ellipse cx="31" cy="20" rx="26" ry="4" fill="rgba(60,40,15,0.25)"/><g class="stumpset"><g fill="#fffdf4" stroke="#7a5a2a" stroke-width="1"><circle cx="17" cy="12" r="5"/><circle cx="31" cy="12" r="5"/><circle cx="45" cy="12" r="5"/></g><g class="bails" stroke="#e7c27a" stroke-width="3" stroke-linecap="round"><path d="M18 12h12M32 12h12"/></g></g></svg></div>
     </section>
-  </div>
-</main>
 
-<footer class="foot wrap">
-  <span>The Turf Slam player registration</span>
-  <span id="foot-mode"></span>
-</footer>
+    <!-- right of the outfield: uploads -->
+    <aside class="side up" id="up-slot">
+      <fieldset class="uploads" form="reg" id="uploads">
+        <legend>Your uploads</legend>
+        <div class="field" data-upload="photo">
+          <label class="label" for="photo">Photograph <span class="req" aria-hidden="true">*</span></label>
+          <p class="hint" id="photo-hint">A clear photo of yourself.</p>
+          <div class="drop" id="photo-drop">
+            <input class="file-input" id="photo" name="photo" type="file" form="reg" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="photo-hint photo-meta photo-error">
+            <div class="drop-empty"><b>Upload photo<span class="dt"> or drop it here</span></b><small id="photo-meta">JPG, PNG or WebP, max 8 MB</small></div>
+            <div class="drop-filled" hidden>
+              <img alt="" width="70" height="70">
+              <div class="fmeta"><span class="fname"></span><span class="fsize"></span>
+                <div class="factions"><button type="button" class="mini" data-act="replace">Replace</button><button type="button" class="mini ghost" data-act="remove">Remove</button></div>
+              </div>
+            </div>
+          </div>
+          <p class="error" id="photo-error"></p>
+        </div>
+        <div class="field" data-upload="payment">
+          <label class="label" for="payment">Payment screenshot <span class="req" aria-hidden="true">*</span></label>
+          <p class="hint" id="payment-hint">The confirmation screen after paying ₹3,000.</p>
+          <div class="drop" id="payment-drop">
+            <input class="file-input" id="payment" name="payment" type="file" form="reg" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required aria-describedby="payment-hint payment-meta payment-error">
+            <div class="drop-empty"><b>Upload screenshot<span class="dt"> or drop it here</span></b><small id="payment-meta">JPG, PNG or WebP, max 8 MB</small></div>
+            <div class="drop-filled" hidden>
+              <img alt="" width="70" height="70">
+              <div class="fmeta"><span class="fname"></span><span class="fsize"></span>
+                <div class="factions"><button type="button" class="mini" data-act="replace">Replace</button><button type="button" class="mini ghost" data-act="remove">Remove</button></div>
+              </div>
+            </div>
+          </div>
+          <p class="error" id="payment-error"></p>
+        </div>
+      </fieldset>
+    </aside>
+  </div>
+  <footer class="foot">
+    <span>The Turf Slam player registration</span>
+    <span id="foot-mode"></span>
+  </footer>
+</main>
 
 <script>
 (() => {
@@ -1117,7 +928,6 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   updateOver();
 })();
 </script>
-
 <script>
 /* Deliveries: a ball is only bowled when something happens.
    - an entry becomes valid: one delivery from the logo's ball into that entry's numbered ring (or onto the field if the ring is out of view)
@@ -1275,7 +1085,6 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   if (doneView) new MutationObserver(outcome).observe(doneView, { attributes: true, attributeFilter: ["hidden"] });
 })();
 </script>
-
 <script>
 /* Rendered materials: if a file exists in assets/gen/, use it; otherwise the flat fallback stays. */
 (() => {
@@ -1359,7 +1168,6 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   window.TurfBall = Ball;
 })();
 </script>
-
 <script>
 /* The logo's ball: orbits with the turning logo, always faces the camera, spins on its own axis. */
 (() => {
@@ -1386,5 +1194,24 @@ legend { padding: 0; margin-bottom: 14px; float: left; width: 100%; font: 700 1.
   document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(raf); else start(); });
   addEventListener("resize", () => { ball.size(); start(); }, { passive: true });
   start();
+})();
+</script>
+<script>
+/* Layout: on narrow screens the payment card and the uploads move onto the strip, between details and consent,
+   so the order is details → pay → upload the screenshot → confirm → submit. On wide screens they sit on the outfield. */
+(() => {
+  const pay = document.getElementById("paycard"), up = document.getElementById("uploads");
+  const paySlot = document.getElementById("pay-slot"), upSlot = document.getElementById("up-slot"), moved = document.getElementById("moved-slot");
+  const mq = matchMedia("(max-width: 1180px)");
+  function place() {
+    if (mq.matches) { if (pay.parentNode !== moved) { moved.append(pay, up); } paySlot.hidden = upSlot.hidden = true; }
+    else { if (pay.parentNode !== paySlot) { paySlot.append(pay); upSlot.append(up); } paySlot.hidden = upSlot.hidden = false; }
+  }
+  place(); mq.addEventListener("change", place);
+  const btn = document.getElementById("copy-upi"), id = document.getElementById("upi-id");
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(id.textContent.trim()); btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy UPI ID"), 1800); }
+    catch (_) { const r = document.createRange(); r.selectNodeContents(id); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
 })();
 </script>
