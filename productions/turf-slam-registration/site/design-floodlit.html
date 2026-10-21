@@ -40,7 +40,7 @@ img { max-width: 100%; }
 
 /* ---------- The ground ---------- */
 .ground {
-  position: relative; min-height: 100vh; overflow: hidden;
+  position: relative; min-height: 100vh; overflow: hidden; overflow: clip;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 0;
@@ -79,7 +79,17 @@ img { max-width: 100%; }
 .pitch-end svg .stumpset { transform-box: fill-box; transform-origin: 50% 80%; }
 
 /* ---------- Logo: still; only Bally (its ball) moves ---------- */
-.brand { display: block; width: min(260px, 64vw); margin: 12px auto 0; position: relative; }
+.brand-bar { position: sticky; top: 0; z-index: 20; margin: 0 -34px; padding-top: 12px; pointer-events: none; }
+/* once the page scrolls, the logo shrinks into a header band with a chalk crease under it */
+.brand-bar::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 100%; opacity: 0; pointer-events: none;
+  background: url("assets/turf-strip.webp") center top / 100% auto, var(--strip);
+  border-bottom: 3px solid var(--chalk); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.26);
+  transition: opacity 200ms var(--ease), height 260ms var(--ease);
+}
+.brand-bar.compact::before { opacity: 1; height: var(--bar-h, 80px); }
+.brand { display: block; width: min(260px, 64vw); margin: 0 auto; position: relative; pointer-events: auto; transform-origin: 50% 0; transition: transform 260ms var(--ease); }
+.brand-bar.compact .brand { transform: scale(0.6); }
 .brand .face { display: block; width: 100%; height: auto; }
 /* Bally floats above everything so it can be thrown round the screen; it is drawn where the logo's ball was */
 .bally { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; will-change: transform; }
@@ -256,7 +266,7 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
     grid-template-columns: minmax(0, 1fr); grid-template-areas: "strip"; max-width: 640px; column-gap: 0;
   }
   .on-strip { padding: 0 22px; }
-  .pitch-end { margin: 0 -22px; }
+  .pitch-end, .brand-bar { margin: 0 -22px; }
   .side { padding-block: 0; width: auto !important; justify-self: stretch !important; }
   /* payment and uploads move onto the strip, between details and consent */
   .side.pay, .side.up { grid-area: auto; }
@@ -269,7 +279,7 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
   .sheet .n { width: 30px; height: 30px; font-size: 0.92rem; border-width: 1.5px; }
   .sheet li.filled .n::after { inset: 2px 9px; }
   .on-strip { padding: 0 16px; }
-  .pitch-end { margin: 0 -16px; }
+  .pitch-end, .brand-bar { margin: 0 -16px; }
 }
 @media print {
   .strip-bg, .ring30, .brand, .bally, .bally-hit, .pitch-end, .foot, .done-actions, .ref .mini { display: none !important; }
@@ -314,9 +324,11 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
 
     <!-- the strip: logo, details, consent, submit -->
     <section class="on-strip" aria-labelledby="card-h">
-      <a class="brand" href="#top" id="top" aria-label="The Turf Slam">
+      <div class="brand-bar" id="brand-bar">
+        <a class="brand" href="#top" id="top" aria-label="The Turf Slam">
           <img class="face" src="assets/turf-slam-logo-1200-noball.webp" width="1200" height="452" alt="The Turf Slam" fetchpriority="high">
-      </a>
+        </a>
+      </div>
       <div class="pitch-end top" aria-hidden="true"><i class="bc"></i><i class="pc"></i><i class="rcl"></i><i class="rcr"></i><svg viewBox="0 0 62 26" aria-hidden="true"><ellipse cx="31" cy="20" rx="26" ry="4" fill="rgba(60,40,15,0.25)"/><g class="stumpset"><g fill="#fffdf4" stroke="#7a5a2a" stroke-width="1"><circle cx="17" cy="12" r="5"/><circle cx="31" cy="12" r="5"/><circle cx="45" cy="12" r="5"/></g><g class="bails" stroke="#e7c27a" stroke-width="3" stroke-linecap="round"><path d="M18 12h12M32 12h12"/></g></g></svg></div>
 
       <div id="form-view">
@@ -1062,12 +1074,15 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
 })();
 </script>
 <script>
-/* Bally: the ball from the logo, as a character. It sits on "SLAM" and is the only thing in the logo that moves.
-   Play with it: hover and it leans in, poke it (more pokes, more fed up), hold it, drag it, throw it round the
-   screen (it bounces off the edges and comes home), shake it until it is dizzy, double-click for a flip.
-   It watches the field in use, nods as you type, grins when an entry lands, winces at an error, gets starry-eyed
-   when everything is filled and cheers on a valid submit. Leave it alone long enough and it falls asleep.
-   No words: the face does all of it. Decorative, so hidden from assistive tech. */
+/* Bally: the ball from the logo, as a character, and the player's companion through the form.
+   On load it drops out of the sky and bounces onto the logo. As the player works down the form it hops along:
+   onto the field in use, or, while swiping, onto the field nearest the middle of the screen once the swipe settles.
+   A correct entry gets a wink and a nod; a mistake gets a head shake. The role picked gets its own move (a batter's
+   duck, a bowler's spin, an all-rounder's flip, a keeper's leap for the catch), the photo gets "say cheese", the
+   payment screenshot gets hearts, a full form gets star eyes, a valid submit sends it home cheering.
+   It can also be played with: hover, poke (more pokes, more fed up), hold, drag and throw round the screen, shake
+   until dizzy, double-click for a flip; left alone it falls asleep. No words: the face does all of it.
+   Decorative, so hidden from assistive tech. */
 (() => {
   "use strict";
   const logo = document.querySelector(".brand .face");
@@ -1075,6 +1090,7 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const INK = "#173a0b", WHITE = "#fffdf4";
   const HOME = [0.733, 0.299], RAD = 0.1;   // centre and radius on the logo, as fractions of the logo's width/height
+  const PERCH = ".field, .paycard, .actions";
 
   const root = document.createElement("div"); root.className = "bally"; root.setAttribute("aria-hidden", "true");
   const canvas = document.createElement("canvas");
@@ -1085,16 +1101,17 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
   // ---------- state ----------
   let r = 24, size = 0, dpr = 1;
   const pos = { x: -999, y: -999, vx: 0, vy: 0 };
-  let rot = 0, vrot = 0;
-  let mode = "home";               // home | held | drag | fly | return
+  let rot = 0, vrot = 0, tilt = 0;
+  let mode = "drop";               // drop | home | perch | hop | held | drag | fly | return
+  let perchKey = null, hopA = null, follow = null, scrollIdleAt = 0, homeUntil = 0, dropAt = performance.now() + 350;
   const sq = { v: 0, x: 0 };       // squash spring (x > 0: wide and short)
   const hop = { y: 0, v: 0 };      // hop spring, in px (negative is up)
-  let shake = 0, flip = 0, flipV = 0;
+  let shake = 0, flip = 0, flipV = 0, spinV = 0, nopeT = -1, nodT = -1;
   const gaze = { x: 0, y: 0.3, tx: 0, ty: 0.3 };
   let pointer = null, pointerAt = 0, pointerIn = true, focusEl = null;
   let lastInput = performance.now(), blinkAt = lastInput + 1800, blinkT = -1;
-  let mood = "idle", moodUntil = 0, lockUntil = 0;
-  let pokes = 0, lastPoke = 0, flyStart = 0, heldAt = 0;
+  let mood = "wheee", moodUntil = 99999 + performance.now(), lockUntil = 0;
+  let pokes = 0, lastPoke = 0, flyStart = 0;
   const vHist = [];
   let reversals = [], lastDir = 0, dizzyUntil = 0, sleepy = 0;
 
@@ -1105,7 +1122,7 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
     hover:     { open: 1,    pupil: 0.6,  brow: 0,    lift: 0.2,  smile: 0.95, mouth: 0.45, blush: 0.55, eyes: "happy" },
     giggle:    { open: 1,    pupil: 0.6,  brow: 0,    lift: 0.2,  smile: 1,    mouth: 0.75, blush: 0.8,  eyes: "happy" },
     grin:      { open: 1,    pupil: 0.6,  brow: 0,    lift: 0.25, smile: 1,    mouth: 0.6,  blush: 0.6,  eyes: "happy" },
-    wink:      { open: 1,    pupil: 0.58, brow: 0,    lift: 0.15, smile: 0.9,  mouth: 0.25, blush: 0.5,  eyes: "wink" },
+    wink:      { open: 1,    pupil: 0.58, brow: 0,    lift: 0.15, smile: 0.95, mouth: 0.3,  blush: 0.55, eyes: "wink" },
     surprised: { open: 1.28, pupil: 0.38, brow: 0,    lift: 0.7,  smile: 0,    mouth: 0.75, blush: 0.1,  eyes: "normal" },
     held:      { open: 1.08, pupil: 0.55, brow: 0,    lift: 0.3,  smile: 0.75, mouth: 0.35, blush: 0.35, eyes: "normal" },
     hug:       { open: 1,    pupil: 0.6,  brow: 0,    lift: 0.1,  smile: 0.85, mouth: 0.15, blush: 1,    eyes: "happy" },
@@ -1113,16 +1130,20 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
     oof:       { open: 1,    pupil: 0.5,  brow: 0.4,  lift: 0,    smile: -0.2, mouth: 0.35, blush: 0.2,  eyes: "squint" },
     dizzy:     { open: 1,    pupil: 0.5,  brow: -0.3, lift: 0.2,  smile: 0,    mouth: 0,    blush: 0.2,  eyes: "dizzy", wavy: 1 },
     annoyed:   { open: 0.62, pupil: 0.62, brow: 1,    lift: 0,    smile: -0.55, mouth: 0,   blush: 0,    eyes: "normal" },
-    worried:   { open: 1.08, pupil: 0.5,  brow: -1,   lift: 0.35, smile: -0.35, mouth: 0.22, blush: 0,   eyes: "normal", sweat: 1 },
+    nope:      { open: 1.02, pupil: 0.56, brow: -0.8, lift: 0.25, smile: -0.4, mouth: 0,    blush: 0,    eyes: "normal", sweat: 1 },
     focus:     { open: 0.9,  pupil: 0.62, brow: 0.15, lift: 0,    smile: 0.3,  mouth: 0,    blush: 0.1,  eyes: "normal" },
     excited:   { open: 1,    pupil: 0.6,  brow: 0,    lift: 0.4,  smile: 1,    mouth: 0.8,  blush: 0.7,  eyes: "star" },
     cheer:     { open: 1,    pupil: 0.6,  brow: 0,    lift: 0.5,  smile: 1,    mouth: 1,    blush: 0.9,  eyes: "star" },
+    cheese:    { open: 1,    pupil: 0.6,  brow: 0,    lift: 0.3,  smile: 1,    mouth: 0.95, blush: 0.9,  eyes: "happy" },
+    love:      { open: 1,    pupil: 0.6,  brow: 0,    lift: 0.15, smile: 0.9,  mouth: 0.2,  blush: 1,    eyes: "happy", heart: 1 },
+    duck:      { open: 1,    pupil: 0.5,  brow: 0.3,  lift: 0,    smile: 0.1,  mouth: 0.3,  blush: 0.2,  eyes: "squint" },
+    catch:     { open: 1.22, pupil: 0.42, brow: 0,    lift: 0.6,  smile: 0.9,  mouth: 0.7,  blush: 0.4,  eyes: "normal" },
     lonely:    { open: 1,    pupil: 0.56, brow: -0.5, lift: 0.2,  smile: -0.15, mouth: 0,   blush: 0,    eyes: "normal" },
     sleepy:    { open: 0.38, pupil: 0.56, brow: -0.1, lift: 0,    smile: 0.2,  mouth: 0,    blush: 0.1,  eyes: "normal" },
     sleep:     { open: 1,    pupil: 0.56, brow: 0,    lift: 0,    smile: 0,    mouth: 0.22, blush: 0.15, eyes: "closed", zzz: 1 },
   };
-  const P = { ...M.idle, wavy: 0, sweat: 0, zzz: 0 };
-  const NUM = ["open", "pupil", "brow", "lift", "smile", "mouth", "blush", "wavy", "sweat", "zzz"];
+  const P = { ...M.idle, wavy: 0, sweat: 0, zzz: 0, heart: 0 };
+  const NUM = ["open", "pupil", "brow", "lift", "smile", "mouth", "blush", "wavy", "sweat", "zzz", "heart"];
 
   function feel(m, ms = 1000, { force = false, lock = 0 } = {}) {
     const now = performance.now();
@@ -1131,39 +1152,75 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
     if (lock) lockUntil = now + lock;
   }
   const kick = (h, s = 0) => { if (reduce.matches) return; hop.v -= h; sq.v += s; };
+  const yes = () => { if (!reduce.matches) nodT = 0; };      // a nod: the face dips twice
+  const no = () => { if (!reduce.matches) nopeT = 0; };      // a head shake: the face turns side to side
   function wake() {
     const now = performance.now();
     if (sleepy >= 2) feel("surprised", 650, { force: true });
     sleepy = 0; lastInput = now;
   }
 
-  // ---------- geometry ----------
+  // ---------- where Bally belongs ----------
+  const base = () => Math.max(14, logo.offsetWidth * RAD);
   function home() {
     const b = logo.getBoundingClientRect();
-    return { x: b.left + b.width * HOME[0], y: b.top + b.height * HOME[1], r: b.width * RAD };
+    return { x: b.left + b.width * HOME[0], y: b.top + b.height * HOME[1], r: Math.max(12, b.width * RAD), key: "home" };
+  }
+  const hostOf = (el) => (el && el.closest && !el.closest(".brand, .sheet") ? el.closest(PERCH) : null);
+  function perchOf(host) {
+    if (!host || host.closest("[hidden]")) return null;
+    const a = host.matches(".paycard") ? host : host.querySelector(".input, .select, .drop, .check, #submit") || host;
+    const b = a.getBoundingClientRect();
+    if (!b.width) return null;
+    const pr = Math.max(13, Math.min(19, base() * 0.72));
+    // sitting on the top edge of the box, near its right end
+    return { x: Math.min(b.right - pr - 10, innerWidth - pr - 4), y: b.top - pr + 3, r: pr, key: host };
+  }
+  const topLimit = () => logo.getBoundingClientRect().bottom + 4;
+  const inView = (p) => !!p && p.y - p.r > topLimit() && p.y + p.r < innerHeight - 4;
+  function pickFollow() {
+    const lim = topLimit(), mid = lim + (innerHeight - lim) * 0.4;
+    let best = null, bd = Infinity;
+    document.querySelectorAll(PERCH).forEach((h) => {
+      const p = perchOf(h);
+      if (!inView(p)) return;
+      const d = Math.abs(p.y - mid);
+      if (d < bd) { bd = d; best = h; }
+    });
+    follow = best;
+  }
+  function target(now) {
+    if (now < homeUntil) return home();
+    const fh = hostOf(focusEl);
+    if (fh) { const p = perchOf(fh); if (inView(p)) return p; }
+    if (scrollY > 40) {
+      if (!follow || !inView(perchOf(follow))) pickFollow();
+      if (follow) { const p = perchOf(follow); if (inView(p)) return p; }
+    }
+    return home();
   }
   function resize() {
-    const h = home();
-    r = Math.max(14, h.r);
+    const rb = base();
     dpr = Math.min(2.5, devicePixelRatio || 1);
-    size = Math.ceil(r * 5);
+    size = Math.ceil(rb * 5.4);
     canvas.width = canvas.height = Math.ceil(size * dpr);
     canvas.style.width = canvas.style.height = size + "px";
-    hit.style.width = hit.style.height = r * 2 + "px";
   }
   const centreOf = (el) => { const b = el.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
   function aimAt(p) {
     const dx = p[0] - pos.x, dy = p[1] - pos.y;
     gaze.tx = dx / (Math.abs(dx) + 200); gaze.ty = dy / (Math.abs(dy) + 200);
   }
+  const settled = () => mode === "home" || mode === "perch";
 
   // ---------- play ----------
-  let down = null, clickTimer = 0;
+  let down = null;
   hit.addEventListener("pointerdown", (e) => {
+    if (!settled()) return;
     e.preventDefault(); wake();
     hit.setPointerCapture(e.pointerId);
-    down = { x: e.clientX, y: e.clientY, ox: e.clientX - pos.x, oy: e.clientY - pos.y, t: performance.now(), moved: false };
-    heldAt = down.t; mode = "held"; vHist.length = 0; reversals = [];
+    down = { x: e.clientX, y: e.clientY, ox: e.clientX - pos.x, oy: e.clientY - pos.y, t: performance.now(), moved: false, from: mode };
+    mode = "held"; vHist.length = 0; reversals = [];
     if (!reduce.matches) sq.v += 6;
     feel("held", 99999, { force: true });
   });
@@ -1183,12 +1240,13 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
     pos.x = nx; pos.y = ny;
     feel(now < dizzyUntil ? "dizzy" : "held", 99999, { force: true });
   });
-  function release(e) {
+  function release() {
     if (!down) return;
     const now = performance.now(), d = down; down = null;
     if (!d.moved) {
-      if (now - d.t > 550) { feel("hug", 1200, { force: true }); kick(120, -4); mode = "home"; return; }
-      mode = "home"; poke(); return;
+      mode = d.from;
+      if (now - d.t > 550) { feel("hug", 1200, { force: true }); kick(120, -4); return; }
+      poke(); return;
     }
     let vx = 0, vy = 0;
     if (vHist.length > 1) { const a = vHist[0], b = vHist[vHist.length - 1], dt = Math.max(16, b[0] - a[0]) / 1000; vx = (b[1] - a[1]) / dt; vy = (b[2] - a[2]) / dt; }
@@ -1200,13 +1258,16 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
   }
   hit.addEventListener("pointerup", release);
   hit.addEventListener("pointercancel", release);
-  hit.addEventListener("dblclick", () => { clearTimeout(clickTimer); if (!reduce.matches) flipV = -26; feel("cheer", 1100, { force: true, lock: 900 }); kick(520, 8); });
-  hit.addEventListener("pointerenter", () => { if (mode === "home") feel("hover", 600); });
+  // the first click makes Bally hop, so the second may land just off it: accept a double-click near Bally
+  addEventListener("dblclick", (e) => {
+    if (Math.hypot(e.clientX - pos.x, e.clientY - pos.y) > r * 2.2) return;
+    if (!reduce.matches) flipV = -26; feel("cheer", 1100, { force: true, lock: 900 }); kick(520, 8);
+  });
 
   function poke() {
     const now = performance.now();
     pokes = now - lastPoke < 2600 ? pokes + 1 : 1; lastPoke = now;
-    if (!reduce.matches) { shake = pokes >= 6 ? 0.6 : 0; }
+    if (!reduce.matches) shake = pokes >= 6 ? 0.6 : 0;
     if (pokes <= 2) { feel(pokes === 1 ? "giggle" : "wink", 800, { force: true }); kick(260, 9); }
     else if (pokes === 3) { feel("surprised", 700, { force: true }); kick(420, 12); }
     else if (pokes <= 5) { dizzyUntil = now + 1600; feel("dizzy", 1600, { force: true }); kick(200, 6); }
@@ -1218,26 +1279,40 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
     pointer = [e.clientX, e.clientY]; pointerAt = performance.now(); pointerIn = true; wake();
     if (mood === "lonely") feel("idle", 0, { force: true });
   }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", (e) => { if (e.pointerType !== "mouse") return; pointerIn = false; if (mode === "home") feel("lonely", 99999); });
+  document.documentElement.addEventListener("pointerleave", (e) => { if (e.pointerType !== "mouse") return; pointerIn = false; if (settled()) feel("lonely", 99999); });
   document.documentElement.addEventListener("pointerenter", (e) => { if (e.pointerType !== "mouse") return; if (!pointerIn || mood === "lonely") feel("wink", 700, { force: true }); pointerIn = true; });
   let lastScroll = scrollY, lastScrollAt = 0;
   addEventListener("scroll", () => {
     const now = performance.now(), dy = scrollY - lastScroll, dt = Math.max(8, now - lastScrollAt);
     lastScroll = scrollY; lastScrollAt = now; wake();
+    scrollIdleAt = now + 170;                 // when the swipe settles, hop to the field in the middle
     gaze.ty = Math.max(-1, Math.min(1, dy / 60));
-    if (Math.abs(dy / dt) > 4) feel("surprised", 400);
+    if (Math.abs(dy / dt) > 4 && settled()) feel("surprised", 400);
   }, { passive: true });
   addEventListener("keydown", wake);
 
-  // the form
+  // ---------- the form ----------
   document.addEventListener("focusin", (e) => { if (e.target.matches && e.target.matches("input, select, textarea, button")) { focusEl = e.target; wake(); } });
   document.addEventListener("focusout", () => { focusEl = null; });
   document.addEventListener("input", (e) => {
     wake();
-    if (e.target.type === "checkbox") { if (e.target.checked) { feel("wink", 800); kick(160, 5); } return; }
+    if (e.target.type === "checkbox") { if (e.target.checked) { feel("wink", 900, { force: true }); yes(); kick(160, 5); } return; }
+    if (e.target.type === "file") return;
     if (performance.now() > moodUntil || mood === "focus" || mood === "curious" || mood === "idle") feel("focus", 900);
-    kick(70, 2);   // a little nod per keystroke
+    kick(60, 2);   // a little bob per keystroke
   });
+  // the role picked gets its own move
+  const role = document.getElementById("role");
+  if (role) role.addEventListener("change", () => {
+    const v = role.value, rm = reduce.matches;
+    if (v === "Only batter") { feel("duck", 650, { force: true, lock: 600 }); if (!rm) sq.v += 34; setTimeout(() => { feel("grin", 700, { force: true }); kick(380, 8); }, 380); }
+    else if (v === "Only bowler") { feel("wheee", 800, { force: true, lock: 700 }); if (!rm) spinV = 26; kick(240, 6); setTimeout(() => feel("wink", 800, { force: true }), 700); }
+    else if (v === "All rounder") { feel("cheer", 1000, { force: true, lock: 900 }); if (!rm) flipV = -26; kick(520, 8); }
+    else if (v === "Wicket keeper") { feel("catch", 900, { force: true, lock: 800 }); kick(720, 10); setTimeout(() => { feel("hug", 700, { force: true }); }, 650); }
+  });
+  const copy = document.getElementById("copy-upi");
+  if (copy) copy.addEventListener("click", () => { feel("wink", 900, { force: true }); kick(200, 6); });
+  // an entry lands: wink and nod (the delivery leaves from Bally at the same moment)
   const seen = new WeakSet();
   document.querySelectorAll(".sheet li[data-row]").forEach((li) => {
     if (li.classList.contains("filled")) seen.add(li);
@@ -1245,25 +1320,32 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
       if (li.classList.contains("filled") && !seen.has(li)) {
         seen.add(li);
         const all = document.querySelectorAll(".sheet li[data-row]:not([data-row=crichero])");
-        const full = [...all].every((x) => x.classList.contains("filled"));
-        if (full) { feel("excited", 1800, { force: true, lock: 1200 }); kick(480, 10); } else { feel("grin", 1200, { force: true }); kick(330, 9); }
+        const k = li.dataset.row;
+        if ([...all].every((x) => x.classList.contains("filled"))) { feel("excited", 1800, { force: true, lock: 1400 }); kick(480, 10); if (!reduce.matches) flipV = -24; }
+        else if (k === "role") { /* the role has its own move, from the change handler */ }
+        else if (k === "photo") { feel("cheese", 1300, { force: true, lock: 900 }); kick(260, 8); }
+        else if (k === "payment") { feel("love", 1600, { force: true, lock: 1000 }); kick(220, 6); }
+        else { feel("wink", 1100, { force: true }); yes(); kick(240, 7); }
       } else if (!li.classList.contains("filled")) seen.delete(li);
     }).observe(li, { attributes: true, attributeFilter: ["class"] });
   });
+  // a mistake: shake the head
   document.querySelectorAll("#name, #age, #phone, #role, #played, #crichero, #photo, #payment, #consent").forEach((el) => {
-    new MutationObserver(() => { if (el.getAttribute("aria-invalid") === "true") { feel("worried", 1500, { force: true }); if (!reduce.matches) shake = 1; } })
+    new MutationObserver(() => { if (el.getAttribute("aria-invalid") === "true") { feel("nope", 1500, { force: true, lock: 700 }); no(); } })
       .observe(el, { attributes: true, attributeFilter: ["aria-invalid"] });
   });
   const doneView = document.getElementById("done-view"), summary = document.getElementById("summary"), notice = document.getElementById("notice");
   let cheered = 0;
   const outcome = () => {
     const ok = (notice && !notice.hidden && !notice.classList.contains("bad")) || (doneView && !doneView.hidden);
-    if (ok && Date.now() - cheered > 1500) { cheered = Date.now(); feel("cheer", 4200, { force: true, lock: 3000 }); if (!reduce.matches) flipV = -24; kick(600, 10); }
-    else if (notice && !notice.hidden && notice.classList.contains("bad")) feel("worried", 1800, { force: true });
+    if (ok && Date.now() - cheered > 1500) {
+      cheered = Date.now(); homeUntil = performance.now() + 5000;   // hop home to the logo and cheer there
+      feel("cheer", 4200, { force: true, lock: 3000 }); if (!reduce.matches) flipV = -24; kick(600, 10);
+    } else if (notice && !notice.hidden && notice.classList.contains("bad")) { feel("nope", 1800, { force: true }); no(); }
   };
   if (notice) new MutationObserver(outcome).observe(notice, { attributes: true, attributeFilter: ["hidden", "class"], childList: true });
   if (doneView) new MutationObserver(outcome).observe(doneView, { attributes: true, attributeFilter: ["hidden"] });
-  if (summary) new MutationObserver(() => { if (!summary.hidden) feel("worried", 1800, { force: true }); }).observe(summary, { attributes: true, attributeFilter: ["hidden"] });
+  if (summary) new MutationObserver(() => { if (!summary.hidden) { feel("nope", 1800, { force: true }); no(); } }).observe(summary, { attributes: true, attributeFilter: ["hidden"] });
 
   // ---------- drawing ----------
   function star(x, y, R) {
@@ -1297,13 +1379,13 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(s, 0, 0, s, (S / 2) * s, (S / 2) * s);
     // contact shadow, only when sitting on the logo
-    if (mode === "home" || mode === "held") {
+    if (mode === "home" || mode === "perch" || mode === "held") {
       const lift = Math.min(1, -hop.y / (r * 2));
       ctx.beginPath(); ctx.ellipse(0, r * 0.96 - hop.y, r * 0.8 * (1 - lift * 0.4), r * 0.16 * (1 - lift * 0.4), 0, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(40, 25, 0, ${0.32 * (1 - lift * 0.6)})`; ctx.fill();
     }
     ctx.translate(0, r); ctx.scale(sx, sy); ctx.translate(0, -r);
-    ctx.rotate(rot + flip);
+    ctx.rotate(rot + flip + tilt);
     // body: a lime ball with a soft cartoon finish, no seam
     const g = ctx.createRadialGradient(-r * 0.35, -r * 0.45, r * 0.1, 0, 0, r * 1.05);
     g.addColorStop(0, "#f2ff9a"); g.addColorStop(0.45, "#c3e432"); g.addColorStop(1, "#6f9a12");
@@ -1366,6 +1448,17 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
       }
       ctx.globalAlpha = 1;
     }
+    if (P.heart > 0.5) {
+      for (let i = 0; i < 2; i++) {
+        const t = ((now / 1300) + i / 2) % 1, hx = r * (i ? 0.95 : -0.85) + Math.sin(t * 6 + i) * r * 0.08, hy = -r * (0.75 + t * 0.9), hs = r * (0.16 + t * 0.06);
+        ctx.globalAlpha = t < 0.15 ? t / 0.15 : 1 - (t - 0.15) / 0.85;
+        ctx.beginPath(); ctx.moveTo(hx, hy + hs * 0.9);
+        ctx.bezierCurveTo(hx - hs * 1.4, hy - hs * 0.1, hx - hs * 0.6, hy - hs * 1.1, hx, hy - hs * 0.35);
+        ctx.bezierCurveTo(hx + hs * 0.6, hy - hs * 1.1, hx + hs * 1.4, hy - hs * 0.1, hx, hy + hs * 0.9);
+        ctx.fillStyle = "#ff5a6e"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = r * 0.04; ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
     if (style === "dizzy") {
       for (let i = 0; i < 3; i++) { const a = now / 260 + i * 2.09; ctx.strokeStyle = INK; ctx.lineWidth = r * 0.04; star(Math.cos(a) * r * 0.95, -r * 1.05 + Math.sin(a) * r * 0.18, r * 0.13); }
     }
@@ -1373,34 +1466,50 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
   function curMood() { return performance.now() < moodUntil ? mood : (sleepy === 2 ? "sleep" : sleepy === 1 ? "sleepy" : "idle"); }
 
   // ---------- the loop ----------
+  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  function land(T, now) {
+    mode = T.key === "home" ? "home" : "perch"; perchKey = T.key; hopA = null; rot = 0;
+    pos.x = T.x; pos.y = T.y; r = T.r; sq.v += reduce.matches ? 0 : 12;
+  }
+  function startHop(T, now) {
+    if (reduce.matches) { land(T, now); return; }
+    const d = Math.hypot(T.x - pos.x, T.y - pos.y);
+    hopA = { x0: pos.x, y0: pos.y, r0: r, t0: now, dur: Math.max(340, Math.min(720, 260 + d * 0.9)), h: Math.max(28, Math.min(150, d * 0.35)), key: T.key, dir: Math.sign(T.x - pos.x) || 1, far: d > 160 };
+    mode = "hop"; sq.v -= 10;
+  }
   let last = performance.now(), raf = 0, nextWander = 0, nextFidget = last + 7000;
   function frame(now) {
     const dt = Math.min(0.04, (now - last) / 1000); last = now;
-    const still = reduce.matches, h = home();
-    if (Math.abs(h.r - r) > 0.5) resize();
+    const still = reduce.matches;
+    if (scrollIdleAt && now > scrollIdleAt) { scrollIdleAt = 0; if (!hostOf(focusEl)) pickFollow(); }
+    const T = target(now);
     // idle → sleepy → asleep
     const idleFor = now - lastInput;
-    sleepy = mode === "home" ? (idleFor > 24000 ? 2 : idleFor > 15000 ? 1 : 0) : 0;
-    // a pointer resting on Bally keeps it giggly; near it, curious
-    if (mode === "home" && pointer && pointerIn && sleepy === 0 && now > lockUntil && (now > moodUntil || mood === "hover" || mood === "curious" || mood === "idle")) {
+    sleepy = settled() ? (idleFor > 24000 ? 2 : idleFor > 15000 ? 1 : 0) : 0;
+    if (settled() && pointer && pointerIn && sleepy === 0 && now > lockUntil && (now > moodUntil || mood === "hover" || mood === "curious" || mood === "idle")) {
       const d = Math.hypot(pointer[0] - pos.x, pointer[1] - pos.y);
-      if (d < r * 1.05) feel("hover", 250); else if (d < r * 4.5) feel("curious", 250);
+      if (d < r * 1.1) feel("hover", 250); else if (d < r * 4.5) feel("curious", 250);
     }
     const m = M[curMood()];
     const kk = still ? 1 : 1 - Math.exp(-dt * 12);
     for (const n of NUM) P[n] += ((m[n] || 0) - P[n]) * kk;
     P.pupil = m.pupil;
     // where to look
-    if (mode === "drag" || mode === "fly") { const sp = Math.hypot(pos.vx, pos.vy) || 1; if (mode === "fly") { gaze.tx = pos.vx / sp * 0.6; gaze.ty = pos.vy / sp * 0.6; } }
+    if (mode === "fly" || mode === "hop") { const vx = mode === "hop" ? hopA.dir : pos.vx, vy = mode === "hop" ? 0.3 : pos.vy, sp = Math.hypot(vx, vy) || 1; gaze.tx = vx / sp * 0.6; gaze.ty = vy / sp * 0.6; }
     else if (mood === "annoyed" && now < moodUntil) { gaze.tx = -0.55; gaze.ty = -0.15; }
+    else if (focusEl && hostOf(focusEl) === perchKey && mode === "perch") { const b = focusEl.getBoundingClientRect(); aimAt([b.left + Math.min(b.width * 0.35, 120), b.top + b.height / 2]); }
     else if (focusEl) aimAt(centreOf(focusEl));
     else if (pointer && now - pointerAt < 3500 && pointerIn) aimAt(pointer);
     else if (mood === "lonely") { gaze.tx = Math.sin(now / 700) * 0.6; gaze.ty = 0; }
     else if (now > nextWander) {
       nextWander = now + 1800 + Math.random() * 2600;
       const li = document.querySelector(".sheet li:not(.filled)");
-      if (li && Math.random() < 0.6) aimAt(centreOf(li)); else { gaze.tx = (Math.random() - 0.5) * 1.1; gaze.ty = (Math.random() - 0.2) * 0.7; }
+      if (li && Math.random() < 0.5) aimAt(centreOf(li)); else { gaze.tx = (Math.random() - 0.5) * 1.1; gaze.ty = (Math.random() - 0.3) * 0.7; }
     }
+    // nod yes / shake no override the gaze for a moment
+    tilt = 0;
+    if (nodT >= 0) { nodT += dt / 0.62; if (nodT >= 1) nodT = -1; else { gaze.ty = 0.1 + Math.sin(nodT * Math.PI * 4) * 0.55 * (1 - nodT); gaze.y = gaze.ty; } }
+    if (nopeT >= 0) { nopeT += dt / 0.8; if (nopeT >= 1) nopeT = -1; else { const s = Math.sin(nopeT * Math.PI * 6) * (1 - nopeT); gaze.tx = s * 0.85; gaze.x = gaze.tx; gaze.ty = 0.1; tilt = s * 0.14; } }
     const gk = still ? 1 : 1 - Math.exp(-dt * 10);
     gaze.x += (gaze.tx - gaze.x) * gk; gaze.y += (gaze.ty - gaze.y) * gk;
     // blink
@@ -1409,10 +1518,32 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
       if (blinkT >= 0) { blinkT += dt / 0.15; if (blinkT >= 1) { blinkT = -1; blinkAt = now + 1800 + Math.random() * 3600; } }
     }
     // idle fidget: a small hop now and then
-    if (!still && mode === "home" && sleepy === 0 && now > nextFidget) { nextFidget = now + 6000 + Math.random() * 6000; if (now > moodUntil) kick(150, 5); }
+    if (!still && settled() && sleepy === 0 && now > nextFidget) { nextFidget = now + 6000 + Math.random() * 6000; if (now > moodUntil) kick(150, 5); }
     // movement
-    if (mode === "home" || mode === "held") { pos.x = h.x; pos.y = h.y; }
-    else if (mode === "fly") {
+    if (mode === "drop") {
+      if (still || !logo.complete) { if (logo.complete) { land(T, now); feel("wink", 900, { force: true }); } }
+      else if (now > dropAt) {
+        if (pos.y < -900) { pos.x = T.x; pos.y = -T.r * 3; pos.vy = 0; r = T.r; }
+        pos.x = T.x; pos.vy += 2600 * dt; pos.y += pos.vy * dt; rot += dt * 6;
+        if (pos.y >= T.y) {
+          pos.y = T.y;
+          if (pos.vy > 260) { pos.vy = -pos.vy * 0.42; sq.v += Math.min(30, pos.vy / -30); feel(pos.vy < -500 ? "oof" : "surprised", 260, { force: true }); setTimeout(() => { if (mode === "drop") feel("wheee", 99999, { force: true }); }, 260); }
+          else { land(T, now); feel("wink", 1000, { force: true }); yes(); }
+        }
+      }
+    } else if (mode === "home" || mode === "perch") {
+      if (T.key !== perchKey) startHop(T, now);
+      else { pos.x = T.x; pos.y = T.y; r += (T.r - r) * (1 - Math.exp(-dt * 10)); }
+    }
+    if (mode === "hop") {
+      if (T.key !== hopA.key) { hopA = { ...hopA, x0: pos.x, y0: pos.y, r0: r, t0: now, key: T.key, dir: Math.sign(T.x - pos.x) || 1 }; }
+      const t = Math.min(1, (now - hopA.t0) / hopA.dur), e = ease(t);
+      pos.x = hopA.x0 + (T.x - hopA.x0) * e;
+      pos.y = hopA.y0 + (T.y - hopA.y0) * e - Math.sin(Math.PI * t) * hopA.h;
+      r = hopA.r0 + (T.r - hopA.r0) * e;
+      rot = hopA.far ? hopA.dir * Math.PI * 2 * e : hopA.dir * Math.sin(Math.PI * t) * 0.35;
+      if (t >= 1) land(T, now);
+    } else if (mode === "fly") {
       pos.vy += 2600 * dt; pos.x += pos.vx * dt; pos.y += pos.vy * dt;
       vrot = pos.vx / r * 0.9; rot += vrot * dt;
       const W = innerWidth, H = innerHeight; let hitWall = 0;
@@ -1420,39 +1551,41 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
       if (pos.x > W - r) { pos.x = W - r; pos.vx = -Math.abs(pos.vx) * 0.72; hitWall = Math.abs(pos.vx); }
       if (pos.y < r) { pos.y = r; pos.vy = Math.abs(pos.vy) * 0.72; hitWall = Math.abs(pos.vy); }
       if (pos.y > H - r) { pos.y = H - r; pos.vy = -Math.abs(pos.vy) * 0.66; pos.vx *= 0.9; hitWall = Math.abs(pos.vy); }
-      if (hitWall > 260) { sq.v += Math.min(22, hitWall / 60); feel("oof", 220, { force: true }); setTimeout(() => { if (mode === "fly") feel(now < dizzyUntil ? "dizzy" : "wheee", 99999, { force: true }); }, 230); }
+      if (hitWall > 260) { sq.v += Math.min(22, hitWall / 60); feel("oof", 220, { force: true }); setTimeout(() => { if (mode === "fly") feel(performance.now() < dizzyUntil ? "dizzy" : "wheee", 99999, { force: true }); }, 230); }
       const t = now - flyStart, sp = Math.hypot(pos.vx, pos.vy);
       if ((t > 1500 && sp < 380) || t > 3200) { mode = "return"; feel(now < dizzyUntil ? "dizzy" : "held", 99999, { force: true }); }
     } else if (mode === "return") {
-      if (still) { pos.x = h.x; pos.y = h.y; }
-      const K = 70, C = 2 * Math.sqrt(K) * 0.75;
-      pos.vx += ((h.x - pos.x) * K - pos.vx * C) * dt; pos.vy += ((h.y - pos.y) * K - pos.vy * C) * dt;
-      pos.x += pos.vx * dt; pos.y += pos.vy * dt;
-      const target = Math.round(rot / (Math.PI * 2)) * Math.PI * 2; rot += (target - rot) * (1 - Math.exp(-dt * 6));
-      if (Math.hypot(h.x - pos.x, h.y - pos.y) < 1.5 && Math.hypot(pos.vx, pos.vy) < 30) {
-        mode = "home"; rot = 0; sq.v += 10;
-        feel(now < dizzyUntil ? "dizzy" : "giggle", now < dizzyUntil ? dizzyUntil - now : 800, { force: true });
+      if (still) { land(T, now); }
+      else {
+        const K = 70, C = 2 * Math.sqrt(K) * 0.75;
+        pos.vx += ((T.x - pos.x) * K - pos.vx * C) * dt; pos.vy += ((T.y - pos.y) * K - pos.vy * C) * dt;
+        pos.x += pos.vx * dt; pos.y += pos.vy * dt; r += (T.r - r) * (1 - Math.exp(-dt * 6));
+        const tr = Math.round(rot / (Math.PI * 2)) * Math.PI * 2; rot += (tr - rot) * (1 - Math.exp(-dt * 6));
+        if (Math.hypot(T.x - pos.x, T.y - pos.y) < 1.5 && Math.hypot(pos.vx, pos.vy) < 30) {
+          land(T, now);
+          feel(now < dizzyUntil ? "dizzy" : "giggle", now < dizzyUntil ? dizzyUntil - now : 800, { force: true });
+        }
       }
     }
-    if (mode === "home" && rot) rot = 0;
     // springs
     let sx = 1, sy = 1, tx = 0;
     if (!still) {
       hop.v += (-hop.y * 240 - hop.v * 13) * dt; hop.y += hop.v * dt;
       sq.v += (-sq.x * 320 - sq.v * 11) * dt; sq.x += sq.v * dt;
-      flip += flipV * dt; flipV *= Math.exp(-dt * 0.0001);
-      if (flip <= -Math.PI * 2) { flip = 0; flipV = 0; }
+      flip += flipV * dt; if (flip <= -Math.PI * 2) { flip = 0; flipV = 0; }
+      if (spinV) { rot += spinV * dt; spinV *= Math.exp(-dt * 2.2); if (spinV < 1.5) { spinV = 0; } }
+      else if (settled() && rot) { const tr = Math.round(rot / (Math.PI * 2)) * Math.PI * 2; rot += (tr - rot) * (1 - Math.exp(-dt * 10)); if (Math.abs(tr - rot) < 0.01) rot = 0; }
       if (shake > 0) { shake = Math.max(0, shake - dt * 2); tx = Math.sin(now / 1000 * 60) * r * 0.12 * shake; }
-      const breathe = mode === "home" ? Math.sin(now / 1000 * 2.2) * 0.018 : 0;
+      const breathe = settled() ? Math.sin(now / 1000 * 2.2) * 0.018 : 0;
       const q = Math.max(-0.35, Math.min(0.35, sq.x * 0.02));
       sx = 1 + q - breathe * 0.5; sy = 1 - q + breathe;
-      if (mood === "cheer" && now < moodUntil && mode === "home" && hop.y > -2 && hop.v >= 0) kick(300, 6);
-      if (mode === "drag") { const sp = vHist.length > 1 ? 1 : 0; sx *= 1 - 0.05 * sp; sy *= 1 + 0.05 * sp; }
+      if (mood === "cheer" && now < moodUntil && settled() && hop.y > -2 && hop.v >= 0) kick(300, 6);
     }
-    const lift = mode === "home" || mode === "held" ? hop.y : 0;
+    const lift = settled() || mode === "held" ? hop.y : 0;
     root.style.transform = `translate(${(pos.x + tx - size / 2).toFixed(1)}px, ${(pos.y + lift - size / 2).toFixed(1)}px)`;
+    hit.style.width = hit.style.height = (r * 2).toFixed(1) + "px";
     hit.style.transform = `translate(${(pos.x - r).toFixed(1)}px, ${(pos.y + lift - r).toFixed(1)}px)`;
-    root.classList.toggle("free", mode !== "home");
+    hit.style.visibility = mode === "drop" ? "hidden" : "visible";
     const onScreen = pos.y + r * 3 > 0 && pos.y - r * 3 < innerHeight;
     if (onScreen) draw(now, sx, sy);
     raf = requestAnimationFrame(frame);
@@ -1461,7 +1594,7 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
   addEventListener("resize", resize, { passive: true });
   document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } });
   raf = requestAnimationFrame(frame);
-  window.__bally = { mood: curMood, mode: () => mode, pos: () => [pos.x, pos.y] };   // used by the deliveries (they leave from Bally) and by tests
+  window.__bally = { mood: curMood, mode: () => mode, pos: () => [pos.x, pos.y], perch: () => (perchKey === "home" ? "home" : perchKey && perchKey.querySelector ? (perchKey.querySelector("input, select, button")?.id || perchKey.className) : String(perchKey)) };   // used by the deliveries (they leave from Bally) and by tests
 })();
 </script>
 <script>
@@ -1476,6 +1609,10 @@ legend { padding: 0; margin-bottom: 10px; float: left; width: 100%; font: 700 1.
     else { if (pay.parentNode !== paySlot) { paySlot.append(pay); upSlot.append(up); } paySlot.hidden = upSlot.hidden = false; }
   }
   place(); mq.addEventListener("change", place);
+  // the logo stays on top; past the first few pixels of scroll it shrinks into a header band
+  const bar = document.getElementById("brand-bar");
+  const compact = () => bar.classList.toggle("compact", scrollY > 24);
+  compact(); addEventListener("scroll", compact, { passive: true });
   const btn = document.getElementById("copy-upi"), id = document.getElementById("upi-id");
   btn.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(id.textContent.trim()); btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy UPI ID"), 1800); }
