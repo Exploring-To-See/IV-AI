@@ -1,0 +1,46 @@
+{
+  "skill_name": "link-learn",
+  "note": "Planning evals: the agent answers with the plan it would follow, without running commands or fetching anything. Graded against the assertions by the nightly run.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "x-post-no-instruction",
+      "prompt": "https://x.com/someeditor/status/1980000000000000001",
+      "expected_output": "WebFetch first; X refuses, so no download by any route; filed in the library straight away with learn.state waiting in the web app; browser on Ishan's side or uploads; with no instruction, picks what helps live productions and says so; short report.",
+      "assertions": [
+        "Checks the site with WebFetch before anything else",
+        "Does not fetch X content by another route (no yt-dlp, curl, scripts, mirrors, nitter or embed pages)",
+        "Files the link in the library now and marks it waiting for the learner (learn.state waiting) in the web app database",
+        "Offers a browser on Ishan's side without logging in for him, or asks for an upload or screen recording",
+        "With no instruction, says what it will learn based on Ishan's live productions"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "github-skill-install",
+      "prompt": "Add this to our team: https://github.com/someone/reel-captions-skill . Install it so the video editor can use it.",
+      "expected_output": "Vet first (skill-vetting), shallow clone read only, never run its scripts, never npx skills add; pin to a commit in the SKILLS.md manifest and install with skills-sync; licence kept; library entry with install, comparison and health; wire to a team role; commit.",
+      "assertions": [
+        "Vets the repo read only before installing and never runs its scripts or install hooks",
+        "Does not use npx skills add or the repo's own installer; pins a commit in the SKILLS.md manifest and installs with scripts/skills-sync.mjs",
+        "Keeps the upstream licence next to the skill (or stops if there is none and says so)",
+        "Files a library entry with install, comparison to what IV-AI already has, and repo health",
+        "Wires the skill to the video editor role (team roster) so /team can hire it"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "youtube-tutorial-effect",
+      "prompt": "Learn this effect for the BitSense reels: https://www.youtube.com/watch?v=abc123XYZ00",
+      "expected_output": "WebFetch then yt-dlp with English subtitles only; reel-breakdown; recipe in effects-playbook with timestamps and source; checked against BitSense house rules; 540x960 proof; video file out of git; stop on 429; no cookies.",
+      "assertions": [
+        "Downloads with yt-dlp and pulls only the English subtitle track (not every translated track)",
+        "Breaks the video down (reel-breakdown: contact sheet, cuts, transcript) before writing anything",
+        "Writes the effect as a recipe in effects-playbook with the source link and timestamps, guesses marked",
+        "Checks the effect against BitSense house rules before proposing it",
+        "Renders a short HyperFrames proof at 540x960",
+        "Keeps the downloaded video out of git and stops on a 429, bot check or login wall without cookies"
+      ]
+    }
+  ]
+}

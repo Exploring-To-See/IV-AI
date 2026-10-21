@@ -17,9 +17,9 @@ Setup in a cloud session (once): `env no_proxy=localhost,127.0.0.1 NO_PROXY=loca
 
 | Link | Fetch |
 |---|---|
-| YouTube video or Short | `yt-dlp --js-runtimes node -o "<dir>/%(id)s.%(ext)s" --write-info-json --write-auto-subs --sub-langs "en.*" <url>`, then `reel-breakdown` |
+| YouTube video or Short | `yt-dlp --js-runtimes node -o "<dir>/%(id)s.%(ext)s" --write-info-json --write-auto-subs --sub-langs en <url>` (English only: `en.*` pulls every translated track), then `reel-breakdown` |
 | YouTube channel, @handle or playlist | `yt-dlp --js-runtimes node --flat-playlist --print "%(id)s|%(title)s|%(upload_date)s|%(duration)s|%(view_count)s" <url>` into `index.tsv`, then `creator-study` from step 2 (rank, study the best 15 to 25) |
-| GitHub repo, skill or plugin | `master-repo-librarian` and `skill-vetting`: shallow clone, read, never run its scripts |
+| GitHub repo, skill or plugin | `master-repo-librarian` and `skill-vetting`: shallow clone, read, never run its scripts. To install, pin its commit in the `SKILLS.md` manifest and run `node scripts/skills-sync.mjs --only <id>` (never `npx skills add` or its own installer); its licence goes next to it (no licence: library reference only, and say so). Then wire it to the role that will use it: that role's `skills` in `plugins/team-kit/skills/team-orchestrator/roster.json` and the agent's Skills line in `plugins/team-kit/agents/<role>.md`, or `/team` can never hire it |
 | Article, docs, prompt page | WebFetch; keep the useful text as captured text |
 | TikTok or anything else with video | WebFetch first (step 1); if allowed, yt-dlp as for YouTube |
 
@@ -56,7 +56,7 @@ Look before writing: every video gets `reel-breakdown` (contact sheet, hook shee
 Never invent a step, number or claim the source doesn't show; quote with timestamps and mark guesses "our guess".
 
 ## 5. File, sync, commit
-- Evidence: one video in `research/reels/<id>/` (short) or `research/videos/<platform>-<id>/` (long); a creator in `research/creators/<handle>/`. Commit analyses, sheets and transcripts; keep the video files themselves out of git.
+- Evidence: one video in `research/reels/<id>/` (short) or `research/videos/<platform>-<id>/` (long); a creator in `research/creators/<handle>/`. Commit analyses, sheets and transcripts; keep the video files themselves out of git (and never reuse the creator's footage or audio).
 - Library: `master-repo-librarian` fields, `node scripts/library.mjs build`, `node scripts/build_plugin.mjs`, then the same entry in the web app database (newer copy wins).
 - Commit and push; update `docs/STATUS.md` when it changes what IV-AI can do.
 
