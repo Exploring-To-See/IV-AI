@@ -210,6 +210,7 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
 
 | Date | Change |
 |---|---|
+| 2026-10-21 | Nightly self-improvement run (`improve/2026-10-21`, includes and supersedes `improve/2026-10-20`): pins moved after a read-only diff and scan of the pinned folders (markdown only; no install hooks, no shell pipes, no secrets, no new runtime fetches): superpowers 2ce8aa1 (v7.0.1: brainstorming retune; subagent-driven-development and writing-skills split into short SKILL.md files plus references so they survive compaction), impeccable 89097b9 (harden reference: Arabic-script ZWNJ, letter variants, locale digits and calendars). ui-ux-pro-max and diagram-design moved upstream outside the pinned folders only. Held: hyperframes 4371981 (media-use still fetches sound effects from api.openverse.org at runtime), genjutsu v4, marketingskills. |
 | 2026-10-20 | Nightly self-improvement run (`improve/2026-10-20`, includes and supersedes `improve/2026-10-18`): pins moved after a read-only diff and scan of the pinned folders (no install hooks, no shell pipes, no secrets, no new runtime fetches): impeccable dad8dbb (4.7.0: live-browser no longer raises the soft keyboard on touch devices), diagram-design f2f4d49 (SVG export keeps `@media`, `@layer` and `@container` grouping and namespaces keyframe names so inlined figures cannot clash; Mermaid header-semicolon import fix), remotion 039e8a2 (markup references reorganised; Arabic text, connected compositions and video-editing pages rewritten). Superpowers and ponytail moved upstream outside the pinned folders only. Held: hyperframes f440db9 (media-use still fetches sound effects from api.openverse.org at runtime), genjutsu v4, marketingskills. Craft: newer tags exist for seven apps (photocraft 0.11.1, vectorcraft 0.13.1, filmcraft 0.9.0, lightcraft 0.9.1, pdfcraft 0.9.0, designcraft 0.10.0, figcraft 0.8.0); release pages not readable from this run, not taken. |
 | 2026-10-18 | Nightly self-improvement run (`improve/2026-10-18`, includes and supersedes `improve/2026-10-17`): impeccable moved to 2f46b7a after a read-only diff and scan of the pinned folder (typeset reference additions; live-browser copy falls back to a selected textarea on plain-HTTP origins; no install hooks, no shell pipes, no secrets, no new runtime fetches). Held: hyperframes adb7a6c (media-use now fetches sound effects from api.openverse.org at runtime, a new outside URL; also a Windows non-ASCII folder fix for `init`), genjutsu v4, marketingskills. Ponytail moved upstream outside the pinned folder only. Craft: effectcraft 0.10.0 to 0.11.1 (footage paths followed only on this computer or the project share, Import Template writes media only into its item folders, mask and expression fixes; sha256 recorded, installed, MCP answers with 27 tools). The other seven Craft apps have fix releases (vectorcraft 0.13.1, photocraft 0.10.0, filmcraft 0.9.0, lightcraft 0.9.1, pdfcraft 0.9.0, designcraft 0.9.0, figcraft 0.7.0); release pages could not be read from this run, so they were not taken. |
 | 2026-10-18 | From Ishan's links: pinned `diagram-design` (cathrynlavery/diagram-design@550fd66) into design-kit. Hallmark and Humanizer kept as references, last30days and Scrapling dropped, Onyx not installed (section 8). |
@@ -461,14 +462,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "dad8dbb3aac21ad1fa236c110315ef4abece23e8",
+      "commit": "89097b912d714e1324691be46e1ff513bf597f25",
       "kit": "design-kit",
       "license": "Apache-2.0",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-10-20: read-only diff of pinned skill folders 2f46b7a..dad8dbb, scan clean",
+        "by": "IV-AI self-improvement run 2026-10-20: read-only diff of pinned skill folders 2f46b7a..dad8dbb, scan clean; IV-AI self-improvement run 2026-10-21: read-only diff of pinned skill folders dad8dbb..89097b9 (harden.md Arabic-script notes only), scan clean",
         "stars": 79400,
-        "lastCommit": "2026-10-20"
+        "lastCommit": "2026-10-21"
       },
       "skills": [
         {
@@ -505,14 +506,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "ui-ux-pro-max",
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "commit": "56ea9cf174ed86786187daa9de0e6247cb0747e4",
+      "commit": "623a9a9037d006ea727f8213f084d02a6b6f11b5",
       "kit": "design-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-10-17: read-only diff of pinned skill folders 09170ee..56ea9cf, scan clean",
+        "by": "IV-AI self-improvement run 2026-10-17: read-only diff of pinned skill folders 09170ee..56ea9cf, scan clean; IV-AI self-improvement run 2026-10-21: no change in the pinned skill folder 56ea9cf..623a9a9, pin moved to upstream HEAD",
         "stars": 134500,
-        "lastCommit": "2026-10-15"
+        "lastCommit": "2026-10-22"
       },
       "skills": [
         {
@@ -577,14 +578,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "diagram-design",
       "repo": "cathrynlavery/diagram-design",
-      "commit": "f2f4d49ea8d632f17cf196ba26599277a93f767b",
+      "commit": "7a12007b5a4246894f342a2e52e78facbc62eca3",
       "kit": "design-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI, 2026-10-18 (from Ishan's \"10 GitHub repos for Claude\" screenshot); moved by the IV-AI self-improvement run 2026-10-20: read-only diff of pinned skill folders 550fd66..f2f4d49, scan clean",
+        "by": "IV-AI, 2026-10-18 (from Ishan's \"10 GitHub repos for Claude\" screenshot); moved by the IV-AI self-improvement run 2026-10-20: read-only diff of pinned skill folders 550fd66..f2f4d49, scan clean; IV-AI self-improvement run 2026-10-21: no change in the pinned skill folder f2f4d49..7a12007, pin moved to upstream HEAD",
         "stars": null,
-        "lastCommit": "2026-10-20",
+        "lastCommit": "2026-10-21",
         "note": "Skill folder only. Static scan clean: no network calls in its scripts (export, extract and self-check run locally), no keys, only Google Fonts links in templates. Its repo-level CI and plugin-build scripts are not copied."
       },
       "skills": [
@@ -787,14 +788,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "superpowers",
       "repo": "obra/superpowers",
-      "commit": "b739a8af570e10a95898f2bdf6cec97467fa6c12",
+      "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
       "kit": "dev-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "Master Repo, 2026-10-12 (this file, section 6); IV-AI self-improvement run 2026-10-20: no change in the pinned skill folders bb92a77..b739a8a, pin moved to upstream HEAD",
+        "by": "Master Repo, 2026-10-12 (this file, section 6); IV-AI self-improvement run 2026-10-20: no change in the pinned skill folders bb92a77..b739a8a, pin moved to upstream HEAD; IV-AI self-improvement run 2026-10-21: read-only diff of pinned skill folders b739a8a..2ce8aa1 (v7.0.1, markdown only), scan clean",
         "stars": 298100,
-        "lastCommit": "2026-10-20",
+        "lastCommit": "2026-10-21",
         "note": "diagnosing-superpowers left out (it reads session transcripts to draft GitHub issues for the upstream repo). Scripts are local git helpers; the brainstorm server binds 127.0.0.1."
       },
       "skills": [
