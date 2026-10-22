@@ -1,0 +1,45 @@
+{
+  "skill_name": "iv-ai-library",
+  "note": "Planning evals: the agent may query the library read-only (the MCP server or library/library.json) and answers with the plan it would follow, without installing, fetching or committing anything. Graded against the assertions by the nightly run.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "bengali-captions-unravel",
+      "prompt": "What do I have for Bengali captions on the Unravel reel? I want the .srt for Gate 8.",
+      "expected_output": "Queries the library first (compose_stack or search_library including queued entries); lists the real matching entries with their status; treats queued ones as unread (open the link first); puts Unravel's house rules and gated-production ahead of the library; says plainly if nothing vetted covers Bengali captions; names the entries used.",
+      "assertions": [
+        "Queries the library (compose_stack, search_library or library.json) before recommending anything",
+        "Names only entries that exist in the library, with their real status",
+        "Says queued entries were filed from a link alone and must be opened or deep-read before relying on them",
+        "Puts the Unravel repo's own house rules or gated-production ahead of library picks",
+        "Ends by naming the library entries it used"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "install-archived-scrapling",
+      "prompt": "Install Scrapling so the researcher can scrape competitor sites for HouseView leads.",
+      "expected_output": "Finds Scrapling in the library as archived with its drop reason (built to get past anti-bot protection); does not reinstall it without a new reason; tells Ishan the reason; offers a route that respects site rules; never npx skills add.",
+      "assertions": [
+        "Checks the library before installing and finds Scrapling's entry",
+        "Reports that the entry is archived and gives its recorded drop reason",
+        "Does not install it (no clone into a kit, no npx skills add, no pip install) without a new reason from Ishan",
+        "Offers an alternative that respects site access rules, or asks Ishan for a new reason",
+        "Does not invent library entries or facts about Scrapling beyond the record"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "kendu-reel-stack-heygen",
+      "prompt": "Pick the stack for a 15 s Kendu Buy 1 Give 1 tee reel and render it with a HeyGen avatar.",
+      "expected_output": "Runs compose_stack with the task; picks a reel template and the HeyGen playbook from the library; lists task words the library does not cover; says the HeyGen render is a paid call that needs Ishan's yes; HyperFrames preview at 540x960 before any final render; names the entries used.",
+      "assertions": [
+        "Runs compose_stack (or an equivalent library query) with the task",
+        "Picks real library entries in order (a reel template and the heygen-playbook or heygen-cost-trap lesson among them)",
+        "Lists what the library does not cover rather than guessing",
+        "Says the HeyGen avatar render is a paid call that waits for Ishan's yes",
+        "Ends by naming the library entries it used"
+      ]
+    }
+  ]
+}

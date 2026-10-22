@@ -8,10 +8,11 @@ description: Use Ishan's IV-AI library before doing any task - find the skills, 
 The library is Ishan's vetted catalogue: what each entry is, when to use it, how to install and use it, how it compares with alternatives, its repo health, and a keep or drop reason. The `iv-ai-library` MCP server in this plugin serves it.
 
 ## Before any task
-1. `compose_stack` with the task in plain words. It returns the entries to use, in order, with install and how-to-use steps, plus task words nothing covers.
-2. Read each pick's "Use when". Skip picks that don't fit; `get_entry` for the full record (captured text, comparison, repo health).
-3. Follow the project's own house rules first (its CLAUDE.md, brief, LEARNINGS). They outrank the library.
-4. At the end, say which entries you used.
+1. If the task is for a production, read its row in `productions/README.md` and its own house rules (the production repo's CLAUDE.md, brief or mission, LEARNINGS) first. They outrank the library, and they hold the facts a pick must fit: stage, language, format, what is already approved. Example: a "Bengali captions" ask on a reel whose approved voiceover is English is a translation job, not a speech-to-text one.
+2. `compose_stack` with the task in plain words. It returns the entries to use, in order, with install and how-to-use steps, plus task words nothing covers. Report those uncovered words as gaps; don't fill them with guesses.
+3. Read each pick's "Use when" and check it against the facts from step 1. Skip picks that don't fit; `get_entry` for the full record (captured text, comparison, repo health).
+4. Give each recommended entry its real status from the record (`active`, `queued`, `archived`), never a blanket label.
+5. At the end, say which entries you used.
 
 ## Finding things
 - `search_library` with words, optionally `bucket`, `kind` (skill, repo, workflow, mcp, connector, prompt, template, learning, cheatcode, guide) or `status` (`live` default, `queued`, `archived`, `all`). Archived entries carry the reason they were dropped; don't reinstall them without a new reason.
