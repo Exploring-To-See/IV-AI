@@ -1,6 +1,6 @@
 {
  "source": "IV-AI (github.com/Exploring-To-See/IV-AI)",
- "builtAt": "2026-10-22T23:32:10.031Z",
+ "builtAt": "2026-10-23T17:04:10.632Z",
  "edition": "private",
  "buckets": [
   {
@@ -6243,6 +6243,40 @@
    "addedBy": null,
    "addedAt": 1792711500132,
    "updatedAt": 1792711500132,
+   "prevStatus": null,
+   "archivedAt": null,
+   "archivedReason": null,
+   "storedFiles": []
+  },
+  {
+   "id": "ig-Det_44sBsPY",
+   "title": "Instagram reel Det_44sBsPY",
+   "url": "https://www.instagram.com/reel/Det_44sBsPY/",
+   "kind": "learning",
+   "bucket": "video-reel-production",
+   "status": "active",
+   "summary": "Instagram reel Ishan sent on 23 Oct with no instruction. Not read yet: Instagram refuses automated readers (WebFetch: robots disallowed).",
+   "useWhen": "Once read: learn whatever fits the live productions (Unravel Gate 8, BitSense Ep 2, Kendu tee reels, Sprint Society event reels) and file techniques into effects-playbook, hook-library or style-library.",
+   "howToUse": "",
+   "install": "",
+   "compare": "",
+   "tags": [
+    "instagram",
+    "reel",
+    "to-read"
+   ],
+   "priority": 0,
+   "kit": null,
+   "repoPaths": [],
+   "basis": "unreadable",
+   "confidence": "low",
+   "health": null,
+   "overlap": null,
+   "content": "Ishan pasted this link on 23 Oct with no instruction. With none, the learner picks what helps his live productions and says so.",
+   "origin": "ishan",
+   "addedBy": null,
+   "addedAt": 1792775042512,
+   "updatedAt": 1792775042512,
    "prevStatus": null,
    "archivedAt": null,
    "archivedReason": null,
