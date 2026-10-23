@@ -43,7 +43,7 @@ Repo is the source of truth; database merged; web app source, mission, packs, sc
 4. Rebuild the web app with its own `design-kit` (audit first, then fix), add a template gallery with real previews, and show every agent's output with the skills it used.
 5. Automate two-way sync in the scheduled read (database ⇄ `library/library.json`, newer copy wins, then commit and push).
 6. Fill the gaps the Unravel mission found: a cosmetics claims checker, a music licensing source, a phone packshot guide, Bengali voice and captions.
-7. First Benchmarker runs (HyperFrames vs Remotion on the same reel brief).
+7. First Benchmarker runs (HyperFrames vs Remotion on the same reel brief). **Started 23 Oct:** Unravel end card, HyperFrames vs the ffmpeg layer path (`research/bench/2026-10-23-unravel-endcard/`); the Remotion leg waits for Ishan's yes to install it.
 
 ### Phase 3: make it sellable
 8. **Done 14 Oct** (rebuilt in `plugins/iv-ai/`, `scripts/build_plugin.mjs --public` for the export). Was: put the plugin and MCP server into this repo (`mcp/`, from the 13 Oct zip if Ishan still has it, otherwise rebuilt from `scripts/library.mjs`), with a pack-only export that strips private notes.

@@ -9,7 +9,7 @@
 | status | active |
 | summary | Official HeyGen skills for HyperFrames, an HTML-to-MP4 video framework: a router, core, cli, animation, keyframes, audio, creative, media-use, registry and studio, plus 11 workflow skills (21 in all). |
 | useWhen | Any reel, explainer, promo, captioned clip or motion graphic rendered in code, especially from Claude Code where the hosted connector cannot compose or render. |
-| compare | Default video engine for new work (Unravel). Remotion official skills are the older engine behind BitSense; the HyperFrames by HeyGen connector is the hosted version. Animation layer builds on GSAP official skills. |
+| compare | Default video engine for new work (Unravel). Remotion official skills are the older engine behind BitSense; the HyperFrames by HeyGen connector is the hosted version. Animation layer builds on GSAP official skills. Benchmark 23 Oct (research/bench/2026-10-23-unravel-endcard): Unravel end card in HyperFrames vs the ffmpeg PNG-layer path the rough cut uses; both free and frame-identical across two renders; HyperFrames 23/25 vs 21/25 (staged ease-out reveal, editable HTML) at about 6 s more per render. Use HyperFrames for text beats and end cards, ffmpeg for assembly. |
 | tags | video, hyperframes, heygen, reels, render |
 | priority | 3 |
 | kit | video-kit |
@@ -21,13 +21,13 @@
 | origin | ishan |
 | addedBy | — |
 | addedAt | 2026-10-12 |
-| updatedAt | 2026-10-13 |
+| updatedAt | 2026-10-23 |
 | prevStatus | — |
 | archivedAt | — |
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** Default video engine for new work (Unravel). Remotion official skills are the older engine behind BitSense; the HyperFrames by HeyGen connector is the hosted version. Animation layer builds on GSAP official skills.
+**Kept.** Default video engine for new work (Unravel). Remotion official skills are the older engine behind BitSense; the HyperFrames by HeyGen connector is the hosted version. Animation layer builds on GSAP official skills. Benchmark 23 Oct (research/bench/2026-10-23-unravel-endcard): Unravel end card in HyperFrames vs the ffmpeg PNG-layer path the rough cut uses; both free and frame-identical across two renders; HyperFrames 23/25 vs 21/25 (staged ease-out reveal, editable HTML) at about 6 s more per render. Use HyperFrames for text beats and end cards, ffmpeg for assembly.
 
 ## How to use
 
