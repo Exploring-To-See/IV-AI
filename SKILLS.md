@@ -210,6 +210,7 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
 
 | Date | Change |
 |---|---|
+| 2026-10-23 | Nightly self-improvement run (`improve/2026-10-23`, includes and supersedes `improve/2026-10-22`): impeccable moved to 2bb6563 after a read-only diff and scan of the pinned folder (reference wording; live-browser removes its helper token from the page global first and survives denied localStorage; Tune values kept across a reload; the launcher probe now fails closed; no install hooks, no shell pipes, no secrets, no new runtime fetches). ui-ux-pro-max and scrollmark moved upstream outside the pinned folders only. Held: hyperframes 1552f52 (media-use still fetches sound effects from Openverse by default; `--local-only` skips it), genjutsu v4, marketingskills. Craft: effectcraft 0.15.0 to 0.16.0 (release notes read on newreleases.io: temp-file names from `crypto.randomUUID`, JS reliability fixes, FreeBSD aarch64 dropped; no new features or network fetches listed; sha256 recorded, installed, MCP answers with 27 tools). The other seven apps have newer tags (photocraft 0.15.1, vectorcraft 0.16.0, filmcraft 0.12.0, lightcraft 0.13.0, pdfcraft 0.13.0, designcraft 0.12.0, figcraft 0.10.0); their notes were not read this run. |
 | 2026-10-22 | Nightly self-improvement run (`improve/2026-10-22`, includes and supersedes `improve/2026-10-21`): pins moved after a read-only diff and scan of the pinned folders (markdown only; no install hooks, no shell pipes, no secrets, no new runtime fetches): remotion 6c67adc (4.0.538: keep `useCurrentFrame()` in the smallest component that needs it; `longShadows()` effect), impeccable 4901415 (hooks reference: the Cursor hook moves to post-edit and never blocks; comp-round note). ui-ux-pro-max moved upstream outside the pinned folder only. Held: hyperframes 4a78858 (media-use still fetches sound effects from Openverse by default; `--local-only` skips it), genjutsu v4, marketingskills. Craft: effectcraft 0.11.1 to 0.15.0 (release notes read on newreleases.io: fixes, import size limits, script-socket deadlines, curl downloads forced to HTTPS, FreeBSD aarch64 dropped; sha256 recorded, installed, MCP answers with 27 tools). The other seven apps were not read this run. |
 | 2026-10-21 | Nightly self-improvement run (`improve/2026-10-21`, includes and supersedes `improve/2026-10-20`): pins moved after a read-only diff and scan of the pinned folders (markdown only; no install hooks, no shell pipes, no secrets, no new runtime fetches): superpowers 2ce8aa1 (v7.0.1: brainstorming retune; subagent-driven-development and writing-skills split into short SKILL.md files plus references so they survive compaction), impeccable 89097b9 (harden reference: Arabic-script ZWNJ, letter variants, locale digits and calendars). ui-ux-pro-max and diagram-design moved upstream outside the pinned folders only. Held: hyperframes 4371981 (media-use still fetches sound effects from api.openverse.org at runtime), genjutsu v4, marketingskills. |
 | 2026-10-20 | Nightly self-improvement run (`improve/2026-10-20`, includes and supersedes `improve/2026-10-18`): pins moved after a read-only diff and scan of the pinned folders (no install hooks, no shell pipes, no secrets, no new runtime fetches): impeccable dad8dbb (4.7.0: live-browser no longer raises the soft keyboard on touch devices), diagram-design f2f4d49 (SVG export keeps `@media`, `@layer` and `@container` grouping and namespaces keyframe names so inlined figures cannot clash; Mermaid header-semicolon import fix), remotion 039e8a2 (markup references reorganised; Arabic text, connected compositions and video-editing pages rewritten). Superpowers and ponytail moved upstream outside the pinned folders only. Held: hyperframes f440db9 (media-use still fetches sound effects from api.openverse.org at runtime), genjutsu v4, marketingskills. Craft: newer tags exist for seven apps (photocraft 0.11.1, vectorcraft 0.13.1, filmcraft 0.9.0, lightcraft 0.9.1, pdfcraft 0.9.0, designcraft 0.10.0, figcraft 0.8.0); release pages not readable from this run, not taken. |
@@ -463,14 +464,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "490141501de5035d1d2fb975239ceb757f045bcb",
+      "commit": "2bb6563e570ffc266d1fccec24a778745c143e52",
       "kit": "design-kit",
       "license": "Apache-2.0",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-10-20: read-only diff of pinned skill folders 2f46b7a..dad8dbb, scan clean; IV-AI self-improvement run 2026-10-21: read-only diff of pinned skill folders dad8dbb..89097b9 (harden.md Arabic-script notes only), scan clean; IV-AI self-improvement run 2026-10-22: read-only diff of pinned skill folders 89097b9..4901415 (hooks.md: Cursor hook moves to postToolUse and never blocks; new-work.md comp note), scan clean",
+        "by": "IV-AI self-improvement run 2026-10-20: read-only diff of pinned skill folders 2f46b7a..dad8dbb, scan clean; IV-AI self-improvement run 2026-10-21: read-only diff of pinned skill folders dad8dbb..89097b9 (harden.md Arabic-script notes only), scan clean; IV-AI self-improvement run 2026-10-22: read-only diff of pinned skill folders 89097b9..4901415 (hooks.md: Cursor hook moves to postToolUse and never blocks; new-work.md comp note), scan clean; IV-AI self-improvement run 2026-10-23: read-only diff of pinned skill folders 4901415..2bb6563 (reference wording, tonal ramp note; live-browser takes its helper token off the page global at once and survives denied localStorage, Tune values kept across reload, launcher probe fails closed), scan clean",
         "stars": 79400,
-        "lastCommit": "2026-10-21"
+        "lastCommit": "2026-10-23"
       },
       "skills": [
         {
@@ -507,14 +508,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "ui-ux-pro-max",
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "commit": "04cfb449bd8494811ad63e94172a308fa25a551a",
+      "commit": "d14efff8ed1faa4187f004f79926f428c8074ec7",
       "kit": "design-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-10-17: read-only diff of pinned skill folders 09170ee..56ea9cf, scan clean; IV-AI self-improvement run 2026-10-21: no change in the pinned skill folder 56ea9cf..623a9a9, pin moved to upstream HEAD; IV-AI self-improvement run 2026-10-22: no change in the pinned skill folder 623a9a9..04cfb44, pin moved to upstream HEAD",
+        "by": "IV-AI self-improvement run 2026-10-17: read-only diff of pinned skill folders 09170ee..56ea9cf, scan clean; IV-AI self-improvement run 2026-10-21: no change in the pinned skill folder 56ea9cf..623a9a9, pin moved to upstream HEAD; IV-AI self-improvement run 2026-10-22: no change in the pinned skill folder 623a9a9..04cfb44, pin moved to upstream HEAD; IV-AI self-improvement run 2026-10-23: no change in the pinned skill folder 04cfb44..d14efff, pin moved to upstream HEAD",
         "stars": 134500,
-        "lastCommit": "2026-10-22"
+        "lastCommit": "2026-10-23"
       },
       "skills": [
         {
@@ -770,14 +771,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "scrollmark",
       "repo": "scrollmark/social-skills",
-      "commit": "d25d9c3b4b00ee91caed6db4c62f74078e19e6c7",
+      "commit": "8c56b290ae7ff55416bc9fda099fa359c73ad880",
       "kit": "marketing-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-10-17: read-only diff of pinned skill folders 2979f25..d25d9c3, scan clean",
+        "by": "IV-AI self-improvement run 2026-10-17: read-only diff of pinned skill folders 2979f25..d25d9c3, scan clean; IV-AI self-improvement run 2026-10-23: no change in the pinned skill folder d25d9c3..8c56b29, pin moved to upstream HEAD",
         "stars": null,
-        "lastCommit": "2026-10-17"
+        "lastCommit": "2026-10-22"
       },
       "skills": [
         {
