@@ -370,7 +370,7 @@ h1 .n2{font-size:clamp(1.6rem,min(8.6vw,5vh),2.6rem);color:var(--hot);-webkit-te
   </div>
 
   <div class="fall" style="--d:7;--r:10deg">
-    <a class="where" href="https://maps.app.goo.gl/81ZuScmgqr8MfAZv8?g_st=ic" target="_blank" rel="noopener">
+    <a class="where" href="https://www.google.com/maps/search/?api=1&amp;query=The+V+(privilege+living)+Luxury+Apartments%2C+Srija+Rd%2C+New+Town%2C+West+Bengal+700135" target="_blank" rel="noopener">
       <svg class="map" viewBox="0 0 120 64" aria-hidden="true">
         <rect width="120" height="64" fill="#efe3ff"/>
         <path d="M-5 18 L125 10 M-5 44 L125 38 M22 -5 L30 70 M60 -5 L66 70 M96 -5 L100 70 M-5 70 L50 -5" stroke="#d6c4f2" stroke-width="5" fill="none"/>
@@ -381,7 +381,7 @@ h1 .n2{font-size:clamp(1.6rem,min(8.6vw,5vh),2.6rem);color:var(--hot);-webkit-te
         <path d="M92 6 c-5 0-8 4-8 8 0 6 8 13 8 13 s8-7 8-13 c0-4-3-8-8-8z" fill="#ff3fa4"/>
         <circle cx="92" cy="14" r="3" fill="#fff"/>
       </svg>
-      <span class="addr"><b>Flat 4C1, 4th floor</b><span>The V Privilege Apartment, New Town</span><em>Open in Maps &#8599;</em></span>
+      <span class="addr"><b>Flat 4C1, 4th floor</b><span>The V (Privilege Living), Srija Rd, New Town</span><em>Open in Maps &#8599;</em></span>
     </a>
   </div>
 
@@ -615,13 +615,6 @@ h1 .n2{font-size:clamp(1.6rem,min(8.6vw,5vh),2.6rem);color:var(--hot);-webkit-te
   $("deck").addEventListener("pointercancel", release);
   function tapeStop(){
     vel = -420;
-    if (song.paused) return;
-    var t0 = performance.now();
-    (function f(){
-      var k = (performance.now() - t0) / 650;
-      song.playbackRate = k < .5 ? 1 - 1.4 * k : k < 1 ? .3 + 1.4 * (k - .5) : 1;
-      if (k < 1) requestAnimationFrame(f);
-    })();
   }
   document.addEventListener("visibilitychange", function(){ if (document.hidden && !song.paused){ song.pause(); } else if (!document.hidden && wanted && ready && unlocked) tryPlay(); });
 
@@ -836,8 +829,8 @@ h1 .n2{font-size:clamp(1.6rem,min(8.6vw,5vh),2.6rem);color:var(--hot);-webkit-te
   $("cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
     + "&text=" + encodeURIComponent("Ishan / 33")
     + "&dates=20261024T153000Z/20261024T203000Z"
-    + "&details=" + encodeURIComponent("Cocktails, DJ, food. Nobody leaves before 2 am.\nFlat 4C1, 4th floor.\nhttps://maps.app.goo.gl/81ZuScmgqr8MfAZv8?g_st=ic")
-    + "&location=" + encodeURIComponent("The V Privilege Apartment, Flat 4C1, 4th floor, New Town, Rajarhat, Kolkata");
+    + "&details=" + encodeURIComponent("Cocktails, DJ, food. Nobody leaves before 2 am.\nFlat 4C1, 4th floor.\nhttps://www.google.com/maps/search/?api=1&query=The+V+(privilege+living)+Luxury+Apartments%2C+Srija+Rd%2C+New+Town%2C+West+Bengal+700135")
+    + "&location=" + encodeURIComponent("Flat 4C1, 4th floor, The V (Privilege Living) Luxury Apartments, Srija Rd, New Town, West Bengal 700135");
 
   render(false);
 })();
