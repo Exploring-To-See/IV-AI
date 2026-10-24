@@ -1,6 +1,6 @@
 # IV-AI status
 
-Updated 23 Oct 2026. This file is the one place that says what IV-AI is, where every piece lives and what happened in each session. Read it before starting IV-AI work.
+Updated 24 Oct 2026. This file is the one place that says what IV-AI is, where every piece lives and what happened in each session. Read it before starting IV-AI work.
 
 ## One home
 
@@ -63,6 +63,7 @@ Work on IV-AI happens in Claude Code against this repo (the Master Repo project'
 | 21 Oct, 23:20 UTC (22 Oct, 04:50 IST) | Nightly self-improvement run | Filled four missing fields on the Turf Slam brief in the web app; scouted 2 sources (Canva AI Connector, CricketStudio MCP); prepared superpowers v7.0.1 and impeccable on `improve/2026-10-21` (supersedes all earlier improve branches; hyperframes still held); `skill-creator` eval pass on `link-learn` (11/16 without the skill, 16/16 after fixing the subtitle flag and adding the install and role-wiring path). See `docs/IMPROVEMENTS.md` |
 | 22 Oct, 23:30 UTC (23 Oct, 05:00 IST) | Nightly self-improvement run | Libraries already in sync; scouted 5 sources (Meta Ads and WhatsApp Business MCPs, Ticket Tailor MCP, Premiere Pro MCP, ffmpeg-mcp-lite); prepared remotion, impeccable and EffectCraft 0.15.0 on `improve/2026-10-22` (supersedes all earlier improve branches; hyperframes still held); `skill-creator` eval pass on `iv-ai-library` (12/15 without the skill, 15/15 after it learned to read the production's own facts first), the last of the four house skills. See `docs/IMPROVEMENTS.md` |
 | 23 Oct, 23:20 UTC (24 Oct, 04:50 IST) | Nightly self-improvement run | Libraries already in sync; scouted 2 sources (HeyGen Voice Turbo, free until 30 Nov; Clipy MCP for client walkthroughs); prepared impeccable, ui-ux-pro-max, scrollmark and EffectCraft 0.16.0 on `improve/2026-10-23` (supersedes all earlier improve branches; hyperframes still held); first Benchmarker run: Unravel end card, HyperFrames 23/25 vs the rough cut's ffmpeg layer path 21/25 (`research/bench/`). See `docs/IMPROVEMENTS.md` |
+| 24 Oct, 23:30 UTC (25 Oct, 05:00 IST) | Nightly self-improvement run | Libraries already in sync (170 each); scouted 2 sources (ASCI's Aug 2026 report on summer ad claims, for the cosmetics claims gap; Sarvam Bulbul TTS with Bengali); prepared impeccable 4.7.1, diagram-design and FilmCraft 0.12.0 on `improve/2026-10-24` (supersedes all earlier improve branches; hyperframes still held); new `node scripts/library.mjs sync` does the two-way library merge (roadmap Phase 2, item 5, script part). See `docs/IMPROVEMENTS.md` |
 
 ## Known gaps
 
@@ -73,7 +74,7 @@ See `docs/ROADMAP.md` for the plan.
 1. **No finished production yet.** Unravel is the furthest: rough cut v2 waits at Gate 7 (one QA fail left, the AI-drawn label at 3.6 to 5.2 s). The 4 templates render placeholder previews.
 2. **Only one mission is wired to a production repo.** The mission runner works on missions with a `production` field; new plans from the web app stay plans until a repo is linked.
 3. **The 13 Oct plugin zip was never found.** It was rebuilt from its recorded contents in `plugins/iv-ai/`; before selling, ship the `--public` build (no private notes, archived entries or Ishan's own repos).
-4. **Two copies of the library must stay in sync.** Done by hand today; the scheduled read should do it automatically.
+4. **Two copies of the library must stay in sync.** Since 24 Oct one script does the merge (`node scripts/library.mjs sync`, see `ops/scheduled-read.md`); the scheduled read does not run it yet.
 5. **Open facts for Unravel:** jar size, price, ingredient list, certification, Instagram handle, product footage S1 to S7.
 6. **Library gaps the Unravel mission found:** no cosmetics claims skill, no music licensing source, no packshot guide for phone shoots, no Bengali voice or captions.
 7. **Instagram and X refuse automated readers.** The network is open (Full, 14 Oct) and an updated yt-dlp can technically pull reels, but both sites' access rules refuse automated reading, so Claude does not download from them. Routes that work: batch mode from the Claude desktop app ("learn my links", picture only), screen recordings with sound, and YouTube in full. `link-learn` handles every link. Queued for the learner: @willrvail (Deb-VcJRpxp), the 6 Claude phone-feature posts and jason_swet (14 Oct), plus 27 from 16 to 18 Oct (9 X posts, 17 Instagram posts, @dobrafazamusic's profile), two of them Unravel references. @willrvail's breakdowns are voice-led, so they also need recordings with sound.

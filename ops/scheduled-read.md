@@ -13,7 +13,7 @@
 5. Records the run in `meta/sync`.
 
 ## Not yet
-It does not sync with this repo. Until it does (roadmap Phase 2, item 5), run the merge by hand from a Claude Code session: export the database items, let the newer copy of each entry win, then `node scripts/library.mjs build`, commit, and write repo-only entries back to the database.
+It does not sync with this repo on its own. Since 24 Oct the merge is one script: save the database items with ArtifactData `list` (collection `items`, `out_dir` set to a scratch folder), run `node scripts/library.mjs sync <that folder> --versions <ids.json> --write` (the versions file maps each id to the version the list printed), then send the `db-writes.json` it leaves there through ArtifactData `batch` (at most 50 writes per call), commit and push. The newer of `updatedAt` and `readAt` wins; database-only fields (learn, readError, readAt, vet) are never touched; nothing is deleted; ties are listed for Ishan. Adding this to the scheduled task's own prompt (roadmap Phase 2, item 5) waits for Ishan's yes, since that prompt lives on the scheduled task.
 
 ## Its prompt
 The full prompt is stored on the scheduled task; list it with the scheduling tools (`list_triggers`) and edit it with `update_trigger`. Keep this file in step when it changes.

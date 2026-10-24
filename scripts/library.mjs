@@ -6,6 +6,8 @@
 //   node scripts/library.mjs search <words...>     search titles, summaries, use-when, tags and links (archived too)
 //   node scripts/library.mjs add <entry.json>      add one entry (same fields as the others), then build
 //   node scripts/library.mjs archive <id> <reason> drop an entry with its reason, then build
+//   node scripts/library.mjs sync <dump-dir> [--versions <ids.json>] [--write]
+//                                                  two-way sync with a web app database dump (newer copy wins)
 //
 // Works on Windows (PowerShell) and Linux/macOS. No dependencies.
 import fs from "node:fs";
@@ -162,4 +164,54 @@ else if (cmd === "search") {
   if (!e || !why.length) { console.error("usage: archive <id> <reason>"); process.exit(1); }
   Object.assign(e, { prevStatus: e.status, status: "archived", archivedAt: Date.now(), updatedAt: Date.now(), archivedReason: why.join(" ") });
   build(lib);
+} else if (cmd === "sync") {
+  const dir = rest.find((a) => !a.startsWith("--"));
+  const write = rest.includes("--write");
+  const vi = rest.indexOf("--versions");
+  if (!dir) { console.error("usage: sync <dump-dir> [--versions <ids.json>] [--write]"); process.exit(1); }
+  const r = sync(lib, dir, vi >= 0 ? JSON.parse(fs.readFileSync(rest[vi + 1], "utf8")) : null);
+  for (const l of r.log) console.log(l);
+  console.log(`sync: ${r.toRepo} to repo, ${r.writes.length} to database, ${r.ties.length} ties left alone, ${r.skipped.length} skipped`);
+  if (write) {
+    if (r.toRepo) { lib.exportedAt = Date.now(); save(lib); build(lib); }
+    const out = path.join(dir, "db-writes.json");
+    fs.writeFileSync(out, JSON.stringify(r.writes, null, 1) + "\n");
+    console.log(`database writes for ArtifactData batch (at most 50 per call): ${out}`);
+  }
 } else { console.error(`unknown command ${cmd}`); process.exit(1); }
+
+// Two-way sync with the web app database. <dump-dir> holds one JSON file per database item, as saved by
+// ArtifactData list with out_dir (the file name is the doc id; "items/" inside it is found too). For each id the
+// newer of updatedAt and readAt wins: the repo takes only FIELDS; the database gets the differing FIELDS by
+// "update", so its own fields (learn, readError, readAt, vet) stay. Nothing is ever deleted. --versions takes a
+// {id: version} file so every write to an existing document carries if_version.
+function sync(lib, dir, versions) {
+  const d = fs.existsSync(path.join(dir, "items")) ? path.join(dir, "items") : dir;
+  const db = new Map();
+  for (const f of fs.readdirSync(d)) if (f.endsWith(".json") && f !== "db-writes.json") db.set(f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(d, f), "utf8")));
+  const stable = (v) => JSON.stringify(v, (k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((q) => [q, x[q]])) : x));
+  const same = (a, b) => stable(a ?? null) === stable(b ?? null);
+  const pin = (id) => (versions && versions[id] != null ? { if_version: versions[id] } : {});
+  const r = { toRepo: 0, writes: [], ties: [], skipped: [], log: [] };
+  const repo = new Map(lib.items.map((e) => [e.id, e]));
+  for (const [id, raw] of db) {
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$/.test(id)) { r.skipped.push(id); r.log.push(`skip ${id}: id is not a safe file name`); continue; }
+    const dbe = norm({ ...raw, id });
+    const re = repo.get(id);
+    if (!re) { lib.items.push(dbe); r.toRepo++; r.log.push(`repo  + ${id} (database only)`); continue; }
+    const diff = FIELDS.filter((f) => f !== "id" && !same(re[f], dbe[f]));
+    if (!diff.length) continue;
+    const tDb = Math.max(raw.updatedAt ?? 0, raw.readAt ?? 0), tRepo = re.updatedAt ?? 0;
+    if (tDb > tRepo) { Object.assign(re, Object.fromEntries(diff.map((f) => [f, dbe[f]]))); r.toRepo++; r.log.push(`repo  < ${id}: ${diff.join(", ")}`); }
+    else if (tRepo > tDb || diff.every((f) => raw[f] === undefined)) {
+      r.writes.push({ op: "update", collection: "items", doc_id: id, data: Object.fromEntries(diff.map((f) => [f, re[f] ?? null])), ...pin(id) });
+      r.log.push(`db    < ${id}: ${diff.join(", ")}`);
+    } else { r.ties.push(id); r.log.push(`tie   ${id}: same time, differs in ${diff.join(", ")}; left for Ishan`); }
+  }
+  for (const e of lib.items) if (!db.has(e.id)) {
+    const { id, ...data } = norm(e);
+    r.writes.push({ op: "set", collection: "items", doc_id: id, data });
+    r.log.push(`db    + ${id} (repo only)`);
+  }
+  return r;
+}
