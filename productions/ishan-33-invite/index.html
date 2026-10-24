@@ -2,9 +2,9 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Shrikhand&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: two steps. Step one: a sealed envelope under stage lights; the tap that opens it also starts the music. Step two: one screen, no scrolling. Record (33 1/3 rpm) beside the name, a flip-board countdown, facts, RSVP, excuses. Stage beams and bokeh move with the beat. Single committed night look. */
+/* Layout: three beats. Envelope (the tap starts the music) -> a 4-second reel-style kinetic-type opener cut on the beat -> one-screen invite. Editing-style vocabulary: Devin Jatho / Iman Gadzhi kinetic cuts, reel caption pill, Vox highlighter, Johnny Harris map route, Sam Kolder grain and light leaks. Was: two steps. Step one: a sealed envelope under stage lights; the tap that opens it also starts the music. Step two: one screen, no scrolling. Record (33 1/3 rpm) beside the name, a flip-board countdown, facts, RSVP, excuses. Stage beams and bokeh move with the beat. Single committed night look. */
 :root{
   color-scheme: dark;
   --night:#140a1b;
@@ -24,6 +24,7 @@
   --ink-soft:#6d5464;
   --stamp:#d2204f;
   --line:rgba(252,239,220,.16);
+  --kinetic:"Anton","Impact","Arial Narrow",sans-serif;
   --display:"Shrikhand","Cooper Black","Georgia",serif;
   --ui:"Instrument Sans","Helvetica Neue",Arial,system-ui,sans-serif;
   --pulse:0;
@@ -62,14 +63,8 @@ button{font:inherit}
   position:relative;width:min(84vw,360px);aspect-ratio:1.5;perspective:1000px;
   animation:hover 3.2s ease-in-out infinite;
 }
-.env-back,.env-front,.flap,.letter{position:absolute;inset:0;border-radius:10px}
+.env-back,.env-front,.flap{position:absolute;inset:0;border-radius:10px}
 .env-back{background:linear-gradient(160deg,var(--env-lit),var(--env));box-shadow:0 30px 60px -20px rgba(0,0,0,.9), 0 0 calc(30px + var(--pulse) * 30px) rgba(255,79,139,.25)}
-.letter{
-  inset:6% 6% 10%;background:var(--paper);color:var(--ink);border-radius:6px;
-  display:grid;place-content:center;gap:2px;transition:transform .7s cubic-bezier(.3,1.2,.5,1) .55s;
-}
-.letter b{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,7vw,2.25rem);line-height:1;color:var(--pink)}
-.letter i{font-style:normal;font-weight:700;font-size:.8125rem;color:var(--ink-soft)}
 .env-front{
   background:linear-gradient(180deg,#4a1d57,#36143f);
   clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
@@ -90,15 +85,57 @@ button{font:inherit}
   transition:transform .35s cubic-bezier(.5,-.6,.5,1), opacity .3s ease;
   animation:ring 1.6s ease-out infinite;
 }
-.env-back{z-index:1}.letter{z-index:2}.env-front{z-index:3}
+.env-back{z-index:1}.env-front{z-index:3}
+.env-light{position:absolute;left:50%;top:40%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;z-index:6;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,#fffaf0 0%,var(--marigold-hi) 35%,rgba(255,79,139,.85) 70%,rgba(255,79,139,0) 100%)}
+.opening .env-light{animation:lightburst .75s cubic-bezier(.7,0,.3,1) .4s forwards}
+@keyframes lightburst{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:1;transform:scale(16)}}
 .opening .seal{transform:scale(0);opacity:0}
 .opening .flap{transform:rotateX(180deg);z-index:0}
-.opening .letter{transform:translateY(-52%)}
 .opening.env{animation:none}
 .tapnote{margin:0;display:grid;gap:6px;justify-items:center}
 .tapnote strong{font-size:1rem;font-weight:700;color:var(--cream)}
 .tapnote span{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--cream-dim)}
 .tapnote svg{width:14px;height:14px;fill:currentColor}
+
+/* ---------- Kinetic opener ---------- */
+.intro{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:var(--night);overflow:hidden;cursor:pointer;
+  padding:env(safe-area-inset-top,0px) max(16px, env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px, env(safe-area-inset-left,0px))}
+.intro.bg-pink{background:var(--pink)}
+.intro.bg-gold{background:var(--marigold)}
+.intro.bg-flash{background:#fffaf0}
+.cut{margin:0;font-family:var(--kinetic);font-weight:400;font-size:clamp(4.5rem,25vw,10rem);line-height:.88;text-transform:uppercase;letter-spacing:-.01em;color:var(--cream);text-align:center;text-wrap:balance}
+.bg-pink .cut,.bg-gold .cut{color:var(--night)}
+.cut.name{font-family:var(--display);text-transform:none;color:var(--marigold);text-shadow:0 6px 0 #7a2a3c;font-size:clamp(4rem,22vw,9rem)}
+.cut.go{animation:cutin .38s cubic-bezier(.2,.9,.2,1)}
+.intro.shake .cut{animation:cutin .38s cubic-bezier(.2,.9,.2,1), shake .3s linear}
+.cap{position:absolute;left:50%;bottom:calc(12vh + env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;
+  padding:10px 18px;border-radius:16px;background:rgba(20,10,27,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:#fff;font-weight:700;font-size:clamp(1.1rem,5.2vw,1.5rem);line-height:1.25;text-align:center;width:max-content;max-width:calc(100% - 32px)}
+.cap .w{opacity:.35;transition:opacity .12s}
+.cap .w.on{opacity:1}
+.skip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(14px, env(safe-area-inset-right,0px));appearance:none;border:1px solid rgba(252,239,220,.3);background:rgba(20,10,27,.4);color:var(--cream);border-radius:999px;padding:6px 14px;font-size:.8125rem;font-weight:600;cursor:pointer}
+.intro.out{animation:whipout .4s cubic-bezier(.7,0,.3,1) forwards}
+.screen.whipin{animation:whipin .55s cubic-bezier(.2,.9,.2,1)}
+@keyframes cutin{0%{transform:scale(1.4) rotate(-4deg);filter:blur(12px);opacity:0}30%{filter:blur(0);opacity:1}100%{transform:none}}
+@keyframes shake{0%,100%{translate:0 0}20%{translate:-8px 4px}40%{translate:7px -5px}60%{translate:-5px -3px}80%{translate:4px 5px}}
+@keyframes whipout{to{transform:translateX(-110%) skewX(12deg);filter:blur(14px)}}
+@keyframes whipin{from{transform:translateX(60%) skewX(-10deg);filter:blur(14px);opacity:0}}
+
+/* Film grain and light leaks */
+.grain{position:fixed;inset:-50%;z-index:30;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-7%)}60%{transform:translate(-3%,8%)}80%{transform:translate(7%,2%)}100%{transform:translate(0,0)}}
+.leak{position:fixed;z-index:2;pointer-events:none;width:90vmax;height:90vmax;left:-45vmax;top:-30vmax;border-radius:50%;mix-blend-mode:screen;
+  background:radial-gradient(closest-side, rgba(255,150,60,.35), rgba(255,79,139,.18) 45%, rgba(255,79,139,0) 70%);
+  opacity:calc(.5 + var(--pulse) * .5);animation:leak 16s ease-in-out infinite alternate}
+@keyframes leak{0%{transform:translate(0,0)}50%{transform:translate(70vw,30vh)}100%{transform:translate(20vw,80vh)}}
+
+.seeyou{position:fixed;inset:0;z-index:18;display:grid;place-items:center;pointer-events:none;
+  font-family:var(--kinetic);font-size:clamp(4rem,22vw,9rem);line-height:.9;text-transform:uppercase;text-align:center;color:var(--night);background:var(--marigold);padding:16px}
+.seeyou.go{animation:seeyou 1.1s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes seeyou{0%{opacity:0;transform:scale(1.3);filter:blur(10px)}15%{opacity:1;transform:none;filter:none}75%{opacity:1}100%{opacity:0;transform:scale(.96)}}
 
 /* ---------- Step two: invite ---------- */
 .screen{
@@ -127,8 +164,9 @@ button{font:inherit}
   position:absolute;inset:0;border-radius:50%;
   background:repeating-radial-gradient(circle at 50% 50%, #151116 0 1px, #0a080b 1px 2.3px);
   box-shadow:0 0 0 2px #000, 0 18px 40px -16px rgba(0,0,0,.9), inset 0 0 0 5px #070507;
-  animation:spin 1.8s linear infinite; /* 33 1/3 rpm */
 }
+.spinner{position:absolute;inset:0;border-radius:50%;will-change:transform}
+.deck{touch-action:none}
 .label{
   position:absolute;inset:30%;border-radius:50%;
   background:radial-gradient(circle, var(--marigold-hi) 0%, var(--marigold) 70%);
@@ -155,7 +193,8 @@ h1{margin:0;font-family:var(--display);font-weight:400;line-height:.95;display:g
 h1 .n1{font-size:clamp(2.5rem,min(14vw,8vh),4.25rem);color:var(--marigold);text-shadow:0 3px 0 #7a2a3c, 0 0 calc(var(--pulse) * 30px) rgba(255,79,139,.7)}
 h1 .n2{font-size:clamp(1.5rem,min(8.4vw,4.8vh),2.5rem);color:var(--cream);white-space:nowrap}
 h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backwards;animation-delay:calc(.3s + var(--i) * .06s)}
-.hint{margin:8px 0 0;font-size:.75rem;color:var(--cream-dim)}
+.hint{margin:8px 0 0;font-size:.75rem;font-weight:600;color:var(--cream-dim)}
+.screen.shake{animation:shake .32s linear}
 
 /* Flip-board countdown */
 .board{display:grid;justify-items:center;gap:8px}
@@ -179,9 +218,23 @@ h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backward
 /* Facts */
 .facts{display:grid;gap:clamp(5px,1vh,10px);padding-block:clamp(8px,1.6vh,16px);border-block:1px solid var(--line)}
 .when{margin:0;font-size:clamp(1.0625rem,2.6vh,1.25rem);font-weight:700;letter-spacing:-.01em}
-.rule{margin:2px 0 0;font-size:.9375rem;color:var(--marigold-hi);font-weight:600}
-.where{margin:0 auto;max-width:34ch;font-size:.875rem;color:var(--cream);text-decoration:underline;text-decoration-color:rgba(245,168,59,.5);text-underline-offset:4px;display:block}
-.where:hover{text-decoration-color:var(--marigold)}
+.rule{margin:4px 0 0;font-size:.9375rem;color:var(--cream);font-weight:600}
+.hl{color:var(--cream);padding:1px .3em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:linear-gradient(var(--marigold-hi),var(--marigold-hi)) no-repeat 0 55%/0% 88%;
+  animation:hl .7s cubic-bezier(.6,0,.2,1) 1s forwards}
+@keyframes hl{to{background-size:100% 88%;color:var(--ink)}}
+.where{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;text-decoration:none;color:var(--cream);
+  padding:7px 12px 7px 7px;border-radius:12px;background:rgba(20,10,27,.55);border:1px solid var(--line);transition:border-color .2s,transform .15s}
+.where:hover{border-color:rgba(245,168,59,.6)}
+.where:active{transform:scale(.98)}
+.map{display:block;width:clamp(84px,25vw,108px);height:auto;border-radius:7px;transform:rotate(-2deg);box-shadow:0 6px 14px -6px #000}
+.route{animation:march .9s linear infinite}
+.ping{transform-origin:92px 20px;animation:ping 1.6s ease-out infinite}
+@keyframes march{to{stroke-dashoffset:-18}}
+@keyframes ping{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.addr{display:grid;gap:1px;font-size:.8125rem;line-height:1.3;min-width:0;color:var(--cream-dim)}
+.addr b{font-size:.9375rem;color:var(--cream)}
+.addr em{font-style:normal;font-weight:700;font-size:.75rem;color:var(--marigold-hi);margin-top:2px}
 .menu{margin:0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
 .menu span{padding:3px 11px;border-radius:999px;border:1px solid var(--line);font-size:.75rem;font-weight:600;color:var(--cream-dim);background:rgba(20,10,27,.4)}
 
@@ -256,7 +309,13 @@ h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backward
 @keyframes deal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @keyframes bump{0%,100%{transform:none}40%{transform:scale(1.05)}}
 @property --ring{syntax:"<number>";inherits:false;initial-value:0}
-@media (max-height:720px){
+@media (max-height:700px){
+  .hint{display:none}
+  .screen{padding-block:10px 8px}
+  .slot{min-height:58px}
+  .facts{gap:6px}
+}
+@media (max-height:780px){
   .facts .menu{display:none}
   .chit .tag{display:none}
   .u{display:none}
@@ -268,14 +327,18 @@ h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backward
 <canvas id="fx" aria-hidden="true"></canvas>
 <audio id="song" loop preload="auto" playsinline></audio>
 
+<div class="leak" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="intro" id="intro" hidden aria-hidden="true"><p class="cut" id="cut"></p><p class="cap" id="cap"></p><button class="skip" id="skip" type="button">Skip</button></div>
+<div class="seeyou" id="seeyou" hidden aria-hidden="true">See you at 9</div>
 <section class="cover" id="cover">
   <p class="from">You&rsquo;re invited to <span>Ishan&rsquo;s 33rd</span></p>
   <button class="env" id="env" type="button" aria-label="Open the invitation">
     <span class="env-back"></span>
-    <span class="letter"><b>Ishan turns 33</b><i>Saturday 24 October, 9 pm</i></span>
     <span class="env-front"><em>For you</em></span>
     <span class="flap"></span>
     <span class="seal">33</span>
+    <span class="env-light"></span>
   </button>
   <p class="tapnote"><strong>Tap the seal to open</strong><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z M11 5.5a3.5 3.5 0 0 1 0 5l-.8-.8a2.4 2.4 0 0 0 0-3.4z M12.6 3.9a5.8 5.8 0 0 1 0 8.2l-.8-.8a4.6 4.6 0 0 0 0-6.6z"/></svg>Sound on</span></p>
 </section>
@@ -284,7 +347,7 @@ h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backward
   <div class="hero">
     <button class="deck enter" id="deck" type="button" aria-label="Pause music">
       <span class="glow"></span>
-      <span class="record"><span class="label"><span class="l-name">Ishan</span><span class="l-side">33&#8531; RPM</span></span></span>
+      <span class="spinner" id="spinner"><span class="record"><span class="label"><span class="l-name">Ishan</span><span class="l-side">33&#8531; RPM</span></span></span></span>
       <span class="sheen"></span>
       <svg class="arm" viewBox="0 0 100 220" aria-hidden="true">
         <circle cx="72" cy="20" r="17" fill="#2d2530"/>
@@ -295,7 +358,7 @@ h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backward
     </button>
     <div>
       <h1 id="title" aria-label="Ishan turns 33"><span class="n1">Ishan</span><span class="n2">turns 33</span></h1>
-      <p class="hint" id="hint" hidden>Tap anywhere for the music</p>
+      <p class="hint" id="hint">Drag the record to scratch</p>
     </div>
   </div>
 
@@ -313,9 +376,21 @@ h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backward
   <div class="facts">
     <div>
       <p class="when">Saturday 24 October, 9 pm</p>
-      <p class="rule">House rule: nobody leaves before 2 am</p>
+      <p class="rule">House rule: <span class="hl">nobody leaves before 2 am</span></p>
     </div>
-    <a class="where" href="https://maps.app.goo.gl/81ZuScmgqr8MfAZv8?g_st=ic" target="_blank" rel="noopener">Flat 4C1, 4th floor, The V Privilege Apartment, New Town &#8599;</a>
+    <a class="where" href="https://maps.app.goo.gl/81ZuScmgqr8MfAZv8?g_st=ic" target="_blank" rel="noopener">
+      <svg class="map" viewBox="0 0 120 64" aria-hidden="true">
+        <rect width="120" height="64" fill="#f1e2c8"/>
+        <path d="M-5 18 L125 10 M-5 44 L125 38 M22 -5 L30 70 M60 -5 L66 70 M96 -5 L100 70 M-5 70 L50 -5" stroke="#dcc7a6" stroke-width="5" fill="none"/>
+        <path d="M-5 18 L125 10 M-5 44 L125 38 M22 -5 L30 70 M60 -5 L66 70 M96 -5 L100 70" stroke="#fffaf0" stroke-width="1.2" fill="none"/>
+        <path class="route" d="M8 58 C 26 52, 30 34, 50 32 S 84 30, 92 20" stroke="#d2204f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="5 4"/>
+        <circle cx="8" cy="58" r="3" fill="#24121f"/>
+        <circle class="ping" cx="92" cy="20" r="6" fill="none" stroke="#d2204f" stroke-width="2"/>
+        <path d="M92 6 c-5 0-8 4-8 8 0 6 8 13 8 13 s8-7 8-13 c0-4-3-8-8-8z" fill="#d2204f"/>
+        <circle cx="92" cy="14" r="3" fill="#fffaf0"/>
+      </svg>
+      <span class="addr"><b>Flat 4C1, 4th floor</b><span>The V Privilege Apartment, New Town</span><em>Open in Maps &#8599;</em></span>
+    </a>
     <p class="menu"><span>Cocktails</span><span>DJ</span><span>Food</span></p>
   </div>
 
@@ -517,14 +592,13 @@ h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backward
   function setOn(on){
     $("screen").classList.toggle("on", on);
     $("deck").setAttribute("aria-label", on ? "Pause music" : "Play music");
-    if (on) $("hint").hidden = true;
   }
   song.addEventListener("playing", function(){ if (ready) setOn(true); });
   song.addEventListener("pause", function(){ setOn(false); });
   function tryPlay(){
     if (!wanted) return;
     var p = song.play();
-    if (p && p.catch) p.catch(function(){ if (ready && opened) $("hint").hidden = false; });
+    if (p && p.catch) p.catch(function(){ if (ready && opened){ $("hint").hidden = false; $("hint").textContent = "Tap anywhere for the music"; } });
   }
   function gesture(){
     if (unlocked) return;
@@ -539,25 +613,95 @@ h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backward
     if (unlocked) tryPlay();
   }).catch(function(){ $("deck").setAttribute("aria-label", "Music unavailable"); });
 
-  $("deck").addEventListener("click", function(){
+  function toggle(){
     if (!ready || !unlocked || Date.now() - unlockAt < 500) return;
     if (song.paused){ wanted = true; tryPlay(); } else { wanted = false; song.pause(); }
+  }
+  $("deck").addEventListener("click", function(e){ if (e.detail === 0) toggle(); });
+  try { song.preservesPitch = false; song.mozPreservesPitch = false; song.webkitPreservesPitch = false; } catch(e){}
+
+  /* ---------- Record: spins at 33 1/3 rpm, drag to scratch ---------- */
+  var spinner = $("spinner"), angle = 0, vel = 0, dragging = false, lastA = 0, lastT = 0, moved = 0, hinted = false;
+  function ang(e){ var r = $("deck").getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height/2, e.clientX - r.left - r.width/2) * 180 / Math.PI; }
+  $("deck").addEventListener("pointerdown", function(e){
+    dragging = true; moved = 0; lastA = ang(e); lastT = performance.now();
+    try { $("deck").setPointerCapture(e.pointerId); } catch(err){}
   });
+  $("deck").addEventListener("pointermove", function(e){
+    if (!dragging) return;
+    var a = ang(e), d = a - lastA, now = performance.now(), dt = Math.max(8, now - lastT) / 1000;
+    if (d > 180) d -= 360; if (d < -180) d += 360;
+    angle += d; moved += Math.abs(d); vel = d / dt; lastA = a; lastT = now;
+    if (!song.paused && moved > 6) song.playbackRate = Math.max(.3, Math.min(2.5, Math.abs(vel) / 200));
+    if (moved > 30 && !hinted){ hinted = true; $("hint").textContent = "That\u2019s it. Now come do it at 1 am"; }
+  });
+  function release(){
+    if (!dragging) return;
+    dragging = false; song.playbackRate = 1;
+    if (moved < 6) toggle();
+  }
+  $("deck").addEventListener("pointerup", release);
+  $("deck").addEventListener("pointercancel", release);
+  function tapeStop(){
+    vel = -420;
+    if (song.paused) return;
+    var t0 = performance.now();
+    (function f(){
+      var k = (performance.now() - t0) / 650;
+      song.playbackRate = k < .5 ? 1 - 1.4 * k : k < 1 ? .3 + 1.4 * (k - .5) : 1;
+      if (k < 1) requestAnimationFrame(f);
+    })();
+  }
   document.addEventListener("visibilitychange", function(){ if (document.hidden && !song.paused){ song.pause(); } else if (!document.hidden && wanted && ready && unlocked) tryPlay(); });
 
   /* ---------- Opening the envelope ---------- */
+  // Beat-cut opener: [text, background, beats, kind]
+  var CUTS = [
+    ["Saturday","night",1,"shake"],["24 Oct","pink",1],["9 pm","gold",1],["New Town","night",1],
+    ["Cocktails","pink",.5],["DJ","gold",.5],["Food","night",1],
+    ["Ishan","night",1,"name"],["turns 33","pink",1.5,"shake"]
+  ];
+  var CAP = ["you\u2019re","invited","to","Ishan\u2019s","33rd","and","you\u2019re","coming"];
+  var introTimer = null, introDone = false;
+  function reveal(){
+    $("screen").hidden = false;
+    if (!reduce) $("screen").classList.add("whipin");
+    $("cover").hidden = true;
+    var r = $("deck").getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, 110);
+    burst(innerWidth * .12, innerHeight * .95, 45); burst(innerWidth * .88, innerHeight * .95, 45);
+  }
+  function endIntro(){
+    if (introDone) return;
+    introDone = true; clearTimeout(introTimer);
+    var it = $("intro"); it.classList.add("out");
+    reveal();
+    setTimeout(function(){ it.hidden = true; }, 420);
+  }
+  function runIntro(){
+    var it = $("intro"), cut = $("cut"), cap = $("cap"), i = 0;
+    cap.innerHTML = CAP.map(function(w){ return '<span class="w">' + w + '</span>'; }).join(" ");
+    var words = cap.querySelectorAll(".w");
+    it.hidden = false; $("cover").hidden = true;
+    function next(){
+      if (i >= CUTS.length){ endIntro(); return; }
+      var c = CUTS[i];
+      it.className = "intro bg-" + c[1] + (c[3] === "shake" ? " shake" : "");
+      cut.className = "cut" + (c[3] === "name" ? " name" : "");
+      cut.textContent = c[0];
+      void cut.offsetWidth; cut.classList.add("go");
+      for (var k=0;k<words.length;k++) words[k].classList.toggle("on", k <= i);
+      i++;
+      introTimer = setTimeout(next, c[2] * BEAT * 1000);
+    }
+    next();
+  }
+  $("intro").addEventListener("click", endIntro);
   function openInvite(){
     if (opened) return;
     opened = true;
-    var wait = reduce ? 0 : 1250;
     $("env").classList.add("opening");
-    setTimeout(function(){
-      $("screen").hidden = false;
-      $("cover").classList.add("gone");
-      var r = $("deck").getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, 120);
-      burst(innerWidth * .15, innerHeight * .9, 50); burst(innerWidth * .85, innerHeight * .9, 50);
-    }, wait);
-    setTimeout(function(){ $("cover").hidden = true; }, wait + 900);
+    if (reduce){ reveal(); return; }
+    setTimeout(runIntro, 1050);
   }
   $("env").addEventListener("click", openInvite);
 
@@ -614,7 +758,15 @@ h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backward
     if (st.e === 1 && st.p > .5){ lx.fillStyle = "rgba(255,200,230," + ((st.p - .5) * .1) + ")"; lx.fillRect(0, 0, LW, LH); }
     root.style.setProperty("--pulse", st.p.toFixed(3));
   }
+  var lastFrame = 0;
   (function frame(time){
+    var dt = Math.min(.05, ((time || 0) - lastFrame) / 1000); lastFrame = time || 0;
+    if (!dragging){
+      var target = ready && !song.paused ? 200 : 0;
+      vel += (target - vel) * Math.min(1, dt * 2.5);
+      angle += vel * dt;
+    }
+    spinner.style.transform = "rotate(" + angle.toFixed(2) + "deg)";
     drawLights(reduce ? 0 : time || 0);
     if (!reduce) requestAnimationFrame(frame);
   })(0);
@@ -647,34 +799,24 @@ h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backward
   /* ---------- RSVP and excuses ---------- */
   var PHONE = "917003268862";
   var E = [
-    ["I have work.","On a Saturday night? Ambitious."],
-    ["I’m tired.","I’m 33. Imagine how I feel."],
-    ["I have another plan.","You had another plan."],
-    ["New Town is too far.","It’s New Town, not Nepal. Book the cab."],
-    ["Early start Sunday.","Nobody has ever woken up early on a Sunday. Name one."],
-    ["Can I leave at midnight?","No. Nobody leaves before 2 am. House rule."],
-    ["I won’t know anyone.","You know me. By 1 am you’ll know too much."],
-    ["I have a deadline.","So does this party. It’s 2 am."],
-    ["I’m an introvert.","Stand near the food. It does the talking."],
-    ["Next one, promise.","The next one says 34. Worse for both of us."],
-    ["Traffic.","Traffic lasts an hour. The party lasts five."],
-    ["Not drinking these days.","Then you’ll remember everything. Powerful position."],
-    ["I’ll get bored.","DJ, cocktails, food and me. Pick one."],
-    ["I have to study.","Study the cocktail menu. There’s a test at 1 am."],
-    ["There in spirit.","The spirits will be there in person. Bar opens at 9."],
-    ["Let me check and revert.","I’ve checked. You’re free."],
-    ["I’m allergic to fun.","Treatment available at Flat 4C1."],
-    ["Saturday is rest day.","That’s what Sunday is for."],
-    ["I don’t dance.","Nobody dances at 9. Everybody dances at 1."],
-    ["Still recovering.","Then you’re already in training."],
-    ["Just for an hour?","Rejected. Minimum stay is five hours."],
+    ["I have work.","On a Saturday night? It can wait till Monday."],
+    ["I\u2019m tired.","Nap now. Party\u2019s at 9."],
+    ["I have another plan.","Come after. We\u2019re on till 2 am."],
+    ["New Town is too far.","Book the cab now. Worth the ride, promise."],
+    ["Early start on Sunday.","Sleep in on Monday instead. Just this once."],
+    ["Can I leave at midnight?","House rule says 2 am. Let\u2019s talk at 1:59."],
+    ["I won\u2019t know anyone.","You know me. By 11 you\u2019ll know everyone."],
+    ["I have a deadline.","Submit it by 8. Party\u2019s at 9."],
+    ["Not drinking these days.","Then you\u2019ll remember the whole night. There\u2019s food and a DJ."],
+    ["I don\u2019t dance.","Nobody dances at 9. Everybody dances at 1."],
+    ["Traffic.","Leave a little early. Traffic lasts an hour, the party lasts five."],
     ["I have a wedding.","Weddings end. Come straight here, already dressed."],
-    ["I’ll RSVP later.","Later is how people don’t come. Now, please."],
-    ["Too old for parties.","I’m the one turning 33. Sit down."],
-    ["Have to feed my pet.","Feed it at 8. Party’s at 9. Solved."],
-    ["Family needs me.","They’ll still need you at 2:30 am."],
-    ["Feeling a bit off.","Prescription: cocktails and a DJ. I’m not a doctor."],
-    ["9 pm is too late.","That’s when your night starts anyway. Now with dinner."]
+    ["Family function.","Show your face there, then come here. We\u2019re on till 2."],
+    ["I\u2019m not feeling great.","Rest up. If you feel better by 9, come."],
+    ["Have to feed my pet.","Feed them at 8. Party\u2019s at 9."],
+    ["I have to study.","Study till 8. Reward yourself at 9."],
+    ["I\u2019ll let you know.","Let me know now. It\u2019s tonight."],
+    ["No one to come with.","Come alone. You\u2019ll leave with friends."]
   ];
   var STAMPS = ["Rejected","Denied","Overruled","Dismissed","Not today","Nice try"];
   var YES = [[10,"I surrender. I’m coming"],[6,"Okay, okay. I’m coming"],[3,"Fine. I’m coming"],[0,"Obviously coming"]];
@@ -721,6 +863,8 @@ h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backward
     chit.hidden = false;
     chit.classList.remove("in"); st.classList.remove("slam"); void chit.offsetWidth;
     chit.classList.add("in"); st.classList.add("slam");
+    if (!reduce){ var sc = $("screen"); sc.classList.remove("shake"); void sc.offsetWidth; sc.classList.add("shake"); }
+    tapeStop();
     render(true);
   }
   function makeOpt(x){
@@ -745,6 +889,7 @@ h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backward
   $("yes").addEventListener("click", function(){
     $("yes").href = wa(yesText());
     var r = $("yes").getBoundingClientRect(); burst(r.left + r.width/2, r.top, 140);
+    if (!reduce){ var sy = $("seeyou"); sy.hidden = false; sy.classList.remove("go"); void sy.offsetWidth; sy.classList.add("go"); setTimeout(function(){ sy.hidden = true; }, 1150); }
     setTimeout(function(){ $("idle").hidden = true; $("chit").hidden = true; $("note").hidden = false; }, 400);
   });
 
