@@ -13,8 +13,8 @@
    "mcpTools": 32
   },
   "filmcraft": {
-   "version": "0.8.0",
-   "sha256": "b166877905ae8a1b5505066d6dde60d7ce05831cfb309bacd5d7970f4bb017e1",
+   "version": "0.12.0",
+   "sha256": "ddff0a2ec0d89e5e9e65644ed724b5b79959600b1602fd4ea6653b5a54bf88fd",
    "mcpTools": 17
   },
   "lightcraft": {

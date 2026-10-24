@@ -210,6 +210,7 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
 
 | Date | Change |
 |---|---|
+| 2026-10-24 | Nightly self-improvement run (`improve/2026-10-24`, includes and supersedes `improve/2026-10-23`): pins moved after a read-only diff and scan of the pinned folders (no install hooks, no shell pipes, no secrets, no new runtime fetches): impeccable 9368675 (4.7.1: version line and engine VERSION only), diagram-design 0b9b10c (Mermaid import digest now lists the else, and and option regions of alt, par and critical fragments). Scrollmark moved upstream outside the pinned folder only. Held: hyperframes b97de59 (media-use still fetches sound effects from Openverse by default; the skills were restructured into seven knowledge skills), genjutsu v4, marketingskills. Craft: filmcraft 0.8.0 to 0.12.0 (release notes for 0.9.0 to 0.12.0 read on newreleases.io: media paths followed only on this computer or the project share, decoders hardened against hostile input with fuzz tests, the Properties panel edits a caption's text and in and out times, TTML and TTS fixes, HTTPS-only curl downloads, FreeBSD aarch64 dropped; no telemetry or new runtime fetches listed; sha256 recorded, installed, MCP answers with 17 tools). The other six apps were not read this run. |
 | 2026-10-23 | Nightly self-improvement run (`improve/2026-10-23`, includes and supersedes `improve/2026-10-22`): impeccable moved to 2bb6563 after a read-only diff and scan of the pinned folder (reference wording; live-browser removes its helper token from the page global first and survives denied localStorage; Tune values kept across a reload; the launcher probe now fails closed; no install hooks, no shell pipes, no secrets, no new runtime fetches). ui-ux-pro-max and scrollmark moved upstream outside the pinned folders only. Held: hyperframes 1552f52 (media-use still fetches sound effects from Openverse by default; `--local-only` skips it), genjutsu v4, marketingskills. Craft: effectcraft 0.15.0 to 0.16.0 (release notes read on newreleases.io: temp-file names from `crypto.randomUUID`, JS reliability fixes, FreeBSD aarch64 dropped; no new features or network fetches listed; sha256 recorded, installed, MCP answers with 27 tools). The other seven apps have newer tags (photocraft 0.15.1, vectorcraft 0.16.0, filmcraft 0.12.0, lightcraft 0.13.0, pdfcraft 0.13.0, designcraft 0.12.0, figcraft 0.10.0); their notes were not read this run. |
 | 2026-10-22 | Nightly self-improvement run (`improve/2026-10-22`, includes and supersedes `improve/2026-10-21`): pins moved after a read-only diff and scan of the pinned folders (markdown only; no install hooks, no shell pipes, no secrets, no new runtime fetches): remotion 6c67adc (4.0.538: keep `useCurrentFrame()` in the smallest component that needs it; `longShadows()` effect), impeccable 4901415 (hooks reference: the Cursor hook moves to post-edit and never blocks; comp-round note). ui-ux-pro-max moved upstream outside the pinned folder only. Held: hyperframes 4a78858 (media-use still fetches sound effects from Openverse by default; `--local-only` skips it), genjutsu v4, marketingskills. Craft: effectcraft 0.11.1 to 0.15.0 (release notes read on newreleases.io: fixes, import size limits, script-socket deadlines, curl downloads forced to HTTPS, FreeBSD aarch64 dropped; sha256 recorded, installed, MCP answers with 27 tools). The other seven apps were not read this run. |
 | 2026-10-21 | Nightly self-improvement run (`improve/2026-10-21`, includes and supersedes `improve/2026-10-20`): pins moved after a read-only diff and scan of the pinned folders (markdown only; no install hooks, no shell pipes, no secrets, no new runtime fetches): superpowers 2ce8aa1 (v7.0.1: brainstorming retune; subagent-driven-development and writing-skills split into short SKILL.md files plus references so they survive compaction), impeccable 89097b9 (harden reference: Arabic-script ZWNJ, letter variants, locale digits and calendars). ui-ux-pro-max and diagram-design moved upstream outside the pinned folders only. Held: hyperframes 4371981 (media-use still fetches sound effects from api.openverse.org at runtime), genjutsu v4, marketingskills. |
@@ -464,14 +465,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "2bb6563e570ffc266d1fccec24a778745c143e52",
+      "commit": "936867543ac2576920d663cc9803597f6044f3ac",
       "kit": "design-kit",
       "license": "Apache-2.0",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-10-20: read-only diff of pinned skill folders 2f46b7a..dad8dbb, scan clean; IV-AI self-improvement run 2026-10-21: read-only diff of pinned skill folders dad8dbb..89097b9 (harden.md Arabic-script notes only), scan clean; IV-AI self-improvement run 2026-10-22: read-only diff of pinned skill folders 89097b9..4901415 (hooks.md: Cursor hook moves to postToolUse and never blocks; new-work.md comp note), scan clean; IV-AI self-improvement run 2026-10-23: read-only diff of pinned skill folders 4901415..2bb6563 (reference wording, tonal ramp note; live-browser takes its helper token off the page global at once and survives denied localStorage, Tune values kept across reload, launcher probe fails closed), scan clean",
+        "by": "IV-AI self-improvement run 2026-10-20: read-only diff of pinned skill folders 2f46b7a..dad8dbb, scan clean; IV-AI self-improvement run 2026-10-21: read-only diff of pinned skill folders dad8dbb..89097b9 (harden.md Arabic-script notes only), scan clean; IV-AI self-improvement run 2026-10-22: read-only diff of pinned skill folders 89097b9..4901415 (hooks.md: Cursor hook moves to postToolUse and never blocks; new-work.md comp note), scan clean; IV-AI self-improvement run 2026-10-23: read-only diff of pinned skill folders 4901415..2bb6563 (reference wording, tonal ramp note; live-browser takes its helper token off the page global at once and survives denied localStorage, Tune values kept across reload, launcher probe fails closed), scan clean; IV-AI self-improvement run 2026-10-24: read-only diff of pinned skill folders 2bb6563..9368675 (4.7.1 version line and engine VERSION 0.1.17 only), scan clean",
         "stars": 79400,
-        "lastCommit": "2026-10-23"
+        "lastCommit": "2026-10-24"
       },
       "skills": [
         {
@@ -580,14 +581,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "diagram-design",
       "repo": "cathrynlavery/diagram-design",
-      "commit": "7a12007b5a4246894f342a2e52e78facbc62eca3",
+      "commit": "0b9b10cab3dbf695642fa1a6c4b4f60df9083689",
       "kit": "design-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI, 2026-10-18 (from Ishan's \"10 GitHub repos for Claude\" screenshot); moved by the IV-AI self-improvement run 2026-10-20: read-only diff of pinned skill folders 550fd66..f2f4d49, scan clean; IV-AI self-improvement run 2026-10-21: no change in the pinned skill folder f2f4d49..7a12007, pin moved to upstream HEAD",
+        "by": "IV-AI, 2026-10-18 (from Ishan's \"10 GitHub repos for Claude\" screenshot); moved by the IV-AI self-improvement run 2026-10-20: read-only diff of pinned skill folders 550fd66..f2f4d49, scan clean; IV-AI self-improvement run 2026-10-21: no change in the pinned skill folder f2f4d49..7a12007, pin moved to upstream HEAD; IV-AI self-improvement run 2026-10-24: read-only diff of pinned skill folders 7a12007..0b9b10c (mermaid_extract.py digest lists else/and/option regions of alt, par and critical fragments; local string formatting only), scan clean",
         "stars": null,
-        "lastCommit": "2026-10-21",
+        "lastCommit": "2026-10-24",
         "note": "Skill folder only. Static scan clean: no network calls in its scripts (export, extract and self-check run locally), no keys, only Google Fonts links in templates. Its repo-level CI and plugin-build scripts are not copied."
       },
       "skills": [
