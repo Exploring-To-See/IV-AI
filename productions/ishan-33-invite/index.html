@@ -1,0 +1,547 @@
+<title>Ishan / 33</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one column, a turntable as the hero. Record spins at 33 1/3 rpm (he turns 33); tap play and the needle drops on a synthesized house remix of Happy Birthday. Below: name, live countdown, facts, RSVP, excuses that get denied like bad DJ requests. Single committed night look. */
+:root{
+  color-scheme: dark;
+  --night:#170b1e;
+  --night-2:#2c1236;
+  --cream:#fcefdc;
+  --cream-dim:#c8b3c4;
+  --marigold:#f5a83b;
+  --marigold-hi:#ffcd6e;
+  --pink:#ff4f8b;
+  --vinyl:#0d0a0f;
+  --paper:#fcefdc;
+  --ink:#24121f;
+  --ink-soft:#6d5464;
+  --stamp:#d2204f;
+  --line:rgba(252,239,220,.16);
+  --display:"Shrikhand","Cooper Black","Georgia",serif;
+  --ui:"Instrument Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+  --pulse:0;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+body{
+  margin:0;min-height:100vh;
+  background:var(--night);
+  background-image:radial-gradient(120% 60% at 50% 0%, var(--night-2) 0%, rgba(44,18,54,0) 70%);
+  color:var(--cream);font-family:var(--ui);font-size:16px;line-height:1.45;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0;
+  overflow-x:hidden;overflow-x:clip;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--marigold-hi);outline-offset:3px}
+button{font:inherit}
+
+.screen{
+  width:100%;max-width:440px;margin:0 auto;
+  display:flex;flex-direction:column;gap:28px;
+  padding-block:28px 40px;
+  text-align:center;
+}
+
+/* Turntable */
+.deck{position:relative;width:min(76vw,320px);aspect-ratio:1;max-width:100%;margin:8px auto 0}
+.glow{
+  position:absolute;inset:-22%;border-radius:50%;pointer-events:none;
+  background:
+    radial-gradient(closest-side at 30% 35%, rgba(255,79,139,.55), rgba(255,79,139,0)),
+    radial-gradient(closest-side at 72% 68%, rgba(245,168,59,.5), rgba(245,168,59,0));
+  filter:blur(18px);
+  opacity:calc(.45 + var(--pulse) * .55);
+  transform:scale(calc(1 + var(--pulse) * .06));
+  animation:drift 14s linear infinite;
+}
+.record{
+  position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(circle, transparent 0 34%, rgba(0,0,0,0) 34%),
+    repeating-radial-gradient(circle at 50% 50%, #151116 0 1.1px, #0a080b 1.1px 2.6px);
+  box-shadow:0 0 0 2px #000, 0 24px 50px -18px rgba(0,0,0,.9), inset 0 0 0 6px #070507;
+  animation:spin 1.8s linear infinite; /* 33 1/3 rpm */
+}
+.label{
+  position:absolute;inset:31%;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, var(--marigold-hi) 0%, var(--marigold) 70%);
+  color:var(--ink);display:grid;place-content:center;gap:2px;
+  box-shadow:inset 0 0 0 3px rgba(36,18,31,.18);
+}
+.label::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--night);box-shadow:0 0 0 2px rgba(36,18,31,.35)}
+.l-name{font-family:var(--display);font-size:clamp(1rem,5.4vw,1.375rem);line-height:1;transform:translateY(-10px)}
+.l-side{font-size:.625rem;font-weight:700;letter-spacing:.12em;transform:translateY(10px)}
+.sheen{
+  position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 210deg, rgba(255,255,255,0) 0deg, rgba(255,255,255,.09) 22deg, rgba(255,255,255,0) 48deg, rgba(255,255,255,0) 180deg, rgba(255,255,255,.07) 205deg, rgba(255,255,255,0) 232deg);
+  -webkit-mask:radial-gradient(circle, transparent 0 31%, #000 31.5%);
+          mask:radial-gradient(circle, transparent 0 31%, #000 31.5%);
+}
+.arm{
+  position:absolute;right:-13%;top:-8%;width:34%;height:76%;overflow:visible;pointer-events:none;
+  transform-origin:72% 9%;transform:rotate(-24deg);
+  transition:transform 1.1s cubic-bezier(.5,0,.2,1);
+  filter:drop-shadow(0 6px 6px rgba(0,0,0,.55));
+}
+.on .arm{transform:rotate(6deg)}
+
+.play{
+  appearance:none;cursor:pointer;margin:-6px auto 0;
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px 8px 10px;
+  border-radius:999px;border:1px solid var(--line);background:rgba(252,239,220,.06);color:var(--cream);
+  font-weight:600;font-size:.9375rem;
+  transition:background .2s,border-color .2s;
+}
+.play:hover{background:rgba(252,239,220,.12);border-color:rgba(252,239,220,.32)}
+.play .ic{width:28px;height:28px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:var(--night)}
+.play .ic svg{width:12px;height:12px;fill:currentColor}
+.play .pause{display:none}
+.on .play .pause{display:block}
+.on .play .tri{display:none}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.eq i{width:3px;background:var(--marigold);border-radius:1px;height:30%;transition:height .08s}
+.track{margin:-16px 0 0;font-size:.8125rem;color:var(--cream-dim)}
+
+/* Name */
+h1{margin:0;font-family:var(--display);font-weight:400;line-height:.92;text-wrap:balance;display:grid;gap:4px}
+h1 .n1{font-size:clamp(3.5rem,19vw,5.5rem);color:var(--marigold);text-shadow:0 4px 0 #7a2a3c, 0 0 calc(var(--pulse) * 28px) rgba(255,79,139,.6)}
+h1 .n2{font-size:clamp(2.25rem,12vw,3.5rem);color:var(--cream)}
+h1 .ch{display:inline-block;animation:pop .7s cubic-bezier(.3,1.7,.5,1) backwards;animation-delay:calc(.35s + var(--i) * .06s)}
+
+.count{
+  margin:-8px auto 0;display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;background:rgba(255,79,139,.14);color:var(--cream);
+  font-weight:600;font-size:.9375rem;font-variant-numeric:tabular-nums;
+}
+.count::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 0 rgba(255,79,139,.6);animation:live 2s ease-out infinite}
+
+/* Facts */
+.facts{display:grid;gap:14px;padding:20px 4px;border-block:1px solid var(--line)}
+.when{margin:0;font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.rule{margin:2px 0 0;font-size:.9375rem;color:var(--marigold-hi);font-weight:600}
+.where{margin:0 auto;max-width:32ch;font-size:.9375rem;color:var(--cream);text-decoration:underline;text-decoration-color:rgba(245,168,59,.5);text-underline-offset:4px;display:block}
+.where:hover{text-decoration-color:var(--marigold)}
+.menu{margin:0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.menu span{padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:.8125rem;font-weight:600;color:var(--cream-dim)}
+
+/* RSVP */
+.bottom{display:grid;gap:12px}
+.slot{min-height:92px;display:grid;align-items:center}
+.idle{margin:0;font-size:.9375rem;color:var(--cream-dim);text-wrap:balance}
+.chit{
+  background:var(--paper);color:var(--ink);text-align:left;border-radius:3px;
+  padding:12px 14px 13px;transform:rotate(-1deg);
+  box-shadow:0 14px 28px -14px rgba(0,0,0,.8);
+  display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:start;
+}
+.chit .tag{grid-column:1 / -1;margin:0;font-size:.6875rem;font-weight:700;letter-spacing:.08em;color:var(--ink-soft)}
+.chit .said{margin:0;font-size:.875rem;color:var(--ink-soft);min-width:0;overflow-wrap:anywhere;text-decoration:line-through;text-decoration-color:var(--stamp)}
+.chit .verdict{grid-column:1 / -1;margin:0;font-size:1rem;font-weight:600;line-height:1.35;text-wrap:pretty}
+.stamp{
+  font-family:var(--display);font-size:.9375rem;line-height:1;
+  color:var(--stamp);border:2px solid var(--stamp);border-radius:4px;padding:4px 7px 3px;transform:rotate(-8deg);
+  white-space:nowrap;
+}
+.stamp.slam{animation:slam .42s cubic-bezier(.3,1.6,.5,1)}
+.chit.in{animation:in .3s ease}
+.note{margin:0;font-size:.9375rem;color:var(--cream)}
+.note .num{font-weight:700;user-select:all;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.yes{
+  display:grid;place-content:center;min-height:58px;padding:10px 14px;border-radius:999px;text-decoration:none;
+  background:var(--marigold);color:var(--ink);
+  box-shadow:0 5px 0 #a3561f, 0 16px 30px -12px rgba(245,168,59,.7);
+  font-weight:700;font-size:1.0625rem;line-height:1.2;
+  transition:background .2s, transform .12s, box-shadow .12s;
+}
+.yes:hover{background:var(--marigold-hi)}
+.yes:active{transform:translateY(4px);box-shadow:0 1px 0 #a3561f, 0 8px 20px -12px rgba(245,168,59,.7)}
+.yes.bump{animation:bump .45s ease}
+
+.or{margin:6px 0 0;font-size:.875rem;font-weight:600;color:var(--cream-dim)}
+.or b{color:var(--pink);font-weight:700;font-variant-numeric:tabular-nums}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{
+  appearance:none;cursor:pointer;min-height:50px;padding:8px 10px;border-radius:14px;
+  background:rgba(252,239,220,.05);color:var(--cream);border:1px solid var(--line);
+  font-size:.875rem;font-weight:500;line-height:1.25;
+  transition:background .2s, border-color .2s, opacity .25s, transform .12s;
+  min-width:0;overflow-wrap:anywhere;
+}
+.opt:hover{border-color:rgba(255,79,139,.6);background:rgba(255,79,139,.1)}
+.opt:active{transform:scale(.97)}
+.opt.struck{text-decoration:line-through;text-decoration-color:var(--stamp);text-decoration-thickness:2px;opacity:.4}
+.opt.dealt{animation:deal .3s ease}
+
+.minor{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-size:.8125rem;font-weight:600;color:var(--cream-dim)}
+.minor a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.minor a:hover{color:var(--cream)}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+.enter{animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{to{rotate:360deg}}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.92)}}
+@keyframes pop{from{opacity:0;transform:translateY(.4em) scale(.6) rotate(-8deg)}}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(255,79,139,.6)}100%{box-shadow:0 0 0 10px rgba(255,79,139,0)}}
+@keyframes slam{0%{transform:rotate(-18deg) scale(1.9);opacity:0}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+@keyframes in{from{opacity:0;transform:translateY(8px) rotate(-1deg)}to{opacity:1;transform:rotate(-1deg)}}
+@keyframes deal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes bump{0%,100%{transform:none}40%{transform:scale(1.05)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<main class="screen" id="screen">
+  <div class="deck enter" id="deck" aria-hidden="true">
+    <div class="glow"></div>
+    <div class="record"><div class="label"><span class="l-name">Ishan</span><span class="l-side">SIDE A &middot; 33&#8531; RPM</span></div></div>
+    <div class="sheen"></div>
+    <svg class="arm" viewBox="0 0 100 220">
+      <circle cx="72" cy="20" r="17" fill="#2d2530"/>
+      <circle cx="72" cy="20" r="9" fill="#c9bfc8"/>
+      <path d="M72 20 L70 150 Q69 170 52 186" fill="none" stroke="#d8cfd6" stroke-width="6" stroke-linecap="round"/>
+      <rect x="34" y="180" width="26" height="16" rx="3" fill="#f5a83b" transform="rotate(-38 47 188)"/>
+    </svg>
+  </div>
+
+  <button class="play" id="play" type="button" aria-pressed="false">
+    <span class="ic"><svg class="tri" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg><svg class="pause" viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></span>
+    <span id="playText">Play the party track</span>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <p class="track">Happy Birthday, as a house track at 118 bpm</p>
+
+  <h1 id="title" aria-label="Ishan turns 33"><span class="n1">Ishan</span><span class="n2">turns 33</span></h1>
+  <p class="count" id="countdown" aria-live="polite">Tonight at 9 pm</p>
+
+  <div class="facts">
+    <div>
+      <p class="when">Saturday 24 October, 9 pm</p>
+      <p class="rule">House rule: nobody leaves before 2 am</p>
+    </div>
+    <a class="where" href="https://maps.app.goo.gl/Xo3Cdt7RdUZ1oM4z8" target="_blank" rel="noopener">Flat 4C1, 4th floor, The V Privilege Apartment, New Town &#8599;</a>
+    <p class="menu"><span>Cocktails</span><span>DJ</span><span>Food</span></p>
+  </div>
+
+  <div class="bottom">
+    <div class="slot" id="slot" aria-live="polite">
+      <p class="idle" id="idle">Your presence is requested. Your punctuality is fictional.</p>
+      <div class="chit" id="chit" hidden>
+        <p class="tag">Request to the DJ</p>
+        <p class="said" id="said"></p>
+        <span class="stamp" id="stamp">Rejected</span>
+        <p class="verdict" id="verdict"></p>
+      </div>
+      <p class="note" id="note" hidden>WhatsApp should open with your RSVP. If not, message <span class="num">+91 70032 68862</span></p>
+    </div>
+    <a class="yes" id="yes" href="https://wa.me/917003268862" target="_blank" rel="noopener">Obviously coming</a>
+    <p class="or">Or pick your excuse <b id="count" hidden></b></p>
+    <div class="options" id="options"></div>
+    <div class="minor">
+      <a id="cal" href="#" target="_blank" rel="noopener">Add to calendar</a>
+      <a id="regrets" href="#" target="_blank" rel="noopener" hidden>Genuinely can&rsquo;t come?</a>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var reduce = false;
+  try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
+
+  /* ---------- Title letters ---------- */
+  (function(){
+    var i = 0;
+    [].forEach.call($("title").children, function(line){
+      var t = line.textContent; line.textContent = "";
+      line.setAttribute("aria-hidden","true");
+      for (var k=0;k<t.length;k++){
+        var s = document.createElement("span");
+        s.className = "ch"; s.style.setProperty("--i", i++);
+        s.textContent = t[k] === " " ? " " : t[k];
+        line.appendChild(s);
+      }
+    });
+  })();
+
+  /* ---------- Countdown (party: 24 Oct 2026, 9 pm to 2 am IST) ---------- */
+  var START = Date.UTC(2026,9,24,15,30), END = Date.UTC(2026,9,24,20,30);
+  function tick(){
+    var now = Date.now(), el = $("countdown"), d = START - now, txt;
+    if (d > 0){
+      var m = Math.ceil(d/60000), days = Math.floor(m/1440), h = Math.floor((m%1440)/60), mm = m%60;
+      if (days >= 1) txt = "Doors open in " + days + (days === 1 ? " day " : " days ") + h + " h";
+      else if (h >= 1) txt = "Doors open in " + h + " h " + mm + " min";
+      else txt = "Doors open in " + mm + " min";
+    } else if (now < END) txt = "It’s on. Get here.";
+    else txt = "That was the night. Thanks for coming.";
+    el.textContent = txt;
+  }
+  tick(); setInterval(tick, 20000);
+
+  /* ---------- Music: synthesized house remix of Happy Birthday ---------- */
+  var BPM = 118, S16 = 60 / BPM / 4;
+  var ac, master, delayIn, noise, playing = false, nextT = 0, step = 0, timer = null, kicks = [], analyser, freq;
+  function mtof(n){ return 440 * Math.pow(2, (n - 69) / 12); }
+  var CH = [[53,57,60],[52,55,60],[52,55,60],[53,57,60],[53,57,60],[53,58,62],[52,55,60],[53,57,60]];
+  var BASS = [41,36,36,41,41,34,36,41];
+  // [16th step, length in 16ths, midi]  four lines, two bars each
+  var MEL = [
+    [[0,3,72],[3,1,72],[4,4,74],[8,4,72],[12,4,77]], [[0,8,76]],
+    [[0,3,72],[3,1,72],[4,4,74],[8,4,72],[12,4,79]], [[0,8,77]],
+    [[0,3,72],[3,1,72],[4,4,84],[8,4,81],[12,4,77]], [[0,4,76],[4,8,74]],
+    [[0,3,82],[3,1,82],[4,4,81],[8,4,77],[12,4,79]], [[0,8,77]]
+  ];
+
+  function initAudio(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    ac = new AC();
+    master = ac.createGain(); master.gain.value = 0;
+    var comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+    analyser = ac.createAnalyser(); analyser.fftSize = 64; freq = new Uint8Array(analyser.frequencyBinCount);
+    master.connect(comp); comp.connect(analyser); analyser.connect(ac.destination);
+    var dl = ac.createDelay(1), fb = ac.createGain(), wet = ac.createGain(), lp = ac.createBiquadFilter();
+    dl.delayTime.value = S16 * 3; fb.gain.value = .32; wet.gain.value = .22; lp.type = "lowpass"; lp.frequency.value = 2200;
+    dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(master);
+    delayIn = dl;
+    noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    var d = noise.getChannelData(0); for (var i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+  }
+  function env(g, t, a, peak, dec, end){
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + a);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+    return t + (end || dec) + .02;
+  }
+  function kick(t){
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .14);
+    o.connect(g); g.connect(master); o.start(t); o.stop(env(g, t, .004, 1, .38));
+    kicks.push(t);
+  }
+  function hiss(t, type, f, q, peak, dec){
+    var s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = noise; fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+    s.connect(fl); fl.connect(g); g.connect(master); s.start(t); s.stop(env(g, t, .002, peak, dec));
+  }
+  function tone(t, n, len, type, peak, cutoff, toDelay){
+    var o = ac.createOscillator(), fl = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = type; o.frequency.value = mtof(n);
+    fl.type = "lowpass"; fl.frequency.setValueAtTime(cutoff, t); fl.frequency.exponentialRampToValueAtTime(cutoff * .4, t + len);
+    o.connect(fl); fl.connect(g); g.connect(master); if (toDelay) g.connect(delayIn);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + .012);
+    g.gain.setValueAtTime(peak, t + Math.max(.02, len - .05));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len + .12);
+    o.start(t); o.stop(t + len + .2);
+  }
+  function playStep(s, t){
+    var bar = Math.floor(s / 16) % 16, pos = s % 16, c = bar % 8;
+    if (pos % 4 === 0) kick(t);
+    if (pos % 4 === 2) hiss(t, "highpass", 8000, .7, .22, .06);
+    if (bar >= 4 && pos % 2 === 1) hiss(t, "highpass", 10000, .7, .06, .03);
+    if (bar >= 2 && (pos === 4 || pos === 12)) hiss(t, "bandpass", 1500, .9, .5, .16);
+    if (pos % 4 === 2) tone(t, BASS[c], S16 * 1.6, "sawtooth", .28, 520);
+    if (pos === 0) CH[c].forEach(function(n){ tone(t, n, S16 * 15, "triangle", .07, 1800); });
+    if (pos === 6 || pos === 14) CH[c].forEach(function(n){ tone(t, n + 12, S16 * .9, "square", .025, 2600, true); });
+    if (bar >= 8){
+      MEL[bar - 8].forEach(function(m){
+        if (m[0] === pos){ tone(t, m[2], S16 * m[1] * .92, "square", .06, 3200, true); tone(t, m[2] - 12, S16 * m[1] * .92, "triangle", .08, 2000); }
+      });
+    }
+  }
+  function schedule(){
+    while (nextT < ac.currentTime + .15){ playStep(step, nextT); nextT += S16; step = (step + 1) % 256; }
+  }
+  function start(){
+    if (!ac) initAudio();
+    ac.resume();
+    nextT = ac.currentTime + .08; step = 0; kicks = [];
+    master.gain.cancelScheduledValues(ac.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ac.currentTime);
+    master.gain.linearRampToValueAtTime(.8, ac.currentTime + .6);
+    timer = setInterval(schedule, 25); schedule();
+    playing = true; ui();
+  }
+  function stop(){
+    clearInterval(timer); timer = null;
+    master.gain.cancelScheduledValues(ac.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ac.currentTime);
+    master.gain.linearRampToValueAtTime(0, ac.currentTime + .35);
+    setTimeout(function(){ if (!playing) ac.suspend(); }, 450);
+    playing = false; ui();
+  }
+  function ui(){
+    $("screen").classList.toggle("on", playing);
+    $("play").setAttribute("aria-pressed", String(playing));
+    $("playText").textContent = playing ? "Pause the track" : "Play the party track";
+  }
+  $("play").addEventListener("click", function(){ try { playing ? stop() : start(); } catch(e){ $("playText").textContent = "Sound isn’t available here"; } });
+  document.addEventListener("visibilitychange", function(){ if (document.hidden && playing) stop(); });
+
+  var bars = [].slice.call(document.querySelectorAll(".eq i")), root = document.documentElement;
+  (function frame(){
+    var p = 0;
+    if (playing && ac){
+      var now = ac.currentTime, last = -1;
+      while (kicks.length > 1 && kicks[1] <= now) kicks.shift();
+      if (kicks.length && kicks[0] <= now) last = kicks[0];
+      if (last >= 0) p = Math.exp(-(now - last) * 7);
+      analyser.getByteFrequencyData(freq);
+      bars.forEach(function(b, i){ b.style.height = (20 + freq[2 + i * 5] / 255 * 80) + "%"; });
+    } else bars.forEach(function(b){ b.style.height = "30%"; });
+    root.style.setProperty("--pulse", reduce ? 0 : p.toFixed(3));
+    requestAnimationFrame(frame);
+  })();
+
+  /* ---------- Petals ---------- */
+  var cv = $("fx"), cx = cv.getContext("2d"), parts = [], running = false;
+  var COLS = ["#f5a83b","#ffcd6e","#ff4f8b","#fcefdc","#e8742a"];
+  function size(){ var r = window.devicePixelRatio || 1; cv.width = innerWidth * r; cv.height = innerHeight * r; cx.setTransform(r,0,0,r,0,0); }
+  size(); addEventListener("resize", size);
+  function burst(x, y, n){
+    if (reduce) return;
+    for (var i=0;i<n;i++){
+      var a = -Math.PI/2 + (Math.random()-.5) * 2.2, v = 5 + Math.random() * 9;
+      parts.push({x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, r:Math.random()*6.28, vr:(Math.random()-.5)*.3, w:5+Math.random()*6, h:3+Math.random()*4, c:COLS[i % COLS.length], life:1});
+    }
+    if (!running){ running = true; requestAnimationFrame(draw); }
+  }
+  function draw(){
+    cx.clearRect(0,0,innerWidth,innerHeight);
+    parts = parts.filter(function(p){ return p.life > 0 && p.y < innerHeight + 30; });
+    parts.forEach(function(p){
+      p.vy += .22; p.vx *= .985; p.vy *= .985; p.x += p.vx + Math.sin(p.r) * .6; p.y += p.vy; p.r += p.vr; p.life -= .006;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.scale(1, Math.cos(p.r * 2));
+      cx.globalAlpha = Math.max(0, Math.min(1, p.life * 2)); cx.fillStyle = p.c;
+      cx.beginPath(); cx.ellipse(0, 0, p.w, p.h, 0, 0, 6.283); cx.fill(); cx.restore();
+    });
+    if (parts.length) requestAnimationFrame(draw); else { running = false; cx.clearRect(0,0,innerWidth,innerHeight); }
+  }
+  setTimeout(function(){ var r = $("deck").getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height * .6, 70); }, 900);
+
+  /* ---------- RSVP and excuses ---------- */
+  var PHONE = "917003268862";
+  var E = [
+    ["I have work.","On a Saturday night? Ambitious."],
+    ["I’m tired.","I’m 33. Imagine how I feel."],
+    ["I have another plan.","You had another plan."],
+    ["New Town is too far.","It’s New Town, not Nepal. Book the cab."],
+    ["Early start Sunday.","Nobody has ever woken up early on a Sunday. Name one."],
+    ["Can I leave at midnight?","No. Nobody leaves before 2 am. House rule."],
+    ["I won’t know anyone.","You know me. By 1 am you’ll know too much."],
+    ["I have a deadline.","So does this party. It’s 2 am."],
+    ["I’m an introvert.","Stand near the food. It does the talking."],
+    ["Next one, promise.","The next one says 34. Worse for both of us."],
+    ["Traffic.","Traffic lasts an hour. The party lasts five."],
+    ["Not drinking these days.","Then you’ll remember everything. Powerful position."],
+    ["I’ll get bored.","DJ, cocktails, food and me. Pick one."],
+    ["I have to study.","Study the cocktail menu. There’s a test at 1 am."],
+    ["There in spirit.","The spirits will be there in person. Bar opens at 9."],
+    ["Let me check and revert.","I’ve checked. You’re free."],
+    ["I’m allergic to fun.","Treatment available at Flat 4C1."],
+    ["Saturday is rest day.","That’s what Sunday is for."],
+    ["I don’t dance.","Nobody dances at 9. Everybody dances at 1."],
+    ["Still recovering.","Then you’re already in training."],
+    ["Just for an hour?","Rejected. Minimum stay is five hours."],
+    ["I have a wedding.","Weddings end. Come straight here, already dressed."],
+    ["I’ll RSVP later.","Later is how people don’t come. Now, please."],
+    ["Too old for parties.","I’m the one turning 33. Sit down."],
+    ["Have to feed my pet.","Feed it at 8. Party’s at 9. Solved."],
+    ["Family needs me.","They’ll still need you at 2:30 am."],
+    ["Feeling a bit off.","Prescription: cocktails and a DJ. I’m not a doctor."],
+    ["9 pm is too late.","That’s when your night starts anyway. Now with dinner."]
+  ];
+  var STAMPS = ["Rejected","Denied","Overruled","Dismissed","Not today","Nice try"];
+  var YES = [[10,"I surrender. I’m coming"],[6,"Okay, okay. I’m coming"],[3,"Fine. I’m coming"],[0,"Obviously coming"]];
+  var SHOWN = 4;
+
+  function wa(t){ return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(t); }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;} return a; }
+
+  var deck = shuffle(E), at = 0, n = 0, last = "", visible = [];
+  try { n = parseInt(localStorage.getItem("ishan33-n")||"0",10)||0; last = localStorage.getItem("ishan33-last")||""; } catch(e){}
+
+  function drawCard(){
+    for (var tries = 0; tries < E.length * 2; tries++){
+      if (at >= deck.length){ deck = shuffle(E); at = 0; }
+      var x = deck[at++];
+      if (visible.indexOf(x) === -1) return x;
+    }
+    return deck[0];
+  }
+  function yesText(){
+    var l = ["Confirming my extremely exclusive attendance at Ishan / 33.","Sat 24 Oct, 9 pm. I understand nobody leaves before 2 am."];
+    if (!n) l.push("Excuses attempted: none. Model guest.");
+    else { l.push("Excuses attempted: " + n + ". Accepted: 0."); if (last) l.push("Last one: “" + last + "” (rejected)."); }
+    return l.join("\n");
+  }
+  function render(bump){
+    var label = "Obviously coming";
+    for (var i=0;i<YES.length;i++){ if (n >= YES[i][0]){ label = YES[i][1]; break; } }
+    var yes = $("yes");
+    if (yes.textContent !== label){ yes.textContent = label; if (bump){ yes.classList.remove("bump"); void yes.offsetWidth; yes.classList.add("bump"); } }
+    yes.href = wa(yesText());
+    $("count").hidden = !n;
+    $("count").textContent = "(" + n + " rejected)";
+    $("regrets").hidden = n < 3;
+  }
+  function reject(x){
+    n += 1; last = x[0];
+    try { localStorage.setItem("ishan33-n", String(n)); localStorage.setItem("ishan33-last", last); } catch(e){}
+    $("idle").hidden = true; $("note").hidden = true;
+    var chit = $("chit"), st = $("stamp");
+    $("said").textContent = "“" + x[0] + "”";
+    $("verdict").textContent = x[1];
+    st.textContent = STAMPS[Math.floor(Math.random()*STAMPS.length)];
+    chit.hidden = false;
+    chit.classList.remove("in"); st.classList.remove("slam"); void chit.offsetWidth;
+    chit.classList.add("in"); st.classList.add("slam");
+    render(true);
+  }
+  function makeOpt(x){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt"; b.textContent = x[0];
+    visible.push(x);
+    b.addEventListener("click", function(){
+      if (b.disabled) return;
+      b.disabled = true; b.classList.add("struck");
+      reject(x);
+      setTimeout(function(){
+        visible.splice(visible.indexOf(x), 1);
+        var fresh = makeOpt(drawCard());
+        fresh.classList.add("dealt");
+        $("options").replaceChild(fresh, b);
+      }, 380);
+    });
+    return b;
+  }
+  for (var i=0;i<SHOWN;i++) $("options").appendChild(makeOpt(drawCard()));
+
+  $("yes").addEventListener("click", function(){
+    $("yes").href = wa(yesText());
+    var r = $("yes").getBoundingClientRect(); burst(r.left + r.width/2, r.top, 140);
+    setTimeout(function(){ $("idle").hidden = true; $("chit").hidden = true; $("note").hidden = false; }, 400);
+  });
+
+  $("regrets").href = wa("Ishan, I genuinely can’t make it to your 33rd on Saturday. Happy birthday!");
+
+  $("cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    + "&text=" + encodeURIComponent("Ishan / 33")
+    + "&dates=20261024T153000Z/20261024T203000Z"
+    + "&details=" + encodeURIComponent("Cocktails, DJ, food. Nobody leaves before 2 am.\nFlat 4C1, 4th floor.\nhttps://maps.app.goo.gl/Xo3Cdt7RdUZ1oM4z8")
+    + "&location=" + encodeURIComponent("The V Privilege Apartment, Flat 4C1, 4th floor, New Town, Rajarhat, Kolkata");
+
+  render(false);
+})();
+</script>
