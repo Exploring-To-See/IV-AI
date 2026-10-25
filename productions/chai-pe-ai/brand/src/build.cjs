@@ -227,6 +227,7 @@ const SAFE = { x: (2560 - 1546) / 2, y: (1440 - 423) / 2, w: 1546, h: 423 };
     await page.setViewportSize({ width: w, height: h });
     await page.goto('file://' + out(html) + q);
     await page.evaluate(() => document.fonts.ready);
+    await page.waitForFunction(() => !document.getElementById('thumb') || document.body.dataset.ready === '1');
     await page.waitForTimeout(150);
     await (await page.$(sel)).screenshot({ path: out(png) });
   }

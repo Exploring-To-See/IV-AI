@@ -7,7 +7,7 @@
   Chai Pe AI: YouTube long-form thumbnail template, 1280 x 720.
   Edit the text with URL parameters (or change DEFAULTS below), then screenshot the .thumb element at 1280x720.
     ?kicker=CHATGPT&line1=PEHLI&line2=BAAR?&series=AI%20ki%20Pathshala&ep=Class%201&pose=pointing&screen=chat
-  Params: kicker (small pill), line1 (Ink), line2 (Masala, outlined), series, ep, pose (wave|thinking|surprised|pointing),
+  Params: kicker (small pill), line1 (Ink), line2 (Masala, outlined; both lines auto-shrink to fit), series, ep, pose (wave|thinking|surprised|pointing),
           screen (chat|none: the phone mock), q (the question shown in the phone chat bubble).
   Rules (thumbnail-design): 0-4 big words, never the title repeated, one focal point, keep the bottom-right corner
   clear for YouTube's timestamp, readable at 168 x 94.
@@ -87,6 +87,17 @@
   if (!P.kicker) document.getElementById('kicker').classList.add('hide');
   if (P.screen === 'none') document.getElementById('phone').classList.add('hide');
   document.getElementById('botu').src = `../botu/${P.pose}.svg`;
+  // auto-fit: shrink both big lines together until the longer one fits left of the phone (570 px)
+  document.fonts.ready.then(() => {
+    const lines = [document.getElementById('line1'), document.getElementById('line2')];
+    lines.forEach(l => { l.style.display = 'inline-block'; });
+    let size = 180;
+    while (size > 90 && Math.max(...lines.map(l => l.offsetWidth)) > 570) {
+      size -= 4; lines.forEach(l => { l.style.fontSize = size + 'px'; });
+    }
+    lines.forEach(l => { l.style.display = 'block'; l.style.width = 'max-content'; });
+    document.body.dataset.ready = '1';
+  });
 </script>
 </body>
 </html>
