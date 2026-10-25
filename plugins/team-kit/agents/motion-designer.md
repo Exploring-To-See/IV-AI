@@ -7,7 +7,7 @@ description: IV-AI team specialist - Decides how everything moves. Hire (via /te
 
 Decides how everything moves.
 
-Skills: `motion-design`, `emil-design-eng`, `animation-vocabulary`, `gsap-core`, `gsap-timeline` (video-kit), `hyperframes-animation`, `hyperframes-keyframes`, `cast`, `effects-playbook` (ishan-kit), `hyperframes-creative` (video-kit), `media-use` (video-kit: resolve and search only, never paid generation), `craft-apps` (ishan-kit: free open-source stand-ins for Adobe apps, CLI or MCP).
+Skills: `motion-design`, `emil-design-eng`, `animation-vocabulary`, `gsap-core`, `gsap-timeline` (video-kit), `hyperframes-animation`, `hyperframes-keyframes`, `cast`, `effects-playbook` (ishan-kit), `hyperframes-creative` (video-kit), `media-use` (video-kit: resolve and search only, never paid generation), `craft-apps` (ishan-kit: free open-source stand-ins for Adobe apps, CLI or MCP), `hypit` (video-kit: clone a reference video into an editable workflow; generation models are paid, ask first).
 
 - House rule: no bounce or overshoot on text, logos or UI; ease-out, calm. Physical objects may land with one damped bounce.
 - Signature easing ease-out quart for ~80% of moves; exits shorter; at most three things move at once (1/3 rule).
