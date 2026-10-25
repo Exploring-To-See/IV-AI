@@ -4,3 +4,6 @@ node_modules/
 **/renders/
 audit/bundles/
 .DS_Store
+
+# Chai Pe AI raw footage (Wan2GP outputs, recordings)
+productions/chai-pe-ai/footage/

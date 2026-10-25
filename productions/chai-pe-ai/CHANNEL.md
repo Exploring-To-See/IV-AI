@@ -1,6 +1,6 @@
 # Chai Pe AI: channel bible
 
-Started 25 Oct 2026 from Ishan's ask: "create a content channel for Instagram and YouTube, teaching AI to the mass public in a fun, easy, interactive manner." Reference he sent: instagram.com/p/De39wVMAQlT (@ai.veerse, a carousel whose caption is "COMMENT below and i'll share everything!"; the slides themselves could not be read from the cloud, see `research/README.md` in this folder).
+Started 25 Oct 2026 from Ishan's ask: "create a content channel for Instagram and YouTube, teaching AI to the mass public in a fun, easy, interactive manner." Reference he sent: instagram.com/p/De39wVMAQlT (@ai.veerse, "Two ways Claude is paying creators right now": a faceless cartoon channel made with Wan2GP + Claude, and motion-graphics videos built by Claude; caption "COMMENT below and i'll share everything!"). Read from Ishan's screenshots of slides 1 to 8; see `research/README.md` and `engine/README.md`.
 
 This file is the source of truth for the channel. Scripts, designs and templates follow it; change it here first.
 
@@ -60,14 +60,19 @@ Type: **Baloo 2** (headlines, has Devanagari) and **Inter** (body, captions), bo
 - YouTube: the same 5 reels as Shorts + 1 long-form (Sunday).
 - Batch: script and voice on Sunday, edit Monday to Wednesday from the templates.
 
-## 9. Rules
+## 9. Production engine (the reference post's two paths, applied)
+- **Path 1, cartoon scenes:** Botu mini-scenes rendered free on Ishan's PC with Wan2GP (image-to-video from the Botu pose PNGs), prompts written by Claude a week at a time, batch rendered overnight. Needs a capable GPU; see `engine/wan2gp/SETUP-WINDOWS.md`.
+- **Path 2, motion graphics:** the body of every reel built from HyperFrames templates in Claude Code.
+- The post's income figures are unverified creator claims; we never repeat them. See `engine/README.md` for what was checked.
+
+## 10. Rules
 - **No invented facts or stats.** Every tool step is checked on a real phone the week it is posted (apps change); every scam claim cites a real source (police, CERT-In, RBI or a named news report) in the caption.
 - Free tools first (ChatGPT free tier, Gemini, Meta AI in WhatsApp, Google Lens, Microsoft Copilot). Say "free tier" only after checking.
 - Never ask viewers to share OTPs, IDs or personal photos with an AI; never show real people's faces in "AI ya Asli?" without rights (use our own photos or licensed or public-domain ones).
 - Health, money and legal topics: general awareness only, "doctor / bank se confirm karo" on screen.
 - Nothing goes public (accounts, posts) until Ishan says go.
 
-## 10. Where things live
+## 11. Where things live
 | What | Path |
 |---|---|
 | This bible | `productions/chai-pe-ai/CHANNEL.md` |
@@ -76,4 +81,5 @@ Type: **Baloo 2** (headlines, has Devanagari) and **Inter** (body, captions), bo
 | Brand kit (logo, Botu, profile picture, banner, thumbnails, carousel) | `productions/chai-pe-ai/brand/` |
 | Reel template | `templates/reels/ai-ya-asli/` |
 | Link-in-bio playground | `productions/chai-pe-ai/playground/` |
+| Production engine (Wan2GP cartoons + HyperFrames motion graphics) | `productions/chai-pe-ai/engine/` |
 | Team hive | `.iv-ai/teams/2026-10-25-chai-pe-ai/` |

@@ -1,4 +1,4 @@
-# @ai.veerse carousel: comment-to-get AI post (De39wVMAQlT)
+# @ai.veerse carousel: two ways Claude pays creators (Wan2GP cartoons + motion graphics)
 
 | Field | Value |
 |---|---|
@@ -6,16 +6,16 @@
 | url | https://www.instagram.com/p/De39wVMAQlT/ |
 | kind | learning |
 | bucket | Social content and marketing (`social-marketing`) |
-| status | queued |
-| summary | Instagram carousel by @ai.veerse (posted 24 Oct 2026) that Ishan sent on 25 Oct, pointing at slide 8. WebFetch returned only the caption, "COMMENT below and i'll share everything!", and the first slide's auto alt text ("poster, card, crossword puzzle and text"). The slides themselves were not readable from the cloud. |
-| useWhen | Planning AI-education posts for Chai Pe AI: the comment-to-get mechanic (ask for a keyword comment, DM the resource) and quiz or crossword carousels. Read slide 8 in a browser on Ishan's side before copying anything more specific. |
-| compare | First comment-to-get carousel reference in the library; the reel templates cover video only. |
-| tags | instagram, carousel, ai-education, comment-to-get, chai-pe-ai, to-read |
+| status | active |
+| summary | 9-slide carousel by @ai.veerse (24 Oct 2026), read from Ishan's screenshots of slides 1 to 8. Pitch: two creator incomes that start with one chat. Path 1, a faceless cartoon channel: Wan2GP (free local AI video app, LTX-2.5) renders cute 3D cartoons, Claude Code writes a week of episodes plus each Wan2GP scene prompt, a batch queues overnight (five a day, no credits), YouTube pays. Path 2, motion-graphics videos Claude builds from 2 files, no After Effects, sold to clients and used in your own reels. 'Stack them.' Slide 9 (the CTA) not seen. Income and view figures ($28K in 28 days, 6M views, 2M views in 2 days) are the creator's unverified claims. Caption: comment-to-get. |
+| useWhen | Planning a faceless AI channel or a new content channel run by Claude: the two-path system (local open-source video model for cartoon scenes + Claude-built motion graphics), and the carousel format itself (numbered steps, stat chips, 'Next:' teaser on every slide, 'SAVE THIS', comment-to-get CTA). |
+| compare | First library entry on running a faceless AI channel end to end; pairs with the reel templates (path 2) and the new Wan2GP entry (path 1). |
+| tags | instagram, carousel, ai-education, comment-to-get, faceless-channel, wan2gp, chai-pe-ai |
 | priority | 1 |
 | kit | — |
-| repoPaths | `productions/chai-pe-ai/CHANNEL.md` |
-| basis | caption-only |
-| confidence | low |
+| repoPaths | `productions/chai-pe-ai/CHANNEL.md`, `productions/chai-pe-ai/engine/README.md`, `productions/chai-pe-ai/research/README.md` |
+| basis | screenshots |
+| confidence | medium |
 | health | — |
 | overlap | — |
 | origin | ishan |
@@ -27,11 +27,11 @@
 | archivedReason | — |
 | storedFiles | — |
 
-**Kept.** First comment-to-get carousel reference in the library; the reel templates cover video only.
+**Kept.** First library entry on running a faceless AI channel end to end; pairs with the reel templates (path 2) and the new Wan2GP entry (path 1).
 
 ## How to use
 
-Used as the model for Chai Pe AI's C1 carousel series and S2 comment-to-get CTA (productions/chai-pe-ai/CHANNEL.md). Keep the method, not the material: never reuse the creator's slides or text.
+Applied in productions/chai-pe-ai: engine/README.md (both paths, claims checked), engine/wan2gp/ (Windows setup, Botu scene prompts), CHANNEL.md section 9. For the carousel format, copy the structure: slide 1 promise with two numbered paths and stat chips; slides 2-8 one step each with a big step number, a mono eyebrow ('Wan2GP · the app'), a 2-4 word headline, one proof card (repo card, output grid, prompt card, queue, analytics), two stat chips and 'Next: <tease> →'. Keep the method, never the material, and never repeat unsourced income claims.
 
 ## Captured text
 
