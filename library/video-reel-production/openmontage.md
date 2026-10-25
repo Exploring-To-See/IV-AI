@@ -7,8 +7,8 @@
 | kind | repo |
 | bucket | Video and reel production (`video-reel-production`) |
 | status | active |
-| summary | AGPL-3.0 agentic video production system: 11 pipelines (explainer, clip factory, montage, dubbing and more), a director skill per stage, Piper TTS, free stock, Remotion or HyperFrames, FFmpeg. |
-| useWhen | Benchmarking IV-AI's reel pipeline against a full open one, or borrowing its approval gates, budget caps, post-render self-review and free asset sources. |
+| summary | AGPL-3.0 agentic video production system run from a coding agent: 13 pipeline definitions (animated-explainer, animation, avatar-spokesperson, character-animation, cinematic, clip-factory, documentary-montage, hybrid, localization-dub, podcast-repurpose, screen-demo, talking-head, framework-smoke), a director skill per stage, Piper TTS, free stock (Pexels, Pixabay, Unsplash keys), Remotion or HyperFrames, FFmpeg, multi-point self-review. |
+| useWhen | Benchmarking IV-AI’s pipeline against a full open one, or borrowing ideas: approval gates, budget caps, post-render self-review, free stock sourcing, and its character-animation pipeline (how it keeps a character consistent) if Ishan picks a faceless cartoon channel. |
 | compare | Broader than Gated production workflow (Unravel): same approval-before-spend idea plus budget caps and auto QA. Uses the same renderers as HyperFrames skills and Remotion official skills. Awesome Claude Video Skills indexes options; this is one full system. |
 | tags | video, pipeline, remotion, hyperframes, agent, agpl |
 | priority | 0 |
@@ -16,12 +16,12 @@
 | repoPaths | — |
 | basis | read |
 | confidence | high |
-| health | checkedAt: 2026-10-15; lastCommit: 2026-10-12; license: AGPL-3.0 |
+| health | checkedAt: 2026-10-25; lastCommit: 2026-10-23; license: AGPL-3.0; pinned: e01dbf4 (read only) |
 | overlap | — |
 | origin | scout |
 | addedBy | — |
 | addedAt | 2026-10-14 |
-| updatedAt | 2026-10-14 |
+| updatedAt | 2026-10-25 |
 | prevStatus | — |
 | archivedAt | — |
 | archivedReason | — |
@@ -44,4 +44,4 @@ make setup
 
 ## Captured text
 
-> Reference for the producer and video editor roles and for a Benchmarker run (its stack vs IV-AI's on one brief). autoae.online lists it as AGPL-3.0, which matters before reusing any code; read only.
+> Reference for the producer and video editor roles and for a Benchmarker run (its stack vs IV-AI's on one brief). autoae.online lists it as AGPL-3.0, which matters before reusing any code; read only. 25 Oct 2026 re-check (Ishan asked "do we need OpenMontage?"): not installed. Answer: no as a pipeline (AGPL would oblige open-sourcing anything built on its code, and it duplicates /team + HyperFrames + Hypit; its best demos use paid models). Yes as a read-only idea source.

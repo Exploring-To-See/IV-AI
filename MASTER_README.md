@@ -1259,11 +1259,11 @@ Reach for it when you are making, editing or reviewing a video, reel, voiceover 
 ### OpenMontage: agentic video production pipelines
 - Type: Repo · Entry: [library/video-reel-production/openmontage.md](library/video-reel-production/openmontage.md)
 - Link: https://github.com/calesthio/OpenMontage
-- What it is: AGPL-3.0 agentic video production system: 11 pipelines (explainer, clip factory, montage, dubbing and more), a director skill per stage, Piper TTS, free stock, Remotion or HyperFrames, FFmpeg.
-- Use when: Benchmarking IV-AI's reel pipeline against a full open one, or borrowing its approval gates, budget caps, post-render self-review and free asset sources.
+- What it is: AGPL-3.0 agentic video production system run from a coding agent: 13 pipeline definitions (animated-explainer, animation, avatar-spokesperson, character-animation, cinematic, clip-factory, documentary-montage, hybrid, localization-dub, podcast-repurpose, screen-demo, talking-head, framework-smoke), a director skill per stage, Piper TTS, free stock (Pexels, Pixabay, Unsplash keys), Remotion or HyperFrames, FFmpeg, multi-point self-review.
+- Use when: Benchmarking IV-AI’s pipeline against a full open one, or borrowing ideas: approval gates, budget caps, post-render self-review, free stock sourcing, and its character-animation pipeline (how it keeps a character consistent) if Ishan picks a faceless cartoon channel.
 - How to use: Read only. 1. Read README, AGENT_GUIDE.md and skills/INDEX.md. 2. Study skills/meta (checkpoint-protocol, reviewer) and the pipeline director skills. 3. Copy ideas, not code, since AGPL-3.0 obliges sharing source of derived work.
 - Compared with alternatives: Broader than Gated production workflow (Unravel): same approval-before-spend idea plus budget caps and auto QA. Uses the same renderers as HyperFrames skills and Remotion official skills. Awesome Claude Video Skills indexes options; this is one full system.
-- Repo health: last commit 2026-10-12, AGPL-3.0
+- Repo health: last commit 2026-10-23, AGPL-3.0, pinned e01dbf4
 - Tags: video, pipeline, remotion, hyperframes, agent, agpl
 
 ### product-photography skill (101-skills)
