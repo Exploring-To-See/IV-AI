@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chai Pe AI carousel</title>
+<!--
+  Chai Pe AI: Instagram carousel template, 1080 x 1350 (4:5), series C1 "AI Crossword / Quiz".
+  Four layouts: cover, content (crossword grid + clues), answer (filled grid), cta.
+  Edit DECK below (T2 / the script writes the real words and clues), open in Chromium, and screenshot each
+  .slide element at 1080x1350 (src/build.cjs does this for the examples).
+  Everything in DECK below is SAMPLE text for layout only.
+  ?slide=cover|content|answer|cta shows one slide on its own.
+-->
+<style>
+  @font-face { font-family: 'Baloo 2'; font-weight: 800; src: url('../fonts/Baloo2-ExtraBold.ttf') format('truetype'); }
+  @font-face { font-family: 'Baloo 2'; font-weight: 700; src: url('../fonts/Baloo2-Bold.ttf') format('truetype'); }
+  @font-face { font-family: 'Inter'; font-weight: 500; src: url('../fonts/Inter-Medium.ttf') format('truetype'); }
+  @font-face { font-family: 'Inter'; font-weight: 700; src: url('../fonts/Inter-Bold.ttf') format('truetype'); }
+  @font-face { font-family: 'Inter'; font-weight: 800; src: url('../fonts/Inter-ExtraBold.ttf') format('truetype'); }
+  :root {
+    --paper: #FFF4E0; --chai: #6B4226; --masala: #FF7A1A; --ink: #1E1A17;
+    --sahi: #21A366; --ai: #E5484D; --steam: rgba(255,255,255,.8);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #2b2623; display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; }
+  body.single { padding: 0; gap: 0; }
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--paper);
+    font-family: 'Baloo 2', sans-serif; color: var(--ink); }
+  /* shared chrome */
+  .top { position: absolute; left: 72px; right: 72px; top: 64px; display: flex; justify-content: space-between; align-items: center; }
+  .pill { font-family: 'Inter'; font-weight: 800; font-size: 32px; padding: 10px 26px 12px; border-radius: 999px;
+    background: var(--ink); color: var(--paper); letter-spacing: .02em; }
+  .pill.masala { background: var(--masala); color: var(--ink); border: 5px solid var(--ink); }
+  .pill.sahi { background: var(--sahi); color: #fff; border: 5px solid var(--ink); }
+  .count { font-family: 'Inter'; font-weight: 700; font-size: 30px; color: var(--chai); }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 56px; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Inter'; font-weight: 700; font-size: 30px; color: var(--chai); }
+  .foot .swipe { color: var(--ink); }
+  .h { font-weight: 800; line-height: .95; letter-spacing: -.005em; }
+  .mark { color: var(--masala); -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill; }
+
+  /* cover */
+  .cover .sun { position: absolute; width: 980px; height: 980px; border-radius: 50%; right: -330px; bottom: -330px;
+    background: var(--masala); border: 16px solid var(--ink); }
+  .cover .title { position: absolute; left: 72px; top: 180px; width: 900px; font-size: 150px; }
+  .cover .sub { position: absolute; left: 72px; top: 690px; width: 520px; font-family: 'Inter'; font-weight: 700; font-size: 40px; line-height: 1.3; color: var(--chai); }
+  .cover .botu { position: absolute; width: 600px; height: 600px; right: 0px; bottom: 100px; }
+  .cover .foot .swipe { background: var(--paper); border: 5px solid var(--ink); border-radius: 999px; padding: 8px 24px; }
+
+  /* crossword grid */
+  .grid { display: grid; gap: 0; margin: 0 auto; }
+  .cell { position: relative; border: 6px solid var(--ink); margin: -3px; background: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: var(--sahi); }
+  .cell.off { border-color: transparent; background: transparent; }
+  .cell sup { position: absolute; left: 8px; top: 2px; font-family: 'Inter'; font-weight: 800; font-size: 26px; color: var(--masala); line-height: 1; }
+  .content .head, .answer .head { position: absolute; left: 72px; top: 160px; font-size: 84px; width: 940px; }
+  .gridwrap { position: absolute; left: 72px; right: 72px; top: 290px; height: 560px; display: flex; align-items: center; justify-content: center; }
+  .clues { position: absolute; left: 72px; right: 72px; top: 900px; display: grid; gap: 26px; }
+  .clue { display: flex; gap: 20px; align-items: baseline; font-family: 'Inter'; font-weight: 500; font-size: 40px; line-height: 1.3; }
+  .clue b { flex: none; font-family: 'Inter'; font-weight: 800; font-size: 28px; background: var(--ink); color: var(--paper); border-radius: 10px; padding: 4px 12px; transform: translateY(-5px); }
+  .answer .head { color: var(--ink); }
+  .answer .note { position: absolute; left: 72px; width: 600px; top: 900px; font-family: 'Inter'; font-weight: 700; font-size: 38px; line-height: 1.35; color: var(--chai); }
+  .answer .botu { position: absolute; width: 400px; height: 400px; right: 40px; bottom: 110px; }
+
+  /* cta */
+  .cta { background: var(--masala); }
+  .cta .title { position: absolute; left: 72px; top: 190px; width: 940px; font-size: 128px; }
+  .cta .kw { display: inline-block; margin-top: 18px; background: var(--paper); border: 8px solid var(--ink); border-radius: 28px; padding: 6px 34px 0;
+    font-size: 150px; letter-spacing: .02em; transform: rotate(-3deg); box-shadow: 14px 14px 0 var(--ink); }
+  .cta .sub { position: absolute; left: 72px; top: 850px; width: 560px; font-family: 'Inter'; font-weight: 700; font-size: 42px; line-height: 1.3; }
+  .cta .row { position: absolute; left: 72px; top: 1080px; display: flex; gap: 18px; }
+  .cta .row .pill { background: var(--paper); color: var(--ink); border: 5px solid var(--ink); }
+  .cta .botu { position: absolute; width: 620px; height: 620px; right: -150px; bottom: 40px; transform: scaleX(-1); }
+  .cta .foot { color: var(--ink); }
+</style>
+</head>
+<body>
+<script>
+// ---- SAMPLE content: replace with the real post (T2 writes the crossword) ----
+const DECK = {
+  handle: '@chaipe.ai',            // check the handle is free before posting
+  series: 'AI CROSSWORD #1',
+  total: 4,
+  cover: { title: 'AI ke 3 shabd. <span class="mark">Kitne</span> aate hain?', sub: 'Crossword solve karo. Jawab last slide pe.', pose: 'thinking' },
+  content: { head: 'Clues padho, grid bharo', },
+  answer: { head: 'Jawab yeh raha', note: 'Kitne sahi hue? Comment mein score likho: 3/3?' },
+  cta: { title: 'Answer sheet chahiye? Comment', keyword: 'ANSWERS', sub: 'Botu DM mein bhejega poori sheet aur agla crossword.', chips: ['Save karo', 'Family ko bhejo'] },
+  // crossword: row/col are 0-based; numbers are given per word
+  words: [
+    { n: 1, dir: 'across', row: 0, col: 0, answer: 'PROMPT', clue: 'AI ko diya gaya instruction (6)' },
+    { n: 1, dir: 'down',   row: 0, col: 0, answer: 'PHONE',  clue: 'Jis pe aap ye post dekh rahe ho (5)' },
+    { n: 2, dir: 'down',   row: 0, col: 5, answer: 'TOOL',   clue: 'AI ek ___ hai: kaam aasaan karne ka zariya (4)' },
+  ],
+};
+</script>
+
+<section class="slide cover" data-slide="cover">
+  <div class="sun"></div>
+  <div class="top"><span class="pill masala" data-k="series"></span><span class="count">1/<i data-k="total"></i></span></div>
+  <div class="title h" data-k="cover.title"></div>
+  <div class="sub" data-k="cover.sub"></div>
+  <img class="botu" data-pose="cover.pose" alt="Botu">
+  <div class="foot"><span data-k="handle"></span><span class="swipe">Swipe karo &rarr;</span></div>
+</section>
+
+<section class="slide content" data-slide="content">
+  <div class="top"><span class="pill" data-k="series"></span><span class="count">2/<i data-k="total"></i></span></div>
+  <div class="head h" data-k="content.head"></div>
+  <div class="gridwrap"><div class="grid" data-grid="blank"></div></div>
+  <div class="clues" data-clues></div>
+  <div class="foot"><span data-k="handle"></span><span class="swipe">Jawab next slide pe &rarr;</span></div>
+</section>
+
+<section class="slide answer" data-slide="answer">
+  <div class="top"><span class="pill sahi">SAHI JAWAB</span><span class="count">3/<i data-k="total"></i></span></div>
+  <div class="head h" data-k="answer.head"></div>
+  <div class="gridwrap"><div class="grid" data-grid="filled"></div></div>
+  <div class="note" data-k="answer.note"></div>
+  <img class="botu" src="../botu/wave.svg" alt="Botu">
+  <div class="foot"><span data-k="handle"></span><span class="swipe">&rarr;</span></div>
+</section>
+
+<section class="slide cta" data-slide="cta">
+  <div class="top"><span class="pill" data-k="series"></span><span class="count" style="color:var(--ink)">4/<i data-k="total"></i></span></div>
+  <div class="title h"><span data-k="cta.title"></span><br><span class="kw" data-k="cta.keyword"></span></div>
+  <div class="sub" data-k="cta.sub"></div>
+  <div class="row" data-chips></div>
+  <img class="botu" src="../botu/pointing.svg" alt="Botu">
+  <div class="foot"><span data-k="handle"></span></div>
+</section>
+
+<script>
+  const get = (o, p) => p.split('.').reduce((a, k) => a && a[k], o);
+  document.querySelectorAll('[data-k]').forEach(el => { el.innerHTML = get(DECK, el.dataset.k); });
+  document.querySelectorAll('[data-pose]').forEach(el => { el.src = `../botu/${get(DECK, el.dataset.pose)}.svg`; });
+  document.querySelector('[data-chips]').innerHTML = DECK.cta.chips.map(c => `<span class="pill">${c}</span>`).join('');
+  document.querySelector('[data-clues]').innerHTML = DECK.words.map(w =>
+    `<div class="clue"><b>${w.n} ${w.dir === 'across' ? 'ACROSS' : 'DOWN'}</b><span>${w.clue}</span></div>`).join('');
+
+  // build the crossword grid from DECK.words
+  const cells = {}; let rows = 0, cols = 0;
+  for (const w of DECK.words) {
+    [...w.answer].forEach((ch, i) => {
+      const r = w.row + (w.dir === 'down' ? i : 0), c = w.col + (w.dir === 'across' ? i : 0);
+      cells[`${r},${c}`] = cells[`${r},${c}`] || { ch };
+      if (i === 0) cells[`${r},${c}`].n = w.n;
+      rows = Math.max(rows, r + 1); cols = Math.max(cols, c + 1);
+    });
+  }
+  const size = Math.min(Math.floor(900 / cols), Math.floor(560 / rows), 130);
+  document.querySelectorAll('[data-grid]').forEach(g => {
+    const filled = g.dataset.grid === 'filled';
+    g.style.gridTemplateColumns = `repeat(${cols}, ${size}px)`;
+    g.style.gridTemplateRows = `repeat(${rows}, ${size}px)`;
+    let html = '';
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const cell = cells[`${r},${c}`];
+      html += cell ? `<div class="cell" style="font-size:${size * 0.62}px">${cell.n ? `<sup>${cell.n}</sup>` : ''}${filled ? cell.ch : ''}</div>`
+                   : '<div class="cell off"></div>';
+    }
+    g.innerHTML = html;
+  });
+
+  const only = new URLSearchParams(location.search).get('slide');
+  if (only) { document.body.classList.add('single'); document.querySelectorAll('.slide').forEach(s => { if (s.dataset.slide !== only) s.remove(); }); }
+</script>
+</body>
+</html>

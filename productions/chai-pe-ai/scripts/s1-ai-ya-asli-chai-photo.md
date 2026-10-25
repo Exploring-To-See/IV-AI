@@ -4,7 +4,7 @@
 |---|---|
 | Series | S1 AI ya Asli? |
 | Slug | `s1-ai-ya-asli-chai-photo` |
-| Length | 30 s (VO 70 words, plus a silent 3-2-1 beat) |
+| Length | 30 s (VO 68 words, including a 3-2-1 countdown) |
 | Format | 9:16 Reel + YouTube Short + Story poll, faceless, Botu voiced by Ishan |
 | Template | `templates/reels/ai-ya-asli/` (its base cut is about 20 s: hold the panels 2 s longer and run the clue card plus the "zoom" tip for about 10 s) |
 | Style | S9 tool-card list with mascot (Botu points, ends on a comment card), in the CHANNEL.md section 7 look |
@@ -30,11 +30,11 @@
 | Layer | Content |
 |---|---|
 | Frame 0 | Both photos already on screen side by side, labelled A and B, Botu peeking between them |
-| VO | "Ek chai asli hai. Ek AI ne banayi." |
+| VO | "Ek chai asli. Ek AI." |
 | On-screen | **AI ya Asli?** |
 
 Alternates for a trial-reel A/B (scored curiosity / specificity / stakes / brand fit, out of 5):
-1. (chosen) "Ek chai asli hai. Ek AI ne banayi." 5 / 4 / 3 / 5
+1. (chosen) "Ek chai asli. Ek AI." 5 / 4 / 3 / 5
 2. "Yeh chai maine banayi... ya AI ne?" with only photo B full screen, then A slides in. 4 / 3 / 3 / 5
 3. "90% log yeh galat bolte hain" is NOT allowed: invented stat. Skipped on purpose.
 
@@ -42,7 +42,7 @@ Alternates for a trial-reel A/B (scored curiosity / specificity / stakes / brand
 
 | Time | VO (Roman Hinglish) | On-screen text | Visual / shot | Botu |
 |---|---|---|---|---|
-| 0.0-1.5 | Ek chai asli hai. Ek AI ne banayi. | **AI ya Asli?** | Title card over the two panels A and B, "?" sticker on the same corner of both | thinking |
+| 0.0-1.5 | Ek chai asli. Ek AI. | **AI ya Asli?** | Title card over the two panels A and B, "?" sticker on the same corner of both | thinking |
 | 1.5-6.0 | Dhyaan se dekho. A ya B? Reveal se pehle comment karo. | Comment **A ya B** | Slow push-in on both panels; comment bubble pops in at the bottom | pointing (at the panels) |
 | 6.0-9.0 | Teen. Do. Ek. | **3 · 2 · 1** | Countdown numbers, a tick sound per number | thinking (big steam) |
 | 9.0-13.0 | B hai AI! Aur A meri asli chai hai, mere phone se. | B = **AI** · A = **ASLI** | Red "AI" stamp on B, green "ASLI" stamp on A; lift the "?" sticker on B | surprised |
@@ -50,7 +50,7 @@ Alternates for a trial-reel A/B (scored curiosity / specificity / stakes / brand
 | 21.0-26.0 | Toh koi bhi photo forward karne se pehle, ek baar zoom karke dekho. | Forward se pehle **ZOOM** | Pinch-zoom gesture on a phone mock (our own drawing) | wave |
 | 26.0-30.0 | Kitne sahi the? Comment mein batao. Kal naya round. | Follow for daily AI tricks | Botu end card, small line "Image B: made with [tool]" | wave |
 
-VO word count: 70 words in 27 s of speaking (2.6 words/s), 3 s countdown. Fits 30 s.
+VO word count: 68 words over 30 s (2.3 words/s overall; the hook is 5 words in 1.5 s, every other beat is at or under 3 words/s). Fits 30 s.
 
 If the real flaw is not the fingers, swap beat 5 to the matching line: "Clue dekho, glass ki lines dekho." / "Clue dekho, steam dekho." / "Clue dekho, likhawat padho." (same word count, same timing).
 
@@ -61,7 +61,7 @@ Before the reveal: "Comment A ya B". End: "Kal naya round" + "Follow for daily A
 ## Instagram caption
 
 ```
-Ek chai asli hai, ek AI ne banayi. Tumne pehchana? ☕
+Ek chai asli hai, ek AI ne banayi. Tumne pehchana?
 
 Reveal se pehle comment karo: A ya B 👇
 

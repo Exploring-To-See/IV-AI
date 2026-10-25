@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chai Pe AI thumbnail</title>
+<!--
+  Chai Pe AI: YouTube long-form thumbnail template, 1280 x 720.
+  Edit the text with URL parameters (or change DEFAULTS below), then screenshot the .thumb element at 1280x720.
+    ?kicker=CHATGPT&line1=PEHLI&line2=BAAR?&series=AI%20ki%20Pathshala&ep=Class%201&pose=pointing&screen=chat
+  Params: kicker (small pill), line1 (Ink), line2 (Masala, outlined), series, ep, pose (wave|thinking|surprised|pointing),
+          screen (chat|none: the phone mock), q (the question shown in the phone chat bubble).
+  Rules (thumbnail-design): 0-4 big words, never the title repeated, one focal point, keep the bottom-right corner
+  clear for YouTube's timestamp, readable at 168 x 94.
+-->
+<style>
+  @font-face { font-family: 'Baloo 2'; font-weight: 800; src: url('../fonts/Baloo2-ExtraBold.ttf') format('truetype'); }
+  @font-face { font-family: 'Baloo 2'; font-weight: 700; src: url('../fonts/Baloo2-Bold.ttf') format('truetype'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('../fonts/Inter-SemiBold.ttf') format('truetype'); }
+  @font-face { font-family: 'Inter'; font-weight: 800; src: url('../fonts/Inter-ExtraBold.ttf') format('truetype'); }
+  :root {
+    --paper: #FFF4E0; --chai: #6B4226; --masala: #FF7A1A; --ink: #1E1A17;
+    --sahi: #21A366; --ai: #E5484D; --steam: rgba(255,255,255,.8);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #2b2623; }
+  .thumb {
+    position: relative; width: 1280px; height: 720px; overflow: hidden;
+    background: var(--paper); font-family: 'Baloo 2', sans-serif; color: var(--ink);
+  }
+  /* big Masala sun behind the phone: the single focal zone */
+  .sun { position: absolute; width: 900px; height: 900px; border-radius: 50%; right: -230px; top: -110px; background: var(--masala); border: 14px solid var(--ink); }
+  .dots { position: absolute; left: 36px; bottom: 34px; width: 220px; height: 120px;
+    background-image: radial-gradient(var(--chai) 22%, transparent 24%); background-size: 28px 28px; opacity: .16; }
+  .text { position: absolute; left: 64px; top: 70px; width: 640px; }
+  .kicker { display: inline-block; font-family: 'Inter'; font-weight: 800; font-size: 44px; letter-spacing: .02em;
+    color: var(--paper); background: var(--ink); padding: 10px 26px 12px; border-radius: 18px; transform: rotate(-3deg); }
+  .big { font-weight: 800; line-height: .86; letter-spacing: -.01em; margin-top: 26px; }
+  .big .l1 { display: block; font-size: 180px; color: var(--ink); }
+  .big .l2 { display: block; font-size: 180px; color: var(--masala);
+    -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; }
+  .series { position: absolute; left: 64px; bottom: 52px; display: flex; align-items: center; gap: 14px;
+    font-family: 'Inter'; font-weight: 800; font-size: 30px; color: var(--chai); }
+  .series b { background: var(--masala); color: var(--ink); border: 4px solid var(--ink); border-radius: 12px; padding: 2px 14px; }
+  /* phone mock: generic chat app, no third-party logos */
+  .phone { position: absolute; left: 744px; top: 88px; width: 290px; height: 600px; border-radius: 46px;
+    background: var(--ink); padding: 14px; transform: rotate(-7deg); box-shadow: 18px 22px 0 rgba(30,26,23,.25); }
+  .screen { width: 100%; height: 100%; border-radius: 34px; background: #FFFFFF; overflow: hidden; display: flex; flex-direction: column; }
+  .bar { height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 2px solid #EEE6DA;
+    font-family: 'Inter'; font-weight: 800; font-size: 22px; color: var(--ink); }
+  .bar i { width: 30px; height: 30px; border-radius: 50%; background: var(--masala); display: inline-block; }
+  .msgs { flex: 1; padding: 22px 18px; display: flex; flex-direction: column; gap: 16px; }
+  .me { align-self: flex-end; max-width: 94%; background: var(--masala); color: var(--ink); font-family: 'Inter'; font-weight: 600;
+    font-size: 20px; line-height: 1.25; padding: 12px 16px; border-radius: 20px 20px 6px 20px; }
+  .bot { align-self: flex-start; width: 88%; background: #F4EEE4; border-radius: 20px 20px 20px 6px; padding: 16px; display: grid; gap: 10px; }
+  .bot span { height: 12px; border-radius: 6px; background: #D9CDBB; }
+  .input { margin: 0 14px 16px; height: 52px; border-radius: 26px; border: 2px solid #E6DCCD; }
+  .botu { position: absolute; width: 550px; height: 550px; right: -100px; bottom: -34px; transform: scaleX(-1); }
+  .hide { display: none !important; }
+</style>
+</head>
+<body>
+<div class="thumb" id="thumb">
+  <div class="sun"></div>
+  <div class="dots"></div>
+  <div class="phone" id="phone">
+    <div class="screen">
+      <div class="bar"><i></i>AI Chat</div>
+      <div class="msgs">
+        <div class="me" id="q"></div>
+        <div class="bot"><span style="width:92%"></span><span style="width:78%"></span><span style="width:86%"></span><span style="width:54%"></span></div>
+      </div>
+      <div class="input"></div>
+    </div>
+  </div>
+  <img class="botu" id="botu" alt="Botu">
+  <div class="text">
+    <span class="kicker" id="kicker"></span>
+    <div class="big"><span class="l1" id="line1"></span><span class="l2" id="line2"></span></div>
+  </div>
+  <div class="series"><b id="series"></b><span id="ep"></span></div>
+</div>
+<script>
+  const DEFAULTS = { kicker: 'CHATGPT', line1: 'PEHLI', line2: 'BAAR?', series: 'AI ki Pathshala', ep: 'Class 1',
+    pose: 'pointing', screen: 'chat', q: 'Leave application likh do' };
+  const P = Object.assign({}, DEFAULTS, Object.fromEntries(new URLSearchParams(location.search)));
+  for (const k of ['kicker', 'line1', 'line2', 'series', 'ep', 'q']) document.getElementById(k).textContent = P[k];
+  if (!P.kicker) document.getElementById('kicker').classList.add('hide');
+  if (P.screen === 'none') document.getElementById('phone').classList.add('hide');
+  document.getElementById('botu').src = `../botu/${P.pose}.svg`;
+</script>
+</body>
+</html>

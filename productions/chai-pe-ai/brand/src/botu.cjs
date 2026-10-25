@@ -39,6 +39,11 @@ const STEAM = {
     'M620,270 C674,222 576,186 624,128 C656,88 706,104 698,144 C691,178 644,170 646,138',
   ].map(d => steamStroke(d, 22)).join('') +
     steamStroke('M456,104 C456,26 572,20 572,92 C572,146 512,148 512,200', 26) + steamDot(512, 250, 18),
+  short: [
+    'M444,262 C420,236 466,220 446,190',
+    'M512,258 C486,228 538,208 512,170',
+    'M580,262 C556,236 602,220 584,190',
+  ].map(d => steamStroke(d, 24)).join(''),
   pop: [
     'M450,262 C432,232 466,214 450,184',
     'M512,256 C492,220 532,196 512,150',
@@ -99,6 +104,8 @@ function face(kind) {
       return eye(452, 450, 25) + eye(572, 450, 25) + cheeks +
         `<path d="M470,496 Q512,556 554,496 Z" fill="${C.ink}" stroke="${C.ink}" stroke-width="8" stroke-linejoin="round"/>` +
         `<path d="M492,526 Q512,512 532,526 Q522,542 512,542 Q502,542 492,526 Z" fill="${C.masala}"/>`;
+    case 'avatar':
+      return eye(448, 448, 33) + eye(576, 448, 33) + cheeks + `<path d="M470,500 Q512,546 554,500" fill="none" stroke="${C.ink}" stroke-width="17" stroke-linecap="round"/>`;
     default:
       return eye(452, 450, 25) + eye(572, 450, 25) + cheeks + smile('M476,500 Q512,536 548,500');
   }
@@ -146,6 +153,9 @@ function collar() {
 let counter = 0;
 function botuGroup(pose = 'wave') {
   const uid = `${pose}-${++counter}`;
+  if (pose === 'avatar') {
+    return STEAM.short + head('avatar', uid) + collar();
+  }
   if (pose === 'face') {
     return STEAM.normal + head('wave', uid) + collar();
   }

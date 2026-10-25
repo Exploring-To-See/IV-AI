@@ -4,7 +4,7 @@
 |---|---|
 | Series | S1 AI ya Asli? |
 | Slug | `s1-ai-ya-asli-voice` |
-| Length | 34 s (Botu VO about 75 words + two 3 s clips + a 3 s countdown) |
+| Length | 34 s (Botu VO 64 words + two 3 s clips) |
 | Format | 9:16 Reel + YouTube Short + Story poll (story uses a quiz sticker, audio on) |
 | Template | `templates/reels/ai-ya-asli/` with the image panels swapped for two waveform cards (A and B) that light up while their clip plays |
 | Style | S9 tool-card list with mascot, CHANNEL.md look |
@@ -33,11 +33,11 @@ Both clips say the same line, about 3 s long:
 | Layer | Content |
 |---|---|
 | Frame 0 | Two waveform cards A and B, both grey, a "SOUND ON" pill blinking once |
-| VO | "Ek awaaz insaan ki hai. Ek AI ki." |
+| VO | "Ek awaaz asli. Ek AI." |
 | On-screen | **AI ya Asli?** Awaaz edition |
 
 Alternates (curiosity / specificity / stakes / brand fit):
-1. (chosen) "Ek awaaz insaan ki hai. Ek AI ki." 5 / 4 / 3 / 5
+1. (chosen) "Ek awaaz asli. Ek AI." 5 / 4 / 3 / 5
 2. "Agar yeh awaaz tumhe call kare, pehchaan loge?" 4 / 3 / 5 / 4 (strong stakes; save it as the trial-reel variant, it also sets up S4)
 3. "Sound on karo, ek test hai." 3 / 2 / 2 / 4
 
@@ -45,17 +45,17 @@ Alternates (curiosity / specificity / stakes / brand fit):
 
 | Time | VO (Roman Hinglish) | On-screen text | Visual / shot | Botu |
 |---|---|---|---|---|
-| 0.0-1.5 | Ek awaaz insaan ki hai. Ek AI ki. | **AI ya Asli?** Awaaz edition | Title card over two grey waveform cards | thinking |
+| 0.0-1.5 | Ek awaaz asli. Ek AI. | **AI ya Asli?** Awaaz edition | Title card over two grey waveform cards | thinking |
 | 1.5-4.0 | Sound on karo, aur dhyaan se suno. | **SOUND ON** | Speaker icon pulses once (calm ease-out) | pointing (at the speaker icon) |
 | 4.0-8.0 | (CLIP A plays) | A: "Bhaiya, ek cutting dena, adrak thoda zyada." | Card A lights up, waveform moves with the clip | listening pose: thinking |
 | 8.0-12.0 | (CLIP B plays) | B: "Bhaiya, ek cutting dena, adrak thoda zyada." | Card B lights up | thinking |
 | 12.0-14.0 | A ya B? Abhi comment karo. | Comment **A ya B** | Comment bubble | pointing |
 | 14.0-17.0 | Teen. Do. Ek. | **3 · 2 · 1** | Countdown with ticks | thinking (big steam) |
-| 17.0-21.0 | A hai AI! B ek asli insaan ki awaaz hai, permission ke saath. | A = **AI** · B = **ASLI** | Red "AI" stamp on A, green "ASLI" stamp on B | surprised |
+| 17.0-21.0 | A hai AI! B asli insaan hai, permission ke saath. | A = **AI** · B = **ASLI** | Red "AI" stamp on A, green "ASLI" stamp on B | surprised |
 | 21.0-28.0 | Clue suno: asli awaaz mein saans hoti hai, thoda upar neeche. AI wali aksar ekdum smooth aur ek jaisi. | Clue: **saans** suno | Replay 1 s of each clip; a breath icon on B, a flat line icon on A | pointing |
-| 28.0-34.0 | Aur haan, AI se ab kisi ki awaaz ki copy bhi ban sakti hai. Isliye Scam Pakdo wala episode zaroor dekhna. Follow karo. | Follow for daily AI tricks | Botu end card + disclosure line | wave |
+| 28.0-34.0 | AI se awaaz ki copy bhi ban sakti hai. Scam Pakdo episode zaroor dekhna. | Follow for daily AI tricks | Botu end card + disclosure line | wave |
 
-VO is about 75 words in 25 s of Botu speaking (about 3 words/s in the last beat, so read beat 9 brisk; cut "aur haan" if it runs long), plus 8 s of clips and 3 s countdown.
+Botu VO is 64 words over 26 s of speaking (2.5 words/s; hook 5 words in 1.5 s), plus 8 s of clips. Fits 34 s.
 
 ## CTA
 

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Caption style sample</title>
+<!-- Reference frame for the burned-in caption style (CHANNEL.md section 7). Rendered to brand/caption-style.png. -->
+<style>
+  @font-face { font-family: 'Baloo 2'; font-weight: 800; src: url('../fonts/Baloo2-ExtraBold.ttf') format('truetype'); }
+  @font-face { font-family: 'Inter'; font-weight: 700; src: url('../fonts/Inter-Bold.ttf') format('truetype'); }
+  :root { --paper: #FFF4E0; --chai: #6B4226; --masala: #FF7A1A; --ink: #1E1A17; --sahi: #21A366; --ai: #E5484D; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  #frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+  /* stand-in for footage: soft shapes, not a photo */
+  .bg1 { position: absolute; width: 1400px; height: 1400px; border-radius: 50%; left: -300px; top: -380px; background: #2E2723; }
+  .bg2 { position: absolute; width: 900px; height: 900px; border-radius: 50%; right: -380px; top: 760px; background: #3A312B; }
+  .botu { position: absolute; width: 760px; height: 760px; left: 160px; top: 330px; }
+  .tags { position: absolute; top: 170px; left: 0; right: 0; display: flex; justify-content: center; gap: 24px; }
+  .tag { font-family: 'Baloo 2'; font-weight: 800; font-size: 64px; line-height: 1; padding: 18px 40px 10px; border-radius: 22px; border: 6px solid var(--ink); color: #fff; }
+  .tag.asli { background: var(--sahi); } .tag.ai { background: var(--ai); }
+  /* THE caption style: Baloo 2 ExtraBold, white, 6 px Ink outline (12 px stroke painted under the fill), key word in Masala */
+  .cap { position: absolute; left: 90px; right: 90px; top: 1180px; text-align: center;
+    font-family: 'Baloo 2'; font-weight: 800; font-size: 104px; line-height: 1.02; color: #fff;
+    -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill; }
+  .cap b { color: var(--masala); }
+  .note { position: absolute; left: 90px; right: 90px; bottom: 380px; text-align: center; font-family: 'Inter'; font-weight: 700; font-size: 34px; color: var(--paper); opacity: .85; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div class="bg1"></div><div class="bg2"></div>
+  <div class="tags"><span class="tag asli">ASLI</span><span class="tag ai">AI</span></div>
+  <img class="botu" src="../botu/surprised.svg" alt="Botu">
+  <div class="cap">Ye photo <b>AI</b> ne banayi hai?</div>
+  <div class="note">Caption style: Baloo 2 ExtraBold, white, 6 px Ink outline, key word Masala</div>
+</div>
+</body>
+</html>
