@@ -84,6 +84,9 @@ Sources: FBI IC3 public service announcement on generative AI fraud (Dec 2024); 
 
 ## FACT CHECK
 
+Orchestrator QA, 25 Oct 2026: read FBI IC3 PSA I-120324-PSA (3 Dec 2024, https://www.ic3.gov/PSA/2024/PSA241203: "Create a secret word or phrase with your family to verify their identity"; section "AI-Generated Audio, aka Vocal Cloning") and FTC consumer alert "Scammers use AI to enhance their family emergency schemes" (20 Mar 2023: call the person back on a number you know is theirs). Code-word and call-back rules confirmed. 1930 and cybercrime.gov.in confirmed via the RBI release of 2 Feb 2024 (prid=57244).
+
+
 | # | Claim | How to verify | Status |
 |---|---|---|---|
 | 1 | "AI se ab kisi ki awaaz ki copy ban sakti hai. Thodi si recording se." | US FTC consumer alert "Scammers use AI to enhance their family emergency schemes" (March 2023) says a short audio clip can be enough; FBI IC3 PSA "Criminals Use Generative AI to Facilitate Financial Fraud" (I-120324-PSA, 3 Dec 2024) describes vocal cloning. Open both and quote the line in the edit file | verify source pages before posting |
