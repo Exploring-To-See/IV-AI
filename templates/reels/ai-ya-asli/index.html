@@ -17,7 +17,7 @@
     {"id":"cta","type":"string","label":"End card CTA","default":"Follow for daily AI tricks"},
     {"id":"brand","type":"string","label":"End card wordmark","default":"Chai Pe AI"},
     {"id":"handle","type":"string","label":"Handle on the end card (check it is yours first)","default":"@chaipe.ai"},
-    {"id":"botu","type":"string","label":"Botu image URL for the end card (blank = built-in SVG Botu)","default":""},
+    {"id":"botu","type":"string","label":"Botu image for the end card (blank = built-in animated SVG Botu)","default":"assets/botu-wave.svg"},
     {"id":"captions","type":"string","label":"Caption track: start-end text, one per |, *word* = Masala keyword","default":"0.0-1.5 AI ya *Asli*? Chalo khelte hain!|1.6-4.0 Ek photo *AI* ne banayi hai, ek asli hai.|4.1-6.4 Dhyan se dekho aur *comment* karo: A ya B?|6.5-7.9 Ready? *Countdown!*|8.0-10.9 Teen... do... *ek!*|11.0-13.4 *A* hai AI! B bilkul asli.|13.5-16.9 Haath ki *ungliyan* gino. A mein chhe hain!|17.0-20.0 Roz ek AI trick ke liye *follow* karo!"},
     {"id":"hookSeconds","type":"number","label":"Title card length (s)","default":1.5,"min":1,"max":3,"step":0.1},
     {"id":"lookSeconds","type":"number","label":"Looking time before the countdown (s)","default":6.5,"min":3,"max":12,"step":0.1},
@@ -52,7 +52,7 @@
       #titleWrap { position: absolute; left: 0; right: 0; top: 200px; height: 150px; display: flex; justify-content: center; }
       #title { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 132px; line-height: 1.1; white-space: nowrap; transform-origin: 50% 0; }
       #title .w-ai { color: var(--aiRed); }
-      #title .w-asli { color: var(--sahi); }
+      #title .w-asli { color: color-mix(in srgb, var(--sahi) 90%, var(--ink)); } /* Sahi on Paper is 2.97:1; a 10% Ink mix clears AA large text */
       #kicker { position: absolute; left: 80px; right: 80px; top: 1010px; text-align: center; font-weight: 700; font-size: 50px; line-height: 1.25; color: var(--chai); }
 
       /* Panels A and B */
@@ -62,13 +62,13 @@
       .frame { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; background: #FFFFFF; box-shadow: 0 0 0 6px var(--ink), 0 22px 40px rgba(30, 26, 23, 0.22); }
       .plate { position: absolute; inset: 0; background-size: cover; background-position: center; transform-origin: 50% 50%; }
       .plate svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-      .ph-note { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font-weight: 500; font-size: 22px; letter-spacing: 0.06em; color: color-mix(in srgb, var(--chai) 70%, transparent); text-transform: uppercase; }
+      .ph-note { position: absolute; left: 90px; right: 20px; top: 26px; text-align: center; font-weight: 500; font-size: 22px; letter-spacing: 0.06em; color: color-mix(in srgb, var(--chai) 70%, transparent); text-transform: uppercase; }
       .txtcard { position: absolute; inset: 0; padding: 120px 40px 40px; box-sizing: border-box; background: var(--paper); font-weight: 700; font-size: 40px; line-height: 1.3; color: var(--ink); }
       .txtcard::before { content: "\201C"; position: absolute; left: 34px; top: 10px; font-family: "Baloo 2", sans-serif; font-size: 150px; line-height: 1; color: var(--masala); }
       .badge { position: absolute; top: -26px; left: -18px; width: 96px; height: 96px; border-radius: 50%; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 64px; line-height: 1; padding-top: 6px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(30, 26, 23, 0.3); }
       .verdict { position: absolute; inset: -6px; border-radius: 34px; border: 14px solid transparent; opacity: 0; pointer-events: none; }
       .flash { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; }
-      .stampWrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+      .stampWrap { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 120px; box-sizing: border-box; } /* low on the panel so the clue area stays visible */
       .stamp { padding: 6px 34px 0; border-radius: 22px; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 132px; line-height: 1.15; letter-spacing: 0.02em; color: #FFFFFF; box-shadow: inset 0 0 0 7px rgba(255, 255, 255, 0.9), 0 0 0 7px var(--ink), 0 18px 30px rgba(30, 26, 23, 0.35); opacity: 0; }
 
       /* Countdown */
@@ -99,6 +99,7 @@
       /* Burned-in caption track (VO). Band 1290-1470 px, clear of the panels and the Instagram UI. */
       #caps { position: absolute; left: 60px; right: 60px; top: 1290px; height: 180px; }
       .cap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 68px; line-height: 1.12; color: #FFFFFF; -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill; opacity: 0; }
+      .cap .capIn { max-width: 100%; }
       .cap .kw { color: var(--masala); }
     </style>
   </head>
@@ -120,7 +121,7 @@
       <div id="end">
         <div class="dots" data-layout-ignore></div>
         <div class="tex" data-layout-ignore></div>
-        <div id="botuWrap"></div>
+        <div id="botuWrap" data-layout-allow-overflow></div>
         <div id="wordmark"></div>
         <div id="ctaRow"><div id="cta"></div></div>
         <div id="handle"></div>
@@ -200,8 +201,8 @@
         if (img) content = "";
         else if (txt) content = `<div class="txtcard">${esc(txt)}</div>`;
         else content = handSVG(isAI ? 6 : 5, k === "A" ? -4 : 3) + `<div class="ph-note">placeholder · image${k}</div>`;
-        const ring = `<svg viewBox="0 0 460 680" style="position:absolute;inset:0;width:100%;height:100%"><circle class="clueRing" cx="${(Number(v.clueX) / 100) * 460}" cy="${(Number(v.clueY) / 100) * 680}" r="${Number(v.clueSize) * (460 / 460)}" fill="none" stroke="${C.ai}" stroke-width="12" stroke-linecap="round" stroke-dasharray="6 0" /></svg>`;
-        el.innerHTML = `<div class="frame"><div class="plate">${content}${isAI ? ring : ""}</div><div class="flash"></div></div>
+        const ring = `<svg data-layout-ignore viewBox="0 0 460 680" style="position:absolute;inset:0;width:100%;height:100%"><circle class="clueRing" cx="${(Number(v.clueX) / 100) * 460}" cy="${(Number(v.clueY) / 100) * 680}" r="${Number(v.clueSize) * (460 / 460)}" fill="none" stroke="${C.ai}" stroke-width="12" stroke-linecap="round" /></svg>`;
+        el.innerHTML = `<div class="frame"><div class="plate" data-layout-allow-overflow>${content}${isAI ? ring : ""}</div><div class="flash"></div></div>
           <div class="verdict" style="border-color:${isAI ? C.ai : C.sahi}"></div>
           <div class="stampWrap"><div class="stamp" style="background:${isAI ? C.ai : C.sahi}">${isAI ? "AI" : "ASLI"}</div></div>
           <div class="badge">${k}</div>`;
@@ -212,12 +213,11 @@
 
       // ---- Botu (built-in SVG: round robot, cutting-chai glass head, steam) ----
       const botuSVG = `<svg viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg">
-        <g id="steam" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="14" stroke-linecap="round">
-          <path class="wisp" d="M160 150 C140 120 180 100 160 70 C145 50 165 35 160 20" />
-          <path class="wisp" d="M205 145 C185 112 225 92 205 60 C190 38 212 22 205 6" />
-          <path class="wisp" d="M250 150 C230 120 270 100 250 70 C235 50 255 35 250 20" />
+        <g id="steam" fill="none" stroke-linecap="round">
+          <g class="wisp"><path d="M160 150 C140 120 180 100 160 70 C145 50 165 35 160 20" stroke="${C.chai}" stroke-opacity="0.22" stroke-width="24"/><path d="M160 150 C140 120 180 100 160 70 C145 50 165 35 160 20" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="13"/></g>
+          <g class="wisp"><path d="M205 145 C185 112 225 92 205 60 C190 38 212 22 205 6" stroke="${C.chai}" stroke-opacity="0.22" stroke-width="24"/><path d="M205 145 C185 112 225 92 205 60 C190 38 212 22 205 6" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="13"/></g>
+          <g class="wisp"><path d="M250 150 C230 120 270 100 250 70 C235 50 255 35 250 20" stroke="${C.chai}" stroke-opacity="0.22" stroke-width="24"/><path d="M250 150 C230 120 270 100 250 70 C235 50 255 35 250 20" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="13"/></g>
         </g>
-        <g id="steamLine" fill="none" stroke="${C.ink}" stroke-opacity="0.12" stroke-width="20" stroke-linecap="round"></g>
         <!-- legs -->
         <rect x="140" y="470" width="40" height="62" rx="16" fill="${C.chai}" stroke="${C.ink}" stroke-width="7"/>
         <rect x="220" y="470" width="40" height="62" rx="16" fill="${C.chai}" stroke="${C.ink}" stroke-width="7"/>
@@ -253,6 +253,8 @@
       </svg>`;
       const botuUrl = String(v.botu || "").trim();
       $("botuWrap").innerHTML = botuUrl ? `<img src="${esc(botuUrl)}" alt="Botu">` : botuSVG;
+      // Brand-kit art is square (1024x1024); give it a square slot.
+      if (botuUrl) Object.assign($("botuWrap").style, { left: "250px", top: "330px", width: "580px", height: "580px" });
 
       // ---- Captions: "start-end text", *word* = keyword in Masala ----
       const caps = String(v.captions).split("|").map((s) => s.trim()).filter(Boolean).map((raw) => {
@@ -268,7 +270,7 @@
       // 0 - hookEnd: title card. Visible from frame 0 (first frame = thumbnail), slow push-in, then it settles into the header.
       tl.fromTo("#title", { y: 520, scale: 1.5 }, { y: 520, scale: 1.58, duration: T.hookEnd - 0.35, ease: "none" }, 0);
       tl.to("#title", { y: 0, scale: 1, duration: 0.6, ease: E }, T.hookEnd - 0.35);
-      tl.fromTo("#kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 0.15);
+      tl.fromTo("#kicker", { opacity: 1, y: 8 }, { opacity: 1, y: 0, duration: T.hookEnd - 0.35, ease: "none" }, 0); // on screen from frame 0 (thumbnail)
       tl.to("#kicker", { opacity: 0, y: -10, duration: 0.2, ease: "power2.in" }, T.hookEnd - 0.35);
 
       // Panels slide up in, B 0.1 s after A; stills get a slow push-in for the rest of the game.
@@ -308,23 +310,25 @@
         const at = T.reveal + i * 0.3;
         tl.fromTo(p.stamp, { opacity: 0, scale: 1.7, rotation: p.isAI ? -16 : 14 }, { opacity: 1, scale: 1, rotation: p.isAI ? -9 : 7, duration: 0.24, ease: E }, at);
         tl.fromTo(p.verdict, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: E }, at);
-        if (p.isAI) tl.fromTo(p.flash, { opacity: 0.7 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, at);
+        if (p.isAI) tl.fromTo(p.flash, { opacity: 0.7 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, at);
       });
 
       // Clue: card rises into the prompt row, the real panel steps back, the AI panel pushes in to the clue and a red ring draws round it.
       const ai = panels[aiKey], real = order[1];
       tl.fromTo("#clue", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, T.clue);
-      tl.to(real.el, { opacity: 0.45, duration: 0.4, ease: E }, T.clue);
+      tl.to(real.plate, { opacity: 0.4, duration: 0.4, ease: E }, T.clue);
       tl.to(ai.stamp, { opacity: 0.0, duration: 0.3, ease: "power2.in" }, T.clue);
-      tl.fromTo(ai.plate, { scale: 1.06, transformOrigin: `${v.clueX}% ${v.clueY}%` }, { scale: 1.22, duration: Number(v.clueSeconds), ease: "power2.out" }, T.clue);
+      tl.fromTo(ai.plate, { scale: 1.06, transformOrigin: `${v.clueX}% ${v.clueY}%` }, { scale: 1.22, duration: Number(v.clueSeconds), ease: "power2.out", immediateRender: false }, T.clue);
       if (ai.ring) {
         const rc = 2 * Math.PI * Number(v.clueSize);
         ai.ring.setAttribute("stroke-dasharray", rc.toFixed(1));
-        tl.fromTo(ai.ring, { attr: { "stroke-dashoffset": rc } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.out" }, T.clue + 0.25);
+        tl.fromTo(ai.ring, { opacity: 0, attr: { "stroke-dashoffset": rc } }, { opacity: 1, attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.out" }, T.clue + 0.25); // hidden until drawn: a round cap would leave a give-away dot
       }
 
       // Botu end card: paper wipes up, Botu drops in with one damped bounce (the only bounce allowed), steam keeps rising.
       tl.fromTo("#end", { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: E }, T.end);
+      // Once the end card covers the game, take the game layers out so nothing hidden is left on screen.
+      tl.set(["#panelA", "#panelB", "#clue", "#titleWrap"], { opacity: 0 }, T.end + 0.5);
       const bt = T.end + 0.3;
       tl.fromTo("#botuWrap", { y: -1100, scaleX: 1, scaleY: 1 }, { y: 0, duration: 0.45, ease: "power2.in" }, bt);
       tl.to("#botuWrap", { scaleX: 1.07, scaleY: 0.92, duration: 0.08, ease: "power1.out" }, bt + 0.45);
@@ -334,9 +338,13 @@
         const wisps = document.querySelectorAll("#botuWrap .wisp");
         const reps = Math.max(1, Math.ceil((T.total - T.end) / 1.2));
         wisps.forEach((w, i) => {
-          tl.fromTo(w, { y: 18, opacity: 0 }, { y: -24, opacity: 1, duration: 1.2, ease: "sine.inOut", repeat: reps, yoyo: false, keyframes: undefined }, T.end + 0.2 + i * 0.25);
+          tl.fromTo(w, { y: 18, opacity: 0 }, { y: -24, opacity: 1, duration: 1.2, ease: "sine.inOut", repeat: reps }, T.end + 0.2 + i * 0.25);
         });
         tl.fromTo("#botuWrap #wave", { rotation: 0, svgOrigin: "300 390" }, { rotation: -14, duration: 0.3, ease: "sine.inOut", repeat: 5, yoyo: true }, bt + 1.0);
+      } else {
+        // Image Botu: a slow sway after landing keeps the end card alive.
+        const sw = Math.max(1, Math.floor((T.total - bt - 0.9) / 0.8));
+        tl.fromTo("#botuWrap", { rotation: 0 }, { rotation: 3, duration: 0.8, ease: "sine.inOut", repeat: sw, yoyo: true }, bt + 0.9);
       }
       tl.fromTo("#wordmark", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, T.end + 0.75);
       tl.fromTo("#ctaRow", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, T.end + 1.0);
@@ -346,7 +354,7 @@
       caps.forEach((c) => {
         const el = document.createElement("div");
         el.className = "cap";
-        el.innerHTML = esc(c.text).replace(/\*([^*]+)\*/g, '<span class="kw">$1</span>');
+        el.innerHTML = '<div class="capIn">' + esc(c.text).replace(/\*([^*]+)\*/g, '<span class="kw">$1</span>') + '</div>';
         capsEl.appendChild(el);
         tl.fromTo(el, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, c.a);
         tl.set(el, { opacity: 0 }, Math.min(c.b, T.total));
