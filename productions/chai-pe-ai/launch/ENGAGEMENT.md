@@ -19,7 +19,7 @@ Rules that sit over everything here:
 |---|---|---|
 | `PROMPT` | Every S2 post that uses a typed prompt (Days 3, 16, 23, 30 in `CALENDAR-30.md`) | That post's exact prompt, copied from its script file |
 | `LENS` | `s2-photo-translate` (Day 6): no typed prompt, the "prompt" is the camera | The Google Lens steps from the script |
-| `ANSWERS` | Every C1 carousel (Days 6, 13, 20, 27) | The answers, as text, plus the answers slide image |
+| `ANSWERS` | Every C1 carousel (Days 6, 13, 20, 27) | The answers as text, plus the printable answer sheet (or the answers slide image) |
 
 S1, S3 and S5 posts ask for an answer, not a keyword (`A` ya `B`, `1` ya `2`, "apna sawaal"); they get a public reply, not a DM (section 2.3). S4 posts ask for a send to the family group, not a comment. YouTube has no DMs: there the pinned comment carries the prompt or answer.
 
@@ -70,18 +70,22 @@ Kaam aaya? Ghar mein jise zaroorat ho, usse bhej do.
 ```
 If the phone's menus have changed when you record (the script says to rename taps to what the phone shows), change the steps line here to match the reel.
 
-**ANSWERS, Day 6, `c1-ai-crossword`:**
+**ANSWERS, Day 6, `c1-ai-crossword`** (closing line and sheet from the script; answers copied from its slide 7):
 ```
 Namaste! Botu yahan ☕ Aapne ANSWERS likha tha, ye lo:
 
-[ANSWERS: paste the answer list from c1-ai-crossword.md, one per line, e.g. "1 Across: ..."]
+1 PROMPT: AI ko diya gaya sawaal ya instruction
+2 IMAGE: AI image, AI ki banayi photo
+3 CHATBOT: baat karke jawab dene wala app
+4 DEEPFAKE: AI se bana nakli video, photo ya audio
+5 CLONE: voice clone, awaaz ki AI copy
 
-Kitne sahi the? Reply mein number bhejo, Botu ko jaanna hai! - Botu
+Yeh lo sheet! Bachchon ke saath try karo. Agla crossword next Saturday. - Botu
 
 Kaam aaya? Ghar mein jise zaroorat ho, usse bhej do.
 (Chai Pe AI kabhi OTP, password, paise ya photo nahi maangta.)
 ```
-Attach the answers slide image (from the carousel export) after the text. Paste the list from the script file exactly; do not retype the answers from memory.
+Then send the printable DM sheet PNG the script describes (T3's carousel template). "Agla crossword next Saturday" is kept true by the calendar: Crossword #2 is Day 13.
 
 **Later posts (Days 13 to 30):** same shape. Copy the prompt or answers from that post's script file the Sunday you script it, and save the finished DM in your phone's notes app under the keyword and day ("PROMPT Day 16"), so sending is copy, paste, send.
 

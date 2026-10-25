@@ -80,10 +80,10 @@ All under profile, menu (three lines), **Settings and activity** (check in app f
 
 | Setting | Set to | Why |
 |---|---|---|
-| Accounts Center, Password and security, **Two-factor authentication** | On (authenticator app or SMS) | A channel about scams cannot get hacked |
+| Accounts Center, Password and security, **Two-factor authentication** | On (authenticator app or SMS) | A channel about scams cannot afford to get hacked |
 | **Account privacy** | Public (professional accounts are public; this is the moment the account becomes visible, so do it on launch day only) | Reels need to reach non-followers |
 | **Messages and story replies**, Message controls | Let people who do not follow you send message requests | Comment-to-get DMs (`ENGAGEMENT.md`) |
-| **Hidden Words** | Turn on hiding of offensive comments and message requests; add custom words: `whatsapp me`, `earn daily`, `guaranteed return`, `dm for paid`, `telegram` (spam phrases only; do not hide words like "scam" or "OTP", people use them in real questions) | Bots will spam "earn money" comments under a scam-awareness channel |
+| **Hidden Words** | Turn on hiding of offensive comments and message requests; add custom words: `whatsapp me`, `earn daily`, `guaranteed return`, `dm for paid`, `telegram` (spam phrases only; do not hide words like "scam" or "OTP", people use them in real questions) | Keeps "earn money" spam off a scam-awareness channel |
 | **Comments** | Allow from everyone | Every series asks for a comment |
 | **Sharing and reuse** | Allow sharing of posts and reels to stories: On. Allow remixing: your call (On helps reuse; Off keeps Botu's reels intact) | Story reshares extend reach |
 | **Data usage and media quality**, Upload at highest quality | On | Reels look soft otherwise |
@@ -102,13 +102,13 @@ When you post, before **Share**:
 ### 1.6 Story highlights (5)
 A highlight needs at least one story. On Day 0, post these five stories (one image each, the highlight cover file is fine as the story image, with the text below added as a text sticker), then add each to its highlight.
 
-| # | Highlight name (short: Instagram cuts long names, check in app) | Cover file | Cover icon (drawn by T3 in the brand kit) | Day-0 story text |
+| # | Highlight name (short: Instagram cuts long names, check in app) | Cover file | Cover icon (as drawn in the brand kit: each cover is Masala with a Paper disc, Ink ring, one icon) | Day-0 story text |
 |---|---|---|---|---|
-| 1 | Start | `brand/highlights/start.png` | Botu waving | "Namaste! Main Botu. Roz ek AI trick, chai ke time mein. Shuru yahan se." |
-| 2 | AI ya Asli? | `brand/highlights/ai-ya-asli.png` | A / B cards with a question mark | "Har Monday game: do photo, ek AI ki. Pakad sakte ho?" |
-| 3 | Prompts | `brand/highlights/prompts.png` | Chat bubble with a pencil | "Jo prompt aapne maange, sab yahan milenge." |
-| 4 | Scam Pakdo | `brand/highlights/scam-pakdo.png` | Shield or warning sign | "AI scam se family ko bachao. Har Thursday." |
-| 5 | Sawaal | `brand/highlights/sawaal.png` | Question mark in a speech bubble | "Koi sawaal bewakoof nahi. Har Friday jawab." |
+| 1 | Start | `brand/highlights/start.png` | Botu's face | "Namaste! Main Botu. Roz ek AI trick, chai ke time mein. Shuru yahan se." |
+| 2 | AI ya Asli? | `brand/highlights/ai-ya-asli.png` | Two cards: green tick (Asli) and red cross (AI) | "Har Monday game: do photo, ek AI ki. Pakad sakte ho?" |
+| 3 | Prompts | `brand/highlights/prompts.png` | Chai-brown chat bubble with text lines | "Jo prompt aapne maange, sab yahan milenge." |
+| 4 | Scam Pakdo | `brand/highlights/scam-pakdo.png` | Magnifying glass over a red warning sign | "AI scam se family ko bachao. Har Thursday." |
+| 5 | Sawaal | `brand/highlights/sawaal.png` | Big Masala question mark | "Koi sawaal bewakoof nahi. Har Friday jawab." |
 
 How (check in app): profile, **New** (the + circle under the bio), pick the story, name it, **Edit cover**, choose the cover image from your phone's gallery, **Done**. After that, add each day's story to the matching highlight (`CALENDAR-30.md` "Story of the day" column says which).
 
@@ -181,7 +181,7 @@ Chai Pe AI, AI in Hindi, AI Hindi mein, ChatGPT Hindi, ChatGPT kaise use kare, A
 
 ### 2.5 Per-upload settings (every Short and long-form)
 - **Shorts:** upload the clean 9:16 export from the edit, never a file downloaded back from Instagram (no other-app watermark). Title and description from the script file; `#Shorts` plus the YouTube tags from `HASHTAGS.md` in the description.
-- **Related video** on each Short (check in app): link `l1-chatgpt-pehli-baar` from Day 7 onwards, so Shorts viewers can tap through to the full class.
+- **Related video** on each Short (check in app): from Day 7, link S2 and S3 Shorts (and any Short about using an AI app) to `l1-chatgpt-pehli-baar`, so Shorts viewers can tap through to the full class; from Day 28, link S4 Shorts to `l4-family-scam-guide`. Re-link older Shorts when a closer long-form comes out.
 - **Altered or synthetic content** (check in app; YouTube asks this on upload): answer **Yes** for every S1 "AI ya Asli?" upload and any video with a realistic AI image, voice or video. Answer No for screen recordings of a chat app.
 - **Made for kids:** No.
 - **Long-form:** custom thumbnail from `brand/thumbnail-template/`, chapters in the description (from the L1 script), and upload the subtitle file (made from the script) in Subtitles so search can read the words.
