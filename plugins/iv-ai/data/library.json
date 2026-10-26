@@ -1,6 +1,6 @@
 {
  "source": "IV-AI (github.com/Exploring-To-See/IV-AI)",
- "builtAt": "2026-10-26T10:09:50.738Z",
+ "builtAt": "2026-10-26T16:05:47.200Z",
  "edition": "private",
  "buckets": [
   {
@@ -6681,6 +6681,368 @@
    "addedBy": null,
    "addedAt": 1793009390662,
    "updatedAt": 1793009390662,
+   "prevStatus": null,
+   "archivedAt": null,
+   "archivedReason": null,
+   "storedFiles": []
+  },
+  {
+   "id": "creator-study-hindi-science-leaders",
+   "title": "Creator-study: Hindi science leaders (Kurzgesagt Hindi, GetsetflySCIENCE, Sleep Over It/Cosmion)",
+   "url": "https://www.youtube.com/channel/UCIR1LQvYrHOWBpOGq5nFo0Q",
+   "kind": "learning",
+   "bucket": "video-reel-production",
+   "status": "active",
+   "summary": "Packaging study of the Hindi science leaders for Brahmand (26 Oct 2026): full video listings, channel descriptions and 62 thumbnails. Kurzgesagt's own Hindi channel has 56.2K subs and an 11K median with English titles; Getsetfly 2.3M median with a host face on every thumbnail; Sleep Over It and Cosmion (one operator) broke out after settling on one thumbnail template, 31 to 58 min videos and statement titles. Frame-level breakdown still pending (YouTube bot check on video downloads).",
+   "useWhen": "Packaging a Hindi or Hinglish science, space or explainer video (title, thumbnail, length), planning Brahmand episodes or Shorts, or picking which Hindi science channel to learn from.",
+   "howToUse": "Read research/creators/brahmand-copy-and-avoid.md first (copy, avoid, episode-1 changes), then each channel's study.md, index.tsv and thumbnails.jpg. Hooks H11 to H13 are in hook-library, thumbnail styles S11 to S13 in style-library. To finish the frame study, run the PowerShell download in the note on Ishan's PC and run reel-breakdown on the 10 picked videos.",
+   "install": "",
+   "compare": "First creator-study of Hindi long-form science; complements research/niche/topics-2026-10/science-tech.md (niche scoring) with per-channel packaging evidence. The 15 editing-style cards (editing-styles-15) are known-for descriptions; this one is measured from listings and thumbnails.",
+   "tags": [
+    "brahmand",
+    "youtube",
+    "hindi",
+    "science",
+    "thumbnails",
+    "creator-study"
+   ],
+   "priority": 1,
+   "kit": null,
+   "repoPaths": [
+    "research/creators/brahmand-copy-and-avoid.md",
+    "research/creators/kurzgesagt_hi/study.md",
+    "research/creators/getsetfly/study.md",
+    "research/creators/sleep_over_it/study.md",
+    "research/creators/cosmionspace/index.tsv"
+   ],
+   "basis": "read",
+   "confidence": "high",
+   "health": null,
+   "overlap": null,
+   "content": "Lessons: (1) craft alone does not travel into Hindi: Kurzgesagt Hindi 11K median vs Getsetfly 2.3M; (2) small faceless channels broke out on a fixed package (one thumbnail template, long videos, statement titles), not one topic; (3) a confident, literally true paradox statement beats a question title; (4) NASA/'Scientists' in titles is unreliable (0.78x, 0.59x, 4.69x across three channels); (5) no Hindi channel puts characters on an illustrated thumbnail. YouTube per-video downloads hit the bot check from the cloud on 26 Oct; flat channel listings and i.ytimg.com thumbnails still worked.",
+   "origin": "team",
+   "addedBy": "researcher (T12)",
+   "addedAt": 1793029158658,
+   "updatedAt": 1793029158694,
+   "prevStatus": null,
+   "archivedAt": null,
+   "archivedReason": null,
+   "storedFiles": []
+  },
+  {
+   "id": "asset-black-hole-webgl",
+   "title": "oseiskar/black-hole: physically based WebGL black hole (MIT code)",
+   "url": "https://github.com/oseiskar/black-hole",
+   "kind": "repo",
+   "bucket": "motion-animation",
+   "status": "active",
+   "summary": "WebGL ray-tracer of a Schwarzschild black hole on the GPU (GLSL + three.js): gravitational lensing, accretion disk, Doppler and light-travel-time effects. Code MIT; its Milky Way background image is CC BY-NC 2.0 and must be replaced.",
+   "useWhen": "Black hole, gravity and time-dilation shots (episode 1 time travel, black-hole episodes).",
+   "howToUse": "Vendor the shader at a pinned commit; swap img/milkyway.jpg for a commercial-safe sky (our procedural starfield or a CC BY sky map with credit); render inside HyperFrames with a fixed time uniform per frame.",
+   "install": "",
+   "compare": "Physically grounded lensing that a hand-drawn black hole can't match.",
+   "tags": [
+    "black-hole",
+    "shader",
+    "webgl",
+    "mit",
+    "brahmand"
+   ],
+   "priority": 1,
+   "kit": null,
+   "repoPaths": [
+    "productions/brahmand/CHANNEL.md"
+   ],
+   "basis": "read",
+   "confidence": "high",
+   "health": {
+    "license": "MIT (background image CC BY-NC: replace)",
+    "stars": 276
+   },
+   "overlap": null,
+   "content": "Found on 26 Oct 2026 when Ishan asked for GitHub repos and open-source design sites to make Brahmand look elite. LYGIA shader library was checked and rejected: Prosperity licence bars commercial use without a paid licence.",
+   "origin": "ishan",
+   "addedBy": null,
+   "addedAt": 1793030746434,
+   "updatedAt": 1793030746434,
+   "prevStatus": null,
+   "archivedAt": null,
+   "archivedReason": null,
+   "storedFiles": []
+  },
+  {
+   "id": "asset-esa-webb-hubble",
+   "title": "ESA/Webb and ESA/Hubble images and videos (CC BY 4.0)",
+   "url": "https://esawebb.org/copyright/",
+   "kind": "library",
+   "bucket": "motion-animation",
+   "status": "active",
+   "summary": "ESA/Webb (and ESA/Hubble) release images, videos and web texts under CC BY 4.0: commercial use allowed without permission, each item's full credit line must appear, changes noted, no implied endorsement.",
+   "useWhen": "Real nebulae, galaxies (Andromeda, deep fields) and Webb images as backdrops and payoff shots in Brahmand.",
+   "howToUse": "Download from esawebb.org / esahubble.org; keep each item's credit line on screen and in the description; note edits (\"cropped, colour-graded\").",
+   "install": "",
+   "compare": "The most beautiful real cosmos imagery we can legally use; NASA images are generally free too (guidelines apply).",
+   "tags": [
+    "images",
+    "webb",
+    "hubble",
+    "cc-by",
+    "brahmand"
+   ],
+   "priority": 1,
+   "kit": null,
+   "repoPaths": [
+    "productions/brahmand/CHANNEL.md"
+   ],
+   "basis": "read",
+   "confidence": "high",
+   "health": {
+    "license": "CC BY 4.0"
+   },
+   "overlap": null,
+   "content": "Found on 26 Oct 2026 when Ishan asked for GitHub repos and open-source design sites to make Brahmand look elite. LYGIA shader library was checked and rejected: Prosperity licence bars commercial use without a paid licence.",
+   "origin": "ishan",
+   "addedBy": null,
+   "addedAt": 1793030746581,
+   "updatedAt": 1793030746581,
+   "prevStatus": null,
+   "archivedAt": null,
+   "archivedReason": null,
+   "storedFiles": []
+  },
+  {
+   "id": "asset-kenney-space-kit",
+   "title": "Kenney Space Kit: CC0 low-poly space models",
+   "url": "https://kenney.nl/assets/space-kit",
+   "kind": "library",
+   "bucket": "motion-animation",
+   "status": "active",
+   "summary": "Kenney's Space Kit 1.0 (2020): about 150 files of low-poly planets, ships and space props, CC0.",
+   "useWhen": "Stylised background props (stations, rockets, rocks) in 3D scenes and Shorts.",
+   "howToUse": "Download the ZIP, import GLB/OBJ in three.js, restyle materials to the palette.",
+   "install": "",
+   "compare": "Stylised and quick; NASA models for accuracy.",
+   "tags": [
+    "3d",
+    "low-poly",
+    "space",
+    "cc0"
+   ],
+   "priority": 1,
+   "kit": null,
+   "repoPaths": [
+    "productions/brahmand/CHANNEL.md"
+   ],
+   "basis": "read",
+   "confidence": "high",
+   "health": {
+    "license": "CC0"
+   },
+   "overlap": null,
+   "content": "Found on 26 Oct 2026 when Ishan asked for GitHub repos and open-source design sites to make Brahmand look elite. LYGIA shader library was checked and rejected: Prosperity licence bars commercial use without a paid licence.",
+   "origin": "ishan",
+   "addedBy": null,
+   "addedAt": 1793030746664,
+   "updatedAt": 1793030746664,
+   "prevStatus": null,
+   "archivedAt": null,
+   "archivedReason": null,
+   "storedFiles": []
+  },
+  {
+   "id": "asset-nasa-3d-resources",
+   "title": "NASA 3D Resources: spacecraft, planet and asteroid models and textures",
+   "url": "https://github.com/nasa/NASA-3D-Resources",
+   "kind": "repo",
+   "bucket": "motion-animation",
+   "status": "active",
+   "summary": "NASA's GitHub collection of 3D models (spacecraft, rovers, telescopes, asteroids), 3D-printing files and planet images and textures. README: \"free and without copyright\" under NASA's media usage guidelines. About 3.8k stars (26 Oct 2026).",
+   "useWhen": "Real spacecraft and probes in Brahmand (Voyager, Webb, rovers) as 3D in three.js scenes, or as reference for our own stylised versions.",
+   "howToUse": "Pick models from \"3D Models\"; load GLB/OBJ in a three.js scene inside HyperFrames; follow NASA usage guidelines: no NASA logo or implied endorsement; credit \"NASA\".",
+   "install": "",
+   "compare": "Only free source of accurate spacecraft models in the library; Kenney's space kit is stylised low-poly.",
+   "tags": [
+    "3d",
+    "space",
+    "nasa",
+    "models",
+    "textures",
+    "brahmand"
+   ],
+   "priority": 1,
+   "kit": null,
+   "repoPaths": [
+    "productions/brahmand/CHANNEL.md"
+   ],
+   "basis": "read",
+   "confidence": "high",
+   "health": {
+    "license": "NASA media usage guidelines (no copyright)",
+    "stars": 3800
+   },
+   "overlap": null,
+   "content": "Found on 26 Oct 2026 when Ishan asked for GitHub repos and open-source design sites to make Brahmand look elite. LYGIA shader library was checked and rejected: Prosperity licence bars commercial use without a paid licence.",
+   "origin": "ishan",
+   "addedBy": null,
+   "addedAt": 1793030746779,
+   "updatedAt": 1793030746779,
+   "prevStatus": null,
+   "archivedAt": null,
+   "archivedReason": null,
+   "storedFiles": []
+  },
+  {
+   "id": "asset-open-peeps",
+   "title": "Open Peeps: hand-drawn modular people (CC0)",
+   "url": "https://www.openpeeps.com/",
+   "kind": "library",
+   "bucket": "motion-animation",
+   "status": "active",
+   "summary": "Pablo Stanley's hand-drawn illustration library of modular people (arms, legs, faces, emotions; 584,688+ combinations), SVG and PNG, CC0 for any use.",
+   "useWhen": "Extra human characters, crowds and reaction cut-ins without drawing each from scratch.",
+   "howToUse": "Combine parts in SVG; restyle colours to the Brahmand palette; never as the main cast (too recognisable), fine for background people.",
+   "install": "",
+   "compare": "Fast, legal crowd and reaction art; our cast stays custom.",
+   "tags": [
+    "illustration",
+    "characters",
+    "cc0"
+   ],
+   "priority": 1,
+   "kit": null,
+   "repoPaths": [
+    "productions/brahmand/CHANNEL.md"
+   ],
+   "basis": "read",
+   "confidence": "high",
+   "health": {
+    "license": "CC0"
+   },
+   "overlap": null,
+   "content": "Found on 26 Oct 2026 when Ishan asked for GitHub repos and open-source design sites to make Brahmand look elite. LYGIA shader library was checked and rejected: Prosperity licence bars commercial use without a paid licence.",
+   "origin": "ishan",
+   "addedBy": null,
+   "addedAt": 1793030746860,
+   "updatedAt": 1793030746860,
+   "prevStatus": null,
+   "archivedAt": null,
+   "archivedReason": null,
+   "storedFiles": []
+  },
+  {
+   "id": "asset-poly-haven",
+   "title": "Poly Haven: CC0 HDRIs, textures and 3D models",
+   "url": "https://polyhaven.com/",
+   "kind": "library",
+   "bucket": "motion-animation",
+   "status": "active",
+   "summary": "Free library of HDRIs, PBR textures and 3D models, all CC0: any use including commercial, no attribution required (site logos and renders excluded).",
+   "useWhen": "Lighting and materials for three.js scenes (gold foil, metal, rock, studio HDRIs) so Pathik and spacecraft render with real reflections.",
+   "howToUse": "Download HDRI (environment map) and PBR texture sets; load with RGBELoader and MeshStandardMaterial in three.js; vendor files into the episode's assets folder.",
+   "install": "",
+   "compare": "CC0 removes all credit bookkeeping; complements NASA models and Solar System Scope planet maps.",
+   "tags": [
+    "3d",
+    "hdri",
+    "textures",
+    "cc0",
+    "brahmand"
+   ],
+   "priority": 1,
+   "kit": null,
+   "repoPaths": [
+    "productions/brahmand/CHANNEL.md"
+   ],
+   "basis": "read",
+   "confidence": "high",
+   "health": {
+    "license": "CC0"
+   },
+   "overlap": null,
+   "content": "Found on 26 Oct 2026 when Ishan asked for GitHub repos and open-source design sites to make Brahmand look elite. LYGIA shader library was checked and rejected: Prosperity licence bars commercial use without a paid licence.",
+   "origin": "ishan",
+   "addedBy": null,
+   "addedAt": 1793030746937,
+   "updatedAt": 1793030746937,
+   "prevStatus": null,
+   "archivedAt": null,
+   "archivedReason": null,
+   "storedFiles": []
+  },
+  {
+   "id": "asset-solar-system-scope",
+   "title": "Solar System Scope textures: planet surface maps (CC BY 4.0)",
+   "url": "https://www.solarsystemscope.com/textures/",
+   "kind": "library",
+   "bucket": "motion-animation",
+   "status": "active",
+   "summary": "Equirectangular texture maps of the Sun, planets and major moons based on NASA data, credited as CC BY 4.0 (commercial use with attribution) per the Qt documentation and texture mirrors; the site itself did not load for us on 26 Oct 2026.",
+   "useWhen": "Photoreal planets in three.js (sphere + texture + atmosphere shader) for named-planet episodes.",
+   "howToUse": "Download 2k/4k maps; wrap on a SphereGeometry; add a Fresnel atmosphere and day/night terminator; credit \"Solar System Scope (CC BY 4.0)\". Re-check the licence on the site before first publish.",
+   "install": "",
+   "compare": "Ready-made planet maps; NASA's own maps are an alternative.",
+   "tags": [
+    "planets",
+    "textures",
+    "cc-by",
+    "brahmand"
+   ],
+   "priority": 1,
+   "kit": null,
+   "repoPaths": [
+    "productions/brahmand/CHANNEL.md"
+   ],
+   "basis": "web",
+   "confidence": "medium",
+   "health": {
+    "license": "CC BY 4.0 (verify on site)"
+   },
+   "overlap": null,
+   "content": "Found on 26 Oct 2026 when Ishan asked for GitHub repos and open-source design sites to make Brahmand look elite. LYGIA shader library was checked and rejected: Prosperity licence bars commercial use without a paid licence.",
+   "origin": "ishan",
+   "addedBy": null,
+   "addedAt": 1793030747016,
+   "updatedAt": 1793030747016,
+   "prevStatus": null,
+   "archivedAt": null,
+   "archivedReason": null,
+   "storedFiles": []
+  },
+  {
+   "id": "asset-threejs",
+   "title": "three.js: 3D in the browser (MIT), the engine for elite cosmos scenes",
+   "url": "https://github.com/mrdoob/three.js",
+   "kind": "repo",
+   "bucket": "motion-animation",
+   "status": "active",
+   "summary": "MIT-licensed WebGL 3D library (about 117k stars). With its post-processing examples (bloom) it renders real 3D planets, starfields, spacecraft and lighting inside HyperFrames compositions.",
+   "useWhen": "Any Brahmand shot that should look premium: orbiting planets, flying probes, galaxies, scale journeys.",
+   "howToUse": "Vendor a pinned build into the composition's assets; drive the camera and objects from the GSAP timeline so frames render deterministically; add bloom for glow. hyperframes-animation techniques.md section 13 covers WebGL shader art.",
+   "install": "",
+   "compare": "Goes beyond flat SVG; free, unlike paid image or video models.",
+   "tags": [
+    "3d",
+    "webgl",
+    "mit",
+    "brahmand"
+   ],
+   "priority": 1,
+   "kit": null,
+   "repoPaths": [
+    "productions/brahmand/CHANNEL.md"
+   ],
+   "basis": "read",
+   "confidence": "high",
+   "health": {
+    "license": "MIT",
+    "stars": 117000
+   },
+   "overlap": null,
+   "content": "Found on 26 Oct 2026 when Ishan asked for GitHub repos and open-source design sites to make Brahmand look elite. LYGIA shader library was checked and rejected: Prosperity licence bars commercial use without a paid licence.",
+   "origin": "ishan",
+   "addedBy": null,
+   "addedAt": 1793030747092,
+   "updatedAt": 1793030747092,
    "prevStatus": null,
    "archivedAt": null,
    "archivedReason": null,
