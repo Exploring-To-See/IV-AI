@@ -2,6 +2,8 @@
 
 Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) too basic and asked for bigger topics. Nine niches were scored on one card (`research/niche/topics-2026-10/`, page https://claude.ai/artifact/58zv4e1tAcYfvjBL34QRsE). **Ishan's decisions (26 Oct):** build **Brahmand** now and **Bharat Darshan** as the second channel later; a **new cast** of talking characters (no human recording); **free AI voices** for Shorts now and a **Sarvam Bulbul** test for long videos (paid, approved as a test; needs his API key). Money: the "content first for 3 months" decision made for Chai Pe AI carries over unless Ishan says otherwise.
 
+**Gate A answers (26 Oct):** episode 1 approved ("Time Travel Sach Mein Possible Hai?"); money stays content-first for 3 months; **Brahmand is cosmos only** ("never-ending cosmos and universe": space exploration such as SpaceX and ISRO missions, galaxies such as Andromeda, black holes, exoplanets, time and relativity, the future of space travel); **AI topics go to a separate new AI channel**; the first cast (Tara + Pathik, flat vector) was judged **too basic**: the look must be made elite before animation.
+
 This file is the source of truth for the channel. Change it here first.
 
 ## 1. The promise
@@ -22,14 +24,18 @@ Handles have **not** been checked; existing channels may use the name. Ishan che
 ## 3. Who it is for
 Curious Hindi-speaking adults, 16 to 45: students, young professionals, people who watch Dhruv Rathee, Getsetfly or Kurzgesagt's English videos with subtitles. Not made for kids: set every upload "not made for kids" and keep tone, topics and characters adult (kids' videos earn a median $0.33 per 1,000 and lose comments).
 
-## 4. Pillars
-| Pillar | Share | Examples |
-|---|---|---|
-| **Cosmos** (core) | about 60% | time, named planets, black holes, "what if", scale of the universe, quantum and "reality" |
-| **How tech works** | about 25% | UPI in one second, satellite calling, batteries, GPS, the internet under the sea |
-| **AI and the future** | about 15% | AI and jobs in India, how a chatbot "thinks", the AI race and where India stands |
+## 4. Scope: the cosmos, nothing else
+| Thread | Examples |
+|---|---|
+| **The universe** | Andromeda and the Milky Way collision, black holes, neutron stars, dark matter and dark energy, the Big Bang, the scale of everything |
+| **Our neighbourhood** | the Sun, named planets and moons, asteroids and comets, "a day on every planet" |
+| **Time and physics of space** | time dilation, relativity, wormholes, "what if" thought experiments |
+| **Exploration** | SpaceX Starship and reusable rockets, ISRO (Chandrayaan, Aditya-L1, Gaganyaan), NASA Artemis, Voyager, the James Webb telescope, Mars missions |
+| **Life and the future** | exoplanets, the search for life, living on Mars, the far future of the universe |
 
-What wins on Hindi space channels (1,035 videos): time topics 1.31×, named planets 1.23×, quantum and "reality" 1.21× the channel median; NASA or ISRO in the title 0.79× and 0.68× (use them inside the story, not as the hook); videos under 10 minutes 0.48×.
+What wins on Hindi space channels (1,035 videos): time topics 1.31×, named planets 1.23×, quantum and "reality" 1.21× the channel median; NASA or ISRO in the title 0.79× and 0.68× (use them inside the story, not as the hook); videos under 10 minutes 0.48×. Creator study (26 Oct): confident statement titles beat questions on the small faceless channels; add a small "हिंदी" tag to thumbnails; no Hindi channel puts characters on an illustrated thumbnail.
+
+"How tech works" leaves Brahmand except where it is space technology (rockets, satellites, GPS clocks, telescopes). AI and the future of AI go to the new AI channel.
 
 ## 5. Formats
 | Format | Length | Cadence |
@@ -59,7 +65,7 @@ Defined by the brand kit in `brand/` (to be built): deep-space base with one war
 - **No sensationalism** ("NASA is hiding aliens" framing drifts toward YouTube's borderline-content line).
 - **Original work.** Our scripts, our characters, our motion graphics; never AI-image slideshows (YouTube's July 2025 inauthentic-content rule).
 - **Disclosure:** photorealistic AI renders of real places or events get YouTube's altered-content label and India's 2026 synthetic-content label; cartoons with AI voices do not need it.
-- Religion and politics are out of scope for Brahmand (they belong to Bharat Darshan, with its own rules).
+- Religion, politics and AI are out of scope for Brahmand (Bharat Darshan and the new AI channel have their own rules).
 - Nothing goes public until Ishan says go. No paid calls beyond the approved Sarvam test.
 
 ## 10. Money
