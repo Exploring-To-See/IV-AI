@@ -1,0 +1,14 @@
+{
+ "ishu": {
+  "voice": "hm_psi",
+  "speed": 1.04,
+  "text": "नमस्ते! मैं ईशु।",
+  "seconds": 2.15
+ },
+ "ivai": {
+  "voice": "hf_beta",
+  "speed": 1.0,
+  "text": "और मैं, आई वी, ए आई!",
+  "seconds": 2.275
+ }
+}

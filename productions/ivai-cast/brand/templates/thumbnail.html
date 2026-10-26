@@ -10,8 +10,8 @@ html,body{margin:0;background:#000}
 #thumb{position:relative;width:1280px;height:720px;overflow:hidden;background:radial-gradient(circle at 70% 70%,#2a3342 0%,var(--ink) 62%);font-family:'Hind',sans-serif;font-weight:700}
 #grid{position:absolute;inset:0;opacity:.5}
 #table{position:absolute;left:372px;top:318px;width:700px}
-#ishu{position:absolute;left:-12px;top:236px;height:520px}
-#ivai{position:absolute;left:944px;top:150px;height:430px;transform:scaleX(-1)}
+#ishu{position:absolute;left:-6px;top:312px;height:560px}
+#ivai{position:absolute;left:880px;top:160px;height:430px;transform:scaleX(-1)}
 #text{position:absolute;left:56px;top:34px;width:760px}
 .line{display:block;width:max-content;white-space:nowrap;line-height:1.02;-webkit-text-stroke:16px var(--abyss);paint-order:stroke fill;letter-spacing:.005em}
 #l1{color:var(--paper)} #l2{color:var(--kesar);margin-top:6px}
@@ -40,8 +40,8 @@ document.getElementById('ivai').src = '../../cast/ivai/' + ivaiPose + '.png';
 // big words shrink to fit: measure a width:max-content element (a block's scrollWidth returns the box width)
 function fit(el, start, maxW, min) { let s = start; el.style.fontSize = s + 'px'; while (el.getBoundingClientRect().width > maxW && s > min) { s -= 2; el.style.fontSize = s + 'px'; } }
 Promise.all([document.fonts.load('700 100px Hind', L1 + L2), ...[...document.images].map((i) => i.decode ? i.decode().catch(() => {}) : 0)]).then(() => {
-  fit(document.getElementById('l1'), hi ? 150 : 140, 740, 60);
-  fit(document.getElementById('l2'), hi ? 176 : 164, 740, 60);
+  fit(document.getElementById('l1'), hi ? 132 : 124, 700, 60);
+  fit(document.getElementById('l2'), hi ? 156 : 146, 700, 60);
   document.body.dataset.ready = '1';
 });
 </script></body></html>

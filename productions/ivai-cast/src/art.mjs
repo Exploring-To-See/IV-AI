@@ -85,7 +85,7 @@ export const MAP = {
   stations: [[58, 8], [250, -170], [372, -300], [44, -190], [-14, 240]],
   city: [40, 14],
 };
-function blocks(seed = 7) {
+export function blocks(seed = 7) {
   const r = rng(seed), out = [];
   const [cx, cy] = MAP.city;
   for (let i = 0; i < 46; i++) {
@@ -97,7 +97,7 @@ function blocks(seed = 7) {
   return out.sort((a, b) => a.y - b.y);
 }
 /** flat plane content, radius 400, clipped to a disc. `draw` 0..1 draws the river and rail in light (for animation use the ids) */
-export function mapPlane({ drawn = true, ids = false } = {}) {
+export function mapPlane({ animated = false, ids = false } = {}) {
   const R = MAP.R, clip = id('mp');
   const grid = Array.from({ length: 11 }, (_, i) => -R + i * (R / 5)).map((v) => `M${v},${-R} V${R} M${-R},${v} H${R}`).join(' ');
   let s = `<clipPath id="${clip}"><circle r="${R}"/></clipPath><g clip-path="url(#${clip})">`;
@@ -110,15 +110,21 @@ export function mapPlane({ drawn = true, ids = false } = {}) {
   s += `<ellipse cx="${cx}" cy="${cy}" rx="190" ry="150" fill="${radial([[0, A.coreWarm, 0.45], [1, A.coreWarm, 0]])}"/>`;
   for (let i = -5; i <= 5; i++) s += `<path d="M${cx + i * 30},${cy - 140} V${cy + 140} M${cx - 170},${cy + i * 25} H${cx + 170}" stroke="${C.paper}" stroke-width="1.8" opacity="0.2"/>`;
   // river and rails
-  const riverAttr = ids ? ' id="map-river" pathLength="1"' : '', propAttr = ids ? ' id="map-rail-proposed" pathLength="1"' : '', builtAttr = ids ? ' id="map-rail-built" pathLength="1"' : '';
+  const riverAttr = ids ? ' id="map-river" pathLength="1"' : '', builtAttr = ids ? ' id="map-rail-built" pathLength="1"' : '';
   s += `<path${builtAttr} d="${MAP.railBuilt}" fill="none" stroke="${C.paper}" stroke-width="7" opacity="0.85"/><path d="${MAP.railBuilt}" fill="none" stroke="${C.ink}" stroke-width="3" stroke-dasharray="3 22" opacity="0.9"/>`;
-  s += `<path d="${MAP.river}" fill="none" stroke="${C.beam}" stroke-width="20" opacity="0.28" filter="url(#${blurFilter(8)})"/><path${riverAttr} d="${MAP.river}" fill="none" stroke="${C.beam}" stroke-width="9" stroke-linecap="round"${drawn ? '' : ' stroke-dasharray="1 1" stroke-dashoffset="1"'}/>`;
-  s += `<path d="${MAP.railProposed}" fill="none" stroke="${C.kesar}" stroke-width="22" opacity="0.3" filter="url(#${blurFilter(8)})"/><path${propAttr} d="${MAP.railProposed}" fill="none" stroke="${C.kesar}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${ids ? '0.02 0.022' : '30 24'}"${ids ? '' : ''}/>`;
+  if (animated) {
+    s += `<path id="m-river-glow" d="${MAP.river}" pathLength="1" fill="none" stroke="${C.beam}" stroke-width="22" opacity="0.32" stroke-dasharray="1 1" stroke-dashoffset="1" filter="url(#${blurFilter(8)})"/><path id="m-river" d="${MAP.river}" pathLength="1" fill="none" stroke="${C.beam}" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>`;
+    s += `<mask id="m-rail-mask" maskUnits="userSpaceOnUse" x="-420" y="-420" width="840" height="840"><path id="m-rail-reveal" d="${MAP.railProposed}" pathLength="1" fill="none" stroke="#fff" stroke-width="70" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>`;
+    s += `<g mask="url(#m-rail-mask)"><path d="${MAP.railProposed}" fill="none" stroke="${C.kesar}" stroke-width="24" opacity="0.34" filter="url(#${blurFilter(8)})"/><path d="${MAP.railProposed}" fill="none" stroke="${C.kesar}" stroke-width="12" stroke-linecap="round" stroke-dasharray="30 24"/></g>`;
+  } else {
+    s += `<path d="${MAP.river}" fill="none" stroke="${C.beam}" stroke-width="20" opacity="0.28" filter="url(#${blurFilter(8)})"/><path${riverAttr} d="${MAP.river}" fill="none" stroke="${C.beam}" stroke-width="9" stroke-linecap="round"/>`;
+    s += `<path d="${MAP.railProposed}" fill="none" stroke="${C.kesar}" stroke-width="22" opacity="0.3" filter="url(#${blurFilter(8)})"/><path d="${MAP.railProposed}" fill="none" stroke="${C.kesar}" stroke-width="12" stroke-linecap="round" stroke-dasharray="30 24"/>`;
+  }
   for (const [x, y] of MAP.stations) s += `<circle cx="${x}" cy="${y}" r="11" fill="${C.ink}" stroke="${C.paper}" stroke-width="4"/>`;
   return `${s}</g><circle r="${R}" fill="none" stroke="${C.beam}" stroke-width="6" opacity="0.9"/>`;
 }
 /** the hologram map table, front view, in a 1000 x 600 box. Transparent. */
-export function mapTable({ plane = mapPlane({ drawn: true }), tall = true } = {}) {
+export function mapTable({ plane = mapPlane(), tall = true, only = 'all' } = {}) {
   const cx = 500, cy = 250, K = 0.26, R = 400;
   let s = '';
   // hologram fog above the plane
@@ -134,9 +140,9 @@ export function mapTable({ plane = mapPlane({ drawn: true }), tall = true } = {}
   s += `<ellipse cx="${cx}" cy="${cy}" rx="${R + 26}" ry="${(R + 26) * K}" fill="#3A4352"/>`;
   s += `<ellipse cx="${cx}" cy="${cy}" rx="${R + 12}" ry="${(R + 12) * K}" fill="none" stroke="${C.beam}" stroke-width="3" opacity="0.8"/>`;
   // the map plane (flattened)
-  s += `<g transform="translate(${cx},${cy}) scale(1,${K})">${plane}</g>`;
+  if (only !== 'back-only') s += `<g transform="translate(${cx},${cy}) scale(1,${K})">${plane}</g>`;
   // extruded buildings standing on the plane
-  for (const b of blocks()) {
+  if (only !== 'back-only') for (const b of blocks()) {
     const px = cx + b.x, py = cy + b.y * K;
     s += `<rect x="${f(px - b.w / 2)}" y="${f(py - b.h)}" width="${f(b.w)}" height="${f(b.h)}" fill="${A.glass}" opacity="0.55"/><rect x="${f(px - b.w / 2)}" y="${f(py - b.h - b.w * K * 0.7)}" width="${f(b.w)}" height="${f(b.w * K * 1.4)}" fill="${A.core}" opacity="0.8"/><rect x="${f(px - b.w / 2)}" y="${f(py - b.h)}" width="${f(b.w * 0.34)}" height="${f(b.h)}" fill="#fff" opacity="0.25"/>`;
   }
