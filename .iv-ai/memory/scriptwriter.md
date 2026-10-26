@@ -7,3 +7,7 @@
 - 2026-10-25: a per-beat word counter catches over-long hooks (8 words in 1.5 s) that a whole-script average hides.
 - 2026-10-25: generate crossword grids with a script that checks every run, crossing and number.
 - 2026-10-25 scam scripts: only advice the official page says (RBI 2 Feb 2024 KYC release prid=57244, FBI IC3 I-120324-PSA, FTC 20 Mar 2023); "the bank never asks" and "back of the card" are not in the RBI release.
+- 2026-10-26 Brahmand: keep long scripts as a structured source (`.src`) with a timing script (gen.py) so re-timing is free after every edit; place soft CTA ~25% and re-hook ~60%.
+- 2026-10-26: cross-check your own arithmetic against a published number before using derived figures (g·h/c² gave 89.8 ns for NIST's 33 cm vs "about 90 ns").
+- 2026-10-26: hyperphysics.phy-astr.gsu.edu gives 503; use hyperphysics.gsu.edu. APS and Feynman Lectures pages 403 to automated readers.
+- 2026-10-26: Kokoro garbles "हफ़्ते"; use "सात दिन", "वीक" or "अगली बार".
