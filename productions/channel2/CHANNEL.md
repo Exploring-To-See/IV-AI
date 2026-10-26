@@ -1,6 +1,6 @@
 # IV-AI Bharat: channel bible (v1, 26 Oct 2026)
 
-Ishan's decisions (26 Oct): channel 2 must be endless and best quality, not a chased topic; then "make it Bharat so we can talk anything and everything under it". This file is the source of truth; change it here first. Pending: R12 validation (`research/niche/channel2-2026-10/endless-engine.md`), R11 compute and ₹5-6k budget (`compute-and-cadence.md`), the Ishu and IV-AI cast (`productions/ivai-cast/`).
+Ishan's decisions (26 Oct): channel 2 must be endless and best quality, not a chased topic; then "make it Bharat so we can talk anything and everything under it". This file is the source of truth; change it here first. Research behind it: `research/niche/channel2-2026-10/endless-engine.md` (R12: validated; umbrella staged), `compute-and-cadence.md` (R11: cadence and the ₹5-6k budget), cast in `productions/ivai-cast/`.
 
 ## 1. The promise
 **"Bharat ko samjho, zila-zila, kahani-kahani."** Anything and everything about India, told by two characters, Ishu and IV-AI, on maps and "one chart, one story" visuals, in Hinglish, with every fact sourced. Not news-chasing: every video is still worth watching in five years.
@@ -29,6 +29,8 @@ Names research: `research/niche/channel2-2026-10/names.md`. Not legal advice: se
 | 7 | **Bharat Kaise Chalta Hai** | How the systems work: PIN codes, UPI, Railways, courts, how an election is run | process, not parties |
 | 8 | **Log** | Biographies from the public record | deceased or clearly public, sourced |
 
+**Staged opening (R12 verdict, 26 Oct):** the name and promise are "Bharat" from day one, but the first 90 days publish only shelves 1, 2 and 3 (Zila aur Shehar, Bana Bharat, Bharat ka Hisaab). Other shelves open when a trigger is met: 3 published episodes at or above the channel's median views, or comments asking for them. Scorecard (out of 30): narrow spine 23, umbrella 22, "how things work" 22, "why" anthology 20: close, so the call rests on Ishan's own tests (endless, hard to copy, viewer request loop). Runway: about 1,550 to 1,700 catalogue items (districts, GI products, states/UTs, World Heritage Sites) is 4 to 5 years of daily Shorts; counts are unreconciled (districts 784 or 802; GI 684 on the register, "over 800" per PIB).
+
 **Rotation (4-week cycle, one long video a week):** week 1 Zila aur Shehar; week 2 Bana Bharat; week 3 Bharat ka Hisaab (placed on a data date); week 4 rotates Itihas / Vigyan / Sanskriti / Kaise Chalta Hai / Log. Daily Shorts and Reels come from the spine ("Aaj ka Zila", "Is zila ka ek product", "Ek number") plus cut-downs of the week's long video.
 
 ## 4. Cast and look
@@ -39,8 +41,9 @@ Ishu (curious host, a stylised cartoon with Ishan's nickname) and IV-AI (the AI 
 
 ## 6. Guardrails: anything about India, with rules
 - **Maps:** never draw India's external boundary unless using Survey of India's outline with written reproduction terms; city, state-interior, river, corridor and plant-site maps are fine. J&K, Ladakh and Arunachal need extra care (R12 reads the sources).
+- **Place rankings:** never "which state or district is better" (BNS s.196 enmity on grounds of place of birth, residence or language); count, don't rank pride.
 - **Politics:** no party politics, no election predictions, no "exposed" titles about living people or companies; explain processes and official numbers.
-- **Religion and community:** facts and stories only; no theology debates, no comparisons ranking communities, never AI images of religious figures (Dhruv Rathee's AI video of the Sikh Gurus was taken down in May 2025).
+- **Religion and community:** facts and stories only; no theology debates, no comparisons ranking communities, no face, figure or silhouette of any deity, guru or saint, even as a cartoon (Dhruv Rathee took down his own AI video of the Sikh Gurus in May 2025; the SGPC bars animated portrayals too).
 - **Finance and health:** educational only, no stock views, no tips, no return claims, no medical advice; follow SEBI's education-only rule (no price data from the last 30 days for any named security).
 - **Accuracy:** every on-screen number carries a source tag and date; a FACT-CHECK table per video; "proposed", "approved" and "built" are different words and we say which.
 - **Originality:** one unique research angle per episode; never the same script skeleton twice in a row (YouTube's July 2025 inauthentic-content rule judges the whole channel).
