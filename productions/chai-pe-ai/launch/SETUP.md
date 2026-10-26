@@ -1,6 +1,8 @@
 # Chai Pe AI: account setup (Instagram + YouTube)
 
-For Ishan, on your phone. No PowerShell, no laptop needed except where a step says "laptop browser". Do it in one sitting on launch day (Day 0, the evening before Day 1 of `CALENDAR-30.md`). Nothing here goes public until you say go (CHANNEL.md section 9).
+For Ishan, on your phone. No PowerShell, no laptop needed except where a step says "laptop browser". Do it in one sitting on launch day (Day 0, the evening before Week 1 of `PLAN-90.md`). Nothing here goes public until you say go (CHANNEL.md section 10).
+
+**v2 (26 Oct 2026):** bios, the YouTube description, playlists, trailer, grid and pins now follow the v2 channel (CHANNEL.md sections 4, 5 and 8: Ishan's voice + Botu + a face cameo on long videos; two long videos a week first, Shorts cut from them) and `PLAN-90.md`. `CALENDAR-30.md` is v1 and superseded.
 
 Anything marked **(check in app)** is a platform setting or limit that Instagram or YouTube may have renamed, moved or changed since this was written (25 Oct 2026). If the app looks different, follow the app.
 
@@ -53,27 +55,27 @@ Profile, **Edit profile**:
 | Links | see section 3 (link-in-bio plan) |
 | Profile picture | `brand/profile-picture.png` (Botu's face on Masala orange; it is designed to read at small circle size) |
 
-**Bio, Option A (recommended, promise first).** 146 characters (limit 150):
+**Bio, Option A (recommended, promise first).** 140 characters (limit 150):
 ```
 AI seekho, chai ke time mein ☕
-Roz 1 AI trick, Hinglish mein, free apps se
-No jargon. No coding. Sirf phone.
-Neeche link: scam pakdo, prompt banao
+Ishan ki awaaz, Botu ke sawaal
+Phone pe AI, Hinglish mein, free apps se
+Poori class YouTube pe, har Tue + Fri
 ```
-Until the Playground link is live, swap the last line for `Neeche link: poori class YouTube pe` (144 characters).
+The last line points at the long videos, which lead in v2 (CHANNEL.md section 8), so it does not need swapping when the Playground goes live: the Playground goes in the Links field (section 3).
 
-**Bio, Option B (series first).** 147 characters:
+**Bio, Option B (no name, Botu first).** 141 characters:
 ```
-Botu ki chai, aapka AI ☕
-Mon AI ya Asli? / Thu Scam Pakdo / Fri Sawaal
-Har din 1 trick jo aaj hi try kar sako
-Neeche link: scam game + prompt maker
+Botu ke sawaal, AI ke jawab ☕
+AI video, photo edit, scam se bachao
+Sab phone pe, free apps se, Hinglish mein
+Neeche link: free AI masterclass
 ```
-Until the Playground link is live, swap the last line for `Neeche link: poori class YouTube pe` (145 characters).
+Until the first masterclass is live (Week 4 of `PLAN-90.md`), swap the last line for `Neeche link: poori class YouTube pe` (144 characters).
 
 Counts were made with a script (each emoji counted as one character). If Instagram says the bio is too long, delete the ☕ first.
 
-Why A first: it says the promise from CHANNEL.md section 1 in the first line, which is all most visitors read. B is better once the weekday series are running and people come back for them.
+Why A first: it says the promise from CHANNEL.md section 1 in the first line, which is all most visitors read, and line 2 names who is talking (Ishan's voice, Botu's questions, CHANNEL.md section 4). B keeps Ishan's name off the profile if you prefer, and leads with the topics people search for (AI video first, the flagship series).
 
 ### 1.4 Settings (one pass, top to bottom)
 All under profile, menu (three lines), **Settings and activity** (check in app for each name):
@@ -104,13 +106,13 @@ A highlight needs at least one story. On Day 0, post these five stories (one ima
 
 | # | Highlight name (short: Instagram cuts long names, check in app) | Cover file | Cover icon (as drawn in the brand kit: each cover is Masala with a Paper disc, Ink ring, one icon) | Day-0 story text |
 |---|---|---|---|---|
-| 1 | Start | `brand/highlights/start.png` | Botu's face | "Namaste! Main Botu. Roz ek AI trick, chai ke time mein. Shuru yahan se." |
-| 2 | AI ya Asli? | `brand/highlights/ai-ya-asli.png` | Two cards: green tick (Asli) and red cross (AI) | "Har Monday game: do photo, ek AI ki. Pakad sakte ho?" |
-| 3 | Prompts | `brand/highlights/prompts.png` | Chai-brown chat bubble with text lines | "Jo prompt aapne maange, sab yahan milenge." |
-| 4 | Scam Pakdo | `brand/highlights/scam-pakdo.png` | Magnifying glass over a red warning sign | "AI scam se family ko bachao. Har Thursday." |
-| 5 | Sawaal | `brand/highlights/sawaal.png` | Big Masala question mark | "Koi sawaal bewakoof nahi. Har Friday jawab." |
+| 1 | Start | `brand/highlights/start.png` | Botu's face | "Namaste! Main Botu, aur yeh Ishan bhaiya ki class. AI seekho, chai ke time mein. Poori class YouTube pe, har Tue aur Fri." (with bio B, drop "aur yeh Ishan bhaiya ki class") |
+| 2 | AI ya Asli? | `brand/highlights/ai-ya-asli.png` | Two cards: green tick (Asli) and red cross (AI) | "Do photo, ek AI ki. Pakad sakte ho? Har round yahan." |
+| 3 | Prompts | `brand/highlights/prompts.png` | Chai-brown chat bubble with text lines | "Jo prompt aapne maange, sab yahan milenge. Comment karo keyword, DM mein milega." |
+| 4 | Scam Pakdo | `brand/highlights/scam-pakdo.png` | Magnifying glass over a red warning sign | "AI scam se family ko bachao. Ek rule, poori family ke liye." |
+| 5 | Sawaal | `brand/highlights/sawaal.png` | Big Masala question mark | "Koi sawaal bewakoof nahi. Comment karo, Botu jawab dega." |
 
-How (check in app): profile, **New** (the + circle under the bio), pick the story, name it, **Edit cover**, choose the cover image from your phone's gallery, **Done**. After that, add each day's story to the matching highlight (`CALENDAR-30.md` "Story of the day" column says which).
+How (check in app): profile, **New** (the + circle under the bio), pick the story, name it, **Edit cover**, choose the cover image from your phone's gallery, **Done**. After that, add each day's story to the matching highlight (the series of the day's post says which; story scripts per series are in `ENGAGEMENT.md` section 3).
 
 ---
 
@@ -129,28 +131,27 @@ YouTube app, **Your channel**, pencil icon (**Edit channel**, check in app):
 
 - **Profile picture:** `brand/profile-picture.png`.
 - **Banner:** `brand/youtube-banner.png` (2560x1440; all text sits inside the 1546x423 centre safe area, so it reads on phones and TVs). Use the preview to check nothing is cut.
-- **Description** (953 characters, limit 1000):
+- **Description** (948 characters, limit 1000; counted with a script):
 
 ```
 Chai Pe AI: AI seekho, chai ke time mein.
 
-Har din ek AI trick, simple Hindi aur Hinglish mein, apne phone pe. No jargon, no coding. Host hai Botu, chai ke glass wala chhota robot, jo apni chai ki dukaan pe customers ko AI samjhata hai.
+Phone pe AI, simple Hindi aur Hinglish mein, free apps se. No jargon, no coding, no hype. Aawaz Ishan ki; saath mein Botu, chai ke glass wala chhota robot, jo woh "bewakoof" sawaal poochta hai jo sab poochna chahte hain.
 
-Is channel pe:
-- AI ya Asli? Photo, aawaz ya message: kaunsa AI ka hai? Game khelo, clue seekho.
-- Ek Prompt, Ek Kaam: leave application, translation, homework jaise roz ke kaam AI se.
-- Prompt Battle: bura prompt vs accha prompt, same kaam.
-- Scam Pakdo: voice clone call, fake KYC link, deepfake video se family ko bachao.
-- Bewakoof Sawaal Friday: aapke "bewakoof" sawaal, seedhe jawab.
-- AI ki Pathshala: har Sunday ek poori class, shuru se.
+Har Tuesday aur Friday ek poori video:
+- AI Video Banao: AI se cartoon aur video kaise banaye, FREE, phone aur PC pe.
+- Kaise Kare: Gemini, ChatGPT, Meta AI aur Google Lens se roz ke kaam, step by step.
+- AI Masterclass: har mahine ek free full course, shuru se.
+- Botu ki Kahani: har mahine ek AI cartoon kahani, ek nayi seekh ke saath.
+Shorts mein: AI ya Asli?, Scam Pakdo aur Bewakoof Sawaal.
 
-AI mein naye ho? "ChatGPT pehli baar, phone pe" video se shuru karo.
+AI mein naye ho? "AI Masterclass FREE" video se shuru karo.
 
-AI in Hindi, ChatGPT Hindi tutorial, AI tools for beginners ya AI kaise use kare dhoondh rahe ho? Sahi jagah aaye ho.
+AI in Hindi, AI video kaise banaye, ChatGPT Hindi tutorial, Gemini kaise use kare ya AI tools for beginners dhoondh rahe ho? Sahi jagah aaye ho.
 
 Health, paisa ya kanoon: sirf jaankari ke liye. Doctor ya bank se confirm karo.
 ```
-The search phrases people type (AI in Hindi, ChatGPT Hindi tutorial, AI tools for beginners, AI kaise use kare) sit in a normal sentence, not a keyword dump.
+Long videos come first, as in CHANNEL.md section 8; the series names match section 5. The search phrases people type (AI in Hindi, AI video kaise banaye, ChatGPT Hindi tutorial, Gemini kaise use kare, AI tools for beginners) sit in a normal sentence, not a keyword dump. Until the first masterclass is live (Week 4), the "AI mein naye ho?" line can point at the Week 1 video instead: `AI mein naye ho? "AI se Cartoon Video Kaise Banaye" se shuru karo.` Before the first T1 test (Week 3), you may drop the Botu ki Kahani line if the GPU check has not passed.
 
 - **Links** (check in app for how many show on the banner): 1. `Instagram` → `instagram.com/chaipe.ai`; 2. `AI Playground (game + prompt maker)` → the Playground URL once it is live (section 3).
 - **Contact email:** the channel email.
@@ -170,21 +171,21 @@ Some of these exist only in **YouTube Studio**. The YouTube Studio phone app cov
 | Settings, Upload defaults, Advanced settings | Licence | Standard YouTube Licence; Allow embedding on |
 | Settings, Community | Blocked words | the same list as Instagram Hidden Words |
 | Customization, Branding | Video watermark | `brand/youtube-watermark.png`, display: entire video |
-| Customization, Layout | Channel trailer (for people not subscribed) | `s1-ai-ya-asli-chai-photo` from Day 1 (if Studio will not take a Short as trailer, use `l1-chatgpt-pehli-baar` from Day 7, check in app) |
-| Customization, Layout | Featured video (for subscribers) | the newest long-form (Day 7 onwards) |
-| Content, Playlists | Create one playlist per series | `AI ya Asli? (game)`, `Ek Prompt Ek Kaam`, `Prompt Battle`, `Scam Pakdo: family safety`, `Bewakoof Sawaal Friday`, `AI ki Pathshala (poori class)` |
+| Customization, Layout | Channel trailer (for people not subscribed) | `f1-ai-cartoon-video-free` from Week 1 (the flagship); from Week 4, the first masterclass `m1-ai-masterclass-phone` |
+| Customization, Layout | Featured video (for subscribers) | the newest long video |
+| Content, Playlists | Create one playlist per series, plus a start-here path | `Shuru yahan se (AI beginners)` (ordered: M1 #1, then K1-2, K1-1, K1-4, K1-3, K1-5; `GROWTH.md`), `AI Video Banao`, `AI Kaise Kare (phone)`, `AI Masterclass (free full course)`, `Botu ki Kahani`, `Scam Pakdo: family safety`, `AI ya Asli?` |
 
 **YouTube channel keywords** (paste as one line; Studio puts multi-word phrases in quotes itself, check in app):
 ```
-Chai Pe AI, AI in Hindi, AI Hindi mein, ChatGPT Hindi, ChatGPT kaise use kare, AI kaise use kare, AI tools for beginners, AI seekho, Gemini Hindi, Meta AI WhatsApp, prompt kaise likhe, AI scam, voice clone scam, deepfake kaise pehchane, AI Hinglish, mobile AI tricks, AI ya Asli
+Chai Pe AI, AI in Hindi, AI Hindi mein, AI video kaise banaye, AI cartoon video, AI masterclass Hindi, Gemini photo edit, ChatGPT Hindi, ChatGPT kaise use kare, AI kaise use kare, AI tools for beginners, AI seekho, Gemini Hindi, Meta AI WhatsApp, prompt kaise likhe, AI scam, voice clone scam, AI ya Asli
 ```
 
 ### 2.5 Per-upload settings (every Short and long-form)
 - **Shorts:** upload the clean 9:16 export from the edit, never a file downloaded back from Instagram (no other-app watermark). Title and description from the script file; `#Shorts` plus the YouTube tags from `HASHTAGS.md` in the description.
-- **Related video** on each Short (check in app): from Day 7, link S2 and S3 Shorts (and any Short about using an AI app) to `l1-chatgpt-pehli-baar`, so Shorts viewers can tap through to the full class; from Day 28, link S4 Shorts to `l4-family-scam-guide`. Re-link older Shorts when a closer long-form comes out.
+- **Related video** on each Short (check in app): the long video it was cut from (`PLAN-90.md` names it for every Short). Re-link older Shorts when a closer long video comes out (for example `s1-ai-ya-asli-chai-photo` moves to K1-8 in Week 8).
 - **Altered or synthetic content** (check in app; YouTube asks this on upload): answer **Yes** for every S1 "AI ya Asli?" upload and any video with a realistic AI image, voice or video. Answer No for screen recordings of a chat app.
 - **Made for kids:** No.
-- **Long-form:** custom thumbnail from `brand/thumbnail-template/`, chapters in the description (from the L1 script), and upload the subtitle file (made from the script) in Subtitles so search can read the words.
+- **Long videos:** custom thumbnail from `brand/thumbnail-template/`, chapters in the description (from the script), the subtitle file (made from the script) in Subtitles so search can read the words, and a 20-second **end screen** with two video slots (next in the series + the masterclass) and subscribe (`templates/long/kaise-kare/`). Add cards where another video's topic comes up.
 - **Pinned comment:** from the script file, pinned straight after publishing; heart the first good comments (`ENGAGEMENT.md`).
 
 ---
@@ -195,56 +196,57 @@ The link is the **Chai Pe AI Playground** (`productions/chai-pe-ai/playground/`)
 
 | Stage | Instagram links (Edit profile, Links; Instagram allows several, check in app) | YouTube links |
 |---|---|---|
-| Day 0 until the Playground is hosted | 1. `Poori class YouTube pe` → `youtube.com/@ChaiPeAI` | 1. Instagram |
-| Once the Playground is hosted (needs your go: hosting it makes it public) | 1. `AI Playground: game + prompts` → Playground URL; 2. `Poori class YouTube pe` → YouTube channel | 1. AI Playground; 2. Instagram |
+| Day 0 until the Playground is hosted | 1. `Poori class YouTube pe` → `youtube.com/@ChaiPeAI`; from Week 4 add 2. `Free AI Masterclass` → the M1 #1 video | 1. Instagram |
+| Once the Playground is hosted (needs your go: hosting it makes it public) | 1. `Poori class YouTube pe` → YouTube channel; 2. `Free AI Masterclass` → M1 #1; 3. `AI Playground: game + prompts` → Playground URL | 1. AI Playground; 2. Instagram |
 
 Rules:
 - No link in captions (not clickable on Instagram). Say "link bio mein" in the reel only when the Playground has something for that post: `#prompt` for S2 and S3 posts (the prompt builder), `#scam` for S4 posts (the quiz), `#shabd` for C1 posts (the words). Those are section anchors on the Playground page, so a DM can send someone straight to the right counter.
 - One link-in-bio page, ours. No third-party link tools needed.
-- When the Playground goes live, switch the bio's last line back to the Playground wording (section 1.3).
+- When the Playground goes live, add it to Links; the bio stays as it is (section 1.3).
 
 ---
 
 ## 4. First 9 posts: grid order
 
-By the end of Day 8 the profile has 9 feed posts (Days 1 to 8 of `CALENDAR-30.md`; the Day 7 long-form is YouTube only). Instagram shows the newest post top-left and crops reel covers to 3:4 on the grid, so every cover keeps its title in the middle 1080x1440 of the 1080x1920 frame.
+By Wed 11 Nov (if Week 1 starts Mon 2 Nov) the profile has 9 feed posts: Week 1 of `PLAN-90.md` (launch Short, four Short cuts, two carousels), the Week 2 Monday Short and the first Week 2 Short. Long videos are YouTube only, so they are not on the Instagram grid; each one gets a story with a link sticker. Instagram shows the newest post top-left and crops reel covers to 3:4 on the grid, so every cover keeps its title in the middle 1080x1440 of the 1080x1920 frame.
 
-Cover colour by series (tokens from CHANNEL.md section 7), so the grid reads as one system, with warm, dark and light covers mixed (S1 and S5 share Masala; the series stamp tells them apart):
+Cover colour by series (tokens from CHANNEL.md section 7), so the grid reads as one system, with warm, dark and light covers mixed:
 
 | Series | Cover background | Cover title colour | Stamp / accent |
 |---|---|---|---|
+| F1 AI Video Banao cuts (flagship) | Chai `#6B4226` | Paper `#FFF4E0` | Masala "AI VIDEO BANAO" pill |
+| K1 Kaise Kare cuts (and the S2 / S3 Shorts that pair with them) | Paper `#FFF4E0` | Chai `#6B4226` | Masala chat bubble; S3 keeps its "1 vs 2" in Masala |
+| K1 safety beats and S4 Scam Pakdo | AI red `#E5484D` | Paper `#FFF4E0` | Ink warning band |
 | S1 AI ya Asli? | Masala `#FF7A1A` | Ink `#1E1A17` | A / B cards, "?" |
-| S2 Ek Prompt, Ek Kaam | Paper `#FFF4E0` | Chai `#6B4226` | Masala chat bubble |
-| S3 Prompt Battle | Ink `#1E1A17` | Paper `#FFF4E0` | "1 vs 2" in Masala |
-| S4 Scam Pakdo | AI red `#E5484D` | Paper `#FFF4E0` | Ink warning band |
 | S5 Bewakoof Sawaal | Masala `#FF7A1A` | Paper `#FFF4E0` | big "?" in Ink |
-| C1 Carousel | Paper `#FFF4E0` | Ink `#1E1A17` | crossword grid in Masala and Sahi green `#21A366` |
+| T1 Botu ki Kahani trailers | Ink `#1E1A17` | Paper `#FFF4E0` | Masala "KAHANI" pill |
+| C1 Carousel | Paper `#FFF4E0` | Ink `#1E1A17` | Masala and Sahi green `#21A366` accents |
 
-What a visitor sees after Day 8 (before pinning), newest first:
+What a visitor sees on Wed 11 Nov (before pinning), newest first:
 
 | | Left | Middle | Right |
 |---|---|---|---|
-| Row 1 | Day 8 `s4-scam-fake-kyc` (red) | Day 7 `s3-prompt-battle-diet` (Ink) | Day 6 `c1-ai-crossword` (Paper) |
-| Row 2 | Day 6 `s2-photo-translate` (Paper) | Day 5 `s5-phone-sun-raha` (Masala) | Day 4 `s4-scam-voice-clone` (red) |
-| Row 3 | Day 3 `s2-leave-application` (Paper) | Day 2 `s1-ai-ya-asli-voice` (Masala) | Day 1 `s1-ai-ya-asli-chai-photo` (Masala) |
+| Row 1 | Wed 11 Nov: F1-2 cut "AI video banana allowed hai?" (Chai) | Mon 9 Nov: F1-1 cut "Yeh card likho" (Chai) | Sun 8 Nov: `c1-ai-crossword` (Paper) |
+| Row 2 | Sun 8 Nov: K1-1 cut "Pehle yeh galti mat karna" (red) | Sat 7 Nov: K1-1 cut "Dukaan ko Diwali look" (Paper) | Thu 5 Nov: carousel "AI cartoon video: 5 steps" (Paper) |
+| Row 3 | Thu 5 Nov: F1-1 cut "FREE ka sach" (Chai) | Wed 4 Nov: F1-1 cut "Yeh cartoon ₹0 mein bana" (Chai) | Mon 2 Nov: `s1-ai-ya-asli-chai-photo` (Masala) |
 
-On Day 6, post the reel first and the carousel second (the carousel then sits above the reel, as in the table). The long-form on Day 7 is YouTube only, so it is not on the Instagram grid.
+On days with a Short and a carousel, post the Short first and the carousel second (the carousel then sits above it, as in the table).
 
-These colours are a plan for T3's templates and `brand/BRAND.md`; if BRAND.md sets a different cover rule, BRAND.md wins.
+These colours are a plan for the templates and `brand/BRAND.md`; if BRAND.md sets a different cover rule, BRAND.md wins.
 
 ## 5. Pinned posts
 
-Instagram lets you pin a few posts to the top of the grid (three at the time of writing, check in app). Pin on **Day 8**, once nine posts exist:
+Instagram lets you pin a few posts to the top of the grid (three at the time of writing, check in app). Pin on **Wed 11 Nov**, once nine posts exist:
 
 | Pin | Post | Why it is pinned |
 |---|---|---|
-| 1 | `s1-ai-ya-asli-chai-photo` (Day 1) | Explains the channel in one game; the first thing a new visitor should play |
-| 2 | `s4-scam-voice-clone` (Day 4) | The family-safety reel; the one people send to the family group |
-| 3 | `c1-ai-crossword` (Day 6) | Comment-to-get carousel; keeps earning saves and "ANSWERS" comments |
+| 1 | F1-1 cut "Yeh cartoon ₹0 mein bana" (Wed 4 Nov) | The flagship promise in one Short; its caption points to the full video on YouTube |
+| 2 | `s1-ai-ya-asli-chai-photo` (Mon 2 Nov) | Explains the channel in one game; the first thing a new visitor should play |
+| 3 | `c1-ai-crossword` (Sun 8 Nov) | Comment-to-get carousel; keeps earning saves and "ANSWERS" comments |
 
-Pinned posts move to the top row, so after pinning the top row is these three and the newest unpinned posts fill rows 2 and 3. Pinning order decides which pin shows first (check in app; re-pin to reorder). Revisit pins every Sunday review (`ENGAGEMENT.md`): swap a pin for any post that clearly beat it on sends and saves.
+From Week 5, swap pin 2 or 3 for `s4-scam-voice-clone` (the family-safety Short people send to the family group) if it beats them on sends and saves. Pinned posts move to the top row; pinning order decides which pin shows first (check in app; re-pin to reorder). Revisit pins at every Sunday scorecard (`GROWTH.md` section 2).
 
-YouTube: the channel trailer and featured video in section 2.4 do the same job.
+YouTube: the channel trailer, featured video and the "Shuru yahan se" playlist in section 2.4 do the same job.
 
 ---
 
@@ -252,10 +254,11 @@ YouTube: the channel trailer and featured video in section 2.4 do the same job.
 
 - [ ] Both handles checked and created; same name on both
 - [ ] Creator account, category Education, two-factor on
-- [ ] Bio A pasted (YouTube-link variant until the Playground is hosted)
+- [ ] Bio A (or B) pasted
 - [ ] Profile picture on both; banner on YouTube; watermark set from Studio
-- [ ] YouTube verified, not made for kids, upload defaults saved, playlists made
+- [ ] YouTube verified, not made for kids, upload defaults saved, playlists made (including "Shuru yahan se")
+- [ ] 2-Step Verification on the channel's Google account (needed for YPP later, `GROWTH.md`)
 - [ ] Five Day-0 stories posted and saved as the five highlights with their covers
 - [ ] Hidden Words / blocked words lists added on both
-- [ ] Day 1 reel, cover, caption, pinned comment and story ready (`CALENDAR-30.md`)
+- [ ] Week 1 and Week 2 long videos recorded; Week 1 Shorts, covers, captions, pinned comments and stories ready (`PLAN-90.md` batch plan)
 - [ ] You said go

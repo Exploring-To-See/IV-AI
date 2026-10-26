@@ -1,4 +1,7 @@
-# Chai Pe AI: first 30 days
+# Chai Pe AI: first 30 days (v1, superseded by PLAN-90)
+
+> **v1, superseded (26 Oct 2026).** This 30-day calendar was built for the v1 channel (5 Shorts and 1 long video a week, weekday series). The v2 channel (`../CHANNEL.md` sections 4, 5, 8 and 8a) puts **two long videos a week first** with Shorts cut from them, a monthly masterclass and a monthly Botu ki Kahani test. **Use `PLAN-90.md` (weeks 1 to 13) and `GROWTH.md` instead.** This file is kept for its story stickers, festival note and fact-check list; where it disagrees with PLAN-90, PLAN-90 wins.
+
 
 Day 1 is the first posting day (accounts set up the evening before, `SETUP.md`). Days, not dates, so this works whenever you say go. **Start on a Monday** if you can: then the weekday column below is true and the weekly series slots from CHANNEL.md section 8 line up (Mon S1, Tue S2, Wed S3, Thu S4, Fri S5, Sat C1, Sun recap + long-form).
 
