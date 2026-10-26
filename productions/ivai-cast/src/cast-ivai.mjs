@@ -36,9 +36,9 @@ function mouthShape(L) {
   switch (L) {
     case 'X': return `<path d="M-50,-8 L0,16 L50,-8" fill="none" stroke="${INK}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>`;
     case 'A': return `<path d="M-46,0 L0,7 L46,0" fill="none" stroke="${INK}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>`;
-    case 'B': return v(46, -10, 22, lip(36, -6));
+    case 'B': return v(46, -10, 24);
     case 'C': return v(52, -12, 34, tongue(0, 36, 17, 8));
-    case 'D': return v(60, -16, 54, tongue(0, 55, 21, 10));
+    case 'D': return v(54, -14, 44, tongue(0, 45, 19, 9));
     case 'E': return `<ellipse cx="0" cy="12" rx="27" ry="31" fill="${INK}"/>` + tongue(0, 30, 13, 6);
     case 'F': return `<ellipse cx="0" cy="10" rx="19" ry="23" fill="${INK}"/><ellipse cx="0" cy="10" rx="19" ry="23" fill="none" stroke="${A.core}" stroke-width="5" opacity="0.7"/>`;
     case 'G': return v(44, -8, 18, lip(34, -2));
