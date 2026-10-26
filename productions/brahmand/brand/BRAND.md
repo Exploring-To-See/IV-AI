@@ -142,3 +142,26 @@ It prints four checks (banner text inside the safe area, 72 mouth checks, 106 fi
 - **New thumbnail:** open `templates/thumbnail.html?l1=...&l2=...&char=pathik&pose=think` in Chrome and screenshot the 1280 x 720 box, or add a line to `shots` in `src/build.mjs`. Add new visuals as SVG files in `templates/visuals/`.
 - **New carousel:** copy `templates/carousel.html`, edit `DECK` (every fact needs `source`), export each slide with `?slide=<id>`.
 - **Before posting anything:** Ishan approves the cast and the look; handles `@brahmand.hindi` / `@BrahmandHindi` are checked as free.
+
+## 11. Lit style v2 (proposal from the T15 style frame, 26 Oct; Ishan approves)
+
+Gate A judged the flat cast "too basic". The style frame in `../style-frame/` (`compare.png` shows old against new) proposes this evolution. Until Ishan approves it, sections 1 to 10 stand; nothing above is deleted.
+
+| Rule in v1 | v2 (lit style) | Why |
+|---|---|---|
+| Thin Abyss outline on every part | **No outlines** in scenes. Edges come from light: a crisp cool rim on the side facing the sky, a soft form shadow away from the key light. Outlines stay only for stickers, thumbnails at 168 px and the profile badge. | Outlines flatten depth; rim light separates a character from a dark sky better. |
+| One shadow tone per part, no gradients on characters | Per part: base, soft shadow (blurred), warm lit side, crisp rim, contact shadow, baked film grain. Built by `part()` in `../style-frame/src/paint.mjs`. | This is what reads as "lit, textured" rather than clip art. |
+| Characters on Night, Panel or a planet scene | Characters live **in places** (a rooftop, a lab, a launch pad) with depth of field: near sharp, mid blurred 1.3 px, far blurred 2.4 px plus haze. | Places give the story and the scale. |
+| Cosmos as flat SVG visuals | Cosmos in **three.js + shaders**: textured planets with a soft terminator, ring shadows and an atmosphere rim; a shader Milky Way; twinkling point stars; bloom. Pathik in 3D with gold foil. | Real light on real shapes is the "elite" jump. |
+
+New illustration tints (never for text or UI):
+
+| Token | Value | Use |
+|---|---|---|
+| Rim sky | `#9FB4FF` | cool rim light from the night sky on characters and props |
+| Hair rim | `#8C7BD6` | rim on Tara's hair |
+| Warm key | `#FFC46B` | string lights, chai, practical lights; pools of light on walls |
+| City haze | `#F09A70` at 30 to 40% | light pollution low on the horizon |
+| Foil gold (3D) | albedo `#E8AC4E` with metalness 1 | Pathik's crinkled foil; it takes its colour from what it reflects |
+
+Unchanged: the palette above (Night base, one Marigold thing per frame), the type, the logo, captions, the motion timings, the cast designs (Tara: 27, teal hoodie, marigold scarf, bun, binoculars; Pathik: battered gold-foil probe with a screen face).

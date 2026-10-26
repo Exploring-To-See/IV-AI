@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Old flat look</title>
+    <!-- The same two moments as the style frame, built only from the 26 Oct flat brand kit
+         (Night background, seeded flat stars, flat SVG cast, flat ringed-planet visual). ?m=roof or ?m=space -->
+    <script src="../../brand/templates/stars.js"></script>
+    <style>
+      body { margin: 0; }
+      #f { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(circle at 1300px 420px, #2a2048 0, #141a3c 520px, #0b1026 1000px); }
+      #stars, .abs { position: absolute; inset: 0; }
+      img { position: absolute; }
+      .roofline { position: absolute; left: 0; right: 0; top: 880px; bottom: 0; background: #161d44; border-top: 8px solid #2a3366; }
+    </style>
+  </head>
+  <body>
+    <div id="f">
+      <div id="stars"></div>
+      <div id="scene" class="abs"></div>
+    </div>
+    <script>
+      document.getElementById("stars").innerHTML = stars(1920, 1080, 260, 5);
+      const m = new URLSearchParams(location.search).get("m") || "roof";
+      const sc = document.getElementById("scene");
+      if (m === "roof") {
+        sc.innerHTML = '<div class="roofline"></div><img src="../../brand/cast/tara/think.svg" style="left:1180px;top:300px;width:620px">';
+      } else {
+        sc.innerHTML = '<img src="../../brand/templates/visuals/ringed-planet.svg" style="left:820px;top:120px;width:1000px">' +
+          '<img src="../../brand/cast/pathik/talk.svg" style="left:250px;top:230px;width:560px">' +
+          '<img src="../../brand/logo/wordmark.svg" style="left:520px;top:640px;width:480px">';
+      }
+    </script>
+  </body>
+</html>
