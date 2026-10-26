@@ -1,0 +1,37 @@
+{
+  "name": "f1-ep01",
+  "quality": "looks",
+  "vo": "assets/f1-ep01/vo.wav",
+  "introChapter": "Intro",
+  "shared": {
+    "series": "AI Video Banao",
+    "chapterTotal": 5,
+    "faceVideo": "assets/f1-ep01/face.mp4",
+    "handle": "@ChaiPeAI"
+  },
+  "segments": [
+    { "segName": "01-hook", "mode": "hook", "hookSeconds": 25, "hookQuestion": "AI se *cartoon video* kaise banaye?", "hookFree": "FREE", "hookMinutes": "phone + PC", "faceFrom": 0,
+      "captions": "0.3-3.0 Yeh *cartoon* dekho.|3.1-6.5 Iske liye maine ek *rupaya* nahi diya." },
+    { "segName": "02-ch1", "mode": "chapter", "chapterNum": 1, "chapterTitle": "Kahani likho", "chapterSeconds": 2.5 },
+    { "segName": "03-phone-kahani", "mode": "phone", "phoneSeconds": 90, "phoneVideo": "assets/f1-ep01/phone-kahani.mp4", "phoneFrom": 0,
+      "phoneZooms": "6-14 50 88 1.6 Yahan likho|40-48 50 30 1.5 Jawab yahan", "phoneTaps": "8.2 46 90|22.5 88 90",
+      "lowerThirds": "1-6 Ishan / Chai Pe AI",
+      "botuPops": "52-57 thinking Bhaiya, yeh free hai?",
+      "captions": "0.4-3.2 Pehle app *kholo*.|3.3-6.0 Neeche yeh *box* dikh raha hai?" },
+    { "segName": "04-ch2", "mode": "chapter", "chapterNum": 2, "chapterTitle": "Character banao", "chapterSeconds": 2.5 },
+    { "segName": "05-phone-character", "mode": "phone", "phoneSeconds": 105, "phoneVideo": "assets/f1-ep01/phone-character.mp4",
+      "phoneZooms": "10-18 50 60 1.5 Photo yahan", "phoneTaps": "12 50 60", "captions": "" },
+    { "segName": "06-ch3", "mode": "chapter", "chapterNum": 3, "chapterTitle": "Hilao", "chapterSeconds": 2.5 },
+    { "segName": "07-laptop-hilao", "mode": "laptop", "laptopSeconds": 120, "laptopVideo": "assets/f1-ep01/laptop-hilao.mp4",
+      "laptopZooms": "20-28 74 43 1.7 Generate dabao", "laptopClicks": "23 74 43", "faceBubble": "60-75", "faceBubbleFrom": 25, "captions": "" },
+    { "segName": "08-scam", "mode": "scam", "scamSeconds": 10, "scamText": "OTP, PIN ya password kisi ko mat do. AI app ko bhi nahi.", "scamSource": "Source: description mein",
+      "captions": "0.3-4.0 Aur dhyan do: *OTP* kabhi mat do." },
+    { "segName": "09-ch4", "mode": "chapter", "chapterNum": 4, "chapterTitle": "Awaaz daalo", "chapterSeconds": 2.5 },
+    { "segName": "10-phone-awaaz", "mode": "phone", "phoneSeconds": 90, "phoneVideo": "assets/f1-ep01/phone-awaaz.mp4", "phoneZooms": "", "phoneTaps": "", "captions": "" },
+    { "segName": "11-ch5", "mode": "chapter", "chapterNum": 5, "chapterTitle": "Jodo", "chapterSeconds": 2.5 },
+    { "segName": "12-laptop-jodo", "mode": "laptop", "laptopSeconds": 80, "laptopVideo": "assets/f1-ep01/laptop-jodo.mp4", "laptopZooms": "", "laptopClicks": "", "captions": "" },
+    { "segName": "13-outro", "mode": "hook", "hookSeconds": 15, "hookQuestion": "Agle video mein: *awaaz* kaise badle?", "hookFree": "", "hookMinutes": "", "faceFrom": 540, "captions": "" },
+    { "segName": "14-end", "mode": "end", "endSeconds": 20, "endGuides": false,
+      "captions": "0.5-4.0 Agla video *yahan* hai.|4.1-7.5 *Subscribe* karo, chai pe milte hain!" }
+  ]
+}

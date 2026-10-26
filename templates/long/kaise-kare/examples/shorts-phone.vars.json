@@ -1,0 +1,14 @@
+{
+  "mode": "phone",
+  "segName": "short-phone",
+  "shortsSafe": true,
+  "phoneSeconds": 9,
+  "phoneVideo": "assets/f1-ep01/phone-kahani.mp4",
+  "phoneFrom": 6,
+  "phoneZooms": "1.4-5.2 50 90 1.6",
+  "phoneTaps": "2.6 46 90",
+  "lowerThirds": "",
+  "faceBubble": "",
+  "botuPops": "5.4-8.8 thinking Bhaiya, yeh free hai?",
+  "captions": "0.3-2.8 Neeche yeh *box* dikh raha hai?|3.0-5.3 Yahan *tap* karo aur likho.|5.5-8.8 Haan Botu, abhi *check* karte hain."
+}

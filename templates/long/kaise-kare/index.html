@@ -320,7 +320,8 @@
 
       // ---- Media slots: video (data-var-src) > image > drawn placeholder ----
       const timeVideo = (el, src, start, dur, from) => {
-        if (!String(src || "").trim() || dur <= 0) { el.style.display = "none"; el.setAttribute("data-start", "0"); el.setAttribute("data-duration", "0.04"); return false; }
+        // Unused slot: take the <video> out of the page, or the renderer waits 45 s for a source that never loads.
+        if (!String(src || "").trim() || dur <= 0) { el.remove(); return false; }
         el.setAttribute("data-start", start.toFixed(3));
         el.setAttribute("data-duration", Math.max(0.04, dur).toFixed(3));
         el.setAttribute("data-media-start", String(Math.max(0, from)));
@@ -328,7 +329,7 @@
       };
       const fillSlot = (slot, vidEl, video, image, start, dur, from, placeholder) => {
         if (timeVideo(vidEl, video, start, dur, from)) return "video";
-        if (String(image || "").trim()) { const d = document.createElement("div"); d.className = "img"; d.style.backgroundImage = `url("${String(image).trim()}")`; slot.insertBefore(d, vidEl); return "image"; }
+        if (String(image || "").trim()) { const d = document.createElement("div"); d.className = "img"; d.style.backgroundImage = `url("${String(image).trim()}")`; slot.prepend(d); return "image"; }
         slot.insertAdjacentHTML("afterbegin", placeholder);
         return "placeholder";
       };
@@ -548,7 +549,7 @@
         tl.fromTo(["#eSubTxt", "#eHandle"], { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.45, ease: E, stagger: 0.1 }, e0 + 0.7);
         tl.fromTo("#eBotu", { y: 420 }, { y: -20, duration: 0.42, ease: "power3.out" }, e0 + 0.8);
         tl.to("#eBotu", { y: 0, duration: 0.18, ease: "power2.inOut" }, e0 + 1.22);
-        const sw = Math.max(1, Math.floor((B.end.len - 1.6) / 1.2));
+        const sw = Math.max(0, Math.floor((B.end.len - 1.6) / 1.2) - 1); // (sw + 1) swings of 1.2 s must end inside the beat
         tl.fromTo("#eBotu", { rotation: 0 }, { rotation: 3, duration: 1.2, ease: "sine.inOut", repeat: sw, yoyo: true }, e0 + 1.5);
       }
 
@@ -568,6 +569,7 @@
 
       // Botu pop-ups: he rises from the corner with one damped bounce, the bubble settles in (no bounce on text).
       const POSES = ["thinking", "surprised", "wave", "pointing"];
+      const HIDE = shorts ? 760 : 420; // far enough below the frame that no part of him shows before the pop
       ranged(v.botuPops).forEach((p) => {
         if (p.a >= TOTAL) return;
         const m = p.rest.match(/^(\w+)\s+(.+)$/);
@@ -578,13 +580,13 @@
         el.innerHTML = `<div class="bub">${esc(text)}</div><div class="bot" data-layout-allow-overflow><img src="assets/botu/${pose}.svg" alt="Botu"></div>`;
         $("pops").appendChild(el);
         const bub = el.firstElementChild, bot = el.lastElementChild, b = Math.min(p.b, TOTAL);
-        tl.fromTo(bot, { y: 520, rotation: 0 }, { y: -20, duration: 0.42, ease: "power3.out" }, p.a);
+        tl.fromTo(bot, { y: HIDE, rotation: 0 }, { y: -20, duration: 0.42, ease: "power3.out" }, p.a);
         tl.to(bot, { y: 0, duration: 0.18, ease: "power2.inOut" }, p.a + 0.42);
         tl.fromTo(bub, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.3, ease: E }, p.a + 0.35);
         const hold = b - 0.35 - (p.a + 0.7);
         if (hold > 1) tl.fromTo(bot, { rotation: 0 }, { rotation: 2.5, duration: hold / 2, ease: "sine.inOut", repeat: 1, yoyo: true }, p.a + 0.65);
         tl.to(bub, { opacity: 0, duration: 0.15, ease: "power2.in" }, b - 0.4);
-        tl.to(bot, { y: 520, duration: 0.3, ease: "power2.in" }, b - 0.3);
+        tl.to(bot, { y: HIDE, duration: 0.3, ease: "power2.in" }, b - 0.3);
       });
 
       // Captions (on top of everything): whole line, quick ease-out in, hard out.
@@ -599,8 +601,13 @@
         tl.set(el, { opacity: 0 }, Math.min(c.b, TOTAL - 0.001));
       });
 
+      // The render length is the registered timeline's length (the root has no fixed data-duration, so `mode`
+      // and the beat lengths can change it). Play the built timeline through a tween of exactly TOTAL seconds,
+      // so a track time typed past the end of a segment can never make the video longer.
       tl.to({}, { duration: 0.001 }, TOTAL - 0.001);
-      window.__timelines["kaise-kare"] = tl;
+      const master = gsap.timeline({ paused: true });
+      master.add(tl.tweenFromTo(0, TOTAL, { duration: TOTAL, ease: "none" }), 0);
+      window.__timelines["kaise-kare"] = master;
     </script>
   </body>
 </html>
