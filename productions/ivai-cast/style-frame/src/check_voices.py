@@ -18,7 +18,8 @@ for name, path in [('ishu', 'assets/audio/ishu.wav'), ('ivai', 'assets/audio/iva
     a16 = np.interp(np.linspace(0, len(a), int(len(a) * 16000 / sr), endpoint=False), np.arange(len(a)), a).astype(np.float32)
     segs, _ = m.transcribe(a16, language='hi', beam_size=5)
     print(name, 'heard:', ' '.join(s.text.strip() for s in segs), '| median F0 %.0f Hz (%d voiced frames)' % f0(a, sr))
-base = '/tmp/claude-0/-home-user-IV-AI/543a006a-72c3-51e2-890e-7843e1138d95/scratchpad/tts/out/'
+import os
+base = os.environ.get('PROBE_DIR', 'probes/') # folder with probe_<voice>.wav at speed 1.0 (made with src/voices.py logic)
 for v in ['hf_alpha', 'hf_beta', 'hm_omega', 'hm_psi']:
     a, sr = sf.read(base + f'probe_{v}.wav', dtype='float32')
     print('probe', v, 'at 1.0: median F0 %.0f Hz' % f0(a, sr)[0])

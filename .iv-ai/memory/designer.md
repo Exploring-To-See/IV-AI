@@ -12,3 +12,9 @@
 - 2026-10-26 channel 2: d3-geo fitExtent with a hand-made polygon picks the complement (wrong winding) and writes a 900 KB path; fit a small-area Mercator with centre, scale and translate instead, plus clipExtent.
 - 2026-10-26: the world-atlas land layer has no country borders, so maps of coasts and world silhouettes carry no India-boundary risk; keep the numbered-badge corner (top-left 40 px) free of text in sheet panels.
 - 2026-10-26: Hind and Tiro Devanagari Hindi (OFL) download from raw.githubusercontent.com/google/fonts and render Devanagari correctly in Chromium via @font-face; no harfbuzz needed for HTML/SVG text.
+- 2026-10-26 ivai-cast: SVG strings built with a global defs list silently drop gradients/filters; finish defs per document and rebuild shared props fresh for every use.
+- 2026-10-26: a child with `visibility: visible` overrides a parent's `visibility: hidden`; hide pose groups with `display`.
+- 2026-10-26: `document.fonts.load` throws from a page set via setContent; write the HTML to a temp file and goto it.
+- 2026-10-26: overlap the neck into the head and shift the pivot or a big head floats; ink on lit glass with rounded V mouths reads friendlier than glow-line mouths.
+- 2026-10-26: a DOM-only lit frame (PNG layers, SVG plane, one state function of time) renders a 15 s 1080p scene in about 1.5 min with no WebGL, far cheaper than three.js frames.
+- 2026-10-26: Whisper small never hears a spelled-out letter ("ए"); letter-by-letter lines need a human listen. loudnorm needs two passes for a dynamic mix.
