@@ -45,7 +45,7 @@ Face and style from thumbnails. "Cadence" is the number of long videos in the pu
 |---|---|---|---|---|---|---|
 | Dhruv Rathee | 33.3M | **12.5M** / 26M | ~1.4 a week | face | mostly politics and explainers; **1 of the last 30 is economy** ("India's Economy is in DANGER, Rupee is Collapsing", 10.0M) | description opens with a Buyhatke link (affiliate or sponsor, unverified) |
 | CA Rahul Malodia | 6.96M | 455K / 2.8M | ~0.8 a week over 9 months | face in studio | case studies plus IPO reviews that react in days (Jio IPO review 2.0M) | Malodia Business Coaching Pvt Ltd; collab email on channel |
-| Think School | 6.6M | **1.3M** / 5.1M | ~2.4 a week | face and real-people photos; edited | case studies with news hooks; 7 of 30 are 3 to 5 hour interviews | courses (Communication Masterclass), a business podcast, brand collabs |
+| Think School | 6.6M | **1.3M** / 5.1M | ~2.4 a week | face and real-people photos; edited | case studies with news hooks; about 10 of 30 run 45 to 85 minutes (interviews, masterclasses) | courses (Communication Masterclass), a business podcast, brand collabs |
 | Abhishek Kar | 2.14M | 218K / 876K | **~7 a week** | face | news-reactive market talk (crash, RBI, gold, crypto) | collab email; one title mentions Delta Exchange (crypto exchange; sponsored or not is **unknown**) |
 | Akshat Shrivastava | 2.27M | 184K / 883K | ~1.8 a week | face | market outlook, NRI investing, "is the 7.8% GDP fake?" (396K) | not stated; unknown |
 | Markets by Zerodha Hindi | 211K | **14K** / 212K | ~7 a week | host plus illustrated cover | daily news brief ("The Daily Brief Hindi") plus topic explainers | Zerodha's own brokerage channel |
@@ -70,7 +70,7 @@ Shorts share of total views was **not computed** (needs an uploads-playlist pull
 
 ### 1.4 What the numbers say about the lane
 1. **Demand ceiling is very high, but concentrated.** Face-led leaders sit at medians of 184K to 12.5M. The animated, faceless channels reach 1M to 4.6M **on single videos** (HinExp bus business 1.9M; Hidden Ops 4.6M; Ani Explainer Patanjali 1.3M) while their medians are 80K to 390K.
-2. **"The Economics of X" is a low-barrier format that anyone can hit once and many already are.** Two channels with 3.2K and 6.8K subscribers each have a single video at about 1M (sleeper buses 950K; scrap business 1.0M), at least 7 channels in this month's search carry "economics of X" titles, and Dhandha posted 14 in two weeks. Expect it to wear out and to trip YouTube's mass-production rule (see 3.3).
+2. **"The Economics of X" is a low-barrier format that anyone can hit once and many already are.** Two channels with 3.2K and 6.8K subscribers each have a single video at about 1M (sleeper buses 950K; scrap business 1.0M), at least 5 channels in this month's searches carry "economics of X" titles, and Dhandha posted 14 in two weeks. Expect it to wear out and to trip YouTube's mass-production rule (see 3.3).
 3. **Topic-first, India-and-the-world explainers beat the daily news brief at the same channel.** Zerodha Hindi: "Can India Become a Global Semiconductor Hub?" **212K** and "Can India Become a Global Aerospace Manufacturing Hub?" **178K**, against a daily-brief median of 14K and a range of 6.5K to 60K for the news items. About 15 times on one channel with one audience.
 4. **Macro topics that win are the ones that touch wallet and worry:** rupee (Dhruv 10.65M; Vijender Masijeevi 1.57M; Abhi and Niyu 1.08M in the one-year search), GDP and "is it real" (The Deshbhakt, "Did India's GDP grow at a phenomenal 7.8%?", 3.04M; Akshat 396K; StudyIQ Hindi 221K in 13 days), inflation and EMI (Lallantop 155K), "entire Indian economics in one video" (2.5M).
 5. **One-year search for "indian economy explained hindi animation":** the top animated result is a political-history piece (AniHis, 2.3M); the economy-specific ones are Explained In Minutes (2.5M), HinExp banking (618K) and HinExp "Indian Economy Simplified in 21 Minutes" (219K). **No animated channel has a regular macro-economy series with a rhythm.**
@@ -172,14 +172,14 @@ Today is Mon 26 Oct 2026. "Official" means read from an official page or the pag
 | ~**14 Nov** | Last day for most listed companies to file Q2 (Jul to Sep) results | SEBI LODR Regulation 33 gives 45 days after quarter end: stated from knowledge of the regulation, **not re-read today** |
 | Sat **21 Nov** | MoSPI quarterly ASUSE bulletin (Jul to Sep) | MoSPI calendar (March 2026 version), via search summary |
 | Sat **28 Nov** | IIP (October) | same |
-| **Mon 30 Nov** | Quarterly GDP estimates for Q2 FY2026-27 | MoSPI calendar (March 2026 version) via search summary; **the September version was unreadable; date may have moved**. Context: Q1 FY27 GDP growth **7.8%** vs RBI's 7% estimate; RBI projected Q2 at 6.3% (news summaries of the 31 Aug release); year-ago Q2 was **8.2%** (MoSPI, 28 Nov 2025) |
+| **Mon 30 Nov** | Quarterly GDP estimates for Q2 FY2026-27 | MoSPI calendar (March 2026 version) via search summary; **the September version was unreadable; date may have moved**. Context: Q1 FY27 GDP growth **7.8%** vs RBI's 7% estimate; RBI projected Q2 at 6.3% (news summaries; release date not checked); year-ago Q2 was **8.2%** (MoSPI, 28 Nov 2025) |
 | **Tue 1 Dec** | GST collection for November | by pattern |
 | **Wed 2 to Fri 4 Dec** | RBI MPC meeting 5 of 6; decision on the last day, Fri 4 Dec | RBI press release, "Meeting Schedule of the Monetary Policy Committee for 2026-2027", 23 Mar 2026 (read on rbi.org.in) |
 | Sat **12 Dec** | CPI for November | secondary only (indiainflation.com citing MoSPI's calendar); **unconfirmed** |
 | Jan 2027 | CPI December, GST, Q3 results (45-day deadline about 14 Feb), Economic Survey | dates **unknown**; Economic Survey date not found |
 | **Mon 1 Feb 2027** (likely) | Union Budget 2027-28 | **not officially announced**; Business Today and other reports (Aug and Sep 2026) say "likely" 1 Feb; 10th Budget by the present Finance Minister |
 | **Wed 3 to Fri 5 Feb 2027** | RBI MPC meeting 6 of 6 (decision Fri 5 Feb) | RBI release, 23 Mar 2026 |
-| 12 of each month | CPI (new series released on the 12th, or the next working day, since the 2024 base series started) | MoSPI release dates 12 Oct 2026 (September data, 5.54%) |
+| 12 Oct, 12 Nov, 12 Dec | CPI release pattern (September data came out 12 Oct, 5.54%; October data due 12 Nov; November data 12 Dec, secondary) | MoSPI press release and news, as above |
 
 **Latest prints, for the first scripts** (secondary: Business Today, Free Press Journal, Telangana Today, 12 Oct 2026; check against MoSPI before use):
 - CPI September 2026: **5.54%** (from 4.83% in August); food inflation **7.74%** (5.97% in August); onion **108.09%**; rural 6.08%, urban 4.88%. Sources conflict on whether it was above or below the 5.40% Reuters poll median.
@@ -231,7 +231,7 @@ Reasons for the economy-lane scores:
 - **Risk 3:** SEBI is avoidable by never touching securities; defamation, the IT Rules draft and the template rule remain.
 - **Effort 2:** a weekly timed video with a fact-check against an official page each time is the heaviest rhythm of any lane considered.
 
-**Honest reading:** the chips lane scores **6 points higher** (risk and money). The economy lane has the higher demand ceiling and Ishan's own interest. The two are not exclusive: chips, factories and the Budget's industrial money are **an "India ka balance sheet" series inside the economy channel**.
+**Honest reading:** the chips lane scores **6 points higher**, mainly on risk and money. The economy lane has the higher demand ceiling and Ishan's own interest. The two are not exclusive: chips, factories and the Budget's industrial money are **an "India ka balance sheet" series inside the economy channel**.
 
 ### 5.2 Recommendation
 **One concept, working name "IV-AI Bharat" (`@ivaibharat`, from `names.md`), series name "Ishu aur IV-AI: 1 chart, 1 story".** `names.md` rates it free on YouTube and DNS on 26 Oct and warns about the IV.AI company; the trademark and handle checks listed there still apply.
@@ -249,7 +249,7 @@ Reasons for the economy-lane scores:
 | 4 | GDP 7.8% aaya, par meri jeb mein kya aaya? | evergreen primer | Q1 FY27 7.8%; leads to **30 Nov** |
 | 5 | India ka balance sheet #1: Sarkar ki kamai kahan se aati hai, kahan jaati hai | evergreen | before the Budget |
 | 6 | Q2 GDP aaya: 3 cheezein jo number nahi batata | timely | **Mon 30 Nov** (if the date holds) |
-| 7 | GST ₹2 lakh crore ke upar kyun? Teen mahine ka chart | timely-evergreen | GST data **1 Dec** |
+| 7 | GST ₹2 lakh crore ke upar kyun? Chart mein dekho | timely-evergreen | GST October data (1 Nov), refreshed with the **1 Dec** release |
 | 8 | RBI December: kya badla, kya nahi (koi prediction nahi) | timely | MPC decision **Fri 4 Dec** |
 | 9 | Rupee ka asli khel: dollar, tel aur RBI | evergreen, high demand | rupee tops the one-year macro list; **current rupee level not checked** |
 | 10 | India ka balance sheet #2: States ka karz, map par | evergreen with map | feeds the Budget |
