@@ -228,3 +228,34 @@ YouTube Shorts also show **viewed vs swiped away** in Studio (check in app): not
 ### 4.4 What we do not do
 - No target numbers, no "industry average" benchmarks, no growth promises. If a number is not in the apps' own insights, it does not go on the sheet.
 - No buying followers, likes or views; no engagement groups.
+
+## v2 keywords (PLAN-90, 26 Oct 2026)
+
+PLAN-90 adds 19 comment keywords. Each DM is written **with its post's script** (the DM must send exactly what the post promises), using this shape:
+
+> Namaste! Yeh raha aapka **{what was promised}**: {text or link}.
+> Poori video: {YouTube link}. Aur seekhna hai? Chai Pe AI follow karo.
+> (Chai Pe AI kabhi OTP, password, paise ya photo nahi maangta.)
+
+| Keyword | Sends | Write it with |
+|---|---|---|
+| `CARTOON` | The 5 steps + the Botu prompt | `f1-ai-cartoon-video-free` |
+| `EDIT` | The photo-edit checklist | `k1-gemini-photo-edit` |
+| `FORMULA` | The 5 edit prompts as text | `k1-gemini-photo-edit` |
+| `CLASS` | Masterclass chapter list with timestamps | `m1-ai-masterclass-phone` |
+| `GEMINI` | Chapter list | the Gemini K1 video in PLAN-90 |
+| `AWAAZ` | The voice checklist | its F1 week |
+| `BOTU` | The blank character-sheet template | its F1 week |
+| `KAHANI` | Checklist + prompt template | its F1 or T1 week |
+| `SHOTS` | The shot template | its F1 week |
+| `VIDEO` | The 5 lines | its F1 week |
+| `CLUE` | The clue card + link to K1-8 | its S1 week |
+| `PADHAI` | The study prompts | its K1 week |
+| `PPT` | The PPT prompt | its K1 week |
+| `SHEET` | The formulas | its K1 week |
+| `PRIVACY` | The settings path ([VERIFY] per phone brand) | its K1 week |
+| `RULES` | Link to the YouTube Help page and our video | its F1 week |
+| `TOOLS` | List with links to each tool's official site only | its F1 week |
+| `PROMPT`, `LENS`, `ANSWERS` | Existing (above); `PROMPT` now sends three office prompts, `LENS` also links K1-7 | as above |
+
+Never send a link that is not the tool's official site or our own video.
