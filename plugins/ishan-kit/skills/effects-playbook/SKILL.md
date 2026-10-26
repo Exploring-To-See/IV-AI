@@ -99,6 +99,24 @@ New techniques arrive through `link-learn` and `creator-study`. Add them in the 
 - **Seen in:** RickTheEngineer (DdrHAI1MrFb), style S8.
 - **Rebuild:** SVG cards and connector paths drawn with a stroke-dashoffset tween; camera pans with a seek-safe keyframe (`hyperframes-keyframes`).
 
+### Tutorial device frame with zoom, tap ripple and cursor
+- **Looks like:** a phone or laptop mockup holds the screen recording; the camera pushes into the region being used, a ring ripples where the finger taps, a cursor glides to each click, and a callout sits beside the zoomed device.
+- **Seen in:** our own long-video kit (`templates/long/kaise-kare/`, 26 Oct 2026), built for Hinglish phone how-tos.
+- **Rebuild:** template `kaise-kare`, `mode` phone or laptop. Move the cursor with x/y transforms (left/top fails `gsap_non_transform_motion` lint); keep tap rings at opacity 0 until their beat; put layout transforms on a wrapper and animate the child.
+- **Use when:** any screen tutorial; cut the phone beat to 9:16 with `shortsSafe` for Shorts.
+
+### Mascot corner pop-up with a speech bubble
+- **Looks like:** a small character pops into a corner and asks the beginner's question in a bubble ("Bhaiya, yeh free hai?"), then leaves.
+- **Seen in:** `templates/long/kaise-kare/` (Botu), 26 Oct 2026.
+- **Rebuild:** character SVG on a wrapper anchored to the corner, one damped landing (characters may bounce, text may not), bubble text with ease-out; out in half the in-time.
+- **Use when:** long explainers that need a pattern interrupt every 30 to 60 s.
+
+### Two talking characters with lip sync from their own voices
+- **Looks like:** two cartoon characters on screen, each mouth moving only with its own AI voice, captions under the speaker, speaker tag highlights.
+- **Seen in:** our talking-characters demo (`productions/chai-pe-ai/demos/talking-characters/`, 26 Oct 2026), Kokoro voices, no human recording.
+- **Rebuild:** one wav per character; `tools/mouth_timeline.py` turns each into mouth shapes (syllable-relative loudness: local 0.3 s max, 10 dB window, 2-frame hold); swap mouth layers per frame in HyperFrames; caption breaks from Whisper word timings. Upgrade: Rhubarb Lip Sync visemes; GPU route: Wan2GP InfiniteTalk or MultiTalk.
+- **Use when:** faceless channels with a cast (Brahmand), dialogue Shorts, explainers where Ishan should not record.
+
 ## Effects
 
 ### Neon scribbles and mixed media
