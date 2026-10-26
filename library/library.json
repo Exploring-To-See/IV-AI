@@ -6603,6 +6603,87 @@
       "archivedAt": null,
       "archivedReason": null,
       "storedFiles": []
+    },
+    {
+      "id": "kokoro-tts",
+      "title": "Kokoro-82M: free open text-to-speech with Hindi voices (CPU)",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "kind": "repo",
+      "bucket": "video-reel-production",
+      "status": "active",
+      "summary": "Apache-2.0, ungated 82M-parameter TTS that runs on a laptop CPU. Four Hindi voices (hf_alpha, hf_beta, hm_omega, hm_psi) plus English. Used on 26 Oct 2026 for the Chai Pe AI talking-characters demo: two characters, 17.8 s, made on 4 CPUs with no GPU, no login and no paid call. Honest rating 6/10: fine for Shorts, not yet for flagship long videos.",
+      "useWhen": "Any character or narrator voice where Ishan should not record himself and no paid voice is approved: Shorts, dialogue explainers, drafts and animatics.",
+      "howToUse": "Write the TTS text in Devanagari (Roman Hinglish is read as English) and keep Roman captions as a separate field. Pick the voice and speed per character by Whisper error rate; rewrite words the recogniser mishears. Master dual-mono stereo to -14 LUFS. Full recipe: productions/chai-pe-ai/demos/talking-characters/README.md.",
+      "install": "python -m venv .venv; .venv\\Scripts\\Activate.ps1; pip install kokoro soundfile (plus espeak-ng for Hindi phonemes). Weights download from Hugging Face on first run, no login.",
+      "compare": "Only free, commercial-safe Hindi voice proven in the repo. Paid upgrades: Sarvam Bulbul, ElevenLabs, HeyGen (ask first). GPU upgrades in Wan2GP (Chatterbox Hindi finetune, MOSS-TTS, Veena) are untested.",
+      "tags": [
+        "tts",
+        "hindi",
+        "voice",
+        "free",
+        "cpu",
+        "talking-characters"
+      ],
+      "priority": 1,
+      "kit": null,
+      "repoPaths": [
+        "productions/chai-pe-ai/demos/talking-characters/",
+        "research/niche/topics-2026-10/ai-voices-and-talking-characters.md"
+      ],
+      "basis": "used",
+      "confidence": "high",
+      "health": {
+        "license": "Apache-2.0"
+      },
+      "overlap": null,
+      "content": "Ishan, 26 Oct: \"try if the characters can talk rather than me\". Chatterbox Multilingual on CPU was 4 to 6x slower than real time and invented words on 2 of 4 lines; Kokoro did not.",
+      "origin": "built",
+      "addedBy": null,
+      "addedAt": 1793009390537,
+      "updatedAt": 1793009390537,
+      "prevStatus": null,
+      "archivedAt": null,
+      "archivedReason": null,
+      "storedFiles": []
+    },
+    {
+      "id": "rhubarb-lip-sync",
+      "title": "Rhubarb Lip Sync: mouth shapes from a voice track (MIT)",
+      "url": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "kind": "repo",
+      "bucket": "motion-animation",
+      "status": "queued",
+      "summary": "Command-line tool that turns a voice recording into a timeline of cartoon mouth shapes (visemes). MIT licence. Its phonetic recogniser works for non-English speech such as Hindi.",
+      "useWhen": "Upgrading the talking-characters pipeline from loudness-driven mouths (built, rated 7/10) to proper mouth shapes for 2D characters.",
+      "howToUse": "Run on each character's wav, read the JSON output and map its shapes to the character's mouth layers in HyperFrames. Vet and pin before use.",
+      "install": "",
+      "compare": "Replaces the amplitude mouth timeline in productions/chai-pe-ai/demos/talking-characters/tools/mouth_timeline.py; generative lip-sync (Wan2GP InfiniteTalk, MultiTalk) is the GPU route.",
+      "tags": [
+        "lip-sync",
+        "animation",
+        "2d",
+        "talking-characters"
+      ],
+      "priority": 0,
+      "kit": null,
+      "repoPaths": [
+        "research/niche/topics-2026-10/ai-voices-and-talking-characters.md"
+      ],
+      "basis": "web",
+      "confidence": "medium",
+      "health": {
+        "license": "MIT"
+      },
+      "overlap": null,
+      "content": "Found by the T8 voice research, 26 Oct 2026. Not yet vetted.",
+      "origin": "built",
+      "addedBy": null,
+      "addedAt": 1793009390662,
+      "updatedAt": 1793009390662,
+      "prevStatus": null,
+      "archivedAt": null,
+      "archivedReason": null,
+      "storedFiles": []
     }
   ]
 }
