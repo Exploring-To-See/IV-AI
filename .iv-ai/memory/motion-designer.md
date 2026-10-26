@@ -8,3 +8,8 @@
 - 2026-10-25: a round line cap on a dash-hidden stroke still draws a dot (it gave the quiz answer away); keep reveal shapes at opacity 0 until they draw.
 - 2026-10-25: mixed text and spans inside a display:flex caption become separate flex items; wrap the line in one inner block.
 - 2026-10-25: HyperFrames renders in the cloud container with HYPERFRAMES_BROWSER_PATH=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell.
+- 2026-10-26 style-frame: three.js + shaders run in HyperFrames here with software WebGL (about 1.6 s per 1080p frame for a full scene, ~12 min for 15 s); iterate with `hyperframes snapshot` (~20 s), render once at the end.
+- 2026-10-26: drive 3D and DOM layers from one state(t) function through a single GSAP proxy tween; register the timeline only after textures and fonts load; seeded randomness only.
+- 2026-10-26: a cube-map sky baked with mipmaps or pixel speckle turns stars into square blocks; draw point stars as a separate shader. A loud sun (900) in the environment map blows out gold foil; keep it ~30 to 160.
+- 2026-10-26: build characters from joints (capsules, smooth closed curves), not hand-written paths; full-bleed WebGL canvas trips canvas_content_at_edge, mark it data-layout-allow-overflow.
+- 2026-10-26: Kokoro reads "!" cleaner than "।" on a short Hindi line; check lines with Whisper from in-memory audio (PyAV rejects file paths in this container).

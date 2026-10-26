@@ -39,7 +39,7 @@ img { width: 960px; height: 540px; display: block; border-radius: 10px; }
 <img src="${S("old-flat-space.png")}"><img src="${S("frame-14.5s.png")}">
 </div></div></body></html>`;
 fs.writeFileSync(path.join(HERE, ".compare.html"), html);
-const c = await b.newPage({ viewport: { width: 1960, height: 1300 } });
+const c = await b.newPage({ viewport: { width: 1960, height: 1500 } });
 await c.goto("file://" + path.join(HERE, ".compare.html"));
 await c.waitForTimeout(600);
 const h = await c.evaluate(() => document.querySelector(".w").getBoundingClientRect().height);

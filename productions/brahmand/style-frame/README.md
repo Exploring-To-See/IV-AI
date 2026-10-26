@@ -2,7 +2,7 @@
 
 Ishan, 26 Oct 2026: the flat cast was "too basic", then "Test". This folder is that test: one 15 s, 1920 x 1080, 30 fps shot made entirely free in the cloud container, shown against the old flat look.
 
-**Watch:** `style-frame-960x540.mp4` (with sound). **Stills:** `stills/frame-*.png` (1920 x 1080). **Before / after:** `compare.png`. **Bonus shader plate:** `black-hole/black-hole-plate-960x540.mp4` and `stills/black-hole-3.0s.png`.
+**Watch:** `style-frame-960x540.mp4` (with sound; the 1080p render is not kept in the repo, rebuild below). **Stills:** `stills/frame-*s.png` (1920 x 1080, taken from the final render; `frame-12.45s.png` is Pathik mid-word). **Before / after:** `compare.png`. **Bonus shader plate:** `black-hole/black-hole-plate-960x540.mp4` and `stills/black-hole-3.0s-half-res.png`.
 
 ## The shot
 
@@ -39,7 +39,7 @@ Night. A rooftop in an Indian city: a black water tank, string lights, chai in a
 | Canvas 2D fallbacks | both compositions draw a gradient sky, stars and a shaded disc if WebGL is missing (`fallback2D` in `scene.js`; the `else` branch in `black-hole/index.html`) |
 | Rooftop, city, Tara | 2D: SVG painted in code (`src/paint.mjs`), rasterised to PNG layers; animated in the DOM by the same state function that drives the 3D camera |
 
-Every frame is a pure function of time (`state(t)` in `index.html`): seeded randomness only, no clocks, one GSAP proxy tween drives the 3D render and the DOM layers together, textures load before the timeline registers. `hyperframes check` passes (lint 0/0, layout, motion, contrast).
+Every frame is a pure function of time (`state(t)` in `index.html`): seeded randomness only, no clocks, one GSAP proxy tween drives the 3D render and the DOM layers together, textures load before the timeline registers. `hyperframes check` passes (lint 0 errors 0 warnings; contrast 1/1; the only layout note, a canvas touching the frame edge, is intended full-bleed art and is marked `data-layout-allow-overflow`; the runtime shows only a software-WebGL "GPU stall due to ReadPixels" console notice, harmless).
 
 ### Pathik: 3D or 2D?
 
@@ -55,7 +55,7 @@ Added as a proposal in `../brand/BRAND.md` section 11 (lit style v2): no outline
 
 ## How long would a 15-minute episode take in this style? (honest estimate)
 
-Measured here: this 15 s shot took one session of roughly 2.5 hours of build and look-and-fix (much of it building reusable pieces: the planet shader, the sky, Pathik's rig, the painting helpers), and a **1920 x 1080 render of ~3.2 s per frame on this 4-core CPU with software WebGL** (one worker; 450 frames in about 24 minutes). See the render line below for the exact figure.
+Measured here: this 15 s shot (plus the shader plate) was one long working session, much of it building reusable pieces (the planet shader, the sky, Pathik's rig, the painting helpers). The **1920 x 1080 render took 11 min 47 s on this 4-core CPU with software WebGL** (one worker, about 1.6 s per frame, 450 frames); the half-resolution black-hole plate (180 frames) took 4 min 52 s. These are our measurements; the team's hours below are estimates, not measurements.
 
 A 15-minute episode is about 900 s, roughly 150 shots at Kurzgesagt-like pacing (a new shot every 5 to 7 s).
 
@@ -65,7 +65,7 @@ A 15-minute episode is about 900 s, roughly 150 shots at Kurzgesagt-like pacing 
 | Per episode, shots that reuse the kit (about 100: new camera, new planet or prop, dialogue) | about 20 to 30 min each, 35 to 50 hours |
 | Per episode, new hero shots (about 10 to 15: a new place or a special effect like the black hole) | 2 to 4 hours each, 25 to 50 hours |
 | Script, fact check, voices, edit, review | 1 to 2 days |
-| Render (27,000 frames) | about 24 hours on this cloud CPU; far less on Ishan's PC with a GPU (hardware WebGL), not yet measured |
+| Render (27,000 frames) | about 12 hours on this cloud CPU if every frame cost what this shot did (27,000 x 1.6 s); far less on Ishan's PC with a GPU (hardware WebGL), not yet measured |
 
 So: **the first episode in this full style is about 2.5 to 3 weeks; later episodes about 1.5 to 2 weeks each**, which misses the "1 a week" cadence in CHANNEL.md section 5. Recommendation: use the full lit style for the cold open, chapter openers and payoff shots (about 20 to 25% of runtime) and a cheaper "lit diagram" style for the explanation middle (the same palette, rim light and grain, but flat diagrams and the painted cast on simple backgrounds). That should bring an episode to about a week once the kit exists. Shorts in this style are cheap: they are cut from the episode's shots.
 
@@ -77,15 +77,16 @@ node productions/brahmand/style-frame/src/paint.mjs              # repaint the r
 cd productions/brahmand/style-frame
 $env:DO_NOT_TRACK = 1; $env:HYPERFRAMES_NO_TELEMETRY = 1
 npx hyperframes@0.8.150 check .
-npx hyperframes@0.8.150 snapshot --at 1.5,4.6,6.8,9.4,11.45,12.4,14.5 --no-end --describe false -o stills .
-npx hyperframes@0.8.150 render --quality looks --output renders/style-frame-1080.mp4 .
+npx hyperframes@0.8.150 render --quality looks --output renders/style-frame-1080.mp4 .   # about 12 min here
 ffmpeg -y -i renders/style-frame-1080.mp4 -vf scale=960:540:flags=lanczos -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart style-frame-960x540.mp4
 npx hyperframes@0.8.150 render --quality looks --variables '{\"res\":0.5}' --output renders/bh.mp4 black-hole
 cd ../../..
-node productions/brahmand/style-frame/src/compare.mjs            # compare.png (needs stills/frame-01.5s.png and frame-14.5s.png)
+# stills are single frames of the render, e.g. ffmpeg -ss 14.5 -i renders/style-frame-1080.mp4 -frames:v 1 productions/brahmand/style-frame/stills/frame-14.5s.png
+# (compare.mjs wants stills/frame-01.5s.png and stills/frame-14.5s.png)
+node productions/brahmand/style-frame/src/compare.mjs            # compare.png
 ```
 
-In this cloud container also set `HYPERFRAMES_BROWSER_PATH=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`. Snapshot names come out as `frame-NN-at-Ts.png`; rename to `frame-T.Ts.png`.
+In this cloud container also set `HYPERFRAMES_BROWSER_PATH=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
 
 **Audio** (`assets/audio/style-frame-mix.wav`, -16 LUFS, true peak -1.5 dBTP): Kokoro `hm_omega` at 0.92 says "नमस्ते, तारा!" (the "!" instead of "।" made Kokoro read it cleanly; Whisper heard "नमस्ते तारा"; with "।" it heard "ताराई"), placed at 11.75 s over a bed synthesised in ffmpeg (brown-noise city hum fading out by 7.5 s, an A major sine pad with tremolo and echo fading in with the tilt). The mouth spans in `index.html` (`MOUTH`) are the frames where the voice's RMS is above 25% of its peak, held at least 2 frames.
 
@@ -100,3 +101,11 @@ In this cloud container also set `HYPERFRAMES_BROWSER_PATH=/opt/pw-browsers/chro
 | `assets/` | vendored three.js and GSAP, Saturn textures, fonts, wordmark, painted layers, audio |
 | `black-hole/` | the shader plate composition (own project; `res` variable for fast previews) |
 | `CREDITS.md` | every asset's source, licence and credit line |
+
+## Known limits and next steps
+
+- Tara is a still painting with breathing and a tiny sway; a real episode needs her poses and mouth set repainted in this lit style (planned in the kit estimate).
+- Pathik's single line was heard only through Whisper (it reads "नमस्ते तारा"), not by a human ear; Ishan should listen. His mouth is two shapes (open / smile), not the full 9-shape set.
+- Saturn is real-textured but the camera view of it is stylised (sun and ring tilt chosen for the picture), not an astronomical render.
+- The black-hole plate is illustrative (a thin-disk toy model with beaming), good for a look test, not a science-accurate render.
+- Stars are procedural and not any real constellation; do not use this sky to illustrate a real part of the sky.
