@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Brahmand carousel template, 1080 x 1350 ("save this" fact sheets). Edit DECK below, then export each slide:
+     carousel.html?slide=cover | fact1 | fact2 | cta   (any slide id in DECK.slides).
+     Every fact slide must carry its source line. The example deck uses two facts checked on 26 Oct 2026. -->
+<html><head><meta charset="utf-8"><title>Brahmand carousel</title>
+<link rel="stylesheet" href="brand.css"><script src="stars.js"></script>
+<style>
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--night); color: var(--starlight); font-family: var(--body); }
+  .stars { position: absolute; inset: 0; }
+  .top { position: absolute; left: 72px; right: 72px; top: 64px; display: flex; justify-content: space-between; align-items: center; }
+  .pill { font: 800 28px var(--body); letter-spacing: .06em; color: var(--night); background: var(--marigold); padding: 8px 24px 4px; border-radius: 999px; }
+  .count { font: 600 30px var(--body); color: var(--mist); }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 56px; display: flex; justify-content: space-between; font: 600 28px var(--body); color: var(--mist); }
+  .foot b { color: var(--starlight); }
+  h1 { position: absolute; left: 72px; right: 72px; top: 170px; margin: 0; font: 800 132px/1.0 var(--display); }
+  .big { position: absolute; left: 72px; top: 180px; font: 800 300px/0.9 var(--display); color: var(--marigold); letter-spacing: -0.02em; }
+  .unit { position: absolute; left: 80px; top: 470px; font: 800 64px/1.05 var(--display); color: var(--starlight); right: 400px; }
+  .body { position: absolute; left: 72px; right: 72px; top: 640px; font: 500 42px/1.35 var(--body); color: var(--starlight); }
+  .body b { color: var(--marigold); font-weight: 800; }
+  .source { position: absolute; left: 72px; right: 72px; bottom: 130px; padding: 18px 24px; border: 3px solid var(--line); border-radius: 18px; font: 500 24px/1.35 var(--body); color: var(--mist); background: var(--panel); }
+  .source b { color: var(--starlight); }
+  .char { position: absolute; }
+  .art { position: absolute; }
+  .card { position: absolute; left: 72px; right: 330px; top: 640px; padding: 40px 44px; border-radius: 28px; background: var(--panel); border: 4px solid var(--marigold); font: 800 64px/1.1 var(--display); }
+  .card small { display: block; font: 500 34px/1.3 var(--body); color: var(--mist); margin-top: 14px; }
+</style></head>
+<body>
+<script>
+// ---------- edit here ----------
+const DECK = {
+  series: 'SAMAY KE SACH',
+  handle: '@brahmand.hindi', // not yet checked as free (CHANNEL.md section 2)
+  slides: {
+    cover: { kind: 'cover', title: 'Samay ke <span class="key">2 ajeeb</span> sach', art: 'visuals/black-hole-clock.svg', char: 'pathik', pose: 'talk' },
+    fact1: { kind: 'fact', big: '38', unit: 'microsecond roz aage', char: 'pathik', pose: 'point',
+      body: 'GPS satellite ki ghadiyan zameen ki ghadiyon se <b>roz lagbhag 38 microsecond tez</b> chalti hain. Upar gravity kam hai: +45. Satellite tez bhaagta hai: −7. Bacha <b>+38</b>. Einstein sahi the.',
+      source: '<b>Source:</b> Richard Pogge, Ohio State University, “Real-World Relativity: The GPS Navigation System” (astronomy.ohio-state.edu, read 26 Oct 2026)' },
+    fact2: { kind: 'fact', big: '243', unit: 'din ka ek din', char: 'tara', pose: 'surprised',
+      body: '<b>Shukra (Venus)</b> apni dhuri par ek chakkar <b>243 dharti-din</b> mein lagata hai, aur Suraj ka poora chakkar sirf <b>225</b> mein. Yaani wahan ek din, ek saal se lamba hai.',
+      source: '<b>Source:</b> NASA Science, “Venus: Facts” (science.nasa.gov/venus/venus-facts, read 26 Oct 2026)' },
+    cta: { kind: 'cta', title: 'Save karo.<br>Us dost ko bhejo jo kehta hai <span class="key">“time toh time hai”</span>.', card: 'Comment karo: agla sawaal kya ho?<small>Sabse achha sawaal agla episode banega.</small>', char: 'tara', pose: 'talk' },
+  },
+};
+// --------------------------------
+const q = new URLSearchParams(location.search);
+const id = q.get('slide') || 'cover';
+const ids = Object.keys(DECK.slides), s = DECK.slides[id];
+const topBar = `<div class="top"><span class="pill">${DECK.series}</span><span class="count">${ids.indexOf(id) + 1}/${ids.length}</span></div>`;
+const foot = `<div class="foot"><b>ब्रह्मांड</b><span>${DECK.handle}</span><span>${id === 'cta' ? 'Save karo ⟲' : 'Swipe karo →'}</span></div>`;
+let inner = '';
+if (s.kind === 'cover') inner = `<h1 class="display">${s.title}</h1><img class="art" src="${s.art}" style="left:250px;top:440px;width:820px"><img class="char" src="../cast/${s.char}/${s.pose}.png" style="left:-60px;top:700px;width:620px">`;
+if (s.kind === 'fact') inner = `<div class="big">${s.big}</div><div class="unit">${s.unit}</div><div class="body">${s.body}</div><div class="source">${s.source}</div><img class="char" src="../cast/${s.char}/face-${s.pose}.png" style="right:30px;top:150px;height:400px">`;
+if (s.kind === 'cta') inner = `<h1 class="display" style="font-size:96px;line-height:1.05">${s.title}</h1><div class="card">${s.card}</div><img class="char" src="../cast/${s.char}/${s.pose}.png" style="right:-80px;bottom:60px;width:560px">`;
+document.body.innerHTML = `<div class="slide"><div class="stars">${stars(1080, 1350, 110, 9)}</div>${inner}${topBar}${foot}</div>`;
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => { document.body.dataset.ready = '1'; });
+</script></body></html>

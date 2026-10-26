@@ -5,3 +5,7 @@
 - 2026-10-25: thumbnail big words must shrink to fit; long words crashed into the device art.
 - 2026-10-25: a background in the character's own body colour hides the character; use ink or paper behind it.
 - 2026-10-25: brand green #21A366 on paper is 2.97:1 (under 3:1 for large text); mix 10% ink for type.
+- 2026-10-26 Brahmand: opentype.js does not shape Devanagari; use harfbuzzjs (`productions/brahmand/brand/src/text.mjs`) for Hindi outlines (conjuncts, anusvara correct). In harfbuzzjs 1.x `setVariations` needs `new hb.Variation(tag, value)`.
+- 2026-10-26: auto-fit text loops must measure a `width: max-content` element; a block's scrollWidth returns the box width.
+- 2026-10-26: never use `top` as a global script variable in templates (collides with window.top; page never signals ready).
+- 2026-10-26: draw mouths and blinks inside the head's own transform group so separate layer files line up in every pose by construction.
