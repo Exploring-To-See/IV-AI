@@ -11,3 +11,7 @@
 - 2026-10-26: cross-check your own arithmetic against a published number before using derived figures (g·h/c² gave 89.8 ns for NIST's 33 cm vs "about 90 ns").
 - 2026-10-26: hyperphysics.phy-astr.gsu.edu gives 503; use hyperphysics.gsu.edu. APS and Feynman Lectures pages 403 to automated readers.
 - 2026-10-26: Kokoro garbles "हफ़्ते"; use "सात दिन", "वीक" or "अगली बार".
+- 2026-10-26 channel 2: PIB press pages and ism.gov.in refuse automated readers (403), but PIB Research backgrounder PDFs on static.pib.gov.in open (save the binary, run pdftotext) and carry the same figures; read the footer list of PRIDs to see what they draw on.
+- 2026-10-26: cross-check money tables by summing them against the stated total (ten ISM projects = Rs 1,60,365 crore = the "1.60 lakh crore" PIB figure); a mismatch is a finding.
+- 2026-10-26: "tens of millions" is not "lakh": say "दसियों मिलियन" in VO and keep the English in the caption; never compare a process node (180 nm) with a light wavelength (13.5 nm) on one scale.
+- 2026-10-26: when a status cannot be sourced, stamp it "पता नहीं" on screen and list it as a verify item; do not guess. A beat that depends on an unverified date gets two worded variants (A and B).

@@ -9,3 +9,6 @@
 - 2026-10-26: auto-fit text loops must measure a `width: max-content` element; a block's scrollWidth returns the box width.
 - 2026-10-26: never use `top` as a global script variable in templates (collides with window.top; page never signals ready).
 - 2026-10-26: draw mouths and blinks inside the head's own transform group so separate layer files line up in every pose by construction.
+- 2026-10-26 channel 2: d3-geo fitExtent with a hand-made polygon picks the complement (wrong winding) and writes a 900 KB path; fit a small-area Mercator with centre, scale and translate instead, plus clipExtent.
+- 2026-10-26: the world-atlas land layer has no country borders, so maps of coasts and world silhouettes carry no India-boundary risk; keep the numbered-badge corner (top-left 40 px) free of text in sheet panels.
+- 2026-10-26: Hind and Tiro Devanagari Hindi (OFL) download from raw.githubusercontent.com/google/fonts and render Devanagari correctly in Chromium via @font-face; no harfbuzz needed for HTML/SVG text.

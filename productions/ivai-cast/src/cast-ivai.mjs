@@ -10,7 +10,7 @@ const INK = A.inkFace;
 const R = 180;                          // orb radius
 const ORB = [512, 400];                 // orb centre on the 1024 board
 const MOUTH_AT = [0, 64];
-const FS = 1.14;                       // face features are drawn at 1.0 and scaled as one group               // mouth anchor in head-local coordinates
+export const FS = 1.14;                       // face features are drawn at 1.0 and scaled as one group               // mouth anchor in head-local coordinates
 const KEY = [-0.8, -0.9], RIMDIR = [1, -0.3];
 // the orb colour field, in head-local user space so a blink patch drawn in another file matches it exactly
 const ORB_GRAD = (name) => `<radialGradient id="${name}" gradientUnits="userSpaceOnUse" cx="0" cy="44" r="206"><stop offset="0" stop-color="${A.core}"/><stop offset="0.32" stop-color="#C6FBF2"/><stop offset="0.6" stop-color="${A.glass}"/><stop offset="0.86" stop-color="${C.beam}"/><stop offset="1" stop-color="#0E9A9A"/></radialGradient>`;
