@@ -1,4 +1,4 @@
-"""Master the dialogue: two-pass ffmpeg loudnorm to -14 LUFS integrated, true peak <= -1.5 dBTP, 48 kHz.
+"""Master the dialogue: two-pass ffmpeg loudnorm to -14 LUFS integrated, true peak <= -1.5 dBTP, 48 kHz stereo.
 
 Reads audio/mix-raw.wav, writes assets/dialogue.wav (the track the composition plays) and prints the
 measured loudness of the result plus a silence report, so the mix can be checked without listening.
@@ -19,12 +19,14 @@ def ff(args):
 def main():
     src, out = HERE / "audio" / "mix-raw.wav", HERE / "assets" / "dialogue.wav"
     out.parent.mkdir(exist_ok=True)
-    flt = "loudnorm=I={I}:TP={TP}:LRA={LRA}".format(**TARGET)
+    # dual-mono stereo first: players and the HyperFrames render output stereo, and a mono file measured
+    # as mono reads 3 dB quieter than the same file played on two channels
+    flt = "pan=stereo|c0=c0|c1=c0,loudnorm=I={I}:TP={TP}:LRA={LRA}".format(**TARGET)
     log = ff(["-i", str(src), "-af", flt + ":print_format=json", "-f", "null", "-"])
     m = json.loads(log[log.rindex("{"): log.rindex("}") + 1])
     second = (flt + ":measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}"
               ":measured_thresh={input_thresh}:offset={target_offset}:linear=true").format(**m)
-    ff(["-y", "-i", str(src), "-af", second, "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(out)])
+    ff(["-y", "-i", str(src), "-af", second, "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out)])
 
     r = ff(["-i", str(out), "-af", "ebur128=peak=true", "-f", "null", "-"])
     i = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])

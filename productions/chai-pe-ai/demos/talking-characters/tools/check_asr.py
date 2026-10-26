@@ -47,9 +47,10 @@ def main():
         a = resample_poly(a, 16000 // gcd(sr, 16000), sr // gcd(sr, 16000)).astype("float32")  # whisper wants 16 kHz
         segs, _ = model.transcribe(a, language="hi", beam_size=5)
         hyp = " ".join(s.text.strip() for s in segs)
-        e = cer(line["tts"], hyp)
-        rows.append({"line": i, "who": line["who"], "script": line["tts"], "heard": hyp, "cer": round(e, 3)})
-        print(f"{i:02d} {line['who']:5s} CER {e:.0%}\n   script: {line['tts']}\n   heard:  {hyp}")
+        script = " ".join(line["tts"]) if isinstance(line["tts"], list) else line["tts"]
+        e = cer(script, hyp)
+        rows.append({"line": i, "who": line["who"], "script": script, "heard": hyp, "cer": round(e, 3)})
+        print(f"{i:02d} {line['who']:5s} CER {e:.0%}\n   script: {script}\n   heard:  {hyp}")
     (HERE / "audio" / "asr-check.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
