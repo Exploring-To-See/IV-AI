@@ -17,6 +17,7 @@ Each style is a set of decisions you can reuse, not a creator's look to copy. Re
 | **Claude, dev and Ishan's personal brand** | S7 Split talking head | S8 Diagram explainer, S9 Tool cards, S2 Skit | — |
 | **Client marketing and ads** | S6 Neon mixed media (product reveals) | S4 Collage, S5 Newsroom | — |
 | **Carousels (save-worthy)** | S10 Resource carousel | S3 as slides | — |
+| **Brahmand thumbnails** (Hindi science, animated cast) | S11 Flat-vector Devanagari word | S13's before/after split | S12 (two channels own it), S13's host face (Brahmand has none) |
 
 ## The styles
 
@@ -69,6 +70,23 @@ Each style is a set of decisions you can reuse, not a creator's look to copy. Re
 ### S10 Resource carousel (slic.media, DeFBWx2E95r)
 - **Look:** a carousel post: slide 1 is the negation hook ("Not Pixabay. Not Pexels. Not Mixkit."), then one resource per slide with what it is, its licence and whether credit is needed, then a save CTA.
 - **Use:** save-worthy references; pair with S3 for a reel version.
+
+### S11 Flat-vector Devanagari word thumbnail (आसान शब्दों में — Kurzgesagt, @kurzgesagt_hi)
+- **Look:** one central flat-vector object on a dark saturated purple, blue or magenta base with hot accents and glow; 1 to 3 Devanagari words in a heavy white face, top centre, even when the video title is English. Occasionally text only ("नहीं*" on grey).
+- **Evidence:** 15 thumbnails in `research/creators/kurzgesagt_hi/thumbnails.jpg` (26 Oct 2026). The channel itself is weak in Hindi (56.2K subs, 11K median): the look is good, the dubbed English titles are not.
+- **For Brahmand:** the base template, plus a character's face reacting at the edge and a small "हिंदी" tag bottom left (from S12).
+
+### S12 Black-space doc thumbnail (Sleep Over It and Cosmion, one operator)
+- **Look:** black space, one photoreal AI or CGI cosmic subject, 2 to 3 English caps words (a thin white word plus one bold yellow or red word), a small white "हिन्दी" tag bottom left. The same template on every video.
+- **Evidence:** 32 thumbnails in `research/creators/sleep_over_it/` and `cosmionspace/`; the channel's median rose from hundreds of views to 27.5K after it settled on one template, long videos and statement titles.
+- **Use:** take the fixed template and the language tag; avoid the look itself (crowded, reads as AI slideshow).
+
+### S13 Host + dark scene thumbnail (GetsetflySCIENCE)
+- **Look:** the host's face in the left third, serious; a dark high-contrast AI or photo composite; 2 to 4 English words in heavy condensed caps, white with one red or yellow line; red arrows and circles; before/after splits with year chips ("1976 | 2026").
+- **Evidence:** 15 thumbnails in `research/creators/getsetfly/thumbnails.jpg`; the face is on all 15.
+- **Use:** BitSense and Ishan's personal brand if he is on camera; for Brahmand only the before/after split.
+
+S11 to S13 are thumbnail (packaging) styles. The motion inside these channels' videos is not yet sampled: downloads hit YouTube's bot check on 26 Oct (see `research/creators/brahmand-copy-and-avoid.md`).
 
 ## Free assets worth using (from DeFBWx2E95r; check each licence at download)
 
