@@ -1,0 +1,80 @@
+# Brahmand: channel bible
+
+Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) too basic and asked for bigger topics. Nine niches were scored on one card (`research/niche/topics-2026-10/`, page https://claude.ai/artifact/58zv4e1tAcYfvjBL34QRsE). **Ishan's decisions (26 Oct):** build **Brahmand** now and **Bharat Darshan** as the second channel later; a **new cast** of talking characters (no human recording); **free AI voices** for Shorts now and a **Sarvam Bulbul** test for long videos (paid, approved as a test; needs his API key). Money: the "content first for 3 months" decision made for Chai Pe AI carries over unless Ishan says otherwise.
+
+This file is the source of truth for the channel. Change it here first.
+
+## 1. The promise
+**"Brahmand ko samjho, kahani ki tarah."** The universe, the technology around you and where AI is taking us, explained in Hindi as animated stories told by two characters, accurate and sourced, 15 to 20 minutes, so a curious adult finishes the video and tells someone else.
+
+Why this lane (research, 26 Oct): cosmos scored highest of nine (24/30); Education & Science is the best-paying ad category (median $10.22 per 1,000 views, global, AIR Media-Tech 2026); the two big Hindi space channels are host-led over stock clips (Getsetfly SCIENCE 9.86M subs, Antriksh TV 5.38M) and the faceless tail is fading AI slideshows, so **there is no Hindi Kurzgesagt**.
+
+## 2. Name and handles
+| | Choice |
+|---|---|
+| Name | **Brahmand** (working) |
+| YouTube | `@BrahmandHindi` or `@Brahmand.Kahani` (unchecked) |
+| Instagram | `@brahmand.hindi` (unchecked) |
+| Backups | Antriksh Ki Kahani · Brahmand Explained · Tara Yaan |
+
+Handles have **not** been checked; existing channels may use the name. Ishan checks before anything is printed.
+
+## 3. Who it is for
+Curious Hindi-speaking adults, 16 to 45: students, young professionals, people who watch Dhruv Rathee, Getsetfly or Kurzgesagt's English videos with subtitles. Not made for kids: set every upload "not made for kids" and keep tone, topics and characters adult (kids' videos earn a median $0.33 per 1,000 and lose comments).
+
+## 4. Pillars
+| Pillar | Share | Examples |
+|---|---|---|
+| **Cosmos** (core) | about 60% | time, named planets, black holes, "what if", scale of the universe, quantum and "reality" |
+| **How tech works** | about 25% | UPI in one second, satellite calling, batteries, GPS, the internet under the sea |
+| **AI and the future** | about 15% | AI and jobs in India, how a chatbot "thinks", the AI race and where India stands |
+
+What wins on Hindi space channels (1,035 videos): time topics 1.31×, named planets 1.23×, quantum and "reality" 1.21× the channel median; NASA or ISRO in the title 0.79× and 0.68× (use them inside the story, not as the hook); videos under 10 minutes 0.48×.
+
+## 5. Formats
+| Format | Length | Cadence |
+|---|---|---|
+| **Main episode**: one big question, told as a story by the two characters, motion graphics and AI-made cosmic visuals, chapters | 15 to 20 min | 1 a week to start (craft over volume) |
+| **Shorts**: one surprising fact or moment cut from the episode, characters talking | 30 to 60 s | 4 to 5 a week |
+| **"Sone se pehle"** long cut: calm narration over the episode's visuals | 45 to 60 min | 1 a month, re-using assets |
+| Instagram | Reels = the Shorts; carousels = "save this" fact sheets with comment-to-get | 4 to 5 Reels + 2 carousels a week |
+
+## 6. Cast (new; designed by the team, Ishan approves)
+Two characters who talk, voiced by AI, no human recording:
+- **The curious one** asks what the viewer would ask, gets things wrong in a relatable way, and reacts.
+- **The one who knows** explains with analogies from Indian life, admits what science does not know yet.
+Adult, warm, a little funny; not childish. Flat vector style that animates well in HyperFrames and can be rendered on-model by Wan2GP from fixed PNGs. Each character gets a fixed voice (voice id, speed) and a mouth set for lip sync.
+
+## 7. Voice
+- **Shorts and drafts:** Kokoro (free, Apache-2.0, Hindi voices, runs on CPU; rated 6/10 on 26 Oct). TTS text in Devanagari, captions in Roman Hinglish. Recipe: `productions/chai-pe-ai/demos/talking-characters/README.md`.
+- **Long episodes:** test Sarvam Bulbul v4 Flash (₹1 per 1,000 characters; about ₹13 for a 15-minute script, our arithmetic). Needs `SARVAM_API_KEY` in the cloud environment settings (Ishan adds it; never pasted in chat).
+- **Later, free on Ishan's PC:** stronger open voices and true lip-synced characters in Wan2GP (Chatterbox Hindi, MOSS-TTS, Veena; InfiniteTalk, MultiTalk) if his GPU can run them.
+- Never clone a real person's voice.
+
+## 8. Look
+Defined by the brand kit in `brand/` (to be built): deep-space base with one warm accent, a Devanagari-capable display face, motion that is calm and precise. Visuals: our own motion graphics first (scale bars, orbits, timelines, diagrams), NASA/ESA public imagery with credit where the licence allows, AI-made cosmic scenes only as support.
+
+## 9. Rules
+- **Accuracy first.** Every claim has a source in the script's FACT CHECK (NASA, ESA, ISRO, peer-reviewed papers, university pages). Say "scientists don't know yet" when that is true.
+- **No sensationalism** ("NASA is hiding aliens" framing drifts toward YouTube's borderline-content line).
+- **Original work.** Our scripts, our characters, our motion graphics; never AI-image slideshows (YouTube's July 2025 inauthentic-content rule).
+- **Disclosure:** photorealistic AI renders of real places or events get YouTube's altered-content label and India's 2026 synthetic-content label; cartoons with AI voices do not need it.
+- Religion and politics are out of scope for Brahmand (they belong to Bharat Darshan, with its own rules).
+- Nothing goes public until Ishan says go. No paid calls beyond the approved Sarvam test.
+
+## 10. Money
+Content first for 3 months (carried over from Chai Pe AI; confirm with Ishan). Goal: YouTube Partner Program eligibility and application by about 1 Jan 2027, before the 1 Feb 2027 rise in the bar for new channels (`productions/chai-pe-ai/launch/GROWTH.md` explains the arithmetic). After that: ads (best-paying category), sponsors (Getsetfly's include Scaler, Odoo, Quillbot; estimates in the research), memberships, and a shop or books later.
+
+## 11. What carries over from Chai Pe AI
+Motion templates (`templates/reels/ai-ya-asli/`, `templates/long/kaise-kare/` patterns and its segment assembler), the talking-characters pipeline (Kokoro voices, mouth timeline), the Wan2GP engine notes, the research, and the growth arithmetic. Botu and Kulhad Dadi stay with Chai Pe AI.
+
+## 12. Where things live
+| What | Path |
+|---|---|
+| This bible | `productions/brahmand/CHANNEL.md` |
+| Cast and brand kit | `productions/brahmand/brand/` |
+| Scripts | `productions/brahmand/scripts/` |
+| Plan and setup | `productions/brahmand/launch/` |
+| Pilot | `productions/brahmand/pilot/` |
+| Research | `research/niche/topics-2026-10/`, `research/niche/ai-channels-2026-10/` |
+| Team hive | `.iv-ai/teams/2026-10-26-brahmand/` |
