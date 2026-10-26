@@ -134,8 +134,7 @@
       }
 
       // ---- map plane + blocks ----
-      $("#planeBox").innerHTML = D.plane;
-      const svg = $("#planeBox svg"); svg.setAttribute("viewBox", "-400 -400 800 800");
+      $("#planeBox").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-400 -400 800 800">${D.plane}</svg>`;
       const river = $("#m-river"), riverGlow = $("#m-river-glow"), railReveal = $("#m-rail-reveal");
       const riverLen = river.getTotalLength(), railLen = railReveal.getTotalLength();
       const blkEls = D.blocks.map((b, i) => {
