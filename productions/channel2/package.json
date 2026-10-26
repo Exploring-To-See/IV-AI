@@ -1,0 +1,11 @@
+{
+  "name": "channel2-storyboard",
+  "private": true,
+  "type": "module",
+  "description": "Build script for storyboard-sheet.html and .png (video 1). Dev tools only.",
+  "scripts": { "sheet": "python3 src/gen.py && node src/sheet.mjs" },
+  "dependencies": {
+    "d3-geo": "3.1.1",
+    "topojson-client": "3.1.0"
+  }
+}

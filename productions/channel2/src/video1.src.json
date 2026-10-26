@@ -1,302 +1,1062 @@
 {
-  "meta": {
-    "id": "c2-v1",
-    "date": "2026-10-26",
-    "wps": 2.45,
-    "line_gap": 0.3,
-    "target_min": 8,
-    "target_max": 12,
-    "status_asof": "26 Oct 2026",
-    "note": "Single source for STORYBOARD.md shot table, chapter timestamps and storyboard-sheet.html. Edit here, then run: python3 gen.py && node sheet.mjs"
+ "meta": {
+  "id": "c2-v1",
+  "date": "2026-10-26",
+  "wps": 2.45,
+  "line_gap": 0.3,
+  "target_min": 8,
+  "target_max": 12,
+  "status_asof": "26 Oct 2026",
+  "note": "Single source for STORYBOARD.md shot table, chapter timestamps and storyboard-sheet.html. Edit here, then run: python3 gen.py && node sheet.mjs"
+ },
+ "chapters": [
+  {
+   "n": 0,
+   "name": "Cold open: फ़ोन भारत में बना, चिप?",
+   "roman": "Cold open: phone India mein bana, chip?"
   },
-  "chapters": [
-    {"n": 0, "name": "Cold open: फ़ोन भारत में बना, चिप?", "roman": "Cold open: phone India mein bana, chip?"},
-    {"n": 1, "name": "चिप का सफ़र: तीन पड़ाव", "roman": "Chip ka safar: teen padav"},
-    {"n": 2, "name": "फ़ैब: सबसे मुश्किल हिस्सा", "roman": "Fab: sabse mushkil hissa"},
-    {"n": 3, "name": "पैकेजिंग और सानंद की सच्चाई", "roman": "Packaging aur Sanand ki sachchai"},
-    {"n": 4, "name": "बारह प्रोजेक्ट, चार मुहर", "roman": "Barah project, chaar muhar"},
-    {"n": 5, "name": "धोलेरा: जो अभी बन रहा है", "roman": "Dholera: jo abhi ban raha hai"},
-    {"n": 6, "name": "इसका मतलब और आगे क्या देखें", "roman": "Iska matlab aur aage kya dekhein"}
-  ],
-  "sources": {
-    "S1": "PIB Research, 'Manufacturing Momentum: Building a Self-Reliant India', 14 Aug 2026",
-    "S2": "PIB Research, 'India Semiconductor Mission 2.0', 7 Feb 2026",
-    "S3": "Micron press release, 'Micron Celebrates Opening of India's First Semiconductor Assembly and Test Facility', 28 Feb 2026",
-    "S4": "PMO statement as quoted by Organiser, 28 Feb 2026",
-    "S5": "ASML FY2024 annual report (SEC Form 6-K)",
-    "S6": "ASML, 'EUV lithography systems' page",
-    "S7": "SIA, 'How are semiconductors made?' overview page",
-    "S8": "SIA, Stage 3 front-end manufacturing page",
-    "S9": "SIA, Stage 4 back-end manufacturing page",
-    "S10": "Tata Electronics home page (headlines dated 18 Sep 2026)",
-    "S11": "Tata Electronics + Kelington release, as reprinted by BIS Infotech, 24 Sep 2026",
-    "S12": "PTI via The Week, 13 Mar 2024",
-    "S14": "Wikipedia (coordinates of Sanand, Dholera, Jagiroad, Veldhoven)",
-    "S15": "Cabinet decision of 5 May 2026 on two more units (search extracts; PMO page returned 403)",
-    "S16": "CG Semi start of commercial production, 4 Jul 2026 (search extracts only)",
-    "S17": "Kaynes Semicon start of operations, 31 Mar 2026 (search extracts only)",
-    "S20": "Rajya Sabha Unstarred Question 1496, MeitY, 12 Dec 2025",
-    "CALC": "Our arithmetic from S1 and S2"
+  {
+   "n": 1,
+   "name": "चिप का सफ़र: तीन पड़ाव",
+   "roman": "Chip ka safar: teen padav"
   },
-  "shots": [
-    {"id": "0.1", "ch": 0, "panel": "p01",
-     "vo": "आपके हाथ का फ़ोन भारत में बना है। सरकार के मुताबिक़, देश में चलने वाले निन्यानवे दशमलव दो प्रतिशत फ़ोन यहीं बनते हैं।",
-     "cap": "Aapke haath ka phone India mein bana hai. Sarkar ke mutabik, desh mein chalne wale 99.2% phone yahin bante hain.",
-     "vis": "Flat phone outline centred on paper; the counter 99.2% rolls up beside it. Source tag bottom-left.",
-     "data": "none (no map)", "motion": "Counter tween 0 to 99.2 over 2.5 s, phone draws on with stroke-dash.",
-     "nums": [["99.2% of phones used in India made domestically", "S1"]], "tool": "SVG + GSAP counter", "hold": 0},
-    {"id": "0.2", "ch": 0, "panel": null,
-     "vo": "पर उसके अंदर की चिप कहाँ बनी?",
-     "cap": "Par uske andar ki chip kahan bani?",
-     "vis": "Phone splits open; a small chip square glows. Everything else fades to paper.", "data": "none",
-     "motion": "Hard stop on the question, 1 s of silence on the chip (pattern interrupt).", "nums": [], "tool": "SVG + GSAP", "hold": 1.0},
-    {"id": "0.3", "ch": 0, "panel": "p02",
-     "vo": "इसी साल सानंद में एक चिप फ़ैक्टरी खुली। कंपनी ख़ुद लिखती है: वेफ़र माइक्रॉन के ग्लोबल नेटवर्क से आते हैं।",
-     "cap": "Isi saal Sanand mein ek chip factory khuli. Company khud likhti hai: wafer Micron ke global network se aate hain.",
-     "vis": "Gulf of Khambhat coast, one pin at Sanand, date chip 28 FEB 2026, quote card with the company's own sentence (English original under the Hindi).",
-     "data": "Natural Earth land 1:50m (coast only, no borders drawn); pin from Wikipedia coordinates",
-     "motion": "Slow push-in from the coast to the pin (scale 1 to 2.2 over 5 s); quote card slides up after the pin lands.",
-     "nums": [["28 Feb 2026 opening", "S3"], ["wafers 'from Micron's global manufacturing network'", "S3"]], "tool": "D3 map (d3-geo) + GSAP", "hold": 0},
-    {"id": "0.4", "ch": 0, "panel": null,
-     "vo": "तो क्या यह फ़ैक्टरी चिप बनाती है? जवाब: हाँ भी, और नहीं भी।",
-     "cap": "Toh kya yeh factory chip banati hai? Jawab: haan bhi, aur nahi bhi.",
-     "vis": "Two stamps swing in side by side: HAAN and NAHI, both half-transparent. Title card holds under them.",
-     "data": "none", "motion": "Stamps thud in on the beat; title card fades up on the hold.", "nums": [], "tool": "SVG + GSAP", "hold": 1.5},
-    {"id": "0.5", "ch": 0, "panel": "p03",
-     "vo": "बारह प्रोजेक्ट। हर एक पर एक मुहर: चालू, बन रहा है, या सिर्फ़ मंज़ूर।",
-     "cap": "Barah project. Har ek par ek muhar: chalu, ban raha hai, ya sirf manzoor.",
-     "vis": "Twelve empty slots in a 4x3 grid, then the legend of four stamps (chalu, ban raha hai, sirf manzoor, pata nahin).",
-     "data": "none", "motion": "Slots draw in with a stagger of 60 ms; legend stamps land one by one.",
-     "nums": [["12 approved units", "S1"]], "tool": "SVG + GSAP", "hold": 0.5},
-
-    {"id": "1.1", "ch": 1, "panel": "p04",
-     "vo": "चिप का सफ़र तीन पड़ाव में चलता है। पहला: डिज़ाइन। दूसरा: फ़ैब। तीसरा: पैकेजिंग और टेस्ट।",
-     "cap": "Chip ka safar teen padav mein chalta hai. Pehla: design. Doosra: fab. Teesra: packaging aur test.",
-     "vis": "Three cards in a row joined by arrows: DESIGN, FAB (front-end), PACKAGING + TEST (back-end). Each gets a number badge.",
-     "data": "none", "motion": "Cards arrive left to right, arrow draws between them.",
-     "nums": [["stage names: chip design, front-end (fabrication), back-end (assemble, test, package)", "S7"]], "tool": "SVG diagram + GSAP", "hold": 0},
-    {"id": "1.2", "ch": 1, "panel": "p05",
-     "vo": "डिज़ाइन यानी चिप का ब्लूप्रिंट। उद्योग के अनुमान के मुताबिक़ दुनिया के क़रीब बीस प्रतिशत चिप-डिज़ाइन इंजीनियर भारत में हैं।",
-     "cap": "Design yaani chip ka blueprint. Udyog ke anuman ke mutabik duniya ke qareeb 20% chip-design engineer India mein hain.",
-     "vis": "Blueprint grid with a chip layout sketch; a 20% ring fills; label 'industry estimate'.",
-     "data": "none", "motion": "Ring sweeps to 20% over 1.5 s; layout lines draw on.",
-     "nums": [["around 20% of global semiconductor design manpower in India (industry estimates)", "S20"]], "tool": "SVG + GSAP", "hold": 0},
-    {"id": "1.3", "ch": 1, "panel": null,
-     "vo": "फ़ैब में रेत से बने सिलिकॉन की गोल, पतली प्लेट पर, यानी वेफ़र पर, सर्किट उकेरे जाते हैं। इसे फ़्रंट-एंड कहते हैं।",
-     "cap": "Fab mein ret se bane silicon ki gol, patli plate par, yaani wafer par, circuit ukere jaate hain. Ise front-end kehte hain.",
-     "vis": "A grey wafer disc tilts into view; patterned squares appear on its face.",
-     "data": "none", "motion": "Disc rotates in 3D-ish (CSS rotateX), pattern wipes across.",
-     "nums": [["front-end = fabricating a chip's design onto a raw wafer", "S8"]], "tool": "SVG + GSAP (three.js only if the 3D tilt is wanted later)", "hold": 0},
-    {"id": "1.4", "ch": 1, "panel": null,
-     "vo": "तीसरे पड़ाव में वेफ़र को काटकर छोटे टुकड़े, यानी डाई, बनते हैं। हर डाई पैकेज में लगती है और जाँची जाती है।",
-     "cap": "Teesre padav mein wafer ko kaatkar chhote tukde, yaani die, bante hain. Har die package mein lagti hai aur jaanchi jaati hai.",
-     "vis": "The wafer is sliced by a grid of lines; one die lifts out and drops into a package outline.",
-     "data": "none", "motion": "Grid lines wipe, one die lifts with ease-out, lands in the package.",
-     "nums": [["back-end = assemble, test, package", "S7"]], "tool": "SVG + GSAP", "hold": 0},
-    {"id": "1.5", "ch": 1, "panel": "p06",
-     "vo": "और एक वेफ़र से, एसआईए के मुताबिक़, दसियों हज़ार तक तैयार चिप निकल सकती हैं।",
-     "cap": "Aur ek wafer se, SIA ke mutabik, dasiyon hazaar tak taiyar chip nikal sakti hain.",
-     "vis": "Wafer covered with a fine die grid; counter label 'tens of thousands' with the source line.",
-     "data": "none", "motion": "Grid fills in by rings from the centre; dies pop in a ripple.",
-     "nums": [["a wafer can yield 'as many as tens of thousands of ready-to-use chips'", "S9"]], "tool": "SVG + GSAP", "hold": 0},
-    {"id": "1.6", "ch": 1, "panel": null,
-     "vo": "यानी चिप दो अलग फ़ैक्टरियों में बनती है: एक में वेफ़र, दूसरी में पैकिंग। दोनों को चिप फ़ैक्टरी कहा जाता है। पर दोनों बराबर नहीं हैं।",
-     "cap": "Yaani chip do alag factoriyon mein banti hai: ek mein wafer, doosri mein packing. Dono ko chip factory kaha jaata hai. Par dono barabar nahin hain.",
-     "vis": "Two factory icons side by side, labelled WAFER FAB and PACKAGING; an unequal sign between them.",
-     "data": "none", "motion": "Factories rise from the baseline; the unequal sign draws last.",
-     "nums": [], "tool": "SVG + GSAP", "hold": 1.0, "beat": "re-hook 1 (about 2:10)"},
-    {"id": "1.7", "ch": 1, "panel": null,
-     "vo": "अगर आपको शोर के बिना, स्रोत के साथ हिसाब पसंद है, तो चैनल को फ़ॉलो कीजिए। आगे हर प्रोजेक्ट पर हम यही मुहर लगाएँगे।",
-     "cap": "Agar aapko shor ke bina, source ke saath hisaab pasand hai, toh channel ko follow kijiye. Aage har project par hum yahi muhar lagayenge.",
-     "vis": "Small lower-third subscribe chip (no animation spam); the four stamps sit in the corner as the series mark.",
-     "data": "none", "motion": "Chip slides in for 3 s then out.", "nums": [], "tool": "SVG + GSAP", "hold": 0, "beat": "soft CTA at about 25 percent"},
-
-    {"id": "2.1", "ch": 2, "panel": "p07",
-     "vo": "फ़ैब में वेफ़र पर एक पतली परत चढ़ती है। उस पर रोशनी से नक़्शा छपता है। फिर उसे उकेरा जाता है, और अशुद्धियाँ मिलाकर बिजली का बर्ताव बदला जाता है।",
-     "cap": "Fab mein wafer par ek patli parat chadhti hai. Us par roshni se naqsha chhapta hai. Phir use ukera jaata hai, aur ashuddhiyan milakar bijli ka bartaav badla jaata hai.",
-     "vis": "Four-step loop diagram: DEPOSIT, PRINT (photolithography), ETCH, DOPE, shown as a side-view layer stack that grows with each step.",
-     "data": "none", "motion": "Layer stack builds step by step; a ring arrow loops back to the start.",
-     "nums": [["steps: thin-film deposition, photolithography, etching, doping", "S8"]], "tool": "SVG cross-section + GSAP", "hold": 0},
-    {"id": "2.2", "ch": 2, "panel": null,
-     "vo": "यह पूरा चक्र, एसआईए के अनुसार, कई सौ बार दोहराया जा सकता है।",
-     "cap": "Yeh poora chakra, SIA ke anusar, kai sau baar dohraya ja sakta hai.",
-     "vis": "The loop spins faster while the layer stack grows tall; a counter ticks 'x several hundred' (no exact number).",
-     "data": "none", "motion": "Ease-in speed-up of the loop, stack height tween.",
-     "nums": [["steps 'can be repeated several hundred times'", "S8"]], "tool": "SVG + GSAP", "hold": 2.0},
-    {"id": "2.3", "ch": 2, "panel": "p08",
-     "vo": "सबसे बारीक परतों के लिए ईयूवी मशीन चाहिए। उसे बनाने वाली दुनिया में एक ही कंपनी है: एएसएमएल, नीदरलैंड।",
-     "cap": "Sabse bareek parton ke liye EUV machine chahiye. Use banane wali duniya mein ek hi company hai: ASML, Netherlands.",
-     "vis": "World land silhouette (no country borders), one dot at Veldhoven, big label 'ONE company'. Dotted arcs leave the dot toward Taiwan.",
-     "data": "Natural Earth land 1:110m (merged land, no borders); dot from Wikipedia coordinates",
-     "motion": "Dot pulses once, arcs draw out over 2 s.",
-     "nums": [["'currently the world's only manufacturer of EUV lithography systems'", "S5"]], "tool": "D3 map (d3-geo) + GSAP", "hold": 0},
-    {"id": "2.4", "ch": 2, "panel": null,
-     "vo": "उसकी रोशनी की तरंगदैर्ध्य सिर्फ़ तेरह दशमलव पाँच नैनोमीटर है।",
-     "cap": "Uski roshni ki tarangdairdhya sirf 13.5 nanometre hai.",
-     "vis": "A wave drawn at human scale squeezes down to a tiny wave; label 13.5 nm.",
-     "data": "none", "motion": "Wavelength compresses with ease-in-out.",
-     "nums": [["EUV wavelength 13.5 nm", "S6"]], "tool": "SVG + GSAP", "hold": 0},
-    {"id": "2.5", "ch": 2, "panel": "p09",
-     "vo": "भारत सरकार के अपने नोट के मुताबिक़, दुनिया के साठ प्रतिशत से ज़्यादा सेमीकंडक्टर, और सबसे उन्नत चिप का क़रीब नब्बे प्रतिशत, अकेला ताइवान बनाता है।",
-     "cap": "Bharat sarkar ke apne note ke mutabik, duniya ke 60% se zyada semiconductor, aur sabse unnat chip ka qareeb 90%, akela Taiwan banata hai.",
-     "vis": "Two horizontal bars, over 60% and nearly 90%, with Taiwan marked on the small world silhouette.",
-     "data": "Natural Earth land 1:110m, no borders", "motion": "Bars grow with a 300 ms stagger; Taiwan dot pulses.",
-     "nums": [["Taiwan: over 60% of world semiconductors", "S2"], ["nearly 90% of the most advanced chips", "S2"]], "tool": "SVG bars + D3 map", "hold": 0, "beat": "pattern interrupt: the scale jump"},
-    {"id": "2.6", "ch": 2, "panel": "p10",
-     "vo": "भारत में भी वेफ़र बनते हैं, छोटे पैमाने पर। मोहाली की सेमीकंडक्टर लैबोरेटरी में विश्वविद्यालयों के डिज़ाइन की छप्पन चिप एक सौ अस्सी नैनोमीटर पर बनी हैं।",
-     "cap": "India mein bhi wafer bante hain, chhote pamane par. Mohali ki Semiconductor Laboratory mein universities ke design ki 56 chip 180 nm par bani hain.",
-     "vis": "Data card: MOHALI, SCL, 180 nm, 56 chips. A small 'scale ruler' compares 180 nm with the 13.5 nm of the previous beat.",
-     "data": "none (card; a dot on a blank graticule, no outline)", "motion": "Card slides in; ruler draws.",
-     "nums": [["56 chips fabricated at 180 nm at SCL Mohali (academic designs)", "S2"]], "tool": "SVG card + GSAP", "hold": 0},
-    {"id": "2.7", "ch": 2, "panel": null,
-     "vo": "तो असली सवाल बड़ी, व्यावसायिक फ़ैब का है। उसके लिए सरकार ने बारह में से एक ही सिलिकॉन फ़ैब मंज़ूर की है: टाटा, धोलेरा। उस पर हम थोड़ी देर में आएँगे। पहले वह हिस्सा देखते हैं जो चालू है: पैकेजिंग।",
-     "cap": "Toh asli sawaal badi, vyavsayik fab ka hai. Uske liye sarkar ne barah mein se ek hi silicon fab manzoor ki hai: Tata, Dholera. Us par hum thodi der mein aayenge. Pehle woh hissa dekhte hain jo chalu hai: packaging.",
-     "vis": "The three-card flow from 1.1 returns; FAB is outlined in amber, PACKAGING in green.",
-     "data": "none", "motion": "Outline colours wipe in; camera pans right to PACKAGING.",
-     "nums": [["one silicon fab among the 12 approved units", "S1"]], "tool": "SVG + GSAP", "hold": 0, "beat": "open loop (Dholera) held to chapter 5"},
-
-    {"id": "3.1", "ch": 3, "panel": "p11",
-     "vo": "पैकेजिंग पाँच क़दम में होती है: वेफ़र को काटना, डाई को आधार पर चिपकाना, बाहर के सिरों से जोड़ना, सुरक्षा के खोल में बंद करना, और जाँचना।",
-     "cap": "Packaging paanch qadam mein hoti hai: wafer ko kaatna, die ko aadhar par chipkana, bahar ke siron se jodna, suraksha ke khol mein band karna, aur jaanchna.",
-     "vis": "Five-step strip: DICING, DIE ATTACH, BONDING, ENCAPSULATION, TESTING, each with a small pictogram.",
-     "data": "none", "motion": "Strip fills left to right; a die travels along it.",
-     "nums": [["five back-end steps", "S9"]], "tool": "SVG pictograms + GSAP", "hold": 0},
-    {"id": "3.2", "ch": 3, "panel": null,
-     "vo": "भारत की योजना में इसे एटीएमपी या ओसैट कहते हैं: असेंबली, टेस्टिंग, मार्किंग और पैकेजिंग।",
-     "cap": "Bharat ki yojana mein ise ATMP ya OSAT kehte hain: assembly, testing, marking aur packaging.",
-     "vis": "Acronym card: ATMP / OSAT expanded; the scheme name under it (support up to 50 percent of capital).",
-     "data": "none", "motion": "Letters split into words.",
-     "nums": [["ATMP/OSAT = Assembly, Testing, Marking, Packaging / Outsourced Semiconductor Assembly and Test", "S2"], ["fiscal support up to 50 percent", "S2"]], "tool": "SVG typographic card", "hold": 0},
-    {"id": "3.3", "ch": 3, "panel": "p12",
-     "vo": "सानंद में माइक्रॉन ने ड्रैम और नैंड मेमोरी के वेफ़र लिए, और उन्हें तैयार मेमोरी और स्टोरेज प्रोडक्ट में बदला। पहली खेप डेल को गई।",
-     "cap": "Sanand mein Micron ne DRAM aur NAND memory ke wafer liye, aur unhein taiyar memory aur storage product mein badla. Pehli khep Dell ko gayi.",
-     "vis": "Left edge of the frame: a wafer crate arrives from OUTSIDE the frame ('Micron global network'). Centre: SANAND box (dice, attach, test). Right: module leaves toward 'Dell'.",
-     "data": "none (flow diagram)", "motion": "Crate slides in from off-screen left, passes through the Sanand box, exits right.",
-     "nums": [["converts DRAM and NAND wafers 'from Micron's global manufacturing network into finished memory and storage products'", "S3"], ["first shipment of made-in-India memory modules to Dell Technologies", "S3"]], "tool": "SVG flow + GSAP", "hold": 0},
-    {"id": "3.4", "ch": 3, "panel": null,
-     "vo": "कंपनी के अपने शब्दों में: इस साल दसियों मिलियन चिप, और अगले साल सैकड़ों मिलियन।",
-     "cap": "Company ke apne shabdon mein: is saal dasiyon million chip, aur agle saal saikdon million.",
-     "vis": "Two bars: 2026 'tens of millions', 2027 'hundreds of millions', labelled as the company's expectation, not a result.",
-     "data": "none", "motion": "Bars rise; an 'expected' tag stays on both.",
-     "nums": [["tens of millions of chips in 2026, scaling to hundreds of millions in 2027 (company expectation)", "S3"]], "tool": "SVG bars + GSAP", "hold": 0},
-    {"id": "3.5", "ch": 3, "panel": null,
-     "vo": "प्रोजेक्ट में कंपनी और सरकार, दोनों का मिलाकर क़रीब दो दशमलव सात पाँच अरब डॉलर है। सरकारी दस्तावेज़ में यह बाईस हज़ार पाँच सौ सोलह करोड़ रुपये दर्ज है।",
-     "cap": "Project mein company aur sarkar, dono ka milakar qareeb 2.75 billion dollar hai. Sarkari dastavez mein yeh 22,516 crore rupaye darj hai.",
-     "vis": "Two number cards side by side: US$2.75 billion (Micron + government partners) and Rs 22,516 crore (PIB).",
-     "data": "none", "motion": "Cards flip in with a 200 ms stagger.",
-     "nums": [["about $2.75 billion combined, Micron and government partners", "S3"], ["Rs 22,516 crore", "S2"]], "tool": "SVG cards", "hold": 0},
-    {"id": "3.6", "ch": 3, "panel": "p13",
-     "vo": "तो सानंद चिप बनाता है? पैकेज करके तैयार चिप, हाँ। वेफ़र, नहीं। कोई ग़लत नहीं कह रहा। बस मेड-इन-इंडिया का मतलब यहाँ पैकेजिंग और टेस्ट है।",
-     "cap": "Toh Sanand chip banata hai? Package karke taiyar chip, haan. Wafer, nahin. Koi galat nahin keh raha. Bas made-in-India ka matlab yahan packaging aur test hai.",
-     "vis": "Two-column check card for SANAND: WAFER MADE HERE? cross. PACKAGED AND TESTED HERE? tick. The earlier HAAN / NAHI stamps resolve into the two rows.",
-     "data": "none", "motion": "Rows fill in; the 0.4 stamps fly down and land on the matching rows.",
-     "nums": [["PMO statement says 'first made-in-India semiconductor memory modules' and does not mention wafers or a fab", "S4"]], "tool": "SVG + GSAP", "hold": 1.0, "beat": "payoff of the cold-open loop"},
-    {"id": "3.7", "ch": 3, "panel": null,
-     "vo": "रुकिए। अंदाज़ा लगाइए: बारह में से कितने प्रोजेक्ट आज चालू हैं?",
-     "cap": "Rukiye. Andaza lagaiye: barah mein se kitne project aaj chalu hain?",
-     "vis": "Twelve slots, a question mark pulsing, a 3-second countdown ring (viewer guesses).",
-     "data": "none", "motion": "Countdown ring sweeps 3 s with no voice.",
-     "nums": [], "tool": "SVG + GSAP", "hold": 3.0, "beat": "pattern interrupt: quiz (about 5:30)"},
-
-    {"id": "4.1", "ch": 4, "panel": "p14",
-     "vo": "सरकार के चौदह अगस्त के दस्तावेज़ के मुताबिक़: बारह यूनिट मंज़ूर, कुल निवेश एक दशमलव छह चार लाख करोड़ रुपये से ज़्यादा। एक सिलिकॉन फ़ैब, एक सिलिकॉन कार्बाइड फ़ैब, एक गैलियम नाइट्राइड माइक्रो-एलईडी डिस्प्ले फ़ैब, और नौ पैकेजिंग यूनिट।",
-     "cap": "Sarkar ke 14 August ke dastavez ke mutabik: 12 unit manzoor, kul nivesh 1.64 lakh crore rupaye se zyada. Ek silicon fab, ek silicon carbide fab, ek gallium nitride micro-LED display fab, aur nau packaging unit.",
-     "vis": "Twelve blocks colour-grouped: 1 + 1 + 1 + 9, with the totals and the date 'as of July 2026 (PIB, 14 Aug 2026)'.",
-     "data": "none", "motion": "Blocks drop into the grid group by group.",
-     "nums": [["12 units, over Rs 1.64 lakh crore", "S1"], ["1 silicon fab, 1 silicon carbide fab, 1 integrated GaN Micro LED display fab, 9 packaging units", "S1"]], "tool": "SVG + GSAP", "hold": 0},
-    {"id": "4.2", "ch": 4, "panel": null,
-     "vo": "इनमें से तीन ने कमर्शियल प्रोडक्शन शुरू कर दिया है: माइक्रॉन, कायनेस और सीजी सेमी। तीनों गुजरात में हैं। एक और कंपनी के इस साल शुरू करने की उम्मीद है, पर दस्तावेज़ उसका नाम नहीं बताता।",
-     "cap": "Inmein se teen ne commercial production shuru kar diya hai: Micron, Kaynes aur CG Semi. Teenon Gujarat mein hain. Ek aur company ke is saal shuru karne ki ummeed hai, par dastavez uska naam nahin batata.",
-     "vis": "Three blocks turn green with the CHALU stamp; a fourth block pulses with a question mark ('one more expected in 2026, name not given').",
-     "data": "none", "motion": "Stamp thud x3, then the question block pulses.",
-     "nums": [["Micron, Kaynes and CG Semi have started commercial production; one more expected to begin operations in 2026", "S1"], ["all three in Gujarat", "S2"]], "tool": "SVG + GSAP", "hold": 0},
-    {"id": "4.3", "ch": 4, "panel": "p15",
-     "vo": "अब पैसे का हिसाब, मेरी अपनी गणना। मंज़ूर निवेश का क़रीब बीस प्रतिशत इन तीन चालू प्रोजेक्ट का है। और क़रीब छप्पन प्रतिशत अकेले धोलेरा फ़ैब का।",
-     "cap": "Ab paise ka hisaab, meri apni ganana. Manzoor nivesh ka qareeb 20% in teen chalu project ka hai. Aur qareeb 56% akele Dholera fab ka.",
-     "vis": "One stacked bar of approved investment: green slice (the three producing, about 20%), amber slice (Dholera fab, about 56%), grey remainder. Footnote: approved investment, not money spent.",
-     "data": "Per-project Rs crore figures from S2; total from S1", "motion": "Slices grow left to right in status order.",
-     "nums": [["three producing units = Rs 33,407 crore of about Rs 1.64 lakh crore", "CALC"], ["Dholera fab = Rs 91,526 crore", "S2"]], "tool": "D3 stacked bar + GSAP", "hold": 0, "beat": "re-hook 2 (about 6:20): the lopsided bar"},
-    {"id": "4.4", "ch": 4, "panel": "p16",
-     "vo": "अब बारहों पर मुहर। तीन चालू। धोलेरा बन रहा है। बाक़ी आठ के लिए मुझे किसी आधिकारिक पन्ने पर आज की स्थिति नहीं मिली। इसलिए उन पर लिखा है: पता नहीं।",
-     "cap": "Ab barahon par muhar. Teen chalu. Dholera ban raha hai. Baaqi aath ke liye mujhe kisi adhikarik panne par aaj ki sthiti nahin mili. Isliye un par likha hai: pata nahin.",
-     "vis": "Status board: twelve rows (company, state, Rs crore, stamp, source). Stamps land row by row; the eight 'pata nahin' stamps are hatched grey.",
-     "data": "Rs crore and states from S2 (first ten) and S15 (last two); stamps from S1, S3, S11",
-     "motion": "Rows slide in, stamps thud, grey stamps fade rather than thud.",
-     "nums": [["per-project investments and states", "S2"], ["Crystal Matrix (Dholera, GaN display) and Suchi Semicon (Surat, OSAT), approved 5 May 2026, about Rs 3,936 crore together", "S15"]], "tool": "HTML table in HyperFrames + GSAP", "hold": 2.0, "beat": "honesty beat: the unknowns are shown, not hidden"},
-    {"id": "4.5", "ch": 4, "panel": "p17",
-     "vo": "सानंद और धोलेरा दोनों अहमदाबाद ज़िले में हैं, सीधी दूरी लगभग बयासी किलोमीटर। गुजरात का यह छोटा-सा हिस्सा भारत की चिप कहानी का केंद्र है।",
-     "cap": "Sanand aur Dholera dono Ahmedabad zile mein hain, seedhi doori lagbhag 82 kilometre. Gujarat ka yeh chhota-sa hissa India ki chip kahani ka kendra hai.",
-     "vis": "Gulf of Khambhat map: three pins at Sanand (green), one pin at Dholera (amber), straight dashed line with '~82 km (straight line)'. Other states appear only as a plain list on the right: Assam, Uttar Pradesh, Odisha, Punjab, Andhra Pradesh.",
-     "data": "Natural Earth land 1:50m (coast only); pins from Wikipedia coordinates; distance is our arithmetic",
-     "motion": "Zoom from the full-Gujarat framing to the Sanand to Dholera pair; dashed line draws.",
-     "nums": [["~82 km straight-line, Sanand to Dholera", "CALC"], ["both in Ahmedabad district", "S14"]], "tool": "D3 map (d3-geo) + GSAP", "hold": 0},
-
-    {"id": "5.1", "ch": 5, "panel": null,
-     "vo": "सबसे बड़ा दाँव धोलेरा की फ़ैब है। सरकारी दस्तावेज़ में: टाटा इलेक्ट्रॉनिक्स, ताइवान की पीएसएमसी के साथ, इक्यानवे हज़ार पाँच सौ छब्बीस करोड़ रुपये, और हर महीने पचास हज़ार वेफ़र की योजना।",
-     "cap": "Sabse bada daanv Dholera ki fab hai. Sarkari dastavez mein: Tata Electronics, Taiwan ki PSMC ke saath, 91,526 crore rupaye, aur har mahine 50,000 wafer ki yojana.",
-     "vis": "Project card: TATA ELECTRONICS + PSMC, DHOLERA, Rs 91,526 crore, 50,000 wafer starts per month (planned).",
-     "data": "none", "motion": "Card builds line by line.",
-     "nums": [["Rs 91,526 crore; 50,000 wafer starts per month; technology partner PSMC, Taiwan", "S2"]], "tool": "SVG card", "hold": 0},
-    {"id": "5.2", "ch": 5, "panel": "p18",
-     "vo": "तेरह मार्च दो हज़ार चौबीस को आईटी मंत्री ने कहा था: धोलेरा से पहली चिप दिसंबर दो हज़ार छब्बीस में निकलेगी।",
-     "cap": "13 March 2024 ko IT mantri ne kaha tha: Dholera se pehli chip December 2026 mein niklegi.",
-     "vis": "Timeline strip: MAR 2024 quote card ('The first chip from Dholera plant will be out in December 2026', PTI); SEP 2026 Tata-Kelington card; DEC 2026 marker drawn dashed with a question mark.",
-     "data": "none", "motion": "Timeline draws left to right; the DEC 2026 marker stays dashed.",
-     "nums": [["quote dated 13 Mar 2024", "S12"]], "tool": "SVG timeline + GSAP", "hold": 0},
-    {"id": "5.3", "ch": 5, "panel": null,
-     "vo": "[दो में से एक लाइन, सत्यापन के बाद] क) छब्बीस अक्टूबर दो हज़ार छब्बीस तक मुझे ऐसा कोई आधिकारिक पन्ना नहीं मिला जो पहली चिप की नई तारीख़ बताए। ख) नई आधिकारिक तारीख़ यह है: [तारीख़ और स्रोत]।",
-     "cap": "[Do mein se ek line, verification ke baad] A) 26 October 2026 tak mujhe aisa koi adhikarik panna nahin mila jo pehli chip ki nayi taareekh bataye. B) Nayi adhikarik taareekh yeh hai: [date aur source].",
-     "vis": "The dashed DEC 2026 marker either stays dashed with 'no official new date found' or is replaced by the official date with its source line.",
-     "data": "none", "motion": "Marker either holds or snaps to the new date.",
-     "nums": [["press reports of a later date are contested and are NOT shown on screen", "S12"]], "tool": "SVG + GSAP", "hold": 1.5, "beat": "VERIFY BEFORE PUBLISH: wording A or B (word count of the longer branch is used for timing)"},
-    {"id": "5.4", "ch": 5, "panel": null,
-     "vo": "सितंबर में टाटा ने बताया कि मलेशिया की कंपनी केलिंगटन ज़रूरी इंफ़्रास्ट्रक्चर और सिस्टम लगाने में मदद करेगी, ताकि फ़ैब वेफ़र उत्पादन के लिए तैयार हो सके।",
-     "cap": "September mein Tata ne bataya ki Malaysia ki company Kelington zaroori infrastructure aur system lagane mein madad karegi, taaki fab wafer utpadan ke liye taiyar ho sake.",
-     "vis": "Quote card with the company's wording ('accelerate the facility's operational readiness for silicon wafer production') and the date.",
-     "data": "none", "motion": "Quote types on, key phrase underlined.",
-     "nums": [["Kelington to support critical infrastructure and systems; 'operational readiness for silicon wafer production'; planned investment US$11 billion; 12-inch (300 mm) fab", "S11"]], "tool": "SVG quote card", "hold": 0},
-    {"id": "5.5", "ch": 5, "panel": "p19",
-     "vo": "तो मुहर साफ़ है: बन रहा है। पहली चिप कब? फ़ैब में हर तारीख़ एक वादा है, जब तक कोई वेफ़र बाहर न निकले।",
-     "cap": "Toh muhar saaf hai: ban raha hai. Pehli chip kab? Fab mein har taareekh ek vaada hai, jab tak koi wafer bahar na nikle.",
-     "vis": "Big amber stamp BAN RAHA HAI over the Dholera card; a faint empty wafer tray below it.",
-     "data": "none", "motion": "Stamp thud, slow zoom out.", "nums": [], "tool": "SVG + GSAP", "hold": 1.5},
-
-    {"id": "6.1", "ch": 6, "panel": null,
-     "vo": "तो आज का हिसाब: तीन चालू, एक बन रहा है, आठ में स्थिति पक्की नहीं।",
-     "cap": "Toh aaj ka hisaab: teen chalu, ek ban raha hai, aath mein sthiti pakki nahin.",
-     "vis": "The 4x3 grid from 0.5, now filled: 3 green, 1 amber, 8 hatched grey.", "data": "none",
-     "motion": "Grid fills in order.", "nums": [["as of 26 Oct 2026, from the sources shown", "S1"]], "tool": "SVG + GSAP", "hold": 0},
-    {"id": "6.2", "ch": 6, "panel": null,
-     "vo": "भारत में अभी जो चल रहा है, वह मुख्य रूप से पैकेजिंग और टेस्ट है। वेफ़र बनाने वाली बड़ी फ़ैब अभी बन रही है। दोनों ज़रूरी हैं, पर दोनों अलग हैं।",
-     "cap": "India mein abhi jo chal raha hai, woh mukhya roop se packaging aur test hai. Wafer banane wali badi fab abhi ban rahi hai. Dono zaroori hain, par dono alag hain.",
-     "vis": "The two-factory icons from 1.6 with stamps: PACKAGING = chalu, FAB = ban raha hai.",
-     "data": "none", "motion": "Stamps land on the icons.", "nums": [], "tool": "SVG + GSAP", "hold": 0},
-    {"id": "6.3", "ch": 6, "panel": null,
-     "vo": "जुलाई में कैबिनेट ने सेमीकॉन दो पॉइंट ज़ीरो मंज़ूर किया, एक लाख सत्ताईस हज़ार पाँच सौ करोड़ रुपये के बजट के साथ। असली नतीजे अगले कुछ साल में दिखेंगे।",
-     "cap": "July mein cabinet ne Semicon 2.0 manzoor kiya, 1,27,500 crore rupaye ke budget ke saath. Asli nateeje agle kuch saal mein dikhenge.",
-     "vis": "Number card: SEMICON 2.0, approved July 2026, Rs 1,27,500 crore, next to Semicon 1.0 (Dec 2021, Rs 76,000 crore).",
-     "data": "none", "motion": "Cards slide in.", "nums": [["Semicon 2.0 approved July 2026, Rs 1,27,500 crore", "S1"], ["Semicon 1.0 approved Dec 2021, Rs 76,000 crore", "S1"]], "tool": "SVG cards", "hold": 0},
-    {"id": "6.4", "ch": 6, "panel": "p20",
-     "vo": "अगली बार कोई कहे भारत में चिप बनी, तीन सवाल पूछिए: वेफ़र कहाँ बना? पैकेजिंग कहाँ हुई? और स्रोत कौन-सा है?",
-     "cap": "Agli baar koi kahe India mein chip bani, teen sawaal poochhiye: wafer kahan bana? Packaging kahan hui? Aur source kaun-sa hai?",
-     "vis": "Three-question card, the one frame worth a screenshot; the four stamps along the bottom.",
-     "data": "none", "motion": "Questions appear one per beat.", "nums": [], "tool": "SVG + GSAP", "hold": 1.0, "beat": "Shorts cut point 5 candidate"},
-    {"id": "6.5", "ch": 6, "panel": "p21",
-     "vo": "इस सीरीज़ में हम ऐसे ही हर बड़े प्रोजेक्ट पर मुहर लगाएँगे। अगली बार: एक नदी, एक बाँध, एक नहर। बनी, या सिर्फ़ मंज़ूर? यह वीडियो निवेश की सलाह नहीं है। आवाज़ कंप्यूटर-जनित है। सारे स्रोत डिस्क्रिप्शन में हैं।",
-     "cap": "Is series mein hum aise hi har bade project par muhar lagayenge. Agli baar: ek nadi, ek baandh, ek nahar. Bani, ya sirf manzoor? Yeh video nivesh ki salah nahin hai. Awaaz computer-janit hai. Saare source description mein hain.",
-     "vis": "End card: next-video teaser tile, the four-stamp series mark, a source ledger QR-less list ('sources in the description'), small disclaimer lines.",
-     "data": "none", "motion": "Teaser tile slides in at 10 s from the end; end-screen slots reserved.", "nums": [], "tool": "SVG + GSAP", "hold": 6.0}
-  ],
-  "shorts": [
-    {"n": 1, "name": "Phone India mein bana, chip?", "from": "0.1", "to": "0.5",
-     "hook": "Aapka phone India mein bana hai (99.2%). Par uske andar ki chip?", "note": "Native cold open; ends on the 12-stamp grid, then 'poora video' pointer."},
-    {"n": 2, "name": "Duniya mein EUV machine sirf ek company banati hai", "from": "2.3", "to": "2.5",
-     "hook": "Duniya ki sabse bareek chip ek hi company ki machine se chhapti hai.", "note": "Adds the Taiwan 60 percent and 90 percent bars as the payoff."},
-    {"n": 3, "name": "Micron ka 'made in India' memory: wafer kahan se?", "from": "3.3", "to": "3.6",
-     "hook": "'Made in India' memory chip. Par wafer? Company khud kya likhti hai.", "note": "Needs the Micron quote card on screen for the full 2 s; neutral tone."},
-    {"n": 4, "name": "12 chip projects, 3 chalu", "from": "4.1", "to": "4.4",
-     "hook": "12 chip projects mein se kitne aaj chalu hain? Guess karo.", "note": "Quiz hook from 3.7 plus the status board; keep the eight 'pata nahin' stamps in."},
-    {"n": 5, "name": "Dholera fab: December 2026 ka vaada", "from": "5.1", "to": "5.5",
-     "hook": "Mar 2024: 'Dholera se pehli chip December 2026 mein'. Aaj kya status hai?", "note": "Publish only after beat 5.3 is verified; wording A or B decides the ending."}
-  ]
+  {
+   "n": 2,
+   "name": "फ़ैब: सबसे मुश्किल हिस्सा",
+   "roman": "Fab: sabse mushkil hissa"
+  },
+  {
+   "n": 3,
+   "name": "पैकेजिंग और सानंद की सच्चाई",
+   "roman": "Packaging aur Sanand ki sachchai"
+  },
+  {
+   "n": 4,
+   "name": "बारह प्रोजेक्ट, चार मुहर",
+   "roman": "Barah project, chaar muhar"
+  },
+  {
+   "n": 5,
+   "name": "धोलेरा: जो अभी बन रहा है",
+   "roman": "Dholera: jo abhi ban raha hai"
+  },
+  {
+   "n": 6,
+   "name": "इसका मतलब और आगे क्या देखें",
+   "roman": "Iska matlab aur aage kya dekhein"
+  }
+ ],
+ "sources": {
+  "S1": "PIB Research, 'Manufacturing Momentum: Building a Self-Reliant India', 14 Aug 2026",
+  "S2": "PIB Research, 'India Semiconductor Mission 2.0', 7 Feb 2026",
+  "S3": "Micron press release, 'Micron Celebrates Opening of India's First Semiconductor Assembly and Test Facility', 28 Feb 2026",
+  "S4": "PMO statement as quoted by Organiser, 28 Feb 2026",
+  "S5": "ASML FY2024 annual report (SEC Form 6-K)",
+  "S6": "ASML, 'EUV lithography systems' page",
+  "S7": "SIA, 'How are semiconductors made?' overview page",
+  "S8": "SIA, Stage 3 front-end manufacturing page",
+  "S9": "SIA, Stage 4 back-end manufacturing page",
+  "S10": "Tata Electronics home page (headlines dated 18 Sep 2026)",
+  "S11": "Tata Electronics + Kelington release, as reprinted by BIS Infotech, 24 Sep 2026",
+  "S12": "PTI via The Week, 13 Mar 2024",
+  "S14": "Wikipedia (coordinates of Sanand, Dholera, Jagiroad, Veldhoven)",
+  "S15": "Cabinet decision of 5 May 2026 on two more units (search extracts; PMO page returned 403)",
+  "S16": "CG Semi start of commercial production, 4 Jul 2026 (search extracts only)",
+  "S17": "Kaynes Semicon start of operations, 31 Mar 2026 (search extracts only)",
+  "S20": "Rajya Sabha Unstarred Question 1496, MeitY, 12 Dec 2025",
+  "CALC": "Our arithmetic from S1 and S2"
+ },
+ "shots": [
+  {
+   "id": "0.1",
+   "ch": 0,
+   "panel": "p01",
+   "vo": "आपका फ़ोन भारत में बना है। सरकार के मुताबिक़, भारत में चलने वाले निन्यानवे दशमलव दो प्रतिशत फ़ोन यहीं बनते हैं।",
+   "cap": "Aapka phone India mein bana hai. Sarkar ke mutabik, India mein chalne wale 99.2% phone yahin bante hain.",
+   "vis": "Flat phone outline centred on paper; the counter 99.2% rolls up beside it. Source tag bottom-left.",
+   "data": "none (no map)",
+   "motion": "Counter tween 0 to 99.2 over 2.5 s, phone draws on with stroke-dash.",
+   "nums": [
+    [
+     "99.2% of phones used in India made domestically",
+     "S1"
+    ]
+   ],
+   "tool": "SVG + GSAP counter",
+   "hold": 0
+  },
+  {
+   "id": "0.2",
+   "ch": 0,
+   "panel": null,
+   "vo": "पर उसके अंदर की चिप कहाँ बनी?",
+   "cap": "Par uske andar ki chip kahan bani?",
+   "vis": "Phone splits open; a small chip square glows. Everything else fades to paper.",
+   "data": "none",
+   "motion": "Hard stop on the question, 1 s of silence on the chip (pattern interrupt).",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 0.8
+  },
+  {
+   "id": "0.3",
+   "ch": 0,
+   "panel": "p02",
+   "vo": "इसी साल सानंद में एक चिप फ़ैक्टरी खुली। कंपनी ख़ुद लिखती है: वेफ़र माइक्रॉन के ग्लोबल नेटवर्क से आते हैं।",
+   "cap": "Isi saal Sanand mein ek chip factory khuli. Company khud likhti hai: wafer Micron ke global network se aate hain.",
+   "vis": "Gulf of Khambhat coast, one pin at Sanand, date chip 28 FEB 2026, quote card with the company's own sentence (English original under the Hindi).",
+   "data": "Natural Earth land 1:50m (coast only, no borders drawn); pin from Wikipedia coordinates",
+   "motion": "Slow push-in from the coast to the pin (scale 1 to 2.2 over 5 s); quote card slides up after the pin lands.",
+   "nums": [
+    [
+     "28 Feb 2026 opening",
+     "S3"
+    ],
+    [
+     "wafers 'from Micron's global manufacturing network'",
+     "S3"
+    ]
+   ],
+   "tool": "D3 map (d3-geo) + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "0.4",
+   "ch": 0,
+   "panel": null,
+   "vo": "तो क्या यह फ़ैक्टरी चिप बनाती है? जवाब: हाँ भी, और नहीं भी।",
+   "cap": "Toh kya yeh factory chip banati hai? Jawab: haan bhi, aur nahi bhi.",
+   "vis": "Two stamps swing in side by side: HAAN and NAHI, both half-transparent. Title card holds under them.",
+   "data": "none",
+   "motion": "Stamps thud in on the beat; title card fades up on the hold.",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 0.8
+  },
+  {
+   "id": "0.5",
+   "ch": 0,
+   "panel": "p03",
+   "vo": "बारह प्रोजेक्ट। हर एक पर एक मुहर: चालू, बन रहा है, या सिर्फ़ मंज़ूर।",
+   "cap": "Barah project. Har ek par ek muhar: chalu, ban raha hai, ya sirf manzoor.",
+   "vis": "Twelve empty slots in a 4x3 grid, then the legend of four stamps (chalu, ban raha hai, sirf manzoor, pata nahin).",
+   "data": "none",
+   "motion": "Slots draw in with a stagger of 60 ms; legend stamps land one by one.",
+   "nums": [
+    [
+     "12 approved units",
+     "S1"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0.0
+  },
+  {
+   "id": "1.1",
+   "ch": 1,
+   "panel": "p04",
+   "vo": "चिप का सफ़र तीन पड़ाव में चलता है। पहला: डिज़ाइन। दूसरा: फ़ैब। तीसरा: पैकेजिंग और टेस्ट।",
+   "cap": "Chip ka safar teen padav mein chalta hai. Pehla: design. Doosra: fab. Teesra: packaging aur test.",
+   "vis": "Three cards in a row joined by arrows: DESIGN, FAB (front-end), PACKAGING + TEST (back-end). Each gets a number badge.",
+   "data": "none",
+   "motion": "Cards arrive left to right, arrow draws between them.",
+   "nums": [
+    [
+     "stage names: chip design, front-end (fabrication), back-end (assemble, test, package)",
+     "S7"
+    ]
+   ],
+   "tool": "SVG diagram + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "1.2",
+   "ch": 1,
+   "panel": "p05",
+   "vo": "डिज़ाइन यानी चिप का ब्लूप्रिंट। उद्योग के अनुमान के मुताबिक़ दुनिया के क़रीब बीस प्रतिशत चिप-डिज़ाइन इंजीनियर भारत में हैं।",
+   "cap": "Design yaani chip ka blueprint. Udyog ke anuman ke mutabik duniya ke qareeb 20% chip-design engineer India mein hain.",
+   "vis": "Blueprint grid with a chip layout sketch; a 20% ring fills; label 'industry estimate'.",
+   "data": "none",
+   "motion": "Ring sweeps to 20% over 1.5 s; layout lines draw on.",
+   "nums": [
+    [
+     "around 20% of global semiconductor design manpower in India (industry estimates)",
+     "S20"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "1.3",
+   "ch": 1,
+   "panel": null,
+   "vo": "फ़ैब में रेत से बने सिलिकॉन की गोल, पतली प्लेट पर, यानी वेफ़र पर, सर्किट उकेरे जाते हैं। इसे फ़्रंट-एंड कहते हैं।",
+   "cap": "Fab mein ret se bane silicon ki gol, patli plate par, yaani wafer par, circuit ukere jaate hain. Ise front-end kehte hain.",
+   "vis": "A grey wafer disc tilts into view; patterned squares appear on its face.",
+   "data": "none",
+   "motion": "Disc rotates in 3D-ish (CSS rotateX), pattern wipes across.",
+   "nums": [
+    [
+     "front-end = fabricating a chip's design onto a raw wafer",
+     "S8"
+    ]
+   ],
+   "tool": "SVG + GSAP (three.js only if the 3D tilt is wanted later)",
+   "hold": 0
+  },
+  {
+   "id": "1.4",
+   "ch": 1,
+   "panel": null,
+   "vo": "तीसरे पड़ाव में वेफ़र को काटकर छोटे टुकड़े, यानी डाई, बनते हैं। हर डाई पैकेज में लगती है और जाँची जाती है।",
+   "cap": "Teesre padav mein wafer ko kaatkar chhote tukde, yaani die, bante hain. Har die package mein lagti hai aur jaanchi jaati hai.",
+   "vis": "The wafer is sliced by a grid of lines; one die lifts out and drops into a package outline.",
+   "data": "none",
+   "motion": "Grid lines wipe, one die lifts with ease-out, lands in the package.",
+   "nums": [
+    [
+     "back-end = assemble, test, package",
+     "S7"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "1.5",
+   "ch": 1,
+   "panel": "p06",
+   "vo": "और एक वेफ़र से, एसआईए के मुताबिक़, दसियों हज़ार तक तैयार चिप निकल सकती हैं।",
+   "cap": "Aur ek wafer se, SIA ke mutabik, dasiyon hazaar tak taiyar chip nikal sakti hain.",
+   "vis": "Wafer covered with a fine die grid; counter label 'tens of thousands' with the source line.",
+   "data": "none",
+   "motion": "Grid fills in by rings from the centre; dies pop in a ripple.",
+   "nums": [
+    [
+     "a wafer can yield 'as many as tens of thousands of ready-to-use chips'",
+     "S9"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "1.6",
+   "ch": 1,
+   "panel": null,
+   "vo": "यानी चिप दो अलग फ़ैक्टरियों में बनती है: एक में वेफ़र, दूसरी में पैकिंग। दोनों को चिप फ़ैक्टरी कहा जाता है। पर दोनों बराबर नहीं हैं।",
+   "cap": "Yaani chip do alag factoriyon mein banti hai: ek mein wafer, doosri mein packing. Dono ko chip factory kaha jaata hai. Par dono barabar nahin hain.",
+   "vis": "Two factory icons side by side, labelled WAFER FAB and PACKAGING; an unequal sign between them.",
+   "data": "none",
+   "motion": "Factories rise from the baseline; the unequal sign draws last.",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 1.0,
+   "beat": "re-hook 1: two factories, not equal"
+  },
+  {
+   "id": "2.1",
+   "ch": 2,
+   "panel": "p07",
+   "vo": "फ़ैब में वेफ़र पर एक पतली परत चढ़ती है। उस पर रोशनी से नक़्शा छपता है। फिर उसे उकेरा जाता है, और अशुद्धियाँ मिलाकर बिजली का बर्ताव बदला जाता है।",
+   "cap": "Fab mein wafer par ek patli parat chadhti hai. Us par roshni se naqsha chhapta hai. Phir use ukera jaata hai, aur ashuddhiyan milakar bijli ka bartaav badla jaata hai.",
+   "vis": "Four-step loop diagram: DEPOSIT, PRINT (photolithography), ETCH, DOPE, shown as a side-view layer stack that grows with each step.",
+   "data": "none",
+   "motion": "Layer stack builds step by step; a ring arrow loops back to the start.",
+   "nums": [
+    [
+     "steps: thin-film deposition, photolithography, etching, doping",
+     "S8"
+    ]
+   ],
+   "tool": "SVG cross-section + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "2.2",
+   "ch": 2,
+   "panel": null,
+   "vo": "यह पूरा चक्र, एसआईए के अनुसार, कई सौ बार दोहराया जा सकता है।",
+   "cap": "Yeh poora chakra, SIA ke anusar, kai sau baar dohraya ja sakta hai.",
+   "vis": "The loop spins faster while the layer stack grows tall; a counter ticks 'x several hundred' (no exact number).",
+   "data": "none",
+   "motion": "Ease-in speed-up of the loop, stack height tween.",
+   "nums": [
+    [
+     "steps 'can be repeated several hundred times'",
+     "S8"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 2.0
+  },
+  {
+   "id": "2.3",
+   "ch": 2,
+   "panel": "p08",
+   "vo": "सबसे बारीक परतों के लिए ईयूवी मशीन चाहिए। उसे बनाने वाली दुनिया में एक ही कंपनी है: एएसएमएल, नीदरलैंड।",
+   "cap": "Sabse bareek parton ke liye EUV machine chahiye. Use banane wali duniya mein ek hi company hai: ASML, Netherlands.",
+   "vis": "World land silhouette (no country borders), one dot at Veldhoven, big label 'ONE company'. Dotted arcs leave the dot toward Taiwan.",
+   "data": "Natural Earth land 1:110m (merged land, no borders); dot from Wikipedia coordinates",
+   "motion": "Dot pulses once, arcs draw out over 2 s.",
+   "nums": [
+    [
+     "'currently the world's only manufacturer of EUV lithography systems'",
+     "S5"
+    ]
+   ],
+   "tool": "D3 map (d3-geo) + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "2.4",
+   "ch": 2,
+   "panel": null,
+   "vo": "उसकी रोशनी की तरंगदैर्ध्य सिर्फ़ तेरह दशमलव पाँच नैनोमीटर है।",
+   "cap": "Uski roshni ki tarangdairdhya sirf 13.5 nanometre hai.",
+   "vis": "A wave drawn at human scale squeezes down to a tiny wave; label 13.5 nm.",
+   "data": "none",
+   "motion": "Wavelength compresses with ease-in-out.",
+   "nums": [
+    [
+     "EUV wavelength 13.5 nm",
+     "S6"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "2.5",
+   "ch": 2,
+   "panel": "p09",
+   "vo": "भारत सरकार के अपने नोट के मुताबिक़, दुनिया के साठ प्रतिशत से ज़्यादा सेमीकंडक्टर, और सबसे उन्नत चिप का क़रीब नब्बे प्रतिशत, अकेला ताइवान बनाता है।",
+   "cap": "Bharat sarkar ke apne note ke mutabik, duniya ke 60% se zyada semiconductor, aur sabse unnat chip ka qareeb 90%, akela Taiwan banata hai.",
+   "vis": "Two horizontal bars, over 60% and nearly 90%, with Taiwan marked on the small world silhouette.",
+   "data": "Natural Earth land 1:110m, no borders",
+   "motion": "Bars grow with a 300 ms stagger; Taiwan dot pulses.",
+   "nums": [
+    [
+     "Taiwan: over 60% of world semiconductors",
+     "S2"
+    ],
+    [
+     "nearly 90% of the most advanced chips",
+     "S2"
+    ]
+   ],
+   "tool": "SVG bars + D3 map",
+   "hold": 0,
+   "beat": "pattern interrupt: the scale jump"
+  },
+  {
+   "id": "2.6",
+   "ch": 2,
+   "panel": "p10",
+   "vo": "भारत में भी चिप बनती हैं, छोटे पैमाने पर। मोहाली की सेमीकंडक्टर लैबोरेटरी में विश्वविद्यालयों के डिज़ाइन की छप्पन चिप एक सौ अस्सी नैनोमीटर पर बनी हैं।",
+   "cap": "India mein bhi chip banti hain, chhote pamane par. Mohali ki Semiconductor Laboratory mein universities ke design ki 56 chip 180 nm par bani hain.",
+   "vis": "Data card: MOHALI, SEMICONDUCTOR LABORATORY (SCL), 180 nm, 56 chips, 'academic designs'. Plain text card; no comparison bar (a process node and a light wavelength are not the same kind of number).",
+   "data": "none (card; a dot on a blank graticule, no outline)",
+   "motion": "Card slides in; the three figures count up one after another.",
+   "nums": [
+    [
+     "56 chips fabricated at 180 nm at SCL Mohali, from designs by more than 46 universities",
+     "S2"
+    ]
+   ],
+   "tool": "SVG card + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "2.7",
+   "ch": 2,
+   "panel": null,
+   "vo": "अगर आपको शोर के बिना, स्रोत के साथ हिसाब पसंद है, तो चैनल को फ़ॉलो कीजिए। आगे हर प्रोजेक्ट पर हम यही मुहर लगाएँगे।",
+   "cap": "Agar aapko shor ke bina, source ke saath hisaab pasand hai, toh channel ko follow kijiye. Aage har project par hum yahi muhar lagayenge.",
+   "vis": "Small lower-third subscribe chip (no animation spam); the four stamps sit in the corner as the series mark. Placed right after the Mohali card, about 25 percent in.",
+   "data": "none",
+   "motion": "Chip slides in for 3 s then out.",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 0,
+   "beat": "soft CTA at about 25 percent"
+  },
+  {
+   "id": "2.8",
+   "ch": 2,
+   "panel": null,
+   "vo": "तो असली सवाल बड़ी, व्यावसायिक फ़ैब का है। उसके लिए सरकार ने बारह में से एक ही सिलिकॉन फ़ैब मंज़ूर की है: टाटा, धोलेरा। उस पर हम थोड़ी देर में आएँगे। पहले वह हिस्सा देखते हैं जो चालू है: पैकेजिंग।",
+   "cap": "Toh asli sawaal badi, vyavsayik fab ka hai. Uske liye sarkar ne barah mein se ek hi silicon fab manzoor ki hai: Tata, Dholera. Us par hum thodi der mein aayenge. Pehle woh hissa dekhte hain jo chalu hai: packaging.",
+   "vis": "The three-card flow from 1.1 returns; FAB is outlined in amber, PACKAGING in green.",
+   "data": "none",
+   "motion": "Outline colours wipe in; camera pans right to PACKAGING.",
+   "nums": [
+    [
+     "one silicon fab among the 12 approved units",
+     "S1"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0,
+   "beat": "open loop (Dholera) held to chapter 5"
+  },
+  {
+   "id": "3.1",
+   "ch": 3,
+   "panel": "p11",
+   "vo": "पैकेजिंग पाँच क़दम में होती है: वेफ़र को काटना, डाई को आधार पर चिपकाना, बाहर के सिरों से जोड़ना, सुरक्षा के खोल में बंद करना, और जाँचना।",
+   "cap": "Packaging paanch qadam mein hoti hai: wafer ko kaatna, die ko aadhar par chipkana, bahar ke siron se jodna, suraksha ke khol mein band karna, aur jaanchna.",
+   "vis": "Five-step strip: DICING, DIE ATTACH, BONDING, ENCAPSULATION, TESTING, each with a small pictogram.",
+   "data": "none",
+   "motion": "Strip fills left to right; a die travels along it.",
+   "nums": [
+    [
+     "five back-end steps",
+     "S9"
+    ]
+   ],
+   "tool": "SVG pictograms + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "3.2",
+   "ch": 3,
+   "panel": null,
+   "vo": "भारत की योजना में इसे एटीएमपी या ओसैट कहते हैं: असेंबली, टेस्टिंग, मार्किंग और पैकेजिंग।",
+   "cap": "Bharat ki yojana mein ise ATMP ya OSAT kehte hain: assembly, testing, marking aur packaging.",
+   "vis": "Acronym card: ATMP / OSAT expanded; the scheme name under it (support up to 50 percent of capital).",
+   "data": "none",
+   "motion": "Letters split into words.",
+   "nums": [
+    [
+     "ATMP/OSAT = Assembly, Testing, Marking, Packaging / Outsourced Semiconductor Assembly and Test",
+     "S2"
+    ],
+    [
+     "fiscal support up to 50 percent",
+     "S2"
+    ]
+   ],
+   "tool": "SVG typographic card",
+   "hold": 0
+  },
+  {
+   "id": "3.3",
+   "ch": 3,
+   "panel": "p12",
+   "vo": "सानंद में माइक्रॉन ने ड्रैम और नैंड मेमोरी के वेफ़र लिए, और उन्हें तैयार मेमोरी और स्टोरेज प्रोडक्ट में बदला। पहली खेप डेल को गई।",
+   "cap": "Sanand mein Micron ne DRAM aur NAND memory ke wafer liye, aur unhein taiyar memory aur storage product mein badla. Pehli khep Dell ko gayi.",
+   "vis": "Left edge of the frame: a wafer crate arrives from OUTSIDE the frame ('Micron global network'). Centre: SANAND box (dice, attach, test). Right: module leaves toward 'Dell'.",
+   "data": "none (flow diagram)",
+   "motion": "Crate slides in from off-screen left, passes through the Sanand box, exits right.",
+   "nums": [
+    [
+     "converts DRAM and NAND wafers 'from Micron's global manufacturing network into finished memory and storage products'",
+     "S3"
+    ],
+    [
+     "first shipment of made-in-India memory modules to Dell Technologies",
+     "S3"
+    ]
+   ],
+   "tool": "SVG flow + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "3.4",
+   "ch": 3,
+   "panel": null,
+   "vo": "कंपनी के अपने शब्दों में: इस साल दसियों मिलियन चिप, और अगले साल सैकड़ों मिलियन।",
+   "cap": "Company ke apne shabdon mein: is saal dasiyon million chip, aur agle saal saikdon million.",
+   "vis": "Two bars: 2026 'tens of millions', 2027 'hundreds of millions', labelled as the company's expectation, not a result.",
+   "data": "none",
+   "motion": "Bars rise; an 'expected' tag stays on both.",
+   "nums": [
+    [
+     "tens of millions of chips in 2026, scaling to hundreds of millions in 2027 (company expectation)",
+     "S3"
+    ]
+   ],
+   "tool": "SVG bars + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "3.5",
+   "ch": 3,
+   "panel": null,
+   "vo": "प्रोजेक्ट में कंपनी और सरकार, दोनों का मिलाकर क़रीब दो दशमलव सात पाँच अरब डॉलर है। सरकारी दस्तावेज़ में यह बाईस हज़ार पाँच सौ सोलह करोड़ रुपये दर्ज है।",
+   "cap": "Project mein company aur sarkar, dono ka milakar qareeb 2.75 billion dollar hai. Sarkari dastavez mein yeh 22,516 crore rupaye darj hai.",
+   "vis": "Two number cards side by side: US$2.75 billion (Micron + government partners) and Rs 22,516 crore (PIB).",
+   "data": "none",
+   "motion": "Cards flip in with a 200 ms stagger.",
+   "nums": [
+    [
+     "about $2.75 billion combined, Micron and government partners",
+     "S3"
+    ],
+    [
+     "Rs 22,516 crore",
+     "S2"
+    ]
+   ],
+   "tool": "SVG cards",
+   "hold": 0
+  },
+  {
+   "id": "3.6",
+   "ch": 3,
+   "panel": "p13",
+   "vo": "तो सानंद चिप बनाता है? पैकेज करके तैयार चिप, हाँ। वेफ़र, नहीं। कोई ग़लत नहीं कह रहा। बस मेड-इन-इंडिया का मतलब यहाँ पैकेजिंग और टेस्ट है।",
+   "cap": "Toh Sanand chip banata hai? Package karke taiyar chip, haan. Wafer, nahin. Koi galat nahin keh raha. Bas made-in-India ka matlab yahan packaging aur test hai.",
+   "vis": "Two-column check card for SANAND: WAFER MADE HERE? cross. PACKAGED AND TESTED HERE? tick. The earlier HAAN / NAHI stamps resolve into the two rows.",
+   "data": "none",
+   "motion": "Rows fill in; the 0.4 stamps fly down and land on the matching rows.",
+   "nums": [
+    [
+     "PMO statement says 'first made-in-India semiconductor memory modules' and does not mention wafers or a fab",
+     "S4"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 1.0,
+   "beat": "payoff of the cold-open loop"
+  },
+  {
+   "id": "3.7",
+   "ch": 3,
+   "panel": null,
+   "vo": "रुकिए। अंदाज़ा लगाइए: बारह में से कितने प्रोजेक्ट आज चालू हैं?",
+   "cap": "Rukiye. Andaza lagaiye: barah mein se kitne project aaj chalu hain?",
+   "vis": "Twelve slots, a question mark pulsing, a 3-second countdown ring (viewer guesses).",
+   "data": "none",
+   "motion": "Countdown ring sweeps 3 s with no voice.",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 3.0,
+   "beat": "pattern interrupt: quiz with a silent countdown"
+  },
+  {
+   "id": "4.1",
+   "ch": 4,
+   "panel": null,
+   "vo": "गिनती भी बदलती रहती है। दिसंबर दो हज़ार पच्चीस तक दस प्रोजेक्ट मंज़ूर थे, कुल एक दशमलव छह लाख करोड़ रुपये। जुलाई दो हज़ार छब्बीस तक दो और जुड़े, और कुल एक दशमलव छह चार लाख करोड़ हो गया। मैंने दस प्रोजेक्ट की रक़में जोड़कर यह जाँचा, और वह मेल खाती हैं।",
+   "cap": "Ginti bhi badalti rehti hai. December 2025 tak 10 project manzoor the, kul 1.60 lakh crore rupaye. July 2026 tak do aur jude, aur kul 1.64 lakh crore ho gaya. Maine das project ki raqam jodkar yeh jaancha, aur woh mel khaati hain.",
+   "vis": "Two-step counter: 10 projects / Rs 1.60 lakh crore (Dec 2025) to 12 projects / Rs 1.64 lakh crore. A small sum strip shows the ten amounts adding up.",
+   "data": "Per-project Rs crore from S2; the two later additions (approved 5 May 2026 per press reports, S15; count of 12 as of July 2026 from S1)",
+   "motion": "0 to 8 s: counters tick 10 to 12; 8 to 20 s: the sum strip adds the ten amounts item by item and lands on 1,60,365.",
+   "nums": [
+    [
+     "10 projects, Rs 1.60 lakh crore approved across 6 states as of Dec 2025",
+     "S2"
+    ],
+    [
+     "12 projects, over Rs 1.64 lakh crore",
+     "S1"
+    ],
+    [
+     "sum of the ten listed amounts = Rs 1,60,365 crore",
+     "CALC"
+    ]
+   ],
+   "tool": "SVG + D3 + GSAP",
+   "hold": 1.0
+  },
+  {
+   "id": "4.2",
+   "ch": 4,
+   "panel": "p14",
+   "vo": "सरकार के चौदह अगस्त के दस्तावेज़ के मुताबिक़: बारह यूनिट मंज़ूर, कुल निवेश एक दशमलव छह चार लाख करोड़ रुपये से ज़्यादा। एक सिलिकॉन फ़ैब, एक सिलिकॉन कार्बाइड फ़ैब, एक गैलियम नाइट्राइड माइक्रो-एलईडी डिस्प्ले फ़ैब, और नौ पैकेजिंग यूनिट।",
+   "cap": "Sarkar ke 14 August ke dastavez ke mutabik: 12 unit manzoor, kul nivesh 1.64 lakh crore rupaye se zyada. Ek silicon fab, ek silicon carbide fab, ek gallium nitride micro-LED display fab, aur nau packaging unit.",
+   "vis": "Twelve blocks colour-grouped: 1 + 1 + 1 + 9, with the totals and the date 'as of July 2026 (PIB, 14 Aug 2026)'.",
+   "data": "none",
+   "motion": "Blocks drop into the grid group by group.",
+   "nums": [
+    [
+     "12 units, over Rs 1.64 lakh crore",
+     "S1"
+    ],
+    [
+     "1 silicon fab, 1 silicon carbide fab, 1 integrated GaN Micro LED display fab, 9 packaging units",
+     "S1"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "4.3",
+   "ch": 4,
+   "panel": null,
+   "vo": "इनमें से तीन ने कमर्शियल प्रोडक्शन शुरू कर दिया है: माइक्रॉन, कायनेस और सीजी सेमी। तीनों गुजरात में हैं। एक और कंपनी के इस साल शुरू करने की उम्मीद है, पर दस्तावेज़ उसका नाम नहीं बताता।",
+   "cap": "Inmein se teen ne commercial production shuru kar diya hai: Micron, Kaynes aur CG Semi. Teenon Gujarat mein hain. Ek aur company ke is saal shuru karne ki ummeed hai, par dastavez uska naam nahin batata.",
+   "vis": "Three blocks turn green with the CHALU stamp; a fourth block pulses with a question mark ('one more expected in 2026, name not given').",
+   "data": "none",
+   "motion": "Stamp thud x3, then the question block pulses.",
+   "nums": [
+    [
+     "Micron, Kaynes and CG Semi have started commercial production; one more expected to begin operations in 2026",
+     "S1"
+    ],
+    [
+     "all three in Gujarat",
+     "S2"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "4.4",
+   "ch": 4,
+   "panel": null,
+   "vo": "तीनों का काम अलग है। कायनेस: तीन हज़ार तीन सौ सात करोड़ रुपये, योजना रोज़ छह दशमलव तीन तीन मिलियन से ज़्यादा चिप। सीजी सेमी: सात हज़ार पाँच सौ चौरासी करोड़, रेनेसास और थाईलैंड की स्टार्स माइक्रोइलेक्ट्रॉनिक के साथ साझेदारी में। ध्यान रहे, ये क्षमता योजना की है, असली उत्पादन की नहीं।",
+   "cap": "Teenon ka kaam alag hai. Kaynes: 3,307 crore rupaye, yojana roz 6.33 million se zyada chip. CG Semi: 7,584 crore, Renesas aur Thailand ki STARS Microelectronic ke saath saajhedari mein. Dhyan rahe, ye kshamta yojana ki hai, asli utpadan ki nahin.",
+   "vis": "Two project cards with a PLANNED CAPACITY ribbon across the capacity line. Micron's card (from chapter 3) sits beside them with 'about 14 million units per week, planned'.",
+   "data": "S2 (investment, planned capacity, partners)",
+   "motion": "Kaynes card 0 to 8 s, CG card 8 to 16 s, PLANNED CAPACITY ribbon stamps over both at 16 s; Micron's card slides beside them.",
+   "nums": [
+    [
+     "Kaynes Rs 3,307 crore, capacity 'more than 6.33 million chips per day' (planned)",
+     "S2"
+    ],
+    [
+     "CG Rs 7,584 crore, JV with Renesas Electronics America (USA) and STARS Microelectronic (Thailand)",
+     "S2"
+    ],
+    [
+     "Micron capacity around 14 million units per week (planned)",
+     "S2"
+    ]
+   ],
+   "tool": "SVG cards + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "4.5",
+   "ch": 4,
+   "panel": "p15",
+   "vo": "अब पैसे का हिसाब, मेरी अपनी गणना। मंज़ूर निवेश का क़रीब बीस प्रतिशत इन तीन चालू प्रोजेक्ट का है। और क़रीब छप्पन प्रतिशत अकेले धोलेरा फ़ैब का।",
+   "cap": "Ab paise ka hisaab, meri apni ganana. Manzoor nivesh ka qareeb 20% in teen chalu project ka hai. Aur qareeb 56% akele Dholera fab ka.",
+   "vis": "One stacked bar of approved investment: green slice (the three producing, about 20%), amber slice (Dholera fab, about 56%), grey remainder. Footnote: approved investment, not money spent.",
+   "data": "Per-project Rs crore figures from S2; total from S1",
+   "motion": "Slices grow left to right in status order.",
+   "nums": [
+    [
+     "three producing units = Rs 33,407 crore of about Rs 1.64 lakh crore",
+     "CALC"
+    ],
+    [
+     "Dholera fab = Rs 91,526 crore",
+     "S2"
+    ]
+   ],
+   "tool": "D3 stacked bar + GSAP",
+   "hold": 0,
+   "beat": "pattern interrupt: the lopsided bar"
+  },
+  {
+   "id": "4.6",
+   "ch": 4,
+   "panel": null,
+   "vo": "एक और बात। दिसंबर दो हज़ार पच्चीस में राज्यसभा में पूछा गया कि अब तक कितना पैसा जारी हुआ और इस्तेमाल हुआ। जवाब में बँटी हुई रक़म का कोई आँकड़ा नहीं है। इसलिए मंज़ूर निवेश को ख़र्च हुआ पैसा मत समझिए।",
+   "cap": "Ek aur baat. December 2025 mein Rajya Sabha mein poochha gaya ki ab tak kitna paisa jaari hua aur use hua. Jawab mein banti hui raqam ka koi aankda nahin hai. Isliye manzoor nivesh ko kharch hua paisa mat samajhiye.",
+   "vis": "Document card: the question text (a) highlighted, the reply beneath it with no figure, a blank 'disbursed: not stated' field.",
+   "data": "Rajya Sabha Unstarred Question 1496, 12 Dec 2025 (read in full)",
+   "motion": "Highlight sweeps the question; the blank field pulses.",
+   "nums": [
+    [
+     "question asked about funds disbursed and utilised; the written reply gives no figure",
+     "S20"
+    ]
+   ],
+   "tool": "SVG document card",
+   "hold": 1.0,
+   "beat": "re-hook 2 (about 60 percent in) and honesty beat 1: approved is not spent"
+  },
+  {
+   "id": "4.7",
+   "ch": 4,
+   "panel": null,
+   "vo": "अब बाक़ी आठ। असम में टाटा की पैकेजिंग यूनिट: सत्ताईस हज़ार एक सौ बीस करोड़ रुपये, योजना रोज़ अड़तालीस मिलियन यूनिट। उत्तर प्रदेश में वामा सुंदरी: तीन हज़ार सात सौ छह करोड़, योजना हर महीने छत्तीस मिलियन चिप।",
+   "cap": "Ab baaqi aath. Assam mein Tata ki packaging unit: 27,120 crore rupaye, yojana roz 48 million unit. Uttar Pradesh mein Vama Sundari: 3,706 crore, yojana har mahine 36 million chip.",
+   "vis": "Two flash cards (state name as a text tile, no map): ASSAM, UTTAR PRADESH, each with company, Rs crore, planned capacity and a hatched PATA NAHIN stamp.",
+   "data": "S2",
+   "motion": "Cards deal in from the bottom; the grey stamp fades on rather than thuds.",
+   "nums": [
+    [
+     "Tata Electronics, Assam: Rs 27,120 crore, 48 million units per day (planned)",
+     "S2"
+    ],
+    [
+     "Vama Sundari Investments (Delhi), Uttar Pradesh: Rs 3,706 crore, 36 million chips per month (planned)",
+     "S2"
+    ]
+   ],
+   "tool": "SVG cards + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "4.8",
+   "ch": 4,
+   "panel": null,
+   "vo": "ओडिशा में दो। थ्री-डी ग्लास सॉल्यूशंस: उन्नीस सौ तैंतालीस करोड़, ग्लास पैनल सब्सट्रेट बनाने की योजना। और सिकसेम: दो हज़ार छियासठ करोड़, योजना पाँच हज़ार वेफ़र हर महीने, साथ में आठ मिलियन पैकेज्ड यूनिट।",
+   "cap": "Odisha mein do. 3D Glass Solutions: 1,943 crore, glass panel substrate banane ki yojana. Aur SiCSem: 2,066 crore, yojana 5,000 wafer har mahine, saath mein 8 million packaged unit.",
+   "vis": "Two cards: ODISHA / 3D GLASS SOLUTIONS and ODISHA / SICSEM, with planned capacity and the grey stamp.",
+   "data": "S2",
+   "motion": "Same card dealing rhythm as 4.7.",
+   "nums": [
+    [
+     "3D Glass Solutions Inc., Odisha: Rs 1,943 crore; planned 5,800 glass panels per month",
+     "S2"
+    ],
+    [
+     "SiCSem Private Limited, Odisha: Rs 2,066 crore; 5,000 wafers per month plus 8 million packaged units per month (planned)",
+     "S2"
+    ]
+   ],
+   "tool": "SVG cards + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "4.9",
+   "ch": 4,
+   "panel": null,
+   "vo": "पंजाब में सीडीआईएल, एक सौ सत्रह करोड़, मौजूदा यूनिट का विस्तार। आंध्र प्रदेश में एएसआईपी, चार सौ अस्सी करोड़। और रिपोर्टों के मुताबिक़ मई में गुजरात की दो यूनिट और मंज़ूर हुईं: धोलेरा में गैलियम नाइट्राइड डिस्प्ले फ़ैब, और सूरत में पैकेजिंग यूनिट, मिलाकर क़रीब तीन हज़ार नौ सौ छत्तीस करोड़।",
+   "cap": "Punjab mein CDIL, 117 crore, maujooda unit ka vistar. Andhra Pradesh mein ASIP, 480 crore. Aur reporton ke mutabik May mein Gujarat ki do unit aur manzoor hui: Dholera mein gallium nitride display fab, aur Surat mein packaging unit, milakar qareeb 3,936 crore.",
+   "vis": "Four small cards in a row: PUNJAB / CDIL, ANDHRA PRADESH / ASIP, DHOLERA / CRYSTAL MATRIX, SURAT / SUCHI SEMICON. The last two carry a 'per press reports' tag.",
+   "data": "S2 (first two); S15 (last two, press reports; official page not opened)",
+   "motion": "Punjab and Andhra cards 0 to 8 s; a beat of silence; the two Gujarat cards deal in with the 'per press reports' tag.",
+   "nums": [
+    [
+     "CDIL (Punjab): Rs 117 crore, expansion of an existing facility",
+     "S2"
+    ],
+    [
+     "ASIP (Andhra Pradesh): Rs 480 crore",
+     "S2"
+    ],
+    [
+     "Crystal Matrix (GaN display fab, Dholera) and Suchi Semicon (OSAT, Surat): about Rs 3,936 crore together, approved 5 May 2026",
+     "S15"
+    ]
+   ],
+   "tool": "SVG cards + GSAP",
+   "hold": 0,
+   "beat": "VERIFY the two May units on an official page before publish"
+  },
+  {
+   "id": "4.10",
+   "ch": 4,
+   "panel": "p16",
+   "vo": "अब बारहों पर मुहर। तीन चालू। धोलेरा बन रहा है। बाक़ी आठ के लिए मुझे किसी आधिकारिक पन्ने पर आज की स्थिति नहीं मिली। इसलिए उन पर लिखा है: पता नहीं।",
+   "cap": "Ab barahon par muhar. Teen chalu. Dholera ban raha hai. Baaqi aath ke liye mujhe kisi adhikarik panne par aaj ki sthiti nahin mili. Isliye un par likha hai: pata nahin.",
+   "vis": "Status board: twelve rows (company, state, Rs crore, stamp, source). Stamps land row by row; the eight 'pata nahin' stamps are hatched grey.",
+   "data": "Rs crore and states from S2 (first ten) and S15 (last two); stamps from S1, S3, S11",
+   "motion": "Rows slide in, stamps thud, grey stamps fade rather than thud.",
+   "nums": [
+    [
+     "per-project investments and states",
+     "S2"
+    ],
+    [
+     "Crystal Matrix (Dholera, GaN display) and Suchi Semicon (Surat, OSAT), approved 5 May 2026, about Rs 3,936 crore together",
+     "S15"
+    ]
+   ],
+   "tool": "HTML table in HyperFrames + GSAP",
+   "hold": 2.0,
+   "beat": "honesty beat 2: the unknowns are shown, not hidden"
+  },
+  {
+   "id": "4.11",
+   "ch": 4,
+   "panel": "p17",
+   "vo": "सानंद और धोलेरा दोनों अहमदाबाद ज़िले में हैं, सीधी दूरी लगभग चौरासी किलोमीटर। गुजरात का यह छोटा-सा हिस्सा भारत की चिप कहानी का केंद्र है।",
+   "cap": "Sanand aur Dholera dono Ahmedabad zile mein hain, seedhi doori lagbhag 84 kilometre. Gujarat ka yeh chhota-sa hissa India ki chip kahani ka kendra hai.",
+   "vis": "Gulf of Khambhat map: one green Micron pin at Sanand plus two green pins for Kaynes and CG marked '* per press, verify', one pin at Dholera (amber), straight dashed line with '~84 km (straight line)'. Other states appear only as a plain list on the right: Assam, Uttar Pradesh, Odisha, Punjab, Andhra Pradesh.",
+   "data": "Natural Earth land 1:50m (coast only); pins from Wikipedia coordinates; distance is our arithmetic",
+   "motion": "Zoom from the full-Gujarat framing to the Sanand to Dholera pair; dashed line draws.",
+   "nums": [
+    [
+     "~84 km straight-line, Sanand to Dholera",
+     "CALC"
+    ],
+    [
+     "both in Ahmedabad district",
+     "S14"
+    ],
+    [
+     "Kaynes and CG at Sanand: press reports only",
+     "S16"
+    ]
+   ],
+   "tool": "D3 map (d3-geo) + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "5.1",
+   "ch": 5,
+   "panel": null,
+   "vo": "सबसे बड़ा दाँव धोलेरा की फ़ैब है। सरकारी दस्तावेज़ में: टाटा इलेक्ट्रॉनिक्स, ताइवान की पीएसएमसी के साथ, इक्यानवे हज़ार पाँच सौ छब्बीस करोड़ रुपये, और हर महीने पचास हज़ार वेफ़र की योजना।",
+   "cap": "Sabse bada daanv Dholera ki fab hai. Sarkari dastavez mein: Tata Electronics, Taiwan ki PSMC ke saath, 91,526 crore rupaye, aur har mahine 50,000 wafer ki yojana.",
+   "vis": "Project card: TATA ELECTRONICS + PSMC, DHOLERA, Rs 91,526 crore, 50,000 wafer starts per month (planned).",
+   "data": "none",
+   "motion": "Card builds line by line.",
+   "nums": [
+    [
+     "Rs 91,526 crore; 50,000 wafer starts per month; technology partner PSMC, Taiwan",
+     "S2"
+    ]
+   ],
+   "tool": "SVG card",
+   "hold": 0
+  },
+  {
+   "id": "5.2",
+   "ch": 5,
+   "panel": "p18",
+   "vo": "तेरह मार्च दो हज़ार चौबीस को इलेक्ट्रॉनिक्स और आईटी मंत्री ने कहा था: धोलेरा से पहली चिप दिसंबर दो हज़ार छब्बीस में निकलेगी।",
+   "cap": "13 March 2024 ko Electronics aur IT mantri ne kaha tha: Dholera se pehli chip December 2026 mein niklegi.",
+   "vis": "Timeline strip: MAR 2024 quote card ('The first chip from Dholera plant will be out in December 2026', PTI); SEP 2026 Tata-Kelington card; DEC 2026 marker drawn dashed with a question mark.",
+   "data": "none",
+   "motion": "Timeline draws left to right; the DEC 2026 marker stays dashed.",
+   "nums": [
+    [
+     "quote dated 13 Mar 2024",
+     "S12"
+    ]
+   ],
+   "tool": "SVG timeline + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "5.3",
+   "ch": 5,
+   "panel": null,
+   "vo": "[दो में से एक लाइन, सत्यापन के बाद] क) छब्बीस अक्टूबर दो हज़ार छब्बीस तक मुझे ऐसा कोई आधिकारिक पन्ना नहीं मिला जो पहली चिप की नई तारीख़ बताए। ख) नई आधिकारिक तारीख़ यह है: [तारीख़ और स्रोत]।",
+   "cap": "[Do mein se ek line, verification ke baad] A) 26 October 2026 tak mujhe aisa koi adhikarik panna nahin mila jo pehli chip ki nayi taareekh bataye. B) Nayi adhikarik taareekh yeh hai: [date aur source].",
+   "vis": "The dashed DEC 2026 marker either stays dashed with 'no official new date found' or is replaced by the official date with its source line.",
+   "data": "none",
+   "motion": "Marker either holds or snaps to the new date.",
+   "nums": [
+    [
+     "press reports of a later date are contested and are NOT shown on screen",
+     "S12"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 1.5,
+   "beat": "VERIFY BEFORE PUBLISH: wording A or B (timing uses branch A)",
+   "time_vo": "छब्बीस अक्टूबर दो हज़ार छब्बीस तक मुझे ऐसा कोई आधिकारिक पन्ना नहीं मिला जो पहली चिप की नई तारीख़ बताए।"
+  },
+  {
+   "id": "5.4",
+   "ch": 5,
+   "panel": null,
+   "vo": "सितंबर में टाटा ने बताया कि मलेशिया की कंपनी केलिंगटन ज़रूरी इंफ़्रास्ट्रक्चर और सिस्टम लगाने में मदद करेगी, ताकि फ़ैब वेफ़र उत्पादन के लिए तैयार हो सके।",
+   "cap": "September mein Tata ne bataya ki Malaysia ki company Kelington zaroori infrastructure aur system lagane mein madad karegi, taaki fab wafer utpadan ke liye taiyar ho sake.",
+   "vis": "Quote card with the company's wording ('accelerate the facility's operational readiness for silicon wafer production') and the date.",
+   "data": "none",
+   "motion": "Quote types on, key phrase underlined.",
+   "nums": [
+    [
+     "Kelington to support critical infrastructure and systems; 'operational readiness for silicon wafer production'; planned investment US$11 billion; 12-inch (300 mm) fab",
+     "S11"
+    ]
+   ],
+   "tool": "SVG quote card",
+   "hold": 0
+  },
+  {
+   "id": "5.5",
+   "ch": 5,
+   "panel": null,
+   "vo": "उसी महीने टाटा ने सोजित्ज़ कॉर्पोरेशन और एनआरएस कॉर्पोरेशन के साथ धोलेरा फ़ैब के लिए सेमीकंडक्टर मटीरियल की सप्लाई चेन पर साझेदारी की घोषणा की, और सुमितोमो केमिकल के साथ मटीरियल पर एमओयू की भी। यानी फ़ैब सिर्फ़ मशीनों से नहीं, मटीरियल की पूरी श्रृंखला से चलती है।",
+   "cap": "Usi mahine Tata ne Sojitz Corporation aur NRS Corporation ke saath Dholera fab ke liye semiconductor material ki supply chain par saajhedari ki ghoshna ki, aur Sumitomo Chemical ke saath material par MoU ki bhi. Yaani fab sirf machinon se nahin, material ki poori shrinkhla se chalti hai.",
+   "vis": "Three logo-free name chips (text only) linked to a DHOLERA FAB node: SOJITZ + NRS, SUMITOMO CHEMICAL, KELINGTON; each tagged with its release date.",
+   "data": "none (network diagram)",
+   "motion": "Kelington node first (0 to 6 s), then Sojitz+NRS and Sumitomo chips connect one by one.",
+   "nums": [
+    [
+     "partnership with Sojitz Corporation and NRS Corporation on a semiconductor materials supply chain for Dholera Fab; MoU with Sumitomo Chemical (headlines dated 18 Sep 2026)",
+     "S10"
+    ]
+   ],
+   "tool": "SVG network + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "5.6",
+   "ch": 5,
+   "panel": "p19",
+   "vo": "तो मुहर साफ़ है: बन रहा है। पहली चिप कब? फ़ैब में हर तारीख़ एक वादा है, जब तक कोई वेफ़र बाहर न निकले।",
+   "cap": "Toh muhar saaf hai: ban raha hai. Pehli chip kab? Fab mein har taareekh ek vaada hai, jab tak koi wafer bahar na nikle.",
+   "vis": "Big amber stamp BAN RAHA HAI over the Dholera card; a faint empty wafer tray below it.",
+   "data": "none",
+   "motion": "Stamp thud, slow zoom out.",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 1.5
+  },
+  {
+   "id": "6.1",
+   "ch": 6,
+   "panel": null,
+   "vo": "तो आज का हिसाब: तीन चालू, एक बन रहा है, आठ में स्थिति पक्की नहीं।",
+   "cap": "Toh aaj ka hisaab: teen chalu, ek ban raha hai, aath mein sthiti pakki nahin.",
+   "vis": "The 4x3 grid from 0.5, now filled: 3 green, 1 amber, 8 hatched grey.",
+   "data": "none",
+   "motion": "Grid fills in order.",
+   "nums": [
+    [
+     "as of 26 Oct 2026, from the sources shown",
+     "S1"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "6.2",
+   "ch": 6,
+   "panel": null,
+   "vo": "भारत में अभी जो चल रहा है, वह मुख्य रूप से पैकेजिंग और टेस्ट है। वेफ़र बनाने वाली बड़ी फ़ैब अभी बन रही है। दोनों ज़रूरी हैं, पर दोनों अलग हैं।",
+   "cap": "India mein abhi jo chal raha hai, woh mukhya roop se packaging aur test hai. Wafer banane wali badi fab abhi ban rahi hai. Dono zaroori hain, par dono alag hain.",
+   "vis": "The two-factory icons from 1.6 with stamps: PACKAGING = chalu, FAB = ban raha hai.",
+   "data": "none",
+   "motion": "Stamps land on the icons.",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "6.3",
+   "ch": 6,
+   "panel": null,
+   "vo": "जुलाई में कैबिनेट ने सेमीकॉन दो पॉइंट ज़ीरो मंज़ूर किया, एक लाख सत्ताईस हज़ार पाँच सौ करोड़ रुपये के बजट के साथ। असली नतीजे अगले कुछ साल में दिखेंगे।",
+   "cap": "July mein cabinet ne Semicon 2.0 manzoor kiya, 1,27,500 crore rupaye ke budget ke saath. Asli nateeje agle kuch saal mein dikhenge.",
+   "vis": "Number card: SEMICON 2.0, approved July 2026, Rs 1,27,500 crore, next to Semicon 1.0 (Dec 2021, Rs 76,000 crore).",
+   "data": "none",
+   "motion": "Cards slide in.",
+   "nums": [
+    [
+     "Semicon 2.0 approved July 2026, Rs 1,27,500 crore",
+     "S1"
+    ],
+    [
+     "Semicon 1.0 approved Dec 2021, Rs 76,000 crore",
+     "S1"
+    ]
+   ],
+   "tool": "SVG cards",
+   "hold": 0
+  },
+  {
+   "id": "6.4",
+   "ch": 6,
+   "panel": null,
+   "vo": "अगले तीन संकेत देखिए। एक: धोलेरा से पहले वेफ़र की आधिकारिक तारीख़। दो: चौथी कंपनी का नाम, जो इस साल शुरू करने वाली है। तीन: बाक़ी आठ प्रोजेक्ट की आधिकारिक स्थिति।",
+   "cap": "Agle teen sanket dekhiye. Ek: Dholera se pehle wafer ki adhikarik taareekh. Do: chauthi company ka naam, jo is saal shuru karne wali hai. Teen: baaqi aath project ki adhikarik sthiti.",
+   "vis": "Three checkpoint cards on a simple horizontal track (not a calendar); each has an empty checkbox.",
+   "data": "none",
+   "motion": "Checkboxes draw in; the track fills as each card lands.",
+   "nums": [
+    [
+     "one more company expected to begin operations in 2026",
+     "S1"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "6.5",
+   "ch": 6,
+   "panel": "p20",
+   "vo": "अगली बार कोई कहे भारत में चिप बनी, तीन सवाल पूछिए: वेफ़र कहाँ बना? पैकेजिंग कहाँ हुई? और स्रोत कौन-सा है?",
+   "cap": "Agli baar koi kahe India mein chip bani, teen sawaal poochhiye: wafer kahan bana? Packaging kahan hui? Aur source kaun-sa hai?",
+   "vis": "Three-question card, the one frame worth a screenshot; the four stamps along the bottom.",
+   "data": "none",
+   "motion": "Questions appear one per beat.",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 1.0,
+   "beat": "Shorts cut point 5 candidate"
+  },
+  {
+   "id": "6.6",
+   "ch": 6,
+   "panel": "p21",
+   "vo": "इस सीरीज़ में हम ऐसे ही हर बड़े प्रोजेक्ट पर मुहर लगाएँगे। अगली बार: एक नदी, एक बाँध, एक नहर। बनी, या सिर्फ़ मंज़ूर? यह वीडियो निवेश की सलाह नहीं है। आवाज़ कंप्यूटर-जनित है। सारे स्रोत डिस्क्रिप्शन में हैं।",
+   "cap": "Is series mein hum aise hi har bade project par muhar lagayenge. Agli baar: ek nadi, ek baandh, ek nahar. Bani, ya sirf manzoor? Yeh video nivesh ki salah nahin hai. Awaaz computer-janit hai. Saare source description mein hain.",
+   "vis": "End card: next-video teaser tile, the four-stamp series mark, a source ledger QR-less list ('sources in the description'), small disclaimer lines.",
+   "data": "none",
+   "motion": "Teaser tile slides in at 10 s from the end; end-screen slots reserved.",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 6.0
+  }
+ ],
+ "shorts": [
+  {
+   "n": 1,
+   "name": "Phone India mein bana, chip?",
+   "shots": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5"
+   ],
+   "hook": "Aapka phone India mein bana hai (99.2%). Par uske andar ki chip?",
+   "note": "Native cold open; ends on the 12-stamp grid, then a pointer to the full video."
+  },
+  {
+   "n": 2,
+   "name": "Duniya mein EUV machine sirf ek company banati hai",
+   "shots": [
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5"
+   ],
+   "hook": "Duniya ki sabse bareek chip ek hi company ki machine se chhapti hai.",
+   "note": "The Taiwan 60 percent and 90 percent bars are the payoff."
+  },
+  {
+   "n": 3,
+   "name": "Micron ka 'made in India' memory: wafer kahan se?",
+   "shots": [
+    "3.3",
+    "3.4",
+    "3.6"
+   ],
+   "hook": "'Made in India' memory chip. Par wafer? Company khud kya likhti hai.",
+   "note": "Keep the Micron quote card on screen for a full 2 s; neutral tone."
+  },
+  {
+   "n": 4,
+   "name": "12 chip projects, 3 chalu",
+   "shots": [
+    "3.7",
+    "4.2",
+    "4.3",
+    "4.10"
+   ],
+   "hook": "12 chip projects mein se kitne aaj chalu hain? Guess karo.",
+   "note": "Quiz hook from 3.7, then the status board with the eight 'pata nahin' stamps kept in."
+  },
+  {
+   "n": 5,
+   "name": "Dholera fab: December 2026 ka vaada",
+   "shots": [
+    "5.2",
+    "5.3",
+    "5.6"
+   ],
+   "hook": "Mar 2024: 'Dholera se pehli chip December 2026 mein'. Aaj kya status hai?",
+   "note": "Publish only after beat 5.3 is verified; wording A or B decides the ending."
+  }
+ ]
 }

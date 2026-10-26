@@ -1,0 +1,7 @@
+{
+  "name": "ivai-cast-build",
+  "private": true,
+  "description": "Rebuilds the Ishu + IV-AI cast, channel-2 brand kit and style-frame art. Run: node build.mjs",
+  "type": "module",
+  "dependencies": { "harfbuzzjs": "1.6.2", "playwright": "1.63.0" }
+}
