@@ -19,10 +19,10 @@
       .chr { position: absolute; }
       .chr .body { position: absolute; inset: 0; }
       #ivaiW { transform: scaleX(-1); }
-      .pose { position: absolute; inset: 0; visibility: hidden; }
+      .pose { position: absolute; inset: 0; display: none; }
       .pose img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; visibility: hidden; }
       .pose img.on { visibility: visible; }
-      .under { position: absolute; inset: 0; mix-blend-mode: screen; background: linear-gradient(to top, rgba(25, 211, 197, 0.55) 0%, rgba(25, 211, 197, 0.22) 38%, rgba(25, 211, 197, 0) 62%); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+      .under { position: absolute; inset: 0; mix-blend-mode: screen; background: linear-gradient(to top, rgba(25, 211, 197, 0.26) 0%, rgba(25, 211, 197, 0.10) 36%, rgba(25, 211, 197, 0) 58%); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
       #tableBack { left: 310px; top: 365px; width: 1300px; height: 780px; display: block; }
       #planeBox { left: 560px; top: 290px; width: 800px; height: 800px; transform-origin: 400px 400px; transform: scale(1.3, 0.338); }
       #planeBox svg { width: 800px; height: 800px; display: block; overflow: visible; }
@@ -37,16 +37,17 @@
       #tagRiver { background: var(--beam); color: var(--ink); }
       #tagRail { background: var(--kesar); color: var(--ink); }
       #cap { position: absolute; left: 0; right: 0; top: 62px; text-align: center; opacity: 0; }
-      #cap .who { display: inline-block; padding: 4px 22px 6px; border-radius: 999px; font-weight: 700; font-size: 30px; color: var(--ink); margin-bottom: 8px; }
-      #cap .line { display: block; font-weight: 700; font-size: 84px; line-height: 1.12; color: var(--paper); -webkit-text-stroke: 16px var(--abyss); paint-order: stroke fill; }
+      #cap .who { display: inline-block; padding: 4px 22px 6px; border-radius: 999px; font-weight: 700; font-size: 30px; color: var(--ink); margin-bottom: 20px; }
+      #cap .line { display: block; font-weight: 700; font-size: 84px; line-height: 1.25; color: var(--paper); -webkit-text-stroke: 16px var(--abyss); paint-order: stroke fill; }
       #legend { position: absolute; left: 0; right: 0; bottom: 70px; display: flex; justify-content: center; gap: 36px; opacity: 0; font-weight: 600; font-size: 30px; color: var(--paper); }
       #legend span { background: rgba(14, 17, 23, 0.78); padding: 8px 20px 10px; border-radius: 14px; display: flex; align-items: center; gap: 14px; }
       #legend em { display: inline-block; width: 64px; height: 0; border-top: 8px solid var(--paper); }
       #legend em.dash { border-top: 8px dashed var(--kesar); }
       #endcard { position: absolute; left: 0; right: 0; top: 54px; text-align: center; opacity: 0; }
-      #endcard img { width: 700px; display: block; margin: 0 auto; }
+      #endcard img { width: 540px; display: block; margin: 0 auto; }
       #endcard .tagline { margin-top: 6px; font-weight: 700; font-size: 44px; color: var(--paper); -webkit-text-stroke: 12px var(--abyss); paint-order: stroke fill; }
       #credit { position: absolute; left: 60px; right: 60px; bottom: 22px; text-align: center; font-weight: 400; font-size: 22px; color: var(--mist); opacity: 0; }
+      #credit span { background: rgba(14, 17, 23, 0.72); padding: 4px 16px 6px; border-radius: 10px; }
       #grain { position: absolute; inset: -64px; background-image: url("assets/art/grain.png"); background-size: 512px 512px; opacity: 0.07; mix-blend-mode: overlay; pointer-events: none; }
       #vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 50% 52%, rgba(0, 0, 0, 0) 55%, rgba(4, 6, 10, 0.6) 100%); }
       #black { position: absolute; inset: 0; background: #000; opacity: 1; pointer-events: none; }
@@ -78,7 +79,7 @@
       <div id="cap"><span class="who" id="capWho"></span><span class="line" id="capLine"></span></div>
       <div id="legend"><span><em></em>बना हुआ</span><span><em class="dash"></em>प्रस्तावित</span></div>
       <div id="endcard"><img src="assets/art/wordmark.svg" alt="IV-AI आईवी-एआई" /><div class="tagline">नक्शा खोलो, सच देखो।</div></div>
-      <div id="credit">नमूना नक्शा: कोई असली जगह नहीं, कोई सीमा नहीं। ईशु और आईवी-एआई काल्पनिक किरदार हैं। आवाज़ें: Kokoro (मुफ़्त, अनुमानित)।</div>
+      <div id="credit"><span>Sample map, not a real place and no border drawn · Ishu and IV-AI are fictional · Voices: Kokoro (free AI voices)</span></div>
       <div id="grain"></div>
       <div id="vignette"></div>
       <div id="black"></div>
@@ -126,7 +127,7 @@
       const ishu = buildChar($("#ishuB"), "ishu", ["talk", "think", "surprised"]);
       const ivai = buildChar($("#ivaiB"), "ivai", ["talk", "point"]);
       function setChar(c, pose, letter, blink) {
-        if (c.pose !== pose) { for (const [k, v] of Object.entries(c.groups)) v.g.style.visibility = k === pose ? "visible" : "hidden"; c.pose = pose; }
+        if (c.pose !== pose) { for (const [k, v] of Object.entries(c.groups)) v.g.style.display = k === pose ? "block" : "none"; c.pose = pose; }
         const gp = c.groups[pose];
         if (gp.cur !== letter) { if (gp.cur) gp.mouths[gp.cur].classList.remove("on"); gp.mouths[letter].classList.add("on"); gp.cur = letter; }
         if (gp.blinkOn !== blink) { gp.blink.classList.toggle("on", blink); gp.blinkOn = blink; }
@@ -185,11 +186,11 @@
         const sp = $("#sparkBig"); sp.setAttribute("cx", px); sp.setAttribute("cy", py); sp.setAttribute("opacity", k.toFixed(3)); sp.setAttribute("r", (40 + 8 * Math.sin(t * 17)).toFixed(1));
         trailDots.forEach((c, i) => { const tt = t - (i + 1) * 0.045, q = tip(Math.max(tt, 0)).xy; c.setAttribute("cx", (q[0] + Math.sin(tt * 40 + i) * 3).toFixed(1)); c.setAttribute("cy", (q[1] + Math.cos(tt * 33 + i) * 3).toFixed(1)); c.setAttribute("r", (5 - i * 0.45).toFixed(2)); c.setAttribute("opacity", (k * (0.8 - i * 0.08)).toFixed(3)); });
         // labels follow what has been drawn
-        const rv = river.getPointAtLength(riverLen * 0.5), [rx, ry] = toScreen(rv.x, rv.y);
-        const rl = railReveal.getPointAtLength(railLen), [lx, ly] = toScreen(rl.x, rl.y);
+        const rv = river.getPointAtLength(riverLen * 0.82), [rx, ry] = toScreen(rv.x, rv.y);
+        const rl = railReveal.getPointAtLength(railLen * 0.72), [lx, ly] = toScreen(rl.x, rl.y);
         const tr = $("#tagRiver"), tl2 = $("#tagRail");
         tr.style.left = rx + "px"; tr.style.top = ry - 30 + "px"; tr.style.opacity = sm(RIVER[1] - 0.6, RIVER[1] + 0.2, t).toFixed(3);
-        tl2.style.left = lx - 40 + "px"; tl2.style.top = ly - 34 + "px"; tl2.style.opacity = sm(RAIL[1] - 0.4, RAIL[1] + 0.3, t).toFixed(3);
+        tl2.style.left = lx + "px"; tl2.style.top = ly - 30 + "px"; tl2.style.opacity = sm(RAIL[1] - 0.4, RAIL[1] + 0.3, t).toFixed(3);
         // captions: one line each, name chip colour = speaker
         const cap = $("#cap");
         const inIshu = t >= 1.15 && t < 3.3, inIvai = t >= 3.65 && t < 6.0;

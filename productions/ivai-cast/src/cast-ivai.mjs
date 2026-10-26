@@ -19,7 +19,7 @@ const POSE = {
   talk: { tilt: 3, dy: 0, k: 1, gaze: [4, 0], brows: 'friendly', eyes: 'normal', mouth: 'C', ring: -10,
     armL: { S: [316, 566], C: [190, 590], H: [196, 470], hand: 'open' }, armR: { S: [708, 566], C: [850, 590], H: [826, 456], hand: 'open' } },
   think: { tilt: -8, dy: 2, k: 1, gaze: [-9, -10], brows: 'think', eyes: 'normal', mouth: 'A', ring: -16,
-    armL: { S: [316, 566], C: [220, 640], H: [250, 700], hand: 'rest' }, armR: { S: [708, 566], C: [850, 580], H: [650, 522], hand: 'tap' } },
+    armL: { S: [316, 566], C: [220, 640], H: [250, 700], hand: 'rest' }, armR: { S: [708, 566], C: [800, 650], H: [650, 536], hand: 'tap' } },
   surprised: { tilt: 0, dy: -26, k: 1.05, gaze: [0, -3], brows: 'raised', eyes: 'wide', mouth: 'E', ring: 16,
     armL: { S: [316, 566], C: [170, 520], H: [150, 400], hand: 'open' }, armR: { S: [708, 566], C: [854, 520], H: [874, 400], hand: 'open' }, sparks: true },
   point: { tilt: 6, dy: 0, k: 1, gaze: [11, 0], brows: 'up', eyes: 'normal', mouth: 'B', ring: -6,
@@ -30,7 +30,7 @@ const POSE = {
 // Local coords: (0,0) is the mouth anchor. Ink on lit glass.
 export function mouth(L) { return `<g transform="scale(1.22)">${mouthShape(L)}</g>`; }
 function mouthShape(L) {
-  const v = (hw, top, bot, extra = '') => `<path d="M${-hw},${top} Q${-hw * 0.25},${top} 0,${bot} Q${hw * 0.25},${top} ${hw},${top} Q${hw * 0.55},${top + 6} 0,${bot + 8} Q${-hw * 0.55},${top + 6} ${-hw},${top} Z" fill="${INK}" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>${extra}`;
+  const v = (hw, top, bot, extra = '') => `<path d="M${-hw},${top} C${-hw * 0.72},${top + (bot - top) * 0.88} ${-hw * 0.2},${bot} 0,${bot} C${hw * 0.2},${bot} ${hw * 0.72},${top + (bot - top) * 0.88} ${hw},${top} Q0,${top - 12} ${-hw},${top} Z" fill="${INK}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>${extra}`;
   const tongue = (cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#FF9A7A"/>`;
   const lip = (hw, y) => `<path d="M${-hw},${y} L${hw},${y}" stroke="${A.core}" stroke-width="8" stroke-linecap="round" opacity="0.95"/>`;
   switch (L) {
@@ -63,7 +63,7 @@ function brows(kind) {
 }
 export function blink(p) {
   // a patch of the orb's own colour field over each eye, then a closed-lid arc
-  return [-68, 68].map((x) => `<g transform="translate(${x},-26)"><ellipse cx="0" cy="0" rx="${p.eyes === 'wide' ? 40 : 34}" ry="${p.eyes === 'wide' ? 54 : 46}" fill="url(#ivaiOrb)"/><path d="M-22,0 Q0,13 22,0" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/></g>`).join('');
+  return [-68, 68].map((x) => `<g transform="translate(${x},-26)"><ellipse cx="0" cy="0" rx="${p.eyes === 'wide' ? 40 : 34}" ry="${p.eyes === 'wide' ? 54 : 46}" fill="url(#ivaiOrb)" filter="url(#${blurFilter(3)})"/><path d="M-22,0 Q0,13 22,0" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/></g>`).join('');
 }
 // ---------------------------------------------------------------- body
 function headTransform(pose) { const p = POSE[pose]; return `translate(${ORB[0]},${ORB[1] + p.dy}) rotate(${p.tilt}) scale(${p.k})`; }

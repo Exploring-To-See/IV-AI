@@ -288,7 +288,7 @@ for (const who of WHO) {
     `<h2>PROFILE PICTURE (1080, 110 px circle, 48 px) + WATERMARK 150</h2><div class="row">${fig('brand/profile-picture.png', 360, '1080')}${fig('brand/profile-picture.png', 110, '110 px circle', 'border-radius:50%')}${fig('brand/profile-picture.png', 48, '48 px', 'border-radius:50%')}${fig('brand/youtube-watermark.png', 150, 'watermark 150', 'background:#2a3140')}</div>` +
     `<h2>YOUTUBE BANNER (and safe-area guide)</h2><div class="row">${fig('brand/youtube-banner.png', 400, 'banner')}${fig('brand/youtube-banner-safe-area-guide.png', 400, 'safe area: red = 1546 x 423')}</div>` +
     `<h2>THUMBNAIL TEMPLATE (Hinglish, Hindi, at 168 x 94)</h2><div class="row">${fig('brand/templates/thumbnail-example-map.png', 340, 'Hinglish')}${fig('brand/templates/thumbnail-example-hindi.png', 340, 'Hindi')}${fig('brand/templates/thumbnail-example-at-168px.png', 94, '168 x 94')}</div>` +
-    `<h2>STYLE FRAME (15 s): stills</h2><div class="row" id="sf">${fs.existsSync(out('style-frame', 'stills', 'frame-03.0s.png')) ? ['03.0', '07.5', '12.0'].map((t) => fig(`style-frame/stills/frame-${t}s.png`, 300, `${t} s`)).join('') : '<p>(render the style frame, then rebuild)</p>'}</div>`;
+    `<h2>STYLE FRAME (15 s): stills</h2><div class="row" id="sf">${fs.existsSync(out('style-frame', 'stills', 'frame-02.0s.png')) ? ['02.0', '07.0', '13.6'].map((t) => fig(`style-frame/stills/frame-${t}s.png`, 300, `${t} s`)).join('') : '<p>(render the style frame, then rebuild)</p>'}</div>`;
   await shoot(html, out('contact-sheet.png'), 2400);
 }
 await browser.close();
