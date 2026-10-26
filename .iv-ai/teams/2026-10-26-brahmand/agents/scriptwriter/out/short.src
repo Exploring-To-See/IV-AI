@@ -1,0 +1,47 @@
+# CH 1 | Pilot Short: Einstein ke bina Google Maps bhatak jaata | GPS and relativity
+## S1 | Hook: the drifting pin | hold=0.3
+V [MG] Frame 0 is already moving: a phone map (generic, no Google UI or logo) with a blue location pin sliding off the road, a red trail growing; counter "+10 km / din". Title pill top-centre: "EINSTEIN vs MAPS".
+V [CHAR] B, talk pose, lower third; A enters on the cut.
+B: आइंस्टीन की थ्योरी के बिना, तुम्हारा मैप हर दिन लगभग दस किलोमीटर और ग़लत होता जाता।
+~ Einstein ki theory ke bina tumhara *map* har din lagbhag *10 km* aur galat hota jaata.
+## S2 | The doubt | hold=0.2
+V [CHAR] A sceptical (arms crossed), holding a phone.
+A: मज़ाक? मेरे फ़ोन का आइंस्टीन से क्या लेना-देना?
+~ Mazaak? Mere *phone* ka *Einstein* se kya lena-dena?
+## S3 | Time is distance | hold=0.3
+V [MG] Zoom out from the phone to Earth; GPS orbit rings at "~20,000 km"; one satellite with a tiny atomic-clock icon sends a ring-shaped signal down to the phone.
+V [IMG] Optional: GPS satellite artwork from gps.gov (US Government work; credit "GPS.gov"; verify the page).
+V [CHAR] B point up.
+B: फ़ोन, बीस हज़ार किलोमीटर ऊपर के जीपीएस सैटेलाइट्स की घड़ियों के टाइम से, दूरी निकालता है।
+~ Phone *20,000 km* upar ke *GPS satellites* ki ghadiyon ke time se *doori* nikaalta hai.
+## S4 | Two effects | hold=0.4
+V [MG] Balance scale: left pan "speed → −7 µs/din", right pan "kam gravity → +45 µs/din". Pans drop in sync with the words.
+V [CHAR] A think.
+A: तो?
+~ *Toh?*
+B: तेज़ स्पीड से, उनकी घड़ी रोज़ लगभग सात माइक्रोसेकंड धीमी। और कम ग्रैविटी से, लगभग पैंतालीस तेज़।
+~ Tez speed se ghadi roz lagbhag *7 µs dheemi*. Kam gravity se lagbhag *45 µs tez*.
+## S5 | The number | hold=0.6
+V [MG] "+38 µs / din" stamps in the warm accent (hold).
+V [CHAR] A counting on fingers, then shrugs.
+A: पैंतालीस माइनस सात, अड़तीस माइक्रोसेकंड। बस इतना?
+~ 45 minus 7: *38 microsecond*. Bas itna?
+## S6 | Why it matters | hold=0.5
+V [MG] Ruler: "1 µs ≈ 300 m of light travel", then "≈ 10 km / din" (Ohio State's rounded figure; never show "11.4 km"); the pin drifts again on a 7-day flip "70 km".
+V [CHAR] A surprised.
+B: लाइट एक माइक्रोसेकंड में लगभग तीन सौ मीटर चलती है। यानी रोज़, लगभग दस किलोमीटर की ग़लती।
+~ Light *1 µs* mein lagbhag *300 m* chalti hai. Yaani roz lagbhag *10 km* ki galti.
+## S7 | The fix | hold=0.3
+V [MG] Wrench icon "engineers correct it in advance"; the pin snaps back onto the right lane with a soft click.
+V [CHAR] A relieved; B point.
+A: तो ठीक कौन करता है?
+~ Toh *theek kaun* karta hai?
+B: इंजीनियर, पहले से। घड़ियों में आइंस्टीन का हिसाब जोड़ा जाता है। हर सही मोड़ पर, आइंस्टीन फिर सही।
+~ *Engineer*, pehle se. Ghadiyon mein Einstein ka hisaab joda jaata hai. Har sahi mod pe, *Einstein phir sahi*.
+## S8 | Loop to the episode | hold=1.0
+V [MG] Card: "Time sach mein khinchta hai. Poori kahani: 'Time Travel Sach Mein Possible Hai?'" + channel wordmark. Last 10 frames return to the drifting pin of frame 0 for the loop.
+V [CHAR] A leans in; B smiles.
+A: मतलब टाइम सच में खिंचता है?
+~ Matlab time *sach mein khinchta* hai?
+B: हाँ। और इसी में, भविष्य का रास्ता है। पूरी कहानी, लंबे वीडियो में।
+~ Haan. Aur isi mein *future ka raasta* hai. Poori kahani *lambe video* mein.
