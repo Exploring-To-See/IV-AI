@@ -7,3 +7,6 @@ audit/bundles/
 
 # Chai Pe AI raw footage (Wan2GP outputs, recordings)
 productions/chai-pe-ai/footage/
+
+# Local secrets
+.env
