@@ -10,3 +10,4 @@ productions/chai-pe-ai/footage/
 
 # Local secrets
 .env
+**/.cache/
