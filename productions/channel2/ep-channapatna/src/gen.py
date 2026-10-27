@@ -105,7 +105,7 @@ for sx, rx in zip(d['shots'], rows):
 blocks['beats'] = "\n".join(bt)
 durs = sorted(rows, key=lambda r: -r['dur'])
 blocks['stats'] = (f"- Computed length **{mmss(total)}** ({total:.0f} s), {tw} spoken words, {len(rows)} shots, average shot {total/len(rows):.1f} s, silent holds {sum(r['hold'] for r in rows):g} s in total.\n"
-  f"- Longest shots: " + ", ".join(f"{r['id']} ({r['dur']:.0f} s)" for r in durs[:6]) + ". Each of these has two or more timed sub-beats in its Motion cell, so the picture still changes every 6 to 8 s.\n"
+  f"- Longest shots: " + ", ".join(f"{r['id']} ({r['dur']:.0f} s)" for r in durs[:6]) + ". In the build, split each of these into two or three picture changes (the Motion cell gives the first one) so the picture changes at least every 8 s.\n"
   f"- Cold open (chapter 0) runs 0:00 to {mmss(cold_end)}; first 3 s carry {first3} words (limit 7 for a 3-second hook).")
 
 sp = ["| ID | Source | Opened? |", "|---|---|---|"]

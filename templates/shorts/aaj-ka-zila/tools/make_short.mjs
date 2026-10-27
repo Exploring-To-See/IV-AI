@@ -103,12 +103,16 @@ const data = {
 };
 const sceneAtSrc = `window.ZILA.sceneAt = function (t) { var id = window.ZILA.scenes[0].id; for (var i = 0; i < window.ZILA.scenes.length; i++) if (t >= window.ZILA.scenes[i].start) id = window.ZILA.scenes[i].id; return id; };`;
 writeFileSync(join(PROJ, "data.js"), `window.ZILA = ${JSON.stringify(data)};\n${sceneAtSrc}\n`);
-let html = readFileSync(join(ROOT, "index.template.html"), "utf8").replace("{{DURATION}}", total.toFixed(3));
-if (PREVIEW) { // the 540 x 960 preview is a real half-size render: same page, scaled by half, a quarter of the pixels
-  html = html.replace('data-width="1080" data-height="1920"', 'data-width="540" data-height="960"')
-    .replace('content="width=1080, height=1920"', 'content="width=540, height=960"')
-    .replace("body { margin: 0; background: var(--abyss); }", "body { margin: 0; background: var(--abyss); width: 540px; height: 960px; overflow: hidden; }")
-    .replace("#root { position: relative; width: 1080px;", "#root { position: absolute; left: 0; top: 0; transform: scale(0.5); transform-origin: 0 0; width: 1080px;");
+let html = readFileSync(join(ROOT, "index.template.html"), "utf8").replaceAll("{{DURATION}}", total.toFixed(3));
+if (PREVIEW) { // the 540 x 960 preview is a real half-size render: same page inside a scaled wrapper, a quarter of the pixels
+  const must = (from, to) => { if (!html.includes(from)) throw new Error("preview rewrite: template changed, missing " + from.slice(0, 40)); html = html.replace(from, to); };
+  must('data-width="1080" data-height="1920"', 'data-width="540" data-height="960"');
+  must('content="width=1080, height=1920"', 'content="width=540, height=960"');
+  must("#root { position: relative; width: 1080px; height: 1920px;", "#root { position: relative; width: 540px; height: 960px;");
+  must('data-duration="' + total.toFixed(3) + '">', 'data-duration="' + total.toFixed(3) + '"><div id="pscale" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale(0.5);transform-origin:0 0">');
+  must('<script type="module">', '<script type="module">'); // marker check only
+  const i = html.lastIndexOf('<div id="black"></div>');
+  html = html.slice(0, i) + '<div id="black"></div></div>' + html.slice(i + '<div id="black"></div>'.length);
 }
 writeFileSync(join(PROJ, "index.html"), html);
 console.log(`  project: ${PROJ}${PREVIEW ? " (540 x 960 preview)" : " (1080 x 1920 final)"}`);

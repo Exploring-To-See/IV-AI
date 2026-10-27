@@ -404,7 +404,7 @@
    ],
    "tool": "Macro clip or SVG + GSAP",
    "hold": 3.0,
-   "beat": "Payoff of the cold-open line (about 35% in): the silent lathe hold"
+   "beat": "Payoff of the cold-open line: the silent lathe hold"
   },
   {
    "id": "2.9",
@@ -485,7 +485,7 @@
    ],
    "tool": "SVG + GSAP",
    "hold": 0,
-   "beat": "The honest twist: three sources disagree; we stamp pata nahi (about 45% in)"
+   "beat": "The honest twist: three sources disagree; we stamp pata nahi"
   },
   {
    "id": "2.13",
@@ -634,7 +634,7 @@
    ],
    "tool": "SVG + GSAP",
    "hold": 0,
-   "beat": "Dashed vs solid timeline: the episode's one-chart-one-story (about 60% in)"
+   "beat": "Dashed vs solid timeline: the episode's one-chart-one-story"
   },
   {
    "id": "4.1",
@@ -713,7 +713,7 @@
    "nums": [],
    "tool": "SVG + GSAP",
    "hold": 0,
-   "beat": "Pattern interrupt: the line we refuse to draw (about 72% in)"
+   "beat": "Pattern interrupt: the line we refuse to draw"
   },
   {
    "id": "4.5",
@@ -830,8 +830,8 @@
    "ch": 6,
    "panel": "p26",
    "who": "Ishu",
-   "vo": "अगला नक्शा किसका? कमेंट में अपना ज़िला या कोई जी-आई चीज़ लिखिए: मेरा ज़िला। अगले हफ़्ते के तीन उम्मीदवार अभी ये हैं।",
-   "cap": "Agla naksha kiska? Comment mein apna zila ya koi GI cheez likhiye: Mera zila. Agle hafte ke teen ummeedvaar abhi ye hain.",
+   "vo": "अगला नक्शा किसका? कमेंट में अपना ज़िला या कोई जी-आई चीज़ लिखिए: मेरा ज़िला। अगली बार के तीन उम्मीदवार अभी ये हैं।",
+   "cap": "Agla naksha kiska? Comment mein apna zila ya koi GI cheez likhiye: Mera zila. Agli baar ke teen ummeedvaar abhi ye hain.",
    "vis": "Three request cards (candidates from the plan, not committed): कोल्हापुरी चप्पल, मिथिला मखाना, मैसूर सिल्क; a 'मेरा ज़िला' comment bubble. Sign-off card 'नक्शा खोलो, सच देखो।'",
    "data": "none",
    "motion": "Cards fan out; bubble pops.",

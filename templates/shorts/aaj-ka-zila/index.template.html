@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- Aaj ka Zila: the daily Short (1080 x 1920, 30 fps). Do not edit the project copy: tools/make_short.mjs fills
-     {{DURATION}} and writes data.js (everything on screen comes from zila.json + the voices) next to this file.
+<!-- Aaj ka Zila: the daily Short (1080 x 1920, 30 fps). Do not edit the project copy: tools/make_short.mjs fills the length
+     in and writes data.js (everything on screen comes from zila.json + the voices) next to this file.
      Every frame is a pure function of time: draw(t), one GSAP proxy tween, seeded values only. -->
 <html lang="hi">
   <head>
@@ -359,7 +359,7 @@
         $("#hlNote").style.opacity = String(sm(dEnd, dEnd + 0.5, t));
         // facts
         numEls.forEach((e, i) => { const r = rise(t, cue("number." + i) - 0.05, 0.5, 46); e.style.opacity = r.o.toFixed(3); e.style.transform = `translateY(${r.y.toFixed(1)}px)`; });
-        { const k = sm(cue("number.1") - 0.15, cue("number.1") + 0.3, t); const l = $("#factsLink"); l.style.opacity = String(k * 0.95); const sl = rise(t, scene("facts").start + 0.35, 0.6, 30); $("#seal").style.opacity = (sl.o * (1 - sm(cue("number.0") - 0.1, cue("number.0") + 0.3, t))).toFixed(3); $("#seal").style.transform = `translateY(${sl.y.toFixed(1)}px) scale(${(0.9 + 0.1 * outQuart(clamp((t - scene("facts").start - 0.35) / 0.6, 0, 1))).toFixed(3)})`; const h = rise(t, scene("facts").start + 0.1, 0.5, 20); $("#factsHead").style.opacity = h.o.toFixed(3); $("#factsHead").style.transform = `translateY(${h.y.toFixed(1)}px)`; }
+        { const k = sm(cue("number.1") - 0.15, cue("number.1") + 0.3, t); const l = $("#factsLink"); l.style.opacity = String(k * 0.95); const sl = rise(t, scene("facts").start + 0.35, 0.6, 30); $("#seal").style.opacity = (sl.o * (1 - sm(cue("number.0") - 0.35, cue("number.0") - 0.05, t))).toFixed(3); $("#seal").style.transform = `translateY(${sl.y.toFixed(1)}px) scale(${(0.9 + 0.1 * outQuart(clamp((t - scene("facts").start - 0.35) / 0.6, 0, 1))).toFixed(3)})`; const h = rise(t, scene("facts").start + 0.1, 0.5, 20); $("#factsHead").style.opacity = h.o.toFixed(3); $("#factsHead").style.transform = `translateY(${h.y.toFixed(1)}px)`; }
         // craft: slow push on the photo, chips rise on the words, bands go on with them
         { const cs = scene("craft").start;
           const k = clamp((t - cs) / 6, 0, 1); craftPh.kb.style.transform = `scale(${(1.0 + 0.06 * k).toFixed(4)})`; craftPh.kb.style.transformOrigin = "60% 40%";

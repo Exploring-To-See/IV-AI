@@ -76,23 +76,22 @@ const place = (proj, ll, label, o = {}) => {
 // ---------- panels (viewBox 0 0 480 270) ----------
 const P = {};
 
-// p01 cold open: macro of the lathe
-P.p01 = () => {
+// p01 cold open: macro of the lathe (topScene is reused by the thumbnail)
+const topScene = () => {
   const bands = [['#E8A33D', 54], ['#C8401F', 46], ['#0B6E73', 38], ['#F2792C', 30]];
-  let top = `<ellipse cx="170" cy="204" rx="64" ry="9" fill="#000" opacity=".35"/>`;
-  bands.forEach(([c, w], i) => { top += `<ellipse cx="170" cy="${190 - i * 20}" rx="${w + 14}" ry="${13}" fill="${c}"/><rect x="${170 - w - 14}" y="${190 - i * 20 - 0}" width="${(w + 14) * 2}" height="20" fill="${c}"/><ellipse cx="170" cy="${190 - i * 20 + 20}" rx="${w + 14}" ry="13" fill="${c}"/>`; });
-  top = `<g>${bands.map(([c, w], i) => `<path d="M ${170 - w - 14} ${196 - i * 21} q ${w + 14} 24 ${(w + 14) * 2} 0 v -21 q ${-(w + 14)} 24 ${-(w + 14) * 2} 0 z" fill="${c}" stroke="${C.night}" stroke-width="1.5"/>`).join('')}<ellipse cx="170" cy="${196 - 3 * 21 - 21}" rx="${bands[3][1] + 14}" ry="9" fill="#FFD58A" opacity=".75"/></g>`;
-  const glow = `<radialGradient id="g1"><stop offset="0" stop-color="#FFF3D0"/><stop offset=".4" stop-color="#FFC46B" stop-opacity=".8"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient>`;
-  return `${R(0, 0, 480, 270, { fill: C.night, rx: 0 })}<defs>${glow}</defs>
-   ${L(30, 218, 450, 218, '#3A4352', 3)}${R(20, 218, 440, 22, { fill: '#222833', rx: 2 })}
+  const top = `<g>${bands.map(([c, w], i) => `<path d="M ${170 - w - 14} ${196 - i * 21} q ${w + 14} 24 ${(w + 14) * 2} 0 v -21 q ${-(w + 14)} 24 ${-(w + 14) * 2} 0 z" fill="${c}" stroke="${C.night}" stroke-width="1.5"/>`).join('')}<ellipse cx="170" cy="${196 - 3 * 21 - 21}" rx="${bands[3][1] + 14}" ry="9" fill="#FFD58A" opacity=".75"/></g>`;
+  return `<defs><radialGradient id="g1"><stop offset="0" stop-color="#FFF3D0"/><stop offset=".4" stop-color="#FFC46B" stop-opacity=".8"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient></defs>
    ${top}
    <g transform="rotate(-20 330 120)">${R(250, 112, 190, 16, { fill: '#C8401F', rx: 4 })}${R(250, 112, 40, 16, { fill: '#F2792C', rx: 4 })}</g>
    <circle cx="232" cy="120" r="34" fill="url(#g1)"/><circle cx="232" cy="120" r="5" fill="#FFF3D0"/>
-   ${[0, 1, 2].map((i) => `<path d="M ${150 + i * 18} ${158 - i * 6} q 22 10 44 0" stroke="#FFC46B" stroke-width="3" fill="none" opacity="${0.9 - i * 0.25}"/>`).join('')}
+   ${[0, 1, 2].map((i) => `<path d="M ${150 + i * 18} ${158 - i * 6} q 22 10 44 0" stroke="#FFC46B" stroke-width="3" fill="none" opacity="${0.9 - i * 0.25}"/>`).join('')}`;
+};
+P.p01 = () => `${R(0, 0, 480, 270, { fill: C.night, rx: 0 })}
+   ${R(20, 218, 440, 22, { fill: '#222833', rx: 2 })}${L(30, 218, 450, 218, '#3A4352', 3)}
+   ${topScene()}
    ${T(270, 66, 'रंग पिघलता है', { size: 30, serif: true, fill: C.paper, anchor: 'middle' })}
    ${T(52, 30, '0.1 · पहले 3 सेकंड · 7 शब्द', { size: 11, fill: '#A9B2C0', w: 600 })}
    ${T(240, 262, 'रगड़ से गर्मी, गर्मी से लाख पिघलती है [S1, S3]', { size: 10.5, fill: '#A9B2C0', anchor: 'middle' })}`;
-};
 
 // p02: Karnataka, pin, Bengaluru-Mysuru line
 P.p02 = () => {
@@ -100,8 +99,8 @@ P.p02 = () => {
   const [px, py] = proj(CHAN), [bx, by] = proj(BLR), [mx, my] = proj(MYS);
   return page(`${districts(proj)}
    ${L(bx, by, px, py, C.teal, 2.6)}${L(px, py, mx, my, C.teal, 2.6)}${dot(bx, by, 3.5)}${dot(mx, my, 3.5)}
-   ${T(bx + 6, by - 4, 'बेंगलुरु', { size: 10.5, w: 700 })}${T(mx - 6, my + 14, 'मैसूरु', { size: 10.5, w: 700, anchor: 'end' })}
-   ${pin(px, py, C.kesar, 1.1)}${T(px - 10, py - 30, 'चन्नपटना', { size: 12, w: 700, anchor: 'end' })}
+   ${T(bx + 8, by - 8, 'बेंगलुरु', { size: 10.5, w: 700 })}${T(mx - 6, my + 14, 'मैसूरु', { size: 10.5, w: 700, anchor: 'end' })}
+   ${pin(px, py, C.kesar, 1.1)}${T(px - 12, py - 22, 'चन्नपटना', { size: 12, w: 700, anchor: 'end' })}
    ${R(250, 232, 90, 20, { fill: C.white, stroke: C.ink, rx: 4 })}${T(295, 246, '~60 km (S1)', { size: 11, w: 700, anchor: 'middle' })}
    ${ISHU('talk', 6, 30, 220)}${T(12, 262, 'आकृतियाँ: geoBoundaries 2021, ODbL [S11] · योजनाबद्ध', { size: 9, fill: C.mist })}`);
 };
@@ -168,9 +167,9 @@ P.p07 = () => {
       return n === 'Bangalore Rural' ? { fill: '#E8D9A8' } : n === 'Ramanagara' ? { fill: '#F6CFA8', stroke: C.kesar, sw: 2 } : {};
     };
     s += `${clip('c7' + i, x, 36, 144, 158)}${districts(proj, st, 'c7' + i)}${R(x, 36, 144, 158, { stroke: C.ink, sw: 2, rx: 6 })}
-     <rect x="${x}" y="10" width="78" height="22" rx="4" fill="${C.ink}"/>${T(x + 39, 26, date, { size: 13, w: 700, fill: C.paper, anchor: 'middle' })}
+     <rect x="${x + 30}" y="10" width="78" height="22" rx="4" fill="${C.ink}"/>${T(x + 69, 26, date, { size: 13, w: 700, fill: C.paper, anchor: 'middle' })}
      ${T(x + 72, 214, label, { size: 11, w: 700, anchor: 'middle' })}`;
-    if (mode === 'renamed') { const [cx, cy] = proj([77.3, 12.7]); s += T(cx, cy, 'Bengaluru South', { size: 9.5, w: 700, anchor: 'middle', fill: C.kesarDk }); }
+    if (mode === 'renamed') { const [cx, cy] = proj([77.38, 12.98]); s += T(cx, cy, 'Bengaluru South', { size: 9.5, w: 700, anchor: 'middle', fill: C.kesarDk }); }
     const [px, py] = proj(CHAN); s += pin(px, py, C.kesar, 0.55);
   });
   s += `${arrowHead(160, 115, 0)}${arrowHead(318, 115, 0)}${L(150, 115, 156, 115)}${L(308, 115, 314, 115)}`;
@@ -193,7 +192,7 @@ P.p08 = () => {
 
 // p09: hale districts
 P.p09 = () => {
-  const proj = kproj(...WIN_KAR, 6, 6, 232, 258);
+  const proj = kproj(...WIN_KAR, 6, 6, 232, 244);
   const hi = new Set(['Ramanagara', 'Mysore', 'Shimoga', 'Chikmagalur', 'Hassan', 'Kodagu']);
   const [px, py] = proj(CHAN);
   return page(`${districts(proj, (n) => (hi.has(n) ? { fill: '#8FCB9B', stroke: '#2F7A49', sw: 1.2 } : {}))}${pin(px, py, C.kesar, 0.9)}
@@ -223,7 +222,7 @@ P.p10 = () => {
 P.p11 = () => {
   const half = (x, title, hand) => `${card(x, 40, 222, 176)}${T(x + 111, 62, title, { size: 15, serif: true, anchor: 'middle' })}
     ${R(x + 24, 150, 174, 10, { fill: '#8A5A33', rx: 3 })}${R(x + 70, 118, 82, 32, { fill: '#C8A874', rx: 14 })}${L(x + 56, 134, x + 166, 134, C.ink, 2)}
-    ${hand ? `<path d="M ${x + 34} 98 Q ${x + 111} 70 ${x + 188} 98" fill="none" stroke="${C.ink}" stroke-width="2.4"/><path d="M ${x + 34} 98 Q ${x + 111} 104 ${x + 188} 98" fill="none" stroke="${C.mist}" stroke-width="1.6" stroke-dasharray="4 3"/>${T(x + 111, 84, 'धनुष की डोरी', { size: 10, anchor: 'middle', fill: C.mist })}`
+    ${hand ? `<path d="M ${x + 34} 98 Q ${x + 111} 70 ${x + 188} 98" fill="none" stroke="${C.ink}" stroke-width="2.4"/><path d="M ${x + 34} 98 Q ${x + 111} 104 ${x + 188} 98" fill="none" stroke="${C.mist}" stroke-width="1.6" stroke-dasharray="4 3"/>${T(x + 111, 113, 'धनुष की डोरी', { size: 9, anchor: 'middle', fill: C.mist })}`
       : `${R(x + 150, 90, 40, 30, { fill: C.ink, rx: 4 })}<circle cx="${x + 170}" cy="105" r="9" fill="${C.beam}"/>${L(x + 150, 105, x + 120, 128, C.ink, 2)}${T(x + 111, 84, 'बिजली की मोटर, पट्टा', { size: 10, anchor: 'middle', fill: C.mist })}`}
     ${T(x + 111, 184, hand ? 'पत्री (हाथ का खराद)' : 'बिजली का खराद', { size: 12, w: 700, anchor: 'middle' })}${T(x + 111, 202, hand ? 'पूरी तरह हाथ: ~150 कारीगर (2024)' : 'छोटे कारख़ाने, दोनों हाथ खाली', { size: 10, anchor: 'middle', fill: C.mist })}`;
   return page(half(12, 'हाथ से', true) + half(246, 'बिजली से', false) + tag('S3 (1991), S6 (जनवरी 2024) · चित्र योजनाबद्ध'));
@@ -253,7 +252,7 @@ P.p13 = () => `${page(`${T(240, 32, 'घर्षण → गर्मी → प
    <g transform="rotate(-28 372 90)">${R(300, 82, 170, 16, { fill: '#C8401F', rx: 4 })}</g><circle cx="262" cy="112" r="30" fill="url(#g13)"/><circle cx="262" cy="112" r="4" fill="#FFF3D0"/>
    ${T(262, 94, 'संपर्क-बिंदु', { size: 11, w: 700, anchor: 'middle' })}${L(44, 140, 56, 140, C.ink, 2)}<path d="M 38 120 q -14 20 0 40" fill="none" stroke="${C.ink}" stroke-width="2"/>${arrowHead(38, 160, 60)}${T(30, 186, 'घूमता है', { size: 11, w: 600 })}
    ${card(24, 206, 432, 40)}${T(240, 231, 'लाख की छड़ घूमती लकड़ी पर दबती है; रगड़ की गर्मी से लाख पिघलकर फैलती है', { size: 12, w: 600, anchor: 'middle' })}`)}
-   ${R(330, 38, 140, 24, { fill: C.ink, rx: 4 })}${T(400, 55, 'चुप्पी: 3 सेकंड, सिर्फ़ खराद की आवाज़', { size: 8.6, fill: C.paper, anchor: 'middle', w: 600 })}${tag('S1 (2005 आवेदन), S3 (1991) · दोनों एक ही बात लिखते हैं')}`;
+   ${R(54, 44, 196, 22, { fill: C.ink, rx: 4 })}${T(152, 59, 'चुप्पी: 3 सेकंड, सिर्फ़ खराद की आवाज़', { size: 10, fill: C.paper, anchor: 'middle', w: 600 })}${tag('S1 (2005 आवेदन), S3 (1991) · दोनों एक ही बात लिखते हैं')}`;
 
 // p14: toys shelf, no deity figures
 P.p14 = () => {
@@ -285,8 +284,8 @@ P.p16 = () => {
   let s = T(240, 32, 'शुरुआत किसने की? तीन जवाब', { size: 19, serif: true, anchor: 'middle' }) + L(30, 140, 450, 140, C.ink, 3);
   [1700, 1800, 1900, 2000].forEach((y) => { s += L(x(y), 134, x(y), 146, C.ink, 2) + T(x(y), 164, String(y), { size: 11, w: 700, anchor: 'middle' }); });
   [[x(1790), '1'], [x(1895), '2'], [x(1910), '3']].forEach(([cx, n], i) => { s += `<circle cx="${cx}" cy="${i === 2 ? 108 : 118}" r="14" fill="none" stroke="${C.ink}" stroke-width="2.2" stroke-dasharray="4 3"/>` + T(cx, (i === 2 ? 108 : 118) + 5, n, { size: 14, w: 700, anchor: 'middle' }); });
-  s += ISHU('think', 14, 168, 100) + T(130, 214, 'ईशु: "मैंने तीन जवाब सुने हैं।"', { size: 13, w: 600 }) + T(130, 236, 'तीनों को एक ही रेखा पर रखेंगे: ठोस = दस्तावेज़, बिंदीदार = दावा', { size: 10.5, fill: C.mist });
-  return page(s + tag('अक्ष 1700 से 2026; यहाँ सिर्फ़ ढाँचा'));
+  s += ISHU('think', 14, 166, 88) + T(130, 214, 'ईशु: "मैंने तीन जवाब सुने हैं।"', { size: 13, w: 600 }) + T(130, 236, 'तीनों को एक ही रेखा पर रखेंगे: ठोस = दस्तावेज़, बिंदीदार = दावा', { size: 10.5, fill: C.mist });
+  return page(s);
 };
 
 // p17: first answer, dashed
@@ -305,8 +304,8 @@ P.p18 = () => {
   const x = (yr) => 30 + (yr - 1850) / 200 * 420;
   return page(`${L(30, 200, 450, 200, C.ink, 3)}${[1850, 1900, 1950, 2000].map((y) => L(x(y), 194, x(y), 206) + T(x(y), 222, String(y), { size: 10.5, w: 700, anchor: 'middle' })).join('')}
    ${T(240, 28, 'दूसरा जवाब: बीसवीं सदी के शुरू में', { size: 18, serif: true, anchor: 'middle' })}
-   ${card(24, 44, 208, 108)}${T(36, 68, '1892: चित्रगार कारीगर', { size: 13, w: 700 })}${T(36, 88, 'लकड़ी की खराद का काम', { size: 12, w: 600 })}${stamp(128, 128, 'pakka', { w: 150, h: 24, size: 12, text: 'FAO 1991 · S3' })}
-   ${card(248, 44, 208, 108)}${T(260, 68, 'सन 1900 के आसपास', { size: 13, w: 700 })}${lines(260, 88, ['गज़ेटियर (2005 आवेदन में उद्धृत):', 'लकड़ी के खिलौनों का उद्योग', 'बीसवीं सदी के शुरू में उभरा'], { size: 11, w: 600, lh: 15 })}${stamp(352, 138, 'pakka', { w: 150, h: 24, size: 12, text: 'S1 (गज़ेटियर S15 नहीं खुला)' })}
+   ${card(24, 44, 208, 122)}${T(36, 68, '1892: चित्रगार कारीगर', { size: 13, w: 700 })}${T(36, 88, 'लकड़ी की खराद का काम', { size: 12, w: 600 })}${stamp(128, 144, 'pakka', { w: 150, h: 24, size: 12, text: 'FAO 1991 · S3' })}
+   ${card(248, 44, 208, 122)}${T(260, 68, 'सन 1900 के आसपास', { size: 13, w: 700 })}${lines(260, 88, ['गज़ेटियर (2005 आवेदन में उद्धृत):', 'लकड़ी के खिलौनों का उद्योग', 'बीसवीं सदी के शुरू में उभरा'], { size: 11, w: 600, lh: 15 })}${stamp(352, 150, 'pakka', { w: 190, h: 24, size: 11, text: 'S1 से (गज़ेटियर खुद नहीं खुला)' })}
    ${L(x(1892), 160, x(1892), 196, C.teal, 2.4)}${dot(x(1892), 200, 5, C.teal, C.white)}${L(x(1905), 160, x(1905), 196, C.teal, 2.4)}${dot(x(1905), 200, 5, C.teal, C.white)}
    ${tag('S1, S3, (S15) · पर्यटन पन्ना भी यही लिखता है: लाख का उत्पादन 20वीं सदी में')}`);
 };
@@ -324,30 +323,29 @@ P.p19 = () => {
    ${tag('S3 और S5 असहमत: हम चुनते नहीं · 1960 के दशक में जापानी सलाहकार: FAO S3')}`);
 };
 
-// p20: solid dates timeline
+// p20: solid dates timeline (ordinal spacing, not to scale)
 P.p20 = () => {
-  const x = (yr) => 28 + (yr - 1890) / 140 * 424;
-  const m = [[1902, 'कलाकार प्रशिक्षण\nकेंद्र, चन्नपटना', 'S3', -1], [1964, 'राज्य हस्तशिल्प\nविकास निगम', 'S1', 1], [1977, 'अखिल भारतीय\nहस्तशिल्प बोर्ड', 'S3', -1], [2005, 'GI आवेदन\n14 मार्च', 'S1', 1], [2006, 'GI मान्यता', 'S2', -1], [2021, 'SFURTI क्लस्टर\nस्वीकृत 9 फ़र', 'S7', 1]];
-  let s = T(240, 26, 'जिनके दस्तावेज़ खुले', { size: 18, serif: true, anchor: 'middle' }) + L(28, 142, 452, 142, C.ink, 3);
-  s += `<g opacity=".4">${dot(x(1790 > 1890 ? 1890 : 1890), 142, 0.1)}${R(30, 218, 190, 24, { fill: 'none', stroke: C.kesar, dash: '5 3', rx: 5 })}${T(125, 235, 'टीपू · जापान · पंजाब: बिंदीदार, पीछे', { size: 10, anchor: 'middle', fill: C.kesarDk })}</g>`;
-  m.forEach(([yr, lab, src_, side], i) => {
-    const cx = x(yr), up = side < 0, y0 = up ? 70 : 168;
-    s += L(cx, 142, cx, up ? y0 + 28 : y0 - 6, C.teal, 2) + dot(cx, 142, 5, C.teal, C.white) + T(cx, up ? y0 - 14 : y0 + 56, String(yr), { size: 12, w: 700, anchor: 'middle' });
-    s += lab.split('\n').map((l, k) => T(cx, (up ? y0 + 6 : y0 + 8) + k * 13 + (up ? 0 : 0), l, { size: 9.6, w: 600, anchor: 'middle' })).join('') + T(cx, (up ? y0 + 34 : y0 + 40), '', { size: 8 });
+  const m = [[1902, 'कलाकार प्रशिक्षण\nकेंद्र, चन्नपटना', 'S3'], [1964, 'राज्य हस्तशिल्प\nविकास निगम', 'S1'], [1977, 'अखिल भारतीय\nहस्तशिल्प बोर्ड', 'S3'], [2005, 'GI आवेदन\n14 मार्च', 'S1'], [2006, 'GI मान्यता', 'S2'], [2021, 'SFURTI क्लस्टर\n9 फ़रवरी', 'S7']];
+  let s = T(240, 26, 'जिनके दस्तावेज़ खुले', { size: 18, serif: true, anchor: 'middle' }) + L(24, 132, 456, 132, C.ink, 3);
+  m.forEach(([yr, lab, src_], i) => {
+    const cx = 52 + i * 75, up = i % 2 === 0, y0 = up ? 62 : 170;
+    s += L(cx, 132, cx, up ? 108 : 156, C.teal, 2) + dot(cx, 132, 5, C.teal, C.white) + T(cx, up ? 52 : 190, String(yr), { size: 13, w: 700, anchor: 'middle' });
+    s += lab.split('\n').map((l, k) => T(cx, (up ? 70 : 206) + k * 13, l, { size: 10, w: 600, anchor: 'middle' })).join('') + T(cx, up ? 100 : 236, src_, { size: 9.5, anchor: 'middle', fill: C.teal, w: 700 });
   });
-  return page(s + tag('S1, S2, S3, S7 · ठोस = खुले पन्ने; 2005 और 2006 के बीच एक साल का फ़र्क़ आवेदन बनाम मान्यता है'));
+  s += R(24, 242, 200, 0.1, {});
+  return page(s + T(240, 258, 'दूरी पैमाने पर नहीं · बिंदीदार कहानियाँ (टीपू, जापान, पंजाब) यहाँ नहीं', { size: 9.5, anchor: 'middle', fill: C.mist }));
 };
 
 // p21: dot chart of five counts
 P.p21 = () => {
   const xs = (v) => 30 + v / 4200 * 410;
-  const pts = [['252', 252, 'SFURTI क्लस्टर\n2022 (S7)', 0], ['868', 868, 'निगम में पंजीकृत\n2005 (S1)', 1], ['1,500+', 1500, 'रामनगर ज़िला\nबिना तारीख़ (S4)', 0], ['1,597', 1597, '1984 सर्वे\n= 1,247 + 350 (S1)', 1], ['4,000', 4000, 'एक 2021 अध्ययन\nMongabay (S6)', 0]];
+  const pts = [['252', 252, 'SFURTI क्लस्टर\n2022 (S7)', 0, 'middle', 0], ['868', 868, 'निगम में पंजीकृत\n2005 (S1)', 1, 'end', 14], ['1,500+', 1500, 'रामनगर ज़िला\nबिना तारीख़ (S4)', 0, 'middle', 0], ['1,597', 1597, '1984 सर्वे\n= 1,247 + 350 (S1)', 1, 'start', -14], ['4,000', 4000, 'एक 2021 अध्ययन\nMongabay (S6)', 0, 'middle', 0]];
   let s = T(240, 26, 'कारीगर कितने? पाँच संख्याएँ, पाँच अलग चीज़ें', { size: 16, serif: true, anchor: 'middle' }) + L(30, 140, 440, 140, C.ink, 2.4);
   [0, 1000, 2000, 3000, 4000].forEach((v) => (s += L(xs(v), 135, xs(v), 145) + T(xs(v), 160, String(v), { size: 9.5, anchor: 'middle', fill: C.mist })));
-  pts.forEach(([lab, v, desc, lvl]) => {
+  pts.forEach(([lab, v, desc, lvl, anc, dx]) => {
     const cx = xs(v), up = lvl === 0;
-    s += L(cx, 140, cx, up ? 100 : 180, C.ink, 1.2) + `<circle cx="${cx}" cy="140" r="7" fill="${C.teal}" stroke="${C.ink}" stroke-width="2"/>` + T(cx, up ? 62 : 218, lab, { size: 15, serif: true, anchor: 'middle' });
-    s += desc.split('\n').map((l, k) => T(cx, (up ? 76 : 232) + k * 12, l, { size: 9, anchor: 'middle', fill: C.slate, w: 600 })).join('');
+    s += L(cx, 140, cx, up ? 100 : 180, C.ink, 1.2) + `<circle cx="${cx}" cy="140" r="7" fill="${C.teal}" stroke="${C.ink}" stroke-width="2"/>` + T(cx + dx, up ? 62 : 218, lab, { size: 15, serif: true, anchor: anc });
+    s += desc.split('\n').map((l, k) => T(cx + dx, (up ? 76 : 232) + k * 12, l, { size: 9, anchor: anc, fill: C.slate, w: 600 })).join('');
   });
   return page(s + tag('बिंदु = एक गिनती, एक तारीख़। कोई रेखा नहीं। 1,597 हमारा जोड़ है; 252 में 42 महिलाएँ (S7)'));
 };
@@ -370,7 +368,7 @@ P.p23 = () => page(`${T(240, 28, 'जी-आई: तारीख़ें', { si
   ${R(52, 100, 144, 52, { fill: 'none', stroke: C.teal, sw: 2.4, rx: 5 })}${T(124, 122, '14 MAR 2005', { size: 17, w: 700, anchor: 'middle', fill: C.teal })}${T(124, 142, 'आवेदन पर मुहर (S1)', { size: 10, anchor: 'middle', fill: C.teal, w: 600 })}${T(124, 180, 'आवेदक: KSHDC, Form GI-1', { size: 10, anchor: 'middle', fill: C.mist })}
   ${arrowHead(248, 120, 0)}${L(228, 120, 244, 120)}
   ${card(262, 44, 194, 150)}${T(359, 74, '2006', { size: 34, serif: true, anchor: 'middle' })}${T(359, 96, 'GI मान्यता', { size: 14, w: 700, anchor: 'middle' })}${lines(359, 120, ['PIB: "सिर्फ़ चन्नपटना क्षेत्र के', 'लकड़ी के खिलौने, लाख-कला से"', '(4 अगस्त 2026, S2)'], { size: 10.5, anchor: 'middle', lh: 14, w: 600 })}
-  ${stamp(240, 222, 'pakka', { w: 220, h: 28, size: 13, text: 'रजिस्ट्री का पन्ना: S1 में नहीं, S2 में हाँ' })}
+  ${stamp(240, 222, 'pakka', { w: 220, h: 28, size: 13, text: 'दोनों तारीख़ें: खुले पन्नों से (S1, S2)' })}
   ${tag('S1, S2, S4 · रजिस्ट्री की अपनी प्रविष्टि (क्रमांक, तारीख़) NOT-OPENED')}`);
 
 // p24: GI area question
@@ -391,7 +389,7 @@ P.p25 = () => {
   const [px, py] = proj(CHAN), [bx, by] = proj(BLR), [mx, my] = proj(MYS);
   return page(`${clip('c25', 8, 8, 280, 244)}${districts(proj, () => ({}), 'c25')}${R(8, 8, 280, 244, { stroke: C.ink, sw: 2, rx: 6 })}
    ${L(bx, by, px, py, C.teal, 3)}${L(px, py, mx, my, C.teal, 3)}${L(px, py, px - 60, py + 70, C.kesar, 2.6, '7 5')}${L(px, py, px - 20, py - 70, C.kesar, 2.6, '7 5')}${pin(px, py, C.kesar)}
-   ${stamp(px - 110, py + 90, 'pata', { w: 96, h: 22, size: 11, rot: -3 })}
+   ${stamp(px - 70, py + 66, 'pata', { w: 96, h: 22, size: 11, rot: -3 })}
    ${card(300, 22, 172, 62)}${L(310, 40, 350, 40, C.teal, 3)}${T(358, 44, 'पक्का', { size: 13, w: 700 })}${T(310, 68, 'तारीख़ें · प्रक्रिया · GI की मुहर', { size: 10.5 })}
    ${card(300, 94, 172, 62, { dash: '6 4' })}${L(310, 112, 350, 112, C.kesar, 3, '7 5')}${T(358, 116, 'दावा', { size: 13, w: 700 })}${T(310, 140, 'टीपू · जापान · पंजाब', { size: 10.5 })}
    ${card(300, 166, 172, 62)}${stamp(334, 188, 'pata', { w: 52, h: 18, size: 10, rot: 0 })}${T(364, 192, 'पता नहीं', { size: 13, w: 700 })}${T(310, 216, 'आज के रंग · लाख · GI इलाक़ा', { size: 10.5 })}
@@ -402,8 +400,8 @@ P.p25 = () => {
 P.p26 = () => page(`${T(240, 30, 'अगला नक्शा किसका?', { size: 20, serif: true, anchor: 'middle' })}
   ${['कोल्हापुरी चप्पल', 'मिथिला मखाना', 'मैसूर सिल्क'].map((n, i) => card(20 + i * 112, 48, 102, 74) + T(71 + i * 112, 80, n, { size: 13, w: 700, anchor: 'middle' }) + T(71 + i * 112, 100, 'उम्मीदवार', { size: 10, anchor: 'middle', fill: C.mist }) + T(71 + i * 112, 114, '(तय नहीं)', { size: 10, anchor: 'middle', fill: C.mist })).join('')}
   <g>${R(362, 48, 100, 74, { fill: C.ink, rx: 12 })}${T(412, 80, 'मेरा ज़िला!', { size: 15, serif: true, fill: C.paper, anchor: 'middle' })}${T(412, 100, 'कमेंट में लिखो', { size: 10, fill: '#A9B2C0', anchor: 'middle' })}</g>
-  ${ISHU('talk', 10, 130, 130)}${IVAI('talk', 336, 130, 130)}${R(150, 170, 176, 48, { fill: C.ink, rx: 10 })}${T(238, 200, 'नक्शा खोलो, सच देखो।', { size: 16, serif: true, fill: C.paper, anchor: 'middle' })}
-  ${tag('जानकारी है, सलाह नहीं · आवाज़ें कंप्यूटर-जनित · सारे स्रोत डिस्क्रिप्शन में')}`);
+  ${ISHU('talk', 14, 126, 128)}${IVAI('talk', 338, 126, 128)}${R(150, 170, 176, 48, { fill: C.ink, rx: 10 })}${T(238, 200, 'नक्शा खोलो, सच देखो।', { size: 16, serif: true, fill: C.paper, anchor: 'middle' })}
+  ${T(240, 250, 'जानकारी है, सलाह नहीं · आवाज़ें कंप्यूटर-जनित · सारे स्रोत डिस्क्रिप्शन में', { size: 9.5, fill: C.mist, anchor: 'middle' })}`);
 
 // ---------- sheet assembly ----------
 const timeById = Object.fromEntries(timing.shots.map((s) => [s.id, s]));
@@ -451,24 +449,20 @@ footer{padding:0 32px 30px;font-size:12px;color:#3A4658;line-height:1.5;max-widt
 fs.writeFileSync(path.join(root, 'storyboard-sheet.html'), html, 'utf8');
 
 // ---------- thumbnail concept ----------
-const tproj = kproj(...WIN_KAR, 880, 60, 260, 330);
+const tproj = kproj(...WIN_KAR, 1100, 395, 160, 300);
 const [tpx, tpy] = tproj(CHAN);
 const thumb = `<!doctype html><html><head><meta charset="utf-8"><title>Thumbnail concept</title><style>${fontCss}html,body{margin:0;background:${C.night}}svg{display:block}</style></head><body>
 <svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">${defs}
 <defs><radialGradient id="tg"><stop offset="0" stop-color="#FFF3D0"/><stop offset=".35" stop-color="#FFC46B" stop-opacity=".85"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#171B23"/><stop offset="1" stop-color="#0E1117"/></linearGradient></defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B212C"/><stop offset="1" stop-color="#0E1117"/></linearGradient></defs>
 <rect width="1280" height="720" fill="url(#bg)"/>
-<g opacity=".95">${districts(tproj, () => ({ fill: '#222833', stroke: '#3A4352', sw: 1.2 }))}</g>
-<g transform="translate(${tpx} ${tpy})"><circle r="46" fill="url(#tg)"/><circle r="9" fill="#FFF3D0"/></g>
-<g transform="translate(120 330)">
-  ${[['#E8A33D', 120], ['#C8401F', 104], ['#0B6E73', 88], ['#F2792C', 70]].map(([c, w], i) => `<path d="M ${-w} ${230 - i * 52} q ${w} 54 ${w * 2} 0 v -52 q ${-w} 54 ${-w * 2} 0 z" fill="${c}"/>`).join('')}
-</g>
-<g transform="rotate(-18 700 330)"><rect x="520" y="316" width="420" height="34" rx="9" fill="#C8401F"/><rect x="520" y="316" width="90" height="34" rx="9" fill="#F2792C"/></g>
-<circle cx="500" cy="338" r="70" fill="url(#tg)"/><circle cx="500" cy="338" r="9" fill="#FFF3D0"/>
-<text x="70" y="190" font-size="150" font-family="Tiro" fill="#F3EEE4">रंग</text>
-<text x="70" y="330" font-size="150" font-family="Tiro" fill="#F3EEE4">पिघलता है</text>
-<rect x="76" y="352" width="560" height="10" rx="5" fill="#19D3C5"/>
-<text x="76" y="690" font-size="54" font-family="Hind" font-weight="700" fill="#FFC46B">चन्नपटना के खिलौने</text>
+<g transform="translate(450 -10) scale(2.7)">${topScene()}</g>
+<g>${districts(tproj, () => ({ fill: '#2A3240', stroke: '#4A566A', sw: 1 }))}</g>
+<g transform="translate(${tpx} ${tpy})"><circle r="26" fill="url(#tg)"/><circle r="6" fill="#FFF3D0"/></g>
+<text x="64" y="215" font-size="160" font-family="Tiro" fill="#F3EEE4">रंग</text>
+<text x="64" y="378" font-size="132" font-family="Tiro" fill="#F3EEE4">पिघलता है</text>
+<rect x="70" y="402" width="480" height="10" rx="5" fill="#19D3C5"/>
+<text x="70" y="660" font-size="60" font-family="Hind" font-weight="700" fill="#FFC46B">चन्नपटना के खिलौने</text>
 </svg></body></html>`;
 fs.writeFileSync(path.join(root, 'thumbnail-concept.html'), thumb, 'utf8');
 
