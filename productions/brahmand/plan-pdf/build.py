@@ -110,18 +110,17 @@ ol li, ul li {{ margin-bottom: 3px; }}
 
 <h2>1. Your answers (27 Oct)</h2>
 <ul>
-<li><b>Name:</b> IV-AI Brahmand (every channel is "IV-AI &lt;name&gt;"). Wordmark: IV-AI in marigold over BRAHMAND.</li>
-<li><b>Ishu:</b> the 3D toy, now modelled on your 7 photos (page 2).</li>
-<li><b>Captions:</b> (a) the spoken Hinglish in English letters, word for word ("3a"). <b>Titles:</b> English ("English language"). Tell us if we read either short answer wrong.</li>
-<li><b>Voice:</b> Sarvam. 8 voices tested for about Rs 1; our picks: Ishu = Kabir, IV-AI = Anand (documentary). Listen to the samples first.</li>
+<li><b>Name:</b> IV-AI Brahmand (every channel is "IV-AI &lt;name&gt;"). <b>Logo:</b> the IV-AI satellite.</li>
+<li><b>Ishu:</b> the 3D toy, modelled on your 7 photos (the anime try is dropped).</li>
+<li><b>Voices:</b> Ishu = Sarvam Kabir, IV-AI = Sarvam Anand.</li>
+<li><b>Captions:</b> (a) the spoken Hinglish in English letters. <b>Titles:</b> English. <b>Thumbnails:</b> test A and B.</li>
+<li><b>Calendar:</b> Part 1 on Sunday through Part 7 on Saturday morning; long video Saturday evening.</li>
 </ul>
 <h2>Still to pick (nothing is animated until you approve)</h2>
 <ol>
-<li><b>Approve Ishu v3</b>, or say what to change (hair, face, beard, shirt).</li>
-<li><b>Voices:</b> Kabir + Anand, or the runners-up (Aditya, Ashok). 18 s dialogue sample sent with this PDF.</li>
-<li><b>Thumbnail:</b> A (question), B (statement), or test both.</li>
+<li><b>Approve Ishu</b> (the 3D toy), or say what to change.</li>
+<li><b>Approve the satellite logo</b> and profile picture.</li>
 <li><b>Handles:</b> check @IVAIBrahmand (YouTube) and @ivai.brahmand (Instagram) are free.</li>
-<li><b>Calendar:</b> Part 1 on Sunday through Part 7 on Saturday morning; long video Saturday evening.</li>
 </ol>
 
 <div class="brk"></div>
@@ -161,7 +160,7 @@ ol li, ul li {{ margin-bottom: 3px; }}
 
 <h2>7. Your week</h2>
 <ul>
-<li><b>Before launch:</b> approve the picks in section 1, check the handles.</li>
+<li><b>Before launch:</b> approve Ishu and the logo, check the handles.</li>
 <li><b>Each evening (about 10 min):</b> watch tomorrow's part, reply "go" or a change.</li>
 <li><b>Each day after posting (about 15 min):</b> pin the comment, reply to the first comments.</li>
 <li><b>Saturday:</b> approve the long video and its thumbnail.</li>

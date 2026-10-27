@@ -1,4 +1,5 @@
-// IV-AI Brahmand channel page design (English only), v3: the cast-v2 page kit renamed to "IV-AI Brahmand" (Ishan,
+// IV-AI Brahmand channel page design (English only). 27 Oct, later: the logo is the IV-AI satellite (Ishan); Ishu stays
+// the v3 3D toy (Ishan rejected the anime v4: "change back to what it was"). Earlier: the cast-v2 page kit renamed to "IV-AI Brahmand" (Ishan,
 // 27 Oct 2026: every channel is "IV-AI <name>") and re-shot with the new 3D-toy Ishu modelled on his photos.
 // Mark, wordmark, lockups, profile picture, YouTube banner, watermark, thumbnails, reel covers, Instagram grid,
 // caption style frame, and static mocks of the YouTube channel page and the Instagram profile.
@@ -54,7 +55,7 @@ export function lockupH(height, { ink = C.starlight, sub = C.mist, tagline = tru
   const x0 = height * 1.12;
   const totalH = wm.h + (tagline ? tg.h + height * 0.12 : 0);
   const y0 = R - totalH / 2;
-  let s = markSVG(R, R, R) + `<g transform="translate(${f2(x0)} ${f2(y0)})">${wm.svg}</g>`;
+  let s = logoSVG(R, R, R) + `<g transform="translate(${f2(x0)} ${f2(y0)})">${wm.svg}</g>`;
   if (tagline) s += placeText(tg, x0 + 4, y0 + wm.h + height * 0.12);
   return { svg: s, w: x0 + Math.max(wm.w, tagline ? tg.w : 0), h: height };
 }
@@ -62,11 +63,14 @@ export function lockupV(width, { ink = C.starlight, sub = C.mist } = {}) {
   const wm = wordmark(width * 0.17, ink), R = width * 0.22;
   const tg = txt(TAGLINE, width * 0.04, sub, 'bodySemi', 0.16);
   const W = Math.max(wm.w, tg.w, R * 2);
-  let s = markSVG(W / 2, R, R);
+  let s = logoSVG(W / 2, R, R);
   s += `<g transform="translate(${f2((W - wm.w) / 2)} ${f2(R * 2 + width * 0.06)})">${wm.svg}</g>`;
   s += placeText(tg, (W - tg.w) / 2, R * 2 + width * 0.06 + wm.h + width * 0.045);
   return { svg: s, w: W, h: R * 2 + width * 0.06 + wm.h + width * 0.045 + tg.h };
 }
+/** the logo (IV-AI satellite) as an embedded image once rendered; the old planet mark before that */
+let LOGO = null;
+export function logoSVG(cx, cy, R) { return LOGO ? `<image href="${LOGO}" x="${f2(cx - R)}" y="${f2(cy - R)}" width="${f2(2 * R)}" height="${f2(2 * R)}"/>` : markSVG(cx, cy, R); }
 const svgDoc = (w, h, inner, bg) => `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(w)}" height="${Math.ceil(h)}" viewBox="0 0 ${f2(w)} ${f2(h)}">${bg ? `<rect width="100%" height="100%" fill="${bg}"/>` : ''}${inner}</svg>`;
 function stars(w, h, n, seed = 3, maxR = 2.2) {
   let a = seed; const r = () => { a = (a * 16807) % 2147483647; return a / 2147483647; };
@@ -101,6 +105,7 @@ async function assets(report) {
   await bust('talk', 'ishu-talk-right.png', { pose: 'present', yaw: 0.4 });
   await bust('smile', 'ishu-smile.png', { pose: 'stand', yaw: -0.25 });
   const iv = (expr, file, ry, extra = {}) => shot3d({ light: 'space', bg: 'none', cam: [0.05, 0.03, 1.55], target: [0.05, 0.03, 0], fov: 30, w: 900, h: 900, ivai: { pos: [0, 0, 0], ry, expr, scale: 0.36, ...extra } }, A(file));
+  await shot3d({ light: 'space', bg: 'none', cam: [0.02, 0.05, 1.8], target: [0.02, 0.035, 0], fov: 30, w: 1024, h: 1024, ivai: { pos: [0, 0, 0], ry: 0.42, rx: 0.05, rz: 0.06, expr: 'rest', face: { eyes: 'happy', mouth: 'smile' }, scale: 0.36 } }, A('ivai-logo-render.png'));
   await iv('point', 'ivai-point.png', 0.45);
   await iv('surprised', 'ivai-surprised.png', 0.3);
   await iv('talk', 'ivai-talk.png', -0.35, { rz: -0.05 });
@@ -219,8 +224,15 @@ export async function buildPage(report) {
   await assets(report);
   // 1. logo files (outlined SVG + PNG)
   const L = (...p) => P('logo', ...p);
-  const m = svgDoc(1000, 1000, markSVG(500, 500, 480));
-  write(L('mark.svg'), m); await svgToPng(m, L('mark.png'), 1000, 1000);
+  // the logo: the IV-AI satellite in a marigold ring (also the profile picture)
+  const logoHTML = (s) => html(`<div style="width:${s}px;height:${s}px;border-radius:50%;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 42%,#22306A 0,#0B1026 62%,#060915 100%)">
+    <svg style="position:absolute;inset:0" width="${s}" height="${s}">${stars(s, s, 40, 9, s / 400)}</svg>
+    <img src="${rel(P('assets', 'ivai-logo-render.png'))}" style="position:absolute;left:${s * -0.2}px;top:${s * -0.24}px;width:${s * 1.42}px;height:${s * 1.42}px">
+    <div style="position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 ${Math.max(2, s * 0.035)}px ${C.marigold}"></div></div>`);
+  await htmlToPng(logoHTML(1080), P('profile-picture-1080.png'), 1080, 1080, { transparent: true });
+  await htmlToPng(logoHTML(1000), L('mark.png'), 1000, 1000, { transparent: true });
+  LOGO = 'data:image/png;base64,' + fs.readFileSync(L('mark.png')).toString('base64');
+  write(L('mark.svg'), svgDoc(1000, 1000, logoSVG(500, 500, 500)));
   const wm = wordmark(200); const wmS = svgDoc(wm.w, wm.h, wm.svg); write(L('wordmark.svg'), wmS); await svgToPng(wmS, L('wordmark.png'), Math.ceil(wm.w), Math.ceil(wm.h));
   const wl = wordmark(200, C.night); const wlS = svgDoc(wl.w, wl.h, wl.svg); write(L('wordmark-on-light.svg'), wlS);
   const lh = lockupH(300); const lhS = svgDoc(lh.w + 10, lh.h, lh.svg); write(L('lockup-horizontal.svg'), lhS); await svgToPng(lhS, L('lockup-horizontal.png'), Math.ceil(lh.w + 10), lh.h);
@@ -228,8 +240,7 @@ export async function buildPage(report) {
   const lhl = lockupH(300, { ink: C.night, sub: '#4A5280' }); const lhlS = svgDoc(lhl.w + 10, lhl.h, lhl.svg); write(L('lockup-on-light.svg'), lhlS); await svgToPng(lhlS, L('lockup-on-light.png'), Math.ceil(lhl.w + 10), lhl.h, { bg: C.starlight });
 
   // 2. profile picture 1080 + size test
-  const prof = svgDoc(1080, 1080, `<defs><radialGradient id="pb" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stop-color="#1d2758"/><stop offset="0.7" stop-color="${C.night}"/><stop offset="1" stop-color="${C.abyss}"/></radialGradient></defs><rect width="1080" height="1080" fill="url(#pb)"/>${stars(1080, 1080, 70, 9, 2.5)}${markSVG(540, 540, 400)}`);
-  write(P('profile-picture.svg'), prof); await svgToPng(prof, P('profile-picture-1080.png'), 1080, 1080);
+  write(P('profile-picture.svg'), svgDoc(1080, 1080, logoSVG(540, 540, 540)));
   const circ = (s, bg) => `<div style="width:${s}px;height:${s}px;border-radius:50%;overflow:hidden;background:${bg}"><img src="${rel(P('profile-picture-1080.png'))}" style="width:${s}px;height:${s}px;display:block"></div>`;
   await htmlToPng(html(`<div style="display:flex;gap:40px;align-items:flex-end;padding:40px;background:${C.night};width:1000px">${circ(400)}${circ(110)}${circ(48)}<div style="display:flex;gap:24px;align-items:flex-end;background:#FFFFFF;padding:24px;border-radius:16px">${circ(110)}${circ(48)}</div></div>`), P('profile-picture-size-test.png'), 1000, 480);
   for (const s of [110, 48]) await htmlToPng(html(circ(s)), P(`profile-picture-at-${s}px.png`), s, s, { transparent: true });
@@ -252,8 +263,8 @@ export async function buildPage(report) {
   report.bannerSafeArea = { safe: SA, lockup: { x: (2560 - lk.w) / 2 - 10, y: SA.y + 60, w: lk.w, h: lk.h }, inside: (2560 - lk.w) / 2 - 10 >= SA.x && (2560 + lk.w) / 2 - 10 <= SA.x + SA.w && SA.y + 60 + lk.h <= SA.y + SA.h };
 
   // 4. watermark 150 (transparent)
-  const wmk = svgDoc(150, 150, `<circle cx="75" cy="75" r="73" fill="${C.night}" fill-opacity="0.72"/>${markSVG(75, 75, 64)}`);
-  write(P('youtube-watermark.svg'), wmk); await svgToPng(wmk, P('youtube-watermark-150.png'), 150, 150);
+  const wmk = svgDoc(150, 150, logoSVG(75, 75, 74));
+  write(P('youtube-watermark.svg'), wmk); await htmlToPng(logoHTML(150), P('youtube-watermark-150.png'), 150, 150, { transparent: true });
 
   // 5. thumbnail template + 2 examples for episode 1 (+ the 168 px check)
   write(P('thumbnail', 'thumbnail.html'), THUMB_TEMPLATE());
@@ -305,7 +316,7 @@ export async function buildPage(report) {
       <div style="display:flex;gap:70px;text-align:center">${[['9', 'posts'], ['0', 'followers'], ['0', 'following']].map(([a, b]) => `<div><div style="font:700 40px Mukta">${a}</div><div style="font:500 28px Mukta">${b}</div></div>`).join('')}</div></div>
     <div style="padding:20px 40px 0;font:500 30px/1.4 Mukta"><b>IV-AI Brahmand</b><br>The universe, told as a story.<br>Space and time explained in Hindi by Ishu and IV-AI.<br>New part every day, full episode every Saturday.<br><span style="color:#E0F1FF">youtube.com/@IVAIBrahmand</span> <span style="color:#777">(handles not checked)</span></div>
     <div style="display:flex;gap:16px;padding:30px 40px"><div style="flex:1;background:#262626;border-radius:16px;text-align:center;padding:18px;font:700 28px Mukta">Follow</div><div style="flex:1;background:#262626;border-radius:16px;text-align:center;padding:18px;font:700 28px Mukta">Message</div></div>
-    <div style="display:flex;gap:34px;padding:0 40px 30px">${hl('Time', P('assets', 'bg-thumb-saturn.png'))}${hl('Meet us', P('assets', 'ivai-present.png'))}${hl('Black holes', P('assets', 'black-hole-plate.png'))}${hl('Planets', P('logo', 'mark.png'))}</div>
+    <div style="display:flex;gap:34px;padding:0 40px 30px">${hl('Time', P('assets', 'bg-thumb-saturn.png'))}${hl('Meet us', P('assets', 'ivai-present.png'))}${hl('Black holes', P('assets', 'black-hole-plate.png'))}${hl('IV-AI', P('logo', 'mark.png'))}</div>
     <img src="${rel(P('instagram-grid-mock.png'))}" style="width:1080px;display:block">
     <div style="position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 22px Mukta;color:#666">Static mock for approval · generic UI, not the platform's own</div>
   </div>`), P('mock-instagram-profile.png'), 1080, 2340);

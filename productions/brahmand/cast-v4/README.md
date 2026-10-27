@@ -1,3 +1,5 @@
+> **Rejected by Ishan, 27 Oct 2026: "Change back to what it was. This look's bad."** Ishu stays the v3 3D toy (`../cast-v3/`). Kept here as the record of the anime try; the satellite logo code moved to `../cast-v3/src/page.mjs`.
+
 # IV-AI Brahmand cast and page v4: for Ishan's approval
 
 27 Oct 2026. Ishan's answers to the v3 sheet: IV-AI's voice = Sarvam Anand, calendar Part 1 Sunday to Part 7 Saturday, thumbnails A/B both, **the channel logo is the IV-AI satellite**, and Ishu: **"make it look like a proper anime 3D character, sharp like the IV-AI satellite"**. **Look first: `APPROVAL-SHEET.png`.** Stills only; no video until Ishan approves. Everything on screen is English. Nothing is public.

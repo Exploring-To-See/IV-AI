@@ -8,7 +8,7 @@ Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) to
 
 **27 Oct, later (Ishan):** the name is **IV-AI Brahmand** ("the next channel will be IV-AI something", so every channel carries the IV-AI name). **Ishu is the 3D toy**, rebuilt as a likeness from Ishan's seven photos (`cast-v3/`, photos kept local, never committed). **Captions: (a)** the spoken Hinglish in English letters, word for word. **Titles: English.** **Voice: Sarvam** (8 Bulbul v4 Flash voices tested; picks Ishu = `kabir_hi_conversational`, IV-AI = `anand_hi_documentary`, Ishan confirms by ear; `voice-test/`).
 
-**27 Oct, answers to the v3 sheet (Ishan):** IV-AI's voice = Sarvam Anand; calendar = Part 1 on Sunday to Part 7 on Saturday, long video Saturday evening; thumbnails = A/B test both; **the channel logo is the IV-AI satellite icon** (profile picture, lockup, watermark); **Ishu v3 not approved yet: "make it look like a proper anime 3D character, sharp like the IV-AI satellite"** (restyled as toon-shaded anime 3D in `cast-v4/`; v4 is up for approval).
+**27 Oct, answers to the v3 sheet (Ishan):** IV-AI's voice = Sarvam Anand; calendar = Part 1 on Sunday to Part 7 on Saturday, long video Saturday evening; thumbnails = A/B test both; **the channel logo is the IV-AI satellite icon** (profile picture, lockup, watermark); **Ishu v3 not approved yet: "make it look like a proper anime 3D character, sharp like the IV-AI satellite"** (tried as toon-shaded anime 3D in `cast-v4/`; **Ishan rejected it: "Change back to what it was, this look's bad". Ishu stays the v3 3D toy**; the satellite logo is in the v3 page kit).
 
 This file is the source of truth for the channel. Change it here first.
 
