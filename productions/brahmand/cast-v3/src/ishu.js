@@ -163,6 +163,9 @@ function stubbleLayer() {
   }
   stubbleCache = c; return c;
 }
+/** skin textures cached by mouth (lip sync swaps them per frame) */
+const skinCache = new Map();
+function skinTex(mouth) { const k = typeof mouth === "string" ? mouth : JSON.stringify(mouth); if (!skinCache.has(k)) skinCache.set(k, skinTexture(mouth)); return skinCache.get(k); }
 function skinTexture(mouth) {
   const c = document.createElement("canvas"); c.width = TW; c.height = TH; const g = c.getContext("2d");
   g.fillStyle = ISHU.skin; g.fillRect(0, 0, TW, TH);
@@ -267,8 +270,10 @@ function eyeTexture() {
 }
 
 // ---------------- the whole figure ----------------
+/** pose: a name from POSES or a pose object (the kit blends two poses for transitions); returns setMouth(m) for lip sync */
 export function makeIshu(env, { pose = "stand", expr = "neutral", mouth = null, look = null, blink = false } = {}) {
-  const P = POSES[pose] || POSES.stand, E = { ...(EXPR[expr] || EXPR.neutral) };
+  const P = typeof pose === "string" ? (POSES[pose] || POSES.stand) : pose, E = { ...(EXPR[expr] || EXPR.neutral) };
+  let skinMat = null;
   if (look) E.look = look;
   const root = new THREE.Group();
   const phys = (o) => new THREE.MeshPhysicalMaterial({ envMap: env, ...o });
@@ -376,8 +381,8 @@ export function makeIshu(env, { pose = "stand", expr = "neutral", mouth = null, 
     const g = new THREE.SphereGeometry(1, 160, 110); g.rotateY(-Math.PI / 2); const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) { const d = v3(p.getX(i), p.getY(i), p.getZ(i)).normalize(); const q = headPoint(d); p.setXYZ(i, q.x, q.y, q.z); }
     g.computeVertexNormals();
-    const skin = phys({ map: skinTexture(mouth || E.mouth), roughness: 0.52, sheen: 0.5, sheenColor: new THREE.Color("#FFB596"), sheenRoughness: 0.5, clearcoat: 0.08, clearcoatRoughness: 0.6, envMapIntensity: 0.4 });
-    head.add(new THREE.Mesh(g, skin));
+    skinMat = phys({ map: skinTex(mouth || E.mouth), roughness: 0.52, sheen: 0.5, sheenColor: new THREE.Color("#FFB596"), sheenRoughness: 0.5, clearcoat: 0.08, clearcoatRoughness: 0.6, envMapIntensity: 0.4 });
+    head.add(new THREE.Mesh(g, skinMat));
   }
   // ears
   for (const s of [-1, 1]) {
@@ -431,7 +436,8 @@ export function makeIshu(env, { pose = "stand", expr = "neutral", mouth = null, 
   // hair
   head.add(makeHair(MAT));
   root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  return { root, head, headPivot };
+  const setMouth = (m) => { const t = skinTex(m || E.mouth); if (skinMat.map !== t) { skinMat.map = t; skinMat.needsUpdate = true; } };
+  return { root, head, headPivot, setMouth };
 }
 
 // ---------------- hair: a scalp cap plus swept clumps ----------------

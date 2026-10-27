@@ -23,3 +23,6 @@ productions/brahmand/voice-test/samples/dialogue/
 productions/brahmand/parts/*/work/cache/
 productions/brahmand/parts/*/work/*.wav
 productions/brahmand/parts/*/work/frames/
+productions/brahmand/parts/*/work/frames-*/
+productions/brahmand/parts/*/work/stills/
+__pycache__/
