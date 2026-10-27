@@ -18,3 +18,18 @@ Re-run (PowerShell, repo root; reads `SARVAM_API_KEY` from `.env`, never prints 
 python productions/brahmand/voice-test/sarvam_voices.py
 python productions/brahmand/voice-test/sarvam_voices.py dialogue kabir_hi_conversational anand_hi_documentary
 ```
+
+## Round 2: HeyGen (ElevenLabs v3 engine), 27 Oct
+
+Ishan: "You may use a better model in the HeyGen connector if you need a better voice." Same two lines, HeyGen's Hindi catalogue voices through the HeyGen connector, engine ElevenLabs `eleven_v3`. **Cost: 4 clips used 4 of the 265 HeyGen Pro premium credits (one per clip; credits reset 5 Nov).**
+
+| | Voice (HeyGen voice id) | Length | Speech-to-text check |
+|---|---|---|---|
+| Ishu | Sunny Sahil (`84c48528a3ee436c9dcf2c968584d97c`) | 7.2 s | every word |
+| Ishu | Aaditya K (`fb16efd4814e4067bb70674943fc73e2`) | 8.4 s | every word, slower, longer pauses |
+| IV-AI | Storyteller Satya (`31adb5a5372049579b8755f33193b320`) | 6.6 s | fast; the name "Stephen Hawking" blurred |
+| IV-AI | Solemn Sachin (`29a15e4c65c84f4ca12b0bde8825666e`) | 10.9 s | clear but very slow, dramatic pauses |
+
+The speech-to-text check scores clarity only, and here it is about level with Sarvam. **Listen side by side:** `samples/compare-ishu-sarvam-kabir-then-heygen-sunny-then-heygen-aaditya.mp3` and `samples/compare-ivai-sarvam-anand-then-heygen-satya-then-heygen-sachin.mp3` (the same line, three voices, 1.2 s apart).
+
+Trade-off for the series: Sarvam costs about Rs 1 per 1,000 characters (a whole 14-minute week is about Rs 13); HeyGen used one premium credit per clip, so a week of about 300 spoken lines would need more than the 265 monthly credits unless lines are merged per speaker turn. HeyGen also returns word timings with every clip, which drive lip sync directly.
