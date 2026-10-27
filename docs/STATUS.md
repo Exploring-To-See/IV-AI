@@ -1,6 +1,6 @@
 # IV-AI status
 
-Updated 26 Oct 2026. This file is the one place that says what IV-AI is, where every piece lives and what happened in each session. Read it before starting IV-AI work.
+Updated 27 Oct 2026. This file is the one place that says what IV-AI is, where every piece lives and what happened in each session. Read it before starting IV-AI work.
 
 ## One home
 
@@ -67,6 +67,7 @@ Work on IV-AI happens in Claude Code against this repo (the Master Repo project'
 | 24 Oct, 23:30 UTC (25 Oct, 05:00 IST) | Nightly self-improvement run | Libraries already in sync (170 each); scouted 2 sources (ASCI's Aug 2026 report on summer ad claims, for the cosmetics claims gap; Sarvam Bulbul TTS with Bengali); prepared impeccable 4.7.1, diagram-design and FilmCraft 0.12.0 on `improve/2026-10-24` (supersedes all earlier improve branches; hyperframes still held); new `node scripts/library.mjs sync` does the two-way library merge (roadmap Phase 2, item 5, script part). See `docs/IMPROVEMENTS.md` |
 | 25 Oct, 12:20 to 14:00 | Master Repo code session | Ishan sent @ai.veerse's carousel (De39wVMAQlT) and asked for a new AI-education channel for Instagram and YouTube. Caption read by WebFetch, slides 1 to 8 from his screenshots: two paths (Wan2GP cartoons written by Claude, Claude-built motion graphics). Built **Chai Pe AI** with a `/team` of four (launch kit, scripts, brand kit, `ai-ya-asli` template) plus the Playground artifact; vetted Wan2GP (licence is now WanGP Community License 2.0, not MIT) and filed it; checked the scam scripts against RBI (2 Feb 2024), FBI IC3 (Dec 2024) and FTC pages. Library 174. Nothing public. |
 | 26 Oct, 00:00 to 06:00 | Master Repo code session | Ishan: "you didn't even do research". A research team of four read 21 YouTube AI-teaching channels, 20 faceless AI animation channels and 27 Instagram AI accounts, and the money rules (YouTube raises new-channel thresholds on 1 Feb 2027; India Shorts pay ~$0.008 per 1,000). Options page (https://claude.ai/artifact/HoTuNQpHFDzknyitCUksue); Ishan chose A + B flagship, voice + Botu + cameo, content only for 3 months. v2 team built the 90-day plan, growth plan, week-1 long scripts (F1, K1), the masterclass (M1) and the `templates/long/kaise-kare` long-video kit. Also vetted and pinned Hypit (video-kit), re-checked OpenMontage (stays read-only), queued the "two cinematic Claude skills" screenshot. Library 176. Nothing public. |
+| 26 to 27 Oct | Master Repo code session | Pivoted to **Brahmand** (Hindi cosmos channel; Chai Pe AI and IV-AI Bharat paused, kept). Ishan loved the lit style frame, asked for the same quality as 7 daily 90 to 120 s parts merged into a Saturday long video, set an approval gate before any further video, English-only on-screen text, and recast: IV-AI = the probe, Ishu = the host. Built cast options (4 Ishu styles, IV-AI sheet) and the channel page kit (`productions/brahmand/cast-v2/`), the week-1 storyboard, fact check and posting kit (`productions/brahmand/scripts/ep01-parts/`), and a 10-page plan PDF (`productions/brahmand/plan-pdf/`). Sarvam SDK set up with the key in gitignored `.env` (`sarvam_chat.py`). Nothing public. |
 
 ## Known gaps
 
