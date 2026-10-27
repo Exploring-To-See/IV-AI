@@ -4,6 +4,8 @@ Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) to
 
 **Gate A answers (26 Oct):** episode 1 approved ("Time Travel Sach Mein Possible Hai?"); money stays content-first for 3 months; **Brahmand is cosmos only** ("never-ending cosmos and universe": space exploration such as SpaceX and ISRO missions, galaxies such as Andromeda, black holes, exoplanets, time and relativity, the future of space travel); **AI topics go to a separate new AI channel**; the first cast (Tara + Pathik, flat vector) was judged **too basic**: the look must be made elite before animation.
 
+**27 Oct (Ishan):** cast is now **Ishu** (curious, a man, cartoon based on Ishan's photo) and **IV-AI** (the space probe from the style frame, who knows); Tara and the name Pathik are retired. **All on-screen text is English** (Roman script), even when the speech is Hindi + English. Gate: no further videos until Ishan confirms the character designs and the channel page design.
+
 This file is the source of truth for the channel. Change it here first.
 
 ## 1. The promise

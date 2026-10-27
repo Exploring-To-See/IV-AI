@@ -19,3 +19,4 @@
 - 2026-10-26: overlap the neck into the head and shift the pivot or a big head floats; ink on lit glass with rounded V mouths reads friendlier than glow-line mouths.
 - 2026-10-26: a DOM-only lit frame (PNG layers, SVG plane, one state function of time) renders a 15 s 1080p scene in about 1.5 min with no WebGL, far cheaper than three.js frames.
 - 2026-10-26: Whisper small never hears a spelled-out letter ("ए"); letter-by-letter lines need a human listen. loudnorm needs two passes for a dynamic mix.
+- 2026-10-27 Ishan's rule (all channels): on-screen text is ENGLISH (Roman script) only, even for Hindi or Hinglish speech; no Devanagari on screen, thumbnails, banners or captions. Logos may keep a Devanagari secondary mark only if Ishan approves it.

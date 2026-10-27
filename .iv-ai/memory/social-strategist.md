@@ -8,3 +8,4 @@
 - 2026-10-27: a "states compared" shelf collides with the place-ranking guardrail (BNS s.196); convert to counts, ranges, by-type charts and rewrite titles before scheduling.
 - 2026-10-27: data-dated episodes in a one-week-ahead pipeline: build the frame early, leave the chart slot empty, move the go to the Friday after the release.
 - 2026-10-27: before the first long video exists, Shorts have no Related-video target; point the pinned comment at the launch date. Count characters with a script, emoji as both 1 and 2.
+- 2026-10-27 Ishan's rule: on-screen text, captions, thumbnails and covers are ENGLISH (Roman script) only, even when speech is Hindi/Hinglish. Devanagari stays only in TTS input.

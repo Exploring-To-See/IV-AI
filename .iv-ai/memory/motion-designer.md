@@ -18,3 +18,4 @@
 - 2026-10-26: a cube-map sky baked with mipmaps or pixel speckle turns stars into square blocks; draw point stars as a separate shader. A loud sun (900) in the environment map blows out gold foil; keep it ~30 to 160.
 - 2026-10-26: build characters from joints (capsules, smooth closed curves), not hand-written paths; full-bleed WebGL canvas trips canvas_content_at_edge, mark it data-layout-allow-overflow.
 - 2026-10-26: Kokoro reads "!" cleaner than "।" on a short Hindi line; check lines with Whisper from in-memory audio (PyAV rejects file paths in this container).
+- 2026-10-27 Ishan's rule: on-screen text, captions, thumbnails and covers are ENGLISH (Roman script) only, even when speech is Hindi/Hinglish. Devanagari stays only in TTS input.

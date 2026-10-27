@@ -1,0 +1,528 @@
+# Brahmand Ep 01 in 7 daily parts ("Bhaag"). Source for gen_parts.py.
+# Speakers: T = Tara (the curious one, was "A"), P = Pathik (the one who knows, was "B").
+# Line flags in brackets: S = Short only, L = long cut only, N = new line (not in the Gate A script),
+#   E = edited from the Gate A script (trimmed, merged, or Tara's verbs/addressing made feminine).
+#   No flag = word for word from the Gate A script (ep01.src).
+# Shot header: ## id | label | hold=seconds after the shot | kit=asset,asset | only=S or L (optional) | from=Gate A beat
+# V = visual (16:9 master), R = 9:16 reframe (what moves to the centre column), ~ = Roman caption.
+
+# COLD | Cold open (long video only) | Ek hafta, ek sawaal
+## C.01 | Flash-forward montage | hold=0.3 | kit=globe-flight,cosmic-sky,phone-map | from=new
+V [MG] Three 3 to 4 s flash-forwards cut on Pathik's three clauses, each a shot from later in the week: the two airliners looping the lit globe with clock icons (Part 3), cosmic-ray tracks raining over the town (Part 3), the phone map pin sliding off the road with "+10 km / din" (Part 5). No captions on the flashes other than the burned-in line captions.
+R Long video only, no 9:16 version.
+P[N]: घड़ियाँ, जो हवाई जहाज़ में दुनिया घूमकर लौटीं, और उनका टाइम बदल चुका था। कण, जिन्हें ज़मीन तक पहुँचना ही नहीं चाहिए था। और तुम्हारा फ़ोन, जो आइंस्टीन के बिना रोज़ भटक जाता।
+~ Ghadiyan jo *hawai jahaz* mein duniya ghoomkar lautin, aur unka time badal chuka tha. Kan jinhe zameen tak *pahunchna hi nahi* chahiye tha. Aur tumhara *phone*, jo Einstein ke bina roz bhatak jaata.
+## C.02 | The big question | hold=0.3 | kit=ticket,time-door,tara | from=1.2
+V [MG] The "→ FUTURE" ticket flips to "← PAST" with a "?" stamp; the "ateet" door opens a crack (Part 6/7 assets). [CHAR] Tara leans in, serious.
+R Long video only.
+T[N]: और सबसे बड़ा सवाल? क्या कोई पीछे जा सकता है?
+~ Aur sabse bada sawaal? Kya koi *peeche* ja sakta hai?
+## C.03 | Into the party, title card | hold=2.5 | kit=rooftop,pathik,party-room,title-card | from=1.2
+V [CHAR] Pathik on the rooftop, talk pose; on "पार्टी" the frame dissolves into the empty party room. On the 2.5 s hold the title card "TIME TRAVEL: SACH MEIN?" builds in Devanagari and Roman with the ब्रह्मांड wordmark small, ambient swell.
+R Long video only.
+P[N]: चलो, शुरू करते हैं एक पार्टी से, जिसमें कोई नहीं आया।
+~ Chalo, shuru karte hain ek *party* se, jismein *koi nahi aaya*.
+
+# PART 1 | Hawking ki party, jismein koi nahi aaya
+title: Hawking Ne Party Di, Aur Koi Nahi Aaya | Time Travel, Bhaag 1 | हिंदी
+alt: Hawking Ki Party Mein Koi Kyun Nahi Aaya? | Bhaag 1
+hook: पार्टी में कोई नहीं आया | Party mein koi nahi aaya
+payoff: The party was an experiment, and one kind of time travel is already proven; the rule behind it: light's speed is the same for everyone.
+tease: Kal, Bhaag 2: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.
+## 1.01 | Grab: the empty room | hold=0.4 | kit=party-room,photo-frame,info-card | from=1.1
+V [AI-plate] Frame 0 is already inside the empty party room in the lit style (labelled "illustration"): pastel balloons, untouched champagne flutes and small plates on a white tablecloth, a hand-lettered banner WELCOME TIME TRAVELLERS, one warm practical lamp, deep navy shadows; slow push-in toward the banner. Very soft clock tick. On "स्टीफ़न हॉकिंग" a real photo card (NASA photo from images.nasa.gov first, else a Wikimedia Commons file whose page shows a free licence; never an AI likeness). Date chip "28 June 2009 · Cambridge" on line 2.
+R Banner and table move to the centre column, camera pushes on the banner; hook text in the top third; the photo card drops in under the hook text, the date chip under the photo.
+P[N]: स्टीफ़न हॉकिंग ने एक पार्टी रखी। और एक भी मेहमान नहीं आया।
+~ *Stephen Hawking* ne ek party rakhi. Aur *ek bhi mehmaan nahi* aaya.
+P[E]: अट्ठाईस जून, दो हज़ार नौ, कैम्ब्रिज। गुब्बारे, शैम्पेन, खाना, सब तैयार था।
+~ *28 June 2009*, Cambridge. Gubbare, champagne, khaana, sab taiyaar tha.
+## 1.02 | Tara: why? | hold=0 | kit=rooftop,tara,pathik | from=1.1
+V [CHAR] Rooftop two-shot at night (the style-frame set): Tara on the ledge turns from her binoculars, surprised; Pathik hovers right, half-lit by the string lights.
+R Stack: Pathik upper third over the sky, caption band, Tara head-and-shoulders below it; the water tank and string lights frame the top edge.
+T: क्यों? इतने बड़े वैज्ञानिक की पार्टी में, कोई नहीं?
+~ *Kyun?* Itne bade vaigyanik ki party mein koi nahi?
+## 1.03 | The invitation went out after | hold=0.3 | kit=envelope,party-room | from=1.2
+V [MG] On the party table an envelope stamped "SENT AFTER THE PARTY" flips over; a dotted arrow loops from a future calendar page back to "28 June 2009". No exact sending date on screen (sources differ).
+R Envelope centred; the dotted loop runs vertically: future page at the top, the party date at the bottom.
+P: क्योंकि इनविटेशन, पार्टी ख़त्म होने के बाद भेजा गया। आ सकता था सिर्फ़ वो, जो भविष्य से टाइम ट्रैवल करके आए।
+~ Kyunki invitation *party ke baad* bheja gaya. Aa sakta tha sirf woh jo *future se* time travel karke aaye.
+## 1.04 | It was an experiment | hold=0.5 | kit=rooftop,tara | from=1.1, 1.2
+V [CHAR] Tara single: surprised on "ओह!", then think pose, a little deflated on "नामुमकिन".
+R Tara medium close in the centre column, binoculars strap visible; Pathik off screen (his light falls on her right side).
+T: ओह! तो ये पार्टी असल में एक एक्सपेरिमेंट था!
+~ Oh! Toh ye party asal mein ek *experiment* tha!
+T: तो बात ख़त्म? टाइम ट्रैवल नामुमकिन है?
+~ Toh baat khatam? Time travel *naamumkin* hai?
+## 1.05 | The promise: planes, labs, your phone | hold=0.4 | kit=rooftop,tara,pathik,icon-set | from=1.2
+V [MG] Over the sky above the rooftop three lit icons switch on, one per word: plane, lab clock, phone with a map pin. [CHAR] Pathik point; Tara points at her own phone on "मेरे फ़ोन में?".
+R Icons stack in a vertical column above Pathik (plane, clock, phone from top to bottom); Tara's phone hand comes up into the lower centre.
+P: इतनी जल्दी नहीं। एक तरह का टाइम ट्रैवल, साबित हो चुका है। हवाई जहाज़ में, लैब में, और तुम्हारी जेब के फ़ोन में भी।
+~ Itni jaldi nahi. Ek tarah ka time travel *saabit* ho chuka hai: hawai jahaz mein, lab mein, aur tumhari jeb ke *phone* mein bhi.
+T: मेरे फ़ोन में?
+~ Mere *phone* mein?
+## 1.06 | Tara's watch | hold=0 | kit=tara,clock-prop | from=2.1
+V [CHAR] Tara close, holding up her wristwatch next to Pathik's screen face (his face shows a clock for a beat).
+R Watch and Pathik's screen side by side in the centre column, Tara's face above them.
+T[E]: पर पहले ये बताओ, टाइम तो टाइम है ना? मेरी घड़ी और तुम्हारी घड़ी, एक ही रफ़्तार से चलती हैं।
+~ Par pehle ye batao: *time toh time hai* na? Meri ghadi aur tumhari ghadi ek hi raftaar se chalti hain.
+## 1.07 | Newton's one big clock | hold=0.3 | kit=clock-prop,starfield | from=2.1
+V [MG] One giant brass clock (lit 3D prop) hangs over the Milky Way, ticking in sync with many small clocks below it. On "ग़लत" the small clocks drift out of sync.
+R The big clock sits in the top half of the centre column, the small clocks in rows under it.
+P: न्यूटन भी यही मानते थे। जैसे पूरे ब्रह्मांड में एक ही बड़ी घड़ी है, जो हर जगह एक साथ टिक-टिक करती है।
+~ *Newton* bhi yahi maante the: poore brahmand mein jaise ek hi badi ghadi hai, jo har jagah ek saath tik-tik karti hai.
+T: और ये ग़लत है?
+~ Aur ye *galat* hai?
+## 1.08 | 1905: Einstein's paper | hold=0.3 | kit=photo-frame,info-card | from=2.1
+V [IMG] Einstein portrait from Wikimedia Commons, a file whose page says public domain (the 1921 Ferdinand Schmutzer portrait is a candidate; page not opened). Chip "On the Electrodynamics of Moving Bodies, 1905".
+R Portrait in the top half of the centre column, the paper chip under it.
+P[E]: उन्नीस सौ पाँच में अल्बर्ट आइंस्टीन ने एक पेपर छापा। उसमें एक सीधा सा नियम था, जिसने ये पूरी तस्वीर उलट दी।
+~ *1905* mein Albert Einstein ne ek paper chhapa. Usmein ek seedha sa niyam tha jisne poori tasveer ulat di.
+## 1.09 | The rule | hold=0.3 | kit=rooftop,tara,pathik,light-ray,info-card | from=2.2
+V [MG] Pathik point: a light ray streaks across the sky; two observer tags (one standing, one in a rocket) both read the same "c". Counter "c = 299,792,458 m/s (exact)".
+R The ray crosses diagonally top-left to bottom-right; both observer tags and the counter stack in the centre column; Pathik upper right.
+T: कौन सा नियम?
+~ Kaun sa *niyam*?
+P[E]: लाइट की स्पीड हर देखने वाले के लिए एक जैसी है। तुम खड़ी हो, या रॉकेट में भाग रही हो, लाइट तुम्हें हमेशा लगभग तीन लाख किलोमीटर प्रति सेकंड से ही चलती दिखेगी।
+~ *Light ki speed* har dekhne waale ke liye ek jaisi hai. Khadi ho ya rocket mein bhaag rahi ho, light hamesha lagbhag *3 lakh km/s* se chalti dikhegi.
+## 1.10 | 7.5 laps of the Earth in a second | hold=1.2 | kit=earth,light-ray,info-card | from=2.2
+V [MG] The lit Earth module, a light ray lapping it; counter 1 → 7.5 in exactly one second of screen time, then a slowed replay.
+R Earth in the upper half of the centre column, counter under it; the ray's loop is a tilted ellipse so it reads in the narrow frame.
+T: तीन लाख किलोमीटर, एक सेकंड में?
+~ 3 lakh km, *ek second* mein?
+P: हाँ। एक सेकंड में, धरती के लगभग साढ़े सात चक्कर।
+~ Haan. Ek second mein dharti ke lagbhag *7.5 chakkar*.
+## 1.11 | Kal: Bhaag 2 | hold=1.0 | kit=rooftop,tara,pathik,train,part-pill | only=S | from=new
+V [CHAR] Two-shot; behind the parapet a ghost of tomorrow's train passes with the light clock on board. End pill "Bhaag 2 · kal".
+R Stack as 1.02; the ghost train crosses behind Tara; the pill sits above the bottom UI zone.
+P[S,N]: और यहीं से टाइम खिंचने लगता है। कल, भाग दो में: एक ट्रेन, एक टॉर्च, और एक घड़ी जो धीमी हो जाती है।
+~ Aur yahin se *time khinchne* lagta hai. *Kal, Bhaag 2*: ek train, ek torch, aur ek ghadi jo *dheemi* ho jaati hai.
+## 1.11L | Bridge (long cut) | hold=0.5 | kit=rooftop,tara,pathik | only=L | from=new
+V [CHAR] Two-shot, Pathik leans in.
+R Long cut only.
+P[L,N]: और यहीं से, टाइम खिंचने लगता है।
+~ Aur yahin se *time khinchne* lagta hai.
+
+# PART 2 | Chalti ghadi dheemi chalti hai
+title: Chalti Hui Ghadi Dheemi Chalti Hai: Einstein Ka Torch Test | Time Travel, Bhaag 2 | हिंदी
+alt: Train Mein Torch Jalao, Aur Time Badal Jaata Hai | Bhaag 2
+hook: चलती घड़ी, धीमी घड़ी | Chalti ghadi, dheemi ghadi
+payoff: Light's speed cannot add up, so time does: a moving clock ticks slower for an outside observer (time dilation), and that includes your heartbeat and ageing.
+tease: Kal, Bhaag 3: woh ghadiyan jo hawai jahaz mein duniya ghoomkar lautin.
+## 2.01 | Hook: the clock on the train | hold=0.3 | kit=train,light-clock,part-pill | only=S | from=new
+V [MG] Frame 0 already moving: a light clock (two mirrors, one photon) rides on a passing train; inside it the photon goes straight up and down. Hook text over it.
+R The train crosses horizontally in the lower middle; the light clock is scaled up into the centre column above it.
+P[S,N]: चलती हुई घड़ी, धीमी चलती है। समझने के लिए, बस एक ट्रेन चाहिए।
+~ *Chalti hui ghadi dheemi* chalti hai. Samajhne ke liye bas ek *train* chahiye.
+## 2.02 | Rajdhani and the ball | hold=0.2 | kit=train,tara,info-card | from=2.3
+V [MG] Flat-lit side view of a generic Indian express train (no railway logos) at "100 km/h"; Tara inside throws a ball forward "20 km/h"; a platform figure's readout says "120". [CHAR] Tara smug on "आसान है".
+R Train runs left to right across the middle third; the three readouts stack in the centre column (100, +20, = 120); Tara's window is framed in the centre.
+P[E]: सोचो, तुम राजधानी एक्सप्रेस में हो। ट्रेन सौ की स्पीड पर है, और तुम आगे एक गेंद फेंकती हो, बीस की स्पीड से। प्लेटफ़ॉर्म वाले को गेंद कितनी तेज़ दिखेगी?
+~ Socho, tum *Rajdhani Express* mein ho. Train 100 ki speed pe, tum aage gend phenkti ho 20 ki speed se. Platform waale ko gend kitni tez dikhegi?
+T: एक सौ बीस। आसान है।
+~ *120.* Aasaan hai.
+## 2.03 | The torch breaks the plus sign | hold=0.3 | kit=train,light-ray,info-card,tara | from=2.3
+V [MG] The ball becomes a torch beam; both readouts (train and platform) lock at "c"; the "+" sign shakes and breaks. [CHAR] Tara surprised.
+R Same as 2.02; the broken "+" is the centre of the frame.
+P: गेंद के लिए हाँ। पर अब गेंद की जगह टॉर्च जलाओ। ट्रेन में तुम्हें भी, और प्लेटफ़ॉर्म वाले को भी, लाइट बिल्कुल उतनी ही तेज़ दिखेगी। ज़रा भी ज़्यादा नहीं।
+~ Gend ke liye haan. Par ab gend ki jagah *torch* jalao. Tumhe bhi aur platform waale ko bhi, light *bilkul utni hi* tez dikhegi. Zara bhi zyada nahi.
+T: ये कैसे हो सकता है? स्पीड तो जुड़नी चाहिए।
+~ Ye kaise ho sakta hai? Speed toh *judni* chahiye.
+## 2.04 | Speed = distance ÷ time | hold=0.5 | kit=rooftop,pathik,info-card | from=2.3
+V [MG] Lit info card "speed = doori ÷ time": "c" locked in place, "doori" and "time" start to wobble. [CHAR] Pathik talk.
+R Card in the centre column, Pathik above it.
+P: स्पीड मतलब, दूरी भाग टाइम। अगर लाइट की स्पीड नहीं बदल सकती, तो बदलेगा कुछ और। दूरी, और टाइम।
+~ Speed matlab *doori ÷ time*. Agar light ki speed nahi badal sakti, toh badlega kuch aur: *doori aur time*.
+## 2.05 | The light clock | hold=0.2 | kit=light-clock | from=2.4
+V [MG] The light clock alone: two mirrors face to face, a photon bouncing, one soft tick per bounce.
+R Mirrors stacked vertically in the centre column (the up-down motion suits the tall frame).
+P: एक खिलौना घड़ी सोचो। दो शीशे, आमने-सामने। लाइट की एक किरण ऊपर-नीचे टकराती रहती है। हर टक्कर, एक टिक।
+~ Ek *khilauna ghadi* socho. Do sheeshe aamne-saamne, light ki ek kiran upar-neeche takraati hai. Har takkar, *ek tick*.
+## 2.06 | Inside straight, outside zig-zag | hold=1.2 | kit=light-clock,train,tara | from=2.4
+V [MG] The clock rides on the train: inside view straight up and down; outside view a zig-zag, longer path, ticks visibly slower. Label "time dilation". Keep the geometry exact (same photon speed in both views). [CHAR] Tara traces the zig-zag with a finger.
+R The two views stack: inside view in the top half, outside view in the bottom half, each full width; the label between them.
+P: अब ये घड़ी ट्रेन में रख दो। अंदर वाले को लाइट सीधी ऊपर-नीचे दिखती है। पर बाहर वाले को लाइट तिरछी चलती दिखती है, ज़िगज़ैग। रास्ता लंबा।
+~ Ab ye ghadi train mein rakh do. Andar waale ko light seedhi dikhti hai. Bahar waale ko *zig-zag*. Raasta *lamba*.
+T: और स्पीड वही है, तो लंबे रास्ते में ज़्यादा टाइम लगेगा।
+~ Aur speed wahi hai, toh lambe raaste mein *zyada time* lagega.
+P: बिल्कुल! बाहर वाले के हिसाब से, चलती हुई घड़ी धीमी टिकती है। इसे कहते हैं टाइम डाइलेशन।
+~ Bilkul! Bahar waale ke hisaab se chalti hui ghadi *dheemi* tick karti hai. Ise kehte hain *time dilation*.
+## 2.07 | Every clock, even you | hold=0.8 | kit=life-clocks,rooftop,tara,pathik | from=2.5
+V [MG] A row of "clocks": a heartbeat line, Tara's cutting chai on the parapet cooling (steam fading), a candle burning down; all slow together when the row starts moving. [CHAR] Tara surprised on "धीरे बूढ़ा"; Pathik calm.
+R The row becomes a column (heartbeat, chai, candle from top to bottom) in the centre; characters off screen except Tara's reaction cut-in at the bottom.
+T: रुको। ये सिर्फ़ उस खिलौना घड़ी के साथ होगा ना?
+~ Ruko. Ye sirf us *khilaune* ke saath hoga na?
+P: नहीं, हर घड़ी के साथ। दिल की धड़कन, चाय का ठंडा होना, बूढ़ा होना। चलती हुई चीज़ का पूरा टाइम ही धीमा चलता है।
+~ Nahi, *har ghadi* ke saath. Dil ki dhadkan, chai ka thanda hona, boodha hona. Chalti cheez ka *poora time* dheema chalta hai.
+T: तो जो तेज़ भागता है, वो धीरे बूढ़ा होता है?
+~ Toh jo tez bhaagta hai, woh *dheere boodha* hota hai?
+## 2.08 | Too small for a normal clock | hold=0.3 | kit=rooftop,tara,pathik,clock-prop | from=2.5
+V [CHAR] Two-shot; Pathik projects an atomic-clock icon (the clock prop, lab version) on his screen face.
+R Stack as 1.02; the atomic-clock icon on Pathik's screen is the centre of the upper third.
+P[E]: बाहर वाले के हिसाब से, हाँ। पर रोज़ की स्पीड पर फ़र्क़ इतना छोटा है, कि उसे पकड़ने के लिए एटॉमिक क्लॉक चाहिए।
+~ Bahar waale ke hisaab se, haan. Par roz ki speed pe farq itna chhota hai ki use pakadne ke liye *atomic clock* chahiye.
+T: और किसी ने सच में ये नापा है?
+~ Aur kisi ne *sach mein* ye naapa hai?
+## 2.09 | Kal: Bhaag 3 | hold=1.0 | kit=rooftop,pathik,globe-flight,part-pill | only=S | from=2.5
+V [MG] An airliner's beacon crosses the night sky above the rooftop (the style-frame plane), a small clock icon riding on it. End pill "Bhaag 3 · kal".
+R The plane crosses the top third; pill above the bottom UI zone.
+P[S,E]: नापा है। कल, भाग तीन में: वो घड़ियाँ, जो हवाई जहाज़ में दुनिया घूमकर लौटीं।
+~ Naapa hai. *Kal, Bhaag 3*: woh ghadiyan jo *hawai jahaz* mein duniya ghoomkar lautin.
+## 2.09L | Bridge and soft CTA (long cut) | hold=0.5 | kit=rooftop,tara,pathik,globe-flight,subscribe-pill | only=L | from=2.5, 2.6
+V [CHAR] Both face camera, wide two-shot; a small subscribe pill animates under them (no bell spam, no arrows). The plane beacon crosses behind.
+R Long cut only.
+P[L]: नापा है। एक बार तो घड़ियों को हवाई जहाज़ में बिठाकर, दुनिया के चक्कर लगवाए गए।
+~ Naapa hai. Ek baar toh ghadiyon ko *hawai jahaz* mein bithaakar duniya ke chakkar lagwaaye gaye.
+T[L]: अच्छा सुनो, अगर अब तक मज़ा आ रहा है, तो ब्रह्मांड को सब्सक्राइब कर लो। हर वीक, एक बड़ा सवाल, कहानी की तरह।
+~ Accha suno: agar ab tak mazaa aa raha hai, toh *Brahmand* ko subscribe kar lo. Har week ek bada sawaal, *kahani ki tarah*.
+P[L]: तो चलो, सबूत देखते हैं।
+~ Toh chalo, *saboot* dekhte hain.
+
+# PART 3 | Saboot: hawai jahaz, ghadiyan aur muon
+title: 1971 Mein Ghadiyan Duniya Ghoomkar Aayin, Aur Unka Time Badal Gaya | Time Travel, Bhaag 3 | हिंदी
+alt: Jo Kan Zameen Tak Pahunchne Hi Nahi Chahiye, Woh Pahunchte Hain | Bhaag 3
+hook: घड़ियाँ उड़ीं, टाइम बदला | Ghadiyan udin, time badla
+payoff: Measured twice: atomic clocks flown round the world came back changed, close to Einstein's numbers; and muons that should die after about 660 m reach the ground.
+tease: Kal, Bhaag 4: oonchi building ki aakhri manzil waala jaldi boodha kyun hota hai.
+## 3.01 | Hook: four clocks went round the world | hold=0.3 | kit=globe-flight,year-card | from=3.1 (Shorts table #4 hook)
+V [MG] Frame 0: two generic airliners (no livery) loop a lit globe, one east, one west, small clock icons on board; year card "October 1971" in the history-mini-doc manner.
+R Globe centred in the upper two-thirds; the two flight loops are drawn as tilted rings around it; year card in the top third under the hook text.
+P[E]: उन्नीस सौ इकहत्तर में, चार घड़ियाँ हवाई जहाज़ से दुनिया घूमकर आईं, और उनका टाइम बदल चुका था।
+~ *1971* mein chaar ghadiyan *hawai jahaz* se duniya ghoomkar aayin, aur unka *time badal* chuka tha.
+## 3.02 | Hafele and Keating | hold=0.2 | kit=globe-flight,info-card,tara | from=3.1
+V [MG] The globe; a ground clock labelled "US Naval Observatory" waits on the map; names chip "Hafele & Keating". [CHAR] Tara cut-in on "फिर?".
+R Ground clock and names chip stack under the globe in the centre column.
+P[E]: दो वैज्ञानिक, हेफ़ेले और कीटिंग, चार एटॉमिक क्लॉक लेकर आम यात्री विमानों में बैठे। पहले पूरब की तरफ़ दुनिया का एक चक्कर, फिर पश्चिम की तरफ़।
+~ Do vaigyanik, *Hafele aur Keating*, chaar atomic clock lekar aam yatri vimaanon mein baithe. Pehle *poorab* ki taraf duniya ka ek chakkar, phir *pashchim* ki taraf.
+T: फिर? घड़ियाँ बदलीं?
+~ Phir? Ghadiyan *badlin*?
+## 3.03 | The result | hold=0.8 | kit=info-card,tara | from=3.2
+V [MG] Two big readouts: "EAST: −59 ns (±10)" in cool blue, "WEST: +273 ns (±7)" in Marigold; a small grey line under each "Einstein's prediction: −40 ±23 / +275 ±21". [CHAR] Tara surprised on "पीछे भी, और आगे भी?".
+R The two readouts stack (EAST above WEST) in the centre column; Tara's reaction cut-in under them.
+P: पूरब वाले सफ़र में, उड़ती घड़ियाँ लगभग उनसठ नैनोसेकंड पीछे रह गईं। और पश्चिम वाले सफ़र में, लगभग दो सौ तिहत्तर नैनोसेकंड आगे निकल गईं।
+~ Poorab waale safar mein ghadiyan lagbhag *59 nanosecond peeche*. Pashchim waale mein lagbhag *273 nanosecond aage*.
+T: एक मिनट। पीछे भी, और आगे भी? ये तो उल्टा-पुल्टा है।
+~ Ek minute. *Peeche bhi aur aage bhi?* Ye toh ulta-pulta hai.
+## 3.04 | Why: speed, height, and Earth's spin | hold=0.3 | kit=earth,globe-flight | from=3.2
+V [MG] The lit Earth seen from above the North Pole with an eastward spin arrow; the eastbound plane's arrow adds to it, the westbound plane's arrow subtracts. A small "oonchaai" tag on both planes (paid off in Part 4).
+R Earth centred; arrows curve around it; the "oonchaai" tag sits in the top third.
+P[S,E]: क्योंकि दो असर एक साथ थे। स्पीड, और ऊँचाई, जिसकी बात कल करेंगे। धरती ख़ुद भी पूरब की तरफ़ घूमती है, तो पूरब वाला जहाज़, असल में ज़्यादा तेज़ चल रहा था।
+~ Kyunki do asar ek saath the: *speed* aur *oonchaai*, jiski baat kal karenge. Dharti khud bhi poorab ki taraf ghoomti hai, toh poorab waala jahaz asal mein *zyada tez* tha.
+P[L,E]: क्योंकि दो असर एक साथ थे। स्पीड, और ऊँचाई, जिसकी बात अभी आगे करेंगे। धरती ख़ुद भी पूरब की तरफ़ घूमती है, तो पूरब वाला जहाज़, असल में ज़्यादा तेज़ चल रहा था।
+~ Kyunki do asar ek saath the: *speed* aur *oonchaai*, jiski baat abhi aage karenge. Dharti khud bhi poorab ki taraf ghoomti hai, toh poorab waala jahaz asal mein *zyada tez* tha.
+## 3.05 | Close to Einstein; what a nanosecond is | hold=0.6 | kit=info-card,rooftop,tara,pathik | from=3.2
+V [MG] Chip "1 ns = 1/1,000,000,000 s". [CHAR] Two-shot, Tara counting zeros on her fingers.
+R Stack as 1.02; the chip sits in the caption-free gap above Tara.
+P: और नतीजे, आइंस्टीन की थ्योरी से निकले अंदाज़ों के क़रीब बैठे।
+~ Aur nateeje Einstein ki theory ke *andaazon ke kareeb* baithe.
+T: नैनोसेकंड मतलब कितना?
+~ *Nanosecond* matlab kitna?
+P[E]: एक सेकंड का, एक अरबवाँ हिस्सा। छोटा सा फ़र्क़, पर इसने दिखा दिया, कि टाइम सच में खिंचता है।
+~ Ek second ka *ek arabvaan* hissa. Chhota sa farq, par isne dikha diya ki time *sach mein khinchta* hai.
+## 3.06 | Muons over your head | hold=0.3 | kit=rooftop,tara,pathik,cosmic-sky | from=3.3
+V [MG+3D] The style-frame tilt up from the rooftop to the sky: faint cosmic-ray streaks strike the top of the atmosphere and branch into thin glowing tracks raining down over the sleeping town (labelled "illustration"). [CHAR] Tara puzzled on "मिठाई"; Pathik laughs.
+R The vertical frame suits the tilt: the full sky-to-roof column, tracks falling straight down the centre; Tara small at the bottom on the ledge.
+T: ये तो घड़ियों की बात हुई। कुछ असली चीज़ भी?
+~ Ye toh ghadiyon ki baat hui. Kuch *asli cheez* bhi?
+P: असली चीज़, अभी तुम्हारे सिर के ऊपर से गुज़र रही है। म्यूऑन।
+~ Asli cheez abhi tumhare *sir ke upar* se guzar rahi hai: *muon*.
+T: म्यूऑन? ये कौन सी मिठाई है?
+~ Muon? Ye kaun si *mithai* hai?
+## 3.07 | 2 microseconds, 660 metres | hold=0.3 | kit=cosmic-sky,muon-drop,info-card | from=3.3, 3.4
+V [MG] A muon icon falls from the top of the atmosphere; chip "~2.2 µs"; a "no time dilation" ghost path fades out after "~660 m" on an altitude scale.
+R The altitude scale runs top (atmosphere) to bottom (ground) in the centre column; the ghost path stops well above the ground.
+P[E]: एक बहुत छोटा कण। जब कॉस्मिक किरणें, हमारे वायुमंडल के ऊपरी हिस्से से टकराती हैं, तो म्यूऑन बनते हैं। और ये औसतन, लगभग दो माइक्रोसेकंड में ख़त्म हो जाते हैं।
+~ Ek bahut chhota *kan*. Cosmic kirnein jab vaayumandal ke upari hisse se takraati hain, toh muon bante hain. Aur ye ausatan lagbhag *2.2 microsecond* mein khatam.
+T: दो माइक्रोसेकंड में, ये कितनी दूर जा पाएँगे?
+~ 2 microsecond mein ye *kitni door* ja paayenge?
+P[E]: लाइट की स्पीड से भी चलें, तो भी कोई साढ़े छह सौ मीटर। ज़मीन से बहुत पहले, ख़त्म।
+~ Light ki speed se bhi chalein, toh bhi koi *660 metre*. Zameen se bahut pehle *khatam*.
+## 3.08 | They reach the ground | hold=0.8 | kit=muon-drop,info-card,tara | from=3.4
+V [MG] The real path reaches the ground. Then a mountain silhouette "Echo Lake, 3,240 m" and a city "Denver, 1,616 m" with muon counters on both, chip "1940 · Rossi & Hall: count matched time dilation, roughly" (the spoken Rossi–Hall line is cut; the chip carries it). [CHAR] Tara points up, then surprised.
+R Mountain at the top, city at the bottom of the centre column, counters beside each; chip in the top third.
+T[E]: पर तुमने कहा, अभी मेरे सिर के ऊपर से गुज़र रहे हैं।
+~ Par tumne kaha abhi *mere sir ke upar* se guzar rahe hain.
+P[E]: यही तो! वो ज़मीन तक पहुँचते हैं। क्योंकि हमारे हिसाब से, उनकी घड़ी धीमी चलती है। उनके दो माइक्रोसेकंड, हमारे लिए कई गुना लंबे हो जाते हैं।
+~ Yahi toh! Woh zameen tak pahunchte hain, kyunki hamare hisaab se unki *ghadi dheemi* hai. Unke 2 microsecond hamare liye *kai guna lambe*.
+## 3.09 | Kal: Bhaag 4 | hold=1.0 | kit=rooftop,tara,pathik,tower,part-pill | only=S | from=new
+V [CHAR] Two-shot; a lit apartment tower on the skyline gets a tiny clock on its top floor. End pill "Bhaag 4 · kal".
+R The tower stands in the centre column behind Pathik; pill above the bottom UI zone.
+P[S,N]: कल, भाग चार में: क्यों ऊँची बिल्डिंग की आख़िरी मंज़िल वाला, जल्दी बूढ़ा होता है।
+~ *Kal, Bhaag 4*: kyun oonchi building ki *aakhri manzil* waala *jaldi boodha* hota hai.
+
+# PART 4 | Gravity bhi time ko dheema karti hai
+title: Aapka Sir Aapke Pairon Se Zyada Boodha Hai. Bahut Thoda, Par Sach | Time Travel, Bhaag 4 | हिंदी
+alt: Upar Ki Manzil Waale Jaldi Boodhe Hote Hain (Nanosecond Se) | Bhaag 4
+hook: सिर, पैरों से ज़्यादा बूढ़ा | Sir, pairon se zyada boodha
+payoff: Gravity slows time: higher clocks run faster, measured by NIST over 33 cm (about 90 ns in 79 years) and by JILA over 1 mm; head vs feet is a few hundred nanoseconds in a lifetime.
+tease: Kal, Bhaag 5: yahi chhota farq ek machine ke liye bahut bada hai, aur woh tumhari jeb mein hai.
+## 4.01 | Hook: head older than feet | hold=0.3 | kit=rooftop,tara,clock-prop | from=4.4 (Shorts table #2 hook)
+V [CHAR] Frame 0: Tara standing full height on the rooftop, touching her head, then her feet; two tiny clocks float by her head and her feet, the head clock ticking a hair faster. Pathik's voice from off screen.
+R The best vertical shot of the week: Tara full height in the centre column, head clock at the top, feet clock at the bottom. 16:9: Tara centre-left, clocks on her right.
+T[E]: मेरा सिर, मेरे पैरों से ज़्यादा बूढ़ा है?
+~ *Mera sir*, mere *pairon se zyada boodha* hai?
+P[E]: टेक्निकली, हाँ। और इसकी वजह है, ग्रैविटी।
+~ *Technically, haan.* Aur iski wajah hai *gravity*.
+## 4.02 | 1915: gravity bends space and time | hold=0.3 | kit=spacetime-grid,earth,clock-prop,year-card | from=4.1
+V [MG] The lit rubber-sheet grid denting under Earth, small clocks on the grid: the clocks deep in the dent tick slowest. Year chip "1915".
+R Grid seen at a steeper angle so the dent fills the centre column; year chip top third.
+P: उन्नीस सौ पंद्रह में, आइंस्टीन एक क़दम और आगे गए। उनकी नई थ्योरी में, ग्रैविटी का मतलब है, स्पेस और टाइम का मुड़ना।
+~ *1915* mein Einstein ek kadam aur aage gaye. Nayi theory mein gravity ka matlab hai *space aur time ka mudna*.
+T: स्पेस मुड़ता है, ये सुना है। टाइम कैसे मुड़ता है?
+~ Space mudta hai, suna hai. *Time kaise mudta* hai?
+## 4.03 | Near heavy things, time runs slow | hold=0.5 | kit=spacetime-grid,black-hole | from=4.1
+V [MG] On "भारी चीज़" a 2 s flash of the existing black-hole shader plate as the extreme heavy object (no numbers on screen), then back to the grid, where clocks higher up tick faster.
+R Black hole centred (the plate renders square-safe); then the grid as in 4.02.
+P: भारी चीज़ के पास, टाइम धीमा चलता है। धरती के जितना पास, घड़ी उतनी धीमी। जितना ऊपर, उतनी तेज़।
+~ Bhaari cheez ke paas time *dheema*. Dharti ke jitna paas, ghadi utni dheemi. Jitna upar, utni *tez*.
+## 4.04 | The top floor ages faster | hold=0.6 | kit=tower,clock-prop,tara,pathik | from=4.2
+V [MG] A tall generic Mumbai-style residential tower in cross-section (lit style); a clock on the ground floor and one on the top floor; the top one gets a tiny "+" counter. Chip "bahut, bahut thoda". [CHAR] Tara wide-eyed, then sceptical (arms crossed); Pathik nods.
+R The tower is naturally vertical: full height in the centre column, clocks at top and bottom; characters as small cut-ins at the sides. 16:9: tower right, characters left.
+T: मतलब, किसी ऊँची बिल्डिंग की आख़िरी मंज़िल पर रहने वाला, ग्राउंड फ़्लोर वाले से जल्दी बूढ़ा होता है?
+~ Matlab oonchi building ki *aakhri manzil* waala, ground floor waale se *jaldi boodha* hota hai?
+P: हाँ। बहुत ही थोड़ा, पर हाँ।
+~ Haan. *Bahut hi thoda*, par haan.
+T: मज़ाक कर रहे हो।
+~ *Mazaak* kar rahe ho.
+## 4.05 | NIST 2010: 33 centimetres | hold=0.2 | kit=lab-bench,info-card | from=4.3
+V [MG] Lab bench (lit, generic): two clock boxes, one raised on a block "33 cm"; source chip "NIST, 2010".
+R Bench seen end-on so the raised clock sits above the other in the centre column.
+P: बिल्कुल नहीं। दो हज़ार दस में, अमेरिका की नेशनल लैब, निस्ट, ने दो एटॉमिक क्लॉक लीं, और एक को सिर्फ़ तैंतीस सेंटीमीटर ऊपर रखा। लगभग एक फ़ुट। और ऊपर वाली घड़ी, सच में तेज़ चली।
+~ Bilkul nahi. *2010* mein US ki lab *NIST* ne do atomic clock leen, ek ko sirf *33 cm* upar rakha. Lagbhag ek foot. Upar waali ghadi sach mein *tez* chali.
+T: कितनी तेज़?
+~ *Kitni* tez?
+## 4.06 | Two steps up a staircase | hold=0.6 | kit=lab-bench,info-card,tara | from=4.3
+V [MG] Staircase graphic: a figure two steps up; counter "≈ 90 ns in 79 years" with the source chip "NIST, 2010". [CHAR] Tara laughs on "झेल लूँगी".
+R Staircase rises bottom-left to top-right through the centre column; counter in the top third.
+P: निस्ट का हिसाब कहता है, सीढ़ी के दो क़दम ऊपर खड़े रहो, तो उनासी साल की ज़िंदगी में, लगभग नब्बे नैनोसेकंड ज़्यादा बूढ़े।
+~ NIST ka hisaab: seedhi ke *do kadam upar* raho, toh 79 saal ki zindagi mein lagbhag *90 nanosecond* zyada boodhe.
+T[E]: इतना तो मैं झेल लूँगी।
+~ Itna toh main *jhel loongi*.
+## 4.07 | 2022: one millimetre; head vs feet | hold=0.8 | kit=atom-cloud,info-card,tara | from=4.4
+V [MG] Zoom into a tiny glowing cloud of atoms, two thin layers "1 mm" apart; chip "JILA, Nature, 2022 · strontium atoms". Then back to 4.01's head and feet clocks with the chip "~ kuch sau ns / zindagi · hamara hisaab". [CHAR] Tara pinches her fingers almost shut.
+R Atom layers stacked vertically in the centre; then Tara full height as in 4.01.
+P: और दो हज़ार बाईस में, अमेरिका की एक और लैब ने, यही फ़र्क़ सिर्फ़ एक मिलीमीटर की ऊँचाई पर नाप लिया।
+~ Aur *2022* mein ek aur US lab ne yahi farq sirf *1 millimetre* ki oonchaai pe naap liya.
+T[N]: एक मिलीमीटर! तो मेरे सिर और पैरों में कितना फ़र्क़?
+~ 1 mm! Toh mere *sir aur pairon* mein kitna farq?
+P[E]: हमारा अपना हिसाब कहता है, लगभग पौने दो मीटर के फ़र्क़ पर, पूरी ज़िंदगी में, कुछ सौ नैनोसेकंड।
+~ Hamara apna hisaab: lagbhag *1.75 m* ke farq pe, poori zindagi mein *kuch sau nanosecond*.
+## 4.08 | Kal: Bhaag 5 (the machine in your pocket) | hold=1.0 | kit=rooftop,tara,pathik,phone-map,part-pill | only=S | from=4.5
+V [CHAR] Tara pats her pocket; close on her phone, a map pin pulsing. End pill "Bhaag 5 · kal".
+R Phone in Tara's hand fills the lower centre; pill above the bottom UI zone.
+T: चलो, फ़िक्र की बात नहीं।
+~ Chalo, *fikr* ki baat nahi.
+P[S,E]: तुम्हारे लिए नहीं। पर एक मशीन के लिए, ये फ़र्क़ बहुत बड़ा है। और वो मशीन, तुम्हारी जेब में है। कल, भाग पाँच।
+~ Tumhare liye nahi. Par ek *machine* ke liye ye farq bahut bada hai. Aur woh machine *tumhari jeb* mein hai. *Kal, Bhaag 5.*
+## 4.08L | Bridge to the phone (long cut) | hold=1.0 | kit=rooftop,tara,pathik,phone-map | only=L | from=4.5
+V [CHAR] As 4.08 without the pill.
+R Long cut only.
+T[L]: चलो, फ़िक्र की बात नहीं।
+~ Chalo, *fikr* ki baat nahi.
+P[L]: तुम्हारे लिए नहीं। पर यही छोटा सा फ़र्क़, एक मशीन के लिए बहुत बड़ा है। और वो मशीन, रोज़ तुम्हारी जेब में रहती है।
+~ Tumhare liye nahi. Par yahi chhota farq ek *machine* ke liye bahut bada hai. Aur woh machine roz *tumhari jeb* mein rehti hai.
+
+# PART 5 | Aapka phone aur Einstein
+title: Einstein Ke Bina Tumhara Map Roz 10 Km Bhatakta | Time Travel, Bhaag 5 | हिंदी
+alt: Aapka Phone Roz Einstein Ki Do Theories Use Karta Hai | Bhaag 5
+hook: मैप रोज़ 10 km भटकता | Map roz 10 km bhatakta
+payoff: GPS satellite clocks run about 38 µs a day fast (−7 from speed, +45 from weaker gravity); uncorrected, positions would drift about 10 km a day, so engineers build the correction in.
+tease: Kal, Bhaag 6: future ka ticket.
+## 5.01 | Hook: the drifting pin | hold=0.3 | kit=phone-map,info-card | from=Short pilot S1
+V [MG] Frame 0 already moving: a generic phone map (no Google UI or logo) with the blue pin sliding off the road, a red trail growing, counter "+10 km / din".
+R The phone fills the centre column; in 16:9 the phone sits centre with Tara and Pathik at the sides.
+P: आइंस्टीन की थ्योरी के बिना, तुम्हारा मैप हर दिन लगभग दस किलोमीटर और ग़लत होता जाता।
+~ Einstein ki theory ke bina tumhara *map* har din lagbhag *10 km* aur galat hota jaata.
+## 5.02 | Tara: my phone? | hold=0.2 | kit=rooftop,tara | from=5.1, Short pilot S2
+V [CHAR] Tara sceptical, arms crossed, phone in hand.
+R Tara medium close in the centre column.
+T[E]: मेरा फ़ोन? उसका आइंस्टीन से क्या लेना-देना?
+~ Mera *phone*? Uska *Einstein* se kya lena-dena?
+## 5.03 | GPS: 20,000 km up, twice a day | hold=0.3 | kit=earth,gps-sat,info-card,pathik | from=5.1
+V [MG+3D] Zoom out from the phone to the lit Earth; GPS orbits as thin rings at "~20,200 km"; lit GPS satellites trace two laps while a "1 din" clock turns once. (Option: GPS satellite artwork from gps.gov, US Government work, credit "GPS.gov", verify the image page.) [CHAR] Pathik points at the sky.
+R Earth centred; orbit rings as tilted ellipses that fit the width; the "1 din" clock in the top third.
+P[E]: तुम्हारे फ़ोन का जीपीएस। जब तुम मैप खोलती हो, फ़ोन आसमान में घूम रहे सैटेलाइट्स के सिग्नल सुनता है।
+~ Tumhare phone ka *GPS*. Jab map kholti ho, phone aasmaan ke *satellites* ke signal sunta hai.
+T: सैटेलाइट कितनी दूर हैं?
+~ Satellite *kitni door* hain?
+P: लगभग बीस हज़ार किलोमीटर ऊपर। और हर सैटेलाइट, दिन में दो बार धरती का चक्कर लगाता है।
+~ Lagbhag *20,000 km* upar. Aur har satellite din mein *do baar* dharti ka chakkar lagata hai.
+## 5.04 | Time is distance | hold=0.3 | kit=gps-sat,signal-rings,phone-map,info-card | from=5.2
+V [MG] Signals as expanding rings from 4 satellites, each ring carrying a timestamp; where they cross, a pin drops on a generic city map. Then a ring with a "+1 ns" error: the pin slides 30 cm (scale bar). [CHAR] Pathik holds his gripper apart for "30 cm".
+R Satellites along the top edge, rings expanding downward to the map in the lower half; the scale bar under the pin.
+P[E]: हर सैटेलाइट में एटॉमिक क्लॉक है। वो लगातार बताता है, मैं कहाँ हूँ, और ये सिग्नल कब निकला। सिग्नल लाइट की स्पीड से आता है, तो देरी से दूरी निकलती है। कई सैटेलाइट्स मिलाओ, और लोकेशन मिल गई।
+~ Har satellite mein *atomic clock*. Woh batata hai: main kahan hoon, aur signal *kab* nikla. Deri se *doori* nikalti hai. Kai satellites milao, location mil gayi.
+T: तो घड़ी में ज़रा सी गड़बड़ हुई, तो?
+~ Toh ghadi mein *zara si gadbad* hui toh?
+P: तो दूरी गड़बड़। लाइट एक नैनोसेकंड में लगभग तीस सेंटीमीटर चलती है। इसलिए इन घड़ियों का टाइम, बीस-तीस नैनोसेकंड तक सही होना चाहिए।
+~ Toh doori gadbad. Light *1 nanosecond* mein lagbhag *30 cm* chalti hai. Isliye ghadiyan *20–30 ns* tak sahi honi chahiye.
+## 5.05 | Both Einsteins at once: 38 µs | hold=1.5 | kit=balance,info-card,tara,pathik | from=5.3
+V [MG] A lit balance scale: left pan "speed: −7 µs/din" (satellite at ~14,000 km/h), right pan "gravity: +45 µs/din"; the beam tips; "+38 µs / din" stamps in Marigold and HOLDS. [CHAR] Tara counts on her fingers, then points "38!".
+R Balance beam fits the width; the result stamp lands in the centre of the upper half; Tara's finger-count cut-in below the caption band.
+T: और अब, आइंस्टीन आते हैं।
+~ Aur ab *Einstein* aate hain.
+P: दोनों रूपों में! सैटेलाइट लगभग चौदह हज़ार किलोमीटर प्रति घंटा भाग रहे हैं, इसलिए उनकी घड़ी रोज़ लगभग सात माइक्रोसेकंड धीमी। पर वो ऊपर हैं, धरती की ग्रैविटी से दूर, इसलिए रोज़ लगभग पैंतालीस माइक्रोसेकंड तेज़।
+~ Dono roop mein! Satellite *~14,000 km/h* bhaagte hain: ghadi roz *7 µs dheemi*. Par woh upar hain, gravity kam: roz *45 µs tez*.
+T: पैंतालीस में से सात घटाओ... अड़तीस!
+~ 45 mein se 7 ghatao... *38!*
+## 5.06 | Ten kilometres a day | hold=0.5 | kit=phone-map,calendar,info-card,tara | from=5.4
+V [MG] The map pin drifts off the city, a trail growing "10 km… 20 km… 70 km" over a 7-day calendar flip (Ohio State's rounded figure; never show "11.4 km"). [CHAR] Tara panics.
+R Map fills the centre column, calendar flip in the top third.
+P: हर दिन, लगभग अड़तीस माइक्रोसेकंड आगे। अगर इसे ठीक न किया जाए, तो पोज़ीशन की ग़लती, रोज़ लगभग दस किलोमीटर बढ़ती जाएगी।
+~ Har din lagbhag *38 µs aage*. Theek na karo, toh position ki galti roz lagbhag *10 km* badhti jaayegi.
+T: सात दिन में सत्तर किलोमीटर! कैब वाला मुझे दूसरे शहर में ढूँढ रहा होगा!
+~ Saat din mein *70 km!* Cab waala mujhe *doosre shehar* mein dhoondh raha hoga!
+## 5.07 | The fix | hold=0.8 | kit=phone-map,rooftop,pathik,info-card | from=5.4
+V [MG] A wrench icon "engineers correct it in advance"; the pin snaps back onto the right lane with a soft click; chips "1905" and "1915" light up on the phone. [CHAR] Pathik calm, point.
+R Phone in the centre column, the two year chips either side of it in the top third.
+P: इसीलिए इंजीनियर ये फ़र्क़ पहले से जोड़कर चलते हैं। हर बार जब तुम्हारा मैप सही गली दिखाता है, उसमें उन्नीस सौ पाँच और उन्नीस सौ पंद्रह, दोनों थ्योरी काम कर रही होती हैं।
+~ Isiliye engineer ye farq *pehle se* jodkar chalte hain. Har baar jab map sahi gali dikhata hai, usmein *1905 aur 1915*, dono theory kaam kar rahi hoti hain.
+## 5.08 | Kal: Bhaag 6 | hold=1.0 | kit=rooftop,tara,pathik,ticket,part-pill | only=S | from=new
+V [MG] A ticket "→ FUTURE" peeks up from Pathik's gripper. End pill "Bhaag 6 · kal".
+R Ticket centred in the upper third; pill above the bottom UI zone.
+T[S,N]: तो क्या भविष्य में जाना भी मुमकिन है?
+~ Toh kya *future* mein jaana bhi mumkin hai?
+P[S,N]: कल, भाग छह में: भविष्य का टिकट।
+~ *Kal, Bhaag 6*: future ka *ticket*.
+
+# PART 6 | Future ka ticket
+title: Rocket Mein 1 Saal, Dharti Pe 10 Saal: Future Mein Jaana Mumkin Hai | Time Travel, Bhaag 6 | हिंदी
+alt: Future Mein Time Travel Ho Chuka Hai (Thoda Sa) | Bhaag 6
+hook: रॉकेट में 1 साल = धरती पर 10 | Rocket mein 1 saal = dharti pe 10
+payoff: Going to the future is established physics: the ISS gives about 4.5 ms in 6 months (our arithmetic); at 99.5% of light speed, 1 year on board is about 10 on Earth; the limit is energy, not the maths.
+tease: Kal, Bhaag 7: science ka sabse ajeeb kamra (kya peeche ja sakte hain?).
+## 6.01 | Hook: 1 year vs 10 years | hold=0.3 | kit=rocket,calendar,info-card | only=S | from=6.4
+V [MG+3D] Frame 0: a lit rocket streaking past the starfield; two calendars, ship "1 saal" and Earth "10 saal", flipping at different rates; chip "99.5% light speed".
+R Calendars stack: ship on top, Earth below, both full width; the rocket crosses diagonally behind them.
+P[S,N]: रॉकेट में एक साल, और धरती पर दस साल। ये कहानी नहीं, आइंस्टीन का हिसाब है।
+~ Rocket mein *1 saal*, aur dharti pe *10 saal*. Ye kahani nahi, *Einstein ka hisaab* hai.
+## 6.02 | The future is reachable | hold=0.3 | kit=ticket,clock-prop,rooftop,tara,pathik | from=6.1
+V [MG] A one-way ticket "→ FUTURE" gets punched; two clocks, one in a rocket, one on Earth: Earth's spins faster. [CHAR] Tara eager; Pathik confident, point.
+R Ticket in the upper third; the two clocks side by side under it; Pathik's point aims at the ticket.
+T: तो सीधी बात। भविष्य में जाना, मुमकिन है?
+~ Toh seedhi baat: *future mein jaana* mumkin hai?
+P[E]: हाँ। और ये साइंस की सबसे पक्की बातों में से एक है। तेज़ भागो, या भारी चीज़ के पास जाओ, तो तुम्हारा टाइम धीमा, और दुनिया आगे। लौटोगी, तो उनके भविष्य में।
+~ Haan. Aur ye science ki sabse *pakki* baaton mein se ek hai. Tez bhaago ya bhaari cheez ke paas jao: tumhara time dheema, duniya aage. Lautogi toh unke *future* mein.
+## 6.03 | The space station: a tiny trip | hold=0.6 | kit=photo-frame,info-card,calendar,tara | from=6.2
+V [IMG] ISS photographed from a departing spacecraft (NASA, images.nasa.gov; credit NASA). Chips "~400 km upar", "~28,000 km/h", "16 chakkar / din". Then a calendar "6 mahine" and a stopwatch "≈ 0.0045 s" with the chip "hamara hisaab". [CHAR] Tara mimes applying face cream on "एंटी-एजिंग".
+R ISS photo cropped to the station's central truss in the centre column; the three chips stack under it; then stopwatch centred.
+T: तो कोई गया है?
+~ Toh *koi gaya* hai?
+P[E]: थोड़ा सा। इंटरनेशनल स्पेस स्टेशन, लगभग चार सौ किलोमीटर ऊपर, लगभग अट्ठाईस हज़ार किलोमीटर प्रति घंटा की स्पीड से घूमता है।
+~ Thoda sa. *International Space Station* lagbhag *400 km* upar, lagbhag *28,000 km/h* se ghoomta hai.
+P: वहाँ स्पीड वाला असर, ऊँचाई वाले असर से बड़ा है। हमारा हिसाब कहता है, छह महीने स्टेशन पर रहने वाला, लौटकर हमसे लगभग साढ़े चार मिलीसेकंड कम बूढ़ा होता है।
+~ Wahan speed waala asar oonchaai waale se bada hai. Hamara hisaab: *6 mahine* station pe rehne waala lagbhag *4.5 millisecond* kam boodha.
+T: साढ़े चार मिलीसेकंड! ये तो किसी भी एंटी-एजिंग क्रीम से कम असर है।
+~ 4.5 millisecond! Ye toh kisi bhi *anti-ageing cream* se kam asar hai.
+## 6.04 | The fastest machine is still slow | hold=0.5 | kit=photo-frame,speed-bar,info-card | from=6.3
+V [IMG] Parker Solar Probe artwork (NASA/Johns Hopkins APL; check the credit line on the item page). Chip "24 Dec 2024 · ~6.9 lakh km/h". Then a speed bar: Parker's sliver against the full bar "c" (less than 1/1,500 of c).
+R The speed bar stands vertical in the centre column ("c" at the top, Parker's sliver at the bottom); artwork above it.
+P[E]: क्योंकि स्टेशन की स्पीड, लाइट के आगे कुछ भी नहीं। अब तक की सबसे तेज़ इंसानी मशीन, नासा का पार्कर सोलर प्रोब, भी लाइट की स्पीड के डेढ़ हज़ारवें हिस्से से धीमा है।
+~ Kyunki station ki speed light ke aage kuch nahi. Ab tak ki sabse tez insaani machine, NASA ka *Parker Solar Probe*, bhi light ki speed ke *1,500ve hisse* se dheema hai.
+## 6.05 | Near light speed: the twins | hold=0.8 | kit=rocket,calendar,tara,info-card | from=6.4
+V [MG+3D] The rocket at "99.5% c": ship calendar "1 saal", Earth calendar "10 saal". Then two silhouettes, Tara and her twin brother with grey hair: "+9 saal". [CHAR] Tara surprised, then mock-offended.
+R Calendars stacked as in 6.01; the twin silhouettes side by side in the lower half.
+T: और अगर कोई सच में लाइट के पास पहुँच जाए?
+~ Aur agar koi sach mein *light ke paas* pahunch jaaye?
+P[E]: तब खेल बदलता है। रॉकेट लाइट की निन्यानवे दशमलव पाँच प्रतिशत स्पीड से जाए, तो अंदर की घड़ी लगभग दस गुना धीमी। रॉकेट में एक साल, धरती पर दस साल।
+~ Tab khel badalta hai. Rocket light ki *99.5%* speed se jaaye, toh andar ki ghadi lagbhag *10 guna dheemi*. Rocket mein *1 saal*, dharti pe *10 saal*.
+T: मतलब मैं जाऊँ, एक साल घूमूँ, लौटूँ, तो मेरा जुड़वाँ भाई, मुझसे नौ साल बड़ा हो चुका होगा?
+~ Matlab main jaaun, ek saal ghoomun, lautun, toh mera *judwaan bhai* mujhse *9 saal bada*?
+P: बिल्कुल। इसे ट्विन पैराडॉक्स कहते हैं। पैराडॉक्स सिर्फ़ नाम का है, हिसाब पक्का है। मुश्किल बस इंजन की है।
+~ Bilkul. Ise *twin paradox* kehte hain. Paradox sirf naam ka, hisaab pakka. Mushkil bas *engine* ki hai.
+## 6.06 | The speed limit | hold=0.4 | kit=energy-wall,rocket | from=6.5
+V [MG] An energy bar that grows steeper and steeper as speed approaches the "c" wall; the rocket never touches the wall. [CHAR] Tara think; Pathik talk.
+R The "c" wall becomes a ceiling at the top of the frame; the rocket climbs toward it; the energy bar rises beside it.
+T: क्यों? बड़ा इंजन बना लो।
+~ *Kyun?* Bada engine bana lo.
+P[E]: क्योंकि लाइट के जितना पास जाओ, एनर्जी की ज़रूरत उतनी तेज़ी से बढ़ती है। और लाइट से तेज़, कोई चीज़ जा ही नहीं सकती। ऐसा रॉकेट, आज किसी के पास नहीं।
+~ Kyunki light ke jitna paas jao, *energy* ki zaroorat utni tezi se badhti hai. Aur *light se tez* koi cheez ja hi nahi sakti. Aisa rocket aaj kisi ke paas *nahi*.
+## 6.07 | Re-hook: the real question | hold=1.2 | kit=ticket,time-door,rooftop,tara,pathik,part-pill | from=6.7
+V [MG] The "→ FUTURE" ticket flips to "← PAST" and the stamp reads "?". A door labelled "ateet" creaks open onto darkness. Music drops to a low pad. [CHAR] Tara leans in, serious; Pathik quiet, think. In the Short, end pill "Bhaag 7 · kal".
+R Door full height in the centre column; ticket in the top third; Tara in silhouette at the bottom of the door.
+T[E]: ठीक है, भविष्य का टिकट मिल सकता है। पर असली सवाल तो उल्टा है। क्या मैं पीछे जा सकती हूँ?
+~ Theek hai, *future* ka ticket mil sakta hai. Par asli sawaal ulta hai. Kya main *peeche* ja sakti hoon?
+P[S,N]: कल, भाग सात में। साइंस का सबसे अजीब कमरा।
+~ *Kal, Bhaag 7.* Science ka *sabse ajeeb kamra*.
+P[L]: यहीं से, साइंस का सबसे अजीब कमरा शुरू होता है। और इस कमरे में, अब तक किसी को पूरा रास्ता नहीं मिला।
+~ Yahin se science ka *sabse ajeeb kamra* shuru hota hai. Aur is kamre mein ab tak kisi ko *poora raasta* nahi mila.
+
+# PART 7 | Past mein wapas? Aur aap roz ateet dekhte ho
+title: Aap Har Raat Ateet Dekhte Ho | Time Travel, Bhaag 7 | हिंदी
+alt: Past Mein Jaana? Science Abhi Nahi Jaanti | Bhaag 7
+hook: हर रात, अतीत | Har raat, ateet
+payoff: Going back: wormholes rest on a huge "if", the grandfather paradox is still argued, Hawking's protection idea is a conjecture: science does not know. Seeing the past: the Sun is about 8.3 minutes old, Andromeda's light left about 2.5 million years ago.
+tease: Variant A (Ep 2 Bhaag 1 ready): Kal, nayi kahani: agar Suraj 1 second ke liye gayab ho jaaye? Variant B: Poori kahani, ek saath, lambe video mein.
+## 7.01 | Hook: two kinds of past | hold=0.3 | kit=starfield,rooftop,tara | from=new
+V [3D+2D] Frame 0: the style-frame move reversed: from the Milky Way the camera tilts down to Tara on the ledge, binoculars raised.
+R The tilt is a natural vertical column: sky at the top, Tara at the bottom; hook text over the sky.
+P[N]: पीछे जाने का पक्का रास्ता, अब तक किसी को नहीं मिला। पर अतीत को देखने का रास्ता, तुम हर रात इस्तेमाल करती हो।
+~ Peeche jaane ka *pakka raasta* ab tak kisi ko nahi mila. Par *ateet ko dekhne* ka raasta tum *har raat* istemaal karti ho.
+## 7.02 | Wormholes: a very big "if" | hold=0.4 | kit=rooftop,tara,pathik,wormhole,info-card | from=7.1, 7.2
+V [MG] Two funnel mouths joined by a tunnel through a folded sheet of space; a giant "AGAR" (IF) in Marigold leans on the tunnel. Chip "Morris, Thorne, Yurtsever · 1988". [CHAR] Tara eager; Pathik raises his gripper.
+R The folded sheet turns 90 degrees: one mouth at the top, one at the bottom, the tunnel down the centre column; "AGAR" across the middle.
+T[N]: पहले जाने की बात। क्या मैं सच में पीछे जा सकती हूँ? सौ साल पहले?
+~ Pehle *jaane* ki baat. Kya main sach mein *peeche* ja sakti hoon? *Sau saal pehle*?
+P[N]: आइंस्टीन की थ्योरी, काग़ज़ पर कुछ अजीब रास्ते देती है, जैसे वर्महोल वाली टाइम मशीन। पर वो एक बहुत बड़े अगर पर टिकी है।
+~ Einstein ki theory *kaagaz pe* kuch ajeeb raaste deti hai, jaise *wormhole* waali time machine. Par woh ek bahut bade *agar* pe tiki hai.
+## 7.03 | The grandfather paradox | hold=0.4 | kit=time-door,tara | from=7.3
+V [MG] A sepia wedding photo (illustrated, fictional couple) on a wall; Tara's silhouette steps in through the time door; on "पैदा ही नहीं होगी" her outline starts flickering out, then a loop arrow chases its tail. [CHAR] Tara think, small orbit lines round her head.
+R Photo in the top half; door and Tara's silhouette below; the loop arrow circles the centre.
+T[E]: अच्छा मान लो, मशीन बन गई। मैं पीछे गई, और अपने दादाजी की शादी रुकवा दी। तो?
+~ Accha maan lo machine ban gayi. Main peeche gayi aur *dadaji ki shaadi* rukwa di. Toh?
+P[E]: तो तुम पैदा ही नहीं होगी। और अगर पैदा नहीं हुई, तो पीछे गया कौन?
+~ Toh tum *paida hi nahi* hogi. Aur paida nahi hui, toh peeche *gaya kaun*?
+T: मेरा दिमाग़, गोल-गोल घूम रहा है।
+~ Mera dimaag *gol-gol* ghoom raha hai.
+## 7.04 | The honest answer | hold=0.6 | kit=stamp,rooftop,pathik,info-card | from=7.3, 7.4
+V [MG] Chip "Grandfather paradox"; then the stamp "CONJECTURE" with its meaning "soch-samjha andaaza, saboot nahi" and the chip "Hawking, 1992 · chronology protection". [CHAR] Pathik serious for the honest line.
+R Stamp in the centre of the upper half; Pathik below the caption band.
+P[E]: इसे ग्रैंडफ़ादर पैराडॉक्स कहते हैं। और स्टीफ़न हॉकिंग का अंदाज़ा था, कि क़ुदरत ख़ुद ऐसी टाइम मशीन बनने नहीं देगी। पर ये अंदाज़ा है, सबूत नहीं। सच ये है, कि पीछे जाना मुमकिन है या नहीं, आज साइंस नहीं जानती।
+~ Ise *grandfather paradox* kehte hain. Aur Hawking ka andaaza tha ki *kudrat khud* aisi machine banne nahi degi. Par ye andaaza hai, saboot nahi. Sach ye hai: peeche jaana mumkin hai ya nahi, *aaj science nahi jaanti*.
+## 7.05 | Seeing is time travel: the Sun | hold=0.4 | kit=sun,light-ray,info-card,tara,pathik | from=8.1
+V [3D] A photon leaves the lit Sun module (or the NASA/SDO image, credit NASA/SDO), a timer runs "≈ 8.3 min" as it crosses to Earth. [CHAR] Tara deflated (think); Pathik gentle point.
+R Sun at the top of the centre column, Earth at the bottom, the photon travels down; timer between them.
+T: तो कुल मिलाकर, पीछे जाने का कोई रास्ता नहीं?
+~ Toh kul milaakar, peeche jaane ka *koi raasta nahi*?
+P[E]: जाने का, पता नहीं। पर देखने का एक रास्ता है। लाइट को सफ़र में टाइम लगता है। जो सूरज तुम देखती हो, वो लगभग सवा आठ मिनट पुराना है।
+~ Jaane ka, *pata nahi*. Par *dekhne* ka ek raasta hai. Light ko safar mein time lagta hai. Jo Suraj tum dekhti ho, woh lagbhag *8.3 minute purana* hai.
+## 7.06 | Andromeda: 2.5 million years ago | hold=1.0 | kit=andromeda,starfield,timeline-card,info-card,tara | from=8.2
+V [IMG/3D] Andromeda (M31): the Hubble mosaic on science.nasa.gov (NASA, ESA and the PHAT team; check the exact credit and licence on the item page) or a shader galaxy in the kit; then a naked-eye view: a faint smudge in a dark sky. Timeline rewinds 2,500,000 years to a stone-tool icon; chip "NASA: light left when our earliest ancestors figured out stone tools". [CHAR] Tara surprised, then a slow smile.
+R Andromeda turned to lie along the frame's diagonal; the timeline runs vertically (today at the top, 25 lakh saal at the bottom).
+P[E]: और किसी साफ़, अंधेरी जगह से, रात में एंड्रोमेडा गैलेक्सी, एक धुंधले धब्बे जैसी, बिना दूरबीन के दिख सकती है। उसकी रोशनी, पच्चीस लाख साल पहले निकली थी।
+~ Saaf, andheri jagah se raat mein *Andromeda galaxy* ek dhundhle dhabbe jaisi *bina doorbeen* dikh sakti hai. Uski roshni *25 lakh saal* pehle nikli thi.
+T[N]: पच्चीस लाख साल!
+~ *25 lakh saal!*
+P[E]: नासा के शब्दों में, तब, जब हमारे सबसे पुराने पूर्वज, पत्थर के औज़ार बनाना सीख रहे थे।
+~ NASA ke shabdon mein, tab jab hamare sabse puraane poorvaj *patthar ke auzaar* banana seekh rahe the.
+## 7.07 | The sky is an old photo album | hold=1.0 | kit=starfield,rooftop,tara,pathik | from=8.2
+V [3D] The stars of the style-frame sky turn into tiny polaroids for a beat, each with a year on it, then back to stars. [CHAR] Two-shot, Tara smiling up.
+R Stack as 1.02 with more sky: polaroid-stars fill the top half.
+T: मतलब आसमान, एक पुराना फ़ोटो एल्बम है।
+~ Matlab aasmaan ek *purana photo album* hai.
+P: हाँ। हर तारा, किसी और साल की तस्वीर। हम सब, हर रात, अतीत को देखते हैं।
+~ Haan. Har taara kisi aur saal ki tasveer. Hum sab har raat *ateet ko dekhte* hain.
+## 7.08 | Kal: next story | hold=1.0 | kit=sun,rooftop,pathik,part-pill | only=S | from=8.4
+V [MG] The Sun blinks out for a beat. End pill "Ep 2 · kal" (variant A) or "Poori kahani · lamba video" (variant B).
+R Sun in the upper third; pill above the bottom UI zone.
+P[S,E]: कल, नई कहानी। अगर सूरज एक सेकंड के लिए ग़ायब हो जाए, तो क्या होगा?
+~ *Kal*, nayi kahani: agar *Suraj 1 second* ke liye gayab ho jaaye, toh kya hoga?
+## 7.09 | Back to the party (long cut loop) | hold=0.8 | kit=party-room,photo-frame | only=L | from=8.3
+V [AI-plate] The cold-open party room again, now at dusk; the banner sags slightly; the wall clock reads late. Quote card (Hawking, 2012): "I sat there a long time, but no one came." in English with a Hindi line under it. [CHAR] Tara deadpan on the "invitation late" joke; Pathik laughs.
+R Long cut only.
+T[L]: और हॉकिंग की पार्टी?
+~ Aur *Hawking ki party*?
+P[L,E]: दो हज़ार बारह में उन्होंने बताया, मैं बहुत देर बैठा रहा, पर कोई नहीं आया।
+~ *2012* mein unhone bataya: "Main bahut der baitha raha, par *koi nahi aaya*."
+T[L]: या फिर, भविष्य वालों को इनविटेशन देर से मिला।
+~ Ya phir future waalon ko *invitation der se* mila.
+
+# OUTRO | Outro (long video only) | Sawaal tumse
+## O.01 | Ask, next episode, end screen | hold=5.0 | kit=rooftop,tara,pathik,end-screen,sun | from=8.4
+V [CHAR] Both to camera, wide two-shot; Pathik gestures to a comment-bubble graphic; on Tara's line the next-episode card "Agar Suraj 1 second ke liye gayab ho jaye?" with a Sun that blinks out. The YouTube end screen (subscribe + 1 video slot) builds over the last 5 s hold and the closing line, calm music; the party balloons drift across so the loop to the cold open feels natural.
+R Long video only.
+P[E]: तो सवाल तुमसे। अगर तुम भविष्य से ये वीडियो देख रहे हो, तो कमेंट में बताना, वहाँ क्या चल रहा है।
+~ Toh sawaal tumse: agar tum *future se* ye video dekh rahe ho, toh *comment* mein batana, wahan kya chal raha hai.
+T[E]: और अगली बार का सवाल: अगर सूरज एक सेकंड के लिए ग़ायब हो जाए, तो क्या होगा?
+~ Aur *agli baar* ka sawaal: agar *Suraj 1 second* ke liye gayab ho jaaye, toh kya hoga?
+P: मिलते हैं, ब्रह्मांड में।
+~ Milte hain, *Brahmand* mein.

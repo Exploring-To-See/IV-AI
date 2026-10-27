@@ -15,3 +15,4 @@
 - 2026-10-26: cross-check money tables by summing them against the stated total (ten ISM projects = Rs 1,60,365 crore = the "1.60 lakh crore" PIB figure); a mismatch is a finding.
 - 2026-10-26: "tens of millions" is not "lakh": say "दसियों मिलियन" in VO and keep the English in the caption; never compare a process node (180 nm) with a light wavelength (13.5 nm) on one scale.
 - 2026-10-26: when a status cannot be sourced, stamp it "पता नहीं" on screen and list it as a verify item; do not guess. A beat that depends on an unverified date gets two worded variants (A and B).
+- 2026-10-27 Ishan's rule: on-screen text, captions, thumbnails and covers are ENGLISH (Roman script) only, even when speech is Hindi/Hinglish. Devanagari stays only in TTS input.

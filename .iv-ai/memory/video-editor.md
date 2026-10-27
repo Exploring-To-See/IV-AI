@@ -14,3 +14,4 @@
 - 2026-10-25: HyperFrames renders in the cloud container with HYPERFRAMES_BROWSER_PATH=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell.
 - 2026-10-26 voices: a mono voice master played on both stereo channels reads +3 LU; master dual-mono stereo when the target is -14 LUFS.
 - 2026-10-26: place caption breaks with Whisper word timings matched by running letter count, not the longest pause.
+- 2026-10-27 Ishan's rule: on-screen text, captions, thumbnails and covers are ENGLISH (Roman script) only, even when speech is Hindi/Hinglish. Devanagari stays only in TTS input.
