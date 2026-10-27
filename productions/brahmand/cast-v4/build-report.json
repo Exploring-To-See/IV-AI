@@ -1,0 +1,25 @@
+{
+  "times": {
+    "page": "67.5 s",
+    "total": "76.6 s"
+  },
+  "pageAssetMs": {
+    "ishuSurprised": 11698,
+    "banner": 4236
+  },
+  "bannerSafeArea": {
+    "safe": {
+      "x": 507,
+      "y": 508,
+      "w": 1546,
+      "h": 423
+    },
+    "lockup": {
+      "x": 785.3555690063477,
+      "y": 568,
+      "w": 969.2888619873048,
+      "h": 210
+    },
+    "inside": true
+  }
+}

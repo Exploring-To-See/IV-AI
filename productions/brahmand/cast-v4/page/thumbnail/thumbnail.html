@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: 'Anek'; src: url('/brand/fonts/AnekDevanagari-VF.ttf'); font-weight: 100 800; font-stretch: 75% 125%; }
+@font-face { font-family: 'Mukta'; src: url('/brand/fonts/Mukta-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Mukta'; src: url('/brand/fonts/Mukta-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Mukta'; src: url('/brand/fonts/Mukta-ExtraBold.ttf'); font-weight: 800; }
+html,body{margin:0;background:transparent} *{box-sizing:border-box}
+.disp{font-family:'Anek',sans-serif;font-weight:800;font-stretch:112%;letter-spacing:.01em}
+.out{-webkit-text-stroke:var(--st,16px) #060915;paint-order:stroke fill}
+.key{color:#FFB547}
+.chip{display:inline-block;font:800 26px/1 'Mukta';letter-spacing:.08em;color:#0B1026;background:#FFB547;border-radius:999px;padding:12px 20px}
+.pill{display:inline-block;font:800 22px/1 'Mukta';letter-spacing:.1em;color:#F5F0E6;background:rgba(11,16,38,.82);border:2px solid #2A3366;border-radius:999px;padding:10px 18px}
+
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#0B1026}
+#bg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:60% 30%;transform:scale(var(--z,1))}
+#vig{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,21,.88) 0,rgba(6,9,21,.55) 42%,rgba(6,9,21,0) 70%)}
+#txt{position:absolute;left:56px;top:70px;width:720px}
+.l1,.l2{font-size:150px;line-height:.92;color:#F5F0E6;white-space:nowrap;width:max-content;--st:18px}
+.l2{margin-top:6px}
+#chipw{margin-top:22px}
+#ishu{position:absolute;left:330px;bottom:-40px;width:520px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+#ivai{position:absolute;right:200px;top:300px;width:330px;filter:drop-shadow(0 0 30px rgba(127,227,255,.25))}
+#hindi{position:absolute;left:56px;bottom:40px}
+</style></head><body>
+<div id="t"><img id="bg" alt=""><div id="vig"></div>
+  <div id="txt"><div class="disp out l1" id="l1"></div><div class="disp out l2 key" id="l2"></div><div id="chipw"><span class="chip" id="chip"></span></div></div>
+  <img id="ishu" alt=""><img id="ivai" alt="">
+  <span class="pill" id="hindi">HINDI</span>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const $ = (i) => document.getElementById(i);
+$('l1').textContent = q.get('l1') || 'TIME TRAVEL:'; $('l2').textContent = q.get('l2') || 'REAL?';
+const chip = q.get('chip'); if (chip) $('chip').textContent = chip; else $('chipw').remove();
+$('bg').src = q.get('bg') || '../assets/black-hole-plate.png';
+if (q.get('zoom')) $('bg').style.setProperty('--z', q.get('zoom'));
+$('ishu').src = q.get('ishu') || '../assets/ishu-surprised.png';
+$('ivai').src = q.get('ivai') || '../assets/ivai-point.png';
+if (q.get('noivai')) $('ivai').remove();
+if (q.get('mirror')) $('ishu').style.transform = 'scaleX(-1)';
+// shrink the big words until they fit their box
+for (const id of ['l1', 'l2']) { const e = $(id); let s = 150; e.style.fontSize = s + 'px'; while (e.scrollWidth > 700 && s > 60) { s -= 4; e.style.fontSize = s + 'px'; } }
+document.title = 'ready';
+</script></body></html>

@@ -19,3 +19,4 @@
 - Gate still holds: no video until Ishan approves cast v3 and the page v3.
 
 - **27 Oct: Ishu's voice is Sarvam** ("Ishu sarvam"): Bulbul v4 Flash `kabir_hi_conversational`, pace 1.05. IV-AI's voice still open (proposed Sarvam `anand_hi_documentary`).
+- **27 Oct, answers to the v3 approval sheet:** IV-AI's voice = Sarvam `anand_hi_documentary` (pace 0.95). Calendar: Part 1 Sunday to Part 7 Saturday morning, long video Saturday evening. Thumbnails: A/B test both. **Logo: the IV-AI satellite icon** (profile picture, lockup, watermark), replacing the planet mark. **Ishu: "make it look like a proper anime 3D character, sharp like the IV-AI satellite"**: v3 likeness kept (hair sweep, brows, stubble, smile, chain, kada, watch, shirt), restyled as toon-shaded anime 3D with outlines in `cast-v4/`.

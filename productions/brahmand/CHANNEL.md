@@ -8,6 +8,8 @@ Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) to
 
 **27 Oct, later (Ishan):** the name is **IV-AI Brahmand** ("the next channel will be IV-AI something", so every channel carries the IV-AI name). **Ishu is the 3D toy**, rebuilt as a likeness from Ishan's seven photos (`cast-v3/`, photos kept local, never committed). **Captions: (a)** the spoken Hinglish in English letters, word for word. **Titles: English.** **Voice: Sarvam** (8 Bulbul v4 Flash voices tested; picks Ishu = `kabir_hi_conversational`, IV-AI = `anand_hi_documentary`, Ishan confirms by ear; `voice-test/`).
 
+**27 Oct, answers to the v3 sheet (Ishan):** IV-AI's voice = Sarvam Anand; calendar = Part 1 on Sunday to Part 7 on Saturday, long video Saturday evening; thumbnails = A/B test both; **the channel logo is the IV-AI satellite icon** (profile picture, lockup, watermark); **Ishu v3 not approved yet: "make it look like a proper anime 3D character, sharp like the IV-AI satellite"** (restyled as toon-shaded anime 3D in `cast-v4/`; v4 is up for approval).
+
 This file is the source of truth for the channel. Change it here first.
 
 ## 1. The promise
@@ -57,7 +59,7 @@ Adult, warm, a little funny; not childish. Flat vector style that animates well 
 
 ## 7. Voice
 - **Ishu's voice (Ishan, 27 Oct: "Ishu Sarvam"): Sarvam Bulbul v4 Flash `kabir_hi_conversational`, pace 1.05.** Fixed for every part and the long video.
-- **IV-AI's voice:** open. Proposed Sarvam `anand_hi_documentary` (pace 0.95); HeyGen (ElevenLabs v3) Storyteller Satya and Solemn Sachin also tested. Samples and scripts in `voice-test/`. Kokoro stays the free fallback.
+- **IV-AI's voice (Ishan, 27 Oct): Sarvam Bulbul v4 Flash `anand_hi_documentary`, pace 0.95.** Samples and scripts in `voice-test/`. Kokoro stays the free fallback.
 - **Shorts and drafts (before 27 Oct):** Kokoro (free, Apache-2.0, Hindi voices, runs on CPU; rated 6/10 on 26 Oct). TTS text in Devanagari, captions in Roman Hinglish. Recipe: `productions/chai-pe-ai/demos/talking-characters/README.md`.
 - **Long episodes:** test Sarvam Bulbul v4 Flash (₹1 per 1,000 characters; about ₹13 for a 15-minute script, our arithmetic). Needs `SARVAM_API_KEY` in the cloud environment settings (Ishan adds it; never pasted in chat).
 - **Later, free on Ishan's PC:** stronger open voices and true lip-synced characters in Wan2GP (Chatterbox Hindi, MOSS-TTS, Veena; InfiniteTalk, MultiTalk) if his GPU can run them.
