@@ -1,0 +1,3 @@
+# build scratch (rebuilt by src/build.mjs)
+src/.cache/
+src/.tmp/

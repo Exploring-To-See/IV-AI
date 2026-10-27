@@ -34,11 +34,11 @@ function loftGeo(rings, N = 56, aMin = 0, aMax = Math.PI * 2, k = 1, capEnds = t
   for (let i = 0; i < R.length - 1; i++) for (let j = 0; j < (full ? N : N); j++) {
     const j2 = full ? (j + 1) % N : j + 1;
     const p = i * cols + j, q = i * cols + j2, r = (i + 1) * cols + j, s = (i + 1) * cols + j2;
-    idx.push(p, r, q, q, r, s);
+    idx.push(p, q, r, q, s, r);
   }
   if (capEnds && full) for (const [ri, flip] of [[0, true], [R.length - 1, false]]) {
     const c = pos.length / 3; const r = R[ri]; pos.push(r.cx, r.y, 0); uv.push(0.5, 0.5);
-    for (let j = 0; j < N; j++) { const a = ri * cols + j, b = ri * cols + (j + 1) % N; if (flip) idx.push(c, a, b); else idx.push(c, b, a); }
+    for (let j = 0; j < N; j++) { const a = ri * cols + j, b = ri * cols + (j + 1) % N; if (flip) idx.push(c, b, a); else idx.push(c, a, b); }
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
@@ -109,6 +109,13 @@ function faceDecal(hs, L, expr, mouthOverride) {
     g.restore();
     g.beginPath(); g.arc(x + lx + ew * 0.24, y + ly - ew * 0.22, ew * 0.17, 0, Math.PI * 2); g.fillStyle = "#FFFFFF"; g.fill();
     g.beginPath(); g.ellipse(x, y, ew * 1.04, ry * 1.04, 0, Math.PI * 1.05, Math.PI * 1.95); g.strokeStyle = "#1A0F14"; g.lineWidth = ew * 0.2; g.lineCap = "round"; g.stroke();
+  }
+  // moustache (painted)
+  if (L.moustache) {
+    g.beginPath();
+    for (let k = 0; k <= 12; k++) { const a = -0.44 + 0.88 * k / 12; const [x, y] = P(a, -0.43 - 0.08 * Math.abs(a) / 0.44); k ? g.lineTo(x, y) : g.moveTo(x, y); }
+    for (let k = 12; k >= 0; k--) { const a = -0.42 + 0.84 * k / 12; const [x, y] = P(a, -0.51 - 0.1 * Math.abs(a) / 0.42); g.lineTo(x, y); }
+    g.closePath(); g.fillStyle = L.hair.color; g.fill();
   }
   // mouth (the same shapes as the 2D options, drawn with Path2D)
   {
@@ -204,7 +211,8 @@ export function makeIshu3D(env, { pose = "stand", expr = "neutral", likeness, mo
       const finger = (off, len, bend = 0) => { const a = base.clone().addScaledVector(side, off * r); const dir = u.clone().addScaledVector(side, bend).normalize(); g.add(segMesh(a.toArray(), a.clone().addScaledVector(dir, len * r).toArray(), r * 0.26, r * 0.22, MAT.skin)); };
       if (pr.shape === "open" || pr.shape === "wave") { finger(-0.6, 1.0, -0.35); finger(-0.2, 1.25, -0.1); finger(0.2, 1.25, 0.1); finger(0.6, 1.0, 0.3); finger(1.0, 0.8, 1.2); }
       else if (pr.shape === "point") { finger(-0.2, 1.6, 0); finger(0.6, 0.6, 0.6); }
-      else { finger(0.55, 0.6, 0.9); }
+      else if (pr.shape === "relaxed") { finger(-0.35, 0.8, -0.05); finger(0.1, 0.85, 0.05); finger(0.9, 0.55, 0.9); }
+      else { finger(0.7, 0.45, 1.3); }
       root.add(g);
     } else if (pr.k === "head") {
       const hs = pr.hs;
@@ -230,6 +238,25 @@ export function makeIshu3D(env, { pose = "stand", expr = "neutral", likeness, mo
       for (let j = 0; j < NA; j++) for (let i = 0; i < NT; i++) { const p = j * (NT + 1) + i, q = (j + 1) * (NT + 1) + i; idx.push(p, q, p + 1, p + 1, q, q + 1); }
       const dg = new THREE.BufferGeometry(); dg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); dg.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); dg.setIndex(idx); dg.computeVertexNormals();
       head.add(new THREE.Mesh(dg, new THREE.MeshPhysicalMaterial({ map: decal, transparent: true, roughness: 0.4, clearcoat: 0.3, envMap: env, envMapIntensity: 0.4, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })));
+      // glasses: two rims, a bridge, temple arms back to the ears
+      if (L.glasses && L.glasses !== "none") {
+        const frame = new THREE.MeshPhysicalMaterial({ color: 0x1b1626, roughness: 0.3, clearcoat: 0.6, envMap: env });
+        const glass = new THREE.MeshPhysicalMaterial({ color: 0xbde4ff, roughness: 0.05, transparent: true, opacity: 0.18, envMap: env, envMapIntensity: 1.2 });
+        const rr = hs.hw * 0.17 * L.eyes.size * 1.6, rims = [];
+        for (const sg of [-1, 1]) {
+          const ep = headPoint(hs, sg * 0.4 * (L.eyes.spacing || 1), 0.03, hs.hw * 0.16);
+          const rim = new THREE.Group(); rim.position.set(...ep.p);
+          rim.lookAt(new THREE.Vector3(...ep.p).add(new THREE.Vector3(ep.n[0] * 0.3, 0, 1).normalize()));
+          const tor = new THREE.Mesh(new THREE.TorusGeometry(rr, rr * 0.11, 10, 48), frame);
+          const lens = new THREE.Mesh(new THREE.CircleGeometry(rr, 40), glass);
+          if (L.glasses === "rect") { tor.scale.set(1.15, 0.8, 1); lens.scale.set(1.15, 0.8, 1); }
+          rim.add(tor, lens); head.add(rim); rims.push(rim);
+          const earP = headPoint(hs, sg * Math.PI / 2, 0.05, hs.hw * 0.02).p;
+          const side = new THREE.Vector3(...ep.p).add(new THREE.Vector3(sg * rr * 1.1, 0, -rr * 0.2));
+          head.add(segMesh(side.toArray(), earP, rr * 0.08, rr * 0.07, frame));
+        }
+        head.add(segMesh([rims[0].position.x + rr * 0.95, rims[0].position.y + rr * 0.15, rims[0].position.z], [rims[1].position.x - rr * 0.95, rims[1].position.y + rr * 0.15, rims[1].position.z], rr * 0.09, rr * 0.09, frame));
+      }
       // roll about the neck pivot, plus any extra head yaw
       const pivot = new THREE.Group(); pivot.position.set(...pr.pivot);
       head.position.sub(v3(pr.pivot));

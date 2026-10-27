@@ -105,7 +105,7 @@ function partS(style, d, m, o = {}) {
     if (!noLit && m.lit) s += crescent(d, -kx * w * 0.6, -ky * w * 0.6, m.lit, w * 0.3, litOp);
     if (!noRim) s += crescent(d, -rx * rimW, -ry * rimW, L.rim, 0.6, L.rimOp);
   } else if (style === 'C') {
-    s += crescent(d, kx * w * 0.32, ky * w * 0.32, m.shade, 0, 0.5);
+    s += crescent(d, kx * w * 0.32, ky * w * 0.08, m.shade, 0, 0.5);
     if (!noRim) s += crescent(d, -rx * rimW * 0.8, -ry * rimW * 0.8, L.rim, 0, 0.75);
   } else if (style === 'D') {
     s += crescent(d, kx * w * 0.5, ky * w * 0.5, m.shade, 0, 0.92);

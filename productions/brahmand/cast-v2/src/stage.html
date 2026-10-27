@@ -22,7 +22,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { makeSky, makeStars, makeSaturn, makeEnv } from "./three/cosmos.js";
-import { makeIVAI, IVAI_EXPR } from "./three/ivai.js";
+import { makeIVAI, IVAI_EXPR, faceCanvas } from "./three/ivai.js";
 import { makeIshu3D } from "./three/ishu3d.js";
 
 await document.fonts.load('800 92px "Anek"', "IV-AI");
@@ -44,7 +44,24 @@ const stars = makeStars({ galN });
 const planetLocal = new THREE.Vector3(1.2, 0.22, -6.4);
 const SUN = { space: new THREE.Vector3(-0.86, 0.36, 0.2).normalize(), roof: new THREE.Vector3(-0.55, 0.45, 0.7).normalize() };
 const envs = {};
-const envFor = (k) => envs[k] || (envs[k] = makeEnv(renderer, sky, SUN[k], k === "space" ? planetLocal.clone().normalize() : new THREE.Vector3(-0.3, -0.2, 0.9).normalize()));
+// the rooftop's reflections: dim night sky above, the warm city haze and string lights around the horizon, a warm roof below
+function makeRoofEnv() {
+  const scene = new THREE.Scene();
+  const mat = new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { sky: { value: sky } },
+    vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `uniform samplerCube sky; varying vec3 vD;
+      void main(){ vec3 d = normalize(vD);
+        vec3 c = textureCube(sky, d).rgb * 0.8 + vec3(0.05, 0.06, 0.14) * smoothstep(0.0, 0.8, d.y);
+        float hz = exp(-pow((d.y - 0.02) / 0.16, 2.0));
+        c += vec3(1.0, 0.55, 0.32) * hz * 0.55;                                   // city haze on the horizon
+        c += vec3(1.0, 0.72, 0.36) * pow(max(dot(d, normalize(vec3(-0.5, 0.35, 0.8))), 0.0), 18.0) * 3.0;  // the string lights
+        c += vec3(1.0, 0.75, 0.42) * pow(max(dot(d, normalize(vec3(0.6, 0.3, 0.75))), 0.0), 24.0) * 2.0;
+        c += vec3(0.42, 0.26, 0.2) * smoothstep(0.0, -0.5, d.y) * 0.6;          // warm roof below
+        gl_FragColor = vec4(c, 1.0); }` });
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(10, 64, 32), mat));
+  const pm = new THREE.PMREMGenerator(renderer); const env = pm.fromScene(scene, 0, 0.1, 100).texture; pm.dispose(); return env;
+}
+const envFor = (k) => envs[k] || (envs[k] = k === "roof" || k === "studio" ? makeRoofEnv() : makeEnv(renderer, sky, SUN[k], planetLocal.clone().normalize()));
 
 const loader = new THREE.TextureLoader();
 const [satTex, ringTex] = await Promise.all([loader.loadAsync("/style-frame/assets/textures/saturn-2k.jpg"), loader.loadAsync("/style-frame/assets/textures/saturn-ring-alpha-2k.png")]);
@@ -70,6 +87,7 @@ function getComposer(scene, camera, w, h) {
 
 window.stage = {
   ready: true,
+  facePNG(face, size) { return faceCanvas(face, size || 512).toDataURL("image/png"); },
   async shot(p) {
     const t0 = performance.now();
     const w = p.w || 1280, h = p.h || 720;
@@ -106,6 +124,11 @@ window.stage = {
       const bounce = new THREE.PointLight(0xffb866, 6.0, 0, 1.4); bounce.position.set(planetLocal.x - 0.68, planetLocal.y, planetLocal.z + 2.2); scene.add(bounce);
       const rim = new THREE.DirectionalLight(0x7f9cff, 1.2); rim.position.set(0.6, 0.5, -1).multiplyScalar(10); scene.add(rim);
       scene.add(new THREE.HemisphereLight(0x2a3a7a, 0x120c08, 0.35));
+    } else if (L === "studio") { // character sheets: soft warm key, cool fill and rim
+      const key = new THREE.DirectionalLight(0xfff0dc, 2.4); key.position.set(-0.6, 0.7, 0.9).multiplyScalar(10); scene.add(key);
+      const fill = new THREE.DirectionalLight(0xb8c6ff, 0.9); fill.position.set(0.9, 0.2, 0.7).multiplyScalar(10); scene.add(fill);
+      const rim = new THREE.DirectionalLight(0x9fb4ff, 2.2); rim.position.set(0.7, 0.8, -1.0).multiplyScalar(10); scene.add(rim);
+      scene.add(new THREE.HemisphereLight(0x44508a, 0x3a2418, 0.7));
     } else { // the rooftop at night: warm string lights in front-left and above, a cool sky rim from behind
       const key = new THREE.DirectionalLight(0xffc46b, p.keyI ?? 2.3); key.position.copy(SUN.roof).multiplyScalar(10); scene.add(key);
       const fill = new THREE.PointLight(0xffb35c, 2.2, 0, 1.6); fill.position.set(-1.5, 1.4, 1.2); scene.add(fill);
@@ -118,6 +141,7 @@ window.stage = {
       const iv = ivaiFor(L), q = p.ivai;
       const ex = IVAI_EXPR[q.expr || "rest"];
       iv.setFace(q.face || ex.face); iv.setArm(q.arm || ex.arm);
+      iv.screenMat.envMapIntensity = L === "roof" ? 0.25 : 0.9; iv.screenMat.emissiveIntensity = L === "roof" ? 1.15 : 1.35;
       iv.root.position.set(...(q.pos || [0, 0, -2]));
       iv.root.scale.setScalar(q.scale || 0.36);
       iv.body.rotation.set(q.rx ?? ex.rx, q.ry ?? 0.3, q.rz ?? ex.rz);

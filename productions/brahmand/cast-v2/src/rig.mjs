@@ -39,7 +39,7 @@ export function skinTones(base) {
 
 // ---------- proportions per style (units: the A-style figure is about 1.0 tall) ----------
 export const STYLE = {
-  A: { name: 'Lit painted 2D', headH: 0.165, headWk: 0.40, neck: 0.034, neckR: 0.026, shoulder: 0.112, chestD: 0.062, torso: 0.30, hip: 0.084, leg: 0.47, upperArm: 0.162, foreArm: 0.15, rUA: 0.029, rFA: 0.023, rTh: 0.043, rSh: 0.032, hand: 0.025, shoe: [0.034, 0.026, 0.062], angular: 0 },
+  A: { name: 'Lit painted 2D', headH: 0.176, headWk: 0.40, neck: 0.034, neckR: 0.026, shoulder: 0.112, chestD: 0.062, torso: 0.30, hip: 0.084, leg: 0.47, upperArm: 0.162, foreArm: 0.15, rUA: 0.029, rFA: 0.023, rTh: 0.043, rSh: 0.032, hand: 0.025, shoe: [0.034, 0.026, 0.062], angular: 0 },
   B: { name: 'Stylised 3D toy', headH: 0.27, headWk: 0.44, neck: 0.018, neckR: 0.034, shoulder: 0.118, chestD: 0.08, torso: 0.25, hip: 0.098, leg: 0.32, upperArm: 0.13, foreArm: 0.115, rUA: 0.04, rFA: 0.034, rTh: 0.052, rSh: 0.045, hand: 0.036, shoe: [0.045, 0.034, 0.075], angular: 0 },
   C: { name: 'Flat vector', headH: 0.235, headWk: 0.45, neck: 0.024, neckR: 0.022, shoulder: 0.098, chestD: 0.058, torso: 0.28, hip: 0.08, leg: 0.39, upperArm: 0.145, foreArm: 0.13, rUA: 0.026, rFA: 0.022, rTh: 0.035, rSh: 0.029, hand: 0.024, shoe: [0.03, 0.022, 0.055], angular: 0 },
   D: { name: 'Comic line', headH: 0.142, headWk: 0.385, neck: 0.04, neckR: 0.027, shoulder: 0.126, chestD: 0.066, torso: 0.31, hip: 0.08, leg: 0.5, upperArm: 0.172, foreArm: 0.158, rUA: 0.031, rFA: 0.024, rTh: 0.043, rSh: 0.031, hand: 0.026, shoe: [0.034, 0.026, 0.066], angular: 1 },
