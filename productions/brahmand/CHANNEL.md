@@ -10,6 +10,8 @@ Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) to
 
 **27 Oct, answers to the v3 sheet (Ishan):** IV-AI's voice = Sarvam Anand; calendar = Part 1 on Sunday to Part 7 on Saturday, long video Saturday evening; thumbnails = A/B test both; **the channel logo is the IV-AI satellite icon** (profile picture, lockup, watermark); **Ishu v3 not approved yet: "make it look like a proper anime 3D character, sharp like the IV-AI satellite"** (tried as toon-shaded anime 3D in `cast-v4/`; **Ishan rejected it: "Change back to what it was, this look's bad". Ishu stays the v3 3D toy**; the satellite logo is in the v3 page kit).
 
+**27 Oct, approvals (Ishan):** **Ishu approved as the 3D toy**, with a likeness pass ("not the exact face, some resemblance: hairstyle, face cut, eye cut, smile"): oval face tapering to a rounded chin, smaller almond eyes, a diagonal fringe from the part, lighter arched brows (`cast-v3/`). **Logo approved: the IV-AI satellite.** **YouTube handle @IVAIBrahmand is available** (Ishan checked); Instagram `@ivai.brahmand` not yet confirmed. **"Let's start":** Part 1 production begins (`parts/ep01-part1/`).
+
 This file is the source of truth for the channel. Change it here first.
 
 ## 1. The promise
@@ -21,7 +23,7 @@ Why this lane (research, 26 Oct): cosmos scored highest of nine (24/30); Educati
 | | Choice |
 |---|---|
 | Name | **IV-AI Brahmand** (wordmark: IV-AI in marigold over BRAHMAND; `cast-v3/page/logo/`) |
-| YouTube | `@IVAIBrahmand` (unchecked) |
+| YouTube | `@IVAIBrahmand` (available, Ishan checked 27 Oct) |
 | Instagram | `@ivai.brahmand` (unchecked) |
 | Family rule | every channel is "IV-AI <name>": the IV-AI word sits over the channel name in marigold |
 

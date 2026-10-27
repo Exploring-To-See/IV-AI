@@ -16,7 +16,7 @@ const pw = (pts) => (x) => { if (x <= pts[0][0]) return pts[0][1]; for (let i = 
 
 // ---------------- the likeness (set from the photos) ----------------
 export const ISHU = {
-  skin: "#C98E6C", skinShade: "#9A5E45", lip: "#A8615A",
+  skin: "#CF9674", skinShade: "#9A5E45", lip: "#A8615A",
   hair: "#1A120E", hairHi: "#3A2A22",
   stubble: "rgba(38,26,22,", // alpha appended
   iris: "#4A2C1A",
@@ -26,10 +26,10 @@ export const ISHU = {
   silver: "#D9DCE2", watch: "#141418",
 };
 // head half sizes (m), centre height
-const HX = 0.12, HY = 0.146, HZ = 0.13, HEADY = 0.83;
+const HX = 0.114, HY = 0.152, HZ = 0.128, HEADY = 0.83;
 
 // ---------------- the head surface ----------------
-const wxProfile = pw([[-1, 0.5], [-0.9, 0.72], [-0.7, 0.93], [-0.4, 1.08], [-0.1, 1.07], [0.3, 1.01], [0.7, 0.96], [1, 0.92]]);
+const wxProfile = pw([[-1, 0.42], [-0.9, 0.62], [-0.7, 0.83], [-0.42, 0.98], [-0.1, 1.04], [0.3, 1.02], [0.7, 0.96], [1, 0.92]]); // his face: an oval, widest at the cheekbones, tapering to a rounded chin
 const zfProfile = pw([[-1, 0.8], [-0.8, 0.94], [-0.5, 1.03], [-0.2, 1.0], [0.2, 0.97], [0.6, 0.97], [1, 1]]);
 const zbProfile = pw([[-1, 0.62], [-0.6, 0.8], [-0.2, 1.02], [0.3, 1.1], [0.8, 1.04], [1, 1]]);
 /** unit direction -> point on the head (head local, metres) */
@@ -93,7 +93,7 @@ const MOUTHS = {
   D: { w: 0.23, open: 0.12, lift: 0.01, teeth: [1, 0], tongue: true }, E: { w: 0.16, open: 0.09, lift: 0, round: 0.4, tongue: true },
   F: { w: 0.1, open: 0.05, lift: 0, round: 1 }, G: { w: 0.2, open: 0.03, lift: 0.01, teeth: [1, 0], lipUnder: true },
   H: { w: 0.2, open: 0.08, lift: 0.01, teeth: [1, 0], tongueUp: true },
-  smile: { w: 0.3, open: 0.1, lift: 0.07, teeth: [1, 0], grin: true }, smirk: { w: 0.21, open: 0, lift: 0.03, side: 0.035 },
+  smile: { w: 0.32, open: 0.09, lift: 0.06, teeth: [1, 0], grin: true }, smirk: { w: 0.21, open: 0, lift: 0.03, side: 0.035 },
   hmm: { w: 0.15, open: 0, lift: -0.01, side: -0.03 }, o: { w: 0.12, open: 0.11, lift: 0, round: 1, tongue: true },
 };
 const MOUTH_EL = -0.5;
@@ -177,11 +177,11 @@ function skinTexture(mouth) {
 // ---------------- expressions ----------------
 // brows: [inner raise, outer raise] per side (R = his right = -x), lids: upper opening 0..1, lower lift 0..1, look: [x, y]
 export const EXPR = {
-  neutral: { browR: [0, 0], browL: [0, 0], lid: [0.95, 0.95], lower: [0.12, 0.12], look: [0, 0], mouth: "X" },
-  smile: { browR: [0.2, 0.1], browL: [0.2, 0.1], lid: [0.9, 0.9], lower: [0.55, 0.55], look: [0, 0], mouth: "smile" },
-  talk: { browR: [0.3, 0.15], browL: [0.3, 0.15], lid: [1.0, 1.0], lower: [0.2, 0.2], look: [0, 0], mouth: "C" },
-  think: { browR: [-0.15, -0.05], browL: [0.45, 0.6], lid: [0.78, 0.95], lower: [0.3, 0.12], look: [0.55, 0.55], mouth: "hmm" },
-  surprised: { browR: [0.8, 0.6], browL: [0.8, 0.6], lid: [1.05, 1.05], lower: [0, 0], look: [0, 0], mouth: "o" },
+  neutral: { browR: [0, 0], browL: [0, 0], lid: [0.82, 0.82], lower: [0.32, 0.32], look: [0, 0], mouth: "X" },
+  smile: { browR: [0.15, 0.08], browL: [0.15, 0.08], lid: [0.78, 0.78], lower: [0.78, 0.78], look: [0, 0], mouth: "smile" },
+  talk: { browR: [0.3, 0.15], browL: [0.3, 0.15], lid: [0.88, 0.88], lower: [0.32, 0.32], look: [0, 0], mouth: "C" },
+  think: { browR: [-0.15, -0.05], browL: [0.45, 0.6], lid: [0.6, 0.78], lower: [0.45, 0.32], look: [0.55, 0.55], mouth: "hmm" },
+  surprised: { browR: [0.8, 0.6], browL: [0.8, 0.6], lid: [0.98, 0.98], lower: [0.15, 0.15], look: [0, 0], mouth: "o" },
   wink: { browR: [0.2, 0.1], browL: [-0.1, -0.1], lid: [0.92, 0.0], lower: [0.5, 0.6], look: [0, 0], mouth: "smirk" },
 };
 
@@ -391,15 +391,15 @@ export function makeIshu(env, { pose = "stand", expr = "neutral", mouth = null, 
   {
     const top = facePoint(0, 0.1, -0.003), mid = facePoint(0, -0.06, 0.006), tip = facePoint(0, -0.2, 0.013);
     head.add(new THREE.Mesh(sweep(curvePts([top, mid, tip], 12), (t) => { const r = lerp(0.006, 0.0105, t); return [r, r * 0.85]; }, null, 16), MAT.skinBody));
-    const tipM = new THREE.Mesh(new THREE.SphereGeometry(0.0125, 32, 22), MAT.skinBody); tipM.position.copy(tip).add(v3(0, -0.002, -0.002)); tipM.scale.set(1.4, 0.92, 0.88); head.add(tipM);
+    const tipM = new THREE.Mesh(new THREE.SphereGeometry(0.0125, 32, 22), MAT.skinBody); tipM.position.copy(tip).add(v3(0, -0.002, -0.002)); tipM.scale.set(1.28, 0.88, 0.82); head.add(tipM);
     for (const s of [-1, 1]) {
       const n = new THREE.Mesh(new THREE.SphereGeometry(0.0036, 12, 10), MAT.mouthIn); n.position.copy(facePoint(s * 0.05, -0.252, 0.009)); n.scale.set(1.3, 0.5, 1); head.add(n); }
   }
   // eyes: glossy eyeballs, skin lids with a dark lash line, so blinks and squints are real geometry
-  const RE = 0.0235;
+  const RE = 0.0205;
   for (const s of [-1, 1]) {
     const k = s < 0 ? 0 : 1; // R = index 0
-    const c = facePoint(s * 0.37, 0.05, -RE * 0.55);
+    const c = facePoint(s * 0.36, 0.04, -RE * 0.62);
     const eye = new THREE.Group(); eye.position.copy(c); eye.rotation.y = s * 0.12; head.add(eye);
     const ball = new THREE.Mesh(new THREE.SphereGeometry(RE, 40, 30), MAT.eye);
     ball.rotation.set(-E.look[1] * 0.35, -Math.PI / 2 + E.look[0] * 0.4, 0); // three's sphere uv centre faces -x; turn it to +z
@@ -407,7 +407,7 @@ export function makeIshu(env, { pose = "stand", expr = "neutral", mouth = null, 
     // upper lid: a cap that closes downward; tilt so the outer corner sits a little lower (almond, slightly hooded)
     const open = blink ? 0 : E.lid[k];
     const T = lerp(Math.PI * 0.98, Math.PI * 0.2, Math.min(1.08, open)); // cap covers 0..T from the top
-    const lid = new THREE.Group(); lid.rotation.set(-0.28, 0, -s * 0.1); eye.add(lid);
+    const lid = new THREE.Group(); lid.rotation.set(-0.18, 0, -s * 0.03); eye.add(lid);
     lid.add(new THREE.Mesh(new THREE.SphereGeometry(RE * 1.035, 40, 20, Math.PI * 0.02, Math.PI * 0.96, 0, T), MAT.skinBody));
     if (open < 0.08) { // closed: a curved lash line on a flush lid
       const pts = []; for (let k = 0; k <= 14; k++) { const az = lerp(-0.8, 0.8, k / 14), el = 0.28 * (1 - (az / 0.8) ** 2) - 0.08; pts.push(v3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(RE * 1.05)); }
@@ -425,8 +425,8 @@ export function makeIshu(env, { pose = "stand", expr = "neutral", mouth = null, 
   for (const s of [-1, 1]) {
     const br = s < 0 ? E.browR : E.browL;
     const pts = [], ups = [];
-    for (let k = 0; k <= 10; k++) { const u = k / 10; const az = s * lerp(0.13, 0.62, u); const el = 0.235 + lerp(br[0], br[1], u) * 0.09 + 0.025 * Math.sin(u * Math.PI * 0.9) - 0.02 * u * u; const d = dirAE(az, el); pts.push(headPoint(d).addScaledVector(headNormal(d), 0.006)); ups.push(headNormal(d)); }
-    head.add(new THREE.Mesh(sweep(pts, (t) => [lerp(0.0105, 0.006, t) * (1 - 0.35 * Math.pow(t, 3)) * (t < 0.08 ? 0.75 + 3 * t : 1), 0.0035], ups, 14), MAT.brow));
+    for (let k = 0; k <= 10; k++) { const u = k / 10; const az = s * lerp(0.13, 0.62, u); const el = 0.205 + lerp(br[0], br[1], u) * 0.09 + 0.035 * Math.sin(u * Math.PI * 0.85) - 0.03 * u * u; const d = dirAE(az, el); pts.push(headPoint(d).addScaledVector(headNormal(d), 0.006)); ups.push(headNormal(d)); }
+    head.add(new THREE.Mesh(sweep(pts, (t) => [lerp(0.0088, 0.0048, t) * (1 - 0.35 * Math.pow(t, 3)) * (t < 0.08 ? 0.75 + 3 * t : 1), 0.0035], ups, 14), MAT.brow));
   }
   // hair
   head.add(makeHair(MAT));
@@ -481,7 +481,8 @@ function makeHair(MAT) {
   // the fringe: locks from the front of the top that fall across the forehead to his left
   for (let i = 0; i < 9; i++) {
     const d0 = dirAE(-0.35 + i * 0.12, 0.78 + R() * 0.1);
-    grow(d0, { len: 0.75 + R() * 0.2, flowFn: (d) => tang(d, v3(1.2, -0.7, 0.4)), lift: (t) => lerp(0.02, 0.006, t) + 0.006 * Math.sin(Math.PI * t), w0: 0.022 + R() * 0.008, stopFront: 0.3 + R() * 0.06 });
+    // diagonal like his: short near the part, longest over his left brow
+    grow(d0, { len: 0.65 + i * 0.05 + R() * 0.15, flowFn: (d) => tang(d, v3(1.2, -0.85, 0.4)), lift: (t) => lerp(0.02, 0.006, t) + 0.006 * Math.sin(Math.PI * t), w0: 0.024 + R() * 0.008, stopFront: lerp(0.5, 0.22, i / 8) + R() * 0.03 });
   }
   // part side (his right): combed back and down, close to the head
   for (let i = 0; i < 6; i++) { const d0 = dirAE(-0.75 - i * 0.26, 0.6 - i * 0.02); grow(d0, { len: 0.45 + R() * 0.15, flowFn: (d) => tang(d, v3(-0.4, -0.8, -0.5)), lift: (t) => lerp(0.012, 0.004, t), w0: 0.026 + R() * 0.006, flat: 0.28 }); }

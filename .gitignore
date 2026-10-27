@@ -18,3 +18,8 @@ productions/brahmand/cast-v3/ref-photos/
 # Sarvam voice-test intermediates (the mp3 samples are kept)
 productions/brahmand/voice-test/samples/raw/
 productions/brahmand/voice-test/samples/dialogue/
+
+# Part render work: raw audio and caches stay local (voices.json, mouth.json and the mp3 mix are kept)
+productions/brahmand/parts/*/work/cache/
+productions/brahmand/parts/*/work/*.wav
+productions/brahmand/parts/*/work/frames/

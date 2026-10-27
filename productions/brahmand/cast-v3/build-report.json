@@ -1,11 +1,20 @@
 {
   "times": {
-    "page": "74.2 s",
-    "total": "84.1 s"
+    "ishu": "81.5 s",
+    "page": "69.2 s",
+    "total": "170.1 s"
+  },
+  "ishuShotMs": {
+    "hero-rooftop": 17678,
+    "hero-rooftop-wave": 6640,
+    "turn-front": 5838,
+    "turn-three-quarter": 1865,
+    "turn-side": 1784,
+    "turn-back": 1823
   },
   "pageAssetMs": {
-    "ishuSurprised": 13361,
-    "banner": 4423
+    "ishuSurprised": 2331,
+    "banner": 6530
   },
   "bannerSafeArea": {
     "safe": {
