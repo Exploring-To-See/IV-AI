@@ -31,6 +31,8 @@ Names research: `research/niche/channel2-2026-10/names.md`. Not legal advice: se
 
 **Staged opening (R12 verdict, 26 Oct):** the name and promise are "Bharat" from day one, but the first 90 days publish only shelves 1, 2 and 3 (Zila aur Shehar, Bana Bharat, Bharat ka Hisaab). Other shelves open when a trigger is met: 3 published episodes at or above the channel's median views, or comments asking for them. Scorecard (out of 30): narrow spine 23, umbrella 22, "how things work" 22, "why" anthology 20: close, so the call rests on Ishan's own tests (endless, hard to copy, viewer request loop). Runway: about 1,550 to 1,700 catalogue items (districts, GI products, states/UTs, World Heritage Sites) is 4 to 5 years of daily Shorts; counts are unreconciled (districts 784 or 802; GI 684 on the register, "over 800" per PIB).
 
+**Long-video day is Saturday** (data dates fall Mon to Fri; Saturday lets a Hisaab episode use them after a day of checking). Hisaab episodes sit in weeks 2, 5 and 11 of the first 90 days (CPI Thu 12 Nov, GDP 30 Nov, GST 1 Dec, RBI 4 Dec; dates from search summaries, verify on MoSPI/RBI). Week-4 slots stay Zila/Bana until a trigger opens another shelf. Full plan: `launch/PLAN-90.md`.
+
 **Rotation (4-week cycle, one long video a week):** week 1 Zila aur Shehar; week 2 Bana Bharat; week 3 Bharat ka Hisaab (placed on a data date); week 4 rotates Itihas / Vigyan / Sanskriti / Kaise Chalta Hai / Log. Daily Shorts and Reels come from the spine ("Aaj ka Zila", "Is zila ka ek product", "Ek number") plus cut-downs of the week's long video.
 
 ## 4. Cast and look
