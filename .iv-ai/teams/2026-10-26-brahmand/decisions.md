@@ -17,3 +17,5 @@
 - **Captions: (a)** spoken Hinglish in English letters, word for word ("3a"). **Titles: English** ("English language"). Our reading of his short answers; he can correct.
 - **Voice: Sarvam.** 8 Bulbul v4 Flash voices tested (1,115 characters, about Rs 1). Picks by a speech-to-text clarity check: Ishu `kabir_hi_conversational`, IV-AI `anand_hi_documentary`; Ishan confirms by ear.
 - Gate still holds: no video until Ishan approves cast v3 and the page v3.
+
+- **27 Oct: Ishu's voice is Sarvam** ("Ishu sarvam"): Bulbul v4 Flash `kabir_hi_conversational`, pace 1.05. IV-AI's voice still open (proposed Sarvam `anand_hi_documentary`).

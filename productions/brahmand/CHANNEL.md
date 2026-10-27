@@ -56,7 +56,8 @@ Two characters who talk, voiced by AI, no human recording:
 Adult, warm, a little funny; not childish. Flat vector style that animates well in HyperFrames and can be rendered on-model by Wan2GP from fixed PNGs. Each character gets a fixed voice (voice id, speed) and a mouth set for lip sync.
 
 ## 7. Voice
-- **Sarvam Bulbul v4 Flash (27 Oct, Ishan: "Sarvam API key for voice"):** proposed Ishu = `kabir_hi_conversational` (pace 1.05), IV-AI = `anand_hi_documentary` (pace 0.95); samples and the test script in `voice-test/`. Kokoro stays the free fallback.
+- **Ishu's voice (Ishan, 27 Oct: "Ishu Sarvam"): Sarvam Bulbul v4 Flash `kabir_hi_conversational`, pace 1.05.** Fixed for every part and the long video.
+- **IV-AI's voice:** open. Proposed Sarvam `anand_hi_documentary` (pace 0.95); HeyGen (ElevenLabs v3) Storyteller Satya and Solemn Sachin also tested. Samples and scripts in `voice-test/`. Kokoro stays the free fallback.
 - **Shorts and drafts (before 27 Oct):** Kokoro (free, Apache-2.0, Hindi voices, runs on CPU; rated 6/10 on 26 Oct). TTS text in Devanagari, captions in Roman Hinglish. Recipe: `productions/chai-pe-ai/demos/talking-characters/README.md`.
 - **Long episodes:** test Sarvam Bulbul v4 Flash (₹1 per 1,000 characters; about ₹13 for a 15-minute script, our arithmetic). Needs `SARVAM_API_KEY` in the cloud environment settings (Ishan adds it; never pasted in chat).
 - **Later, free on Ishan's PC:** stronger open voices and true lip-synced characters in Wan2GP (Chatterbox Hindi, MOSS-TTS, Veena; InfiniteTalk, MultiTalk) if his GPU can run them.

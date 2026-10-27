@@ -2,6 +2,8 @@
 
 27 Oct 2026. Ishan: "Sarvam API key for voice". A small paid test: 8 voices reading one Episode 1 Part 1 line each, then one short dialogue with the two picks. Total sent: **1,115 characters, about Rs 1** (Rs 1 per 1,000 characters, CHANNEL.md section 7).
 
+**Decided (Ishan, 27 Oct): Ishu = Sarvam `kabir_hi_conversational`, pace 1.05.** IV-AI is still open.
+
 **Listen:** `samples/` (mp3, -14 LUFS). Start with `dialogue-kabir_hi_conversational-x-anand_hi_documentary.mp3` (18 s).
 
 | | Pick | Runner-up | Also tried |
