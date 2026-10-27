@@ -1,4 +1,4 @@
-"""Build Brahmand-Week1-Plan.pdf from the repo's own files (POSTING.md, PARTS.md, cast-v2 images).
+"""Build IV-AI-Brahmand-Week1-Plan.pdf (v2; Brahmand-Week1-Plan.pdf is v1) from the repo's own files (POSTING.md, PARTS.md, cast-v3 images).
 
 Run from the repo root:  python3 productions/brahmand/plan-pdf/build.py
 """
@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 PARTS_DIR = ROOT / "productions/brahmand/scripts/ep01-parts"
-CAST = ROOT / "productions/brahmand/cast-v2"
+CAST = ROOT / "productions/brahmand/cast-v3"
 
 posting = (PARTS_DIR / "POSTING.md").read_text(encoding="utf-8")
 
@@ -62,7 +62,6 @@ cards = "".join(f"""
   <div class="grid3">
     <div>
       <p class="lab">YouTube Shorts title</p><p class="big">{esc(p['title'])}</p>
-      <p class="lab">Hinglish title (A/B option)</p><p>{esc(p['hinglish'])}</p>
       <p class="lab">Cover text (Reel and Short)</p><p class="big">{esc(p['cover'])}</p>
       <p class="lab">Pinned comment</p><p>{esc(p['pinned'])}</p>
     </div>
@@ -75,7 +74,7 @@ cards = "".join(f"""
   </div>
 </section>""" for p in parts)
 
-page = f"""<!doctype html><html><head><meta charset="utf-8"><title>Brahmand Week 1 Plan</title>
+page = f"""<!doctype html><html><head><meta charset="utf-8"><title>IV-AI Brahmand Week 1 Plan</title>
 <style>
 @page {{ size: A4; margin: 14mm 13mm; }}
 body {{ font: 9.5pt/1.4 "Inter", "Segoe UI", system-ui, sans-serif; color: #15172a; }}
@@ -104,35 +103,39 @@ ol li, ul li {{ margin-bottom: 3px; }}
 .two {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }}
 </style></head><body>
 
-<h1>BRAHMAND · Week 1 plan</h1>
-<p class="sub">Episode 1: "Time Travel" · 7 daily parts + the Saturday long video · prepared 27 Oct 2026 · nothing is published until you say go</p>
+<h1>IV-AI BRAHMAND · Week 1 plan</h1>
+<p class="sub">Episode 1: "Time Travel" · 7 daily parts + the Saturday long video · v2, 27 Oct 2026, with your answers · nothing is published until you say go</p>
 
 <div class="box"><b>How it works.</b> Every day one part (107 to 118 s) goes out as a YouTube Short and an Instagram Reel. On Saturday the 7 parts become one 13:41 YouTube video with chapters. All on-screen text is English; the characters speak Hindi + English.</div>
 
-<h2>1. Decide first (nothing is animated until you approve)</h2>
+<h2>1. Your answers (27 Oct)</h2>
+<ul>
+<li><b>Name:</b> IV-AI Brahmand (every channel is "IV-AI &lt;name&gt;"). Wordmark: IV-AI in marigold over BRAHMAND.</li>
+<li><b>Ishu:</b> the 3D toy, now modelled on your 7 photos (page 2).</li>
+<li><b>Captions:</b> (a) the spoken Hinglish in English letters, word for word ("3a"). <b>Titles:</b> English ("English language"). Tell us if we read either short answer wrong.</li>
+<li><b>Voice:</b> Sarvam. 8 voices tested for about Rs 1; our picks: Ishu = Kabir, IV-AI = Anand (documentary). Listen to the samples first.</li>
+</ul>
+<h2>Still to pick (nothing is animated until you approve)</h2>
 <ol>
-<li><b>Ishu's style:</b> A painted · <b>B 3D toy (our pick)</b> · C flat · D comic. Page 2.</li>
-<li><b>Your photo:</b> send one clear front photo (and a side one) so Ishu can look like you. Not received yet.</li>
-<li><b>Captions:</b> (a) spoken Hinglish in Roman letters, word for word (current) or (b) English translation.</li>
-<li><b>Titles:</b> English only, or A/B English vs Roman Hinglish on Parts 1 and 2 (our pick: A/B).</li>
-<li><b>Palette, wordmark, tagline</b> ("The universe, told as a story"), <b>thumbnail look</b> (A question vs B statement), <b>profile picture</b> (planet mark).</li>
+<li><b>Approve Ishu v3</b>, or say what to change (hair, face, beard, shirt).</li>
+<li><b>Voices:</b> Kabir + Anand, or the runners-up (Aditya, Ashok). 18 s dialogue sample sent with this PDF.</li>
+<li><b>Thumbnail:</b> A (question), B (statement), or test both.</li>
+<li><b>Handles:</b> check @IVAIBrahmand (YouTube) and @ivai.brahmand (Instagram) are free.</li>
 <li><b>Calendar:</b> Part 1 on Sunday through Part 7 on Saturday morning; long video Saturday evening.</li>
-<li><b>Handles:</b> check @BrahmandHindi (YouTube) and @brahmand.hindi (Instagram) are free.</li>
-<li><b>Voices:</b> Sarvam is connected; next step is a voice test of Ishu and IV-AI to compare with the free voice.</li>
 </ol>
 
 <div class="brk"></div>
 <h2>2. The cast</h2>
 <p><b>IV-AI</b>: the gold-foil space probe you liked, now named IV-AI.</p>
 <img class="fit" src="ivai-pair.png" style="max-height:62mm">
-<p style="margin-top:8px"><b>Ishu: four style options</b> (top left A painted · top right <b>B 3D toy</b> · bottom left C flat · bottom right D comic). Faces are neutral placeholders until your photo arrives.</p>
-<img class="fit" src="ishu-options.png" style="max-height:165mm">
+<p style="margin-top:8px"><b>Ishu v3: the 3D toy, modelled on your photos</b>: the swept fringe, thick straight brows, full cheeks, stubble with a darker chin, the broad smile, the silver chain, the kada on the right wrist, the watch on the left, an open-collar printed shirt. Below: on the rooftop with IV-AI; smile, talk, think, surprised, wink.</p>
+<img class="fit" src="ishu-v3.jpg" style="max-height:150mm">
 
 <div class="brk"></div>
 <h2>3. The channel page (English only)</h2>
 <img class="fit" src="{(CAST / 'page/mock-youtube-channel.png').as_uri()}" style="max-height:78mm">
 <p class="lab">Thumbnail options for the long video: A (left) and B (right)</p>
-<img src="thumbs.png">
+<img src="thumbs-v3.jpg">
 <div class="row">
   <div style="width:38%"><p class="lab">Instagram profile</p><img src="{(CAST / 'page/mock-instagram-profile.png').as_uri()}"></div>
   <div style="width:22%"><p class="lab">Reel cover</p><img src="{(CAST / 'page/reel-cover/reel-cover-example.png').as_uri()}"></div>
@@ -152,24 +155,23 @@ ol li, ul li {{ margin-bottom: 3px; }}
 <div class="brk"></div>
 <h2>6. Saturday long video</h2>
 <p class="lab">Title options</p><ol>{''.join(f'<li>{esc(t)}</li>' for t in titles)}</ol>
-<p class="lab">Hinglish option</p><p>{esc(hinglish_long)}</p>
 <p class="lab">Thumbnail text</p><p>{esc(thumb)}</p>
 <p class="lab">Pinned comment</p><p>{esc(long_pinned)}</p>
 <p class="lab">Description (chapters + sources)</p><pre class="small">{html.escape(long_desc)}</pre>
 
 <h2>7. Your week</h2>
 <ul>
-<li><b>Before launch:</b> approve the choices in section 1, send your photo, check the handles.</li>
+<li><b>Before launch:</b> approve the picks in section 1, check the handles.</li>
 <li><b>Each evening (about 10 min):</b> watch tomorrow's part, reply "go" or a change.</li>
 <li><b>Each day after posting (about 15 min):</b> pin the comment, reply to the first comments.</li>
 <li><b>Saturday:</b> approve the long video and its thumbnail.</li>
 </ul>
-<p class="sub">Full files in the repo: productions/brahmand/scripts/ep01-parts/ (POSTING.md, STORYBOARD.md, storyboard-sheet.png, FACT-CHECK.md) and productions/brahmand/cast-v2/ (APPROVAL-SHEET.png).</p>
+<p class="sub">Full files in the repo: productions/brahmand/scripts/ep01-parts/ (POSTING.md, STORYBOARD.md, storyboard-sheet.png, FACT-CHECK.md) and productions/brahmand/cast-v3/ (APPROVAL-SHEET.png), productions/brahmand/voice-test/ (voice samples).</p>
 </body></html>"""
 
 out_html = HERE / "plan.html"
 out_html.write_text(page, encoding="utf-8")
-pdf = HERE / "Brahmand-Week1-Plan.pdf"
+pdf = HERE / "IV-AI-Brahmand-Week1-Plan.pdf"
 js = f"""
 const {{ chromium }} = require('playwright');
 (async () => {{

@@ -14,3 +14,7 @@ productions/chai-pe-ai/footage/
 
 # Ishan's reference photos for Ishu: kept local, never committed
 productions/brahmand/cast-v3/ref-photos/
+
+# Sarvam voice-test intermediates (the mp3 samples are kept)
+productions/brahmand/voice-test/samples/raw/
+productions/brahmand/voice-test/samples/dialogue/

@@ -1,8 +1,10 @@
-# Brahmand Ep 01: posting copy for week 1
+# IV-AI Brahmand Ep 01: posting copy for week 1
+
+**27 Oct (Ishan): titles are English.** The Hinglish title options below are kept for reference only; post the English title.
 
 Ready to paste once the parts exist (nothing is posted until Ishan says go; the cast and page-design gate comes first). Titles, cover text and thumbnail text are English (the on-screen rule); descriptions and captions are English with the odd Hinglish phrase the characters say. Every source link below was opened on 26 Oct 2026 (FACT-CHECK.md). This file feeds the short posting PDF Ishan asked for (decision log, step 5).
 
-**Every upload:** set "No, it's not made for kids"; the characters are cartoons with AI voices, so YouTube's altered-content label is not needed (CHANNEL.md section 9) unless a scene ever looks photoreal; use only our own sound (YouTube blocks any Short over 1 minute with an active copyright claim; FACT-CHECK.md, platform fact P1). Handles are still unchecked (CHANNEL.md section 2): replace `@Brahmand` below with the real handle.
+**Every upload:** set "No, it's not made for kids"; the characters are cartoons with AI voices, so YouTube's altered-content label is not needed (CHANNEL.md section 9) unless a scene ever looks photoreal; use only our own sound (YouTube blocks any Short over 1 minute with an active copyright claim; FACT-CHECK.md, platform fact P1). Handles are still unchecked (CHANNEL.md section 2): replace `@Brahmand` below with the real handle (proposed `@IVAIBrahmand`).
 
 **Titles: a choice for Ishan.** The English titles follow the 27 Oct rule. The creator study found English titles weak on a Hindi channel (Kurzgesagt Hindi: 11K median with English titles on 40 of 53 videos) and Roman Hinglish statement titles strong, so each part also carries a Hinglish title in Roman script (still no Devanagari). Recommended: A/B the first two parts, one each way, then keep the winner.
 
@@ -37,7 +39,7 @@ Hawking threw a party for time travellers. Nobody came.
 He sent the invitations after the party, so only someone from the future could turn up.
 But one kind of time travel is already proven: in planes, in labs, and in your phone.
 Part 1 of 7. Follow for Part 2 tomorrow.
-#timetravel #hawking #einstein #scienceinhindi #brahmand
+#timetravel #hawking #einstein #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** The party nobody came to
 
@@ -69,7 +71,7 @@ A moving clock runs slow. Einstein's proof needs just a train and a torch.
 Speeds add up for a ball, never for light.
 So time stretches instead: for the watcher outside, the moving clock ticks slower.
 Part 2 of 7. Follow so you don't miss Part 3.
-#einstein #timedilation #physics #scienceinhindi #brahmand
+#einstein #timedilation #physics #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** Why moving clocks run slow
 
@@ -101,7 +103,7 @@ In 1971, four atomic clocks flew around the world. They came back changed.
 East: about 59 billionths of a second behind. West: about 273 ahead.
 And tiny particles that should decay within about 660 m reach the ground anyway.
 Part 3 of 7. Part 4 tomorrow: why the top floor ages faster.
-#einstein #physics #space #scienceinhindi #brahmand
+#einstein #physics #space #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** Clocks that flew and changed
 
@@ -132,7 +134,7 @@ Your head is older than your feet. Very, very slightly.
 Clocks run faster higher up: NIST measured it with clocks just 33 cm apart.
 Over a lifetime the difference is a few hundred billionths of a second.
 Part 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.
-#gravity #einstein #physics #scienceinhindi #brahmand
+#gravity #einstein #physics #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** Your head ages faster
 
@@ -163,7 +165,7 @@ Without Einstein, your map would drift about 10 km a day.
 GPS clocks run about 38 microseconds a day fast: -7 from speed, +45 from weaker gravity.
 Engineers correct for both theories before you ever open the map.
 Part 5 of 7. Tomorrow: a ticket to the future.
-#gps #einstein #space #scienceinhindi #brahmand
+#gps #einstein #space #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** Your phone runs on Einstein
 
@@ -193,7 +195,7 @@ Characters are fictional; voices are AI-generated. NASA does not endorse this ch
 Astronauts already do a tiny version: 6 months on the ISS is about 4.5 milliseconds (our maths).
 The catch: nothing goes faster than light, and the energy bill explodes near it.
 Part 6 of 7. Tomorrow: can anyone go back?
-#timetravel #space #einstein #scienceinhindi #brahmand
+#timetravel #space #einstein #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** A ticket to the future
 
@@ -226,7 +228,7 @@ You see the past every night.
 The Sun you see is about 8.3 minutes old. Andromeda's light left about 2.5 million years ago.
 Going back in time? Honestly, science doesn't know yet.
 Part 7 of 7. The full episode is on our YouTube channel (link in bio).
-#andromeda #space #timetravel #scienceinhindi #brahmand
+#andromeda #space #timetravel #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** Every star is old light
 
@@ -280,9 +282,9 @@ Numbers marked "our arithmetic" (ISS, head vs feet, 660 m, 99.5% of light speed)
 
 CREDITS
 Images: NASA, GPS.gov (US Government); Andromeda: NASA, ESA and the PHAT team [check the credit line]. NASA does not endorse this channel.
-Characters, animation and script: Brahmand. Characters are fictional; voices are AI-generated (no real person's voice). Illustrated scenes are labelled on screen.
+Characters, animation and script: IV-AI Brahmand. Characters are fictional; voices are AI-generated (no real person's voice). Illustrated scenes are labelled on screen.
 
-#TimeTravel #Einstein #Hindi #Science #Brahmand
+#TimeTravel #Einstein #Hindi #Science #IVAIBrahmand
 ```
 
 **Pinned comment:**

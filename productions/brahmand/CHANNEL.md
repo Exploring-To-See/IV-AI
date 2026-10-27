@@ -1,10 +1,12 @@
-# Brahmand: channel bible
+# IV-AI Brahmand: channel bible
 
 Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) too basic and asked for bigger topics. Nine niches were scored on one card (`research/niche/topics-2026-10/`, page https://claude.ai/artifact/58zv4e1tAcYfvjBL34QRsE). **Ishan's decisions (26 Oct):** build **Brahmand** now and **Bharat Darshan** as the second channel later; a **new cast** of talking characters (no human recording); **free AI voices** for Shorts now and a **Sarvam Bulbul** test for long videos (paid, approved as a test; needs his API key). Money: the "content first for 3 months" decision made for Chai Pe AI carries over unless Ishan says otherwise.
 
 **Gate A answers (26 Oct):** episode 1 approved ("Time Travel Sach Mein Possible Hai?"); money stays content-first for 3 months; **Brahmand is cosmos only** ("never-ending cosmos and universe": space exploration such as SpaceX and ISRO missions, galaxies such as Andromeda, black holes, exoplanets, time and relativity, the future of space travel); **AI topics go to a separate new AI channel**; the first cast (Tara + Pathik, flat vector) was judged **too basic**: the look must be made elite before animation.
 
 **27 Oct (Ishan):** cast is now **Ishu** (curious, a man, cartoon based on Ishan's photo) and **IV-AI** (the space probe from the style frame, who knows); Tara and the name Pathik are retired. **All on-screen text is English** (Roman script), even when the speech is Hindi + English. Gate: no further videos until Ishan confirms the character designs and the channel page design.
+
+**27 Oct, later (Ishan):** the name is **IV-AI Brahmand** ("the next channel will be IV-AI something", so every channel carries the IV-AI name). **Ishu is the 3D toy**, rebuilt as a likeness from Ishan's seven photos (`cast-v3/`, photos kept local, never committed). **Captions: (a)** the spoken Hinglish in English letters, word for word. **Titles: English.** **Voice: Sarvam** (8 Bulbul v4 Flash voices tested; picks Ishu = `kabir_hi_conversational`, IV-AI = `anand_hi_documentary`, Ishan confirms by ear; `voice-test/`).
 
 This file is the source of truth for the channel. Change it here first.
 
@@ -16,12 +18,12 @@ Why this lane (research, 26 Oct): cosmos scored highest of nine (24/30); Educati
 ## 2. Name and handles
 | | Choice |
 |---|---|
-| Name | **Brahmand** (working) |
-| YouTube | `@BrahmandHindi` or `@Brahmand.Kahani` (unchecked) |
-| Instagram | `@brahmand.hindi` (unchecked) |
-| Backups | Antriksh Ki Kahani · Brahmand Explained · Tara Yaan |
+| Name | **IV-AI Brahmand** (wordmark: IV-AI in marigold over BRAHMAND; `cast-v3/page/logo/`) |
+| YouTube | `@IVAIBrahmand` (unchecked) |
+| Instagram | `@ivai.brahmand` (unchecked) |
+| Family rule | every channel is "IV-AI <name>": the IV-AI word sits over the channel name in marigold |
 
-Handles have **not** been checked; existing channels may use the name. Ishan checks before anything is printed.
+Handles have **not** been checked; Ishan checks before anything is printed.
 
 ## 3. Who it is for
 Curious Hindi-speaking adults, 16 to 45: students, young professionals, people who watch Dhruv Rathee, Getsetfly or Kurzgesagt's English videos with subtitles. Not made for kids: set every upload "not made for kids" and keep tone, topics and characters adult (kids' videos earn a median $0.33 per 1,000 and lose comments).
@@ -54,7 +56,8 @@ Two characters who talk, voiced by AI, no human recording:
 Adult, warm, a little funny; not childish. Flat vector style that animates well in HyperFrames and can be rendered on-model by Wan2GP from fixed PNGs. Each character gets a fixed voice (voice id, speed) and a mouth set for lip sync.
 
 ## 7. Voice
-- **Shorts and drafts:** Kokoro (free, Apache-2.0, Hindi voices, runs on CPU; rated 6/10 on 26 Oct). TTS text in Devanagari, captions in Roman Hinglish. Recipe: `productions/chai-pe-ai/demos/talking-characters/README.md`.
+- **Sarvam Bulbul v4 Flash (27 Oct, Ishan: "Sarvam API key for voice"):** proposed Ishu = `kabir_hi_conversational` (pace 1.05), IV-AI = `anand_hi_documentary` (pace 0.95); samples and the test script in `voice-test/`. Kokoro stays the free fallback.
+- **Shorts and drafts (before 27 Oct):** Kokoro (free, Apache-2.0, Hindi voices, runs on CPU; rated 6/10 on 26 Oct). TTS text in Devanagari, captions in Roman Hinglish. Recipe: `productions/chai-pe-ai/demos/talking-characters/README.md`.
 - **Long episodes:** test Sarvam Bulbul v4 Flash (₹1 per 1,000 characters; about ₹13 for a 15-minute script, our arithmetic). Needs `SARVAM_API_KEY` in the cloud environment settings (Ishan adds it; never pasted in chat).
 - **Later, free on Ishan's PC:** stronger open voices and true lip-synced characters in Wan2GP (Chatterbox Hindi, MOSS-TTS, Veena; InfiniteTalk, MultiTalk) if his GPU can run them.
 - Never clone a real person's voice.

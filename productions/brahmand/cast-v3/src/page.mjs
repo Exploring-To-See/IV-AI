@@ -88,7 +88,7 @@ const html = (body, extra = '') => `<!doctype html><html><head><meta charset="ut
 async function assets(report) {
   const A = (...p) => P('assets', ...p);
   const t = {};
-  const HEAD = { c: 0.85, H: 0.34 }; // Ishu v3 head centre and height (with hair)
+  const HEAD = { c: 0.85, H: 0.28 }; // Ishu v3 head centre and a framing height matching the cast-v2 busts
   const bust = (expr, file, { yaw = -0.3, pose = 'stand', w = 900, h = 900, frac = 0.36 } = {}) => {
     const vis = HEAD.H / frac, dist = vis / (2 * Math.tan(15 * Math.PI / 180));
     const cy = HEAD.c - HEAD.H * 0.55;
@@ -193,7 +193,7 @@ document.title = 'ready';
 `);
 
 async function shotPage(file, rel0, w, h, query) {
-  const { getBrowser, serve } = await import('./util.mjs');
+  const { getBrowser, serve } = await import('../../cast-v2/src/util.mjs');
   const b = await getBrowser(); const base = await serve();
   const pg = await b.newPage({ viewport: { width: w, height: h } });
   await pg.goto(`${base}${rel0}?${new URLSearchParams(query)}`);
