@@ -1,4 +1,8 @@
 # video-editor memory (shared with motion-designer for HyperFrames work)
+- 2026-10-27 aaj-ka-zila: cue spoken-word events (a number card, a pin) from the voice itself: running letter count over the voiced part of each line gives word times without a recogniser; chunk captions at 22 characters and 76 px and fold one-word orphans into the neighbour chunk (a lone 'hai?' flashed for 0.2 s).
+- 2026-10-27: loudnorm in linear mode lands within 0.2 LU of -14 (measured -14.2 to -14.3 LUFS) and AAC adds sample-peak overshoot (-1.3 dBFS after encode vs -1.5 target); measure the final file, not the wav.
+- 2026-10-27: Wikimedia upload.wikimedia.org returns HTTP 429 to the shared proxy; wait 10+ s, send a descriptive User-Agent, take one standard thumbnail width (1280 or 1920).
+- 2026-10-27: GitHub Free private repos cannot use environment required reviewers; build an approval gate from two manual workflow_dispatch workflows (render, then upload-private with the run id and a typed phrase).
 - 2026-10-26 kaise-kare: without a root data-duration the timeline sets render length; play the built timeline through one tween of exactly the total, or a tail tween lengthens the video.
 - 2026-10-26: an empty <video> makes the renderer wait 45 s (media_readiness_timeout); remove unused video elements at page load.
 - 2026-10-26: never put a static CSS transform and a GSAP tween on the same element; layout transforms on a wrapper, animate the child.

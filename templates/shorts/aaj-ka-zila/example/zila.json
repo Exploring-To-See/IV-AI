@@ -46,13 +46,13 @@
     "cities": [
       {
         "name": "Bengaluru",
-        "lat": 12.9716,
-        "lon": 77.5946
+        "lat": 12.97889,
+        "lon": 77.59167
       },
       {
         "name": "Mysuru",
-        "lat": 12.2958,
-        "lon": 76.6394
+        "lat": 12.30861,
+        "lon": 76.65306
       }
     ],
     "note": "Zila-seemayen: LGD (2021 data), geoBoundaries"
@@ -81,7 +81,7 @@
     }
   ],
   "craft": {
-    "title": "Haath se, ghoomti lakdi par",
+    "title": "Lakh aur haath ka kaam",
     "chips": [
       {
         "text": "Aale mara ki lakdi",

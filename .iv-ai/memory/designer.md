@@ -1,4 +1,5 @@
 # designer memory
+- 2026-10-27 aaj-ka-zila: a vertical Short for YouTube keeps captions at y 1088-1275 and left of x 940, the credit line under the top chips (y 146), characters bottom 28%; put a map pin's label beside the pin and city labels above their dots.
 - 2026-10-25 Chai Pe AI brand: turn logo and banner text into shapes (opentype.js) so SVGs open anywhere and the build can measure the safe area.
 - 2026-10-25: draw mascots in code with poses as parameters, so every asset rebuilds from one source.
 - 2026-10-25: white steam or light details vanish on light paper; use an ink outline with the light colour over a paper underlayer.

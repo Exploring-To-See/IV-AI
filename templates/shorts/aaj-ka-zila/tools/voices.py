@@ -77,10 +77,20 @@ def chunk_words(words, max_chars=22, max_words=4):
             chunks.append(cur)
             cur = []
     if cur:
-        if chunks and len(cur) == 1 and len(" ".join(chunks[-1] + cur).replace("*", "")) <= max_chars + 6:
-            chunks[-1] += cur
-        else:
-            chunks.append(cur)
+        chunks.append(cur)
+    # never leave a one-word orphan ("hai?" alone for 0.2 s): fold it into the chunk before, else the chunk after
+    lim = max_chars + 8
+    def n(ws): return len(" ".join(ws).replace("*", ""))
+    i = 0
+    while i < len(chunks):
+        if len(chunks[i]) == 1 and len(chunks) > 1:
+            if i > 0 and n(chunks[i - 1] + chunks[i]) <= lim:
+                chunks[i - 1] += chunks.pop(i); continue
+            if i + 1 < len(chunks) and n(chunks[i] + chunks[i + 1]) <= lim:
+                chunks[i + 1] = chunks[i] + chunks[i + 1]; chunks.pop(i); continue
+            if i > 0 and len(chunks[i - 1]) >= 3:   # too long to merge: hand the orphan the previous chunk's last word
+                chunks[i] = [chunks[i - 1].pop()] + chunks[i]
+        i += 1
     return chunks
 
 

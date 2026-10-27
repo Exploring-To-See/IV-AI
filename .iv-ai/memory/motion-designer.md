@@ -1,4 +1,9 @@
 # motion-designer memory (from teams, newest first)
+- 2026-10-27 aaj-ka-zila: HyperFrames resets any transform on the composition root; render a 540x960 preview by setting root data-width/height to 540x960 and putting the 1080x1920 page in a child wrapper with transform:scale(0.5). It is a real half-size render: 52 s vs 156 s for the 1080x1920 final (1,192 frames, 4 CPUs).
+- 2026-10-27: String.replace swaps only the first match; a {{PLACEHOLDER}} also named in a comment stays unreplaced in the attribute and the render fails with 'zero duration'. Use replaceAll and keep placeholders out of comments.
+- 2026-10-27: a DOM-only 1080x1920 Short with 2 cast characters, a d3-geo map, a beam, cards and a chart renders at about 7.7 fps (final) on 4 CPUs; per-frame work is the caption/label DOM, so keep text nodes few. hyperframes snapshot --at t1,t2 (about 18 s) is the fast way to look at stills.
+- 2026-10-27: d3-geo: rewind rings yourself and project vertices with a unit Mercator to fit a box; district polygons from LGD data come out right with non-scaling-stroke paths and a group transform for the zoom.
+- 2026-10-27: pose cuts of the cast need a per-pose x offset when a pose is wider (Ishu surprised clipped the left edge by 33 px at 0.7 scale).
 - 2026-10-26 kaise-kare: without a root data-duration the timeline sets render length; play the built timeline through one tween of exactly the total, or a tail tween lengthens the video.
 - 2026-10-26: an empty <video> makes the renderer wait 45 s (media_readiness_timeout); remove unused video elements at page load.
 - 2026-10-26: never put a static CSS transform and a GSAP tween on the same element; layout transforms on a wrapper, animate the child.
