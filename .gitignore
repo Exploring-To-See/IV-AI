@@ -11,3 +11,6 @@ productions/chai-pe-ai/footage/
 # Local secrets
 .env
 **/.cache/
+
+# Ishan's reference photos for Ishu: kept local, never committed
+productions/brahmand/cast-v3/ref-photos/
