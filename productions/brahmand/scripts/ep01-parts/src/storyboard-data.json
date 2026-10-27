@@ -1,0 +1,484 @@
+{
+ "parts": [
+  {
+   "num": 1,
+   "chapter": "Hawking's party that nobody came to",
+   "title": "Hawking Threw a Party for Time Travellers. Nobody Came. | Time Travel, Part 1 | Hindi",
+   "len": 109.0,
+   "hook": "Nobody came to the party",
+   "panels": [
+    {
+     "id": "1.01",
+     "label": "Grab: the empty room",
+     "t": 0.0,
+     "draw": "party",
+     "chars": [],
+     "text": "28 June 2009 · Cambridge",
+     "speaker": "IV-AI",
+     "caption": "Stephen Hawking ne ek party rakhi. Aur ek bhi mehmaan nahi aaya.",
+     "hook": "Nobody came to the party",
+     "tease": false
+    },
+    {
+     "id": "1.03",
+     "label": "The invitation went out after",
+     "t": 14.8,
+     "draw": "envelope",
+     "chars": [],
+     "text": "SENT AFTER THE PARTY",
+     "speaker": "IV-AI",
+     "caption": "Kyunki invitation party ke baad bheja gaya. Aa sakta tha sirf woh jo future se time travel karke aaye.",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "1.05",
+     "label": "The promise: planes, labs, your phone",
+     "t": 31.6,
+     "draw": "icons",
+     "chars": [
+      "ishu",
+      "ivai"
+     ],
+     "text": "PLANES · LABS · YOUR PHONE",
+     "speaker": "IV-AI",
+     "caption": "Itni jaldi nahi, Ishu. Ek tarah ka time travel saabit ho chuka hai: hawai jahaz mein, lab mein, aur tumhari jeb ke phone mein bhi.",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "1.10",
+     "label": "7.5 laps of the Earth in a second",
+     "t": 89.1,
+     "draw": "earth-ray",
+     "chars": [],
+     "text": "7.5 laps in 1 second",
+     "speaker": "Ishu",
+     "caption": "Ruko, ruko. 3 lakh km, ek second mein?",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "1.11",
+     "label": "Tomorrow: Part 2",
+     "t": 98.3,
+     "draw": "rooftop",
+     "chars": [
+      "ishu",
+      "ivai"
+     ],
+     "text": "PART 2 · TOMORROW",
+     "speaker": "IV-AI",
+     "caption": "Aur yahin se time khinchne lagta hai. Kal, Part 2: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.",
+     "hook": "",
+     "tease": true
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "chapter": "A moving clock runs slow",
+   "title": "A Moving Clock Runs Slow: Einstein's Torch on a Train | Time Travel, Part 2 | Hindi",
+   "len": 116.1,
+   "hook": "A moving clock runs slow",
+   "panels": [
+    {
+     "id": "2.01",
+     "label": "Hook: the clock on the train",
+     "t": 0.0,
+     "draw": "train-clock",
+     "chars": [],
+     "text": "",
+     "speaker": "IV-AI",
+     "caption": "Chalti hui ghadi dheemi chalti hai. Samajhne ke liye bas ek train chahiye.",
+     "hook": "A moving clock runs slow",
+     "tease": false
+    },
+    {
+     "id": "2.03",
+     "label": "The torch breaks the plus sign",
+     "t": 20.6,
+     "draw": "train-torch",
+     "chars": [],
+     "text": "c + 100 = c",
+     "speaker": "IV-AI",
+     "caption": "Gend ke liye haan. Par ab gend ki jagah torch jalao. Tumhe bhi aur platform waale ko bhi, light bilkul utni hi tez dikhegi.",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "2.06",
+     "label": "Inside straight, outside zig-zag",
+     "t": 52.6,
+     "draw": "zigzag",
+     "chars": [],
+     "text": "TIME DILATION",
+     "speaker": "IV-AI",
+     "caption": "Ab ye ghadi train mein rakh do. Andar waale ko light seedhi dikhti hai. Bahar waale ko zig-zag. Raasta lamba.",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "2.09",
+     "label": "Tomorrow: Part 3",
+     "t": 108.7,
+     "draw": "rooftop-plane",
+     "chars": [
+      "ishu",
+      "ivai"
+     ],
+     "text": "PART 3 · TOMORROW",
+     "speaker": "IV-AI",
+     "caption": "Naapa hai. Kal, Part 3: woh ghadiyan jo hawai jahaz mein duniya ghoomkar lautin.",
+     "hook": "",
+     "tease": true
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "chapter": "The proof: planes, clocks and muons",
+   "title": "In 1971, Four Clocks Flew Around the World and Came Back Changed | Time Travel, Part 3 | Hindi",
+   "len": 117.6,
+   "hook": "Clocks flew. Time changed.",
+   "panels": [
+    {
+     "id": "3.01",
+     "label": "Hook: four clocks went round the world",
+     "t": 0.0,
+     "draw": "globe",
+     "chars": [],
+     "text": "OCTOBER 1971",
+     "speaker": "IV-AI",
+     "caption": "1971 mein chaar ghadiyan hawai jahaz se duniya ghoomkar aayin, aur unka time badal chuka tha.",
+     "hook": "Clocks flew. Time changed.",
+     "tease": false
+    },
+    {
+     "id": "3.03",
+     "label": "The result",
+     "t": 21.4,
+     "draw": "readout",
+     "chars": [],
+     "text": "EAST −59 ns · WEST +273 ns",
+     "speaker": "IV-AI",
+     "caption": "Poorab waale safar mein ghadiyan lagbhag 59 nanosecond peeche. Pashchim waale mein lagbhag 273 nanosecond aage.",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "3.06",
+     "label": "Muons over your head",
+     "t": 57.4,
+     "draw": "sky-rays",
+     "chars": [
+      "ishu"
+     ],
+     "text": "MUONS",
+     "speaker": "Ishu",
+     "caption": "Ye toh ghadiyon ki baat hui. Kuch asli cheez bhi?",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "3.08",
+     "label": "They reach the ground",
+     "t": 92.8,
+     "draw": "muon",
+     "chars": [],
+     "text": "SHOULD STOP AT ~660 m",
+     "speaker": "Ishu",
+     "caption": "Par tumne kaha abhi mere sir ke upar se guzar rahe hain.",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "3.09",
+     "label": "Tomorrow: Part 4",
+     "t": 110.1,
+     "draw": "rooftop-tower",
+     "chars": [
+      "ishu",
+      "ivai"
+     ],
+     "text": "PART 4 · TOMORROW",
+     "speaker": "IV-AI",
+     "caption": "Kal, Part 4: kyun oonchi building ki aakhri manzil waala jaldi boodha hota hai.",
+     "hook": "",
+     "tease": true
+    }
+   ]
+  },
+  {
+   "num": 4,
+   "chapter": "Gravity slows time too",
+   "title": "Your Head Ages Faster Than Your Feet (by Nanoseconds) | Time Travel, Part 4 | Hindi",
+   "len": 107.0,
+   "hook": "Your head is older than your feet",
+   "panels": [
+    {
+     "id": "4.01",
+     "label": "Hook: head older than feet",
+     "t": 0.0,
+     "draw": "headfeet",
+     "chars": [
+      "ishu"
+     ],
+     "text": "HEAD +ns · FEET",
+     "speaker": "Ishu",
+     "caption": "Ruko. Mera sir, mere pairon se zyada boodha hai?",
+     "hook": "Your head is older than your feet",
+     "tease": false
+    },
+    {
+     "id": "4.02",
+     "label": "1915: gravity bends space and time",
+     "t": 7.8,
+     "draw": "grid",
+     "chars": [],
+     "text": "1915",
+     "speaker": "IV-AI",
+     "caption": "1915 mein Einstein ek kadam aur aage gaye. Nayi theory mein gravity ka matlab hai space aur time ka mudna.",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "4.04",
+     "label": "The top floor ages faster",
+     "t": 30.8,
+     "draw": "tower",
+     "chars": [],
+     "text": "VERY, VERY SLIGHTLY",
+     "speaker": "Ishu",
+     "caption": "Matlab oonchi building ki aakhri manzil waala, ground floor waale se jaldi boodha hota hai?",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "4.08",
+     "label": "Tomorrow: Part 5 (the machine in your pocket)",
+     "t": 93.9,
+     "draw": "pocket-phone",
+     "chars": [
+      "ishu",
+      "ivai"
+     ],
+     "text": "PART 5 · TOMORROW",
+     "speaker": "Ishu",
+     "caption": "Chalo, fikr ki baat nahi.",
+     "hook": "",
+     "tease": true
+    }
+   ]
+  },
+  {
+   "num": 5,
+   "chapter": "Your phone runs on Einstein",
+   "title": "Without Einstein, Your Map Would Drift 10 km a Day | Time Travel, Part 5 | Hindi",
+   "len": 116.2,
+   "hook": "Your map: 10 km off a day",
+   "panels": [
+    {
+     "id": "5.01",
+     "label": "Hook: the drifting pin",
+     "t": 0.0,
+     "draw": "phone",
+     "chars": [],
+     "text": "+10 km / day",
+     "speaker": "IV-AI",
+     "caption": "Einstein ki theory ke bina tumhara map har din lagbhag 10 km aur galat hota jaata.",
+     "hook": "Your map: 10 km off a day",
+     "tease": false
+    },
+    {
+     "id": "5.04",
+     "label": "Time is distance",
+     "t": 28.4,
+     "draw": "rings",
+     "chars": [],
+     "text": "1 ns = 30 cm",
+     "speaker": "IV-AI",
+     "caption": "Har satellite mein atomic clock, aur woh batata hai signal kab nikla. Deri se doori nikalti hai. Kai satellites milao, location mil gayi.",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "5.05",
+     "label": "Both Einsteins at once: 38 µs",
+     "t": 56.6,
+     "draw": "balance",
+     "chars": [],
+     "text": "+38 µs / day",
+     "speaker": "Ishu",
+     "caption": "Aur ab Einstein aate hain.",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "5.08",
+     "label": "Tomorrow: Part 6",
+     "t": 108.5,
+     "draw": "ticket",
+     "chars": [
+      "ishu",
+      "ivai"
+     ],
+     "text": "PART 6 · TOMORROW",
+     "speaker": "Ishu",
+     "caption": "Toh kya future mein jaana bhi mumkin hai?",
+     "hook": "",
+     "tease": true
+    }
+   ]
+  },
+  {
+   "num": 6,
+   "chapter": "A ticket to the future",
+   "title": "1 Year in a Rocket, 10 Years on Earth: Travel to the Future Is Real Physics | Time Travel, Part 6 | Hindi",
+   "len": 116.7,
+   "hook": "1 year in a rocket = 10 on Earth",
+   "panels": [
+    {
+     "id": "6.01",
+     "label": "Hook: 1 year vs 10 years",
+     "t": 0.0,
+     "draw": "calendars",
+     "chars": [],
+     "text": "99.5% OF LIGHT SPEED",
+     "speaker": "IV-AI",
+     "caption": "Rocket mein 1 saal, aur dharti pe 10 saal. Ye kahani nahi, Einstein ka hisaab hai.",
+     "hook": "1 year in a rocket = 10 on Earth",
+     "tease": false
+    },
+    {
+     "id": "6.03",
+     "label": "The space station: a tiny trip",
+     "t": 24.4,
+     "draw": "iss",
+     "chars": [],
+     "text": "6 MONTHS ≈ 4.5 ms",
+     "speaker": "Ishu",
+     "caption": "Toh koi gaya hai?",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "6.05",
+     "label": "Near light speed: the twins",
+     "t": 53.9,
+     "draw": "twins",
+     "chars": [
+      "ishu"
+     ],
+     "text": "+9 YEARS",
+     "speaker": "Ishu",
+     "caption": "Aur agar koi sach mein light ke paas pahunch jaaye?",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "6.07",
+     "label": "Re-hook: the real question",
+     "t": 103.0,
+     "draw": "door",
+     "chars": [
+      "ishu"
+     ],
+     "text": "PART 7 · TOMORROW",
+     "speaker": "Ishu",
+     "caption": "Theek hai, future ka ticket mil sakta hai. Par asli sawaal ulta hai. Kya main peeche ja sakta hoon?",
+     "hook": "",
+     "tease": true
+    }
+   ]
+  },
+  {
+   "num": 7,
+   "chapter": "Back to the past? And you see the past every night",
+   "title": "You See the Past Every Night | Time Travel, Part 7 | Hindi",
+   "len": 117.4,
+   "hook": "You see the past every night",
+   "panels": [
+    {
+     "id": "7.01",
+     "label": "Hook: two kinds of past",
+     "t": 0.0,
+     "draw": "milkyway",
+     "chars": [
+      "ishu"
+     ],
+     "text": "",
+     "speaker": "IV-AI",
+     "caption": "Peeche jaane ka pakka raasta ab tak kisi ko nahi mila. Par ateet ko dekhne ka raasta tum har raat istemaal karte ho.",
+     "hook": "You see the past every night",
+     "tease": false
+    },
+    {
+     "id": "7.02",
+     "label": "Wormholes: a very big \"if\"",
+     "t": 10.0,
+     "draw": "wormhole",
+     "chars": [],
+     "text": "IF",
+     "speaker": "Ishu",
+     "caption": "Pehle jaane ki baat. Kya main sach mein peeche ja sakta hoon? Sau saal pehle?",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "7.04",
+     "label": "The honest answer",
+     "t": 43.7,
+     "draw": "stamp",
+     "chars": [
+      "ivai"
+     ],
+     "text": "CONJECTURE: NOT PROOF",
+     "speaker": "IV-AI",
+     "caption": "Ise grandfather paradox kehte hain. Hawking ka andaaza tha ki kudrat khud aisi machine banne nahi degi. Par ye andaaza hai, saboot nahi. Sach ye hai: peeche jaana mumkin hai ya nahi, aaj science nahi jaanti.",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "7.05",
+     "label": "Seeing is time travel: the Sun",
+     "t": 59.7,
+     "draw": "sun",
+     "chars": [],
+     "text": "≈ 8.3 MIN OLD",
+     "speaker": "Ishu",
+     "caption": "Toh kul milaakar, peeche jaane ka koi raasta nahi?",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "7.06",
+     "label": "Andromeda: 2.5 million years ago",
+     "t": 76.6,
+     "draw": "andromeda",
+     "chars": [],
+     "text": "LIGHT LEFT 2.5 MILLION YEARS AGO",
+     "speaker": "IV-AI",
+     "caption": "Saaf, andheri jagah se raat mein Andromeda galaxy ek dhundhle dhabbe jaisi bina doorbeen dikh sakti hai. Uski roshni 25 lakh saal pehle nikli thi.",
+     "hook": "",
+     "tease": false
+    },
+    {
+     "id": "7.08",
+     "label": "Tomorrow: next story",
+     "t": 109.9,
+     "draw": "sun-out",
+     "chars": [
+      "ishu",
+      "ivai"
+     ],
+     "text": "EPISODE 2 · TOMORROW",
+     "speaker": "IV-AI",
+     "caption": "Kal, nayi kahani: agar Suraj 1 second ke liye gayab ho jaaye, toh kya hoga?",
+     "hook": "",
+     "tease": true
+    }
+   ]
+  }
+ ]
+}

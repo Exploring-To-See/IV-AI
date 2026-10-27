@@ -1,0 +1,1380 @@
+{
+ "title": "Brahmand Ep01 long video",
+ "gap_seconds": 0.3,
+ "lead_in_seconds": 0.0,
+ "tail_seconds": 1.0,
+ "characters": {
+  "ishu": {
+   "voice": "hm_psi",
+   "speed": 1.04,
+   "gain_db": 0,
+   "fx": "asetrate=24000*1.122462,aresample=24000,atempo=0.890899",
+   "note": "Ishu's existing Kokoro voice (productions/ivai-cast/cast/ishu/CHARACTER.md): hm_psi 1.04 then +2 semitones"
+  },
+  "ivai": {
+   "voice": "hm_omega",
+   "speed": 0.92,
+   "gain_db": 0,
+   "fx": "",
+   "note": "the probe's style-frame voice (hm_omega 0.92, 'Namaste'); the channel-2 IV-AI used hf_beta + chorus: Ishan picks"
+  }
+ },
+ "lines": [
+  {
+   "who": "ivai",
+   "tts": [
+    "घड़ियाँ, जो हवाई जहाज़ में दुनिया घूमकर लौटीं, और उनका टाइम बदल चुका था।",
+    "कण, जिन्हें ज़मीन तक पहुँचना ही नहीं चाहिए था।",
+    "और तुम्हारा फ़ोन, जो आइंस्टीन के बिना रोज़ भटक जाता।"
+   ],
+   "caption": [
+    "Ghadiyan jo *hawai jahaz* mein duniya ghoomkar lautin, aur unka time badal chuka tha.",
+    "Kan jinhe zameen tak *pahunchna hi nahi* chahiye tha.",
+    "Aur tumhara *phone*, jo Einstein ke bina roz bhatak jaata."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और सबसे बड़ा सवाल?",
+    "क्या कोई पीछे जा सकता है?"
+   ],
+   "caption": [
+    "Aur sabse bada sawaal?",
+    "Kya koi *peeche* ja sakta hai?"
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "चलो इशू, शुरू करते हैं एक पार्टी से, जिसमें कोई नहीं आया।"
+   ],
+   "caption": [
+    "Chalo Ishu, shuru karte hain ek *party* se, jismein *koi nahi aaya*."
+   ],
+   "hold_after": 2.5
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "अट्ठाईस जून, दो हज़ार नौ, कैम्ब्रिज।",
+    "स्टीफ़न हॉकिंग एक पार्टी रखते हैं।",
+    "गुब्बारे, शैम्पेन, खाना।",
+    "और एक भी मेहमान नहीं आता।"
+   ],
+   "caption": [
+    "*28 June 2009*, Cambridge.",
+    "*Stephen Hawking* ek party rakhte hain:",
+    "gubbare, champagne, khaana.",
+    "Aur *ek bhi mehmaan nahi* aata."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "क्यों?",
+    "इतने बड़े वैज्ञानिक की पार्टी में, कोई नहीं?"
+   ],
+   "caption": [
+    "*Kyun?*",
+    "Itne bade vaigyanik ki party mein koi nahi?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "क्योंकि इनविटेशन, पार्टी ख़त्म होने के बाद भेजा गया।",
+    "आ सकता था सिर्फ़ वो, जो भविष्य से टाइम ट्रैवल करके आए।"
+   ],
+   "caption": [
+    "Kyunki invitation *party ke baad* bheja gaya.",
+    "Aa sakta tha sirf woh jo *future se* time travel karke aaye."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "ओह!",
+    "तो ये पार्टी असल में एक एक्सपेरिमेंट था!"
+   ],
+   "caption": [
+    "Oh!",
+    "Toh ye party asal mein ek *experiment* tha!"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो बात ख़त्म?",
+    "टाइम ट्रैवल नामुमकिन है?"
+   ],
+   "caption": [
+    "Toh baat khatam?",
+    "Time travel *naamumkin* hai?"
+   ],
+   "hold_after": 0.5
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "इतनी जल्दी नहीं, इशू।",
+    "एक तरह का टाइम ट्रैवल, साबित हो चुका है।",
+    "हवाई जहाज़ में, लैब में, और तुम्हारी जेब के फ़ोन में भी।"
+   ],
+   "caption": [
+    "Itni jaldi nahi, *Ishu*.",
+    "Ek tarah ka time travel *saabit* ho chuka hai:",
+    "hawai jahaz mein, lab mein, aur tumhari jeb ke *phone* mein bhi."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मेरे फ़ोन में?"
+   ],
+   "caption": [
+    "Mere *phone* mein?"
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "पर पहले ये बताओ, टाइम तो टाइम है ना?",
+    "मेरी घड़ी और तुम्हारी घड़ी, एक ही रफ़्तार से चलती हैं।"
+   ],
+   "caption": [
+    "Par pehle ye batao: *time toh time hai* na?",
+    "Meri ghadi aur tumhari ghadi ek hi raftaar se chalti hain."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "न्यूटन भी यही मानते थे।",
+    "जैसे पूरे ब्रह्मांड में एक ही बड़ी घड़ी है, जो हर जगह एक साथ टिक-टिक करती है।"
+   ],
+   "caption": [
+    "*Newton* bhi yahi maante the:",
+    "poore brahmand mein jaise ek hi badi ghadi hai, jo har jagah ek saath tik-tik karti hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और ये ग़लत है?"
+   ],
+   "caption": [
+    "Aur ye *galat* hai?"
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "उन्नीस सौ पाँच में अल्बर्ट आइंस्टीन ने एक पेपर छापा।",
+    "उसमें एक सीधा सा नियम था, जिसने ये पूरी तस्वीर उलट दी।"
+   ],
+   "caption": [
+    "*1905* mein Albert Einstein ne ek paper chhapa.",
+    "Usmein ek seedha sa niyam tha jisne poori tasveer ulat di."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "कौन सा नियम?"
+   ],
+   "caption": [
+    "Kaun sa *niyam*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "लाइट की स्पीड हर देखने वाले के लिए एक जैसी है।",
+    "तुम खड़े हो, या रॉकेट में भाग रहे हो, लाइट तुम्हें हमेशा लगभग तीन लाख किलोमीटर प्रति सेकंड से ही चलती दिखेगी।"
+   ],
+   "caption": [
+    "*Light ki speed* har dekhne waale ke liye ek jaisi hai.",
+    "Khade ho ya rocket mein bhaag rahe ho, light hamesha lagbhag *3 lakh km/s* se chalti dikhegi."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "रुको, रुको।",
+    "तीन लाख किलोमीटर, एक सेकंड में?"
+   ],
+   "caption": [
+    "Ruko, ruko.",
+    "3 lakh km, *ek second* mein?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हाँ।",
+    "एक सेकंड में, धरती के लगभग साढ़े सात चक्कर।"
+   ],
+   "caption": [
+    "Haan.",
+    "Ek second mein dharti ke lagbhag *7.5 chakkar*."
+   ],
+   "hold_after": 1.2
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "और यहीं से, टाइम खिंचने लगता है।"
+   ],
+   "caption": [
+    "Aur yahin se *time khinchne* lagta hai."
+   ],
+   "hold_after": 0.5
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "सोचो, तुम राजधानी एक्सप्रेस में हो।",
+    "ट्रेन सौ की स्पीड पर है, तुम आगे एक गेंद फेंकते हो, बीस की स्पीड से।",
+    "प्लेटफ़ॉर्म वाले को गेंद कितनी तेज़ दिखेगी?"
+   ],
+   "caption": [
+    "Socho, tum *Rajdhani Express* mein ho.",
+    "Train 100 ki speed pe, tum aage gend phenkte ho 20 ki speed se.",
+    "Platform waale ko gend kitni tez dikhegi?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "एक सौ बीस।",
+    "आसान है।"
+   ],
+   "caption": [
+    "*120.* Aasaan",
+    "hai."
+   ],
+   "hold_after": 0.2
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "गेंद के लिए हाँ।",
+    "पर अब गेंद की जगह टॉर्च जलाओ।",
+    "ट्रेन में तुम्हें भी, और प्लेटफ़ॉर्म वाले को भी, लाइट बिल्कुल उतनी ही तेज़ दिखेगी।"
+   ],
+   "caption": [
+    "Gend ke liye haan.",
+    "Par ab gend ki jagah *torch* jalao.",
+    "Tumhe bhi aur platform waale ko bhi, light *bilkul utni hi* tez dikhegi."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "ये कैसे हो सकता है?",
+    "स्पीड तो जुड़नी चाहिए।"
+   ],
+   "caption": [
+    "Ye kaise ho sakta hai?",
+    "Speed toh *judni* chahiye."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "स्पीड मतलब, दूरी भाग टाइम।",
+    "अगर लाइट की स्पीड नहीं बदल सकती, तो बदलेगा कुछ और।",
+    "दूरी, और टाइम।"
+   ],
+   "caption": [
+    "Speed matlab *doori ÷ time*.",
+    "Agar light ki speed nahi badal sakti, toh badlega kuch aur:",
+    "*doori aur time*."
+   ],
+   "hold_after": 0.5
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "एक खिलौना घड़ी सोचो।",
+    "दो शीशे, आमने-सामने।",
+    "लाइट की एक किरण ऊपर-नीचे टकराती रहती है।",
+    "हर टक्कर, एक टिक।"
+   ],
+   "caption": [
+    "Ek *khilauna ghadi* socho.",
+    "Do sheeshe aamne-saamne,",
+    "light ki ek kiran upar-neeche takraati hai.",
+    "Har takkar, *ek tick*."
+   ],
+   "hold_after": 0.2
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "अब ये घड़ी ट्रेन में रख दो।",
+    "अंदर वाले को लाइट सीधी ऊपर-नीचे दिखती है।",
+    "पर बाहर वाले को तिरछी, ज़िगज़ैग।",
+    "रास्ता लंबा।"
+   ],
+   "caption": [
+    "Ab ye ghadi train mein rakh do.",
+    "Andar waale ko light seedhi dikhti hai.",
+    "Bahar waale ko *zig-zag*.",
+    "Raasta *lamba*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और स्पीड वही है, तो लंबे रास्ते में ज़्यादा टाइम लगेगा।"
+   ],
+   "caption": [
+    "Aur speed wahi hai, toh lambe raaste mein *zyada time* lagega."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "बिल्कुल!",
+    "बाहर वाले के हिसाब से, चलती हुई घड़ी धीमी टिकती है।",
+    "इसे कहते हैं टाइम डाइलेशन।"
+   ],
+   "caption": [
+    "Bilkul!",
+    "Bahar waale ke hisaab se chalti hui ghadi *dheemi* tick karti hai.",
+    "Ise kehte hain *time dilation*."
+   ],
+   "hold_after": 1.2
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "रुको।",
+    "ये सिर्फ़ उस खिलौना घड़ी के साथ होगा ना?"
+   ],
+   "caption": [
+    "Ruko.",
+    "Ye sirf us *khilaune* ke saath hoga na?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "नहीं, हर घड़ी के साथ।",
+    "दिल की धड़कन, चाय का ठंडा होना, बूढ़ा होना।",
+    "चलती हुई चीज़ का पूरा टाइम ही धीमा चलता है।"
+   ],
+   "caption": [
+    "Nahi, *har ghadi* ke saath.",
+    "Dil ki dhadkan, chai ka thanda hona, boodha hona.",
+    "Chalti cheez ka *poora time* dheema chalta hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो जो तेज़ भागता है, वो धीरे बूढ़ा होता है?"
+   ],
+   "caption": [
+    "Toh jo tez bhaagta hai, woh *dheere boodha* hota hai?"
+   ],
+   "hold_after": 0.8
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "बाहर वाले के हिसाब से, हाँ।",
+    "पर रोज़ की स्पीड पर फ़र्क़ इतना छोटा है, कि उसे पकड़ने के लिए एटॉमिक क्लॉक चाहिए।"
+   ],
+   "caption": [
+    "Bahar waale ke hisaab se, haan.",
+    "Par roz ki speed pe farq itna chhota hai ki use pakadne ke liye *atomic clock* chahiye."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और किसी ने सच में ये नापा है?"
+   ],
+   "caption": [
+    "Aur kisi ne *sach mein* ye naapa hai?"
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "अच्छा सुनो, अगर अब तक मज़ा आ रहा है, तो ब्रह्मांड को सब्सक्राइब कर लो।",
+    "हर वीक, एक बड़ा सवाल, कहानी की तरह।"
+   ],
+   "caption": [
+    "Accha suno: agar ab tak mazaa aa raha hai, toh *Brahmand* ko subscribe kar lo.",
+    "Har week ek bada sawaal, *kahani ki tarah*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "तो चलो, सबूत देखते हैं।"
+   ],
+   "caption": [
+    "Toh chalo, *saboot* dekhte hain."
+   ],
+   "hold_after": 0.5
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "उन्नीस सौ इकहत्तर में, चार घड़ियाँ हवाई जहाज़ से दुनिया घूमकर आईं, और उनका टाइम बदल चुका था।"
+   ],
+   "caption": [
+    "*1971* mein chaar ghadiyan *hawai jahaz* se duniya ghoomkar aayin, aur unka *time badal* chuka tha."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हेफ़ेले और कीटिंग नाम के दो वैज्ञानिक, चार एटॉमिक क्लॉक लेकर आम यात्री विमानों में बैठे।",
+    "पहले पूरब की तरफ़ दुनिया का एक चक्कर, फिर पश्चिम की तरफ़।"
+   ],
+   "caption": [
+    "*Hafele aur Keating* naam ke do vaigyanik, chaar atomic clock lekar aam yatri vimaanon mein baithe.",
+    "Pehle *poorab* ki taraf duniya ka ek chakkar, phir *pashchim* ki taraf."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "फिर?",
+    "घड़ियाँ बदलीं?"
+   ],
+   "caption": [
+    "Phir?",
+    "Ghadiyan *badlin*?"
+   ],
+   "hold_after": 0.2
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "पूरब वाले सफ़र में, उड़ती घड़ियाँ लगभग उनसठ नैनोसेकंड पीछे रह गईं।",
+    "और पश्चिम वाले सफ़र में, लगभग दो सौ तिहत्तर नैनोसेकंड आगे निकल गईं।"
+   ],
+   "caption": [
+    "Poorab waale safar mein ghadiyan lagbhag *59 nanosecond peeche*.",
+    "Pashchim waale mein lagbhag *273 nanosecond aage*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "रुको, रुको, एक मिनट!",
+    "पीछे भी, और आगे भी?",
+    "ये तो उल्टा-पुल्टा है।"
+   ],
+   "caption": [
+    "Ruko, ruko, *ek minute!*",
+    "Peeche bhi aur aage bhi?",
+    "Ye toh ulta-pulta hai."
+   ],
+   "hold_after": 0.8
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "क्योंकि दो असर एक साथ थे।",
+    "स्पीड, और ऊँचाई, जिसकी बात अभी आगे करेंगे।",
+    "धरती ख़ुद भी पूरब की तरफ़ घूमती है, तो पूरब वाला जहाज़, असल में ज़्यादा तेज़ चल रहा था।"
+   ],
+   "caption": [
+    "Kyunki do asar ek saath the:",
+    "*speed* aur *oonchaai*, jiski baat abhi aage karenge.",
+    "Dharti khud bhi poorab ki taraf ghoomti hai, toh poorab waala jahaz asal mein *zyada tez* tha."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "और नतीजे, आइंस्टीन की थ्योरी से निकले अंदाज़ों के क़रीब बैठे।"
+   ],
+   "caption": [
+    "Aur nateeje Einstein ki theory ke *andaazon ke kareeb* baithe."
+   ],
+   "hold_after": 0.6
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "ये तो घड़ियों की बात हुई।",
+    "कुछ असली चीज़ भी?"
+   ],
+   "caption": [
+    "Ye toh ghadiyon ki baat hui.",
+    "Kuch *asli cheez* bhi?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "असली चीज़, इशू, अभी तुम्हारे सिर के ऊपर से गुज़र रही है।",
+    "म्यूऑन।"
+   ],
+   "caption": [
+    "Asli cheez, Ishu, abhi tumhare *sir ke upar* se guzar rahi hai:",
+    "*muon*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "म्यूऑन?",
+    "ये कौन सी मिठाई है?"
+   ],
+   "caption": [
+    "Muon?",
+    "Ye kaun si *mithai* hai?"
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "एक बहुत छोटा कण।",
+    "जब कॉस्मिक किरणें, वायुमंडल के ऊपरी हिस्से से टकराती हैं, तो म्यूऑन बनते हैं।",
+    "और ये औसतन, लगभग दो माइक्रोसेकंड में ख़त्म।"
+   ],
+   "caption": [
+    "Ek bahut chhota *kan*.",
+    "Cosmic kirnein jab vaayumandal ke upari hisse se takraati hain, toh muon bante hain.",
+    "Aur ye ausatan lagbhag *2.2 microsecond* mein khatam."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "दो माइक्रोसेकंड में, ये कितनी दूर जा पाएँगे?"
+   ],
+   "caption": [
+    "2 microsecond mein ye *kitni door* ja paayenge?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "लाइट की स्पीड से भी चलें, तो भी कोई साढ़े छह सौ मीटर।",
+    "ज़मीन से बहुत पहले, ख़त्म।"
+   ],
+   "caption": [
+    "Light ki speed se bhi chalein, toh bhi koi *660 metre*.",
+    "Zameen se bahut pehle *khatam*."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "पर तुमने कहा, अभी मेरे सिर के ऊपर से गुज़र रहे हैं।"
+   ],
+   "caption": [
+    "Par tumne kaha abhi *mere sir ke upar* se guzar rahe hain."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "यही तो!",
+    "वो ज़मीन तक पहुँचते हैं।",
+    "क्योंकि हमारे हिसाब से, उनकी घड़ी धीमी चलती है।",
+    "उनके दो माइक्रोसेकंड, हमारे लिए कई गुना लंबे हो जाते हैं।"
+   ],
+   "caption": [
+    "Yahi toh!",
+    "Woh zameen tak pahunchte",
+    "hain, kyunki hamare hisaab se unki *ghadi dheemi*",
+    "hai. Unke 2 microsecond hamare liye *kai guna lambe*."
+   ],
+   "hold_after": 0.8
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "रुको।",
+    "मेरा सिर, मेरे पैरों से ज़्यादा बूढ़ा है?"
+   ],
+   "caption": [
+    "Ruko.",
+    "*Mera sir*, mere *pairon se zyada boodha* hai?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "टेक्निकली, हाँ, इशू।",
+    "और इसकी वजह है, ग्रैविटी।"
+   ],
+   "caption": [
+    "*Technically, haan*, Ishu.",
+    "Aur iski wajah hai *gravity*."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "उन्नीस सौ पंद्रह में, आइंस्टीन एक क़दम और आगे गए।",
+    "उनकी नई थ्योरी में, ग्रैविटी का मतलब है, स्पेस और टाइम का मुड़ना।"
+   ],
+   "caption": [
+    "*1915* mein Einstein ek kadam aur aage gaye.",
+    "Nayi theory mein gravity ka matlab hai *space aur time ka mudna*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "स्पेस मुड़ता है, ये सुना है।",
+    "टाइम कैसे मुड़ता है?"
+   ],
+   "caption": [
+    "Space mudta hai, suna hai.",
+    "*Time kaise mudta* hai?"
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "भारी चीज़ के पास, टाइम धीमा चलता है।",
+    "धरती के जितना पास, घड़ी उतनी धीमी।",
+    "जितना ऊपर, उतनी तेज़।"
+   ],
+   "caption": [
+    "Bhaari cheez ke paas time *dheema*.",
+    "Dharti ke jitna paas, ghadi utni dheemi.",
+    "Jitna upar, utni *tez*."
+   ],
+   "hold_after": 0.5
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मतलब, किसी ऊँची बिल्डिंग की आख़िरी मंज़िल पर रहने वाला, ग्राउंड फ़्लोर वाले से जल्दी बूढ़ा होता है?"
+   ],
+   "caption": [
+    "Matlab oonchi building ki *aakhri manzil* waala, ground floor waale se *jaldi boodha* hota hai?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हाँ।",
+    "बहुत ही थोड़ा, पर हाँ।"
+   ],
+   "caption": [
+    "Haan.",
+    "*Bahut hi thoda*, par haan."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मज़ाक कर रहे हो।"
+   ],
+   "caption": [
+    "*Mazaak* kar rahe ho."
+   ],
+   "hold_after": 0.6
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "बिल्कुल नहीं।",
+    "दो हज़ार दस में, अमेरिका की नेशनल लैब, निस्ट, ने दो एटॉमिक क्लॉक लीं, और एक को सिर्फ़ तैंतीस सेंटीमीटर ऊपर रखा।",
+    "लगभग एक फ़ुट।",
+    "और ऊपर वाली घड़ी, सच में तेज़ चली।"
+   ],
+   "caption": [
+    "Bilkul nahi.",
+    "*2010* mein US ki lab *NIST* ne do atomic clock leen, ek ko sirf *33 cm* upar rakha.",
+    "Lagbhag ek foot.",
+    "Upar waali ghadi sach mein *tez* chali."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "कितनी तेज़?"
+   ],
+   "caption": [
+    "*Kitni* tez?"
+   ],
+   "hold_after": 0.2
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "निस्ट का हिसाब कहता है, सीढ़ी के दो क़दम ऊपर खड़े रहो, तो उनासी साल की ज़िंदगी में, लगभग नब्बे नैनोसेकंड ज़्यादा बूढ़े।"
+   ],
+   "caption": [
+    "NIST ka hisaab: seedhi ke *do kadam upar* raho, toh 79 saal ki zindagi mein lagbhag *90 nanosecond* zyada boodhe."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "इतना तो मैं झेल लूँगा।"
+   ],
+   "caption": [
+    "Itna toh main *jhel loonga*."
+   ],
+   "hold_after": 0.6
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "और दो हज़ार बाईस में, अमेरिका की एक और लैब ने, यही फ़र्क़ सिर्फ़ एक मिलीमीटर की ऊँचाई पर नाप लिया।"
+   ],
+   "caption": [
+    "Aur *2022* mein ek aur US lab ne yahi farq sirf *1 millimetre* ki oonchaai pe naap liya."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "एक मिलीमीटर!",
+    "तो मेरे सिर और पैरों में कितना फ़र्क़?"
+   ],
+   "caption": [
+    "1 mm!",
+    "Toh mere *sir aur pairon* mein kitna farq?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हमारा अपना हिसाब कहता है, लगभग पौने दो मीटर के फ़र्क़ पर, पूरी ज़िंदगी में, कुछ सौ नैनोसेकंड।"
+   ],
+   "caption": [
+    "Hamara apna hisaab: lagbhag *1.75 m* ke farq pe, poori zindagi mein *kuch sau nanosecond*."
+   ],
+   "hold_after": 0.8
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "चलो, फ़िक्र की बात नहीं।"
+   ],
+   "caption": [
+    "Chalo, *fikr* ki baat nahi."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "तुम्हारे लिए नहीं।",
+    "पर यही छोटा सा फ़र्क़, एक मशीन के लिए बहुत बड़ा है।",
+    "और वो मशीन, रोज़ तुम्हारी जेब में रहती है।"
+   ],
+   "caption": [
+    "Tumhare liye nahi.",
+    "Par yahi chhota farq ek *machine* ke liye bahut bada hai.",
+    "Aur woh machine roz *tumhari jeb* mein rehti hai."
+   ],
+   "hold_after": 1.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "आइंस्टीन की थ्योरी के बिना, तुम्हारा मैप हर दिन लगभग दस किलोमीटर और ग़लत होता जाता।"
+   ],
+   "caption": [
+    "Einstein ki theory ke bina tumhara *map* har din lagbhag *10 km* aur galat hota jaata."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मेरा फ़ोन?",
+    "उसका आइंस्टीन से क्या लेना-देना?"
+   ],
+   "caption": [
+    "Mera *phone*?",
+    "Uska *Einstein* se kya lena-dena?"
+   ],
+   "hold_after": 0.2
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "तुम्हारे फ़ोन का जीपीएस, इशू।",
+    "जब तुम मैप खोलते हो, फ़ोन आसमान में घूम रहे सैटेलाइट्स के सिग्नल सुनता है।"
+   ],
+   "caption": [
+    "Tumhare phone ka *GPS*, Ishu.",
+    "Jab map kholte ho, phone aasmaan ke *satellites* ke signal sunta hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "सैटेलाइट कितनी दूर हैं?"
+   ],
+   "caption": [
+    "Satellite *kitni door* hain?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "लगभग बीस हज़ार किलोमीटर ऊपर।",
+    "और हर सैटेलाइट, दिन में दो बार धरती का चक्कर लगाता है।"
+   ],
+   "caption": [
+    "Lagbhag *20,000 km* upar.",
+    "Aur har satellite din mein *do baar* dharti ka chakkar lagata hai."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हर सैटेलाइट में एटॉमिक क्लॉक है, और वो लगातार बताता है, ये सिग्नल कब निकला।",
+    "सिग्नल लाइट की स्पीड से आता है, तो देरी से दूरी निकलती है।",
+    "कई सैटेलाइट्स मिलाओ, और लोकेशन मिल गई।"
+   ],
+   "caption": [
+    "Har satellite mein *atomic clock*, aur woh batata hai signal *kab* nikla.",
+    "Deri se *doori* nikalti hai.",
+    "Kai satellites milao, location mil gayi."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो घड़ी में ज़रा सी गड़बड़ हुई, तो?"
+   ],
+   "caption": [
+    "Toh ghadi mein *zara si gadbad* hui toh?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "तो दूरी गड़बड़।",
+    "लाइट एक नैनोसेकंड में लगभग तीस सेंटीमीटर चलती है।",
+    "इसलिए इन घड़ियों का टाइम, बीस-तीस नैनोसेकंड तक सही होना चाहिए।"
+   ],
+   "caption": [
+    "Toh doori gadbad.",
+    "Light *1 nanosecond* mein lagbhag *30 cm* chalti hai.",
+    "Isliye ghadiyan *20–30 ns* tak sahi honi chahiye."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और अब, आइंस्टीन आते हैं।"
+   ],
+   "caption": [
+    "Aur ab *Einstein* aate hain."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "दोनों रूपों में!",
+    "सैटेलाइट लगभग चौदह हज़ार किलोमीटर प्रति घंटा भाग रहे हैं, इसलिए उनकी घड़ी रोज़ लगभग सात माइक्रोसेकंड धीमी।",
+    "पर वो ऊपर हैं, धरती की ग्रैविटी से दूर, इसलिए रोज़ लगभग पैंतालीस माइक्रोसेकंड तेज़।"
+   ],
+   "caption": [
+    "Dono roop mein!",
+    "Satellite *~14,000 km/h* bhaagte hain: ghadi roz *7 µs dheemi*.",
+    "Par woh upar hain, gravity kam: roz *45 µs tez*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "पैंतालीस में से सात घटाओ... अड़तीस!"
+   ],
+   "caption": [
+    "45 mein se 7 ghatao... *38!*"
+   ],
+   "hold_after": 1.5
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हर दिन, लगभग अड़तीस माइक्रोसेकंड आगे।",
+    "अगर इसे ठीक न किया जाए, तो पोज़ीशन की ग़लती, रोज़ लगभग दस किलोमीटर बढ़ती जाएगी।"
+   ],
+   "caption": [
+    "Har din lagbhag *38 µs aage*.",
+    "Theek na karo, toh position ki galti roz lagbhag *10 km* badhti jaayegi."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "सात दिन में सत्तर किलोमीटर!",
+    "कैब वाला मुझे दूसरे शहर में ढूँढ रहा होगा!"
+   ],
+   "caption": [
+    "Saat din mein *70 km!*",
+    "Cab waala mujhe *doosre shehar* mein dhoondh raha hoga!"
+   ],
+   "hold_after": 0.5
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "इसीलिए इंजीनियर ये फ़र्क़ पहले से जोड़कर चलते हैं।",
+    "हर बार जब तुम्हारा मैप सही गली दिखाता है, उसमें उन्नीस सौ पाँच और उन्नीस सौ पंद्रह, दोनों थ्योरी काम कर रही होती हैं।"
+   ],
+   "caption": [
+    "Isiliye engineer ye farq *pehle se* jodkar chalte hain.",
+    "Har baar jab map sahi gali dikhata hai, usmein *1905 aur 1915*, dono theory kaam kar rahi hoti hain."
+   ],
+   "hold_after": 0.8
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो सीधी बात।",
+    "भविष्य में जाना, मुमकिन है?"
+   ],
+   "caption": [
+    "Toh seedhi baat:",
+    "*future mein jaana* mumkin hai?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हाँ।",
+    "और ये साइंस की सबसे पक्की बातों में से एक है।",
+    "तेज़ भागो, या भारी चीज़ के पास जाओ, तो तुम्हारा टाइम धीमा, और दुनिया आगे।",
+    "लौटोगे, तो उनके भविष्य में।"
+   ],
+   "caption": [
+    "Haan.",
+    "Aur ye science ki sabse *pakki* baaton mein se ek hai.",
+    "Tez bhaago ya bhaari cheez ke paas jao: tumhara time dheema, duniya aage.",
+    "Lautoge toh unke *future* mein."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो कोई गया है?"
+   ],
+   "caption": [
+    "Toh *koi gaya* hai?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "थोड़ा सा।",
+    "इंटरनेशनल स्पेस स्टेशन, लगभग चार सौ किलोमीटर ऊपर, लगभग अट्ठाईस हज़ार किलोमीटर प्रति घंटा की स्पीड से घूमता है।"
+   ],
+   "caption": [
+    "Thoda sa.",
+    "*International Space Station* lagbhag *400 km* upar, lagbhag *28,000 km/h* se ghoomta hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "वहाँ स्पीड वाला असर, ऊँचाई वाले असर से बड़ा है।",
+    "हमारा हिसाब कहता है, छह महीने स्टेशन पर रहने वाला, लौटकर हमसे लगभग साढ़े चार मिलीसेकंड कम बूढ़ा होता है।"
+   ],
+   "caption": [
+    "Wahan speed waala asar oonchaai waale se bada hai.",
+    "Hamara hisaab: *6 mahine* station pe rehne waala lagbhag *4.5 millisecond* kam boodha."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "साढ़े चार मिलीसेकंड!",
+    "ये तो किसी भी एंटी-एजिंग क्रीम से कम असर है।"
+   ],
+   "caption": [
+    "4.5 millisecond!",
+    "Ye toh kisi bhi *anti-ageing cream* se kam asar hai."
+   ],
+   "hold_after": 0.6
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और अगर कोई सच में लाइट के पास पहुँच जाए?"
+   ],
+   "caption": [
+    "Aur agar koi sach mein *light ke paas* pahunch jaaye?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "तब खेल बदलता है।",
+    "रॉकेट लाइट की निन्यानवे दशमलव पाँच प्रतिशत स्पीड से जाए, तो अंदर की घड़ी लगभग दस गुना धीमी।",
+    "रॉकेट में एक साल, धरती पर दस साल।"
+   ],
+   "caption": [
+    "Tab khel badalta hai.",
+    "Rocket light ki *99.5%* speed se jaaye, toh andar ki ghadi lagbhag *10 guna dheemi*.",
+    "Rocket mein *1 saal*, dharti pe *10 saal*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मतलब मैं जाऊँ, एक साल घूमूँ, लौटूँ, तो मेरा जुड़वाँ भाई, मुझसे नौ साल बड़ा हो चुका होगा?"
+   ],
+   "caption": [
+    "Matlab main jaaun, ek saal ghoomun, lautun, toh mera *judwaan bhai* mujhse *9 saal bada*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "बिल्कुल।",
+    "इसे ट्विन पैराडॉक्स कहते हैं।",
+    "पैराडॉक्स सिर्फ़ नाम का है, हिसाब पक्का है।",
+    "मुश्किल बस इंजन की है।"
+   ],
+   "caption": [
+    "Bilkul.",
+    "Ise *twin paradox* kehte hain.",
+    "Paradox sirf naam ka, hisaab pakka.",
+    "Mushkil bas *engine* ki hai."
+   ],
+   "hold_after": 0.8
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "क्यों?",
+    "बड़ा इंजन बना लो।"
+   ],
+   "caption": [
+    "*Kyun?*",
+    "Bada engine bana lo."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "क्योंकि लाइट के जितना पास जाओ, एनर्जी की ज़रूरत उतनी तेज़ी से बढ़ती है।",
+    "और लाइट से तेज़, कोई चीज़ जा ही नहीं सकती।",
+    "ऐसा रॉकेट, आज किसी के पास नहीं।"
+   ],
+   "caption": [
+    "Kyunki light ke jitna paas jao, *energy* ki zaroorat utni tezi se badhti hai.",
+    "Aur *light se tez* koi cheez ja hi nahi sakti.",
+    "Aisa rocket aaj kisi ke paas *nahi*."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "ठीक है, भविष्य का टिकट मिल सकता है।",
+    "पर असली सवाल तो उल्टा है।",
+    "क्या मैं पीछे जा सकता हूँ?"
+   ],
+   "caption": [
+    "Theek hai, *future* ka ticket mil sakta hai.",
+    "Par asli sawaal ulta hai.",
+    "Kya main *peeche* ja sakta hoon?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "यहीं से, साइंस का सबसे अजीब कमरा शुरू होता है।",
+    "और इस कमरे में, अब तक किसी को पूरा रास्ता नहीं मिला।"
+   ],
+   "caption": [
+    "Yahin se science ka *sabse ajeeb kamra* shuru hota hai.",
+    "Aur is kamre mein ab tak kisi ko *poora raasta* nahi mila."
+   ],
+   "hold_after": 1.2
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "आइंस्टीन की थ्योरी, काग़ज़ पर कुछ अजीब रास्ते देती है, जैसे वर्महोल वाली टाइम मशीन।",
+    "पर वो एक बहुत बड़े अगर पर टिकी है।"
+   ],
+   "caption": [
+    "Einstein ki theory *kaagaz pe* kuch ajeeb raaste deti hai, jaise *wormhole* waali time machine.",
+    "Par woh ek bahut bade *agar* pe tiki hai."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "अच्छा मान लो, मशीन बन गई।",
+    "मैं पीछे गया, और अपने दादाजी की शादी रुकवा दी।",
+    "तो?"
+   ],
+   "caption": [
+    "Accha maan lo machine ban gayi.",
+    "Main peeche gaya aur *dadaji ki shaadi* rukwa di.",
+    "Toh?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "तो तुम पैदा ही नहीं होगे।",
+    "और अगर पैदा नहीं हुए, तो पीछे गया कौन?"
+   ],
+   "caption": [
+    "Toh tum *paida hi nahi* hoge.",
+    "Aur paida nahi hue, toh peeche *gaya kaun*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मेरा दिमाग़, गोल-गोल घूम रहा है।"
+   ],
+   "caption": [
+    "Mera dimaag *gol-gol* ghoom raha hai."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "इसे ग्रैंडफ़ादर पैराडॉक्स कहते हैं।",
+    "हॉकिंग का अंदाज़ा था, कि क़ुदरत ख़ुद ऐसी मशीन बनने नहीं देगी।",
+    "पर ये अंदाज़ा है, सबूत नहीं।",
+    "सच ये है, कि पीछे जाना मुमकिन है या नहीं, आज साइंस नहीं जानती।"
+   ],
+   "caption": [
+    "Ise *grandfather paradox* kehte hain.",
+    "Hawking ka andaaza tha ki *kudrat khud* aisi machine banne nahi degi.",
+    "Par ye andaaza hai, saboot nahi.",
+    "Sach ye hai: peeche jaana mumkin hai ya nahi, *aaj science nahi jaanti*."
+   ],
+   "hold_after": 0.6
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो कुल मिलाकर, पीछे जाने का कोई रास्ता नहीं?"
+   ],
+   "caption": [
+    "Toh kul milaakar, peeche jaane ka *koi raasta nahi*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "जाने का, पता नहीं।",
+    "पर देखने का एक रास्ता है, इशू।",
+    "लाइट को सफ़र में टाइम लगता है।",
+    "जो सूरज तुम देखते हो, वो लगभग सवा आठ मिनट पुराना है।"
+   ],
+   "caption": [
+    "Jaane ka, *pata nahi*.",
+    "Par *dekhne* ka ek raasta hai, Ishu.",
+    "Light ko safar mein time lagta hai.",
+    "Jo Suraj tum dekhte ho, woh lagbhag *8.3 minute purana* hai."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "और किसी साफ़, अंधेरी जगह से, रात में एंड्रोमेडा गैलेक्सी, एक धुंधले धब्बे जैसी, बिना दूरबीन के दिख सकती है।",
+    "उसकी रोशनी, पच्चीस लाख साल पहले निकली थी।"
+   ],
+   "caption": [
+    "Saaf, andheri jagah se raat mein *Andromeda galaxy* ek dhundhle dhabbe jaisi *bina doorbeen* dikh sakti hai.",
+    "Uski roshni *25 lakh saal* pehle nikli thi."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "रुको, रुको।",
+    "पच्चीस लाख साल?"
+   ],
+   "caption": [
+    "Ruko, ruko.",
+    "*25 lakh saal?*"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "नासा के शब्दों में, तब, जब हमारे सबसे पुराने पूर्वज, पत्थर के औज़ार बनाना सीख रहे थे।"
+   ],
+   "caption": [
+    "NASA ke shabdon mein, tab jab hamare sabse puraane poorvaj *patthar ke auzaar* banana seekh rahe the."
+   ],
+   "hold_after": 1.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मतलब आसमान, एक पुराना फ़ोटो एल्बम है।"
+   ],
+   "caption": [
+    "Matlab aasmaan ek *purana photo album* hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हाँ।",
+    "हर तारा, किसी और साल की तस्वीर।",
+    "हम सब, हर रात, अतीत को देखते हैं।"
+   ],
+   "caption": [
+    "Haan.",
+    "Har taara kisi aur saal ki tasveer.",
+    "Hum sab har raat *ateet ko dekhte* hain."
+   ],
+   "hold_after": 1.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और हॉकिंग की पार्टी?"
+   ],
+   "caption": [
+    "Aur *Hawking ki party*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "दो हज़ार बारह में उन्होंने बताया, मैं बहुत देर बैठा रहा, पर कोई नहीं आया।"
+   ],
+   "caption": [
+    "*2012* mein unhone bataya: \"Main bahut der baitha raha, par *koi nahi aaya*.\""
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "या फिर, भविष्य वालों को इनविटेशन देर से मिला।"
+   ],
+   "caption": [
+    "Ya phir future waalon ko *invitation der se* mila."
+   ],
+   "hold_after": 0.8
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "सवाल तुमसे।",
+    "अगर तुम भविष्य से देख रहे हो, तो कमेंट में बताना, वहाँ क्या चल रहा है।"
+   ],
+   "caption": [
+    "Sawaal tumse:",
+    "agar tum *future se* dekh rahe ho, toh *comment* mein batana, wahan kya chal raha hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और अगली बार का सवाल: अगर सूरज एक सेकंड के लिए ग़ायब हो जाए?"
+   ],
+   "caption": [
+    "Aur *agli baar* ka sawaal: agar *Suraj 1 second* ke liye gayab ho jaaye?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "मिलते हैं, ब्रह्मांड में।"
+   ],
+   "caption": [
+    "Milte hain, *Brahmand* mein."
+   ],
+   "hold_after": 5.0
+  }
+ ]
+}

@@ -1,0 +1,443 @@
+[
+ {
+  "id": "F1",
+  "claim": "Hawking held a party for time travellers on 28 June 2009 at Gonville and Caius College, Cambridge, and sent the invitations only after it",
+  "gate_a_beat": "1.1, 8.3",
+  "source": "https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party",
+  "status": "read (secondary; cites The Daily Telegraph and Live Science)",
+  "used": "1.01, 1.03, C.03, 7.09 (long)",
+  "change": ""
+ },
+ {
+  "id": "F2",
+  "claim": "Champagne, balloons and nibbles were laid out",
+  "gate_a_beat": "1.1",
+  "source": "https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party",
+  "status": "read (secondary)",
+  "used": "1.01",
+  "change": ""
+ },
+ {
+  "id": "F3",
+  "claim": "Hawking called it \"experimental evidence that time travel is not possible\"",
+  "gate_a_beat": "1.1 (\"experiment\"), 8.3",
+  "source": "https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party",
+  "status": "read (secondary; cites BBC News and Ars Technica)",
+  "used": "1.04 (\"experiment\")",
+  "change": ""
+ },
+ {
+  "id": "F4",
+  "claim": "Hawking, 2012 Seattle Science Festival: \"I gave a party for time-travellers, but I didn't send out the invitations until after the party\" and \"I sat there a long time, but no one came\"",
+  "gate_a_beat": "8.3",
+  "source": "https://www.sciencealert.com/stephen-hawking-s-memorial-service-is-open-to-time-travellers",
+  "status": "read (secondary, reported quote)",
+  "used": "1.01 (\"not a single guest came\"), 7.09 (long cut only)",
+  "change": "The 2012 quote is now spoken only in the long cut; the Gate A line \"unke liye ye ek mazaakiya saboot tha...\" is cut."
+ },
+ {
+  "id": "F5",
+  "claim": "Newton's picture: \"Absolute, true, and mathematical time, from its own nature, passes equably without relation to anything external\"",
+  "gate_a_beat": "2.1",
+  "source": "https://plato.stanford.edu/entries/newton-stm/",
+  "status": "read",
+  "used": "1.07",
+  "change": ""
+ },
+ {
+  "id": "F6",
+  "claim": "In 1905 Einstein published the paper \"On the Electrodynamics of Moving Bodies\" (special relativity)",
+  "gate_a_beat": "2.1, 2.2",
+  "source": "https://en.wikipedia.org/wiki/Special_relativity ; https://physicsworld.com/a/a-very-brief-history-of-relativity/",
+  "status": "read",
+  "used": "1.08, 5.07",
+  "change": "Trimmed: \"chalti hui cheezon ke baare mein\" dropped from the spoken line; the paper's title stays on the chip."
+ },
+ {
+  "id": "F7",
+  "claim": "\"The speed of light in vacuum is the same for all observers, regardless of the motion of light source or observer\"",
+  "gate_a_beat": "2.2, 2.3",
+  "source": "https://en.wikipedia.org/wiki/Special_relativity",
+  "status": "read (secondary)",
+  "used": "1.09, 2.03",
+  "change": ""
+ },
+ {
+  "id": "F8",
+  "claim": "c = 299,792,458 m/s, exact (\"about 3 lakh km per second\")",
+  "gate_a_beat": "2.2",
+  "source": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+  "status": "read",
+  "used": "1.09, 1.10",
+  "change": ""
+ },
+ {
+  "id": "F9",
+  "claim": "Light goes round the Earth about 7.5 times in one second",
+  "gate_a_beat": "2.2",
+  "source": "Earth equatorial radius 6,378.137 km: https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+  "status": "our arithmetic: 2π × 6,378.137 = 40,075 km; 299,792 ÷ 40,075 = 7.48",
+  "used": "1.10",
+  "change": ""
+ },
+ {
+  "id": "F10",
+  "claim": "Moving clocks tick slower for an outside observer (time dilation); the light clock shows why; it applies to every process, including ageing",
+  "gate_a_beat": "2.4, 2.5",
+  "source": "https://en.wikipedia.org/wiki/Special_relativity",
+  "status": "read (secondary); light-clock picture is the standard textbook derivation, not quoted from the page",
+  "used": "2.01 (hook), 2.05 to 2.07",
+  "change": "Flag: the new Part 2 hook \"chalti hui ghadi dheemi chalti hai\" and the Short title drop the qualifier \"for an outside observer\" for the first few seconds; the part states it at 2.06 and 2.08. Standard textbook wording (\"moving clocks run slow\"), not a change of claim."
+ },
+ {
+  "id": "F11",
+  "claim": "At everyday speeds the effect is too small for ordinary clocks; atomic clocks are needed",
+  "gate_a_beat": "2.5",
+  "source": "NIST 2010 page (speeds of \"several meters per second\" needed atomic clocks): https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale",
+  "status": "read",
+  "used": "2.08",
+  "change": "Trimmed wording (\"aam ghadi pakad hi nahi sakti\" merged into \"use pakadne ke liye atomic clock chahiye\"); same claim."
+ },
+ {
+  "id": "F12",
+  "claim": "October 1971: Hafele and Keating flew four cesium-beam atomic clocks round the world twice on commercial jet flights, eastward then westward, compared with the US Naval Observatory time scale",
+  "gate_a_beat": "3.1",
+  "source": "https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html ; https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment",
+  "status": "read",
+  "used": "3.01, 3.02, C.01",
+  "change": "The US Naval Observatory comparison moved from the voice to an on-screen label."
+ },
+ {
+  "id": "F13",
+  "claim": "Measured: eastward −59 ± 10 ns, westward +273 ± 7 ns; predicted −40 ± 23 ns and +275 ± 21 ns; published in Science, 1972",
+  "gate_a_beat": "3.2",
+  "source": "same as F12",
+  "status": "read",
+  "used": "3.03, 3.05",
+  "change": ""
+ },
+ {
+  "id": "F14",
+  "claim": "The east/west difference comes from speed and height together, with Earth's own eastward spin making the eastbound plane faster in the non-rotating frame",
+  "gate_a_beat": "3.2",
+  "source": "https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html",
+  "status": "read (numbers); the explanation is standard physics, simplified, not quoted from the page",
+  "used": "3.04",
+  "change": "Trimmed: \"speed, jo ghadi ko dheema karti hai\" became \"speed\" (Part 2 has already shown that speed slows clocks). Still correct."
+ },
+ {
+  "id": "F15",
+  "claim": "1 nanosecond = one billionth (ek arabvaan hissa) of a second",
+  "gate_a_beat": "3.2",
+  "source": "SI prefix nano = 10⁻⁹",
+  "status": "verified (definition)",
+  "used": "3.05",
+  "change": ""
+ },
+ {
+  "id": "F16",
+  "claim": "Muons are made when cosmic rays hit the upper atmosphere; mean lifetime about 2.2 µs",
+  "gate_a_beat": "3.3",
+  "source": "https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment",
+  "status": "read (secondary)",
+  "used": "3.07",
+  "change": "Voice now \"lagbhag do microsecond\" (was \"do microsecond ke aaspaas\"); caption 2.2 µs. Same claim."
+ },
+ {
+  "id": "F17",
+  "claim": "Without time dilation a muon at nearly light speed would travel only about 660 m",
+  "gate_a_beat": "3.4",
+  "source": "inputs F8 and F16",
+  "status": "our arithmetic: 299,792,458 m/s × 2.2 × 10⁻⁶ s = 659.5 m",
+  "used": "3.07",
+  "change": "Changed \"lagbhag light ki speed se bhi chalein\" to \"light ki speed se bhi chalein\": 660 m is exactly c × 2.2 µs, so the new wording matches our arithmetic more closely."
+ },
+ {
+  "id": "F18",
+  "claim": "1940: Rossi and Hall counted muons at Echo Lake (3,240 m) and Denver (1,616 m); speeds above 0.99 c; results confirmed time dilation \"in a qualitative manner\"",
+  "gate_a_beat": "3.4",
+  "source": "https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment",
+  "status": "read (secondary)",
+  "used": "3.08 (on-screen chip only)",
+  "change": "Flag: the spoken Rossi–Hall line is cut (bonus Short B4). The chip \"1940 · Rossi & Hall: counts matched time dilation, roughly\" carries it and must stay on screen, because 3.08's \"they reach the ground because their clock runs slow\" rests on it."
+ },
+ {
+  "id": "F19",
+  "claim": "1915: general relativity, gravity as a curvature of space-time (field equations presented in November 1915)",
+  "gate_a_beat": "4.1",
+  "source": "https://physicsworld.com/a/a-very-brief-history-of-relativity/",
+  "status": "read",
+  "used": "4.01, 4.02, 5.07",
+  "change": ""
+ },
+ {
+  "id": "F20",
+  "claim": "Clocks run faster higher up; NIST (2010) measured it with two aluminium-ion clocks 33 cm (about 1 foot) apart",
+  "gate_a_beat": "4.1–4.3",
+  "source": "https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale",
+  "status": "read",
+  "used": "4.05",
+  "change": ""
+ },
+ {
+  "id": "F21",
+  "claim": "\"You age faster when you stand a couple of steps higher on a staircase\": about 90 billionths of a second over a 79-year lifetime",
+  "gate_a_beat": "4.3",
+  "source": "same as F20",
+  "status": "read",
+  "used": "4.06",
+  "change": ""
+ },
+ {
+  "id": "F22",
+  "claim": "2022: JILA measured gravitational time dilation across about 1 mm in a cloud of strontium atoms (Nature, 17 Feb 2022 issue)",
+  "gate_a_beat": "4.4",
+  "source": "https://www.nist.gov/node/1693351",
+  "status": "read",
+  "used": "4.07",
+  "change": ""
+ },
+ {
+  "id": "F23",
+  "claim": "Head (1.7 m above the feet) ages a few hundred nanoseconds more over a lifetime",
+  "gate_a_beat": "4.4",
+  "source": "g = 9.81 m/s², h = 1.7 m, 79 years",
+  "status": "our arithmetic: g·h/c² × 79 yr = 463 ns; same formula gives 89.8 ns for 33 cm, matching NIST's 90 ns (F21)",
+  "used": "4.01 (hook), 4.07",
+  "change": "Changed: Gate A said \"paune do metre\" (1.75 m) in the voice but 1.7 m in the caption and FACT CHECK. Now 1.75 m in both. Recomputed: g·h/c² × 79 yr = 476 ns at 1.75 m (463 ns at 1.7 m); \"kuch sau nanosecond\" holds."
+ },
+ {
+  "id": "F24",
+  "claim": "GPS satellites orbit at about 20,200 km and circle the Earth twice a day",
+  "gate_a_beat": "5.1",
+  "source": "https://www.gps.gov/space-segment",
+  "status": "read",
+  "used": "5.03",
+  "change": ""
+ },
+ {
+  "id": "F25",
+  "claim": "Each GPS satellite carries an atomic clock; a receiver times signals from several satellites (at least 4 always visible, usually 6 to 12 used) and computes its position",
+  "gate_a_beat": "5.2",
+  "source": "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html",
+  "status": "read",
+  "used": "5.04",
+  "change": "Trimmed wording; the visual still shows 4 satellites."
+ },
+ {
+  "id": "F26",
+  "claim": "GPS clocks must be known to 20 to 30 ns",
+  "gate_a_beat": "5.2",
+  "source": "same as F25",
+  "status": "read",
+  "used": "5.04",
+  "change": ""
+ },
+ {
+  "id": "F27",
+  "claim": "Light travels about 30 cm in 1 ns and about 300 m in 1 µs",
+  "gate_a_beat": "5.2, Short",
+  "source": "F8",
+  "status": "our arithmetic: 299,792,458 × 10⁻⁹ = 0.30 m; × 10⁻⁶ = 300 m",
+  "used": "5.04",
+  "change": ""
+ },
+ {
+  "id": "F28",
+  "claim": "Satellites move at about 14,000 km/h: clocks fall behind about 7 µs a day (special relativity) but run ahead about 45 µs a day (general relativity); net about +38 µs a day",
+  "gate_a_beat": "5.3",
+  "source": "same as F25",
+  "status": "read",
+  "used": "5.05, 5.06",
+  "change": ""
+ },
+ {
+  "id": "F29",
+  "claim": "Uncorrected, position errors would grow by about 10 km each day",
+  "gate_a_beat": "5.4",
+  "source": "same as F25",
+  "status": "read",
+  "used": "5.01, 5.06, C.01",
+  "change": ""
+ },
+ {
+  "id": "F30",
+  "claim": "\"A week = 70 km\"",
+  "gate_a_beat": "5.4",
+  "source": "F29 × 7",
+  "status": "our arithmetic",
+  "used": "5.06",
+  "change": ""
+ },
+ {
+  "id": "F31",
+  "claim": "Engineers correct it in advance (onboard clocks designed to tick at a slower frequency before launch; receivers apply the rest)",
+  "gate_a_beat": "5.4, Short",
+  "source": "same as F25",
+  "status": "read",
+  "used": "5.07",
+  "change": ""
+ },
+ {
+  "id": "F32",
+  "claim": "Going to the future by moving fast or staying near mass is established physics",
+  "gate_a_beat": "6.1",
+  "source": "F12–F22 (all read)",
+  "status": "verified by the experiments above",
+  "used": "1.05, 6.02",
+  "change": "Trimmed wording in 6.02; same claim."
+ },
+ {
+  "id": "F33",
+  "claim": "ISS: about 17,500 mph (≈28,000 km/h), average altitude about 250 miles (≈400 km), 16 orbits a day",
+  "gate_a_beat": "6.2",
+  "source": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/ ; https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-international-space-station-grades-5-8/",
+  "status": "read (km conversions ours)",
+  "used": "6.03",
+  "change": "\"16 chakkar\" moved from the voice to a chip (\"16 orbits a day\")."
+ },
+ {
+  "id": "F34",
+  "claim": "On the ISS the speed effect beats the height effect; 6 months there = about 4.5 ms less ageing",
+  "gate_a_beat": "6.2",
+  "source": "v = 7.66 km/s, h = 400 km, GM = 3.986 × 10¹⁴ m³/s²",
+  "status": "our arithmetic: v²/2c² = 3.26 × 10⁻¹⁰ minus GM(1/R − 1/(R+h))/c² = 0.41 × 10⁻¹⁰ → 2.85 × 10⁻¹⁰ × 182.5 days = 4.5 ms (4.7 ms at 7.82 km/s)",
+  "used": "6.03",
+  "change": ""
+ },
+ {
+  "id": "F35",
+  "claim": "Parker Solar Probe, 24 Dec 2024: about 430,000 mph, \"faster than any human-made object has ever moved\"",
+  "gate_a_beat": "6.3",
+  "source": "https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/",
+  "status": "read",
+  "used": "cut (bonus Short B5)",
+  "change": "Flag: the Parker beat is cut from the parts (Part 6 ran long). If B5 is made, re-check \"faster than any human-made object\" on NASA first: true on the 24 Dec 2024 page, and we are in Oct 2026."
+ },
+ {
+  "id": "F36",
+  "claim": "That is about 7 lakh km/h and less than 1/1,500 of light speed",
+  "gate_a_beat": "6.3",
+  "source": "F35, F8",
+  "status": "our arithmetic: 430,000 × 1.609 = 692,000 km/h = 192 km/s = 0.064% of c (1/1,560)",
+  "used": "cut (bonus Short B5)",
+  "change": "Cut with F35."
+ },
+ {
+  "id": "F37",
+  "claim": "At 99.5% of light speed a clock runs about 10 times slower: 1 year on board = about 10 years on Earth; a twin comes back 9 years younger",
+  "gate_a_beat": "6.4",
+  "source": "Lorentz factor",
+  "status": "our arithmetic: 1/√(1 − 0.995²) = 10.01 (acceleration phases ignored)",
+  "used": "6.01 (hook), 6.05",
+  "change": "Flag: the new Part 6 hook states \"1 year in the rocket, 10 on Earth\" before saying \"at 99.5% of light speed\"; the chip shows 99.5% from frame 0 and the voice says it at 6.05."
+ },
+ {
+  "id": "F38",
+  "claim": "Twin paradox: the travelling twin returns to an Earth that has aged more",
+  "gate_a_beat": "6.4",
+  "source": "https://en.wikipedia.org/wiki/Special_relativity",
+  "status": "read (secondary)",
+  "used": "6.05",
+  "change": ""
+ },
+ {
+  "id": "F39",
+  "claim": "No material object can travel faster than light in vacuum",
+  "gate_a_beat": "6.5",
+  "source": "https://en.wikipedia.org/wiki/Special_relativity",
+  "status": "read (secondary)",
+  "used": "6.06",
+  "change": ""
+ },
+ {
+  "id": "F40",
+  "claim": "The energy needed rises ever more steeply near light speed",
+  "gate_a_beat": "6.5",
+  "source": "E = γmc², γ → ∞ as v → c",
+  "status": "verified (standard formula; not quoted from a page we opened)",
+  "used": "6.06",
+  "change": ""
+ },
+ {
+  "id": "F41",
+  "claim": "Interstellar (2014): Kip Thorne was executive producer and science adviser; he shared the 2017 Nobel Prize in Physics",
+  "gate_a_beat": "6.6",
+  "source": "https://www.caltech.edu/about/news/barish-and-thorne-awarded-nobel-prize-physics-52463",
+  "status": "read",
+  "used": "cut (bonus Short B1)",
+  "change": "Interstellar beat cut from the parts."
+ },
+ {
+  "id": "F42",
+  "claim": "In the film, 23 years pass on the Endurance while the crew is on the planet near the black hole",
+  "gate_a_beat": "6.6",
+  "source": "https://en.wikipedia.org/wiki/Interstellar_(film)",
+  "status": "read (secondary; film plot)",
+  "used": "cut (bonus Short B1)",
+  "change": ""
+ },
+ {
+  "id": "F43",
+  "claim": "Gödel presented models of general relativity that contain closed timelike curves (1949)",
+  "gate_a_beat": "7.1",
+  "source": "https://plato.stanford.edu/entries/time-travel/",
+  "status": "read (SEP section 4.1 and bibliography: Gödel 1949a, Reviews of Modern Physics 21: 447–450)",
+  "used": "7.02 (unnamed), bonus Short B2",
+  "change": "Flag: Godel is no longer named; this source now backs 7.02's \"Einstein ki theory kaagaz pe kuch ajeeb raaste deti hai\" (GR solutions with closed timelike curves)."
+ },
+ {
+  "id": "F44",
+  "claim": "Morris, Thorne and Yurtsever (PRL 61, 1446, 26 Sep 1988): if a civilization can create and maintain a wormhole it can be turned into a time machine; whether wormholes can exist rests on \"deep, ill-understood issues\" including quantum gravity",
+  "gate_a_beat": "7.2",
+  "source": "https://authors.library.caltech.edu/records/m644f-tbz27",
+  "status": "read",
+  "used": "7.02",
+  "change": "Compressed: \"agar koi sabhyata wormhole bana le aur khula rakh sake\" became \"ek bahut bade agar pe tiki hai\"; the chip names the paper. Supported by the same page (\"deep, ill-understood issues\")."
+ },
+ {
+  "id": "F45",
+  "claim": "The grandfather paradox is the most important objection to backward time travel; still debated",
+  "gate_a_beat": "7.3",
+  "source": "https://plato.stanford.edu/entries/time-travel/",
+  "status": "read",
+  "used": "7.03, 7.04",
+  "change": "Trimmed: \"philosopher aur physicist aaj bhi bahas karte hain\" is cut; 7.04 still says science does not know."
+ },
+ {
+  "id": "F46",
+  "claim": "Hawking (1992) proposed the chronology protection conjecture: physics prevents closed timelike curves, \"makes the universe safe for historians\"; it is unresolved whether quantum gravity prevents time machines",
+  "gate_a_beat": "7.4",
+  "source": "https://en.wikipedia.org/wiki/Chronology_protection_conjecture (APS abstract https://journals.aps.org/prd/abstract/10.1103/PhysRevD.46.603 not opened: 403)",
+  "status": "read (secondary)",
+  "used": "7.04",
+  "change": "The name \"chronology protection conjecture\", the \"agency / historians\" joke and \"time ki police\" are cut (bonus Short B3); the year and name stay on the chip."
+ },
+ {
+  "id": "F47",
+  "claim": "Sunlight takes about 8.3 minutes to reach us",
+  "gate_a_beat": "8.1, 8.4",
+  "source": "https://spaceplace.nasa.gov/light-year/en/",
+  "status": "read",
+  "used": "7.05",
+  "change": ""
+ },
+ {
+  "id": "F48",
+  "claim": "Andromeda is about 2.5 million light-years away; we see it as it was 2.5 million years ago",
+  "gate_a_beat": "8.2",
+  "source": "https://spaceplace.nasa.gov/light-year/en/",
+  "status": "read",
+  "used": "7.06",
+  "change": "The spoken distance \"25 lakh prakash-varsh door\" is cut; the voice keeps \"light left 25 lakh saal pehle\". Same source."
+ },
+ {
+  "id": "F49",
+  "claim": "Andromeda can be seen as a fuzzy patch with unaided eyes from a dark site; its light left \"when our earliest ancestors figured out stone tools\"",
+  "gate_a_beat": "8.2",
+  "source": "https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/",
+  "status": "read",
+  "used": "7.06",
+  "change": ""
+ }
+]

@@ -16,3 +16,5 @@
 - 2026-10-26: "tens of millions" is not "lakh": say "दसियों मिलियन" in VO and keep the English in the caption; never compare a process node (180 nm) with a light wavelength (13.5 nm) on one scale.
 - 2026-10-26: when a status cannot be sourced, stamp it "पता नहीं" on screen and list it as a verify item; do not guess. A beat that depends on an unverified date gets two worded variants (A and B).
 - 2026-10-27 Ishan's rule: on-screen text, captions, thumbnails and covers are ENGLISH (Roman script) only, even when speech is Hindi/Hinglish. Devanagari stays only in TTS input.
+- 2026-10-27 ep01-parts: compare "word for word" lines whole, line by line (substring checks pass trimmed lines); anchor markdown section searches with "\n## ".
+- 2026-10-27: storyboard panels must keep the caption band (y 1060 to 1300 on a 1920 frame) clear; a per-part hook after a long-video bridge repeats it: mark such lines Short-only.

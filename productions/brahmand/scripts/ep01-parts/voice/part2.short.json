@@ -1,0 +1,228 @@
+{
+ "title": "Brahmand Ep01 Part 2 (Short)",
+ "gap_seconds": 0.3,
+ "lead_in_seconds": 0.0,
+ "tail_seconds": 1.0,
+ "characters": {
+  "ishu": {
+   "voice": "hm_psi",
+   "speed": 1.04,
+   "gain_db": 0,
+   "fx": "asetrate=24000*1.122462,aresample=24000,atempo=0.890899",
+   "note": "Ishu's existing Kokoro voice (productions/ivai-cast/cast/ishu/CHARACTER.md): hm_psi 1.04 then +2 semitones"
+  },
+  "ivai": {
+   "voice": "hm_omega",
+   "speed": 0.92,
+   "gain_db": 0,
+   "fx": "",
+   "note": "the probe's style-frame voice (hm_omega 0.92, 'Namaste'); the channel-2 IV-AI used hf_beta + chorus: Ishan picks"
+  }
+ },
+ "lines": [
+  {
+   "who": "ivai",
+   "tts": [
+    "चलती हुई घड़ी, धीमी चलती है।",
+    "समझने के लिए, बस एक ट्रेन चाहिए।"
+   ],
+   "caption": [
+    "*Chalti hui ghadi dheemi* chalti hai.",
+    "Samajhne ke liye bas ek *train* chahiye."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "सोचो, तुम राजधानी एक्सप्रेस में हो।",
+    "ट्रेन सौ की स्पीड पर है, तुम आगे एक गेंद फेंकते हो, बीस की स्पीड से।",
+    "प्लेटफ़ॉर्म वाले को गेंद कितनी तेज़ दिखेगी?"
+   ],
+   "caption": [
+    "Socho, tum *Rajdhani Express* mein ho.",
+    "Train 100 ki speed pe, tum aage gend phenkte ho 20 ki speed se.",
+    "Platform waale ko gend kitni tez dikhegi?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "एक सौ बीस।",
+    "आसान है।"
+   ],
+   "caption": [
+    "*120.* Aasaan",
+    "hai."
+   ],
+   "hold_after": 0.2
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "गेंद के लिए हाँ।",
+    "पर अब गेंद की जगह टॉर्च जलाओ।",
+    "ट्रेन में तुम्हें भी, और प्लेटफ़ॉर्म वाले को भी, लाइट बिल्कुल उतनी ही तेज़ दिखेगी।"
+   ],
+   "caption": [
+    "Gend ke liye haan.",
+    "Par ab gend ki jagah *torch* jalao.",
+    "Tumhe bhi aur platform waale ko bhi, light *bilkul utni hi* tez dikhegi."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "ये कैसे हो सकता है?",
+    "स्पीड तो जुड़नी चाहिए।"
+   ],
+   "caption": [
+    "Ye kaise ho sakta hai?",
+    "Speed toh *judni* chahiye."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "स्पीड मतलब, दूरी भाग टाइम।",
+    "अगर लाइट की स्पीड नहीं बदल सकती, तो बदलेगा कुछ और।",
+    "दूरी, और टाइम।"
+   ],
+   "caption": [
+    "Speed matlab *doori ÷ time*.",
+    "Agar light ki speed nahi badal sakti, toh badlega kuch aur:",
+    "*doori aur time*."
+   ],
+   "hold_after": 0.5
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "एक खिलौना घड़ी सोचो।",
+    "दो शीशे, आमने-सामने।",
+    "लाइट की एक किरण ऊपर-नीचे टकराती रहती है।",
+    "हर टक्कर, एक टिक।"
+   ],
+   "caption": [
+    "Ek *khilauna ghadi* socho.",
+    "Do sheeshe aamne-saamne,",
+    "light ki ek kiran upar-neeche takraati hai.",
+    "Har takkar, *ek tick*."
+   ],
+   "hold_after": 0.2
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "अब ये घड़ी ट्रेन में रख दो।",
+    "अंदर वाले को लाइट सीधी ऊपर-नीचे दिखती है।",
+    "पर बाहर वाले को तिरछी, ज़िगज़ैग।",
+    "रास्ता लंबा।"
+   ],
+   "caption": [
+    "Ab ye ghadi train mein rakh do.",
+    "Andar waale ko light seedhi dikhti hai.",
+    "Bahar waale ko *zig-zag*.",
+    "Raasta *lamba*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और स्पीड वही है, तो लंबे रास्ते में ज़्यादा टाइम लगेगा।"
+   ],
+   "caption": [
+    "Aur speed wahi hai, toh lambe raaste mein *zyada time* lagega."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "बिल्कुल!",
+    "बाहर वाले के हिसाब से, चलती हुई घड़ी धीमी टिकती है।",
+    "इसे कहते हैं टाइम डाइलेशन।"
+   ],
+   "caption": [
+    "Bilkul!",
+    "Bahar waale ke hisaab se chalti hui ghadi *dheemi* tick karti hai.",
+    "Ise kehte hain *time dilation*."
+   ],
+   "hold_after": 1.2
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "रुको।",
+    "ये सिर्फ़ उस खिलौना घड़ी के साथ होगा ना?"
+   ],
+   "caption": [
+    "Ruko.",
+    "Ye sirf us *khilaune* ke saath hoga na?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "नहीं, हर घड़ी के साथ।",
+    "दिल की धड़कन, चाय का ठंडा होना, बूढ़ा होना।",
+    "चलती हुई चीज़ का पूरा टाइम ही धीमा चलता है।"
+   ],
+   "caption": [
+    "Nahi, *har ghadi* ke saath.",
+    "Dil ki dhadkan, chai ka thanda hona, boodha hona.",
+    "Chalti cheez ka *poora time* dheema chalta hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो जो तेज़ भागता है, वो धीरे बूढ़ा होता है?"
+   ],
+   "caption": [
+    "Toh jo tez bhaagta hai, woh *dheere boodha* hota hai?"
+   ],
+   "hold_after": 0.8
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "बाहर वाले के हिसाब से, हाँ।",
+    "पर रोज़ की स्पीड पर फ़र्क़ इतना छोटा है, कि उसे पकड़ने के लिए एटॉमिक क्लॉक चाहिए।"
+   ],
+   "caption": [
+    "Bahar waale ke hisaab se, haan.",
+    "Par roz ki speed pe farq itna chhota hai ki use pakadne ke liye *atomic clock* chahiye."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और किसी ने सच में ये नापा है?"
+   ],
+   "caption": [
+    "Aur kisi ne *sach mein* ye naapa hai?"
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "नापा है।",
+    "कल, भाग तीन में: वो घड़ियाँ, जो हवाई जहाज़ में दुनिया घूमकर लौटीं।"
+   ],
+   "caption": [
+    "Naapa hai.",
+    "*Kal, Part 3*: woh ghadiyan jo *hawai jahaz* mein duniya ghoomkar lautin."
+   ],
+   "hold_after": 1.0
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "title": "Brahmand Ep01 Part 4 (Short)",
+ "gap_seconds": 0.3,
+ "lead_in_seconds": 0.0,
+ "tail_seconds": 1.0,
+ "characters": {
+  "ishu": {
+   "voice": "hm_psi",
+   "speed": 1.04,
+   "gain_db": 0,
+   "fx": "asetrate=24000*1.122462,aresample=24000,atempo=0.890899",
+   "note": "Ishu's existing Kokoro voice (productions/ivai-cast/cast/ishu/CHARACTER.md): hm_psi 1.04 then +2 semitones"
+  },
+  "ivai": {
+   "voice": "hm_omega",
+   "speed": 0.92,
+   "gain_db": 0,
+   "fx": "",
+   "note": "the probe's style-frame voice (hm_omega 0.92, 'Namaste'); the channel-2 IV-AI used hf_beta + chorus: Ishan picks"
+  }
+ },
+ "lines": [
+  {
+   "who": "ishu",
+   "tts": [
+    "रुको।",
+    "मेरा सिर, मेरे पैरों से ज़्यादा बूढ़ा है?"
+   ],
+   "caption": [
+    "Ruko.",
+    "*Mera sir*, mere *pairon se zyada boodha* hai?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "टेक्निकली, हाँ, इशू।",
+    "और इसकी वजह है, ग्रैविटी।"
+   ],
+   "caption": [
+    "*Technically, haan*, Ishu.",
+    "Aur iski wajah hai *gravity*."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "उन्नीस सौ पंद्रह में, आइंस्टीन एक क़दम और आगे गए।",
+    "उनकी नई थ्योरी में, ग्रैविटी का मतलब है, स्पेस और टाइम का मुड़ना।"
+   ],
+   "caption": [
+    "*1915* mein Einstein ek kadam aur aage gaye.",
+    "Nayi theory mein gravity ka matlab hai *space aur time ka mudna*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "स्पेस मुड़ता है, ये सुना है।",
+    "टाइम कैसे मुड़ता है?"
+   ],
+   "caption": [
+    "Space mudta hai, suna hai.",
+    "*Time kaise mudta* hai?"
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "भारी चीज़ के पास, टाइम धीमा चलता है।",
+    "धरती के जितना पास, घड़ी उतनी धीमी।",
+    "जितना ऊपर, उतनी तेज़।"
+   ],
+   "caption": [
+    "Bhaari cheez ke paas time *dheema*.",
+    "Dharti ke jitna paas, ghadi utni dheemi.",
+    "Jitna upar, utni *tez*."
+   ],
+   "hold_after": 0.5
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मतलब, किसी ऊँची बिल्डिंग की आख़िरी मंज़िल पर रहने वाला, ग्राउंड फ़्लोर वाले से जल्दी बूढ़ा होता है?"
+   ],
+   "caption": [
+    "Matlab oonchi building ki *aakhri manzil* waala, ground floor waale se *jaldi boodha* hota hai?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हाँ।",
+    "बहुत ही थोड़ा, पर हाँ।"
+   ],
+   "caption": [
+    "Haan.",
+    "*Bahut hi thoda*, par haan."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मज़ाक कर रहे हो।"
+   ],
+   "caption": [
+    "*Mazaak* kar rahe ho."
+   ],
+   "hold_after": 0.6
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "बिल्कुल नहीं।",
+    "दो हज़ार दस में, अमेरिका की नेशनल लैब, निस्ट, ने दो एटॉमिक क्लॉक लीं, और एक को सिर्फ़ तैंतीस सेंटीमीटर ऊपर रखा।",
+    "लगभग एक फ़ुट।",
+    "और ऊपर वाली घड़ी, सच में तेज़ चली।"
+   ],
+   "caption": [
+    "Bilkul nahi.",
+    "*2010* mein US ki lab *NIST* ne do atomic clock leen, ek ko sirf *33 cm* upar rakha.",
+    "Lagbhag ek foot.",
+    "Upar waali ghadi sach mein *tez* chali."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "कितनी तेज़?"
+   ],
+   "caption": [
+    "*Kitni* tez?"
+   ],
+   "hold_after": 0.2
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "निस्ट का हिसाब कहता है, सीढ़ी के दो क़दम ऊपर खड़े रहो, तो उनासी साल की ज़िंदगी में, लगभग नब्बे नैनोसेकंड ज़्यादा बूढ़े।"
+   ],
+   "caption": [
+    "NIST ka hisaab: seedhi ke *do kadam upar* raho, toh 79 saal ki zindagi mein lagbhag *90 nanosecond* zyada boodhe."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "इतना तो मैं झेल लूँगा।"
+   ],
+   "caption": [
+    "Itna toh main *jhel loonga*."
+   ],
+   "hold_after": 0.6
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "और दो हज़ार बाईस में, अमेरिका की एक और लैब ने, यही फ़र्क़ सिर्फ़ एक मिलीमीटर की ऊँचाई पर नाप लिया।"
+   ],
+   "caption": [
+    "Aur *2022* mein ek aur US lab ne yahi farq sirf *1 millimetre* ki oonchaai pe naap liya."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "एक मिलीमीटर!",
+    "तो मेरे सिर और पैरों में कितना फ़र्क़?"
+   ],
+   "caption": [
+    "1 mm!",
+    "Toh mere *sir aur pairon* mein kitna farq?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हमारा अपना हिसाब कहता है, लगभग पौने दो मीटर के फ़र्क़ पर, पूरी ज़िंदगी में, कुछ सौ नैनोसेकंड।"
+   ],
+   "caption": [
+    "Hamara apna hisaab: lagbhag *1.75 m* ke farq pe, poori zindagi mein *kuch sau nanosecond*."
+   ],
+   "hold_after": 0.8
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "चलो, फ़िक्र की बात नहीं।"
+   ],
+   "caption": [
+    "Chalo, *fikr* ki baat nahi."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "तुम्हारे लिए नहीं।",
+    "पर एक मशीन के लिए, ये फ़र्क़ बहुत बड़ा है।",
+    "और वो मशीन, तुम्हारी जेब में है।",
+    "कल, भाग पाँच।"
+   ],
+   "caption": [
+    "Tumhare liye nahi.",
+    "Par ek *machine* ke liye ye farq bahut bada hai.",
+    "Aur woh machine *tumhari jeb* mein hai.",
+    "*Kal, Part 5.*"
+   ],
+   "hold_after": 1.0
+  }
+ ]
+}

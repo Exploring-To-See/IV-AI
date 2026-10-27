@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Brahmand cast v2 stage</title>
+<script type="importmap">
+{ "imports": { "three": "/style-frame/assets/vendor/three/build/three.module.js", "three/addons/": "/style-frame/assets/vendor/three/examples/jsm/" } }
+</script>
+<style>
+@font-face { font-family: "Anek"; src: url("/brand/fonts/AnekDevanagari-VF.ttf"); font-weight: 100 800; font-stretch: 75% 125%; }
+html, body { margin: 0; background: transparent; }
+canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<script type="module">
+// One page, many stills: Node calls window.stage.shot(params) and saves the returned PNG.
+import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { makeSky, makeStars, makeSaturn, makeEnv } from "./three/cosmos.js";
+import { makeIVAI, IVAI_EXPR } from "./three/ivai.js";
+import { makeIshu3D } from "./three/ishu3d.js";
+
+await document.fonts.load('800 92px "Anek"', "IV-AI");
+const canvas = document.getElementById("gl");
+const gl = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true, alpha: true, premultipliedAlpha: false });
+const renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: true, preserveDrawingBuffer: true, alpha: true });
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = false;
+
+// the frame of the style frame's final shot (its rig coordinates, without the pitch)
+const fwd = new THREE.Vector3(0, 0, -1), up = new THREE.Vector3(0, 1, 0), right = new THREE.Vector3(1, 0, 0);
+const bandDir = right.clone().multiplyScalar(0.78).addScaledVector(up, -0.62).normalize();
+const galN = fwd.clone().cross(bandDir).normalize();
+const core = fwd.clone().multiplyScalar(0.55).addScaledVector(bandDir, -0.85).normalize();
+const sky = makeSky(renderer, { galN, core });
+const stars = makeStars({ galN });
+const planetLocal = new THREE.Vector3(1.2, 0.22, -6.4);
+const SUN = { space: new THREE.Vector3(-0.86, 0.36, 0.2).normalize(), roof: new THREE.Vector3(-0.55, 0.45, 0.7).normalize() };
+const envs = {};
+const envFor = (k) => envs[k] || (envs[k] = makeEnv(renderer, sky, SUN[k], k === "space" ? planetLocal.clone().normalize() : new THREE.Vector3(-0.3, -0.2, 0.9).normalize()));
+
+const loader = new THREE.TextureLoader();
+const [satTex, ringTex] = await Promise.all([loader.loadAsync("/style-frame/assets/textures/saturn-2k.jpg"), loader.loadAsync("/style-frame/assets/textures/saturn-ring-alpha-2k.png")]);
+satTex.colorSpace = THREE.SRGBColorSpace; satTex.anisotropy = 8; satTex.wrapS = THREE.RepeatWrapping; ringTex.colorSpace = THREE.SRGBColorSpace;
+
+const ivaiByLight = {};
+function ivaiFor(k) { return ivaiByLight[k] || (ivaiByLight[k] = makeIVAI(envFor(k))); }
+
+let composerKey = "", composer = null;
+function getComposer(scene, camera, w, h) {
+  const k = `${w}x${h}`;
+  if (k !== composerKey) {
+    composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }));
+    composer.setPixelRatio(1); composer.setSize(w, h);
+    composer.addPass(new RenderPass(scene, camera));
+    composer.addPass(new UnrealBloomPass(new THREE.Vector2(w, h), 0.5, 0.5, 0.9));
+    composer.addPass(new OutputPass());
+    composerKey = k;
+  }
+  composer.passes[0].scene = scene; composer.passes[0].camera = camera;
+  return composer;
+}
+
+window.stage = {
+  ready: true,
+  async shot(p) {
+    const t0 = performance.now();
+    const w = p.w || 1280, h = p.h || 720;
+    renderer.setSize(w, h, false); canvas.style.width = w + "px"; canvas.style.height = h + "px";
+    const L = p.light || "space";
+    const env = envFor(L);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(p.fov || 32, w / h, p.near || 0.1, 2000);
+    const cp = p.cam || [0, 0, 0], ct = p.target || [0, 0, -1];
+    camera.position.set(...cp); camera.lookAt(new THREE.Vector3(...ct));
+    if (p.camRoll) camera.rotateZ(p.camRoll);
+    camera.updateMatrixWorld(true);
+    const transparent = p.bg === "none";
+    if (!transparent) {
+      scene.background = sky; scene.backgroundIntensity = p.skyGain ?? 1.0;
+      stars.material.uniforms.uTime.value = 3.0; stars.material.uniforms.uGain.value = p.starGain ?? 1.0;
+      scene.add(stars);
+    }
+    if (p.saturn) {
+      const sat = makeSaturn(satTex, ringTex, SUN.space);
+      sat.group.rotation.set(0.30, 0, -0.37, "ZXY");
+      const sp = p.saturnPos || [planetLocal.x - 0.08, planetLocal.y, planetLocal.z];
+      sat.group.position.set(...sp); sat.group.scale.setScalar(p.saturnScale || 1);
+      scene.add(sat.group); sat.group.updateMatrixWorld(true);
+      const c = new THREE.Vector3(); sat.group.getWorldPosition(c);
+      sat.uniforms.center.value.copy(c); sat.uniforms.R.value = p.saturnScale || 1;
+      sat.uniforms.axis.value.set(0, 1, 0).applyQuaternion(sat.group.getWorldQuaternion(new THREE.Quaternion()));
+      sat.uniforms.camPos.value.copy(camera.position);
+      sat.planetMat.uniforms.rot.value = 0.02;
+    }
+    // lights
+    if (L === "space") {
+      const key = new THREE.DirectionalLight(0xfff1dc, 3.2); key.position.copy(SUN.space).multiplyScalar(10); scene.add(key);
+      const bounce = new THREE.PointLight(0xffb866, 6.0, 0, 1.4); bounce.position.set(planetLocal.x - 0.68, planetLocal.y, planetLocal.z + 2.2); scene.add(bounce);
+      const rim = new THREE.DirectionalLight(0x7f9cff, 1.2); rim.position.set(0.6, 0.5, -1).multiplyScalar(10); scene.add(rim);
+      scene.add(new THREE.HemisphereLight(0x2a3a7a, 0x120c08, 0.35));
+    } else { // the rooftop at night: warm string lights in front-left and above, a cool sky rim from behind
+      const key = new THREE.DirectionalLight(0xffc46b, p.keyI ?? 2.3); key.position.copy(SUN.roof).multiplyScalar(10); scene.add(key);
+      const fill = new THREE.PointLight(0xffb35c, 2.2, 0, 1.6); fill.position.set(-1.5, 1.4, 1.2); scene.add(fill);
+      const rim = new THREE.DirectionalLight(0x9fb4ff, p.rimI ?? 2.4); rim.position.set(0.8, 0.9, -1.0).multiplyScalar(10); scene.add(rim);
+      const rim2 = new THREE.DirectionalLight(0x9fb4ff, 0.9); rim2.position.set(-0.9, 0.6, -0.8).multiplyScalar(10); scene.add(rim2);
+      scene.add(new THREE.HemisphereLight(0x33407a, 0x3a2418, 0.55));
+    }
+    let screenPx = null;
+    if (p.ivai) {
+      const iv = ivaiFor(L), q = p.ivai;
+      const ex = IVAI_EXPR[q.expr || "rest"];
+      iv.setFace(q.face || ex.face); iv.setArm(q.arm || ex.arm);
+      iv.root.position.set(...(q.pos || [0, 0, -2]));
+      iv.root.scale.setScalar(q.scale || 0.36);
+      iv.body.rotation.set(q.rx ?? ex.rx, q.ry ?? 0.3, q.rz ?? ex.rz);
+      iv.dish.rotation.set(0.12 + (q.dish ?? ex.dish), 0, -0.08);
+      scene.add(iv.root);
+      if (L === "roof") { const glow = new THREE.PointLight(0x7fe3ff, 0.35, 0, 2); glow.position.set(0, 0.05, 0.5); iv.body.add(glow); }
+      scene.updateMatrixWorld(true);
+      const sp = new THREE.Vector3(); iv.screen.getWorldPosition(sp); sp.project(camera);
+      screenPx = [(sp.x * 0.5 + 0.5) * w, (1 - (sp.y * 0.5 + 0.5)) * h];
+    }
+    if (p.ishu) {
+      const q = p.ishu;
+      const ish = makeIshu3D(env, { pose: q.pose, expr: q.expr, likeness: q.likeness, mouth: q.mouth });
+      ish.root.position.set(...(q.pos || [0, 0, 0])); ish.root.rotation.y = q.yaw || 0; ish.root.scale.setScalar(q.scale || 1);
+      scene.add(ish.root);
+    }
+    let out;
+    if (transparent || p.noBloom) {
+      renderer.setRenderTarget(null);
+      renderer.setClearColor(0x000000, transparent ? 0 : 1);
+      renderer.clear(); renderer.render(scene, camera);
+    } else {
+      getComposer(scene, camera, w, h).render();
+    }
+    out = canvas.toDataURL("image/png");
+    // free per-shot objects (IV-AI is cached and only detached)
+    for (const k in ivaiByLight) scene.remove(ivaiByLight[k].root);
+    scene.traverse((o) => { if (o.isMesh && o.geometry) o.geometry.dispose(); if (o.isMesh && o.material && o.material.map && o.material.map.isCanvasTexture && o.material.transparent) o.material.map.dispose(); });
+    return { png: out, screenPx, ms: Math.round(performance.now() - t0) };
+  },
+};
+document.title = "ready";
+</script>
+</body>
+</html>
