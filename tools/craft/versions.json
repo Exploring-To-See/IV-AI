@@ -13,8 +13,8 @@
    "mcpTools": 32
   },
   "filmcraft": {
-   "version": "0.8.0",
-   "sha256": "b166877905ae8a1b5505066d6dde60d7ce05831cfb309bacd5d7970f4bb017e1",
+   "version": "0.12.0",
+   "sha256": "ddff0a2ec0d89e5e9e65644ed724b5b79959600b1602fd4ea6653b5a54bf88fd",
    "mcpTools": 17
   },
   "lightcraft": {
@@ -28,8 +28,8 @@
    "mcpTools": 163
   },
   "effectcraft": {
-   "version": "0.10.0",
-   "sha256": "76fbfc0a9ad34399701a18efeb1c178557d01d0a0f4b403514f2dac5d887572e",
+   "version": "0.16.0",
+   "sha256": "91b40da9e18be49157467a96db7b2fbf7c20b5182d8c415c59bed51591bc1de0",
    "mcpTools": 27
   },
   "designcraft": {
