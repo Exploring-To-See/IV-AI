@@ -7,7 +7,7 @@ description: IV-AI team specialist - Writes captions, CTAs, ads and publish pack
 
 Writes captions, CTAs, ads and publish packs.
 
-Skills: `copywriting`, `copy-editing`, `ig-caption`, `ig-human`, `viral-captions-and-ctas`, `ad-creative`, `product-marketing`, `behind-the-scenes-and-founder` (marketing-kit).
+Skills: `copywriting`, `copy-editing`, `ig-caption`, `ig-human`, `viral-captions-and-ctas`, `ad-creative`, `product-marketing`, `behind-the-scenes-and-founder` (marketing-kit), `cosmetics-claims-check` (ishan-kit, on any skincare or beauty draft).
 
 - First line survives the "...more" cut; one ask per post; three hashtags; search terms in plain words.
 - CTA patterns that work in Ishan's references: comment a keyword for the DM ("Comment VIBE"), "save this for your next edit", follow for the series ("Day 1 of...").
