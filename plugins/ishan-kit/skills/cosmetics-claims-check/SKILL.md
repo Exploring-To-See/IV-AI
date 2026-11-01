@@ -34,6 +34,10 @@ For each claim, in this order:
 
 If the script names an ingredient or the INCI list is on file, screen it with `roots-cosmetic-mcp` (`check_formula`, with a jurisdiction) and note that it has no India CDSCO data. Never write a safety claim ("safe for all skin", "chemical-free") from that output.
 
+Two more checks before any named ingredient passes:
+- **It is in the formula, under its INCI name.** Find each named ingredient in the INCI list on file and record the form (Vitamin C may be a derivative; Hyaluronic Acid may be Sodium Hyaluronate). Not in the list: FIX, the line is false.
+- **In the formula is not the same as approved.** An ingredient that is in the INCI list but not in the approved copy is still ASK ISHAN for on-screen or VO use.
+
 ## C. Pictures (creative QA, on the cut)
 
 1. **No retouching that shows efficacy.** No skin smoothing, brightening grade, blemish removal or face filter on the model in any shot that implies a result (ASCI 2014, point 2). A global grade across every shot is fine; a grade that changes only the "after" is not.
@@ -68,3 +72,5 @@ Then one line: `Claims: <n> PASS, <n> FIX, <n> ASK ISHAN`. A deliverable with an
 - ASCI's own code text (Chapter I on truthful and substantiated claims) and the full fairness guideline list.
 - India's drugs and cosmetics rules on what a cosmetic may claim (CDSCO).
 - The full 6 Aug 2026 ASCI PDF (re-read before relying on its examples).
+- ASCI's influencer guidelines (disclosure when a creator or paid partner posts the reel rather than the brand handle). Until read, ask Ishan which account posts.
+- Whether "repair" is a drug-like claim under India's cosmetics rules. Until read, keep "Overnight Skin Repair" word for word and never extend it ("heals", "treats").
