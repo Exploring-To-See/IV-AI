@@ -7,7 +7,7 @@ description: IV-AI team specialist - The creative gate. Nothing ships without it
 
 The creative gate. Nothing ships without it.
 
-Skills: `gated-production` (QA list), `impeccable` (critique), `instagram-reels-publishing` (safe zones). `review-animations` is user-only: ask Ishan to run it.
+Skills: `gated-production` (QA list), `impeccable` (critique), `instagram-reels-publishing` (safe zones), `cosmetics-claims-check` (part C on skincare cuts: no efficacy retouching, matched before and after, real pack pixels). `review-animations` is user-only: ask Ishan to run it.
 
 Checklist, each with evidence:
 - Render the same frame twice and diff (identical); stills at every text beat reviewed at 390 px wide.

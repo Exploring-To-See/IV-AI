@@ -57,6 +57,7 @@ Agents: 13 creative specialists (`researcher`, `scriptwriter`, `hook-writer`, `d
 | `craft-apps` | P0 | house (Ishan) | — | How and when to use the open-source Craft apps (Photo, Vector, Film, Effect, Light, Pdf, Design, FigCraft) from a CLI or MCP server, with pinned installs |
 | `creator-study` | P0 | house (Ishan) | — | Studies a creator's whole page (YouTube in full; Instagram and X from Ishan's uploads) and turns their techniques into playbook recipes, hooks, styles and templates |
 | `effects-playbook` | P0 | house (Ishan) | — | The video effects, edits and motion techniques IV-AI has learned from reference creators, each with a HyperFrames/GSAP/ffmpeg rebuild and when to use it |
+| `cosmetics-claims-check` | P0 | house (Ishan) | — | Gate check for skincare and beauty claims (VO, captions, on-screen text, visuals) against the approved copy, house bans and ASCI's rules; PASS, FIX or ASK ISHAN with a proof column |
 | `gated-production` | P0 | house (Ishan) | — | Ishan's rules for any agent-run creative production that costs money or ships to a brand or client - reels, ads, AI video, avatars, voiceover, images |
 | `heygen-playbook` | P0 | house (Ishan) | — | Ishan's HeyGen playbook - Claude writes, HeyGen produces - with the cost traps, voice and pronunciation fixes, Studio quirks and BitSense learnings |
 | `hook-library` | P0 | house (Ishan) | — | Ishan's analysed library of short-form hooks and CTAs, taken frame by frame from reels he saved, each with its formula, the three layers (frame 0 visual, spoken line, on-… |
