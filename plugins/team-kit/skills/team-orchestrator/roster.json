@@ -140,6 +140,7 @@
         "remotion-render",
         "remotion-docs",
         "ai-music-and-sound",
+        "music-sourcing",
         "suno",
         "bitsense-episode",
         "craft-apps"
@@ -231,6 +232,7 @@
         "heygen-avatar",
         "heygen-video",
         "ai-music-and-sound",
+        "music-sourcing",
         "bitsense-episode",
         "iv-ai-library"
       ],
