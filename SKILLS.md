@@ -211,6 +211,7 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
 
 | Date | Change |
 |---|---|
+| 2026-11-02 | Nightly self-improvement run (`improve/2026-11-02`, includes and supersedes `improve/2026-11-01`): pins moved after a read-only diff and scan of the pinned folders (no install hooks, no shell pipes, no secrets, no new runtime fetches): remotion 30d4553 to c7cb2fd (4.0.540: new `remotion-license` reference, render with Remotion's bundled browser); emil 2d22863 to f1090be (Motion shorthands are hardware-accelerated from `motion` 14.2; layout animations still on the main thread); impeccable 9fadc41 (finish reviewer ships only with no material fixes; live browser skips Vue SFCs too); ui-ux-pro-max 713eef5 (RTL levels and a `--rtl` search filter). Moved outside the pinned folders only: anthropic, scrollmark, ponytail, agent-skills. Held: hyperframes 6feb4be, genjutsu, marketingskills, and all eight Craft apps (no readable release notes; the repos keep no changelog). |
 | 2026-11-01 | Nightly self-improvement run (`improve/2026-11-01`, includes and supersedes `improve/2026-10-31`): pins moved after a read-only diff and scan of the pinned folders (no install hooks, no shell pipes, no secrets, no new runtime fetches): impeccable 4f95649 to e89e3ad (its launcher restores its own executable bit, which fixes the VS Code plugin hooks on Windows PowerShell); ui-ux-pro-max bf41cbc to 3a13158 (Nuxt UI 4.12 guidance). Moved outside the pinned folders only: emil, anthropic, scrollmark, ponytail, agent-skills. Held: hyperframes 13b42be, genjutsu, marketingskills, and all eight Craft apps (release pages need an approval no one could give in this run). |
 | 2026-10-31 | Nightly self-improvement run (`improve/2026-10-31`, includes and supersedes `improve/2026-10-24`): pins moved after a read-only diff and scan of the pinned folders (no install hooks, no shell pipes, no secrets, no new runtime fetches): remotion 30d4553 (4.0.539: `levels()` and `curves()` colour effects and their Studio editors), impeccable 4f95649 (engine 0.1.18: the launcher now checks a cached or downloaded engine against `engine-checksums.txt` kept in the skill instead of a sidecar fetched beside the binary, and skips a stale sibling engine; degraded-mode and live references), ui-ux-pro-max bf41cbc (a number starting a word is no longer read as a version; search.py finds its sibling modules in embedded Python), diagram-design 0cf73c3 (box-plot type and examples, import and layout reference updates), agent-skills 8bfcc1f (checklist corrections: contrast thresholds, `for` not `htmlFor` in HTML, axe CLI command). Emil, anthropic, scrollmark and ponytail moved upstream outside the pinned folders only. Held: hyperframes 5ce6b30 (large restructure, 32k lines removed; media-use still fetches sound effects from Openverse and a Gemini API call appears), genjutsu v4, marketingskills. Craft: filmcraft 0.12.0 to 0.13.0 (notes read on releasebot.io: bounded memory for malformed media, desktop control requests need a session token, stored media access confined, speech model downloads verified; sha256 recorded, installed, MCP answers with 17 tools). Not taken: filmcraft 0.14.0 and 0.15.0 (0.14.0 adds a startup self-update prompt, a new network check) and newer tags for the other seven apps (notes not read: newreleases.io needed approval this run). |
 | 2026-10-24 | Nightly self-improvement run (`improve/2026-10-24`, includes and supersedes `improve/2026-10-23`): pins moved after a read-only diff and scan of the pinned folders (no install hooks, no shell pipes, no secrets, no new runtime fetches): impeccable 9368675 (4.7.1: version line and engine VERSION only), diagram-design 0b9b10c (Mermaid import digest now lists the else, and and option regions of alt, par and critical fragments). Scrollmark moved upstream outside the pinned folder only. Held: hyperframes b97de59 (media-use still fetches sound effects from Openverse by default; the skills were restructured into seven knowledge skills), genjutsu v4, marketingskills. Craft: filmcraft 0.8.0 to 0.12.0 (release notes for 0.9.0 to 0.12.0 read on newreleases.io: media paths followed only on this computer or the project share, decoders hardened against hostile input with fuzz tests, the Properties panel edits a caption's text and in and out times, TTML and TTS fixes, HTTPS-only curl downloads, FreeBSD aarch64 dropped; no telemetry or new runtime fetches listed; sha256 recorded, installed, MCP answers with 17 tools). The other six apps were not read this run. |
@@ -283,15 +284,15 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "remotion",
       "repo": "remotion-dev/skills",
-      "commit": "30d4553ecd46fbc5212fd0ff006ae43af522158b",
+      "commit": "c7cb2fdcacd134fb2ccb9b7a44f9ffa44e467271",
       "kit": "video-kit",
       "license": "Remotion License (free for individuals and companies of up to 3 people)",
       "licenseFile": null,
       "licenseNote": "The remotion-dev/skills repo publishes no LICENSE file. Remotion is under the Remotion License (https://www.remotion.dev/license): free for individuals and companies of up to 3 people; larger companies need a company licence. Keep this repo private.",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-10-31: read-only diff of pinned skill folders 6c67adc..30d4553, scan clean",
+        "by": "IV-AI self-improvement run 2026-11-02: read-only diff of pinned skill folders 30d4553..c7cb2fd, scan clean",
         "stars": 5000,
-        "lastCommit": "2026-10-26"
+        "lastCommit": "2026-11-02"
       },
       "skills": [
         {
@@ -413,14 +414,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "emil",
       "repo": "emilkowalski/skills",
-      "commit": "2d228630ba1446365f614a108cb8252f1feda202",
+      "commit": "f1090bec277140d02ed202440185ad9d02ac1490",
       "kit": "video-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-10-17: read-only diff of pinned skill folders e8a175d..2d22863, scan clean",
+        "by": "IV-AI self-improvement run 2026-11-02: read-only diff of pinned skill folders 2d22863..f1090be, scan clean",
         "stars": 45000,
-        "lastCommit": "2026-10-11"
+        "lastCommit": "2026-11-02"
       },
       "skills": [
         {
@@ -468,14 +469,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "e89e3ada3e875a89ac2c5d33d11e65ebef6fe285",
+      "commit": "9fadc41729c38fd47d7ae622b501558653f9d2e9",
       "kit": "design-kit",
       "license": "Apache-2.0",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-11-01: read-only diff of pinned skill folders 4f95649..e89e3ad, scan clean",
+        "by": "IV-AI self-improvement run 2026-11-02: read-only diff of pinned skill folders e89e3ad..9fadc41, scan clean",
         "stars": 79400,
-        "lastCommit": "2026-11-01"
+        "lastCommit": "2026-11-02"
       },
       "skills": [
         {
@@ -512,14 +513,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "ui-ux-pro-max",
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "commit": "3a13158ff1f32156cbe144108de48eda2ecaed9a",
+      "commit": "713eef51b04efc98d6fa565323b495f7c9c89fd4",
       "kit": "design-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-11-01: read-only diff of pinned skill folders bf41cbc..3a13158, scan clean",
+        "by": "IV-AI self-improvement run 2026-11-02: read-only diff of pinned skill folders 3a13158..713eef5, scan clean",
         "stars": 134500,
-        "lastCommit": "2026-10-31"
+        "lastCommit": "2026-11-02"
       },
       "skills": [
         {
