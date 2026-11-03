@@ -59,6 +59,7 @@ Agents: 13 creative specialists (`researcher`, `scriptwriter`, `hook-writer`, `d
 | `effects-playbook` | P0 | house (Ishan) | — | The video effects, edits and motion techniques IV-AI has learned from reference creators, each with a HyperFrames/GSAP/ffmpeg rebuild and when to use it |
 | `cosmetics-claims-check` | P0 | house (Ishan) | — | Gate check for skincare and beauty claims (VO, captions, on-screen text, visuals) against the approved copy, house bans and ASCI's rules; PASS, FIX or ASK ISHAN with a proof column |
 | `music-sourcing` | P1 | house (Ishan) | — | Router for music beds and SFX: free and licence-known first, then stock, Indian tracks, generated; no spend without Ishan; a ledger line per cue before it enters the cut |
+| `packshot-guide` | P1 | house (Ishan) | — | Phone packshot and product B-roll: shot list per SKU, light for glossy jars, real pack pixels wherever the label reads, current pack confirmed, a product-frame gate check |
 | `gated-production` | P0 | house (Ishan) | — | Ishan's rules for any agent-run creative production that costs money or ships to a brand or client - reels, ads, AI video, avatars, voiceover, images |
 | `heygen-playbook` | P0 | house (Ishan) | — | Ishan's HeyGen playbook - Claude writes, HeyGen produces - with the cost traps, voice and pronunciation fixes, Studio quirks and BitSense learnings |
 | `hook-library` | P0 | house (Ishan) | — | Ishan's analysed library of short-form hooks and CTAs, taken frame by frame from reels he saved, each with its formula, the three layers (frame 0 visual, spoken line, on-… |

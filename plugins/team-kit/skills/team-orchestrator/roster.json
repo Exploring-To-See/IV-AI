@@ -84,7 +84,8 @@
         "ascii-to-infographic",
         "paint",
         "craft-apps",
-        "diagram-design"
+        "diagram-design",
+        "packshot-guide"
       ],
       "hire_when": [
         "design",
@@ -234,7 +235,8 @@
         "ai-music-and-sound",
         "music-sourcing",
         "bitsense-episode",
-        "iv-ai-library"
+        "iv-ai-library",
+        "packshot-guide"
       ],
       "hire_when": [
         "heygen",
@@ -253,7 +255,8 @@
         "gated-production",
         "impeccable",
         "review-animations (user-only: ask Ishan to run it)",
-        "cosmetics-claims-check"
+        "cosmetics-claims-check",
+        "packshot-guide"
       ],
       "hire_when": [
         "QA",
