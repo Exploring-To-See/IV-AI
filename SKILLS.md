@@ -212,6 +212,7 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
 
 | Date | Change |
 |---|---|
+| 2026-11-03 | Nightly self-improvement run (`improve/2026-11-03`, includes and supersedes `improve/2026-11-02`): pins moved after a read-only diff and scan of the pinned folders (no install hooks, no shell pipes, no secrets, no new runtime fetches): diagram-design 0cf73c3 to f24d98b (extractor fixes: exact draw.io shape names win over prefixes, Excalidraw labels read as typed, Mermaid dotted links of any length); superpowers 2ce8aa1 to 22f0b46 (v7.0.2: brainstorming asks fewer questions and proposes a short design when there is one sensible way; local git helper fixes, new `sdd-repo`; systematic-debugging test files removed). Moved outside the pinned folders only: anthropic, scrollmark, ponytail, agent-skills. Held: hyperframes 3dc82f1, genjutsu, marketingskills, and all eight Craft apps (new tags to photocraft 0.20.1, vectorcraft 0.21.0, filmcraft 0.17.0, effectcraft 0.21.0, lightcraft 0.18.0, pdfcraft 0.18.0, designcraft 0.17.0, figcraft 0.15.0; release notes not read). |
 | 2026-11-02 | Nightly self-improvement run (`improve/2026-11-02`, includes and supersedes `improve/2026-11-01`): pins moved after a read-only diff and scan of the pinned folders (no install hooks, no shell pipes, no secrets, no new runtime fetches): remotion 30d4553 to c7cb2fd (4.0.540: new `remotion-license` reference, render with Remotion's bundled browser); emil 2d22863 to f1090be (Motion shorthands are hardware-accelerated from `motion` 14.2; layout animations still on the main thread); impeccable 9fadc41 (finish reviewer ships only with no material fixes; live browser skips Vue SFCs too); ui-ux-pro-max 713eef5 (RTL levels and a `--rtl` search filter). Moved outside the pinned folders only: anthropic, scrollmark, ponytail, agent-skills. Held: hyperframes 6feb4be, genjutsu, marketingskills, and all eight Craft apps (no readable release notes; the repos keep no changelog). |
 | 2026-11-01 | Nightly self-improvement run (`improve/2026-11-01`, includes and supersedes `improve/2026-10-31`): pins moved after a read-only diff and scan of the pinned folders (no install hooks, no shell pipes, no secrets, no new runtime fetches): impeccable 4f95649 to e89e3ad (its launcher restores its own executable bit, which fixes the VS Code plugin hooks on Windows PowerShell); ui-ux-pro-max bf41cbc to 3a13158 (Nuxt UI 4.12 guidance). Moved outside the pinned folders only: emil, anthropic, scrollmark, ponytail, agent-skills. Held: hyperframes 13b42be, genjutsu, marketingskills, and all eight Craft apps (release pages need an approval no one could give in this run). |
 | 2026-10-31 | Nightly self-improvement run (`improve/2026-10-31`, includes and supersedes `improve/2026-10-24`): pins moved after a read-only diff and scan of the pinned folders (no install hooks, no shell pipes, no secrets, no new runtime fetches): remotion 30d4553 (4.0.539: `levels()` and `curves()` colour effects and their Studio editors), impeccable 4f95649 (engine 0.1.18: the launcher now checks a cached or downloaded engine against `engine-checksums.txt` kept in the skill instead of a sidecar fetched beside the binary, and skips a stale sibling engine; degraded-mode and live references), ui-ux-pro-max bf41cbc (a number starting a word is no longer read as a version; search.py finds its sibling modules in embedded Python), diagram-design 0cf73c3 (box-plot type and examples, import and layout reference updates), agent-skills 8bfcc1f (checklist corrections: contrast thresholds, `for` not `htmlFor` in HTML, axe CLI command). Emil, anthropic, scrollmark and ponytail moved upstream outside the pinned folders only. Held: hyperframes 5ce6b30 (large restructure, 32k lines removed; media-use still fetches sound effects from Openverse and a Gemini API call appears), genjutsu v4, marketingskills. Craft: filmcraft 0.12.0 to 0.13.0 (notes read on releasebot.io: bounded memory for malformed media, desktop control requests need a session token, stored media access confined, speech model downloads verified; sha256 recorded, installed, MCP answers with 17 tools). Not taken: filmcraft 0.14.0 and 0.15.0 (0.14.0 adds a startup self-update prompt, a new network check) and newer tags for the other seven apps (notes not read: newreleases.io needed approval this run). |
@@ -586,14 +587,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "diagram-design",
       "repo": "cathrynlavery/diagram-design",
-      "commit": "0cf73c3fcc56667ad91a9a04c439ac6ccfabc9d1",
+      "commit": "f24d98b05e2d7a5e68c2dedfe46e5b7173f50118",
       "kit": "design-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "IV-AI self-improvement run 2026-10-31: read-only diff of pinned skill folders 0b9b10c..0cf73c3, scan clean",
+        "by": "IV-AI self-improvement run 2026-10-31: read-only diff of pinned skill folders 0b9b10c..0cf73c3, scan clean; IV-AI self-improvement run 2026-11-03: read-only diff 0cf73c3..f24d98b (extractor fixes in drawio, excalidraw and mermaid scripts, no network), scan clean",
         "stars": null,
-        "lastCommit": "2026-10-27",
+        "lastCommit": "2026-11-03",
         "note": "Skill folder only. Static scan clean: no network calls in its scripts (export, extract and self-check run locally), no keys, only Google Fonts links in templates. Its repo-level CI and plugin-build scripts are not copied."
       },
       "skills": [
@@ -796,14 +797,14 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
     {
       "id": "superpowers",
       "repo": "obra/superpowers",
-      "commit": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
       "kit": "dev-kit",
       "license": "MIT",
       "licenseFile": "LICENSE",
       "vetted": {
-        "by": "Master Repo, 2026-10-12 (this file, section 6); IV-AI self-improvement run 2026-10-20: no change in the pinned skill folders bb92a77..b739a8a, pin moved to upstream HEAD; IV-AI self-improvement run 2026-10-21: read-only diff of pinned skill folders b739a8a..2ce8aa1 (v7.0.1, markdown only), scan clean",
+        "by": "Master Repo, 2026-10-12 (this file, section 6); IV-AI self-improvement run 2026-10-20: no change in the pinned skill folders bb92a77..b739a8a, pin moved to upstream HEAD; IV-AI self-improvement run 2026-10-21: read-only diff of pinned skill folders b739a8a..2ce8aa1 (v7.0.1, markdown only), scan clean; IV-AI self-improvement run 2026-11-03: read-only diff 2ce8aa1..22f0b46 (v7.0.2: brainstorming asks fewer questions and proposes a design when one way is sensible, local git helper fixes incl. new sdd-repo, systematic-debugging test files removed), scan clean",
         "stars": 298100,
-        "lastCommit": "2026-10-21",
+        "lastCommit": "2026-11-03",
         "note": "diagnosing-superpowers left out (it reads session transcripts to draft GitHub issues for the upstream repo). Scripts are local git helpers; the brainstorm server binds 127.0.0.1."
       },
       "skills": [
