@@ -1,0 +1,10 @@
+{
+  "name": "aaj-ka-zila-short",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Aaj ka Zila: one JSON in, one vertical Short out (IV-AI Bharat)",
+  "type": "module",
+  "dependencies": {
+    "d3-geo": "3.1.1"
+  }
+}

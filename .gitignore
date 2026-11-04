@@ -4,3 +4,25 @@ node_modules/
 **/renders/
 audit/bundles/
 .DS_Store
+
+# Chai Pe AI raw footage (Wan2GP outputs, recordings)
+productions/chai-pe-ai/footage/
+
+# Local secrets
+.env
+**/.cache/
+
+# Ishan's reference photos for Ishu: kept local, never committed
+productions/brahmand/cast-v3/ref-photos/
+
+# Sarvam voice-test intermediates (the mp3 samples are kept)
+productions/brahmand/voice-test/samples/raw/
+productions/brahmand/voice-test/samples/dialogue/
+
+# Part render work: raw audio and caches stay local (voices.json, mouth.json and the mp3 mix are kept)
+productions/brahmand/parts/*/work/cache/
+productions/brahmand/parts/*/work/*.wav
+productions/brahmand/parts/*/work/frames/
+productions/brahmand/parts/*/work/frames-*/
+productions/brahmand/parts/*/work/stills/
+__pycache__/

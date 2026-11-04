@@ -1,0 +1,21 @@
+Channapatna ke khilone: GI tag kab mila? | Aaj ka Zila #1
+
+Karnataka ka chhota shehar Channapatna: GI arzi 2005, GI tag 2006, aur ghoomti lakdi par lakh ke rang.
+Agla zila kaun sa ho? Comment mein likho.
+
+Sources (opened and read; details in FACTS.md):
+- GI Registry (Controller General of Patents, Designs and Trade Marks), Details of GI Applications Registered as on 31 Dec 2025, read 27 Oct 2026: https://ipindia.gov.in/frontend/pdf/gi/registered/State_wise_Registered_GI_of_India.pdf (app. no. 23, filed 7 Feb 2005; 45 Karnataka entries)
+- PIB Research, GI Tags: Scaling Traditional Wealth into Global Brands, 4 Aug 2026: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc202684942501.pdf (GI recognition in 2006)
+- Incredible India (Ministry of Tourism), Channapatna Toys and Dolls, read 27 Oct 2026: https://www.incredibleindia.gov.in/en/karnataka/channapatna-toys-and-dolls (lac melted by friction, vegetal dyes, GI 2006)
+- Institute of Wood Science and Technology (ICFRE), Channapatna Toys, read 27 Oct 2026: https://iwst.icfre.gov.in/channapatna_toys.html (Wrightia tinctoria (Aale mara), vegetable dyes)
+- Wikipedia, Channapatna (reference, not official), read 27 Oct 2026: https://en.wikipedia.org/wiki/Channapatna (on the Bangalore-Mysore highway; coordinates)
+
+Credits:
+- Photo: KartikMistry, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Finished_Channapatna_toys.jpg); cropped to the lacquer toys; the Mysore souvenir box in the original is cropped out
+- Photo: MaximusPrasad, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Channapatna_toys13.jpg); 1280 px wide Commons thumbnail
+- Map: Contains data from geoBoundaries gbOpen IND ADM2 (boundaryYear 2021; source Pathways Data Pvt. Ltd. / lgdirectory.gov.in), Open Data Commons Open Database License 1.0 (ODbL). https://www.geoboundaries.org . Trimmed to Karnataka and rounded to 4 decimals. District names are the 2021 names (Bangalore, Bellary...). No national outline is included.
+- Voices: Kokoro (Apache-2.0), free AI voices; no real person's voice is cloned. Ishu and IV-AI are fictional characters.
+
+Jaankari hai, salah nahi. This Short is information only; district names and counts are as in the sources above on the dates shown.
+
+#Shorts #AajKaZila #Channapatna #GITag #Karnataka #IVAIBharat

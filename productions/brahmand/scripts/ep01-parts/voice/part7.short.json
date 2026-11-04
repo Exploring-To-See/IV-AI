@@ -1,0 +1,210 @@
+{
+ "title": "Brahmand Ep01 Part 7 (Short)",
+ "gap_seconds": 0.3,
+ "lead_in_seconds": 0.0,
+ "tail_seconds": 1.0,
+ "characters": {
+  "ishu": {
+   "voice": "hm_psi",
+   "speed": 1.04,
+   "gain_db": 0,
+   "fx": "asetrate=24000*1.122462,aresample=24000,atempo=0.890899",
+   "note": "Ishu's existing Kokoro voice (productions/ivai-cast/cast/ishu/CHARACTER.md): hm_psi 1.04 then +2 semitones"
+  },
+  "ivai": {
+   "voice": "hm_omega",
+   "speed": 0.92,
+   "gain_db": 0,
+   "fx": "",
+   "note": "the probe's style-frame voice (hm_omega 0.92, 'Namaste'); the channel-2 IV-AI used hf_beta + chorus: Ishan picks"
+  }
+ },
+ "lines": [
+  {
+   "who": "ivai",
+   "tts": [
+    "पीछे जाने का पक्का रास्ता, अब तक किसी को नहीं मिला।",
+    "पर अतीत को देखने का रास्ता, तुम हर रात इस्तेमाल करते हो।"
+   ],
+   "caption": [
+    "Peeche jaane ka *pakka raasta* ab tak kisi ko nahi mila.",
+    "Par *ateet ko dekhne* ka raasta tum *har raat* istemaal karte ho."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "पहले जाने की बात।",
+    "क्या मैं सच में पीछे जा सकता हूँ?",
+    "सौ साल पहले?"
+   ],
+   "caption": [
+    "Pehle *jaane* ki baat.",
+    "Kya main sach mein *peeche* ja sakta hoon?",
+    "*Sau saal pehle*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "आइंस्टीन की थ्योरी, काग़ज़ पर कुछ अजीब रास्ते देती है, जैसे वर्महोल वाली टाइम मशीन।",
+    "पर वो एक बहुत बड़े अगर पर टिकी है।"
+   ],
+   "caption": [
+    "Einstein ki theory *kaagaz pe* kuch ajeeb raaste deti hai, jaise *wormhole* waali time machine.",
+    "Par woh ek bahut bade *agar* pe tiki hai."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "अच्छा मान लो, मशीन बन गई।",
+    "मैं पीछे गया, और अपने दादाजी की शादी रुकवा दी।",
+    "तो?"
+   ],
+   "caption": [
+    "Accha maan lo machine ban gayi.",
+    "Main peeche gaya aur *dadaji ki shaadi* rukwa di.",
+    "Toh?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "तो तुम पैदा ही नहीं होगे।",
+    "और अगर पैदा नहीं हुए, तो पीछे गया कौन?"
+   ],
+   "caption": [
+    "Toh tum *paida hi nahi* hoge.",
+    "Aur paida nahi hue, toh peeche *gaya kaun*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मेरा दिमाग़, गोल-गोल घूम रहा है।"
+   ],
+   "caption": [
+    "Mera dimaag *gol-gol* ghoom raha hai."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "इसे ग्रैंडफ़ादर पैराडॉक्स कहते हैं।",
+    "हॉकिंग का अंदाज़ा था, कि क़ुदरत ख़ुद ऐसी मशीन बनने नहीं देगी।",
+    "पर ये अंदाज़ा है, सबूत नहीं।",
+    "सच ये है, कि पीछे जाना मुमकिन है या नहीं, आज साइंस नहीं जानती।"
+   ],
+   "caption": [
+    "Ise *grandfather paradox* kehte hain.",
+    "Hawking ka andaaza tha ki *kudrat khud* aisi machine banne nahi degi.",
+    "Par ye andaaza hai, saboot nahi.",
+    "Sach ye hai: peeche jaana mumkin hai ya nahi, *aaj science nahi jaanti*."
+   ],
+   "hold_after": 0.6
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो कुल मिलाकर, पीछे जाने का कोई रास्ता नहीं?"
+   ],
+   "caption": [
+    "Toh kul milaakar, peeche jaane ka *koi raasta nahi*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "जाने का, पता नहीं।",
+    "पर देखने का एक रास्ता है, इशू।",
+    "लाइट को सफ़र में टाइम लगता है।",
+    "जो सूरज तुम देखते हो, वो लगभग सवा आठ मिनट पुराना है।"
+   ],
+   "caption": [
+    "Jaane ka, *pata nahi*.",
+    "Par *dekhne* ka ek raasta hai, Ishu.",
+    "Light ko safar mein time lagta hai.",
+    "Jo Suraj tum dekhte ho, woh lagbhag *8.3 minute purana* hai."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "और किसी साफ़, अंधेरी जगह से, रात में एंड्रोमेडा गैलेक्सी, एक धुंधले धब्बे जैसी, बिना दूरबीन के दिख सकती है।",
+    "उसकी रोशनी, पच्चीस लाख साल पहले निकली थी।"
+   ],
+   "caption": [
+    "Saaf, andheri jagah se raat mein *Andromeda galaxy* ek dhundhle dhabbe jaisi *bina doorbeen* dikh sakti hai.",
+    "Uski roshni *25 lakh saal* pehle nikli thi."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "रुको, रुको।",
+    "पच्चीस लाख साल?"
+   ],
+   "caption": [
+    "Ruko, ruko.",
+    "*25 lakh saal?*"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "नासा के शब्दों में, तब, जब हमारे सबसे पुराने पूर्वज, पत्थर के औज़ार बनाना सीख रहे थे।"
+   ],
+   "caption": [
+    "NASA ke shabdon mein, tab jab hamare sabse puraane poorvaj *patthar ke auzaar* banana seekh rahe the."
+   ],
+   "hold_after": 1.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मतलब आसमान, एक पुराना फ़ोटो एल्बम है।"
+   ],
+   "caption": [
+    "Matlab aasmaan ek *purana photo album* hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हाँ।",
+    "हर तारा, किसी और साल की तस्वीर।",
+    "हम सब, हर रात, अतीत को देखते हैं।"
+   ],
+   "caption": [
+    "Haan.",
+    "Har taara kisi aur saal ki tasveer.",
+    "Hum sab har raat *ateet ko dekhte* hain."
+   ],
+   "hold_after": 1.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "कल, नई कहानी।",
+    "अगर सूरज एक सेकंड के लिए ग़ायब हो जाए, तो क्या होगा?"
+   ],
+   "caption": [
+    "*Kal*, nayi kahani:",
+    "agar *Suraj 1 second* ke liye gayab ho jaaye, toh kya hoga?"
+   ],
+   "hold_after": 1.0
+  }
+ ]
+}

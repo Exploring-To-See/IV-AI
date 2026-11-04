@@ -1,0 +1,8 @@
+[
+ {"id":"T9","owner":"designer","title":"Cast and brand kit","deps":[],"brief":"briefs/T9.md","status":"doing","attempts":1,"result":"productions/brahmand/brand/"},
+ {"id":"T10","owner":"scriptwriter","title":"Slate, episode 1, pilot Short","deps":[],"brief":"briefs/T10.md","status":"doing","attempts":1,"result":"productions/brahmand/scripts/"},
+ {"id":"T11","owner":"social-strategist","title":"Launch kit and 90-day plan","deps":[],"brief":"briefs/T11.md","status":"doing","attempts":1,"result":"productions/brahmand/launch/"},
+ {"id":"T12","owner":"researcher","title":"creator-study: Kurzgesagt Hindi, Getsetfly SCIENCE (and one faceless Hindi science channel)","deps":[],"brief":"briefs/T12.md","status":"todo","attempts":0},
+ {"id":"T13","owner":"motion-designer","title":"Animate the pilot Short (Gate: Ishan approves the cast and script first)","deps":["T9","T10","T12"],"brief":"briefs/T13.md","status":"todo","attempts":0},
+ {"id":"T14","owner":"creative-qa","title":"QA the pilot","deps":["T13"],"brief":"briefs/T14.md","status":"todo","attempts":0}
+]

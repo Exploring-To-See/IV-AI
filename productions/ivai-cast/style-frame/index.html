@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>IV-AI style frame</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/data.js"></script>
+    <style>
+      @font-face { font-family: "Hind"; font-weight: 400; src: url("assets/fonts/Hind-Regular.ttf") format("truetype"); }
+      @font-face { font-family: "Hind"; font-weight: 600; src: url("assets/fonts/Hind-SemiBold.ttf") format("truetype"); }
+      @font-face { font-family: "Hind"; font-weight: 700; src: url("assets/fonts/Hind-Bold.ttf") format("truetype"); }
+      :root { --ink: #171b23; --abyss: #0e1117; --slate: #222833; --paper: #f3eee4; --mist: #a9b2c0; --beam: #19d3c5; --kesar: #f2792c; }
+      body { margin: 0; background: var(--abyss); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--abyss); font-family: "Hind", sans-serif; }
+      #world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 620px; }
+      .abs { position: absolute; left: 0; top: 0; }
+      #room { width: 1920px; height: 1080px; display: block; }
+      .chr { position: absolute; }
+      .chr .body { position: absolute; inset: 0; }
+      #ivaiW { transform: scaleX(-1); }
+      .pose { position: absolute; inset: 0; display: none; }
+      .pose img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; visibility: hidden; }
+      .pose img.on { visibility: visible; }
+      .under { position: absolute; inset: 0; mix-blend-mode: screen; background: linear-gradient(to top, rgba(25, 211, 197, 0.26) 0%, rgba(25, 211, 197, 0.10) 36%, rgba(25, 211, 197, 0) 58%); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+      #tableBack { left: 310px; top: 365px; width: 1300px; height: 780px; display: block; }
+      #planeBox { left: 560px; top: 290px; width: 800px; height: 800px; transform-origin: 400px 400px; transform: scale(1.3, 0.338); }
+      #planeBox svg { width: 800px; height: 800px; display: block; overflow: visible; }
+      #blocks { left: 0; top: 0; }
+      .blk { position: absolute; transform-origin: 50% 100%; }
+      .blk i { position: absolute; left: 0; right: 0; bottom: 0; top: 0; background: linear-gradient(90deg, rgba(190, 255, 246, 0.7) 0 30%, rgba(25, 211, 197, 0.4) 30%); box-shadow: 0 0 10px rgba(25, 211, 197, 0.45); }
+      .blk b { position: absolute; left: 0; right: 0; top: -4px; height: 6px; background: #fff3d0; opacity: 0.85; }
+      #cone { left: 400px; top: 70px; width: 1120px; height: 640px; opacity: 0; mix-blend-mode: screen; clip-path: polygon(12% 100%, 28% 0, 72% 0, 88% 100%); background: linear-gradient(to top, rgba(25, 211, 197, 0.38), rgba(25, 211, 197, 0.05) 70%, rgba(25, 211, 197, 0)); }
+      #glowPool { left: 330px; top: 560px; width: 1260px; height: 300px; opacity: 0; mix-blend-mode: screen; background: radial-gradient(closest-side, rgba(25, 211, 197, 0.42), rgba(25, 211, 197, 0)); }
+      #beam { width: 1920px; height: 1080px; overflow: visible; }
+      .tag { position: absolute; opacity: 0; transform: translate(-50%, -100%); padding: 6px 16px 8px; border-radius: 999px; font-weight: 700; font-size: 30px; line-height: 1.1; white-space: nowrap; }
+      #tagRiver { background: var(--beam); color: var(--ink); }
+      #tagRail { background: var(--kesar); color: var(--ink); }
+      #cap { position: absolute; left: 0; right: 0; top: 62px; text-align: center; opacity: 0; }
+      #cap .who { display: inline-block; padding: 4px 22px 6px; border-radius: 999px; font-weight: 700; font-size: 30px; color: var(--ink); margin-bottom: 20px; }
+      #cap .line { display: block; font-weight: 700; font-size: 84px; line-height: 1.25; color: var(--paper); -webkit-text-stroke: 16px var(--abyss); paint-order: stroke fill; }
+      #legend { position: absolute; left: 0; right: 0; bottom: 70px; display: flex; justify-content: center; gap: 36px; opacity: 0; font-weight: 600; font-size: 30px; color: var(--paper); }
+      #legend span { background: rgba(14, 17, 23, 0.78); padding: 8px 20px 10px; border-radius: 14px; display: flex; align-items: center; gap: 14px; }
+      #legend em { display: inline-block; width: 64px; height: 0; border-top: 8px solid var(--paper); }
+      #legend em.dash { border-top: 8px dashed var(--kesar); }
+      #endcard { position: absolute; left: 0; right: 0; top: 54px; text-align: center; opacity: 0; }
+      #endcard img { width: 540px; display: block; margin: 0 auto; }
+      #endcard .tagline { margin-top: 6px; font-weight: 700; font-size: 44px; color: var(--paper); -webkit-text-stroke: 12px var(--abyss); paint-order: stroke fill; }
+      #credit { position: absolute; left: 60px; right: 60px; bottom: 22px; text-align: center; font-weight: 400; font-size: 22px; color: var(--mist); opacity: 0; }
+      #credit span { background: rgba(14, 17, 23, 0.72); padding: 4px 16px 6px; border-radius: 10px; }
+      #grain { position: absolute; inset: -64px; background-image: url("assets/art/grain.png"); background-size: 512px 512px; opacity: 0.07; mix-blend-mode: overlay; pointer-events: none; }
+      #vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 50% 52%, rgba(0, 0, 0, 0) 55%, rgba(4, 6, 10, 0.6) 100%); }
+      #black { position: absolute; inset: 0; background: #000; opacity: 1; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="ivai-style-frame" data-start="0" data-width="1920" data-height="1080" data-fps="30" data-duration="15">
+      <audio id="mix" src="assets/audio/style-frame-mix.wav" data-start="0" data-duration="15"></audio>
+      <div id="world">
+        <img id="room" class="abs" src="assets/art/room.png" alt="" />
+        <div id="ishuW" class="chr" style="left:-136px;top:35px;width:972px;height:972px"><div class="body" id="ishuB"></div></div>
+        <div id="ivaiW" class="chr" style="left:1139px;top:70px;width:922px;height:922px"><div class="body" id="ivaiB"></div></div>
+        <img id="tableBack" class="abs" src="assets/art/table-back.png" alt="" />
+        <div id="cone" class="abs"></div>
+        <div id="glowPool" class="abs"></div>
+        <div id="planeBox" class="abs"></div>
+        <div id="blocks" class="abs"></div>
+        <svg id="beam" class="abs" viewBox="0 0 1920 1080">
+          <defs><filter id="bg1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+            <radialGradient id="spark"><stop offset="0" stop-color="#fff"/><stop offset="0.25" stop-color="#fff3d0"/><stop offset="1" stop-color="#fff3d0" stop-opacity="0"/></radialGradient></defs>
+          <g id="trail"></g>
+          <path id="beamGlow" d="M0 0" fill="none" stroke="#19d3c5" stroke-width="16" stroke-linecap="round" filter="url(#bg1)" opacity="0"/>
+          <path id="beamCore" d="M0 0" fill="none" stroke="#e9fffb" stroke-width="5" stroke-linecap="round" opacity="0"/>
+          <circle id="sparkBig" r="46" fill="url(#spark)" opacity="0"/>
+        </svg>
+        <div id="tagRiver" class="tag">नदी</div>
+        <div id="tagRail" class="tag">प्रस्तावित रेल कॉरिडोर</div>
+      </div>
+      <div id="cap"><span class="who" id="capWho"></span><span class="line" id="capLine"></span></div>
+      <div id="legend"><span><em></em>बना हुआ</span><span><em class="dash"></em>प्रस्तावित</span></div>
+      <div id="endcard"><img src="assets/art/wordmark.svg" alt="IV-AI आईवी-एआई" /><div class="tagline">नक्शा खोलो, सच देखो।</div></div>
+      <div id="credit"><span>Sample map, not a real place and no border drawn · Ishu and IV-AI are fictional · Voices: Kokoro (free AI voices)</span></div>
+      <div id="grain"></div>
+      <div id="vignette"></div>
+      <div id="black"></div>
+    </div>
+
+    <script type="module">
+      const DUR = 15;
+      const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const sm = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+      const outCubic = (k) => 1 - Math.pow(1 - k, 3);
+      const inOut = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+      const $ = (s) => document.querySelector(s);
+      const D = window.IVAI_SCENE;
+
+      // ---- cues (seconds) ----
+      const ISHU_AT = 1.0, IVAI_AT = 3.5;                        // when each Kokoro line starts in the mix (src/mix.sh)
+      const RIVER = [5.6, 8.4], RAIL = [8.7, 11.0];              // IV-AI draws the river, then the rail corridor
+      const ISHU_BLINK = [2.9, 6.1, 9.6, 13.0], IVAI_BLINK = [1.6, 5.2, 8.0, 12.2];
+      const ishuPose = (t) => (t < 5.0 ? "talk" : t < 9.2 ? "think" : t < 12.4 ? "surprised" : "talk");
+      const ivaiPose = (t) => (t < 4.9 ? "talk" : t < 11.2 ? "point" : "talk");
+      const isBlink = (t, list) => list.some((b) => t >= b && t < b + 4 / 30);
+      const letterAt = (arr, t0, t) => { const i = Math.floor((t - t0) * 30 + 1e-6); return i >= 0 && i < arr.length ? arr[i] : "X"; };
+
+      // ---- table geometry (box 1000 x 600 placed at 310,365 at scale 1.3; plane centre at box 500,250, squash 0.26) ----
+      const S = 1.3, K = 0.26, CX = 310 + 500 * S, CY = 365 + 250 * S;
+      const toScreen = (x, y) => [CX + x * S, CY + y * K * S];
+
+      // ---- build the characters: per pose a group with base, blink and the 9 mouths ----
+      const LETTERS = "XABCDEFGH".split("");
+      function buildChar(el, who, poses) {
+        const groups = {};
+        for (const p of poses) {
+          const g = document.createElement("div"); g.className = "pose";
+          const mk = (name, extra) => { const i = document.createElement("img"); i.src = `assets/cast/${who}/${p}/${name}.png`; i.alt = ""; g.appendChild(i); return i; };
+          const base = mk("base"); base.classList.add("on");
+          const blink = mk("blink");
+          const mouths = {}; for (const L of LETTERS) mouths[L] = mk("mouth-" + L);
+          if (who === "ishu") { const u = document.createElement("div"); u.className = "under"; u.style.webkitMaskImage = u.style.maskImage = `url(assets/cast/${who}/${p}/base.png)`; g.appendChild(u); g.under = u; }
+          el.appendChild(g);
+          groups[p] = { g, blink, mouths, cur: null, blinkOn: false, under: g.under };
+        }
+        return { groups, pose: null };
+      }
+      const ishu = buildChar($("#ishuB"), "ishu", ["talk", "think", "surprised"]);
+      const ivai = buildChar($("#ivaiB"), "ivai", ["talk", "point"]);
+      function setChar(c, pose, letter, blink) {
+        if (c.pose !== pose) { for (const [k, v] of Object.entries(c.groups)) v.g.style.display = k === pose ? "block" : "none"; c.pose = pose; }
+        const gp = c.groups[pose];
+        if (gp.cur !== letter) { if (gp.cur) gp.mouths[gp.cur].classList.remove("on"); gp.mouths[letter].classList.add("on"); gp.cur = letter; }
+        if (gp.blinkOn !== blink) { gp.blink.classList.toggle("on", blink); gp.blinkOn = blink; }
+        return gp;
+      }
+
+      // ---- map plane + blocks ----
+      $("#planeBox").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-400 -400 800 800">${D.plane}</svg>`;
+      const river = $("#m-river"), riverGlow = $("#m-river-glow"), railReveal = $("#m-rail-reveal");
+      const riverLen = river.getTotalLength(), railLen = railReveal.getTotalLength();
+      const blkEls = D.blocks.map((b, i) => {
+        const [x, y] = toScreen(b.x, b.y);
+        const d = document.createElement("div"); d.className = "blk";
+        d.style.left = x - (b.w * S) / 2 + "px"; d.style.top = y - b.h * S + "px"; d.style.width = b.w * S + "px"; d.style.height = b.h * S + "px";
+        d.innerHTML = "<i></i><b></b>"; $("#blocks").appendChild(d);
+        return { d, k: 0.6 + (i / D.blocks.length) * 1.3 };
+      });
+      const trail = $("#trail"); const trailDots = Array.from({ length: 9 }, () => { const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("fill", "#fff3d0"); trail.appendChild(c); return c; });
+
+      // ---- drawing: where IV-AI's light is at time t (screen coords) ----
+      const ORIGIN = [1148, 470];
+      function tip(t) {
+        const pr = outCubic(clamp((t - RIVER[0]) / (RIVER[1] - RIVER[0]), 0, 1)), pl = outCubic(clamp((t - RAIL[0]) / (RAIL[1] - RAIL[0]), 0, 1));
+        if (t < RAIL[0] - 0.35) { const p = river.getPointAtLength(pr * riverLen); return { xy: toScreen(p.x, p.y), live: t >= RIVER[0] && t < RIVER[1] + 0.3 }; }
+        if (t < RAIL[0]) { const a = river.getPointAtLength(riverLen), b = railReveal.getPointAtLength(0), k = sm(RAIL[0] - 0.35, RAIL[0], t); return { xy: toScreen(lerp(a.x, b.x, k), lerp(a.y, b.y, k)), live: true }; }
+        const p = railReveal.getPointAtLength(pl * railLen); return { xy: toScreen(p.x, p.y), live: t < RAIL[1] + 0.3 };
+      }
+      function draw(t) {
+        // camera push (one slow move), fade in and out
+        $("#world").style.transform = `scale(${(1 + 0.045 * inOut(clamp(t / DUR, 0, 1))).toFixed(5)})`;
+        $("#black").style.opacity = String(clamp(1 - t / 0.7, 0, 1) + clamp((t - 14.55) / 0.45, 0, 1));
+        // hologram power: table, cone, pool, under-light flicker a little
+        const power = sm(0.1, 1.2, t) * (0.9 + 0.06 * Math.sin(t * 9.1) + 0.04 * Math.sin(t * 23.7));
+        $("#planeBox").style.opacity = String(sm(0.2, 1.2, t).toFixed(3));
+        $("#cone").style.opacity = (power * 0.9).toFixed(3); $("#glowPool").style.opacity = (power * 0.9).toFixed(3);
+        // blocks rise
+        for (const b of blkEls) { const k = outCubic(clamp((t - b.k) / 0.55, 0, 1)); b.d.style.opacity = k ? "1" : "0"; b.d.style.transform = `scaleY(${k.toFixed(3)})`; }
+        // reveals
+        const pr = outCubic(clamp((t - RIVER[0]) / (RIVER[1] - RIVER[0]), 0, 1)), pl = outCubic(clamp((t - RAIL[0]) / (RAIL[1] - RAIL[0]), 0, 1));
+        river.style.strokeDashoffset = riverGlow.style.strokeDashoffset = String(1 - pr);
+        railReveal.style.strokeDashoffset = String(1 - pl);
+        // characters
+        const hover = Math.sin(t * 1.75) * 8, breathe = 1 + 0.008 * Math.sin((t / 3.4) * 6.2832), sway = 0.4 * Math.sin(t * 0.7);
+        const ip = ishuPose(t), vp = ivaiPose(t);
+        const ig = setChar(ishu, ip, letterAt(D.mouth.ishu, ISHU_AT, t), isBlink(t, ISHU_BLINK));
+        const vg = setChar(ivai, vp, letterAt(D.mouth.ivai, IVAI_AT, t), isBlink(t, IVAI_BLINK));
+        $("#ishuB").style.transform = `rotate(${sway.toFixed(3)}deg) scale(1, ${breathe.toFixed(4)})`; $("#ishuB").style.transformOrigin = "50% 94%";
+        $("#ivaiB").style.transform = `translateY(${hover.toFixed(2)}px)`;
+        if (ig.under) ig.under.style.opacity = (power * (0.8 + 0.2 * Math.sin(t * 9.1))).toFixed(3);
+        // IV-AI's beam from her fingertip to the point being drawn
+        const tp = tip(t), live = vp === "point" && tp.live && t >= RIVER[0] - 0.4;
+        const k = live ? sm(RIVER[0] - 0.4, RIVER[0], t) * (1 - sm(RAIL[1] + 0.05, RAIL[1] + 0.3, t)) : 0;
+        const [px, py] = tp.xy, [ox, oy] = ORIGIN, mx = (ox + px) / 2, my = Math.min(oy, py) - 50 + 3 * Math.sin(t * 8);
+        const dpath = `M${ox} ${oy} Q${mx.toFixed(1)} ${my.toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}`;
+        for (const id of ["beamGlow", "beamCore"]) { const e = $("#" + id); e.setAttribute("d", dpath); e.setAttribute("opacity", (id === "beamGlow" ? 0.8 : 0.95) * k); }
+        const sp = $("#sparkBig"); sp.setAttribute("cx", px); sp.setAttribute("cy", py); sp.setAttribute("opacity", k.toFixed(3)); sp.setAttribute("r", (40 + 8 * Math.sin(t * 17)).toFixed(1));
+        trailDots.forEach((c, i) => { const tt = t - (i + 1) * 0.045, q = tip(Math.max(tt, 0)).xy; c.setAttribute("cx", (q[0] + Math.sin(tt * 40 + i) * 3).toFixed(1)); c.setAttribute("cy", (q[1] + Math.cos(tt * 33 + i) * 3).toFixed(1)); c.setAttribute("r", (5 - i * 0.45).toFixed(2)); c.setAttribute("opacity", (k * (0.8 - i * 0.08)).toFixed(3)); });
+        // labels follow what has been drawn
+        const rv = river.getPointAtLength(riverLen * 0.82), [rx, ry] = toScreen(rv.x, rv.y);
+        const rl = railReveal.getPointAtLength(railLen * 0.72), [lx, ly] = toScreen(rl.x, rl.y);
+        const tr = $("#tagRiver"), tl2 = $("#tagRail");
+        tr.style.left = rx + "px"; tr.style.top = ry - 30 + "px"; tr.style.opacity = sm(RIVER[1] - 0.6, RIVER[1] + 0.2, t).toFixed(3);
+        tl2.style.left = lx + "px"; tl2.style.top = ly - 30 + "px"; tl2.style.opacity = sm(RAIL[1] - 0.4, RAIL[1] + 0.3, t).toFixed(3);
+        // captions: one line each, name chip colour = speaker
+        const cap = $("#cap");
+        const inIshu = t >= 1.15 && t < 3.3, inIvai = t >= 3.65 && t < 6.0;
+        cap.style.opacity = String(inIshu || inIvai ? clamp(Math.min((t - (inIshu ? 1.15 : 3.65)) / 0.25, ((inIshu ? 3.3 : 6.0) - t) / 0.25, 1), 0, 1) : 0);
+        cap.style.transform = `translateY(${inIshu || inIvai ? (12 - 12 * outCubic(clamp((t - (inIshu ? 1.15 : 3.65)) / 0.3, 0, 1))).toFixed(1) : 12}px)`;
+        $("#capWho").textContent = inIshu ? "ईशु" : "आईवी-एआई"; $("#capWho").style.background = inIshu ? "var(--kesar)" : "var(--beam)";
+        $("#capLine").textContent = inIshu ? "नमस्ते! मैं ईशु।" : "और मैं आईवी-एआई।";
+        $("#legend").style.opacity = sm(9.2, 9.8, t).toFixed(3) * (1 - sm(12.1, 12.5, t));
+        $("#endcard").style.opacity = sm(12.5, 13.3, t).toFixed(3); $("#endcard").style.transform = `translateY(${(14 - 14 * outCubic(clamp((t - 12.5) / 0.9, 0, 1))).toFixed(1)}px)`;
+        $("#credit").style.opacity = (0.85 * sm(13.2, 13.9, t)).toFixed(3);
+        const fr = Math.floor(t * 15); $("#grain").style.transform = `translate3d(${-((fr * 7919) % 61)}px, ${-((fr * 104729) % 59)}px, 0)`;
+      }
+      // textures and fonts load before the timeline registers
+      await document.fonts.ready;
+      await Promise.all([...document.images].map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
+      const proxy = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(proxy, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(proxy.t) }, 0);
+      window.addEventListener("hf-seek", (e) => { proxy.t = e.detail.time; draw(proxy.t); });
+      draw(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["ivai-style-frame"] = tl;
+    </script>
+  </body>
+</html>

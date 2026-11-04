@@ -1,0 +1,152 @@
+<title>Which Big Topic to Own</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: decision memo. Score table of all nine topics first, then the three channel shapes worth building, the talking-characters proof, and the three calls. */
+:root {
+  --bg: #F7F4EE; --card: #FFFFFF; --ink: #17161A; --muted: #67626B; --line: #E2DDD3;
+  --accent: #3A4FD9; --accent-soft: #E6E9FB; --good: #1D7F52; --warn: #B4361C; --mid: #9A6B00;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #121218; --card: #1C1C24; --ink: #F1EFF5; --muted: #AAA6B2; --line: #33323D; --accent: #8C9BFF; --accent-soft: #23264A; --good: #4CC08A; --warn: #FF7A5C; --mid: #E2B24A; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #121218; --card: #1C1C24; --ink: #F1EFF5; --muted: #AAA6B2; --line: #33323D; --accent: #8C9BFF; --accent-soft: #23264A; --good: #4CC08A; --warn: #FF7A5C; --mid: #E2B24A; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 17px/1.55 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; }
+h2 { font-size: 1.6rem; font-weight: 800; }
+h3 { font-size: 1.3rem; font-weight: 800; }
+p { margin: 0; }
+ul, ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font: 500 .78rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lead { color: var(--muted); max-width: 72ch; margin-top: 10px; }
+.block { display: flex; flex-direction: column; gap: 14px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 820px; font-size: .95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+td.n { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.pill { display: inline-block; font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
+.p-go { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+.p-mid { background: color-mix(in srgb, var(--mid) 18%, transparent); color: var(--mid); }
+.p-no { background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); }
+.options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .options { grid-template-columns: 1fr; } }
+.opt { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.opt.pick { border: 2px solid var(--accent); }
+.tag { align-self: flex-start; font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.opt h4 { margin: 0; font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.opt .one { font-weight: 600; }
+.risk { color: var(--warn); font-size: .95rem; }
+.demo { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 24px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+@media (max-width: 700px) { .demo { grid-template-columns: 1fr; } }
+.demo video { width: 100%; max-width: 300px; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; }
+.demo > div { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rec { background: var(--accent-soft); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.decide { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.q { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--card); display: flex; flex-direction: column; gap: 8px; }
+footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+code { font: .85em var(--mono); }
+</style>
+
+<div class="wrap">
+  <header class="block" style="gap:8px">
+    <p class="eyebrow">IV-AI research · 26 Oct 2026 · for Ishan</p>
+    <h1>Which big topic should the channel own?</h1>
+    <p class="lead">Three researchers scored the nine topics you named on one card: demand, money, risk, how well it works faceless with AI characters, the gap the leaders leave, and effort. About 105 YouTube metadata pulls, official rule pages read in full. Each score is out of 30. Sources are in <code>research/niche/topics-2026-10/</code>.</p>
+  </header>
+
+  <section class="block">
+    <h2>All nine, scored</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Topic</th><th>Score</th><th>Demand (Hindi)</th><th>Money and risk</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td><b>Cosmos / space</b></td><td class="n">24</td><td>Getsetfly SCIENCE 9.86M subs, 2.05M median; small faceless channels hit 343K to 550K</td><td>Education &amp; Science is the best-paying category (median $10.22 per 1,000 views, global); lowest legal risk</td><td><span class="pill p-go">Build</span></td></tr>
+          <tr><td><b>Know Your Bharat</b></td><td class="n">22</td><td>Dhruv Rathee's India places and history videos 8M to 23M; evergreen</td><td>Map law (India's map must match Survey of India), religion and politics sensitivities</td><td><span class="pill p-go">Build</span></td></tr>
+          <tr><td><b>Vedas / philosophy</b></td><td class="n">22</td><td>Gita summary 32M, Ramayan podcast 19.3M; faceless leaders (India in Pixels 781K subs, 391K median)</td><td>Hurt-sentiment FIRs (3 YouTuber cases in 2025); risk of being classed as kids' content</td><td><span class="pill p-go">Build</span></td></tr>
+          <tr><td><b>AI big ideas</b></td><td class="n">22</td><td>Spikes, no dedicated Hindi channel: Dhruv's "AI vs Humans" 7.1M, "Kya AI jobs khaa jayega?" Short 8.3M</td><td>Low risk</td><td><span class="pill p-mid">A pillar, not a channel</span></td></tr>
+          <tr><td>Share market</td><td class="n">20</td><td>Biggest demand; every leader is face-led (Sagar Sinha 5.23M subs, 349K median)</td><td>SEBI: no stock calls without registration; ₹546 crore disgorgement order against a finfluencer (Dec 2025)</td><td><span class="pill p-mid">Into BitSense, education only</span></td></tr>
+          <tr><td>New technology</td><td class="n">19</td><td>Face-led gadget launches (Trakin Tech 861K median, 50+ videos in 60 days)</td><td>Gadgets &amp; Tech median $2.33 per 1,000; only "how it works" is open to us</td><td><span class="pill p-mid">A pillar</span></td></tr>
+          <tr><td>Geopolitics</td><td class="n">18</td><td>Nitish Rajput 9.65M median; faceless map channels work in English (RealLifeLore 7.94M subs)</td><td>Advertisers often exclude news; defamation suits; YouTube won't monetise AI personas as political experts</td><td><span class="pill p-mid">Only from India's side, inside Bharat</span></td></tr>
+          <tr><td>Crypto</td><td class="n">16</td><td>Faded: top Hindi crypto channel's long-video median 22.5K</td><td>30% tax + 1% TDS; ASCI disclaimers; full overlap with BitSense</td><td><span class="pill p-no">Skip (BitSense)</span></td></tr>
+          <tr><td>Daily world news</td><td class="n">12</td><td>StudyIQ needs ~35 videos a week for a 280K median</td><td>Treadmill; news rules may reach regular creators</td><td><span class="pill p-no">Skip</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Three channels worth building</h2>
+    <div class="options">
+      <article class="opt pick">
+        <span class="tag">Option 1 · my pick</span>
+        <h3>Brahmand</h3>
+        <p class="one">A Hindi Kurzgesagt: cosmos at the core, with "how tech works" and "AI and the future" as the second and third pillars. Animated, 15 to 20 min, characters who talk.</p>
+        <div class="block" style="gap:6px"><h4>Why</h4><ul><li>Highest score (24) and the best-paying ad category</li><li>"There is no Hindi Kurzgesagt": the two big Hindi leaders are a host over stock clips; the faceless tail is fading AI slideshows</li><li>Lowest legal risk; evergreen</li></ul></div>
+        <div class="block" style="gap:6px"><h4>What wins (1,035 Hindi space videos)</h4><ul><li>Time topics 1.31×, named planets 1.23×, quantum and "reality" 1.21× the channel median</li><li>NASA or ISRO in the title 0.79× and 0.68×; under 10 minutes 0.48×</li></ul></div>
+        <div class="block" style="gap:6px"><h4>First 5 videos</h4><ol><li>Agar Suraj 1 second ke liye gayab ho jaye to kya hoga?</li><li>Time travel sach mein possible hai? Einstein ki 3 shartein</li><li>Ek din har planet pe: Mercury se Neptune tak</li><li>Brahmand kitna bada hai? Mumbai se Andromeda tak</li><li>AI aapki naukri le lega? 2030 tak India mein kya badlega</li></ol></div>
+        <p class="risk">Risk: needs real craft (motion graphics, story); AI-image slideshows are what YouTube's July 2025 rule demonetises.</p>
+      </article>
+      <article class="opt">
+        <span class="tag">Option 2</span>
+        <h3>Bharat Darshan</h3>
+        <p class="one">Know Your Bharat (places, history, how India works) for about 3 in 4 videos, and the world explained from India's side on maps for 1 in 4.</p>
+        <div class="block" style="gap:6px"><h4>Why</h4><ul><li>Proven huge Hindi demand, mostly evergreen</li><li>No faceless Hindi map channel exists; RealLifeLore shows the format works</li></ul></div>
+        <div class="block" style="gap:6px"><h4>First 5 videos</h4><ol><li>Har Indian state ka naam kahan se aaya? Map animation</li><li>PIN code ke 6 number chitthi ghar tak kaise pahunchate hain?</li><li>Siliguri Corridor: India ki sabse patli nas</li><li>Indian Railways roz itne logon ko kaise chalati hai?</li><li>Red Sea mein hamla, tumhara petrol mehenga kyun?</li></ol></div>
+        <p class="risk">Risk: maps must match Survey of India; politics invites defamation suits; AI depictions of religious figures caused a takedown (Dhruv Rathee, May 2025).</p>
+      </article>
+      <article class="opt">
+        <span class="tag">Option 3</span>
+        <h3>Darshan</h3>
+        <p class="one">Vedas, Upanishads and the six schools of Indian philosophy for adults, as stories and life decisions, with sources on screen.</p>
+        <div class="block" style="gap:6px"><h4>Why</h4><ul><li>Faceless-native; huge single hits</li><li>The channel field is mostly tiny AI channels (53 of 70 had under 1,000 subs): quality stands out</li></ul></div>
+        <div class="block" style="gap:6px"><h4>First 5 videos</h4><ol><li>4 Vedas, 108 Upanishads, 18 Puranas: granth-map 15 minute mein</li><li>6 Darshan: Indian philosophy ke 6 "operating systems"</li><li>Nachiketa vs Yamraj: maut se interview</li><li>Gita ka 1 shlok, 1 decision: aaj ka job switch</li><li>Rigveda kab likha gaya? Itihaskaar kya kehte hain</li></ol></div>
+        <p class="risk">Risk: religious-sentiment FIRs; must be set "not made for kids" (kids' median $0.33 per 1,000); no ad-pay data for this niche.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>The characters can talk without you</h2>
+    <div class="demo">
+      <video src="talking-demo.mp4" controls playsinline preload="metadata"></video>
+      <div>
+        <p>Made here for free, no human recording: Botu and a new character, Kulhad Dadi, each with their own AI Hindi voice (Kokoro, open source, Apache-2.0), mouths following their own audio, captions burned in. 17.8 s, made on a laptop-class CPU with no GPU, no login and no paid call. The fact is from NASA (one lunar day is about 29.5 Earth days).</p>
+        <p><b>Honest rating:</b> voice 6/10, mouths 7/10, picture 8/10. Good enough for Shorts now, not yet for 15-minute flagship videos.</p>
+        <p><b>Upgrade paths:</b></p>
+        <ul>
+          <li><b>Paid, cheap:</b> Sarvam Bulbul v4 Flash, made for Indian languages and Hinglish, ₹1 per 1,000 characters. A 15-minute Hindi script is roughly 13,000 characters, so about ₹13 a video (our arithmetic). Needs your yes.</li>
+          <li><b>Free, on your PC:</b> stronger open voices (Chatterbox Hindi, MOSS-TTS, Veena) and true lip-synced talking characters (InfiniteTalk, MultiTalk) in Wan2GP, if your graphics card can run them.</li>
+        </ul>
+        <p>YouTube allows AI voices and cartoon characters when the script and story are original; a cartoon with an AI voice needs no "altered content" label. We never clone a real person's voice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rec">
+    <h2>My recommendation</h2>
+    <p><b>Build Brahmand</b> as the new main channel: cosmos first, then "how tech works" and "AI and the future" as pillars, 15 to 20 minute animated explainers told by two talking characters (a curious one and one who knows), with Shorts cut from each. It scores highest, sits in the best-paying category, carries the least legal risk, and the Hindi lane for a crafted faceless explainer is empty. Keep Bharat Darshan as the second channel once the first one runs; fold crypto and market education into BitSense.</p>
+    <p>Chai Pe AI's work carries over: the motion-graphics templates, the long-video kit, the talking-characters pipeline and the research. Botu and Dadi suit a chai-stall brand; Brahmand gets its own cast.</p>
+  </section>
+
+  <section class="block">
+    <h2>Three calls only you can make</h2>
+    <div class="decide">
+      <div class="q"><h3>1. Topic</h3><ol><li>Brahmand: cosmos + tech + AI future (my pick)</li><li>Bharat Darshan</li><li>Darshan (Vedas, philosophy)</li><li>Two channels: Brahmand now, Bharat Darshan next</li></ol></div>
+      <div class="q"><h3>2. Characters</h3><ol><li>A new cast for the new channel (my pick)</li><li>Keep Botu and Kulhad Dadi</li><li>One narrator voice, no characters</li></ol></div>
+      <div class="q"><h3>3. Voices</h3><ol><li>Free voice for Shorts now; test Sarvam (about ₹13 per long video) for long videos (my pick)</li><li>Free only, test stronger voices on your PC</li><li>Decide after hearing more samples</li></ol></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Sources: <code>research/niche/topics-2026-10/</code>: <code>science-tech.md</code>, <code>india-world.md</code>, <code>money-meaning.md</code>, <code>ai-voices-and-talking-characters.md</code>; earlier money and policy research in <code>research/niche/ai-channels-2026-10/monetisation.md</code>. Ad-rate figures are third-party estimates; India-specific rates for these niches are not published.</p>
+    <p>Previous options page (AI how-to channel): https://claude.ai/artifact/HoTuNQpHFDzknyitCUksue</p>
+  </footer>
+</div>

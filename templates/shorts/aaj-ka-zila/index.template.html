@@ -1,0 +1,425 @@
+<!doctype html>
+<!-- Aaj ka Zila: the daily Short (1080 x 1920, 30 fps). Do not edit the project copy: tools/make_short.mjs fills the length
+     in and writes data.js (everything on screen comes from zila.json + the voices) next to this file.
+     Every frame is a pure function of time: draw(t), one GSAP proxy tween, seeded values only. -->
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Aaj ka Zila</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="data.js"></script>
+    <style>
+      @font-face { font-family: "Hind"; font-weight: 400; src: url("assets/fonts/Hind-Regular.ttf") format("truetype"); }
+      @font-face { font-family: "Hind"; font-weight: 600; src: url("assets/fonts/Hind-SemiBold.ttf") format("truetype"); }
+      @font-face { font-family: "Hind"; font-weight: 700; src: url("assets/fonts/Hind-Bold.ttf") format("truetype"); }
+      :root { --ink: #171b23; --abyss: #0e1117; --slate: #222833; --line: #3a4352; --paper: #f3eee4; --mist: #a9b2c0; --beam: #19d3c5; --kesar: #f2792c; }
+      body { margin: 0; background: var(--abyss); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--abyss); font-family: "Hind", sans-serif; color: var(--paper); }
+      .abs { position: absolute; left: 0; top: 0; }
+      #bg { width: 1080px; height: 1920px; background:
+              radial-gradient(70% 38% at 50% 78%, rgba(25, 211, 197, 0.22), rgba(25, 211, 197, 0) 70%),
+              radial-gradient(60% 30% at 20% 12%, rgba(242, 121, 44, 0.10), rgba(242, 121, 44, 0) 70%),
+              linear-gradient(180deg, #151a23 0%, #0e1117 55%, #0a0d12 100%); }
+      #contours { width: 1080px; height: 1920px; opacity: 0.5; }
+      #floor { left: 0; top: 1790px; width: 1080px; height: 130px; background: linear-gradient(180deg, rgba(25,211,197,0) 0%, rgba(25,211,197,0.16) 55%, rgba(10,13,18,0.9) 100%); }
+      /* top bar + credits */
+      #topbar { left: 40px; top: 92px; width: 1000px; height: 52px; }
+      .chip { display: inline-block; padding: 4px 22px 7px; border-radius: 999px; font-weight: 700; font-size: 34px; line-height: 1.15; color: var(--ink); white-space: nowrap; }
+      .chip.beam { background: var(--beam); } .chip.kesar { background: var(--kesar); } .chip.paper { background: var(--paper); } .chip.slate { background: var(--slate); color: var(--paper); border: 2px solid var(--line); }
+      #credits { left: 40px; top: 146px; width: 1000px; text-align: center; font-weight: 400; font-size: 22px; line-height: 1.3; color: var(--mist); }
+      #credits div { margin: 0; }
+      /* stage cards */
+      .card { position: absolute; left: 40px; top: 205px; width: 1000px; height: 860px; border-radius: 40px; overflow: hidden; background: var(--slate); border: 2px solid var(--line); box-shadow: 0 0 60px rgba(25,211,197,0.10); opacity: 0; }
+      .tag { display: inline-block; padding: 3px 16px 5px; border-radius: 999px; font-weight: 600; font-size: 25px; line-height: 1.2; background: rgba(14,17,23,0.82); color: var(--mist); border: 1.5px solid var(--line); white-space: nowrap; }
+      .tag b { color: var(--paper); font-weight: 700; }
+      /* hook */
+      #hookPhoto { position: absolute; inset: 0; overflow: hidden; }
+      #hookPhoto img, .ph img { position: absolute; max-width: none; display: block; }
+      #hookShade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,17,23,0.88) 0%, rgba(14,17,23,0.58) 38%, rgba(14,17,23,0.10) 62%, rgba(14,17,23,0.55) 100%); }
+      #hookKick { position: absolute; left: 44px; top: 44px; }
+      #hookQ { position: absolute; left: 44px; right: 44px; top: 128px; font-weight: 700; font-size: 118px; line-height: 1.12; color: var(--paper); -webkit-text-stroke: 14px var(--abyss); paint-order: stroke fill; }
+      #hookQ .line { display: block; }
+      .kw { color: var(--kesar); }
+      #hookSub { position: absolute; left: 44px; bottom: 44px; }
+      /* map */
+      #mapCard { background: radial-gradient(90% 70% at 50% 45%, #1b2330 0%, #151b25 70%, #11161e 100%); }
+      #mapGrid { position: absolute; inset: 0; background-image: linear-gradient(rgba(58,67,82,0.35) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(58,67,82,0.35) 1.5px, transparent 1.5px); background-size: 86px 86px; }
+      #mapSvg { position: absolute; left: 70px; top: 0; width: 860px; height: 860px; overflow: visible; }
+      #mapSvg path { vector-effect: non-scaling-stroke; }
+      .lbl { position: absolute; transform: translate(-50%, -50%); font-weight: 600; font-size: 26px; color: var(--mist); white-space: nowrap; opacity: 0; text-shadow: 0 0 10px var(--abyss), 0 0 4px var(--abyss); }
+      .city { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--ink); border: 4px solid var(--paper); opacity: 0; }
+      #stateLbl { left: 54px; top: 46px; transform: none; font-weight: 700; font-size: 30px; letter-spacing: 6px; color: var(--mist); opacity: 0; }
+      #pinWrap { position: absolute; width: 0; height: 0; opacity: 0; }
+      #pinWrap .ring { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%; border: 5px solid var(--kesar); opacity: 0; }
+      #pinWrap svg { position: absolute; left: -34px; top: -92px; width: 68px; height: 92px; overflow: visible; filter: drop-shadow(0 0 12px rgba(242,121,44,0.7)); }
+      #pinLbl { position: absolute; left: 34px; top: 6px; white-space: nowrap; opacity: 0; }
+      #hlNote { position: absolute; left: 54px; bottom: 44px; opacity: 0; }
+      /* facts */
+      #factsCard { background: linear-gradient(180deg, #232b38 0%, #1b212c 100%); }
+      .num { position: absolute; left: 60px; width: 880px; height: 300px; border-radius: 32px; background: rgba(14,17,23,0.55); border: 2px solid var(--line); opacity: 0; }
+      .num .v { position: absolute; left: 44px; top: 4px; font-weight: 700; font-size: 210px; line-height: 1.1; color: var(--beam); letter-spacing: -4px; }
+      .num .l { position: absolute; left: 500px; top: 40px; width: 340px; font-weight: 700; font-size: 50px; line-height: 1.15; color: var(--paper); }
+      .num .d { position: absolute; left: 500px; top: 150px; width: 340px; font-weight: 400; font-size: 30px; line-height: 1.25; color: var(--mist); }
+      .num .tag { position: absolute; left: 44px; bottom: 22px; }
+      #factsHead { position: absolute; left: 60px; top: 34px; width: 880px; opacity: 0; }
+      #factsHead .t { font-weight: 700; font-size: 50px; line-height: 1.15; color: var(--paper); }
+      #factsHead .t b { color: var(--kesar); font-weight: 700; }
+      #factsHead .tag { margin-top: 8px; }
+      #seal { position: absolute; left: 300px; top: 280px; width: 400px; height: 400px; opacity: 0; }
+      #factsLink { position: absolute; left: 470px; width: 0; height: 0; border: 30px solid transparent; border-top: 40px solid var(--kesar); border-bottom: 0; opacity: 0; }
+      /* craft */
+      #craftCard { background: #141a23; }
+      .ph { position: absolute; overflow: hidden; background: #0e1117; }
+      #craftPh { left: 0; top: 0; width: 1000px; height: 430px; }
+      #craftShade { position: absolute; left: 0; top: 0; width: 1000px; height: 430px; background: linear-gradient(180deg, rgba(14,17,23,0) 55%, rgba(20,26,35,1) 100%); }
+      #craftTitle { position: absolute; left: 44px; top: 352px; font-weight: 700; font-size: 56px; line-height: 1.1; color: var(--paper); -webkit-text-stroke: 10px #141a23; paint-order: stroke fill; opacity: 0; }
+      .cchip { position: absolute; left: 330px; width: 640px; height: 176px; border-radius: 28px; background: rgba(34,40,51,0.95); border: 2px solid var(--line); opacity: 0; }
+      .cchip .t { position: absolute; left: 28px; top: 12px; font-weight: 700; font-size: 46px; line-height: 1.15; color: var(--paper); }
+      .cchip .s { position: absolute; left: 28px; top: 64px; font-weight: 400; font-size: 29px; color: var(--mist); }
+      .cchip .tag { position: absolute; left: 28px; bottom: 14px; font-size: 23px; }
+      #spindle { position: absolute; left: 40px; top: 462px; width: 260px; height: 290px; overflow: visible; }
+      /* chart */
+      #chartCard { background: linear-gradient(180deg, #232b38 0%, #1b212c 100%); }
+      #chBig { position: absolute; left: 50px; top: 14px; font-weight: 700; font-size: 230px; line-height: 1.1; color: var(--beam); letter-spacing: -4px; }
+      #chTitle { position: absolute; left: 400px; top: 62px; width: 560px; font-weight: 700; font-size: 48px; line-height: 1.18; color: var(--paper); }
+      #chTag { position: absolute; left: 400px; top: 236px; }
+      .bar { position: absolute; left: 50px; width: 900px; height: 112px; }
+      .bar .lb { position: absolute; left: 0; top: 24px; width: 230px; font-weight: 600; font-size: 42px; color: var(--paper); }
+      .bar .tr { position: absolute; left: 240px; top: 18px; width: 560px; height: 76px; border-radius: 16px; background: rgba(14,17,23,0.6); overflow: hidden; }
+      .bar .fl { position: absolute; left: 0; top: 0; height: 76px; width: 0; border-radius: 16px; background: var(--beam); }
+      .bar.hi .fl { background: var(--kesar); }
+      .bar .vv { position: absolute; left: 820px; top: 12px; font-weight: 700; font-size: 62px; color: var(--paper); }
+      .bar .nt { position: absolute; left: 262px; top: 30px; opacity: 0; font-weight: 700; font-size: 32px; color: var(--ink); }
+      #chartNote { position: absolute; left: 50px; bottom: 30px; font-weight: 600; font-size: 28px; color: var(--mist); }
+      /* end */
+      #endCard { background: radial-gradient(80% 60% at 50% 40%, #232b38 0%, #151b25 100%); }
+      #endMark { position: absolute; left: 270px; top: 40px; width: 460px; }
+      #endTag { position: absolute; left: 0; width: 1000px; top: 310px; text-align: center; font-weight: 600; font-size: 34px; color: var(--mist); }
+      #endQ { position: absolute; left: 0; width: 1000px; top: 380px; text-align: center; font-weight: 700; font-size: 168px; line-height: 1.1; color: var(--kesar); -webkit-text-stroke: 14px var(--abyss); paint-order: stroke fill; }
+      #endCta { position: absolute; left: 0; width: 1000px; top: 580px; text-align: center; font-weight: 700; font-size: 76px; line-height: 1.15; color: var(--paper); }
+      #endBubble { position: absolute; left: 270px; top: 700px; width: 460px; height: 110px; border-radius: 30px; background: var(--paper); color: var(--ink); text-align: center; font-weight: 700; font-size: 48px; line-height: 110px; white-space: nowrap; }
+      #endBubble:after { content: ""; position: absolute; left: 50px; bottom: -22px; border: 22px solid transparent; border-top-color: var(--paper); border-bottom: 0; border-left-width: 6px; }
+      /* characters */
+      .chr { position: absolute; width: 717px; height: 717px; }
+      .chr .body { position: absolute; inset: 0; }
+      #ivaiW { transform: scaleX(-1); }
+      .pose { position: absolute; inset: 0; display: none; }
+      .pose img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; visibility: hidden; }
+      .pose img.on { visibility: visible; }
+      .under { position: absolute; inset: 0; mix-blend-mode: screen; background: linear-gradient(to top, rgba(25, 211, 197, 0.30) 0%, rgba(25, 211, 197, 0.12) 36%, rgba(25, 211, 197, 0) 58%); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+      #beam { width: 1080px; height: 1920px; overflow: visible; }
+      /* captions */
+      #cap { position: absolute; left: 40px; top: 1088px; width: 900px; text-align: center; opacity: 0; }
+      #cap .who { display: inline-block; padding: 3px 22px 6px; border-radius: 999px; font-weight: 700; font-size: 28px; color: var(--ink); margin-bottom: 8px; }
+      #cap .line { display: block; font-weight: 700; font-size: 76px; line-height: 1.14; color: var(--paper); -webkit-text-stroke: 14px var(--abyss); paint-order: stroke fill; }
+      #grain { position: absolute; inset: -64px; background-image: url("assets/art/grain.png"); background-size: 512px 512px; opacity: 0.07; mix-blend-mode: overlay; pointer-events: none; }
+      #vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 50%, rgba(0,0,0,0) 58%, rgba(4,6,10,0.55) 100%); }
+      #black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="aaj-ka-zila" data-start="0" data-width="1080" data-height="1920" data-fps="30" data-duration="{{DURATION}}">
+      <div id="bg" class="abs"></div>
+      <svg id="contours" class="abs" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+      <div id="floor" class="abs"></div>
+      <div id="topbar" class="abs"></div>
+      <div id="credits" class="abs"></div>
+
+      <div id="stage">
+        <div id="hookCard" class="card"><div id="hookPhoto"></div><div id="hookShade"></div><div id="hookKick"></div><div id="hookQ"></div><div id="hookSub"></div></div>
+        <div id="mapCard" class="card"><div id="mapGrid"></div>
+          <svg id="mapSvg" viewBox="0 0 1000 1000"><g id="mapG"></g></svg>
+          <div id="mapLabels"></div><div id="stateLbl" class="lbl"></div>
+          <div id="pinWrap"><div class="ring" id="ring1"></div><div class="ring" id="ring2"></div>
+            <svg viewBox="0 0 68 92"><path d="M34 90 C34 90 4 52 4 32 A30 30 0 1 1 64 32 C64 52 34 90 34 90Z" fill="#f2792c" stroke="#171b23" stroke-width="4"/><circle cx="34" cy="32" r="11" fill="#f3eee4"/></svg>
+            <div id="pinLbl"></div></div>
+          <div id="hlNote"></div></div>
+        <div id="factsCard" class="card"><div id="factsHead"></div><div id="seal"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="186" fill="rgba(25,211,197,0.07)" stroke="#19d3c5" stroke-width="6"/><circle cx="200" cy="200" r="160" fill="none" stroke="#19d3c5" stroke-width="2" stroke-dasharray="3 9"/><text id="sealBig" x="200" y="248" text-anchor="middle" font-family="Hind" font-weight="700" font-size="170" fill="#f3eee4">GI</text><text id="sealSmall" x="200" y="300" text-anchor="middle" font-family="Hind" font-weight="600" font-size="26" fill="#a9b2c0"></text></svg></div><div id="factsLink"></div></div>
+        <div id="craftCard" class="card"><div id="craftPh" class="ph"></div><div id="craftShade"></div><div id="craftTitle"></div>
+          <svg id="spindle" viewBox="0 0 260 290"></svg></div>
+        <div id="chartCard" class="card"><div id="chBig"></div><div id="chTitle"></div><div id="chTag"></div><div id="chartNote"></div></div>
+        <div id="endCard" class="card"><img id="endMark" src="assets/art/wordmark.svg" alt="IV-AI" /><div id="endTag"></div><div id="endQ"></div><div id="endCta"></div><div id="endBubble"></div></div>
+      </div>
+
+      <div id="ishuW" class="chr" style="left:-149px;top:1213px"><div class="body" id="ishuB"></div></div>
+      <div id="ivaiW" class="chr" style="left:414px;top:1214px"><div class="body" id="ivaiB"></div></div>
+      <svg id="beam" class="abs" viewBox="0 0 1080 1920">
+        <defs><filter id="bg1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+          <radialGradient id="spark"><stop offset="0" stop-color="#fff"/><stop offset="0.25" stop-color="#fff3d0"/><stop offset="1" stop-color="#fff3d0" stop-opacity="0"/></radialGradient></defs>
+        <g id="trail"></g>
+        <path id="beamGlow" d="M0 0" fill="none" stroke="#19d3c5" stroke-width="16" stroke-linecap="round" filter="url(#bg1)" opacity="0"/>
+        <path id="beamCore" d="M0 0" fill="none" stroke="#e9fffb" stroke-width="5" stroke-linecap="round" opacity="0"/>
+        <circle id="sparkBig" r="40" fill="url(#spark)" opacity="0"/>
+      </svg>
+      <div id="cap"><span class="who" id="capWho"></span><span class="line" id="capLine"></span></div>
+      <div id="grain"></div>
+      <div id="vignette"></div>
+      <div id="black"></div>
+    </div>
+
+    <script type="module">
+      const Z = window.ZILA;
+      const DUR = Z.total, FPS = 30;
+      const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const sm = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+      const outCubic = (k) => 1 - Math.pow(1 - k, 3);
+      const outQuart = (k) => 1 - Math.pow(1 - k, 4);
+      const inOut = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+      const $ = (s) => document.querySelector(s);
+      const NS = "http://www.w3.org/2000/svg";
+      const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const kw = (s) => esc(s).replace(/\*([^*]+)\*/g, '<span class="kw">$1</span>');
+      const cue = (name) => (name in Z.cues ? Z.cues[name] : Infinity);
+      const scene = (id) => Z.scenes.find((s) => s.id === id);
+      const vis = (id, t) => {
+        const s = scene(id); if (!s) return 0;
+        const a = s.start <= 0.001 ? 1 : sm(s.start - 0.1, s.start + 0.3, t);
+        const b = s.next == null ? 1 : 1 - sm(s.next - 0.1, s.next + 0.25, t);
+        return a * b;
+      };
+      const rise = (t, t0, d = 0.45, px = 40) => { const k = outQuart(clamp((t - t0) / d, 0, 1)); return { o: k > 0 ? Math.min(1, k * 1.6) : 0, y: px * (1 - k) }; };
+
+      // ---- static text ----
+      $("#topbar").innerHTML = `<span class="chip kesar">${esc(Z.series.deva)}</span> <span class="chip slate" style="margin-left:10px">${esc(Z.series.roman)} #${Z.series.no}</span>`;
+      $("#credits").innerHTML = Z.credits.map((c) => `<div>${esc(c)}</div>`).join("");
+      { // soft contour lines behind everything (seeded, static)
+        let svg = ""; for (let i = 0; i < 9; i++) { const y = 260 + i * 190, a = 40 + ((i * 37) % 50); svg += `<path d="M0 ${y} C 200 ${y - a}, 380 ${y + a}, 560 ${y - a / 2} S 900 ${y + a}, 1080 ${y - a / 3}" fill="none" stroke="#3a4352" stroke-width="1.6" opacity="0.55"/>`; }
+        $("#contours").innerHTML = svg;
+      }
+
+      // ---- photos: crop a box of the source into a slot ----
+      const photoById = (id) => Z.photos.find((p) => p.id === id) || Z.photos[0];
+      function fillPhoto(host, ph, w, h) {
+        const kb = document.createElement("div"); kb.style.cssText = "position:absolute;inset:0;overflow:hidden"; host.appendChild(kb);
+        const img = document.createElement("img"); img.src = ph.src; img.alt = ph.alt || ""; kb.appendChild(img);
+        return { img, kb, place() {
+          const [x0, y0, x1, y1] = ph.crop || [0, 0, img.naturalWidth, img.naturalHeight];
+          const cw = x1 - x0, ch = y1 - y0, s = Math.max(w / cw, h / ch);
+          img.style.width = img.naturalWidth * s + "px"; img.style.height = img.naturalHeight * s + "px";
+          img.style.left = -(x0 * s) - (cw * s - w) / 2 + "px"; img.style.top = -(y0 * s) - (ch * s - h) / 2 + "px";
+        } };
+      }
+      const hookPh = fillPhoto($("#hookPhoto"), photoById("hook"), 1000, 860);
+      const craftPh = fillPhoto($("#craftPh"), photoById("craft"), 1000, 430);
+
+      // ---- hook ----
+      $("#hookKick").innerHTML = `<span class="chip kesar" style="font-size:44px">${esc(Z.hook.kicker)}</span>`;
+      $("#hookQ").innerHTML = Z.hook.questionLines.map((l) => `<span class="line">${kw(l)}</span>`).join("");
+      $("#hookSub").innerHTML = `<span class="chip paper" style="font-size:40px">${esc(Z.hook.sub)}</span>`;
+
+      // ---- map ----
+      const MAP = Z.map, M = 860, MX = 40 + 70, MY = 205; // map svg box in screen px
+      const mapG = $("#mapG");
+      let hlPath, hlFill;
+      for (const d of MAP.districts) {
+        const p = document.createElementNS(NS, "path"); p.setAttribute("d", d.d);
+        if (d.highlight) { p.setAttribute("fill", "rgba(242,121,44,0)"); p.setAttribute("stroke", "#5b6a80"); p.setAttribute("stroke-width", "2"); hlFill = p; }
+        else { p.setAttribute("fill", "rgba(25,211,197,0.07)"); p.setAttribute("stroke", "#5b6a80"); p.setAttribute("stroke-width", "1.6"); }
+        p.setAttribute("stroke-linejoin", "round"); mapG.appendChild(p);
+      }
+      hlPath = document.createElementNS(NS, "path");
+      hlPath.setAttribute("d", MAP.districts.find((d) => d.highlight).d); hlPath.setAttribute("fill", "none"); hlPath.setAttribute("stroke", "#19d3c5");
+      hlPath.setAttribute("stroke-width", "5"); hlPath.setAttribute("stroke-linejoin", "round"); hlPath.setAttribute("opacity", "0"); mapG.appendChild(hlPath);
+      const hlLen = hlPath.getTotalLength(); hlPath.setAttribute("stroke-dasharray", `${hlLen} ${hlLen}`);
+      // sample the perimeter once (screen-independent map units) so the beam can follow it
+      const labels = [];
+      const addLbl = (text, x, y, cls) => { const e = document.createElement("div"); e.className = cls || "lbl"; e.textContent = text; $("#mapLabels").appendChild(e); labels.push({ e, x, y }); return e; };
+      MAP.names.filter((n) => !MAP.cities.some((c) => c.name === n.text)).forEach((n) => addLbl(n.text, n.x, n.y, "lbl"));
+      const cityEls = MAP.cities.map((c) => { const e = document.createElement("div"); e.className = "city"; $("#mapLabels").appendChild(e); const l = addLbl(c.name, c.x, c.y, "lbl"); l.style.color = "#f3eee4"; l.style.fontWeight = "700"; l.dataset.dy = "-26"; return { e, l, c }; });
+      $("#stateLbl").textContent = MAP.stateLabel;
+      $("#pinLbl").innerHTML = `<span class="chip kesar" style="font-size:40px">${esc(Z.place.name)}</span>`; 
+      $("#hlNote").innerHTML = `<span class="tag">${esc(MAP.note)}</span>`;
+      const zoomAt = (t) => { const e = inOut(clamp((t - (cue("map.draw") - 0.25)) / 3.0, 0, 1)); return { e, s: lerp(1, MAP.zoom.scale, e), cx: lerp(500, MAP.zoom.cx, e), cy: lerp(500, MAP.zoom.cy, e) }; };
+      const mapPt = (x, y, z) => [MX + (500 + z.s * (x - z.cx)) * M / 1000, MY + (500 + z.s * (y - z.cy)) * M / 1000];
+
+      // ---- facts ----
+      const numEls = Z.numbers.slice(0, 2).map((n, i) => {
+        const e = document.createElement("div"); e.className = "num"; e.style.top = 200 + i * 340 + "px";
+        e.innerHTML = `<div class="v">${esc(n.value)}</div><div class="l">${esc(n.label)}</div><div class="d">${esc(n.detail)}</div><span class="tag"><b>Source:</b> ${esc(n.tag)}</span>`;
+        $("#factsCard").appendChild(e); return e;
+      });
+      $("#factsLink").style.top = "506px"; $("#sealSmall").textContent = Z.facts.sealSmall || "";
+      $("#factsHead").innerHTML = `<div class="t">${kw(Z.facts.head)}</div><span class="tag"><b>Source:</b> ${esc(Z.facts.tag)}</span>`;
+
+      // ---- craft ----
+      $("#craftTitle").innerHTML = esc(Z.craft.title);
+      const chipEls = Z.craft.chips.map((c, i) => {
+        const e = document.createElement("div"); e.className = "cchip"; e.style.top = 452 + i * 196 + "px";
+        e.innerHTML = `<div class="t">${esc(c.text)}</div><div class="s">${esc(c.sub)}</div><span class="tag">${esc(c.tag)}</span>`;
+        $("#craftCard").appendChild(e); return e;
+      });
+      { // the spindle: a wooden blank turning while bands of lac go on, one per chip beat
+        const bands = ["#f2792c", "#ffd58a", "#19d3c5", "#e8e1d2", "#f2792c"];
+        let s = `<defs><clipPath id="blank"><rect x="70" y="20" width="120" height="250" rx="46"/></clipPath>
+          <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#6e4a2b"/><stop offset="0.45" stop-color="#c79a62"/><stop offset="1" stop-color="#5b3b20"/></linearGradient>
+          <linearGradient id="sheen" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0.35"/><stop offset="0.3" stop-color="#fff" stop-opacity="0.35"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.4"/></linearGradient></defs>
+          <line x1="130" y1="0" x2="130" y2="290" stroke="#3a4352" stroke-width="4"/>
+          <rect x="70" y="20" width="120" height="250" rx="46" fill="url(#wood)"/>
+          <g clip-path="url(#blank)">`;
+        bands.forEach((c, i) => { s += `<rect class="band" x="60" y="${34 + i * 46}" width="140" height="40" fill="${c}" opacity="0"/>`; });
+        s += `<g id="stripes"></g><rect x="70" y="20" width="120" height="250" fill="url(#sheen)"/></g>
+          <rect id="lac" x="206" y="120" width="54" height="16" rx="8" fill="#f2792c" opacity="0"/>`;
+        $("#spindle").innerHTML = s;
+        const g = $("#stripes"); for (let i = 0; i < 6; i++) { const r = document.createElementNS(NS, "rect"); r.setAttribute("y", 20); r.setAttribute("width", 5); r.setAttribute("height", 250); r.setAttribute("fill", "rgba(255,255,255,0.16)"); g.appendChild(r); }
+      }
+      const bandEls = [...document.querySelectorAll("#spindle .band")], stripeEls = [...document.querySelectorAll("#stripes rect")], lacEl = $("#lac");
+
+      // ---- chart ----
+      $("#chBig").textContent = Z.numbers[2].value; $("#chTitle").textContent = Z.chart.title; $("#chTag").innerHTML = `<span class="tag"><b>Source:</b> ${esc(Z.chart.tag)}</span>`;
+      $("#chartNote").textContent = Z.chart.note || "";
+      const vmax = Math.max(...Z.chart.bars.map((b) => b.value));
+      const barEls = Z.chart.bars.map((b, i) => {
+        const e = document.createElement("div"); e.className = "bar" + (b.highlight ? " hi" : ""); e.style.top = 330 + i * 118 + "px";
+        e.innerHTML = `<div class="lb">${esc(b.label)}</div><div class="tr"><div class="fl"></div></div><div class="vv">${b.value}</div>${b.note ? `<div class="nt">${esc(b.note)}</div>` : ""}`;
+        $("#chartCard").appendChild(e); return { e, b, fl: e.querySelector(".fl"), vv: e.querySelector(".vv"), nt: e.querySelector(".nt") };
+      });
+
+      // ---- end ----
+      $("#endTag").textContent = Z.end.tagline; $("#endQ").textContent = Z.end.cta_deva; $("#endCta").textContent = Z.end.cta; $("#endBubble").textContent = Z.end.sub;
+
+      // ---- characters ----
+      const LETTERS = "XABCDEFGH".split("");
+      function buildChar(el, who, poses) {
+        const groups = {};
+        for (const p of poses) {
+          const g = document.createElement("div"); g.className = "pose";
+          const mk = (name) => { const i = document.createElement("img"); i.src = `assets/cast/${who}/${p}/${name}.png`; i.alt = ""; g.appendChild(i); return i; };
+          const base = mk("base"); base.classList.add("on");
+          const blink = mk("blink"); const mouths = {}; for (const L of LETTERS) mouths[L] = mk("mouth-" + L);
+          if (who === "ishu") { const u = document.createElement("div"); u.className = "under"; u.style.webkitMaskImage = u.style.maskImage = `url(assets/cast/${who}/${p}/base.png)`; g.appendChild(u); g.under = u; }
+          el.appendChild(g); groups[p] = { g, blink, mouths, cur: null, blinkOn: false, under: g.under };
+        }
+        return { groups, pose: null };
+      }
+      const ishu = buildChar($("#ishuB"), "ishu", ["talk", "think", "surprised"]);
+      const ivai = buildChar($("#ivaiB"), "ivai", ["talk", "point"]);
+      function setChar(c, pose, letter, blink) {
+        if (c.pose !== pose) { for (const [k, v] of Object.entries(c.groups)) v.g.style.display = k === pose ? "block" : "none"; c.pose = pose; }
+        const gp = c.groups[pose];
+        if (gp.cur !== letter) { if (gp.cur) gp.mouths[gp.cur].classList.remove("on"); gp.mouths[letter].classList.add("on"); gp.cur = letter; }
+        if (gp.blinkOn !== blink) { gp.blink.classList.toggle("on", blink); gp.blinkOn = blink; }
+        return gp;
+      }
+      const letterAt = (arr, t) => { const i = Math.floor(t * FPS + 1e-6); return i >= 0 && i < arr.length ? arr[i] : "X"; };
+      // blinks: seeded, 4 frames, 2.5 to 5 s apart, never over a wide D mouth
+      const blinkList = (seed) => { const out = []; let t = 1.2 + seed * 0.7, r = seed * 7919 + 13; while (t < DUR) { out.push(t); r = (r * 1103515245 + 12345) % 2147483648; t += 2.5 + 2.5 * (r / 2147483648); } return out; };
+      const ISHU_BLINK = blinkList(1), IVAI_BLINK = blinkList(2);
+      const isBlink = (t, list, arr) => list.some((b) => t >= b && t < b + 4 / FPS) && letterAt(arr, t) !== "D";
+      const ishuPose = (t) => { const id = Z.sceneAt(t); return id === "hook" || id === "craft" || id === "end" ? "talk" : id === "chart" && t >= cue("chart.highlight") - 0.1 ? "surprised" : "think"; };
+      const ivaiPose = (t) => { const id = Z.sceneAt(t); return (id === "map" || id === "chart" || id === "facts") ? "point" : "talk"; };
+
+      // IV-AI's fingertip in screen px (board coords of the point pose, mirrored; hover added)
+      const TIP = (hover) => [414 + (1024 - 985) * 0.7, 1214 + 462 * 0.7 + hover];
+      const trail = $("#trail"); const trailDots = Array.from({ length: 9 }, () => { const c = document.createElementNS(NS, "circle"); c.setAttribute("fill", "#fff3d0"); trail.appendChild(c); return c; });
+
+      // where the beam points at time t: { xy, k } (k = strength 0..1)
+      function target(t) {
+        const ms = scene("map"), cs = scene("chart"), z = zoomAt(t);
+        const dStart = cue("map.draw"), dEnd = dStart + 2.1;
+        if (ms && t >= dStart - 0.35 && t < ms.next - 0.2) {
+          const kk = outCubic(clamp((t - dStart) / (dEnd - dStart), 0, 1));
+          let p; if (t < dEnd) { const q = hlPath.getPointAtLength(kk * hlLen); p = mapPt(q.x, q.y, z); } else p = mapPt(MAP.pin[0], MAP.pin[1] - 0, z);
+          if (t >= cue("map.pin")) p = mapPt(MAP.pin[0], MAP.pin[1], z);
+          return { xy: p, k: sm(dStart - 0.35, dStart, t) * (1 - sm(ms.next - 0.45, ms.next - 0.2, t)) };
+        }
+        if (cs && t >= cue("chart.draw") - 0.2 && t < cs.next - 0.1) {
+          const hi = Z.chart.bars.findIndex((b) => b.highlight), idx = t >= cue("chart.highlight") && hi >= 0 ? hi : 0;
+          const b = barEls[idx], fillK = b.fillK ?? 0;
+          return { xy: [40 + 50 + 240 + 560 * (b.b.value / vmax) * fillK + 6, 205 + 330 + idx * 118 + 56], k: sm(cue("chart.draw") - 0.2, cue("chart.draw") + 0.1, t) * (1 - sm(cs.next - 0.35, cs.next - 0.1, t)) };
+        }
+        return { xy: [0, 0], k: 0 };
+      }
+
+      function draw(t) {
+        // fades
+        $("#black").style.opacity = String(clamp((t - (DUR - 0.35)) / 0.35, 0, 1));
+        // cards
+        for (const id of ["hook", "map", "facts", "craft", "chart", "end"]) { const e = $("#" + id + "Card"); const v = vis(id, t); e.style.opacity = v.toFixed(3); e.style.display = v > 0.001 ? "block" : "none"; }
+        // hook: slow push on the photo, text settles in 0.4 s
+        const hk = clamp(t / 5, 0, 1);
+        hookPh.kb.style.transform = `scale(${(1.02 + 0.05 * hk).toFixed(4)})`;
+        { const r = rise(t, 0.0, 0.4, 24); $("#hookQ").style.transform = `translateY(${r.y.toFixed(1)}px)`; }
+        $("#hookSub").style.opacity = String(sm(0.5, 0.9, t)); $("#hookKick").style.opacity = "1";
+        // map
+        const z = zoomAt(t);
+        $("#mapG").setAttribute("transform", `translate(500 500) scale(${z.s.toFixed(4)}) translate(${(-z.cx).toFixed(2)} ${(-z.cy).toFixed(2)})`);
+        const dStart = cue("map.draw"), dEnd = dStart + 2.1, dk = outCubic(clamp((t - dStart) / (dEnd - dStart), 0, 1));
+        hlPath.setAttribute("stroke-dashoffset", String(hlLen * (1 - dk))); hlPath.setAttribute("opacity", dk > 0 ? "1" : "0");
+        hlFill.setAttribute("fill", `rgba(242,121,44,${(0.30 * sm(dEnd - 0.4, dEnd + 0.4, t)).toFixed(3)})`);
+        for (const l of labels) { const [x, y] = mapPt(l.x, l.y, z); l.e.style.left = x - 40 + "px"; l.e.style.top = y - 205 + Number(l.e.dataset.dy || 0) + "px"; l.e.style.opacity = String(sm(0.55, 0.95, z.e) * 0.9); }
+        cityEls.forEach(({ e, c }) => { const [x, y] = mapPt(c.x, c.y, z); e.style.left = x - 40 + "px"; e.style.top = y - 205 + "px"; e.style.opacity = String(sm(0.55, 0.95, z.e)); });
+        $("#stateLbl").style.opacity = String(0.9 * (1 - sm(0.1, 0.5, z.e)) * sm(scene("map").start, scene("map").start + 0.4, t));
+        { const pk = outCubic(clamp((t - cue("map.pin")) / 0.45, 0, 1)); const [px, py] = mapPt(MAP.pin[0], MAP.pin[1], z);
+          const w = $("#pinWrap"); w.style.left = px - 40 + "px"; w.style.top = py - 205 + "px"; w.style.opacity = pk > 0 ? "1" : "0";
+          w.style.transform = `translateY(${(-70 * (1 - pk)).toFixed(1)}px)`;
+          for (const [id, off] of [["#ring1", 0], ["#ring2", 0.45]]) { const rk = clamp(((t - cue("map.pin") - 0.3 - off) % 1.4) / 1.4, 0, 1); const on = t > cue("map.pin") + 0.3 + off ? 1 : 0; const e = $(id); e.style.opacity = String(on * (1 - rk) * 0.9); e.style.transform = `scale(${(0.3 + 1.6 * rk).toFixed(3)})`; }
+          const pl = $("#pinLbl"); pl.style.opacity = String(sm(cue("map.pin") + 0.15, cue("map.pin") + 0.5, t)); }
+        $("#hlNote").style.opacity = String(sm(dEnd, dEnd + 0.5, t));
+        // facts
+        numEls.forEach((e, i) => { const r = rise(t, cue("number." + i) - 0.05, 0.5, 46); e.style.opacity = r.o.toFixed(3); e.style.transform = `translateY(${r.y.toFixed(1)}px)`; });
+        { const k = sm(cue("number.1") - 0.15, cue("number.1") + 0.3, t); const l = $("#factsLink"); l.style.opacity = String(k * 0.95); const sl = rise(t, scene("facts").start + 0.35, 0.6, 30); $("#seal").style.opacity = (sl.o * (1 - sm(cue("number.0") - 0.35, cue("number.0") - 0.05, t))).toFixed(3); $("#seal").style.transform = `translateY(${sl.y.toFixed(1)}px) scale(${(0.9 + 0.1 * outQuart(clamp((t - scene("facts").start - 0.35) / 0.6, 0, 1))).toFixed(3)})`; const h = rise(t, scene("facts").start + 0.1, 0.5, 20); $("#factsHead").style.opacity = h.o.toFixed(3); $("#factsHead").style.transform = `translateY(${h.y.toFixed(1)}px)`; }
+        // craft: slow push on the photo, chips rise on the words, bands go on with them
+        { const cs = scene("craft").start;
+          const k = clamp((t - cs) / 6, 0, 1); craftPh.kb.style.transform = `scale(${(1.0 + 0.06 * k).toFixed(4)})`; craftPh.kb.style.transformOrigin = "60% 40%";
+          const tr = rise(t, cs + 0.15, 0.45, 20); $("#craftTitle").style.opacity = tr.o.toFixed(3); $("#craftTitle").style.transform = `translateY(${tr.y.toFixed(1)}px)`; }
+        chipEls.forEach((e, i) => { const r = rise(t, cue("chip." + i) - 0.05, 0.45, 40); e.style.opacity = r.o.toFixed(3); e.style.transform = `translateY(${r.y.toFixed(1)}px)`; });
+        { const t0 = cue("chip.0"), t1 = cue("chip.1"); const spin = t * 90;
+          stripeEls.forEach((s, i) => s.setAttribute("x", String(70 + ((i * 24 + spin) % 144) - 12)));
+          bandEls.forEach((b, i) => { const a = t0 + i * ((t1 + 1.6 - t0) / bandEls.length); b.setAttribute("opacity", String(sm(a, a + 0.25, t))); });
+          const act = t >= t0 && t < t1 + 1.8; lacEl.setAttribute("opacity", act ? String(0.9 * sm(t0, t0 + 0.3, t) * (1 - sm(t1 + 1.5, t1 + 1.8, t))) : "0");
+          const bi = clamp(Math.floor((t - t0) / ((t1 + 1.6 - t0) / bandEls.length)), 0, bandEls.length - 1); lacEl.setAttribute("y", String(34 + bi * 46 + 12)); }
+        // chart
+        { const c0 = cue("chart.draw"), c1 = cue("chart.highlight");
+          const bigK = rise(t, c0 - 0.4, 0.5, 30); $("#chBig").style.opacity = bigK.o.toFixed(3); $("#chBig").style.transform = `translateY(${bigK.y.toFixed(1)}px)`;
+          const r2 = rise(t, c0 - 0.3, 0.5, 30); $("#chTitle").style.opacity = r2.o.toFixed(3); $("#chTag").style.opacity = r2.o.toFixed(3); $("#chartNote").style.opacity = String(sm(c1, c1 + 0.5, t));
+          barEls.forEach((b, i) => { const k = outCubic(clamp((t - (c0 + 0.1 + i * 0.16)) / 0.7, 0, 1)); b.fillK = k;
+            b.fl.style.width = (560 * (b.b.value / vmax) * k).toFixed(1) + "px"; b.e.style.opacity = String(clamp((t - (c0 - 0.1 + i * 0.16)) / 0.25, 0, 1));
+            b.vv.style.opacity = String(k);
+            if (b.b.highlight) { const pulse = sm(c1, c1 + 0.25, t) * (1 - sm(c1 + 1.4, c1 + 2.0, t)); b.e.style.transform = `scale(${(1 + 0.025 * pulse).toFixed(4)})`; if (b.nt) b.nt.style.opacity = String(sm(c1 + 0.2, c1 + 0.6, t)); }
+            else b.e.style.opacity = String(clamp((t - (c0 - 0.1 + i * 0.16)) / 0.25, 0, 1) * (1 - 0.55 * sm(c1, c1 + 0.4, t))); }); }
+        // end
+        { const es = scene("end").start; const r = rise(t, es + 0.05, 0.5, 40); $("#endQ").style.opacity = r.o.toFixed(3); $("#endQ").style.transform = `translateY(${r.y.toFixed(1)}px)`;
+          const r3 = rise(t, es + 0.3, 0.5, 30); $("#endCta").style.opacity = r3.o.toFixed(3); $("#endCta").style.transform = `translateY(${r3.y.toFixed(1)}px)`;
+          const r4 = rise(t, es + 0.6, 0.5, 30); $("#endBubble").style.opacity = r4.o.toFixed(3); $("#endBubble").style.transform = `translateY(${r4.y.toFixed(1)}px)`;
+          const r5 = rise(t, es + 0.0, 0.5, 20); $("#endMark").style.opacity = r5.o.toFixed(3); $("#endTag").style.opacity = String(sm(es + 0.4, es + 0.9, t)); }
+        // characters
+        const hover = Math.sin(t * 1.75) * 8, breathe = 1 + 0.008 * Math.sin((t / 3.4) * 6.2832), sway = 0.4 * Math.sin(t * 0.7);
+        const ip = ishuPose(t), vp = ivaiPose(t);
+        const ig = setChar(ishu, ip, letterAt(Z.mouth.ishu, t), isBlink(t, ISHU_BLINK, Z.mouth.ishu));
+        setChar(ivai, vp, letterAt(Z.mouth.ivai, t), isBlink(t, IVAI_BLINK, Z.mouth.ivai));
+        $("#ishuW").style.left = (ip === "surprised" ? -92 : -149) + "px";
+        $("#ishuB").style.transform = `rotate(${sway.toFixed(3)}deg) scale(1, ${breathe.toFixed(4)})`; $("#ishuB").style.transformOrigin = "50% 94%";
+        $("#ivaiB").style.transform = `translateY(${hover.toFixed(2)}px)`;
+        if (ig.under) ig.under.style.opacity = String(0.85 + 0.15 * Math.sin(t * 9.1));
+        // the beam
+        { const tg = target(t), live = vp === "point" && tg.k > 0.001, [ox, oy] = TIP(hover), [px, py] = tg.xy, mx = (ox + px) / 2, my = Math.min(oy, py) - 120 + 3 * Math.sin(t * 8);
+          const dpath = `M${ox.toFixed(1)} ${oy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}`;
+          for (const id of ["beamGlow", "beamCore"]) { const e = $("#" + id); e.setAttribute("d", dpath); e.setAttribute("opacity", ((id === "beamGlow" ? 0.8 : 0.95) * (live ? tg.k : 0)).toFixed(3)); }
+          const sp = $("#sparkBig"); sp.setAttribute("cx", px.toFixed(1)); sp.setAttribute("cy", py.toFixed(1)); sp.setAttribute("opacity", (live ? tg.k : 0).toFixed(3)); sp.setAttribute("r", (34 + 7 * Math.sin(t * 17)).toFixed(1));
+          trailDots.forEach((c, i) => { const q = target(Math.max(t - (i + 1) * 0.045, 0)).xy; c.setAttribute("cx", (q[0] + Math.sin(t * 40 + i) * 3).toFixed(1)); c.setAttribute("cy", (q[1] + Math.cos(t * 33 + i) * 3).toFixed(1)); c.setAttribute("r", (5 - i * 0.4).toFixed(1)); c.setAttribute("opacity", (live ? tg.k * (0.8 - i * 0.08) : 0).toFixed(3)); }); }
+        // captions: one chunk at a time, speaker chip colour
+        { let cur = null; for (const ln of Z.lines) for (const ch of ln.chunks) if (t >= ch.at && t < ch.until) cur = { ln, ch };
+          const cap = $("#cap");
+          if (cur) { const k = clamp((t - cur.ch.at) / 0.14, 0, 1); cap.style.opacity = String(k); cap.style.transform = `translateY(${(10 - 10 * k).toFixed(1)}px)`;
+            const who = cur.ln.who === "ishu"; $("#capWho").textContent = who ? "ईशु" : "आईवी-एआई"; $("#capWho").style.background = who ? "var(--kesar)" : "var(--beam)";
+            const html = kw(cur.ch.text).replace(/class="kw"/g, `style="color:${who ? "#f2792c" : "#19d3c5"}"`); if (cap.dataset.h !== html) { $("#capLine").innerHTML = html; cap.dataset.h = html; } }
+          else cap.style.opacity = "0"; }
+        const fr = Math.floor(t * 15); $("#grain").style.transform = `translate3d(${-((fr * 7919) % 61)}px, ${-((fr * 104729) % 59)}px, 0)`;
+      }
+
+      // textures and fonts load before the timeline registers
+      await document.fonts.ready;
+      await Promise.all([...document.images].map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
+      hookPh.place(); craftPh.place();
+      const proxy = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(proxy, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(proxy.t) }, 0);
+      window.addEventListener("hf-seek", (e) => { proxy.t = e.detail.time; draw(proxy.t); });
+      draw(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["aaj-ka-zila"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,247 @@
+<title>Which AI Channel to Build</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a decision memo. Evidence strip first, then three option columns that stack on phones, then the recommendation and the three calls Ishan has to make. */
+:root {
+  --bg: #FBF6EC;
+  --card: #FFFFFF;
+  --ink: #1E1A17;
+  --muted: #6E6257;
+  --line: #E6DBC8;
+  --accent: #E8690F;
+  --accent-soft: #FDE9D6;
+  --good: #1D7F52;
+  --warn: #B4361C;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #17130F; --card: #221C17; --ink: #F6EEE2; --muted: #B9AB9A; --line: #3A3027; --accent: #FF8B3D; --accent-soft: #3A2615; --good: #4CC08A; --warn: #FF7A5C; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #17130F; --card: #221C17; --ink: #F6EEE2; --muted: #B9AB9A; --line: #3A3027; --accent: #FF8B3D; --accent-soft: #3A2615; --good: #4CC08A; --warn: #FF7A5C; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 17px/1.55 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; }
+h2 { font-size: 1.6rem; font-weight: 800; }
+h3 { font-size: 1.3rem; font-weight: 800; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font: 500 .78rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lead { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.fact { border-top: 3px solid var(--ink); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fact b { font: 800 1.7rem var(--display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.fact span { font-size: .95rem; }
+.fact small { color: var(--muted); font: .72rem var(--mono); }
+
+.options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .options { grid-template-columns: 1fr; } }
+.opt { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.opt.pick { border: 2px solid var(--accent); }
+.tag { align-self: flex-start; font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.opt .one { font-weight: 600; }
+.opt h4 { margin: 0; font: 500 .74rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.block { display: flex; flex-direction: column; gap: 6px; }
+.meter { display: grid; grid-template-columns: 7.5rem 1fr; gap: 4px 10px; font-size: .9rem; align-items: center; }
+.bar { height: 8px; border-radius: 4px; background: var(--line); position: relative; overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); border-radius: 4px; }
+.risk { color: var(--warn); }
+.ok { color: var(--good); }
+
+.rec { background: var(--accent-soft); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.cols > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 .74rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+.decide { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.q { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--card); display: flex; flex-direction: column; gap: 8px; }
+.q ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+code { font: .85em var(--mono); }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">IV-AI research · 26 Oct 2026 · for Ishan</p>
+    <h1>Which AI channel should we build?</h1>
+    <p class="lead">Four researchers read 21 YouTube channels that teach AI, 20 faceless AI cartoon channels, 27 Instagram AI accounts and the current money rules. Below: what the market says, three channel options, and my pick. Every number has its source in the research files in the repo (<code>research/niche/ai-channels-2026-10/</code>).</p>
+  </header>
+
+  <section class="block">
+    <h2>What the market says</h2>
+    <div class="facts">
+      <div class="fact"><b>16M</b><span>views on one Hindi Short "AI video kaise banaye". "AI se video / cartoon banao" is the hottest Hindi AI topic (1.41× channel median).</span><small>Spreading Gyan, yt-dlp 25 Oct</small></div>
+      <div class="fact"><b>2.51×</b><span>Free full courses and masterclasses beat their channel's median views by this much in India; 57% pass 2×.</span><small>118 titles, yt-dlp 25 Oct</small></div>
+      <div class="fact"><b>20 of 21</b><span>top AI-teaching channels are face-led. None uses a mascot. Botu would stand out, but nobody has proven it works.</span><small>thumbnails, 26 Oct</small></div>
+      <div class="fact"><b>23.3M</b><span>views in 28 days for Sabzi Story Tv, an AI vegetable-drama channel started 11 Aug 2026. AI story cartoons get huge views fast.</span><small>vidIQ 24 Oct</small></div>
+      <div class="fact"><b>₹80–120</b><span>per 1,000 views for Hindi education long videos vs ₹5–30 for Shorts. Shorts grow you; long videos pay you.</span><small>upGrowth estimate, Sep 2026</small></div>
+      <div class="fact"><b>$0.33</b><span>median earned per 1,000 views on made-for-kids videos vs $10.22 for education. Kids' cartoons are a money trap.</span><small>AIR Media-Tech, 300 channels</small></div>
+      <div class="fact"><b>1 Feb 2027</b><span>YouTube raises the ad-money bar for new channels to 1,000 subs + 8,000 watch hours (from 4,000). Members who join before then are not affected.</span><small>YouTube Help 12843009</small></div>
+      <div class="fact"><b>₹80k–2.5L</b><span>what one Indian agency charges per motion-graphics explainer. Selling the videos we can already make is the fastest cash.</span><small>IRPR Agency 2026, one source</small></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Three channels we could build</h2>
+    <div class="options">
+      <article class="opt pick">
+        <span class="tag">Option A · my pick</span>
+        <h3>AI Seekho, Phone Pe</h3>
+        <p class="one">Hindi/Hinglish "kaise kare" lessons that get a normal person using AI on their phone today. Free masterclasses as the cornerstone, Shorts cut from them.</p>
+        <div class="block"><h4>Who</h4><p>Adults 18 to 55 in India: parents, shopkeepers, students, office staff. Not made for kids.</p></div>
+        <div class="block"><h4>Character</h4><p>Ishan's voice and screen, with Botu as the co-host who asks the "bewakoof" questions. Face cameo on long videos, Botu leads Shorts and Instagram.</p></div>
+        <div class="block"><h4>Video types (per week)</h4>
+          <ul>
+            <li>2 long how-tos, 6 to 12 min ("Gemini se photo edit kaise kare")</li>
+            <li>1 free masterclass a month, 45 to 60 min ("AI full course, sirf phone se")</li>
+            <li>5 Shorts cut from the long videos, plus AI ya Asli? and Scam Pakdo</li>
+            <li>Instagram: the same Shorts + 2 carousels with comment-to-get</li>
+          </ul></div>
+        <div class="block"><h4>First topics</h4>
+          <ul>
+            <li>AI se video kaise banaye, free (hottest topic)</li>
+            <li>ChatGPT / Gemini full course, phone only</li>
+            <li>Gemini se photo edit kaise kare</li>
+            <li>5 free AI tools har student ke liye</li>
+            <li>AI se PPT 1 minute mein</li>
+            <li>WhatsApp Meta AI ke 7 kaam</li>
+            <li>Voice-clone scam: family code word</li>
+            <li>Kya YouTube AI channels band karega?</li>
+          </ul></div>
+        <div class="block"><h4>Money</h4>
+          <ul>
+            <li><b>Week 1:</b> sell motion-graphics reels to businesses; ₹99 to ₹499 live workshop</li>
+            <li><b>500 subs:</b> memberships, Super Thanks</li>
+            <li><b>Growing:</b> affiliates (HeyGen 35% for 3 months, ElevenLabs up to 22% for 12 months); Gemini and AI-tool sponsors</li>
+            <li><b>1,000 subs + watch hours:</b> ads on long videos; paid cohort behind the masterclass</li>
+          </ul></div>
+        <div class="meter">
+          <span>Proven demand</span><span class="bar"><i style="width:85%"></i></span>
+          <span>Money per view</span><span class="bar"><i style="width:60%"></i></span>
+          <span>Ishan's time</span><span class="bar"><i style="width:65%"></i></span>
+          <span>Policy risk</span><span class="bar"><i style="width:15%"></i></span>
+        </div>
+        <p class="risk">Risk: crowded with face-led creators; the mascot is our bet, not proven.</p>
+      </article>
+
+      <article class="opt">
+        <span class="tag">Option B</span>
+        <h3>AI Video Banao</h3>
+        <p class="one">Teach Indians to make AI cartoon and story videos for free, using our own Botu episodes as the live example. The making is the content.</p>
+        <div class="block"><h4>Who</h4><p>Aspiring creators, students and small businesses who want to make videos with AI.</p></div>
+        <div class="block"><h4>Character</h4><p>Ishan as the maker (screen + voice), Botu as the "student project" that improves every episode.</p></div>
+        <div class="block"><h4>Video types</h4>
+          <ul>
+            <li>Tutorials, 8 to 20 min: "Free AI cartoon video kaise banaye"</li>
+            <li>Build-in-public Shorts: "Day 7 of making an AI cartoon channel"</li>
+            <li>Tool tests and comparisons (free vs paid)</li>
+          </ul></div>
+        <div class="block"><h4>First topics</h4>
+          <ul>
+            <li>Free AI cartoon video, phone pe</li>
+            <li>Ek character har video mein same kaise rakhe</li>
+            <li>Lambi AI video free mein</li>
+            <li>AI voice apni awaaz mein</li>
+            <li>Kya AI channels demonetise honge? (rules explained)</li>
+          </ul></div>
+        <div class="block"><h4>Money</h4>
+          <ul>
+            <li>Course / cohort (Indian GenAI workshops sell at ₹2,000 to ₹3,299 a seat)</li>
+            <li>Affiliates for AI video and voice tools</li>
+            <li>Done-for-you videos for businesses</li>
+          </ul></div>
+        <div class="meter">
+          <span>Proven demand</span><span class="bar"><i style="width:80%"></i></span>
+          <span>Money per view</span><span class="bar"><i style="width:80%"></i></span>
+          <span>Ishan's time</span><span class="bar"><i style="width:75%"></i></span>
+          <span>Policy risk</span><span class="bar"><i style="width:30%"></i></span>
+        </div>
+        <p class="risk">Risk: the "earn with AI" guru space; we must never sell income claims like the $28K slide.</p>
+      </article>
+
+      <article class="opt">
+        <span class="tag">Option C</span>
+        <h3>Botu ki Kahani</h3>
+        <p class="one">AI-animated Hindi family stories, 12 to 15 min, where an everyday character beats a real problem (a scam, a failing shop) with a free AI trick. The @ai.veerse path 1, aimed at adults.</p>
+        <div class="block"><h4>Who</h4><p>Hindi-speaking families who watch the big kahani and saas-bahu channels.</p></div>
+        <div class="block"><h4>Character</h4><p>Botu plus a recurring cast: a chaiwala, a mother, a kirana owner, and a scammer as the villain.</p></div>
+        <div class="block"><h4>Video types</h4>
+          <ul>
+            <li>1 to 2 story episodes a week, 12 to 15 min, made with Wan2GP + Claude scripts</li>
+            <li>Shorts cut from each episode</li>
+          </ul></div>
+        <div class="block"><h4>Money</h4>
+          <ul>
+            <li>Ads on long episodes (Indian rates)</li>
+            <li>Licensing Botu later (owned characters earn long-term, e.g. ChuChu TV, Pocoyo)</li>
+          </ul></div>
+        <div class="meter">
+          <span>Proven demand</span><span class="bar"><i style="width:90%"></i></span>
+          <span>Money per view</span><span class="bar"><i style="width:25%"></i></span>
+          <span>Ishan's time</span><span class="bar"><i style="width:90%"></i></span>
+          <span>Policy risk</span><span class="bar"><i style="width:75%"></i></span>
+        </div>
+        <p class="risk">Risk: exactly what YouTube's mass-produced AI rule targets; 16 big AI channels were removed in Jan 2026. Needs a capable GPU (one episode could need ~100 clips).</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="rec">
+    <h2>My recommendation</h2>
+    <div class="cols">
+      <div>
+        <h3>One channel, Chai Pe AI, run as Option A</h3>
+        <p>Option A is the channel. Option B's hottest topic, "AI se video banao", is its first flagship series: we film ourselves making Botu, so the cartoon engine becomes content instead of a cost. Option C runs as one test episode a month, never the core.</p>
+      </div>
+      <div>
+        <h3>Flip the mix</h3>
+        <p>The first plan was 5 Shorts and 1 long video a week. The data says long videos pay, so: <b>2 long videos a week + 5 Shorts cut from them</b>, and one free masterclass a month. Instagram reposts the Shorts and adds carousels with comment-to-get.</p>
+      </div>
+      <div>
+        <h3>Cash before ads</h3>
+        <p>Ads come late, and the bar rises on 1 Feb 2027. So earn from week 1: sell motion-graphics reels to businesses (our templates already render), run a small live workshop, then add affiliates and sponsors. Ads are the bonus, not the plan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>What changes in the kit we already built</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Piece</th><th>Keep</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td>Name, Botu, brand kit</td><td class="ok">Keep</td><td>Botu becomes the co-host; Ishan's voice and a face cameo on long videos</td></tr>
+          <tr><td>10 short scripts</td><td class="ok">Keep as Shorts</td><td>Each becomes a cut-down of a long how-to; titles switch to search style ("... kaise kare")</td></tr>
+          <tr><td>30-day calendar</td><td class="risk">Rewrite</td><td>2 long videos a week first, Shorts cut from them, 1 masterclass in month 1</td></tr>
+          <tr><td>YouTube class "ChatGPT pehli baar"</td><td class="ok">Keep</td><td>Grow it into the 45-minute free masterclass</td></tr>
+          <tr><td>AI ya Asli? template</td><td class="ok">Keep</td><td>Shorts series; add an "AI video banao" tutorial template next</td></tr>
+          <tr><td>Wan2GP engine</td><td class="ok">Keep</td><td>Its making-of is the first flagship series (needs your GPU check)</td></tr>
+          <tr><td>New</td><td>-</td><td>Service offer page for businesses, workshop page, masterclass script, affiliate list</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Three calls only you can make</h2>
+    <div class="decide">
+      <div class="q"><h3>1. Which channel</h3><ol><li>A + B flagship, C as monthly test (my pick)</li><li>A only</li><li>B only</li><li>C, the cartoon story channel</li></ol></div>
+      <div class="q"><h3>2. Who is on screen</h3><ol><li>Your voice + Botu, face cameo on long videos (my pick)</li><li>Fully faceless: your voice + Botu only</li><li>You on camera, Botu only as a brand mark</li></ol></div>
+      <div class="q"><h3>3. First money</h3><ol><li>Motion-graphics service + small workshop from week 1 (my pick)</li><li>Content only for 3 months, then monetise</li><li>Workshop and course first, no service</li></ol></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Sources: <code>research/niche/ai-channels-2026-10/</code>: <code>youtube-ai-education.md</code>, <code>youtube-faceless-ai-animation.md</code>, <code>instagram-ai-creators.md</code>, <code>monetisation.md</code>. Third-party money figures are estimates; creator income claims are never repeated as fact.</p>
+    <p>Gaps: Instagram itself could not be read; video-description links were blocked by a YouTube bot check; Hindi vs English rate data is thin.</p>
+  </footer>
+</div>

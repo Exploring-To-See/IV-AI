@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Brahmand thumbnail template, 1280 x 720. Edit by URL, for example:
+     thumbnail.html?l1=Time travel&l2=sach mein?&visual=black-hole-clock&char=tara&pose=surprised
+     l1 = first line (Starlight), l2 = second line (Marigold, the key words). 0 to 5 words in all; never the full title.
+     lang=hi sets Devanagari line height. visual = a file in visuals/. char/pose = a face from ../cast/<char>/face-<pose>.png
+     Bottom-right corner stays empty for YouTube's timestamp. Check at 168 x 94 before using. -->
+<html><head><meta charset="utf-8"><title>Brahmand thumbnail</title>
+<link rel="stylesheet" href="brand.css"><script src="stars.js"></script>
+<style>
+  #thumb { position: relative; width: 1280px; height: 720px; overflow: hidden;
+    background: radial-gradient(circle at 940px 330px, #2A2048 0, #141A3C 280px, var(--night) 560px); }
+  #stars { position: absolute; inset: 0; }
+  #visual { position: absolute; left: 590px; top: -40px; width: 700px; }
+  #face { position: absolute; left: 18px; bottom: -36px; height: 400px; }
+  #words { position: absolute; left: 56px; top: 44px; width: 700px; }
+  #words div { width: max-content; color: var(--starlight); line-height: 0.95; white-space: nowrap; --stroke: 16px; }
+  #words .l2 { color: var(--marigold); margin-top: 6px; }
+  body[data-lang="hi"] #words div { line-height: 1.12; }
+  #ep { position: absolute; right: 40px; top: 36px; font: 800 30px var(--body); color: var(--night); background: var(--marigold); padding: 4px 22px 2px; border-radius: 999px; display: none; }
+</style></head>
+<body><div id="thumb">
+  <div id="stars"></div>
+  <img id="visual" alt="">
+  <img id="face" alt="">
+  <div id="words"><div class="l1 display outlined"></div><div class="l2 display outlined"></div></div>
+  <div id="ep"></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const P = { l1: 'Time travel', l2: 'sach mein?', visual: 'black-hole-clock', char: 'tara', pose: 'surprised', lang: 'latin', ep: '' };
+  for (const k of Object.keys(P)) if (q.get(k) !== null) P[k] = q.get(k);
+  document.body.dataset.lang = P.lang;
+  document.getElementById('stars').innerHTML = stars(1280, 720, 140, 5);
+  document.getElementById('visual').src = 'visuals/' + P.visual + '.svg';
+  document.getElementById('face').src = `../cast/${P.char}/face-${P.pose}.png`;
+  document.querySelector('.l1').textContent = P.l1;
+  document.querySelector('.l2').textContent = P.l2;
+  if (P.ep) { const e = document.getElementById('ep'); e.textContent = P.ep; e.style.display = 'block'; }
+  Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => {
+    fit(document.querySelector('.l1'), 150, 60, 690);
+    fit(document.querySelector('.l2'), 132, 56, 690);
+    document.body.dataset.ready = '1';
+  });
+</script></body></html>

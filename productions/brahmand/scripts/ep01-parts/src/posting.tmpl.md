@@ -1,0 +1,290 @@
+# Brahmand Ep 01: posting copy for week 1
+
+Ready to paste once the parts exist (nothing is posted until Ishan says go; the cast and page-design gate comes first). Titles, cover text and thumbnail text are English (the on-screen rule); descriptions and captions are English with the odd Hinglish phrase the characters say. Every source link below was opened on 26 Oct 2026 (FACT-CHECK.md). This file feeds the short posting PDF Ishan asked for (decision log, step 5).
+
+**Every upload:** set "No, it's not made for kids"; the characters are cartoons with AI voices, so YouTube's altered-content label is not needed (CHANNEL.md section 9) unless a scene ever looks photoreal; use only our own sound (YouTube blocks any Short over 1 minute with an active copyright claim; FACT-CHECK.md, platform fact P1). Handles are still unchecked (CHANNEL.md section 2): replace `@Brahmand` below with the real handle.
+
+**Titles: a choice for Ishan.** The English titles follow the 27 Oct rule. The creator study found English titles weak on a Hindi channel (Kurzgesagt Hindi: 11K median with English titles on 40 of 53 videos) and Roman Hinglish statement titles strong, so each part also carries a Hinglish title in Roman script (still no Devanagari). Recommended: A/B the first two parts, one each way, then keep the winner.
+
+---
+
+## Part 1 · {{P1_S}} · posts Sunday (proposal)
+
+**YouTube Shorts title:** Hawking Threw a Party for Time Travellers. Nobody Came. | Hindi
+Hinglish option: Hawking Ne Party Di, Aur Koi Nahi Aaya | Time Travel Part 1
+
+**Description:**
+```
+28 June 2009, Cambridge: Stephen Hawking threw a party and sent the invitations only after it ended. Nobody came. But one kind of time travel is already proven, in planes, in labs and in your phone. Part 1 of 7: the rule that started it (light's speed is the same for everyone).
+
+Part 2 tomorrow. Full story as one video on Saturday.
+
+Sources:
+- Hawking's time traveller party: https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party
+- Newton on absolute time (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/newton-stm/
+- A very brief history of relativity (Physics World): https://physicsworld.com/a/a-very-brief-history-of-relativity/
+- Speed of light, exact value (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c
+- Earth fact sheet (NASA): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+
+Characters are fictional; voices are AI-generated (no real person's voice). Photos: credit on screen.
+#TimeTravel #Hawking #Shorts
+```
+**Pinned comment:** Agar aapko Hawking ki party ka invitation milta, toh kis saal se aate? Comment mein bataiye 👇 (Part 2 kal: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.)
+
+**Instagram Reel caption:**
+```
+Hawking threw a party for time travellers. Nobody came.
+He sent the invitations after the party, so only someone from the future could turn up.
+But one kind of time travel is already proven: in planes, in labs, and in your phone.
+Part 1 of 7. Follow for Part 2 tomorrow.
+#timetravel #hawking #einstein #scienceinhindi #brahmand
+```
+**Cover text:** The party nobody came to
+
+---
+
+## Part 2 · {{P2_S}} · Monday
+
+**YouTube Shorts title:** A Moving Clock Runs Slow: Einstein's Torch on a Train | Hindi
+Hinglish option: Chalti Hui Ghadi Dheemi Chalti Hai | Time Travel Part 2
+
+**Description:**
+```
+Throw a ball forward on a moving train and the speeds add up. Switch on a torch and they don't: light's speed is the same for everyone. So something else has to give: time. A light clock shows why a moving clock ticks slower for anyone watching from outside, and that includes heartbeats and ageing. Part 2 of 7.
+
+Part 3 tomorrow: clocks that flew around the world.
+
+Sources:
+- Special relativity (overview): https://en.wikipedia.org/wiki/Special_relativity
+- NIST (2010): everyday speeds need atomic clocks to see the effect: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale
+
+Characters are fictional; voices are AI-generated.
+#Einstein #TimeDilation #Shorts
+```
+**Pinned comment:** Train mein torch jalao: light ki speed badhti kyun nahi? Apne shabdon mein samjhaiye 👇
+
+**Instagram Reel caption:**
+```
+A moving clock runs slow. Einstein's proof needs just a train and a torch.
+Speeds add up for a ball, never for light.
+So time stretches instead: for the watcher outside, the moving clock ticks slower.
+Part 2 of 7. Follow so you don't miss Part 3.
+#einstein #timedilation #physics #scienceinhindi #brahmand
+```
+**Cover text:** Why moving clocks run slow
+
+---
+
+## Part 3 · {{P3_S}} · Tuesday
+
+**YouTube Shorts title:** In 1971, Four Clocks Flew Around the World and Came Back Changed | Hindi
+Hinglish option: 1971 Mein Ghadiyan Duniya Ghoomkar Aayin, Aur Unka Time Badal Gaya
+
+**Description:**
+```
+October 1971: Hafele and Keating flew four atomic clocks around the world on ordinary airliners, east and then west. Eastward the flying clocks lost about 59 nanoseconds; westward they gained about 273, close to Einstein's predictions. And muons made high in the atmosphere should die out after about 660 m, yet they reach the ground. Part 3 of 7.
+
+Sources:
+- Hafele–Keating experiment (HyperPhysics, Georgia State University): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html
+- Hafele–Keating experiment (overview): https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment
+- Rossi–Hall muon experiment, 1940: https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment
+- Speed of light (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c
+
+Characters are fictional; voices are AI-generated.
+#Einstein #Physics #Shorts
+```
+**Pinned comment:** Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao.
+
+**Instagram Reel caption:**
+```
+In 1971, four atomic clocks flew around the world. They came back changed.
+East: about 59 billionths of a second behind. West: about 273 ahead.
+And tiny particles that should decay within about 660 m reach the ground anyway.
+Part 3 of 7. Part 4 tomorrow: why the top floor ages faster.
+#einstein #physics #space #scienceinhindi #brahmand
+```
+**Cover text:** Clocks that flew and changed
+
+---
+
+## Part 4 · {{P4_S}} · Wednesday
+
+**YouTube Shorts title:** Your Head Ages Faster Than Your Feet (by Nanoseconds) | Hindi
+Hinglish option: Aapka Sir Aapke Pairon Se Zyada Boodha Hai. Bahut Thoda, Par Sach
+
+**Description:**
+```
+Gravity slows time. In 2010 NIST lifted one atomic clock by just 33 cm and it ran faster: two steps up a staircase adds about 90 billionths of a second over a 79-year life. In 2022, JILA measured the effect across 1 millimetre. Your head vs your feet: a few hundred nanoseconds in a lifetime (our arithmetic). Part 4 of 7.
+
+Sources:
+- A very brief history of relativity, 1915 (Physics World): https://physicsworld.com/a/a-very-brief-history-of-relativity/
+- NIST 2010, clocks 33 cm apart: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale
+- JILA 2022, time dilation over 1 mm (NIST): https://www.nist.gov/node/1693351
+
+Characters are fictional; voices are AI-generated.
+#Gravity #Einstein #Shorts
+```
+**Pinned comment:** Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge.
+
+**Instagram Reel caption:**
+```
+Your head is older than your feet. Very, very slightly.
+Clocks run faster higher up: NIST measured it with clocks just 33 cm apart.
+Over a lifetime the difference is a few hundred billionths of a second.
+Part 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.
+#gravity #einstein #physics #scienceinhindi #brahmand
+```
+**Cover text:** Your head ages faster
+
+---
+
+## Part 5 · {{P5_S}} · Thursday
+
+**YouTube Shorts title:** Without Einstein, Your Map Would Drift 10 km a Day | Hindi
+Hinglish option: Einstein Ke Bina Tumhara Map Roz 10 Km Bhatakta
+
+**Description:**
+```
+Your phone finds you by timing signals from GPS satellites about 20,000 km up. Their clocks lose about 7 microseconds a day from speed but gain about 45 from weaker gravity: net about +38 a day. Left uncorrected, positions would drift about 10 km a day, so engineers build the correction in. Part 5 of 7.
+
+Sources:
+- Real-world relativity: the GPS navigation system (R. Pogge, Ohio State University): https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html
+- GPS space segment (GPS.gov): https://www.gps.gov/space-segment
+- Speed of light (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c
+
+Characters are fictional; voices are AI-generated. GPS.gov is a US Government site; no endorsement implied.
+#GPS #Einstein #Shorts
+```
+**Pinned comment:** Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (Fact: 45 − 7 = 38 microsecond roz, Ohio State University.)
+
+**Instagram Reel caption:**
+```
+Without Einstein, your map would drift about 10 km a day.
+GPS clocks run about 38 microseconds a day fast: -7 from speed, +45 from weaker gravity.
+Engineers correct for both theories before you ever open the map.
+Part 5 of 7. Tomorrow: a ticket to the future.
+#gps #einstein #space #scienceinhindi #brahmand
+```
+**Cover text:** Your phone runs on Einstein
+
+---
+
+## Part 6 · {{P6_S}} · Friday
+
+**YouTube Shorts title:** 1 Year in a Rocket, 10 Years on Earth: Travel to the Future Is Real Physics | Hindi
+Hinglish option: Rocket Mein 1 Saal, Dharti Pe 10 Saal | Time Travel Part 6
+
+**Description:**
+```
+Going to the future is established physics: move fast or sit near something heavy and your clock runs slow while the world moves on. Six months on the space station is about 4.5 milliseconds (our arithmetic). At 99.5% of light speed, 1 year on board would be about 10 years on Earth: the twin paradox. The hard part is the engine, not the maths. Part 6 of 7.
+
+Sources:
+- International Space Station facts (NASA): https://www.nasa.gov/international-space-station/space-station-facts-and-figures/
+- Special relativity, twin paradox and the speed limit: https://en.wikipedia.org/wiki/Special_relativity
+
+Characters are fictional; voices are AI-generated. NASA does not endorse this channel.
+#TimeTravel #Space #Shorts
+```
+**Pinned comment:** Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇 Hamara hisaab: 1/√(1 − 0.995²) ≈ 10; ISS pe 6 mahine ≈ 4.5 ms.
+
+**Instagram Reel caption:**
+```
+1 year in a rocket. 10 years on Earth. That's not a story, it's Einstein's maths.
+Astronauts already do a tiny version: 6 months on the ISS is about 4.5 milliseconds (our maths).
+The catch: nothing goes faster than light, and the energy bill explodes near it.
+Part 6 of 7. Tomorrow: can anyone go back?
+#timetravel #space #einstein #scienceinhindi #brahmand
+```
+**Cover text:** A ticket to the future
+
+---
+
+## Part 7 · {{P7_S}} · Saturday morning
+
+**YouTube Shorts title:** You See the Past Every Night | Hindi
+Hinglish option: Aap Har Raat Ateet Dekhte Ho | Time Travel Part 7
+
+**Description:**
+```
+Can anyone go back in time? Wormhole time machines rest on a very big "if", the grandfather paradox is still argued over, and Hawking's idea that nature forbids time machines is a conjecture. Honest answer: science does not know yet. But you see the past every night: the Sun you see is about 8.3 minutes old, and Andromeda's light left about 2.5 million years ago. Part 7 of 7. The full story, as one video, is on the channel today.
+
+Sources:
+- Wormholes, time machines and the weak energy condition (Morris, Thorne, Yurtsever, 1988; Caltech): https://authors.library.caltech.edu/records/m644f-tbz27
+- Time travel (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/time-travel/
+- Chronology protection conjecture: https://en.wikipedia.org/wiki/Chronology_protection_conjecture
+- What is a light-year? (NASA Space Place): https://spaceplace.nasa.gov/light-year/en/
+- Catch Andromeda rising (NASA Night Sky Network): https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/
+
+Characters are fictional; voices are AI-generated. Images: NASA, ESA (credit on screen). NASA does not endorse this channel.
+#Andromeda #TimeTravel #Shorts
+```
+**Pinned comment:** Aaj raat aasmaan dekho: jo taara sabse pehle dikhe, uski roshni kitni purani hogi? 👇 Poora episode channel par hai.
+
+**Instagram Reel caption:**
+```
+You see the past every night.
+The Sun you see is about 8.3 minutes old. Andromeda's light left about 2.5 million years ago.
+Going back in time? Honestly, science doesn't know yet.
+Part 7 of 7. The full episode is on our YouTube channel (link in bio).
+#andromeda #space #timetravel #scienceinhindi #brahmand
+```
+**Cover text:** Every star is old light
+
+---
+
+## Saturday long video · {{TOTAL_L}}
+
+**Title options** (English, per the rule; A/B against a Hinglish one):
+1. **Travel to the Future Has Already Happened. The Past? | Time Travel Explained in Hindi** (recommended: a literally true statement; the creator study's suggestion (a), in English)
+2. Is Time Travel Possible? Einstein, GPS and Hawking's Empty Party | Hindi
+3. Hawking Threw a Party for Time Travellers. Nobody Came. | Hindi
+Hinglish option: Future Mein Time Travel Ho Chuka Hai. Past Mein? | Hindi
+
+**Thumbnail text:** **TIME TRAVEL: REAL?** (2 lines: "TIME TRAVEL" Starlight, "REAL?" Marigold) + a small chip "Einstein ✓" + the small "HINDI" tag bottom left (replaces "टाइम ट्रैवल: सच?" and the Devanagari tag under the English rule). Visual: one clock face stretched across deep space, Ishu's surprised face at the edge once his design is approved. A/B: "MY PHONE?!" with the drifting map pin.
+
+**Description:**
+```
+Is time travel possible? One kind is already proven: in planes, in labs and in the GPS in your phone. Going back? The honest answer: science does not know yet. Brahmand's first story, told by Ishu and IV-AI.
+
+CHAPTERS
+{{CHAPTERS_YT}}
+
+SOURCES (we opened every link)
+- Hawking's time traveller party (28 June 2009): https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party
+- Hawking quotes, Seattle Science Festival 2012 (reported): https://www.sciencealert.com/stephen-hawking-s-memorial-service-is-open-to-time-travellers
+- Speed of light, exact value (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c
+- A very brief history of relativity (Physics World): https://physicsworld.com/a/a-very-brief-history-of-relativity/
+- Newton on absolute time (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/newton-stm/
+- Hafele–Keating experiment, 1971 (HyperPhysics): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html
+- Rossi–Hall muon experiment, 1940: https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment
+- NIST 2010, clocks 33 cm apart: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale
+- JILA 2022, time dilation over 1 mm: https://www.nist.gov/node/1693351
+- GPS and relativity (R. Pogge, Ohio State University): https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html
+- GPS space segment (GPS.gov): https://www.gps.gov/space-segment
+- International Space Station facts (NASA): https://www.nasa.gov/international-space-station/space-station-facts-and-figures/
+- Special relativity: https://en.wikipedia.org/wiki/Special_relativity
+- Wormholes, time machines and the weak energy condition, 1988 (Caltech): https://authors.library.caltech.edu/records/m644f-tbz27
+- Time travel (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/time-travel/
+- Chronology protection conjecture: https://en.wikipedia.org/wiki/Chronology_protection_conjecture
+- What is a light-year? (NASA Space Place): https://spaceplace.nasa.gov/light-year/en/
+- Andromeda (NASA Night Sky Network): https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/
+Numbers marked "our arithmetic" (ISS, head vs feet, 660 m, 99.5% of light speed) are our own calculations; formulas in the pinned comment.
+
+CREDITS
+Images: NASA, GPS.gov (US Government); Andromeda: NASA, ESA and the PHAT team [check the credit line]. NASA does not endorse this channel.
+Characters, animation and script: Brahmand. Characters are fictional; voices are AI-generated (no real person's voice). Illustrated scenes are labelled on screen.
+
+#TimeTravel #Einstein #Hindi #Science #Brahmand
+```
+
+**Pinned comment:**
+```
+Ek sawaal: ticket mile, rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇
+
+Our arithmetic (with formulas):
+- ISS, 6 months: v²/2c² minus gh/c² ≈ 2.85 × 10⁻¹⁰ × 6 months ≈ 4.5 ms
+- Head vs feet (1.75 m), 79 years: g·h/c² × time ≈ 476 ns (NIST's 33 cm = 90 ns, same formula)
+- Muon without time dilation: 299,792 km/s × 2.2 µs ≈ 660 m
+- 99.5% of light speed: 1/√(1 − 0.995²) ≈ 10×
+Spot a mistake? Tell us and we'll fix it.
+```

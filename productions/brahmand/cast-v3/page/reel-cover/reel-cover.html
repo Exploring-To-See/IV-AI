@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: 'Anek'; src: url('/brand/fonts/AnekDevanagari-VF.ttf'); font-weight: 100 800; font-stretch: 75% 125%; }
+@font-face { font-family: 'Mukta'; src: url('/brand/fonts/Mukta-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Mukta'; src: url('/brand/fonts/Mukta-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Mukta'; src: url('/brand/fonts/Mukta-ExtraBold.ttf'); font-weight: 800; }
+html,body{margin:0;background:transparent} *{box-sizing:border-box}
+.disp{font-family:'Anek',sans-serif;font-weight:800;font-stretch:112%;letter-spacing:.01em}
+.out{-webkit-text-stroke:var(--st,16px) #060915;paint-order:stroke fill}
+.key{color:#FFB547}
+.chip{display:inline-block;font:800 26px/1 'Mukta';letter-spacing:.08em;color:#0B1026;background:#FFB547;border-radius:999px;padding:12px 20px}
+.pill{display:inline-block;font:800 22px/1 'Mukta';letter-spacing:.1em;color:#F5F0E6;background:rgba(11,16,38,.82);border:2px solid #2A3366;border-radius:999px;padding:10px 18px}
+
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0B1026}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,21,.15) 0,rgba(6,9,21,.55) 30%,rgba(6,9,21,.15) 55%,rgba(6,9,21,.7) 100%)}
+#top{position:absolute;left:72px;right:72px;top:330px;display:flex;justify-content:space-between}
+#txt{position:absolute;left:72px;right:72px;top:420px;font-size:132px;line-height:.98;color:#F5F0E6;--st:18px;text-align:left}
+#ishu{position:absolute;left:-40px;bottom:180px;width:760px;transform:scaleX(-1);filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+#ivai{position:absolute;right:-30px;top:920px;width:520px;filter:drop-shadow(0 0 30px rgba(127,227,255,.2))}
+#c.flip #ishu{left:auto;right:-60px;transform:none} #c.flip #ivai{right:auto;left:-10px;top:860px}
+#brand{position:absolute;left:0;right:0;bottom:300px;height:0}
+#guide .g45{position:absolute;left:0;right:0;top:285px;height:1350px;border-top:6px dashed #FF5A4A;border-bottom:6px dashed #FF5A4A}
+#guide .g34{position:absolute;left:0;right:0;top:240px;height:1440px;border-top:4px dashed #7FE3FF;border-bottom:4px dashed #7FE3FF}
+#guide .safe{position:absolute;left:72px;right:72px;top:330px;height:1210px;border:3px solid rgba(255,255,255,.5)}
+#guide span{position:absolute;right:12px;top:8px;font:800 24px 'Mukta';color:#fff;background:rgba(0,0,0,.6);padding:4px 10px}
+#guide .g34 span{top:auto;bottom:-44px;right:auto;left:12px}
+#guide .safe span{left:auto;right:12px;top:auto;bottom:8px}
+</style></head><body>
+<div id="c"><img id="bg" alt=""><div id="shade"></div>
+  <div id="top"><span class="pill" id="series"></span><span class="pill" id="part"></span></div>
+  <div id="txt" class="disp out"></div>
+  <img id="ishu" alt=""><img id="ivai" alt="">
+  <div id="brand"></div>
+  <div id="guide"><div class="g45"><span>4:5 feed crop (1080 x 1350)</span></div><div class="g34"><span>3:4 profile grid crop (1080 x 1440)</span></div><div class="safe"><span>text safe</span></div></div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const $ = (i) => document.getElementById(i);
+$('series').textContent = q.get('series') || 'TIME TRAVEL';
+$('part').textContent = q.get('part') || 'PART 1 / 7';
+const words = (q.get('text') || 'The party nobody came to').toUpperCase();
+const key = (q.get('key') || '').toUpperCase();
+$('txt').innerHTML = key && words.includes(key) ? words.replace(key, '<span class="key">' + key + '</span>') : words;
+$('bg').src = q.get('bg') || '../assets/bg-portrait-saturn.png';
+$('ishu').src = q.get('ishu') || '../assets/ishu-surprised.png';
+$('ivai').src = q.get('ivai') || '../assets/ivai-point.png';
+if (q.get('noishu')) $('ishu').remove(); if (q.get('noivai')) $('ivai').remove();
+if (!q.get('guide')) $('guide').remove();
+if (q.get('flip')) document.getElementById('c').classList.add('flip');
+let s = 132; const t = $('txt'); t.style.fontSize = s + 'px'; while (t.scrollHeight > 470 && s > 70) { s -= 4; t.style.fontSize = s + 'px'; }
+document.title = 'ready';
+</script></body></html>

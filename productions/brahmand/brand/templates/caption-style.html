@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Brahmand caption style reference frame, 1080 x 1920 (Shorts and Reels). SAMPLE line, no claim.
+     Caption: Anek Devanagari 800, 92 px, Starlight with a 9 px Abyss edge (18 px stroke under the fill), the one key word in Marigold.
+     2 lines max, 3 to 5 words a line, centred in the band y 1060 to 1300 (clear of the top bar, right-side buttons and bottom text).
+     The speaker chip names who is talking; the speaker's head tilts toward the listener. -->
+<html><head><meta charset="utf-8"><title>Brahmand caption style</title>
+<link rel="stylesheet" href="brand.css"><script src="stars.js"></script>
+<style>
+  #frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: radial-gradient(circle at 540px 520px, #1D2150 0, var(--night) 640px); }
+  #stars { position: absolute; inset: 0; }
+  #planet { position: absolute; left: 140px; top: 230px; width: 800px; }
+  .cap { position: absolute; left: 90px; right: 90px; top: 1080px; text-align: center; color: var(--starlight); font-size: 92px; line-height: 1.08; --stroke: 18px; }
+  .chip { position: absolute; left: 50%; transform: translateX(-50%); top: 990px; font: 800 30px var(--body); letter-spacing: .08em; color: var(--night); background: var(--marigold); padding: 6px 22px 2px; border-radius: 999px; }
+  #tara { position: absolute; left: -40px; top: 1300px; width: 640px; }
+  #pathik { position: absolute; right: -150px; top: 1360px; width: 700px; transform: scaleX(-1); }
+  .safe { position: absolute; left: 0; right: 0; top: 0; height: 220px; border-bottom: 2px dashed #2A336688; }
+  .note { position: absolute; left: 40px; top: 1870px; font: 500 24px var(--body); color: var(--mist); }
+</style></head>
+<body><div id="frame">
+  <div id="stars"></div>
+  <img id="planet" src="visuals/ringed-planet.svg" alt="">
+  <span class="chip">TARA</span>
+  <div class="cap display outlined">Matlab time <span class="key">dheere</span><br>bhi chal sakta hai?</div>
+  <img id="tara" src="../cast/tara/talk.png" alt="">
+  <img id="pathik" src="../cast/pathik/think.png" alt="">
+  <div class="note">Caption style reference · SAMPLE line</div>
+</div>
+<script>
+  document.getElementById('stars').innerHTML = stars(1080, 1920, 220, 13);
+  Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => { document.body.dataset.ready = '1'; });
+</script></body></html>

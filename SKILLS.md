@@ -88,6 +88,7 @@ Agents: 13 creative specialists (`researcher`, `scriptwriter`, `hook-writer`, `d
 | `hyperframes-cli` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | Use the HyperFrames CLI development loop: init, add, catalog, capture, lint, check, snapshot, compare, grade-compare, preview, play, present, beats, keyframes, single or … |
 | `hyperframes-core` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | The HyperFrames composition contract — build one renderable project |
 | `hyperframes-creative` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | Non-animation creative direction for HyperFrames videos |
+| `hypit` | P2 | hypit-ai/hypit@e26d914 | Hypit OSL (mod. Apache-2.0) | Clone a reference video into an editable word-anchored workflow (footage, captions, B-roll, effects) or build from a brief; free without generation models, generated media goes through paid providers (ask first). Needs the `@hypit/hypit` CLI (Node 22.15+). Private builds only |
 | `hyperframes-keyframes` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | Use when a HyperFrames composition needs a punch-in, punch-out, zoom, reframe, Ken Burns treatment, camera move, visual match/whip handoff, or other seek-safe 2D/3D keyfr… |
 | `hyperframes` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | Mandatory entry point: read this first for any request to make, create, edit, animate, or render a video, animation, or motion graphic, including a promo, explainer, capt… |
 | `media-use` | P1 | heygen-com/hyperframes@a9823f7 | Apache-2.0 | Agent Media OS for a HyperFrames project |
@@ -949,6 +950,26 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
         {
           "from": "references",
           "to": "../references"
+        }
+      ]
+    },
+    {
+      "id": "hypit",
+      "repo": "hypit-ai/hypit",
+      "commit": "e26d9142fd8a6f78bf4f3cdb800d6205f4ecca16",
+      "kit": "video-kit",
+      "license": "Hypit Open Source License (modified Apache-2.0: own-organisation and client work allowed; no SaaS, no commercial redistribution; outputs belong to the user)",
+      "licenseFile": "LICENSE",
+      "vetted": {
+        "by": "Master Repo code session 2026-10-25 (read SKILL.md, references/environment, LICENSE; no scripts run; no telemetry or install hooks found)",
+        "stars": 25600,
+        "lastCommit": "2026-10-23",
+        "note": "Do not ship in a paid or public IV-AI build (licence clause 1b)."
+      },
+      "skills": [
+        {
+          "from": "skills/hypit",
+          "to": "hypit"
         }
       ]
     }

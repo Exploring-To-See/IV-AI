@@ -1,0 +1,23 @@
+# IV-AI Brahmand kit: one part, from voice script to video
+
+The daily-part pipeline for IV-AI Brahmand (Ishan, 27 Oct 2026: "let's start"). One persistent three.js stage renders a whole part: the approved cast (Ishu, the 3D toy from `productions/brahmand/cast-v3/`; IV-AI, the probe from `cast-v2/`), the style-frame rooftop plate or the 3D cosmos, props, and a 2D overlay (English captions in Roman letters, chips, cards). Each frame comes out finished; ffmpeg joins frames and the mastered voice.
+
+| Step | Command (PowerShell, repo root) | Output |
+|---|---|---|
+| 1. Voices (Sarvam Bulbul v4 Flash: Ishu = Kabir, IV-AI = Anand; about Rs 1 per 1,000 characters) | `python templates/brahmand-kit/tools/voices_sarvam.py <voice script .json> <part>/work` | `voices.json` (line times, caption chunks, word times), `mouth.json` (lip-sync letter per 30 fps frame), `voice-mix.wav` (-14 LUFS) |
+| 2. Stills to check framing | `node templates/brahmand-kit/kit/render.mjs <part> --still 5,26,34` | `<part>/work/stills/` |
+| 3. Preview (9:16, 540 x 960, 24 fps) | `node templates/brahmand-kit/kit/render.mjs <part>` | `<part>/renders/<id>-540x960.mp4` |
+| 4. Final (after Ishan's go) | `node templates/brahmand-kit/kit/render.mjs <part> --w 1080 --h 1920 --fps 30` | `<part>/renders/<id>-1080x1920.mp4` |
+
+Frames are cached in `<part>/work/frames-<w>x<h>/` (gitignored): delete the frames of a range to re-render only that range (`--from`, `--to`).
+
+| File | What |
+|---|---|
+| `kit/core.js` | the stage: renderer, bloom, the cosmos sky and stars, Saturn, light rigs (roof, space, party), the rooftop plate as a cropped background that follows the camera's zoom and pan, character caches (Ishu built once per pose and expression, lip sync swaps the face texture; poses blend over 0.3 s), IV-AI face and arm, overlay helpers (`richText` with *key* words in marigold, `pill`) |
+| `kit/props.js` | the empty party room (an illustration), brass clocks that tick, the lit Earth with a light ray |
+| `kit/stage.html`, `kit/render.mjs` | the page and the Node driver (Playwright, pinned in `productions/brahmand/brand/src`) |
+| `tools/voices_sarvam.py` | Sarvam voices + captions + mouths (reuses `tools/voices.py` timing logic) |
+| `assets/plates/roof-tall-1920x2160.png` | the style-frame rooftop (cast-v2 `scenes.mjs`) with extra sky above, for 9:16 framing |
+| `assets/photos/` | real photos with verified free licences only; `CREDITS.md` |
+
+A part is a folder with a timeline module (`productions/brahmand/parts/ep01-part1/part1.js`): `setup(kit, data)` builds its props, `frame(kit, S, t)` sets the shot, characters and overlay for time t.

@@ -1,0 +1,902 @@
+{
+ "meta": {
+  "id": "c2-ep1-channapatna",
+  "date": "2026-10-27",
+  "wps": 2.45,
+  "line_gap": 0.3,
+  "target_min": 8,
+  "target_max": 10,
+  "status_asof": "27 Oct 2026",
+  "note": "Single source for STORYBOARD.md shot table, chapter timestamps, Shorts and storyboard-sheet.html. Edit here, then run: python3 src/gen.py && node src/sheet.mjs (from productions/channel2/ep-channapatna)."
+ },
+ "chapters": [
+  {
+   "n": 0,
+   "name": "कोल्ड ओपन: रंग पिघलता है",
+   "roman": "Cold open: rang pighalta hai"
+  },
+  {
+   "n": 1,
+   "name": "नक्शे पर चन्नपटना",
+   "roman": "Naksha par Channapatna"
+  },
+  {
+   "n": 2,
+   "name": "खिलौना बनता कैसे है",
+   "roman": "Khilona banta kaise hai"
+  },
+  {
+   "n": 3,
+   "name": "शुरुआत किसने की? तीन जवाब",
+   "roman": "Shuruaat kisne ki? Teen jawab"
+  },
+  {
+   "n": 4,
+   "name": "कितने कारीगर? पाँच संख्याएँ",
+   "roman": "Kitne kaarigar? Paanch sankhyaayein"
+  },
+  {
+   "n": 5,
+   "name": "जी-आई की मुहर क्या करती है",
+   "roman": "GI ki muhar kya karti hai"
+  },
+  {
+   "n": 6,
+   "name": "आज का नक्शा और अगला",
+   "roman": "Aaj ka naksha aur agla"
+  }
+ ],
+ "sources": {
+  "S1": "GI Application Form GI-1, 'Geographical Indication Registry (Channapatna Toys and Dolls, Lacquer Ware Products)', prepared by Karnataka State Handicrafts Development Corporation; Geographical Indication Registry diary stamp 14 Mar 2005; 13-page scan, copy hosted at origin-gi.com/wp-content/uploads/2017/01/2017-01-12-16-05-23.pdf. OPENED (read text and checked pages 1 and 2 as images).",
+  "S2": "PIB Research, 'GI Tags: Scaling Traditional Wealth into Global Brands', 4 Aug 2026, static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc202684942501.pdf. OPENED.",
+  "S3": "FAO Community Forestry Note 4, 'Women's Role in Dynamic Forest-Based Small Scale Enterprises. Case Studies on Uppage and Lacquerware from India', Rome 1991, chapter 3 (fao.org/3/x5859e/x5859e04.htm). OPENED. Describes practice around 1987 to 1991.",
+  "S4": "Incredible India (Ministry of Tourism), 'Channapatna Toys & Dolls', incredibleindia.gov.in/en/karnataka/channapatna-toys-and-dolls, undated. OPENED.",
+  "S5": "Sahapedia, 'Channapatna Wooden Toys' by Manasa Gowda and Ram Raj D, sahapedia.org/channapatna-wooden-toys; publication date not on the extracted text. OPENED. Oral accounts, not documents.",
+  "S6": "Mongabay India, 'Channapatna's traditional artisans toy with modernity', Jan 2024 (date from URL path), india.mongabay.com/2024/01/. OPENED.",
+  "S7": "Indian Micro Enterprises Development Foundation (IMEDF) note, 'Visit to Channapatna Lacware Toys Cluster', 2022, devalt.org DA Digest 8 May 2022 (one-page PDF). OPENED.",
+  "S8": "ETV Bharat, 'Ramanagara Renamed Bengaluru South: Karnataka Govt Issues Official Notification', 23 May 2025. OPENED.",
+  "S9": "The News Minute (IANS), 'Karnataka govt renames Ramanagara as Bengaluru South District', 23 May 2025. OPENED.",
+  "S10": "Wikipedia, 'Bengaluru-Mysuru Expressway' (cites The Telegraph, 12 Mar 2023). OPENED, secondary.",
+  "S11": "geoBoundaries gbOpen IND ADM2 (v. built 12 Dec 2023, boundary year represented 2021, source Pathways Data Pvt. Ltd. / lgdirectory.gov.in, licence ODbL 1.0). API metadata and simplified GeoJSON OPENED.",
+  "S12": "Wikipedia, 'Channapatna toys' (lead only, never used as a source for a number). OPENED.",
+  "S13": "Rangaswamy, Kumar, Bhalla, 'A Comprehensive Life-Cycle Assessment of Locally Oriented Small-Scale Toy Industries', Procedia CIRP (25th CIRP LCE Conference, Copenhagen, 30 Apr to 2 May 2018), pp. 487 to 492. NOT-OPENED: IISc repository returned 502; only a search-engine summary of the abstract was seen.",
+  "S14": "Wikipedia, 'Channapatna' (coordinates 12.6530 N, 77.2050 E). OPENED, secondary; used for the map pin only.",
+  "S15": "Karnataka State Gazetteer, Bangalore Rural District, pp. 270 to 272. NOT-OPENED: quoted inside S1 only."
+ },
+ "shots": [
+  {
+   "id": "0.1",
+   "ch": 0,
+   "panel": "p01",
+   "who": "Ishu",
+   "vo": "रंग लगाया नहीं जाता, पिघलाया जाता है।",
+   "cap": "Rang lagaya nahi jaata, pighlaya jaata hai.",
+   "vis": "Macro of a wooden top spinning on a lathe, a lac stick pressed on it; the stick tip glows and a ribbon of colour smears across the wood. No cast yet; only the object. Source tag bottom-left.",
+   "data": "none (no map)",
+   "motion": "Slow push-in 3 s; stick contact flash at 1.2 s; colour ribbon wipes along the top over 1.5 s.",
+   "nums": [
+    [
+     "colour is melted lac applied by friction, not brushed paint",
+     "S1, S3"
+    ]
+   ],
+   "tool": "Own render or licensed macro clip; fallback: layered SVG + GSAP",
+   "hold": 0.4
+  },
+  {
+   "id": "0.2",
+   "ch": 0,
+   "panel": "p02",
+   "who": "Ishu",
+   "vo": "ये लट्टू एक छोटे शहर में बना है, बेंगलुरु से करीब साठ किलोमीटर दूर।",
+   "cap": "Ye lattu ek chhote shehar mein bana hai, Bengaluru se kareeb saath kilometre door.",
+   "vis": "Ishu holds the top beside the map table; the table lights a Karnataka interior map (state outline only, no India outline). A pin drops on Channapatna; Bengaluru and Mysuru as dots, a solid line between them.",
+   "data": "Karnataka district shapes (geoBoundaries ADM2, ODbL, 2021); pin at 12.653 N, 77.205 E; Bengaluru and Mysuru dots",
+   "motion": "Pin drops with a bounce; solid line draws Bengaluru to Mysuru; '~60 km' label appears.",
+   "nums": [
+    [
+     "about 60 km from Bengaluru (state highway to Mysuru)",
+     "S1"
+    ]
+   ],
+   "tool": "ivai-cast rig + SVG map + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "0.3",
+   "ch": 0,
+   "panel": "p03",
+   "who": "IV-AI",
+   "vo": "मैं आईवी-एआई हूँ। आज का सवाल: इस छोटे शहर के खिलौने दुनिया तक कैसे पहुँचे?",
+   "cap": "Main IV-AI hoon. Aaj ka sawaal: is chhote shehar ke khilone duniya tak kaise pahunche?",
+   "vis": "IV-AI points at the pin; light threads leave the pin toward the edge of the table, ending on five small labels: USA, UK, Germany, Italy, Netherlands (export destinations named in the 2005 application).",
+   "data": "none beyond labels (no world or India outline drawn)",
+   "motion": "Five thin threads fan out of the pin, one per label, 0.2 s apart.",
+   "nums": [
+    [
+     "export destinations named in 2005: USA, UK, Germany, Italy, Netherlands",
+     "S1"
+    ]
+   ],
+   "tool": "ivai-cast rig + SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "0.4",
+   "ch": 0,
+   "panel": null,
+   "who": "Ishu",
+   "vo": "और एक सवाल मेरा: इन खिलौनों में 'कुदरती रंग' का मतलब सच में क्या है?",
+   "cap": "Aur ek sawaal mera: in khilono mein 'kudrati rang' ka matlab sach mein kya hai?",
+   "vis": "Ishu in 'think' pose; a speech card 'कुदरती रंग = ?' floats beside the top.",
+   "data": "none",
+   "motion": "Card pops in with a small question-mark wobble.",
+   "nums": [],
+   "tool": "ivai-cast rig + SVG",
+   "hold": 0
+  },
+  {
+   "id": "0.5",
+   "ch": 0,
+   "panel": "p04",
+   "who": "IV-AI",
+   "vo": "नक्शा खोलो, सच देखो। जिस पन्ने को हमने खोला, उसका नाम बताएँगे। जो नहीं खुला, उस पर लिखेंगे: पता नहीं।",
+   "cap": "Naksha kholo, sach dekho. Jis panne ko humne khola, uska naam batayenge. Jo nahi khula, us par likhenge: pata nahi.",
+   "vis": "Legend card on the table: solid line = 'पन्ना खुला, पक्का'; dashed kesar line = 'दावा या कहानी'; hatched stamp = 'पता नहीं'. Title card 'चन्नपटना' lands.",
+   "data": "none",
+   "motion": "Three legend rows slide in; title card stamps with a thud at the end.",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 1.0,
+   "beat": "Rule of the channel stated in the first 30 s (solid / dashed / pata nahi)"
+  },
+  {
+   "id": "1.1",
+   "ch": 1,
+   "panel": "p05",
+   "who": "IV-AI",
+   "vo": "कर्नाटक का नक्शा। बेंगलुरु और मैसूरु के बीच की सड़क पर चन्नपटना। सन दो हज़ार पाँच के जी-आई आवेदन में यह चन्नपटना तालुक का मुख्यालय है; तालुक पाँच सौ चौंतीस वर्ग किलोमीटर, आबादी करीब ढाई लाख, जनगणना दो हज़ार एक।",
+   "cap": "Karnataka ka naksha. Bengaluru aur Mysuru ke beech ki sadak par Channapatna. 2005 ke GI aavedan mein yeh Channapatna taluk ka mukhyalay hai; taluk 534 varg km, aabaadi kareeb dhai lakh, janganana 2001.",
+   "vis": "Zoom from the Karnataka map to the Bengaluru-Mysuru corridor; Channapatna pin with a taluk label card (534 sq km, 2.52 lakh, 2001).",
+   "data": "geoBoundaries ADM2 districts (2021) Bangalore Rural, Ramanagara, Mandya, Mysore highlighted; labels from S1",
+   "motion": "Camera zoom 2 s; label card slides in at 4 s.",
+   "nums": [
+    [
+     "taluk area 534 sq km (2001)",
+     "S1"
+    ],
+    [
+     "taluk population 2.52 lakh (2001 census)",
+     "S1"
+    ],
+    [
+     "about 60 km from Bengaluru",
+     "S1"
+    ]
+   ],
+   "tool": "SVG map (d3-geo) + GSAP",
+   "hold": 2
+  },
+  {
+   "id": "1.2",
+   "ch": 1,
+   "panel": "p06",
+   "who": "Ishu",
+   "vo": "और अब वही सड़क बदल गई है। मार्च दो हज़ार तेईस में बेंगलुरु-मैसूरु एक्सप्रेसवे खुला। एक दुकानदार का दावा है कि सड़क किनारे की बिक्री आधे से भी कम रह गई।",
+   "cap": "Aur ab wahi sadak badal gayi hai. March 2023 mein Bengaluru-Mysuru expressway khula. Ek dukaandar ka daava hai ki sadak kinare ki bikri aadhe se bhi kam reh gayi.",
+   "vis": "Two lines on the corridor: the old highway (solid, grey) and the expressway (solid, teal, 'खुला 12 मार्च 2023'). A dashed kesar claim card: one shopkeeper, weekend sales Rs 40-50 thousand then, about Rs 25 thousand now.",
+   "data": "corridor line (schematic, not surveyed)",
+   "motion": "Teal line draws over 2 s; claim card with dashed border fades in at 5 s.",
+   "nums": [
+    [
+     "expressway inaugurated 12 Mar 2023",
+     "S10"
+    ],
+    [
+     "one shopkeeper claims weekend sales Rs 40,000-50,000 before, about Rs 25,000 after",
+     "S6"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "1.3",
+   "ch": 1,
+   "panel": "p07",
+   "who": "IV-AI",
+   "vo": "ज़िले का नाम देखिए: नक्शे को तारीख़ चाहिए। सन दो हज़ार पाँच के आवेदन में चन्नपटना बैंगलोर रूरल ज़िले में था। दो हज़ार सात में रामनगर ज़िला बना। मई दो हज़ार पच्चीस में राज्य सरकार ने उसका नाम बेंगलुरु साउथ किया।",
+   "cap": "Zile ka naam dekhiye: naksha ko taareekh chahiye. 2005 ke aavedan mein Channapatna Bangalore Rural zile mein tha. 2007 mein Ramanagara zila bana. May 2025 mein rajya sarkar ne uska naam Bengaluru South kiya.",
+   "vis": "Three stacked mini-maps with the same area: 2005 (one big Bangalore Rural shape), 2007 (Ramanagara split off), May 2025 (label 'Bengaluru South' over the Ramanagara shape). Date chips on each.",
+   "data": "geoBoundaries ADM2 2021 shapes (Bangalore Rural, Ramanagara) reused; labels only change",
+   "motion": "Shape splits along the real shared edge at the 2007 step; label swaps at the 2025 step.",
+   "nums": [
+    [
+     "2005 application: Bangalore Rural District, 8 taluks",
+     "S1"
+    ],
+    [
+     "Ramanagara carved out of Bengaluru Rural in 2007",
+     "S8"
+    ],
+    [
+     "renamed Bengaluru South, notification 23 May 2025",
+     "S8, S9"
+    ]
+   ],
+   "tool": "SVG map + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "1.4",
+   "ch": 1,
+   "panel": null,
+   "who": "IV-AI",
+   "vo": "इस पर राजनीतिक मतभेद रहे हैं; हम किसी का पक्ष नहीं लेते, सिर्फ़ तारीख़ें दिखाते हैं। इसीलिए हर नक्शे के कोने में तारीख़ और स्रोत होंगे। ये आकृतियाँ दो हज़ार इक्कीस के आँकड़ों की हैं, आज की सीमा की गारंटी नहीं।",
+   "cap": "Is par rajneetik matbhed rahe hain; hum kisi ka paksh nahi lete, sirf taareekhein dikhate hain. Isiliye har naksha ke kone mein taareekh aur srot honge. Ye aakritiyaan 2021 ke aankdon ki hain, aaj ki seema ki guarantee nahi.",
+   "vis": "Corner badge appears on the map: 'आकृतियाँ: geoBoundaries 2021, ODbL; तारीख़: 27 अक्टू 2026'.",
+   "data": "none new",
+   "motion": "Badge slides into the bottom-right corner and stays for the rest of the episode.",
+   "nums": [
+    [
+     "district shapes: geoBoundaries, boundary year 2021, ODbL 1.0",
+     "S11"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "2.1",
+   "ch": 2,
+   "panel": "p08",
+   "who": "Ishu",
+   "vo": "चलो, खिलौने के तीन कच्चे माल देखते हैं: लकड़ी, लाख और एक पत्ता।",
+   "cap": "Chalo, khilone ke teen kachche maal dekhte hain: lakdi, laakh aur ek patta.",
+   "vis": "Three icon cards on the table: tree, lac stick, leaf. Each gets a numbered badge.",
+   "data": "none",
+   "motion": "Cards arrive left to right.",
+   "nums": [
+    [
+     "three inputs: hale wood, lac, polishing leaf",
+     "S1, S3"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "2.2",
+   "ch": 2,
+   "panel": "p09",
+   "who": "IV-AI",
+   "vo": "लकड़ी हाले की है, यानी राइटिया टिंक्टोरिया, जिसे आइवरी-वुड भी कहते हैं। एफ़एओ की उन्नीस सौ इक्यानवे की रिपोर्ट के मुताबिक़ यह पेड़ चन्नपटना, रामनगर, मैसूरु, शिमोगा, चिकमगलूरु, हासन और कोडगु में मिलता है।",
+   "cap": "Lakdi haale ki hai, yaani Wrightia tinctoria, jise ivory-wood bhi kehte hain. FAO ki 1991 ki report ke mutabik yeh ped Channapatna, Ramanagara, Mysuru, Shimoga, Chikmagalur, Hassan aur Kodagu mein milta hai.",
+   "vis": "Karnataka interior map; the districts named by FAO tint green (Ramanagara-with-Channapatna, Mysore, Shimoga, Chikmagalur, Hassan, Kodagu). A tree card 'हाला / aale mara / ivory-wood, Wrightia tinctoria'.",
+   "data": "geoBoundaries ADM2 2021: Ramanagara, Mysore, Shimoga, Chikmagalur, Hassan, Kodagu (names as in 2021 data; 'Coorg' in FAO is Kodagu)",
+   "motion": "Districts fill one by one, 0.4 s apart.",
+   "nums": [
+    [
+     "hale = Wrightia tinctoria, found in Channapatna, Ramnagaram, Mysore, Shimoga, Chickmagalur, Hassan, Coorg (c. 1991)",
+     "S3"
+    ]
+   ],
+   "tool": "SVG map + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "2.3",
+   "ch": 2,
+   "panel": null,
+   "who": "IV-AI",
+   "vo": "लकड़ी हल्की और बारीक दाने वाली है। मोड़ने से पहले टुकड़ों को छाँव में दस दिन से एक महीने तक सुखाया जाता है।",
+   "cap": "Lakdi halki aur bareek daane wali hai. Modne se pehle tukdon ko chhaanv mein das din se ek mahine tak sukhaya jaata hai.",
+   "vis": "Billets stacked in shade; a calendar strip '10 दिन ... 1 महीना'.",
+   "data": "none",
+   "motion": "Calendar strip fills left to right.",
+   "nums": [
+    [
+     "seasoning 10 days to a month (c. 1991)",
+     "S3"
+    ],
+    [
+     "wood: light, close grained",
+     "S1, S3"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "2.4",
+   "ch": 2,
+   "panel": null,
+   "who": "Ishu",
+   "vo": "और लाख? मुझे लगा किसी पेड़ का रस होगा।",
+   "cap": "Aur laakh? Mujhe laga kisi ped ka ras hoga.",
+   "vis": "Ishu 'surprised' pose.",
+   "data": "none",
+   "motion": "Pose swap.",
+   "nums": [],
+   "tool": "ivai-cast rig",
+   "hold": 0
+  },
+  {
+   "id": "2.5",
+   "ch": 2,
+   "panel": "p10",
+   "who": "IV-AI",
+   "vo": "लाख एक कीड़े का स्राव है, जो कुसुम जैसे पेड़ों पर जमता है। एफ़एओ के मुताबिक़ उन्नीस सौ इक्यानवे में यह छह राज्यों में जमा होती थी, और चन्नपटना में ज़्यादातर मध्य प्रदेश से आती थी। आज कहाँ से आती है, यह हमें पक्का नहीं पता।",
+   "cap": "Laakh ek keede ka sraav hai, jo kusum jaise pedon par jamta hai. FAO ke mutabik 1991 mein yeh chhah rajyon mein jama hoti thi, aur Channapatna mein zyaada-tar Madhya Pradesh se aati thi. Aaj kahan se aati hai, yeh humein pakka nahi pata.",
+   "vis": "Lac insect plate (public-domain 1909 drawing) beside the Karnataka frame. Dashed kesar arrows enter the frame from the edge labelled with six state names (no state outlines drawn). A hatched stamp 'आज: पता नहीं'.",
+   "data": "none (text labels at the frame edge only; no outlines of other states)",
+   "motion": "Six dashed arrows slide in toward the pin; hatched stamp lands last.",
+   "nums": [
+    [
+     "lac collected in Bihar, MP, Maharashtra, Orissa, UP, West Bengal; imported mostly from MP (c. 1991)",
+     "S3"
+    ],
+    [
+     "one artisan says shellac comes 'from Bengal' (oral, undated)",
+     "S5"
+    ]
+   ],
+   "tool": "SVG + GSAP + public-domain plate",
+   "hold": 2
+  },
+  {
+   "id": "2.6",
+   "ch": 2,
+   "panel": "p11",
+   "who": "IV-AI",
+   "vo": "अब खराद। पुराने हाथ वाले खराद को पत्री कहते हैं: धनुष जैसी डोरी से लकड़ी घूमती है। अब बिजली के खराद भी हैं। मोंगाबे इंडिया के मुताबिक़ करीब डेढ़ सौ कारीगर आज भी पूरी तरह हाथ से काम करते हैं।",
+   "cap": "Ab kharaad. Purane haath wale kharaad ko patri kehte hain: dhanush jaisi dori se lakdi ghoomti hai. Ab bijli ke kharaad bhi hain. Mongabay India ke mutabik kareeb dedh sau kaarigar aaj bhi poori tarah haath se kaam karte hain.",
+   "vis": "Split diagram: hand lathe (bow string, wood spindle, foot pressure) | power lathe (belt, motor). A small count card '~150 कारीगर पूरी तरह हाथ से (2024)'.",
+   "data": "none",
+   "motion": "Bow string oscillates; spindle spins in both halves at different speeds.",
+   "nums": [
+    [
+     "about 150 artisans work entirely by hand (Jan 2024)",
+     "S6"
+    ],
+    [
+     "hand lathe 'patri' with bow string; electric lathe in use",
+     "S3"
+    ]
+   ],
+   "tool": "SVG diagram + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "2.7",
+   "ch": 2,
+   "panel": "p12",
+   "who": "IV-AI",
+   "vo": "अब लाख की छड़ बनती है। लाख को गरम करके नरम किया जाता है, उसमें सफ़ेद पाउडर और रंग मिलाते हैं, फिर पंद्रह से बीस सेंटीमीटर की छड़ें काटते हैं। एफ़एओ के मुताबिक़ ऐसी छड़ एक महीने में सख़्त हो जाती है।",
+   "cap": "Ab laakh ki chhad banti hai. Laakh ko garam karke narm kiya jaata hai, usmein safed powder aur rang milate hain, phir pandrah se bees centimetre ki chhaden kaatte hain. FAO ke mutabik aisi chhad ek mahine mein sakht ho jaati hai.",
+   "vis": "Three-step strip: heat and soften lac; beat in white powder and dye; cut sticks 15 to 20 cm. A clock chip '1 महीना'.",
+   "data": "none",
+   "motion": "Each step draws in with its arrow.",
+   "nums": [
+    [
+     "sticks cut to 15-20 cm; shelf life about one month (c. 1991)",
+     "S3"
+    ]
+   ],
+   "tool": "SVG diagram + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "2.8",
+   "ch": 2,
+   "panel": "p13",
+   "who": "Ishu",
+   "vo": "और फिर वो पल, जो मैंने शुरू में दिखाया। घूमती लकड़ी पर छड़ दबाओ, रगड़ से गर्मी, और लाख पिघलकर फैल जाती है।",
+   "cap": "Aur phir wo pal, jo maine shuru mein dikhaya. Ghoomti lakdi par chhad dabao, ragad se garmi, aur laakh pighalkar phail jaati hai.",
+   "vis": "Cross-section: wood spinning, stick pressed, contact point glowing, arrows 'घर्षण > गर्मी > पिघलना'. Then a silent 3-second hold on the real lathe sound.",
+   "data": "none",
+   "motion": "Contact glow pulses; smear travels along the wood; hold keeps picture + lathe sound only.",
+   "nums": [
+    [
+     "friction heat melts the lac stick and spreads it evenly",
+     "S1, S3"
+    ]
+   ],
+   "tool": "Macro clip or SVG + GSAP",
+   "hold": 3.0,
+   "beat": "Payoff of the cold-open line: the silent lathe hold"
+  },
+  {
+   "id": "2.9",
+   "ch": 2,
+   "panel": null,
+   "who": "IV-AI",
+   "vo": "आख़िर में एक सूखे पत्ते से घिसकर चमक दी जाती है। जी-आई आवेदन में इसे ताड़ का पत्ता लिखा है, एफ़एओ में स्क्रू-पाइन, यानी केवड़े के परिवार का। स्रोत अलग हैं, चमक वही।",
+   "cap": "Aakhir mein ek sookhe patte se ghisakar chamak di jaati hai. GI aavedan mein ise taad ka patta likha hai, FAO mein screw-pine, yaani kewde ke parivaar ka. Srot alag hain, chamak wahi.",
+   "vis": "Leaf buffing a finished bead; two small source tags 'GI 2005: ताड़ का पत्ता' and 'FAO 1991: screw-pine'.",
+   "data": "none",
+   "motion": "Buffing sweep leaves a highlight streak.",
+   "nums": [
+    [
+     "polish leaf named 'palm leaf' (2005 application) and talegiri / screw pine, Pandanus odoratissimus (1991)",
+     "S1, S3"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "2.10",
+   "ch": 2,
+   "panel": "p14",
+   "who": "Ishu",
+   "vo": "एक नियम यहाँ भी। एफ़एओ की सूची में पौराणिक किरदारों वाली गुड़ियाँ भी हैं, पर हम देवी-देवताओं के रूप नहीं दिखाते। यहाँ सिर्फ़ जानवर, फल, लट्टू और मनके हैं।",
+   "cap": "Ek niyam yahan bhi. FAO ki soochi mein pauranik kirdaaron wali gudiyaan bhi hain, par hum devi-devtaon ke roop nahi dikhate. Yahan sirf jaanwar, phal, lattu aur manke hain.",
+   "vis": "Shelf of toys: elephant, horse, fruit set, top, bead string, rattle. A small note card: 'देवी-देवताओं के रूप वाले खिलौने नहीं दिखाए गए'.",
+   "data": "none",
+   "motion": "Shelf slides in; note card fades in.",
+   "nums": [
+    [
+     "FAO Table 4 lists 'dolls depicting characters from Hindu mythology' among products (c. 1987)",
+     "S3"
+    ]
+   ],
+   "tool": "Licensed photos (see SOURCES-IMAGES.md) or SVG toys",
+   "hold": 0,
+   "beat": "Trust signal and house rule stated in words, not hidden"
+  },
+  {
+   "id": "2.11",
+   "ch": 2,
+   "panel": null,
+   "who": "Ishu",
+   "vo": "अब मेरा असली सवाल: रंग किस चीज़ के हैं?",
+   "cap": "Ab mera asli sawaal: rang kis cheez ke hain?",
+   "vis": "Ishu 'think' pose beside three blank source cards.",
+   "data": "none",
+   "motion": "Three blank cards slide up.",
+   "nums": [],
+   "tool": "ivai-cast rig + SVG",
+   "hold": 0
+  },
+  {
+   "id": "2.12",
+   "ch": 2,
+   "panel": "p15",
+   "who": "IV-AI",
+   "vo": "तीन पन्ने, तीन जवाब। एफ़एओ, उन्नीस सौ इक्यानवे: एनिलीन रंग, जैसे रोडामीन और ऑरामीन, और लिथोपोन नाम का सफ़ेद पाउडर। जी-आई आवेदन, दो हज़ार पाँच: लिथोपोन का ज़िक्र। भारत सरकार का पर्यटन पन्ना, बिना तारीख़ का: वनस्पति रंग।",
+   "cap": "Teen panne, teen jawab. FAO, 1991: aniline rang, jaise rhodamine aur auramine, aur lithopone naam ka safed powder. GI aavedan, 2005: lithopone ka zikr. Bharat sarkar ka paryatan panna, bina taareekh ka: vanaspati rang.",
+   "vis": "Three source cards in a row with year chips (1991, 2005, undated): quotes shortened to the colour words only. Under them, a hatched stamp: 'आज के रंग: पता नहीं'.",
+   "data": "none",
+   "motion": "Cards flip in left to right; stamp lands at 9 s.",
+   "nums": [
+    [
+     "aniline colours: rhodamine, auramine, diamond green, purple, violet, red; lithopone white (c. 1991)",
+     "S3"
+    ],
+    [
+     "lithopone substituted for sulphur in colour (Gazetteer, quoted 2005)",
+     "S1"
+    ],
+    [
+     "'vegetal dyes' (undated tourism page)",
+     "S4"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0,
+   "beat": "The honest twist: three sources disagree; we stamp pata nahi"
+  },
+  {
+   "id": "2.13",
+   "ch": 2,
+   "panel": null,
+   "who": "IV-AI",
+   "vo": "आज के रंगों की किसी जाँच-रिपोर्ट तक हम नहीं पहुँचे। इसलिए यह वीडियो खिलौने की सुरक्षा का सबूत नहीं है। जानकारी है, सलाह नहीं।",
+   "cap": "Aaj ke rangon ki kisi jaanch-report tak hum nahi pahunche. Isliye yeh video khilone ki suraksha ka saboot nahi hai. Jaankari hai, salah nahi.",
+   "vis": "IV-AI faces camera; card 'जानकारी है, सलाह नहीं'.",
+   "data": "none",
+   "motion": "Card fades in; IV-AI nods.",
+   "nums": [],
+   "tool": "ivai-cast rig + SVG",
+   "hold": 0
+  },
+  {
+   "id": "2.14",
+   "ch": 2,
+   "panel": null,
+   "who": "IV-AI",
+   "vo": "एक और चीज़ मिली: दो हज़ार अट्ठारह के एक शोध-पत्र का सार कहता है कि चन्नपटना के खिलौने चीनी पीवीसी खिलौनों से कम ज़हरीले और कम ऊर्जा वाले थे। पूरा पर्चा हमने नहीं खोला।",
+   "cap": "Ek aur cheez mili: 2018 ke ek shodh-patra ka saar kehta hai ki Channapatna ke khilone Chini PVC khilono se kam zehreele aur kam urja wale the. Poora parcha humne nahi khola.",
+   "vis": "Card: paper title, venue (Procedia CIRP, 2018), one line of the abstract; stamp 'पूरा पर्चा नहीं खुला'.",
+   "data": "none",
+   "motion": "Card drops in; stamp lands.",
+   "nums": [
+    [
+     "2018 LCA abstract: Channapatna toys less toxic, less energy than PVC toys (abstract only)",
+     "S13"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0,
+   "beat": "OPTIONAL: keep only if a person opens the abstract (VERIFY). If not verified, cut this shot; the video loses 17 s."
+  },
+  {
+   "id": "3.1",
+   "ch": 3,
+   "panel": "p16",
+   "who": "Ishu",
+   "vo": "तो ये कला शुरू कहाँ से हुई? मैंने तीन जवाब सुने हैं।",
+   "cap": "To yeh kala shuru kahan se hui? Maine teen jawab sune hain.",
+   "vis": "A timeline axis 1700 to 2026 with three empty callout slots.",
+   "data": "none",
+   "motion": "Axis draws; slots appear.",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "3.2",
+   "ch": 3,
+   "panel": "p17",
+   "who": "IV-AI",
+   "vo": "पहला जवाब: अठारहवीं सदी, टीपू सुल्तान और फ़ारस के कारीगर। भारत सरकार के पर्यटन पन्ने पर यही लिखा है। पर सहापीडिया से बात करने वालों में मतभेद है: कुछ कहते हैं कारीगर आए, कुछ कहते हैं सुल्तान ने फ़ारसी व्यापारियों को खिलौने ख़रीदने के लिए बुलाया।",
+   "cap": "Pehla jawab: atharvi sadi, Tipu Sultan aur Faras ke kaarigar. Bharat sarkar ke paryatan panne par yahi likha hai. Par Sahapedia se baat karne walon mein matbhed hai: kuch kehte hain kaarigar aaye, kuch kehte hain sultan ne Farsi vyapariyon ko khilone khareedne ke liye bulaya.",
+   "vis": "Text-only claim cards on the timeline, dashed border, no portrait or depiction of any historical person: '18वीं सदी (दावा)' with two variant lines. Tourism-page logo-free source tag.",
+   "data": "none",
+   "motion": "Card with dashed edge drops on the 18th-century slot; a second variant line appears below it.",
+   "nums": [
+    [
+     "Tourism page: 18th century, Persian artisans invited",
+     "S4"
+    ],
+    [
+     "Sahapedia: interviewees disagree (artisans vs traders)",
+     "S5"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "3.3",
+   "ch": 3,
+   "panel": "p18",
+   "who": "IV-AI",
+   "vo": "दूसरा जवाब सरकारी गज़ेटियर का है, जिसे जी-आई आवेदन ने उद्धृत किया: लकड़ी के खिलौनों का उद्योग बीसवीं सदी के शुरू में उभरा, और पहले सिर्फ़ घर का काम था। एफ़एओ जोड़ता है कि सन अट्ठारह सौ बानवे में चित्रगार कारीगर लकड़ी की खराद का काम करते थे।",
+   "cap": "Doosra jawab sarkari gazetteer ka hai, jise GI aavedan ne uddhrit kiya: lakdi ke khilono ka udyog beesvi sadi ke shuru mein ubhra, aur pehle sirf ghar ka kaam tha. FAO jodta hai ki 1892 mein Chitragar kaarigar lakdi ki kharaad ka kaam karte the.",
+   "vis": "Solid card on the 1892 slot ('चित्रगार, लकड़ी की खराद': FAO) and on the early-1900s slot ('उभरा: गज़ेटियर, 2005 आवेदन में उद्धृत').",
+   "data": "none",
+   "motion": "Solid-border cards stamp in; the line between them draws solid.",
+   "nums": [
+    [
+     "Gazetteer (quoted in 2005): wooden toy industry emerged in early 20th century, household industry at first",
+     "S1"
+    ],
+    [
+     "as early as 1892 hereditary 'Chitragars' did wood-turnery",
+     "S3"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "3.4",
+   "ch": 3,
+   "panel": "p19",
+   "who": "IV-AI",
+   "vo": "तीसरा जवाब एक आदमी का नाम है: बावस मियाँ। सहापीडिया में उनके वंशज कहते हैं कि वे सन उन्नीस सौ चार और नौ में जापान गए। एफ़एओ लिखता है कि उन्होंने पंजाब में लाख का काम सीखा। जापान या पंजाब? दोनों दावे हैं; कोई दस्तावेज़ हमने नहीं खोला।",
+   "cap": "Teesra jawab ek aadmi ka naam hai: Bavas Miyan. Sahapedia mein unke vanshaj kehte hain ki ve 1904 aur 1909 mein Japan gaye. FAO likhta hai ki unhone Punjab mein laakh ka kaam seekha. Japan ya Punjab? Dono daave hain; koi dastavez humne nahi khola.",
+   "vis": "A fork on the timeline near 1904 to 1914: one dashed arrow 'जापान (वंशज, सहापीडिया)', another dashed arrow 'पंजाब (एफ़एओ)'. A name card with dates 'मृत्यु 1914 (सहापीडिया)'.",
+   "data": "none",
+   "motion": "Fork draws as two dashed lines; hatched 'दस्तावेज़ नहीं खुला' stamp.",
+   "nums": [
+    [
+     "trips to Japan 1904 and 1909; died 1914 (descendant's account)",
+     "S5"
+    ],
+    [
+     "'went to study lacquerware in Punjab' (Bavasmia)",
+     "S3"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "3.5",
+   "ch": 3,
+   "panel": "p20",
+   "who": "IV-AI",
+   "vo": "इतना पक्का है: उन्नीस सौ दो में चन्नपटना में कलाकार प्रशिक्षण केंद्र बना। उन्नीस सौ चौंसठ में राज्य हस्तशिल्प विकास निगम। उन्नीस सौ सतहत्तर से अखिल भारतीय हस्तशिल्प बोर्ड का प्रशिक्षण। इन तारीख़ों के लिए पन्ने खुले हैं; बाक़ी कहानियाँ हैं।",
+   "cap": "Itna pakka hai: 1902 mein Channapatna mein kalakaar prashikshan kendra bana. 1964 mein rajya hastshilp vikas nigam. 1977 se Akhil Bharatiya Hastshilp Board ka prashikshan. In taareekhon ke liye panne khule hain; baaki kahaniyaan hain.",
+   "vis": "Timeline with only solid markers: 1902 (Artisan Training Centre), 1964 (KSHDC formed), 1977 (All India Handicrafts Board), 2005 (GI application), 2006 (GI recognition), 2021 (SFURTI sanctioned). Dashed markers (Tipu, Japan trip) greyed behind.",
+   "data": "none",
+   "motion": "Solid markers pop in with ticks; dashed ones fade to 40%.",
+   "nums": [
+    [
+     "Artisan Training Centre, Channapatna, est. 1902",
+     "S3"
+    ],
+    [
+     "KSHDC formed 1964",
+     "S1"
+    ],
+    [
+     "AIHB role since 1977",
+     "S3"
+    ],
+    [
+     "SFURTI cluster sanctioned 9 Feb 2021",
+     "S7"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0,
+   "beat": "Dashed vs solid timeline: the episode's one-chart-one-story"
+  },
+  {
+   "id": "4.1",
+   "ch": 4,
+   "panel": null,
+   "who": "Ishu",
+   "vo": "अच्छा, ये सब करते कितने लोग हैं? मुझे पाँच अलग संख्याएँ मिलीं।",
+   "cap": "Achha, yeh sab karte kitne log hain? Mujhe paanch alag sankhyaayein milin.",
+   "vis": "Ishu holds up five fingers; five blank dots appear on a number line.",
+   "data": "none",
+   "motion": "Dots pop in one by one.",
+   "nums": [],
+   "tool": "ivai-cast rig + SVG",
+   "hold": 0
+  },
+  {
+   "id": "4.2",
+   "ch": 4,
+   "panel": "p21",
+   "who": "IV-AI",
+   "vo": "सन उन्नीस सौ चौरासी का सर्वे: नौ सौ बाईस इकाइयाँ, एक हज़ार पाँच सौ सत्तानवे कारीगर। दो हज़ार पाँच: निगम में पंजीकृत आठ सौ अड़सठ। दो हज़ार बाईस: एक सरकारी योजना के क्लस्टर में दो सौ बावन।",
+   "cap": "1984 ka survey: nau sau baais ikaaiyaan, ek hazaar paanch sau sattanve kaarigar. 2005: nigam mein panjikrit aath sau adsath. 2022: ek sarkari yojana ke cluster mein do sau baavan.",
+   "vis": "Number line / dot chart, one dot per source with a label saying what it counts: 1984 survey (1,597 = 1,247 + 350, our sum), 2005 KSHDC-registered (868), 2022 SFURTI cluster (252).",
+   "data": "none",
+   "motion": "Dots drop in left to right; each carries its 'what it counts' label.",
+   "nums": [
+    [
+     "1984: 922 units, 1,247 male + 350 female artisans (Gazetteer, quoted 2005); sum 1,597 is our arithmetic",
+     "S1"
+    ],
+    [
+     "2005: 868 artisans registered with KSHDC, turnover Rs 30 lakh a year",
+     "S1"
+    ],
+    [
+     "2022: SFURTI cluster has 252 artisans, 42 women",
+     "S7"
+    ]
+   ],
+   "tool": "SVG chart + GSAP",
+   "hold": 3
+  },
+  {
+   "id": "4.3",
+   "ch": 4,
+   "panel": null,
+   "who": "IV-AI",
+   "vo": "पर्यटन पन्ना, बिना तारीख़ का: रामनगर ज़िले में पंद्रह सौ से ज़्यादा। एक दो हज़ार इक्कीस का अध्ययन, मोंगाबे के हवाले से: चार हज़ार।",
+   "cap": "Paryatan panna, bina taareekh ka: Ramanagara zile mein pandrah sau se zyaada. Ek 2021 ka adhyayan, Mongabay ke hawale se: chaar hazaar.",
+   "vis": "Two more dots join the same chart: '1,500+ (ज़िला, बिना तारीख़)' and '4,000 (अध्ययन 2021)'.",
+   "data": "none",
+   "motion": "Dots drop in; the chart's right edge extends.",
+   "nums": [
+    [
+     "over 1,500 artisans of Ramanagara district (undated)",
+     "S4"
+    ],
+    [
+     "4,000 artisans per a 2021 study cited by Mongabay",
+     "S6"
+    ]
+   ],
+   "tool": "SVG chart + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "4.4",
+   "ch": 4,
+   "panel": "p22",
+   "who": "IV-AI",
+   "vo": "ये संख्याएँ एक ही चीज़ नहीं गिन रहीं: कहीं पंजीकृत कारीगर, कहीं एक योजना का क्लस्टर, कहीं पूरा ज़िला। इन्हें जोड़कर 'घट रहे हैं' या 'बढ़ रहे हैं' की रेखा खींचना ग़लत होगा। इसलिए हम रेखा नहीं खींचते, बिंदु रखते हैं।",
+   "cap": "Ye sankhyaayein ek hi cheez nahi gin rahin: kahin panjikrit kaarigar, kahin ek yojana ka cluster, kahin poora zila. Inhein jodkar 'ghat rahe hain' ya 'badh rahe hain' ki rekha kheenchna galat hoga. Isliye hum rekha nahi kheenchte, bindu rakhte hain.",
+   "vis": "A trend line is drawn across the five dots, then crossed out with a big X; caption 'रेखा नहीं, बिंदु'.",
+   "data": "none",
+   "motion": "Line draws, X stamps over it, line fades.",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 0,
+   "beat": "Pattern interrupt: the line we refuse to draw"
+  },
+  {
+   "id": "4.5",
+   "ch": 4,
+   "panel": null,
+   "who": "IV-AI",
+   "vo": "कमाई? मोंगाबे में एक कारीगर ने बताया एक सौ पचास रुपये रोज़, और निर्यात-स्तर के सौ मनकों पर तीन सौ रुपये। ये एक-दो लोगों की बातें हैं, औसत नहीं। एफ़एओ के मुताबिक़ बिजली के खराद आने पर महिलाओं का हिस्सा घटा; आज क्लस्टर में दो सौ बावन में से बयालीस महिलाएँ हैं, यानी करीब सत्रह प्रतिशत।",
+   "cap": "Kamaai? Mongabay mein ek kaarigar ne bataya ek sau pachaas rupaye roz, aur niryaat-star ke sau manko par teen sau rupaye. Ye ek-do logon ki baatein hain, ausat nahi. FAO ke mutabik bijli ke kharaad aane par mahilaon ka hissa ghata; aaj cluster mein do sau baavan mein se bayalis mahilayein hain, yaani kareeb satrah pratishat.",
+   "vis": "Two small cards: 'दावा: ₹150 रोज़; ₹300 प्रति 100 मनके (2024, दो लोग)' and a 42-of-252 pictogram bar (16.7%, our arithmetic).",
+   "data": "none",
+   "motion": "Pictogram fills 42 of 252 dots (grouped in tens).",
+   "nums": [
+    [
+     "one artisan Rs 150 a day; Rs 300 for 100 flawless pieces a day (Jan 2024, two people)",
+     "S6"
+    ],
+    [
+     "42 of 252 = 16.7% (our arithmetic)",
+     "S7"
+    ],
+    [
+     "electric lathes dominated by men, women displaced (1991)",
+     "S3"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "5.1",
+   "ch": 5,
+   "panel": "p23",
+   "who": "IV-AI",
+   "vo": "जी-आई यानी भौगोलिक संकेतक। आवेदन पर चौदह मार्च दो हज़ार पाँच की मुहर है; पीआईबी के मुताबिक़ मान्यता दो हज़ार छह में मिली। पीआईबी यह भी लिखता है: यह सिर्फ़ चन्नपटना क्षेत्र के लकड़ी के खिलौनों पर लागू है, जो वहाँ की लाख-कला से बने हों।",
+   "cap": "GI yaani bhaugolik sanketak. Aavedan par 14 March 2005 ki muhar hai; PIB ke mutabik manyata 2006 mein mili. PIB yeh bhi likhta hai: yeh sirf Channapatna kshetra ke lakdi ke khilono par laagu hai, jo wahan ki laakh-kala se bane hon.",
+   "vis": "Application cover with the registry diary-stamp area highlighted (we redraw it as a plain card, no registry logo copied), arrow to a '2006 मान्यता (PIB)' chip. A quote card from PIB.",
+   "data": "none",
+   "motion": "Stamp drops; arrow draws to the 2006 chip.",
+   "nums": [
+    [
+     "application stamped 14 Mar 2005, GI Registry (Chennai)",
+     "S1"
+    ],
+    [
+     "GI recognition in 2006",
+     "S2, S4"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "5.2",
+   "ch": 5,
+   "panel": "p24",
+   "who": "IV-AI",
+   "vo": "तो इलाक़ा कौन सा? आवेदन में माँगा गया था: चन्नपटना शहर, नगरपालिका की सीमा के भीतर। पर सहापीडिया के मुताबिक़ नीलासंद्रा गाँव शहर से करीब छह किलोमीटर दूर है। रजिस्ट्री की असली प्रविष्टि हमने नहीं खोली, इसलिए मंज़ूर इलाक़ा: पता नहीं।",
+   "cap": "To ilaaka kaun sa? Aavedan mein manga gaya tha: Channapatna shehar, nagarpalika ki seema ke bheetar. Par Sahapedia ke mutabik Neelasandra gaon shehar se kareeb chhah kilometre door hai. Registry ki asli pravishti humne nahi kholi, isliye manzoor ilaaka: pata nahi.",
+   "vis": "Karnataka-corridor map: a dashed circle 'आवेदन में माँगा: नगरपालिका सीमा' and a second dot 'नीलासंद्रा (~6 km)' with a dashed link; hatched stamp 'मंज़ूर इलाक़ा: पता नहीं'.",
+   "data": "pin and offset dot are schematic (positions not surveyed); not a boundary",
+   "motion": "Circle draws, dot pulses, stamp lands.",
+   "nums": [
+    [
+     "geographical area asked for: Channapatna town within municipal limits",
+     "S1"
+    ],
+    [
+     "Neelasandra about 6 km from the main township",
+     "S5"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 2
+  },
+  {
+   "id": "5.3",
+   "ch": 5,
+   "panel": null,
+   "who": "IV-AI",
+   "vo": "मुहर का फ़ायदा कितना? कपड़ा मंत्रालय का सामान्य दावा है कि जी-आई से कारीगरों की आमदनी बीस से तीस प्रतिशत बढ़ सकती है; चन्नपटना पर यह नापा नहीं गया। और क्राफ़्ट्स काउंसिल की निदेशक के मुताबिक़ नक़ल रोकने में अमल की कमी है।",
+   "cap": "Muhar ka faayda kitna? Kapda mantralaya ka saamaanya daava hai ki GI se kaarigaron ki aamdani bees se tees pratishat badh sakti hai; Channapatna par yeh naapa nahi gaya. Aur Crafts Council ki nirdeshak ke mutabik nakal rokne mein amal ki kami hai.",
+   "vis": "Two cards: '20 से 30% (मंत्रालय का सामान्य दावा, PIB 2026)' with a grey 'चन्नपटना पर नापा नहीं' tag; and a quote card from the Crafts Council director (Mongabay).",
+   "data": "none",
+   "motion": "Cards slide in side by side.",
+   "nums": [
+    [
+     "Ministry of Textiles: GI can raise artisan incomes 20 to 30% (general claim)",
+     "S2"
+    ],
+    [
+     "Crafts Council of India director: GI enforcement is lacking",
+     "S6"
+    ]
+   ],
+   "tool": "SVG + GSAP",
+   "hold": 0
+  },
+  {
+   "id": "6.1",
+   "ch": 6,
+   "panel": "p25",
+   "who": "IV-AI",
+   "vo": "तो आज के नक्शे पर तीन तरह की लकीरें हैं। पक्की: तारीख़ें, प्रक्रिया, जी-आई की मुहर। बिंदीदार: टीपू, जापान और पंजाब की कहानियाँ। और पता नहीं: आज के रंग, लाख कहाँ से आती है, मंज़ूर इलाक़ा।",
+   "cap": "To aaj ke naksha par teen tarah ki lakeerein hain. Pakki: taareekhein, prakriya, GI ki muhar. Bindeedar: Tipu, Japan aur Punjab ki kahaniyaan. Aur pata nahi: aaj ke rang, laakh kahan se aati hai, manzoor ilaaka.",
+   "vis": "Recap map: the Karnataka corridor with all marks: solid lines (confirmed), dashed (claims), hatched stamps (pata nahi). Source tags at the corner.",
+   "data": "same as 0.2",
+   "motion": "Each group of marks lights up as it is named.",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 2
+  },
+  {
+   "id": "6.2",
+   "ch": 6,
+   "panel": "p26",
+   "who": "Ishu",
+   "vo": "अगला नक्शा किसका? कमेंट में अपना ज़िला या कोई जी-आई चीज़ लिखिए: मेरा ज़िला। अगली बार के तीन उम्मीदवार अभी ये हैं।",
+   "cap": "Agla naksha kiska? Comment mein apna zila ya koi GI cheez likhiye: Mera zila. Agli baar ke teen ummeedvaar abhi ye hain.",
+   "vis": "Three request cards (candidates from the plan, not committed): कोल्हापुरी चप्पल, मिथिला मखाना, मैसूर सिल्क; a 'मेरा ज़िला' comment bubble. Sign-off card 'नक्शा खोलो, सच देखो।'",
+   "data": "none",
+   "motion": "Cards fan out; bubble pops.",
+   "nums": [],
+   "tool": "SVG + GSAP",
+   "hold": 1.0
+  }
+ ],
+ "shorts": [
+  {
+   "n": 1,
+   "name": "रंग पिघलता है",
+   "shots": [
+    "0.1",
+    "0.2",
+    "2.8",
+    "2.9"
+   ],
+   "hook": "रंग लगाया नहीं जाता, पिघलाया जाता है।",
+   "note": "Pure process loop; lathe sound hold. Feeds 'Aaj ka khilona'."
+  },
+  {
+   "n": 2,
+   "name": "तीन पन्ने, तीन जवाब: रंग किस चीज़ के?",
+   "shots": [
+    "2.11",
+    "2.12",
+    "2.13"
+   ],
+   "hook": "तीन पन्ने, रंगों पर तीन अलग बात।",
+   "note": "Most comment-bait; ends on the pata-nahi stamp and 'jaankari hai, salah nahi'."
+  },
+  {
+   "n": 3,
+   "name": "शुरुआत किसने की? तीन दावे",
+   "shots": [
+    "3.2",
+    "3.4",
+    "3.5"
+   ],
+   "hook": "टीपू सुल्तान, जापान या पंजाब? तीन जवाब, एक भी पक्का नहीं।",
+   "note": "Tipu mention is text-only and neutral; keep the 'sources disagree' wording and the dashed-border cards. Skips 3.1 and 3.3 (the 1892 and Gazetteer lines stay in the long video)."
+  },
+  {
+   "n": 4,
+   "name": "कितने कारीगर? पाँच संख्याएँ",
+   "shots": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4"
+   ],
+   "hook": "252 या 4,000? चन्नपटना में कारीगर कितने हैं?",
+   "note": "One chart, one story; the crossed-out trend line is the payoff."
+  },
+  {
+   "n": 5,
+   "name": "नक्शे को तारीख़ चाहिए: रामनगर से बेंगलुरु साउथ",
+   "shots": [
+    "1.1",
+    "1.3",
+    "1.4"
+   ],
+   "hook": "इसी नक्शे पर चन्नपटना तीन ज़िलों के नाम में रहा।",
+   "note": "Hook says three names because the 2005 application, 2007 and May 2025 labels differ; keep the dates on screen. Politics line stays (no side taken)."
+  }
+ ]
+}

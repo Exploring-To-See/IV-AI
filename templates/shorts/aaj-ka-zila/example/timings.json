@@ -1,0 +1,26 @@
+{
+  "machine": "4-CPU cloud container, software GL, HyperFrames 0.8.150, 27 Oct 2026",
+  "video_seconds": 39.74,
+  "frames": 1192,
+  "characters_of_speech": 413,
+  "stages_s": {
+    "kokoro_load_warm": 5.44,
+    "kokoro_speak_7_lines": 8.6,
+    "voice_stage_total_incl_python_start": 20.54,
+    "mouth_and_caption_timing": 0.14,
+    "audio_mix_and_two_pass_loudnorm": 3.37,
+    "hyperframes_check": 13.53,
+    "render_preview_540x960": 52.71,
+    "render_final_1080x1920": 155.09,
+    "mux_preview": 1.61,
+    "mux_final": 1.83
+  },
+  "loudness_of_mix": {
+    "integrated_lufs": -14.2,
+    "true_peak_dbtp": -1.5,
+    "lra": 4.4
+  },
+  "final_file_bytes": 39450746,
+  "preview_file_bytes": 5617573,
+  "final_reencoded_crf20_bytes": 12892262
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>IV-AI Brahmand kit stage</title>
+<script type="importmap">
+{ "imports": { "three": "/productions/brahmand/style-frame/assets/vendor/three/build/three.module.js", "three/addons/": "/productions/brahmand/style-frame/assets/vendor/three/examples/jsm/" } }
+</script>
+<style>
+@font-face { font-family: "Anek"; src: url("/productions/brahmand/brand/fonts/AnekDevanagari-VF.ttf"); font-weight: 100 800; font-stretch: 75% 125%; }
+@font-face { font-family: "Mukta"; src: url("/productions/brahmand/brand/fonts/Mukta-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Mukta"; src: url("/productions/brahmand/brand/fonts/Mukta-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Mukta"; src: url("/productions/brahmand/brand/fonts/Mukta-ExtraBold.ttf"); font-weight: 800; }
+html, body { margin: 0; background: #000; }
+</style></head><body>
+<script type="module">
+// One page per part: ?part=<module url>&work=<dir url>&w=&h=. Node calls window.render(t) per frame.
+import { createKit } from "/templates/brahmand-kit/kit/core.js";
+const q = new URLSearchParams(location.search);
+await Promise.all(['800 40px "Anek"', '800 40px "Mukta"', '600 40px "Mukta"', '500 40px "Mukta"'].map((f) => document.fonts.load(f, "IV-AI Brahmand")));
+const w = +q.get("w"), h = +q.get("h");
+const [voices, mouth, part] = await Promise.all([fetch(q.get("work") + "/voices.json").then((r) => r.json()), fetch(q.get("work") + "/mouth.json").then((r) => r.json()), import(q.get("part"))]);
+const kit = await createKit({ w, h, plate: { url: "/templates/brahmand-kit/assets/plates/roof-tall-1920x2160.png", frame: [0, 0.5] } });
+const S = await part.setup(kit, { voices, mouth });
+window.total = voices.total;
+window.render = (t) => part.frame(kit, S, t);
+window.ready = true;
+</script></body></html>

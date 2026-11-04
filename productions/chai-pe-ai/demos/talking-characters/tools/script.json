@@ -1,0 +1,68 @@
+{
+  "title": "Chand pe din kitna lamba?",
+  "gap_seconds": 0.25,
+  "lead_in_seconds": 0.5,
+  "tail_seconds": 1.2,
+  "characters": {
+    "dadi": {
+      "voice": "hf_alpha",
+      "speed": 0.9,
+      "gain_db": 0
+    },
+    "botu": {
+      "voice": "hm_omega",
+      "speed": 1.0,
+      "gain_db": 0
+    }
+  },
+  "lines": [
+    {
+      "who": "dadi",
+      "tts": [
+        "बोटू, चाँद पे एक दिन",
+        "कितना लंबा होता है?"
+      ],
+      "caption": [
+        "Botu, *chand* pe ek din",
+        "kitna lamba hota hai?"
+      ]
+    },
+    {
+      "who": "botu",
+      "tts": [
+        "दादी, लगभग साढ़े उनतीस दिन!",
+        "पंद्रह दिन धूप,",
+        "फिर पंद्रह दिन रात।"
+      ],
+      "caption": [
+        "Dadi, lagbhag *29.5* din!",
+        "15 din dhoop,",
+        "phir 15 din *raat*."
+      ]
+    },
+    {
+      "who": "dadi",
+      "tts": [
+        "अरे बाप रे!",
+        "इतने में तो पूरा महीना",
+        "निकल जाता है।"
+      ],
+      "caption": [
+        "Arre baap re!",
+        "Itne mein toh poora *mahina*",
+        "nikal jaata hai."
+      ]
+    },
+    {
+      "who": "botu",
+      "tts": [
+        "बिल्कुल! चाँद का एक दिन,",
+        "हमारा एक महीना।"
+      ],
+      "caption": [
+        "Bilkul! Chand ka *ek din*,",
+        "hamara *ek mahina*."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,527 @@
+# Brahmand Ep 01 in 7 daily parts ("Bhaag"). Source for gen_parts.py. Week-1 storyboard.
+# Cast (Ishan, 27 Oct): ISHU = the curious one, an adult man (was "A", then Tara);
+#   IVAI = IV-AI, the battered gold-foil space probe from the style frame, the one who knows (was "B", then Pathik).
+# Line flags in brackets: S = Short only, L = long cut only, N = new line (not in the Gate A script),
+#   E = edited from the Gate A script (trimmed, merged, a name or catchphrase added). No flag = word for word from Gate A (ep01.src).
+# Shot header: ## id | label | hold=s | kit=a,b | only=S|L | from=Gate A beat | key=1 (storyboard-sheet panel) | draw=scene | chars=ishu,ivai | label=on-screen text in the panel
+# V = visual (16:9 master), R = 9:16 reframe (what moves to the centre column), ~ = on-screen caption (Roman script; Devanagari is only the TTS line).
+# All on-screen text is English/Roman (Ishan, 27 Oct): labels, chips, hook text, pills, chapter titles, captions.
+
+# COLD | Cold open (long video only) | Cold open: one party, one big question
+## C.01 | Flash-forward montage | hold=0.3 | kit=globe-flight,cosmic-sky,phone-map | from=new
+V [MG] Three 3 to 4 s flash-forwards cut on IV-AI's three clauses, each a shot from later in the week: the two airliners looping the lit globe with clock icons (Part 3), cosmic-ray tracks raining over the town (Part 3), the phone map pin sliding off the road with "+10 km / day" (Part 5). No text on the flashes except the burned-in captions.
+R Long video only, no 9:16 version.
+IVAI[L,N]: घड़ियाँ, जो हवाई जहाज़ में दुनिया घूमकर लौटीं, और उनका टाइम बदल चुका था। कण, जिन्हें ज़मीन तक पहुँचना ही नहीं चाहिए था। और तुम्हारा फ़ोन, जो आइंस्टीन के बिना रोज़ भटक जाता।
+~ Ghadiyan jo *hawai jahaz* mein duniya ghoomkar lautin, aur unka time badal chuka tha. Kan jinhe zameen tak *pahunchna hi nahi* chahiye tha. Aur tumhara *phone*, jo Einstein ke bina roz bhatak jaata.
+## C.02 | The big question | hold=0.3 | kit=ticket,time-door,ishu | from=1.2
+V [MG] The "→ FUTURE" ticket flips to "← PAST" with a "?" stamp; the PAST door opens a crack (Part 6 and 7 assets). [CHAR] Ishu leans in, serious.
+R Long video only.
+ISHU[L,N]: और सबसे बड़ा सवाल? क्या कोई पीछे जा सकता है?
+~ Aur sabse bada sawaal? Kya koi *peeche* ja sakta hai?
+## C.03 | Into the party, title card | hold=2.5 | kit=rooftop,ivai,party-room,title-card | from=1.2
+V [CHAR] IV-AI on the rooftop, talk pose; on "पार्टी" the frame dissolves into the empty party room. On the 2.5 s hold the title card "TIME TRAVEL: IS IT REAL?" builds with the BRAHMAND wordmark small (Roman lockup), ambient swell.
+R Long video only.
+IVAI[L,N]: चलो इशू, शुरू करते हैं एक पार्टी से, जिसमें कोई नहीं आया।
+~ Chalo Ishu, shuru karte hain ek *party* se, jismein *koi nahi aaya*.
+
+# PART 1 | Hawking's party that nobody came to
+title: Hawking Threw a Party for Time Travellers. Nobody Came. | Time Travel, Part 1 | Hindi
+alt: Hawking Ne Party Di, Aur Koi Nahi Aaya | Time Travel, Bhaag 1 | Hindi
+hook: Nobody came to the party
+cover: The party nobody came to
+payoff: The party was an experiment, and one kind of time travel is already proven; the rule behind it: light's speed is the same for everyone.
+tease: Kal, Part 2: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.
+## 1.01 | Grab: the empty room | hold=0.4 | kit=party-room,photo-frame,info-card | from=1.1 | key=1 | draw=party | label=28 June 2009 · Cambridge
+V [AI-plate] Frame 0 is already inside the empty party room in the lit style (labelled "illustration"): pastel balloons, untouched champagne flutes and small plates on a white tablecloth, a hand-lettered banner WELCOME TIME TRAVELLERS, one warm practical lamp, deep navy shadows; slow push-in toward the banner. Very soft clock tick. On "स्टीफ़न हॉकिंग" a real photo card (a NASA photo from images.nasa.gov first, else a Wikimedia Commons file whose page shows a free licence; never an AI likeness). Date chip "28 June 2009 · Cambridge" on line 2.
+R Banner and table move to the centre column, the camera pushes on the banner; hook text and the HINDI tag in the top third; the photo card drops in under the hook text, the date chip under the photo.
+IVAI[S,N]: स्टीफ़न हॉकिंग ने एक पार्टी रखी। और एक भी मेहमान नहीं आया।
+~ *Stephen Hawking* ne ek party rakhi. Aur *ek bhi mehmaan nahi* aaya.
+IVAI[S,E]: अट्ठाईस जून, दो हज़ार नौ, कैम्ब्रिज। गुब्बारे, शैम्पेन, खाना, सब तैयार था।
+~ *28 June 2009*, Cambridge. Gubbare, champagne, khaana, sab taiyaar tha.
+IVAI[L]: अट्ठाईस जून, दो हज़ार नौ, कैम्ब्रिज। स्टीफ़न हॉकिंग एक पार्टी रखते हैं। गुब्बारे, शैम्पेन, खाना। और एक भी मेहमान नहीं आता।
+~ *28 June 2009*, Cambridge. *Stephen Hawking* ek party rakhte hain: gubbare, champagne, khaana. Aur *ek bhi mehmaan nahi* aata.
+## 1.02 | Ishu: why? | hold=0 | kit=rooftop,ishu,ivai | from=1.1
+V [CHAR] Rooftop two-shot at night (the style-frame set): Ishu on the ledge turns from the sky, surprised; IV-AI hovers right, half-lit by the string lights.
+R Stack: IV-AI in the upper third over the sky, the caption band, Ishu head-and-shoulders below it; the water tank and string lights frame the top edge.
+ISHU: क्यों? इतने बड़े वैज्ञानिक की पार्टी में, कोई नहीं?
+~ *Kyun?* Itne bade vaigyanik ki party mein koi nahi?
+## 1.03 | The invitation went out after | hold=0.3 | kit=envelope,party-room | from=1.2 | key=1 | draw=envelope | label=SENT AFTER THE PARTY
+V [MG] On the party table an envelope stamped "SENT AFTER THE PARTY" flips over; a dotted arrow loops from a future calendar page back to "28 June 2009". No exact sending date on screen (sources differ).
+R Envelope centred; the dotted loop runs vertically: the future page at the top, the party date at the bottom.
+IVAI: क्योंकि इनविटेशन, पार्टी ख़त्म होने के बाद भेजा गया। आ सकता था सिर्फ़ वो, जो भविष्य से टाइम ट्रैवल करके आए।
+~ Kyunki invitation *party ke baad* bheja gaya. Aa sakta tha sirf woh jo *future se* time travel karke aaye.
+## 1.04 | It was an experiment | hold=0.5 | kit=rooftop,ishu | from=1.1, 1.2
+V [CHAR] Ishu single: surprised on "ओह!", then think pose, a little deflated on "नामुमकिन".
+R Ishu medium close in the centre column; IV-AI off screen (his warm foil light falls on Ishu's right side).
+ISHU: ओह! तो ये पार्टी असल में एक एक्सपेरिमेंट था!
+~ Oh! Toh ye party asal mein ek *experiment* tha!
+ISHU: तो बात ख़त्म? टाइम ट्रैवल नामुमकिन है?
+~ Toh baat khatam? Time travel *naamumkin* hai?
+## 1.05 | The promise: planes, labs, your phone | hold=0.4 | kit=rooftop,ishu,ivai,icon-set | from=1.2 | key=1 | draw=icons | chars=ishu,ivai | label=PLANES · LABS · YOUR PHONE
+V [MG] Over the sky above the rooftop three lit icons switch on, one per word: plane, lab clock, phone with a map pin. [CHAR] IV-AI points with his boom arm; Ishu holds up his own phone on "मेरे फ़ोन में?".
+R Icons stack in a vertical column above IV-AI (plane, clock, phone from top to bottom); Ishu's phone hand comes up into the lower centre.
+IVAI[E]: इतनी जल्दी नहीं, इशू। एक तरह का टाइम ट्रैवल, साबित हो चुका है। हवाई जहाज़ में, लैब में, और तुम्हारी जेब के फ़ोन में भी।
+~ Itni jaldi nahi, *Ishu*. Ek tarah ka time travel *saabit* ho chuka hai: hawai jahaz mein, lab mein, aur tumhari jeb ke *phone* mein bhi.
+ISHU: मेरे फ़ोन में?
+~ Mere *phone* mein?
+## 1.06 | Ishu's watch | hold=0 | kit=ishu,ivai,clock-prop | from=2.1
+V [CHAR] Ishu close, holding up his wristwatch next to IV-AI's screen face (the screen shows a clock face for a beat).
+R Watch and IV-AI's screen side by side in the centre column, Ishu's face above them.
+ISHU[E]: पर पहले ये बताओ, टाइम तो टाइम है ना? मेरी घड़ी और तुम्हारी घड़ी, एक ही रफ़्तार से चलती हैं।
+~ Par pehle ye batao: *time toh time hai* na? Meri ghadi aur tumhari ghadi ek hi raftaar se chalti hain.
+## 1.07 | Newton's one big clock | hold=0.3 | kit=clock-prop,starfield | from=2.1
+V [MG] One giant brass clock (lit 3D prop) hangs over the Milky Way, ticking in sync with many small clocks below it. On "ग़लत" the small clocks drift out of sync. Chip "NEWTON".
+R The big clock sits in the top half of the centre column, the small clocks in rows under it.
+IVAI: न्यूटन भी यही मानते थे। जैसे पूरे ब्रह्मांड में एक ही बड़ी घड़ी है, जो हर जगह एक साथ टिक-टिक करती है।
+~ *Newton* bhi yahi maante the: poore brahmand mein jaise ek hi badi ghadi hai, jo har jagah ek saath tik-tik karti hai.
+ISHU: और ये ग़लत है?
+~ Aur ye *galat* hai?
+## 1.08 | 1905: Einstein's paper | hold=0.3 | kit=photo-frame,info-card | from=2.1
+V [IMG] Einstein portrait from Wikimedia Commons, a file whose page says public domain (the 1921 Ferdinand Schmutzer portrait is a candidate; page not opened). Chip "On the Electrodynamics of Moving Bodies, 1905".
+R Portrait in the top half of the centre column, the paper chip under it.
+IVAI[E]: उन्नीस सौ पाँच में अल्बर्ट आइंस्टीन ने एक पेपर छापा। उसमें एक सीधा सा नियम था, जिसने ये पूरी तस्वीर उलट दी।
+~ *1905* mein Albert Einstein ne ek paper chhapa. Usmein ek seedha sa niyam tha jisne poori tasveer ulat di.
+## 1.09 | The rule | hold=0.3 | kit=rooftop,ishu,ivai,light-ray,info-card | from=2.2
+V [MG] IV-AI points: a light ray streaks across the sky; two observer tags ("STANDING", "IN A ROCKET") both read the same "c". Counter "c = 299,792,458 m/s (exact)".
+R The ray crosses diagonally top-left to bottom-right; both observer tags and the counter stack in the centre column; IV-AI upper right.
+ISHU: कौन सा नियम?
+~ Kaun sa *niyam*?
+IVAI: लाइट की स्पीड हर देखने वाले के लिए एक जैसी है। तुम खड़े हो, या रॉकेट में भाग रहे हो, लाइट तुम्हें हमेशा लगभग तीन लाख किलोमीटर प्रति सेकंड से ही चलती दिखेगी।
+~ *Light ki speed* har dekhne waale ke liye ek jaisi hai. Khade ho ya rocket mein bhaag rahe ho, light hamesha lagbhag *3 lakh km/s* se chalti dikhegi.
+## 1.10 | 7.5 laps of the Earth in a second | hold=1.2 | kit=earth,light-ray,info-card | from=2.2 | key=1 | draw=earth-ray | label=7.5 laps in 1 second
+V [MG] The lit Earth module, a light ray lapping it; counter 1 → 7.5 in exactly one second of screen time, then a slowed replay.
+R Earth in the upper half of the centre column, the counter under it; the ray's loop is a tilted ellipse so it reads in the narrow frame.
+ISHU[E]: रुको, रुको। तीन लाख किलोमीटर, एक सेकंड में?
+~ Ruko, ruko. 3 lakh km, *ek second* mein?
+IVAI: हाँ। एक सेकंड में, धरती के लगभग साढ़े सात चक्कर।
+~ Haan. Ek second mein dharti ke lagbhag *7.5 chakkar*.
+## 1.11 | Tomorrow: Part 2 | hold=1.0 | kit=rooftop,ishu,ivai,train,part-pill | only=S | from=new | key=1 | draw=rooftop | chars=ishu,ivai | label=PART 2 · TOMORROW
+V [CHAR] Two-shot; behind the parapet a ghost of tomorrow's train passes with the light clock on board. End pill "Part 2 · tomorrow".
+R Stack as 1.02; the ghost train crosses behind Ishu; the pill sits above the bottom UI zone.
+IVAI[S,N]: और यहीं से टाइम खिंचने लगता है। कल, भाग दो में: एक ट्रेन, एक टॉर्च, और एक घड़ी जो धीमी हो जाती है।
+~ Aur yahin se *time khinchne* lagta hai. *Kal, Part 2*: ek train, ek torch, aur ek ghadi jo *dheemi* ho jaati hai.
+## 1.11L | Bridge (long cut) | hold=0.5 | kit=rooftop,ishu,ivai | only=L | from=new
+V [CHAR] Two-shot, IV-AI leans in.
+R Long cut only.
+IVAI[L,N]: और यहीं से, टाइम खिंचने लगता है।
+~ Aur yahin se *time khinchne* lagta hai.
+
+# PART 2 | A moving clock runs slow
+title: A Moving Clock Runs Slow: Einstein's Torch on a Train | Time Travel, Part 2 | Hindi
+alt: Chalti Hui Ghadi Dheemi Chalti Hai | Time Travel, Bhaag 2 | Hindi
+hook: A moving clock runs slow
+cover: Why moving clocks run slow
+payoff: Light's speed cannot add up, so time does: a moving clock ticks slower for an outside observer (time dilation), and that includes heartbeats and ageing.
+tease: Kal, Part 3: woh ghadiyan jo hawai jahaz mein duniya ghoomkar lautin.
+## 2.01 | Hook: the clock on the train | hold=0.3 | kit=train,light-clock | only=S | from=new | key=1 | draw=train-clock
+V [MG] Frame 0 already moving: a light clock (two mirrors, one photon) rides on a passing train; inside it the photon goes straight up and down. Hook text over it.
+R The train crosses horizontally in the lower middle; the light clock is scaled up into the centre column above it.
+IVAI[S,N]: चलती हुई घड़ी, धीमी चलती है। समझने के लिए, बस एक ट्रेन चाहिए।
+~ *Chalti hui ghadi dheemi* chalti hai. Samajhne ke liye bas ek *train* chahiye.
+## 2.02 | Rajdhani and the ball | hold=0.2 | kit=train,ishu,info-card | from=2.3
+V [MG] Lit side view of a generic Indian express train (no railway logos) at "100 km/h"; Ishu inside throws a ball forward "20 km/h"; a platform figure's readout says "120". [CHAR] Ishu smug on "आसान है".
+R Train runs left to right across the middle third; the three readouts stack in the centre column (100, +20, = 120); Ishu's window is framed in the centre.
+IVAI[E]: सोचो, तुम राजधानी एक्सप्रेस में हो। ट्रेन सौ की स्पीड पर है, तुम आगे एक गेंद फेंकते हो, बीस की स्पीड से। प्लेटफ़ॉर्म वाले को गेंद कितनी तेज़ दिखेगी?
+~ Socho, tum *Rajdhani Express* mein ho. Train 100 ki speed pe, tum aage gend phenkte ho 20 ki speed se. Platform waale ko gend kitni tez dikhegi?
+ISHU: एक सौ बीस। आसान है।
+~ *120.* Aasaan hai.
+## 2.03 | The torch breaks the plus sign | hold=0.3 | kit=train,light-ray,info-card,ishu | from=2.3 | key=1 | draw=train-torch | label=c + 100 = c
+V [MG] The ball becomes a torch beam; both readouts (train and platform) lock at "c"; the "+" sign shakes and breaks. [CHAR] Ishu surprised.
+R Same as 2.02; the broken "+" is the centre of the frame.
+IVAI[E]: गेंद के लिए हाँ। पर अब गेंद की जगह टॉर्च जलाओ। ट्रेन में तुम्हें भी, और प्लेटफ़ॉर्म वाले को भी, लाइट बिल्कुल उतनी ही तेज़ दिखेगी।
+~ Gend ke liye haan. Par ab gend ki jagah *torch* jalao. Tumhe bhi aur platform waale ko bhi, light *bilkul utni hi* tez dikhegi.
+ISHU: ये कैसे हो सकता है? स्पीड तो जुड़नी चाहिए।
+~ Ye kaise ho sakta hai? Speed toh *judni* chahiye.
+## 2.04 | Speed = distance ÷ time | hold=0.5 | kit=rooftop,ivai,info-card | from=2.3
+V [MG] Lit info card "speed = distance ÷ time": "c" locked in place, "distance" and "time" start to wobble. [CHAR] IV-AI talk.
+R Card in the centre column, IV-AI above it.
+IVAI: स्पीड मतलब, दूरी भाग टाइम। अगर लाइट की स्पीड नहीं बदल सकती, तो बदलेगा कुछ और। दूरी, और टाइम।
+~ Speed matlab *doori ÷ time*. Agar light ki speed nahi badal sakti, toh badlega kuch aur: *doori aur time*.
+## 2.05 | The light clock | hold=0.2 | kit=light-clock | from=2.4
+V [MG] The light clock alone: two mirrors face to face, a photon bouncing, one soft tick per bounce. Label "LIGHT CLOCK".
+R Mirrors stacked vertically in the centre column (the up-down motion suits the tall frame).
+IVAI: एक खिलौना घड़ी सोचो। दो शीशे, आमने-सामने। लाइट की एक किरण ऊपर-नीचे टकराती रहती है। हर टक्कर, एक टिक।
+~ Ek *khilauna ghadi* socho. Do sheeshe aamne-saamne, light ki ek kiran upar-neeche takraati hai. Har takkar, *ek tick*.
+## 2.06 | Inside straight, outside zig-zag | hold=1.2 | kit=light-clock,train,ishu | from=2.4 | key=1 | draw=zigzag | label=TIME DILATION
+V [MG] The clock rides on the train: inside view straight up and down; outside view a zig-zag, longer path, ticks visibly slower. Labels "INSIDE", "OUTSIDE", "TIME DILATION". Keep the geometry exact (same photon speed in both views). [CHAR] Ishu traces the zig-zag with a finger.
+R The two views stack: inside view in the top half, outside view in the bottom half, each full width; the label between them.
+IVAI[E]: अब ये घड़ी ट्रेन में रख दो। अंदर वाले को लाइट सीधी ऊपर-नीचे दिखती है। पर बाहर वाले को तिरछी, ज़िगज़ैग। रास्ता लंबा।
+~ Ab ye ghadi train mein rakh do. Andar waale ko light seedhi dikhti hai. Bahar waale ko *zig-zag*. Raasta *lamba*.
+ISHU: और स्पीड वही है, तो लंबे रास्ते में ज़्यादा टाइम लगेगा।
+~ Aur speed wahi hai, toh lambe raaste mein *zyada time* lagega.
+IVAI: बिल्कुल! बाहर वाले के हिसाब से, चलती हुई घड़ी धीमी टिकती है। इसे कहते हैं टाइम डाइलेशन।
+~ Bilkul! Bahar waale ke hisaab se chalti hui ghadi *dheemi* tick karti hai. Ise kehte hain *time dilation*.
+## 2.07 | Every clock, even you | hold=0.8 | kit=life-clocks,rooftop,ishu,ivai | from=2.5
+V [MG] A row of "clocks": a heartbeat line, Ishu's cutting chai on the parapet cooling (steam fading), a candle burning down; all slow together when the row starts moving. [CHAR] Ishu surprised on "धीरे बूढ़ा"; IV-AI calm.
+R The row becomes a column (heartbeat, chai, candle from top to bottom) in the centre; Ishu's reaction cut-in at the bottom.
+ISHU: रुको। ये सिर्फ़ उस खिलौना घड़ी के साथ होगा ना?
+~ Ruko. Ye sirf us *khilaune* ke saath hoga na?
+IVAI: नहीं, हर घड़ी के साथ। दिल की धड़कन, चाय का ठंडा होना, बूढ़ा होना। चलती हुई चीज़ का पूरा टाइम ही धीमा चलता है।
+~ Nahi, *har ghadi* ke saath. Dil ki dhadkan, chai ka thanda hona, boodha hona. Chalti cheez ka *poora time* dheema chalta hai.
+ISHU: तो जो तेज़ भागता है, वो धीरे बूढ़ा होता है?
+~ Toh jo tez bhaagta hai, woh *dheere boodha* hota hai?
+## 2.08 | Too small for a normal clock | hold=0.3 | kit=rooftop,ishu,ivai,clock-prop | from=2.5
+V [CHAR] Two-shot; IV-AI shows an atomic-clock icon (the clock prop, lab version) on his screen face. Label "ATOMIC CLOCK".
+R Stack as 1.02; the atomic-clock icon on IV-AI's screen is the centre of the upper third.
+IVAI[E]: बाहर वाले के हिसाब से, हाँ। पर रोज़ की स्पीड पर फ़र्क़ इतना छोटा है, कि उसे पकड़ने के लिए एटॉमिक क्लॉक चाहिए।
+~ Bahar waale ke hisaab se, haan. Par roz ki speed pe farq itna chhota hai ki use pakadne ke liye *atomic clock* chahiye.
+ISHU: और किसी ने सच में ये नापा है?
+~ Aur kisi ne *sach mein* ye naapa hai?
+## 2.09 | Tomorrow: Part 3 | hold=1.0 | kit=rooftop,ivai,globe-flight,part-pill | only=S | from=2.5 | key=1 | draw=rooftop-plane | chars=ishu,ivai | label=PART 3 · TOMORROW
+V [MG] An airliner's beacon crosses the night sky above the rooftop (the style-frame plane), a small clock icon riding on it. End pill "Part 3 · tomorrow".
+R The plane crosses the top third; pill above the bottom UI zone.
+IVAI[S,E]: नापा है। कल, भाग तीन में: वो घड़ियाँ, जो हवाई जहाज़ में दुनिया घूमकर लौटीं।
+~ Naapa hai. *Kal, Part 3*: woh ghadiyan jo *hawai jahaz* mein duniya ghoomkar lautin.
+## 2.09L | Soft CTA inside the open loop (long cut) | hold=0.5 | kit=rooftop,ishu,ivai,globe-flight,subscribe-pill | only=L | from=2.5, 2.6
+V [CHAR] Both face camera, wide two-shot; a small "Subscribe" pill animates under them (no bell spam, no arrows). The plane beacon crosses behind.
+R Long cut only.
+ISHU[L]: अच्छा सुनो, अगर अब तक मज़ा आ रहा है, तो ब्रह्मांड को सब्सक्राइब कर लो। हर वीक, एक बड़ा सवाल, कहानी की तरह।
+~ Accha suno: agar ab tak mazaa aa raha hai, toh *Brahmand* ko subscribe kar lo. Har week ek bada sawaal, *kahani ki tarah*.
+IVAI[L]: तो चलो, सबूत देखते हैं।
+~ Toh chalo, *saboot* dekhte hain.
+
+# PART 3 | The proof: planes, clocks and muons
+title: In 1971, Four Clocks Flew Around the World and Came Back Changed | Time Travel, Part 3 | Hindi
+alt: 1971 Mein Ghadiyan Duniya Ghoomkar Aayin, Aur Unka Time Badal Gaya | Bhaag 3 | Hindi
+hook: Clocks flew. Time changed.
+cover: Clocks that flew and changed
+payoff: Measured twice: atomic clocks flown round the world came back changed, close to Einstein's numbers; and muons that should die after about 660 m reach the ground.
+tease: Kal, Part 4: oonchi building ki aakhri manzil waala jaldi boodha kyun hota hai.
+## 3.01 | Hook: four clocks went round the world | hold=0.3 | kit=globe-flight,year-card | from=3.1 (Gate A Shorts table #4 hook) | key=1 | draw=globe | label=OCTOBER 1971
+V [MG] Frame 0: two generic airliners (no livery) loop a lit globe, one east, one west, small clock icons on board; year card "October 1971" in the history-mini-doc manner.
+R Globe centred in the upper two-thirds; the two flight loops are drawn as tilted rings around it; the year card in the top third under the hook text.
+IVAI: उन्नीस सौ इकहत्तर में, चार घड़ियाँ हवाई जहाज़ से दुनिया घूमकर आईं, और उनका टाइम बदल चुका था।
+~ *1971* mein chaar ghadiyan *hawai jahaz* se duniya ghoomkar aayin, aur unka *time badal* chuka tha.
+## 3.02 | Hafele and Keating | hold=0.2 | kit=globe-flight,info-card,ishu | from=3.1
+V [MG] The globe; a ground clock labelled "US NAVAL OBSERVATORY" waits on the map; names chip "Hafele & Keating". [CHAR] Ishu cut-in on "फिर?".
+R Ground clock and names chip stack under the globe in the centre column.
+IVAI[E]: हेफ़ेले और कीटिंग नाम के दो वैज्ञानिक, चार एटॉमिक क्लॉक लेकर आम यात्री विमानों में बैठे। पहले पूरब की तरफ़ दुनिया का एक चक्कर, फिर पश्चिम की तरफ़।
+~ *Hafele aur Keating* naam ke do vaigyanik, chaar atomic clock lekar aam yatri vimaanon mein baithe. Pehle *poorab* ki taraf duniya ka ek chakkar, phir *pashchim* ki taraf.
+ISHU: फिर? घड़ियाँ बदलीं?
+~ Phir? Ghadiyan *badlin*?
+## 3.03 | The result | hold=0.8 | kit=info-card,ishu | from=3.2 | key=1 | draw=readout | label=EAST −59 ns · WEST +273 ns
+V [MG] Two big readouts: "EAST: −59 ns (±10)" and chip "1 ns = one billionth of a second"; in cool blue, "WEST: +273 ns (±7)" in Marigold; a small grey line under each "Einstein's prediction: −40 ±23 / +275 ±21". [CHAR] Ishu surprised on "पीछे भी, और आगे भी?".
+R The two readouts stack (EAST above WEST) in the centre column; Ishu's reaction cut-in under them.
+IVAI: पूरब वाले सफ़र में, उड़ती घड़ियाँ लगभग उनसठ नैनोसेकंड पीछे रह गईं। और पश्चिम वाले सफ़र में, लगभग दो सौ तिहत्तर नैनोसेकंड आगे निकल गईं।
+~ Poorab waale safar mein ghadiyan lagbhag *59 nanosecond peeche*. Pashchim waale mein lagbhag *273 nanosecond aage*.
+ISHU[E]: रुको, रुको, एक मिनट! पीछे भी, और आगे भी? ये तो उल्टा-पुल्टा है।
+~ Ruko, ruko, *ek minute!* Peeche bhi aur aage bhi? Ye toh ulta-pulta hai.
+## 3.04 | Why: speed, height, and Earth's spin | hold=0.3 | kit=earth,globe-flight | from=3.2
+V [MG] The lit Earth seen from above the North Pole with an eastward spin arrow; the eastbound plane's arrow adds to it, the westbound plane's arrow subtracts. A small "HEIGHT" tag on both planes (paid off in Part 4).
+R Earth centred; arrows curve around it; the "HEIGHT" tag sits in the top third.
+IVAI[S,E]: क्योंकि दो असर एक साथ थे। स्पीड, और ऊँचाई, जिसकी बात कल करेंगे। धरती ख़ुद भी पूरब की तरफ़ घूमती है, तो पूरब वाला जहाज़, असल में ज़्यादा तेज़ चल रहा था।
+~ Kyunki do asar ek saath the: *speed* aur *oonchaai*, jiski baat kal karenge. Dharti khud bhi poorab ki taraf ghoomti hai, toh poorab waala jahaz asal mein *zyada tez* tha.
+IVAI[L,E]: क्योंकि दो असर एक साथ थे। स्पीड, और ऊँचाई, जिसकी बात अभी आगे करेंगे। धरती ख़ुद भी पूरब की तरफ़ घूमती है, तो पूरब वाला जहाज़, असल में ज़्यादा तेज़ चल रहा था।
+~ Kyunki do asar ek saath the: *speed* aur *oonchaai*, jiski baat abhi aage karenge. Dharti khud bhi poorab ki taraf ghoomti hai, toh poorab waala jahaz asal mein *zyada tez* tha.
+## 3.05 | Close to Einstein's numbers | hold=0.6 | kit=info-card,rooftop,ishu,ivai | from=3.2
+V [MG] The grey "Einstein's prediction" lines under the readouts light up next to the measured numbers. [CHAR] Two-shot, Ishu nodding slowly. (Gate A's "nanosecond matlab kitna?" exchange is cut; the "1 ns" chip in 3.03 carries it.)
+R Stack as 1.02; the two readouts stay small in the gap above Ishu.
+IVAI: और नतीजे, आइंस्टीन की थ्योरी से निकले अंदाज़ों के क़रीब बैठे।
+~ Aur nateeje Einstein ki theory ke *andaazon ke kareeb* baithe.
+## 3.06 | Muons over your head | hold=0.3 | kit=rooftop,ishu,ivai,cosmic-sky | from=3.3 | key=1 | draw=sky-rays | chars=ishu | label=MUONS
+V [MG+3D] The style-frame tilt up from the rooftop to the sky: faint cosmic-ray streaks strike the top of the atmosphere and branch into thin glowing tracks raining down over the sleeping town (labelled "illustration"). [CHAR] Ishu puzzled on "मिठाई"; IV-AI's screen face laughs.
+R The vertical frame suits the tilt: the full sky-to-roof column, tracks falling straight down the centre; Ishu small at the bottom on the ledge.
+ISHU: ये तो घड़ियों की बात हुई। कुछ असली चीज़ भी?
+~ Ye toh ghadiyon ki baat hui. Kuch *asli cheez* bhi?
+IVAI[E]: असली चीज़, इशू, अभी तुम्हारे सिर के ऊपर से गुज़र रही है। म्यूऑन।
+~ Asli cheez, Ishu, abhi tumhare *sir ke upar* se guzar rahi hai: *muon*.
+ISHU: म्यूऑन? ये कौन सी मिठाई है?
+~ Muon? Ye kaun si *mithai* hai?
+## 3.07 | 2 microseconds, 660 metres | hold=0.3 | kit=cosmic-sky,muon-drop,info-card | from=3.3, 3.4
+V [MG] A muon icon falls from the top of the atmosphere; chip "~2.2 µs"; a "NO TIME DILATION" ghost path fades out after "~660 m" on an altitude scale.
+R The altitude scale runs top (atmosphere) to bottom (ground) in the centre column; the ghost path stops well above the ground.
+IVAI[E]: एक बहुत छोटा कण। जब कॉस्मिक किरणें, वायुमंडल के ऊपरी हिस्से से टकराती हैं, तो म्यूऑन बनते हैं। और ये औसतन, लगभग दो माइक्रोसेकंड में ख़त्म।
+~ Ek bahut chhota *kan*. Cosmic kirnein jab vaayumandal ke upari hisse se takraati hain, toh muon bante hain. Aur ye ausatan lagbhag *2.2 microsecond* mein khatam.
+ISHU: दो माइक्रोसेकंड में, ये कितनी दूर जा पाएँगे?
+~ 2 microsecond mein ye *kitni door* ja paayenge?
+IVAI[E]: लाइट की स्पीड से भी चलें, तो भी कोई साढ़े छह सौ मीटर। ज़मीन से बहुत पहले, ख़त्म।
+~ Light ki speed se bhi chalein, toh bhi koi *660 metre*. Zameen se bahut pehle *khatam*.
+## 3.08 | They reach the ground | hold=0.8 | kit=muon-drop,info-card,ishu | from=3.4 | key=1 | draw=muon | label=SHOULD STOP AT ~660 m
+V [MG] The real path reaches the ground. Then a mountain silhouette "Echo Lake, 3,240 m" and a city "Denver, 1,616 m" with muon counters on both, chip "1940 · Rossi & Hall: counts matched time dilation, roughly" (the spoken Rossi–Hall line is cut; the chip carries it). [CHAR] Ishu points up, then surprised.
+R Mountain at the top, city at the bottom of the centre column, counters beside each; the chip in the top third.
+ISHU: पर तुमने कहा, अभी मेरे सिर के ऊपर से गुज़र रहे हैं।
+~ Par tumne kaha abhi *mere sir ke upar* se guzar rahe hain.
+IVAI[E]: यही तो! वो ज़मीन तक पहुँचते हैं। क्योंकि हमारे हिसाब से, उनकी घड़ी धीमी चलती है। उनके दो माइक्रोसेकंड, हमारे लिए कई गुना लंबे हो जाते हैं।
+~ Yahi toh! Woh zameen tak pahunchte hain, kyunki hamare hisaab se unki *ghadi dheemi* hai. Unke 2 microsecond hamare liye *kai guna lambe*.
+## 3.09 | Tomorrow: Part 4 | hold=1.0 | kit=rooftop,ishu,ivai,tower,part-pill | only=S | from=new | key=1 | draw=rooftop-tower | chars=ishu,ivai | label=PART 4 · TOMORROW
+V [CHAR] Two-shot; a lit apartment tower on the skyline gets a tiny clock on its top floor. End pill "Part 4 · tomorrow".
+R The tower stands in the centre column behind IV-AI; the pill above the bottom UI zone.
+IVAI[S,N]: कल, भाग चार में: क्यों ऊँची बिल्डिंग की आख़िरी मंज़िल वाला, जल्दी बूढ़ा होता है।
+~ *Kal, Part 4*: kyun oonchi building ki *aakhri manzil* waala *jaldi boodha* hota hai.
+
+# PART 4 | Gravity slows time too
+title: Your Head Ages Faster Than Your Feet (by Nanoseconds) | Time Travel, Part 4 | Hindi
+alt: Aapka Sir Aapke Pairon Se Zyada Boodha Hai. Bahut Thoda, Par Sach | Bhaag 4 | Hindi
+hook: Your head is older than your feet
+cover: Your head ages faster
+payoff: Gravity slows time: higher clocks run faster, measured by NIST over 33 cm (about 90 ns in 79 years) and by JILA over 1 mm; head vs feet is a few hundred nanoseconds in a lifetime.
+tease: Kal, Part 5: yahi chhota farq ek machine ke liye bahut bada hai, aur woh tumhari jeb mein hai.
+## 4.01 | Hook: head older than feet | hold=0.3 | kit=rooftop,ishu,clock-prop | from=4.4 (Gate A Shorts table #2 hook) | key=1 | draw=headfeet | chars=ishu | label=HEAD +ns · FEET
+V [CHAR] Frame 0: Ishu standing full height on the rooftop, touching his head, then his feet; two tiny clocks float by his head and his feet, the head clock ticking a hair faster. IV-AI's voice from off screen.
+R The best vertical shot of the week: Ishu full height in the centre column, the head clock at the top, the feet clock at the bottom. 16:9: Ishu centre-left, clocks on his right.
+ISHU[E]: रुको। मेरा सिर, मेरे पैरों से ज़्यादा बूढ़ा है?
+~ Ruko. *Mera sir*, mere *pairon se zyada boodha* hai?
+IVAI[E]: टेक्निकली, हाँ, इशू। और इसकी वजह है, ग्रैविटी।
+~ *Technically, haan*, Ishu. Aur iski wajah hai *gravity*.
+## 4.02 | 1915: gravity bends space and time | hold=0.3 | kit=spacetime-grid,earth,clock-prop,year-card | from=4.1 | key=1 | draw=grid | label=1915
+V [MG] The lit rubber-sheet grid denting under Earth, small clocks on the grid: the clocks deep in the dent tick slowest. Year chip "1915".
+R Grid seen at a steeper angle so the dent fills the centre column; the year chip in the top third.
+IVAI: उन्नीस सौ पंद्रह में, आइंस्टीन एक क़दम और आगे गए। उनकी नई थ्योरी में, ग्रैविटी का मतलब है, स्पेस और टाइम का मुड़ना।
+~ *1915* mein Einstein ek kadam aur aage gaye. Nayi theory mein gravity ka matlab hai *space aur time ka mudna*.
+ISHU: स्पेस मुड़ता है, ये सुना है। टाइम कैसे मुड़ता है?
+~ Space mudta hai, suna hai. *Time kaise mudta* hai?
+## 4.03 | Near heavy things, time runs slow | hold=0.5 | kit=spacetime-grid,black-hole | from=4.1
+V [MG] On "भारी चीज़" a 2 s flash of the existing black-hole shader plate as the extreme heavy object (no numbers on screen), then back to the grid, where clocks higher up tick faster.
+R Black hole centred (the plate is square-safe); then the grid as in 4.02.
+IVAI: भारी चीज़ के पास, टाइम धीमा चलता है। धरती के जितना पास, घड़ी उतनी धीमी। जितना ऊपर, उतनी तेज़।
+~ Bhaari cheez ke paas time *dheema*. Dharti ke jitna paas, ghadi utni dheemi. Jitna upar, utni *tez*.
+## 4.04 | The top floor ages faster | hold=0.6 | kit=tower,clock-prop,ishu,ivai | from=4.2 | key=1 | draw=tower | label=VERY, VERY SLIGHTLY
+V [MG] A tall generic Mumbai-style residential tower in cross-section (lit style); a clock on the ground floor and one on the top floor; the top one gets a tiny "+" counter. Chip "very, very slightly". [CHAR] Ishu wide-eyed, then sceptical (arms crossed); IV-AI's screen nods.
+R The tower is naturally vertical: full height in the centre column, clocks at the top and bottom; the characters as small cut-ins at the sides. 16:9: tower right, characters left.
+ISHU: मतलब, किसी ऊँची बिल्डिंग की आख़िरी मंज़िल पर रहने वाला, ग्राउंड फ़्लोर वाले से जल्दी बूढ़ा होता है?
+~ Matlab oonchi building ki *aakhri manzil* waala, ground floor waale se *jaldi boodha* hota hai?
+IVAI: हाँ। बहुत ही थोड़ा, पर हाँ।
+~ Haan. *Bahut hi thoda*, par haan.
+ISHU: मज़ाक कर रहे हो।
+~ *Mazaak* kar rahe ho.
+## 4.05 | NIST 2010: 33 centimetres | hold=0.2 | kit=lab-bench,info-card | from=4.3
+V [MG] Lab bench (lit, generic): two clock boxes, one raised on a block "33 cm"; source chip "NIST, 2010".
+R Bench seen end-on so the raised clock sits above the other in the centre column.
+IVAI: बिल्कुल नहीं। दो हज़ार दस में, अमेरिका की नेशनल लैब, निस्ट, ने दो एटॉमिक क्लॉक लीं, और एक को सिर्फ़ तैंतीस सेंटीमीटर ऊपर रखा। लगभग एक फ़ुट। और ऊपर वाली घड़ी, सच में तेज़ चली।
+~ Bilkul nahi. *2010* mein US ki lab *NIST* ne do atomic clock leen, ek ko sirf *33 cm* upar rakha. Lagbhag ek foot. Upar waali ghadi sach mein *tez* chali.
+ISHU: कितनी तेज़?
+~ *Kitni* tez?
+## 4.06 | Two steps up a staircase | hold=0.6 | kit=lab-bench,info-card,ishu | from=4.3
+V [MG] Staircase graphic: a figure two steps up; counter "≈ 90 ns in 79 years" with the source chip "NIST, 2010". [CHAR] Ishu laughs on "झेल लूँगा".
+R Staircase rises bottom-left to top-right through the centre column; the counter in the top third.
+IVAI: निस्ट का हिसाब कहता है, सीढ़ी के दो क़दम ऊपर खड़े रहो, तो उनासी साल की ज़िंदगी में, लगभग नब्बे नैनोसेकंड ज़्यादा बूढ़े।
+~ NIST ka hisaab: seedhi ke *do kadam upar* raho, toh 79 saal ki zindagi mein lagbhag *90 nanosecond* zyada boodhe.
+ISHU: इतना तो मैं झेल लूँगा।
+~ Itna toh main *jhel loonga*.
+## 4.07 | 2022: one millimetre; head vs feet | hold=0.8 | kit=atom-cloud,info-card,ishu | from=4.4
+V [MG] Zoom into a tiny glowing cloud of atoms, two thin layers "1 mm" apart; chip "JILA, Nature, 2022 · strontium atoms". Then back to 4.01's head and feet clocks with the chip "~ a few hundred ns per lifetime · our arithmetic". [CHAR] Ishu pinches his fingers almost shut.
+R Atom layers stacked vertically in the centre; then Ishu full height as in 4.01.
+IVAI: और दो हज़ार बाईस में, अमेरिका की एक और लैब ने, यही फ़र्क़ सिर्फ़ एक मिलीमीटर की ऊँचाई पर नाप लिया।
+~ Aur *2022* mein ek aur US lab ne yahi farq sirf *1 millimetre* ki oonchaai pe naap liya.
+ISHU[N]: एक मिलीमीटर! तो मेरे सिर और पैरों में कितना फ़र्क़?
+~ 1 mm! Toh mere *sir aur pairon* mein kitna farq?
+IVAI[E]: हमारा अपना हिसाब कहता है, लगभग पौने दो मीटर के फ़र्क़ पर, पूरी ज़िंदगी में, कुछ सौ नैनोसेकंड।
+~ Hamara apna hisaab: lagbhag *1.75 m* ke farq pe, poori zindagi mein *kuch sau nanosecond*.
+## 4.08 | Tomorrow: Part 5 (the machine in your pocket) | hold=1.0 | kit=rooftop,ishu,ivai,phone-map,part-pill | only=S | from=4.5 | key=1 | draw=pocket-phone | chars=ishu,ivai | label=PART 5 · TOMORROW
+V [CHAR] Ishu pats his pocket; close on his phone, a map pin pulsing. End pill "Part 5 · tomorrow".
+R Phone in Ishu's hand fills the lower centre; the pill above the bottom UI zone.
+ISHU: चलो, फ़िक्र की बात नहीं।
+~ Chalo, *fikr* ki baat nahi.
+IVAI[S,E]: तुम्हारे लिए नहीं। पर एक मशीन के लिए, ये फ़र्क़ बहुत बड़ा है। और वो मशीन, तुम्हारी जेब में है। कल, भाग पाँच।
+~ Tumhare liye nahi. Par ek *machine* ke liye ye farq bahut bada hai. Aur woh machine *tumhari jeb* mein hai. *Kal, Part 5.*
+## 4.08L | Bridge to the phone (long cut) | hold=1.0 | kit=rooftop,ishu,ivai,phone-map | only=L | from=4.5
+V [CHAR] As 4.08 without the pill.
+R Long cut only.
+ISHU[L]: चलो, फ़िक्र की बात नहीं।
+~ Chalo, *fikr* ki baat nahi.
+IVAI[L]: तुम्हारे लिए नहीं। पर यही छोटा सा फ़र्क़, एक मशीन के लिए बहुत बड़ा है। और वो मशीन, रोज़ तुम्हारी जेब में रहती है।
+~ Tumhare liye nahi. Par yahi chhota farq ek *machine* ke liye bahut bada hai. Aur woh machine roz *tumhari jeb* mein rehti hai.
+
+# PART 5 | Your phone runs on Einstein
+title: Without Einstein, Your Map Would Drift 10 km a Day | Time Travel, Part 5 | Hindi
+alt: Einstein Ke Bina Tumhara Map Roz 10 Km Bhatakta | Bhaag 5 | Hindi
+hook: Your map: 10 km off a day
+cover: Your phone runs on Einstein
+payoff: GPS satellite clocks run about 38 µs a day fast (−7 from speed, +45 from weaker gravity); uncorrected, positions would drift about 10 km a day, so engineers build the correction in.
+tease: Kal, Part 6: future ka ticket.
+## 5.01 | Hook: the drifting pin | hold=0.3 | kit=phone-map,info-card | from=Gate A Short pilot S1 | key=1 | draw=phone | label=+10 km / day
+V [MG] Frame 0 already moving: a generic phone map (no Google UI or logo) with the blue pin sliding off the road, a red trail growing, counter "+10 km / day".
+R The phone fills the centre column; in 16:9 the phone sits centre with Ishu and IV-AI at the sides.
+IVAI: आइंस्टीन की थ्योरी के बिना, तुम्हारा मैप हर दिन लगभग दस किलोमीटर और ग़लत होता जाता।
+~ Einstein ki theory ke bina tumhara *map* har din lagbhag *10 km* aur galat hota jaata.
+## 5.02 | Ishu: my phone? | hold=0.2 | kit=rooftop,ishu | from=5.1, Gate A Short pilot S2
+V [CHAR] Ishu sceptical, arms crossed, phone in hand.
+R Ishu medium close in the centre column.
+ISHU[E]: मेरा फ़ोन? उसका आइंस्टीन से क्या लेना-देना?
+~ Mera *phone*? Uska *Einstein* se kya lena-dena?
+## 5.03 | GPS: 20,000 km up, twice a day | hold=0.3 | kit=earth,gps-sat,info-card,ivai | from=5.1
+V [MG+3D] Zoom out from the phone to the lit Earth; GPS orbits as thin rings at "~20,200 km"; lit GPS satellites trace two laps while a "1 day" clock turns once. (Option: GPS satellite artwork from gps.gov, US Government work, credit "GPS.gov", verify the image page.) [CHAR] IV-AI points at the sky.
+R Earth centred; the orbit rings as tilted ellipses that fit the width; the "1 day" clock in the top third.
+IVAI[E]: तुम्हारे फ़ोन का जीपीएस, इशू। जब तुम मैप खोलते हो, फ़ोन आसमान में घूम रहे सैटेलाइट्स के सिग्नल सुनता है।
+~ Tumhare phone ka *GPS*, Ishu. Jab map kholte ho, phone aasmaan ke *satellites* ke signal sunta hai.
+ISHU: सैटेलाइट कितनी दूर हैं?
+~ Satellite *kitni door* hain?
+IVAI: लगभग बीस हज़ार किलोमीटर ऊपर। और हर सैटेलाइट, दिन में दो बार धरती का चक्कर लगाता है।
+~ Lagbhag *20,000 km* upar. Aur har satellite din mein *do baar* dharti ka chakkar lagata hai.
+## 5.04 | Time is distance | hold=0.3 | kit=gps-sat,signal-rings,phone-map,info-card | from=5.2 | key=1 | draw=rings | label=1 ns = 30 cm
+V [MG] Signals as expanding rings from 4 satellites, each ring carrying a timestamp; where they cross, a pin drops on a generic city map. Then a ring with a "+1 ns" error: the pin slides 30 cm (scale bar). [CHAR] IV-AI holds his gripper apart for "30 cm".
+R Satellites along the top edge, rings expanding downward to the map in the lower half; the scale bar under the pin.
+IVAI[E]: हर सैटेलाइट में एटॉमिक क्लॉक है, और वो लगातार बताता है, ये सिग्नल कब निकला। सिग्नल लाइट की स्पीड से आता है, तो देरी से दूरी निकलती है। कई सैटेलाइट्स मिलाओ, और लोकेशन मिल गई।
+~ Har satellite mein *atomic clock*, aur woh batata hai signal *kab* nikla. Deri se *doori* nikalti hai. Kai satellites milao, location mil gayi.
+ISHU: तो घड़ी में ज़रा सी गड़बड़ हुई, तो?
+~ Toh ghadi mein *zara si gadbad* hui toh?
+IVAI: तो दूरी गड़बड़। लाइट एक नैनोसेकंड में लगभग तीस सेंटीमीटर चलती है। इसलिए इन घड़ियों का टाइम, बीस-तीस नैनोसेकंड तक सही होना चाहिए।
+~ Toh doori gadbad. Light *1 nanosecond* mein lagbhag *30 cm* chalti hai. Isliye ghadiyan *20–30 ns* tak sahi honi chahiye.
+## 5.05 | Both Einsteins at once: 38 µs | hold=1.5 | kit=balance,info-card,ishu,ivai | from=5.3 | key=1 | draw=balance | label=+38 µs / day
+V [MG] A lit balance scale: left pan "SPEED: −7 µs/day" (satellite at ~14,000 km/h), right pan "GRAVITY: +45 µs/day"; the beam tips; "+38 µs / day" stamps in Marigold and HOLDS. [CHAR] Ishu counts on his fingers, then points "38!".
+R The balance beam fits the width; the result stamp lands in the centre of the upper half; Ishu's finger-count cut-in below the caption band.
+ISHU: और अब, आइंस्टीन आते हैं।
+~ Aur ab *Einstein* aate hain.
+IVAI: दोनों रूपों में! सैटेलाइट लगभग चौदह हज़ार किलोमीटर प्रति घंटा भाग रहे हैं, इसलिए उनकी घड़ी रोज़ लगभग सात माइक्रोसेकंड धीमी। पर वो ऊपर हैं, धरती की ग्रैविटी से दूर, इसलिए रोज़ लगभग पैंतालीस माइक्रोसेकंड तेज़।
+~ Dono roop mein! Satellite *~14,000 km/h* bhaagte hain: ghadi roz *7 µs dheemi*. Par woh upar hain, gravity kam: roz *45 µs tez*.
+ISHU: पैंतालीस में से सात घटाओ... अड़तीस!
+~ 45 mein se 7 ghatao... *38!*
+## 5.06 | Ten kilometres a day | hold=0.5 | kit=phone-map,calendar,info-card,ishu | from=5.4
+V [MG] The map pin drifts off the city, a trail growing "10 km… 20 km… 70 km" over a 7-day calendar flip (Ohio State's rounded figure; never show "11.4 km"). [CHAR] Ishu panics.
+R Map fills the centre column, the calendar flip in the top third.
+IVAI: हर दिन, लगभग अड़तीस माइक्रोसेकंड आगे। अगर इसे ठीक न किया जाए, तो पोज़ीशन की ग़लती, रोज़ लगभग दस किलोमीटर बढ़ती जाएगी।
+~ Har din lagbhag *38 µs aage*. Theek na karo, toh position ki galti roz lagbhag *10 km* badhti jaayegi.
+ISHU: सात दिन में सत्तर किलोमीटर! कैब वाला मुझे दूसरे शहर में ढूँढ रहा होगा!
+~ Saat din mein *70 km!* Cab waala mujhe *doosre shehar* mein dhoondh raha hoga!
+## 5.07 | The fix | hold=0.8 | kit=phone-map,rooftop,ivai,info-card | from=5.4
+V [MG] A wrench icon "ENGINEERS CORRECT IT IN ADVANCE"; the pin snaps back onto the right lane with a soft click; chips "1905" and "1915" light up on the phone. [CHAR] IV-AI calm, points.
+R Phone in the centre column, the two year chips either side of it in the top third.
+IVAI: इसीलिए इंजीनियर ये फ़र्क़ पहले से जोड़कर चलते हैं। हर बार जब तुम्हारा मैप सही गली दिखाता है, उसमें उन्नीस सौ पाँच और उन्नीस सौ पंद्रह, दोनों थ्योरी काम कर रही होती हैं।
+~ Isiliye engineer ye farq *pehle se* jodkar chalte hain. Har baar jab map sahi gali dikhata hai, usmein *1905 aur 1915*, dono theory kaam kar rahi hoti hain.
+## 5.08 | Tomorrow: Part 6 | hold=1.0 | kit=rooftop,ishu,ivai,ticket,part-pill | only=S | from=new | key=1 | draw=ticket | chars=ishu,ivai | label=PART 6 · TOMORROW
+V [MG] A ticket "→ FUTURE" peeks up from IV-AI's gripper. End pill "Part 6 · tomorrow".
+R Ticket centred in the upper third; the pill above the bottom UI zone.
+ISHU[S,N]: तो क्या भविष्य में जाना भी मुमकिन है?
+~ Toh kya *future* mein jaana bhi mumkin hai?
+IVAI[S,N]: कल, भाग छह में: भविष्य का टिकट।
+~ *Kal, Part 6*: future ka *ticket*.
+
+# PART 6 | A ticket to the future
+title: 1 Year in a Rocket, 10 Years on Earth: Travel to the Future Is Real Physics | Time Travel, Part 6 | Hindi
+alt: Rocket Mein 1 Saal, Dharti Pe 10 Saal | Bhaag 6 | Hindi
+hook: 1 year in a rocket = 10 on Earth
+cover: A ticket to the future
+payoff: Going to the future is established physics: the ISS gives about 4.5 ms in 6 months (our arithmetic); at 99.5% of light speed, 1 year on board is about 10 on Earth; the limit is energy, not the maths.
+tease: Kal, Part 7: science ka sabse ajeeb kamra (kya peeche ja sakte hain?).
+## 6.01 | Hook: 1 year vs 10 years | hold=0.3 | kit=rocket,calendar,info-card | only=S | from=6.4 | key=1 | draw=calendars | label=99.5% OF LIGHT SPEED
+V [MG+3D] Frame 0: a lit rocket streaking past the starfield; two calendars, ship "1 YEAR" and Earth "10 YEARS", flipping at different rates; chip "99.5% of light speed".
+R Calendars stack: ship on top, Earth below, both full width; the rocket crosses diagonally behind them.
+IVAI[S,N]: रॉकेट में एक साल, और धरती पर दस साल। ये कहानी नहीं, आइंस्टीन का हिसाब है।
+~ Rocket mein *1 saal*, aur dharti pe *10 saal*. Ye kahani nahi, *Einstein ka hisaab* hai.
+## 6.02 | The future is reachable | hold=0.3 | kit=ticket,clock-prop,rooftop,ishu,ivai | from=6.1
+V [MG] A one-way ticket "→ FUTURE" gets punched; two clocks, one in a rocket, one on Earth: Earth's spins faster. [CHAR] Ishu eager; IV-AI confident, points.
+R Ticket in the upper third; the two clocks side by side under it; IV-AI's point aims at the ticket.
+ISHU: तो सीधी बात। भविष्य में जाना, मुमकिन है?
+~ Toh seedhi baat: *future mein jaana* mumkin hai?
+IVAI[E]: हाँ। और ये साइंस की सबसे पक्की बातों में से एक है। तेज़ भागो, या भारी चीज़ के पास जाओ, तो तुम्हारा टाइम धीमा, और दुनिया आगे। लौटोगे, तो उनके भविष्य में।
+~ Haan. Aur ye science ki sabse *pakki* baaton mein se ek hai. Tez bhaago ya bhaari cheez ke paas jao: tumhara time dheema, duniya aage. Lautoge toh unke *future* mein.
+## 6.03 | The space station: a tiny trip | hold=0.6 | kit=photo-frame,info-card,calendar,ishu | from=6.2 | key=1 | draw=iss | label=6 MONTHS ≈ 4.5 ms
+V [IMG] ISS photographed from a departing spacecraft (NASA, images.nasa.gov; credit NASA). Chips "~400 km up", "~28,000 km/h", "16 orbits a day". Then a calendar "6 MONTHS" and a stopwatch "≈ 0.0045 s" with the chip "our arithmetic". [CHAR] Ishu mimes applying face cream on "एंटी-एजिंग".
+R ISS photo cropped to the station's central truss in the centre column; the three chips stack under it; then the stopwatch centred.
+ISHU: तो कोई गया है?
+~ Toh *koi gaya* hai?
+IVAI[E]: थोड़ा सा। इंटरनेशनल स्पेस स्टेशन, लगभग चार सौ किलोमीटर ऊपर, लगभग अट्ठाईस हज़ार किलोमीटर प्रति घंटा की स्पीड से घूमता है।
+~ Thoda sa. *International Space Station* lagbhag *400 km* upar, lagbhag *28,000 km/h* se ghoomta hai.
+IVAI: वहाँ स्पीड वाला असर, ऊँचाई वाले असर से बड़ा है। हमारा हिसाब कहता है, छह महीने स्टेशन पर रहने वाला, लौटकर हमसे लगभग साढ़े चार मिलीसेकंड कम बूढ़ा होता है।
+~ Wahan speed waala asar oonchaai waale se bada hai. Hamara hisaab: *6 mahine* station pe rehne waala lagbhag *4.5 millisecond* kam boodha.
+ISHU: साढ़े चार मिलीसेकंड! ये तो किसी भी एंटी-एजिंग क्रीम से कम असर है।
+~ 4.5 millisecond! Ye toh kisi bhi *anti-ageing cream* se kam asar hai.
+## 6.05 | Near light speed: the twins | hold=0.8 | kit=rocket,calendar,ishu,info-card | from=6.4 | key=1 | draw=twins | chars=ishu | label=+9 YEARS
+V [MG+3D] The rocket at "99.5% c": ship calendar "1 YEAR", Earth calendar "10 YEARS". Then two silhouettes, Ishu and his twin brother with grey hair: "+9 YEARS". [CHAR] Ishu surprised, then mock-offended.
+R Calendars stacked as in 6.01; the twin silhouettes side by side in the lower half.
+ISHU: और अगर कोई सच में लाइट के पास पहुँच जाए?
+~ Aur agar koi sach mein *light ke paas* pahunch jaaye?
+IVAI[E]: तब खेल बदलता है। रॉकेट लाइट की निन्यानवे दशमलव पाँच प्रतिशत स्पीड से जाए, तो अंदर की घड़ी लगभग दस गुना धीमी। रॉकेट में एक साल, धरती पर दस साल।
+~ Tab khel badalta hai. Rocket light ki *99.5%* speed se jaaye, toh andar ki ghadi lagbhag *10 guna dheemi*. Rocket mein *1 saal*, dharti pe *10 saal*.
+ISHU: मतलब मैं जाऊँ, एक साल घूमूँ, लौटूँ, तो मेरा जुड़वाँ भाई, मुझसे नौ साल बड़ा हो चुका होगा?
+~ Matlab main jaaun, ek saal ghoomun, lautun, toh mera *judwaan bhai* mujhse *9 saal bada*?
+IVAI: बिल्कुल। इसे ट्विन पैराडॉक्स कहते हैं। पैराडॉक्स सिर्फ़ नाम का है, हिसाब पक्का है। मुश्किल बस इंजन की है।
+~ Bilkul. Ise *twin paradox* kehte hain. Paradox sirf naam ka, hisaab pakka. Mushkil bas *engine* ki hai.
+## 6.06 | The speed limit | hold=0.4 | kit=energy-wall,rocket | from=6.5
+V [MG] An energy bar that grows steeper and steeper as speed approaches the "c" wall; the rocket never touches the wall. Label "SPEED OF LIGHT". [CHAR] Ishu think; IV-AI talk.
+R The "c" wall becomes a ceiling at the top of the frame; the rocket climbs toward it; the energy bar rises beside it.
+ISHU: क्यों? बड़ा इंजन बना लो।
+~ *Kyun?* Bada engine bana lo.
+IVAI[E]: क्योंकि लाइट के जितना पास जाओ, एनर्जी की ज़रूरत उतनी तेज़ी से बढ़ती है। और लाइट से तेज़, कोई चीज़ जा ही नहीं सकती। ऐसा रॉकेट, आज किसी के पास नहीं।
+~ Kyunki light ke jitna paas jao, *energy* ki zaroorat utni tezi se badhti hai. Aur *light se tez* koi cheez ja hi nahi sakti. Aisa rocket aaj kisi ke paas *nahi*.
+## 6.07 | Re-hook: the real question | hold=1.2 | kit=ticket,time-door,rooftop,ishu,ivai,part-pill | from=6.7 | key=1 | draw=door | chars=ishu | label=PART 7 · TOMORROW
+V [MG] The "→ FUTURE" ticket flips to "← PAST" and the stamp reads "?". A door labelled "PAST" creaks open onto darkness. Music drops to a low pad. [CHAR] Ishu leans in, serious; IV-AI quiet, think. In the Short, end pill "Part 7 · tomorrow".
+R Door full height in the centre column; the ticket in the top third; Ishu in silhouette at the foot of the door.
+ISHU[E]: ठीक है, भविष्य का टिकट मिल सकता है। पर असली सवाल तो उल्टा है। क्या मैं पीछे जा सकता हूँ?
+~ Theek hai, *future* ka ticket mil sakta hai. Par asli sawaal ulta hai. Kya main *peeche* ja sakta hoon?
+IVAI[S,N]: कल, भाग सात में। साइंस का सबसे अजीब कमरा।
+~ *Kal, Part 7.* Science ka *sabse ajeeb kamra*.
+IVAI[L]: यहीं से, साइंस का सबसे अजीब कमरा शुरू होता है। और इस कमरे में, अब तक किसी को पूरा रास्ता नहीं मिला।
+~ Yahin se science ka *sabse ajeeb kamra* shuru hota hai. Aur is kamre mein ab tak kisi ko *poora raasta* nahi mila.
+
+# PART 7 | Back to the past? And you see the past every night
+title: You See the Past Every Night | Time Travel, Part 7 | Hindi
+alt: Aap Har Raat Ateet Dekhte Ho | Bhaag 7 | Hindi
+hook: You see the past every night
+cover: Every star is old light
+payoff: Going back: wormholes rest on a huge "if", the grandfather paradox is still argued, Hawking's protection idea is a conjecture: science does not know. Seeing the past: the Sun is about 8.3 minutes old, Andromeda's light left about 2.5 million years ago.
+tease: Variant A (Ep 2 Part 1 ready): Kal, nayi kahani: agar Suraj 1 second ke liye gayab ho jaaye? Variant B: Poori kahani, ek saath, lambe video mein.
+## 7.01 | Hook: two kinds of past | hold=0.3 | kit=starfield,rooftop,ishu | only=S | from=new | key=1 | draw=milkyway | chars=ishu
+V [3D+2D] Frame 0: the style-frame move reversed: from the Milky Way the camera tilts down to Ishu on the ledge, looking up.
+R The tilt is a natural vertical column: sky at the top, Ishu at the bottom; the hook text over the sky.
+IVAI[S,N]: पीछे जाने का पक्का रास्ता, अब तक किसी को नहीं मिला। पर अतीत को देखने का रास्ता, तुम हर रात इस्तेमाल करते हो।
+~ Peeche jaane ka *pakka raasta* ab tak kisi ko nahi mila. Par *ateet ko dekhne* ka raasta tum *har raat* istemaal karte ho.
+## 7.02 | Wormholes: a very big "if" | hold=0.4 | kit=rooftop,ishu,ivai,wormhole,info-card | from=7.1, 7.2 | key=1 | draw=wormhole | label=IF
+V [MG] Two funnel mouths joined by a tunnel through a folded sheet of space; a giant "IF" in Marigold leans on the tunnel. Chip "Morris, Thorne, Yurtsever · 1988". [CHAR] Ishu eager; IV-AI raises his gripper.
+R The folded sheet turns 90 degrees: one mouth at the top, one at the bottom, the tunnel down the centre column; "IF" across the middle.
+ISHU[S,N]: पहले जाने की बात। क्या मैं सच में पीछे जा सकता हूँ? सौ साल पहले?
+~ Pehle *jaane* ki baat. Kya main sach mein *peeche* ja sakta hoon? *Sau saal pehle*?
+IVAI[N]: आइंस्टीन की थ्योरी, काग़ज़ पर कुछ अजीब रास्ते देती है, जैसे वर्महोल वाली टाइम मशीन। पर वो एक बहुत बड़े अगर पर टिकी है।
+~ Einstein ki theory *kaagaz pe* kuch ajeeb raaste deti hai, jaise *wormhole* waali time machine. Par woh ek bahut bade *agar* pe tiki hai.
+## 7.03 | The grandfather paradox | hold=0.4 | kit=time-door,ishu | from=7.3
+V [MG] A sepia wedding photo (illustrated, fictional couple) on a wall; Ishu's silhouette steps in through the time door; on "पैदा ही नहीं होगे" his outline starts flickering out, then a loop arrow chases its tail. Label "GRANDFATHER PARADOX". [CHAR] Ishu think, small orbit lines round his head.
+R Photo in the top half; door and Ishu's silhouette below; the loop arrow circles the centre.
+ISHU: अच्छा मान लो, मशीन बन गई। मैं पीछे गया, और अपने दादाजी की शादी रुकवा दी। तो?
+~ Accha maan lo machine ban gayi. Main peeche gaya aur *dadaji ki shaadi* rukwa di. Toh?
+IVAI: तो तुम पैदा ही नहीं होगे। और अगर पैदा नहीं हुए, तो पीछे गया कौन?
+~ Toh tum *paida hi nahi* hoge. Aur paida nahi hue, toh peeche *gaya kaun*?
+ISHU: मेरा दिमाग़, गोल-गोल घूम रहा है।
+~ Mera dimaag *gol-gol* ghoom raha hai.
+## 7.04 | The honest answer | hold=0.6 | kit=stamp,rooftop,ivai,info-card | from=7.3, 7.4 | key=1 | draw=stamp | chars=ivai | label=CONJECTURE: NOT PROOF
+V [MG] The stamp "CONJECTURE" with its meaning "an educated guess, not proof" and the chip "Hawking, 1992 · chronology protection". [CHAR] IV-AI serious for the honest line.
+R Stamp in the centre of the upper half; IV-AI below the caption band.
+IVAI[E]: इसे ग्रैंडफ़ादर पैराडॉक्स कहते हैं। हॉकिंग का अंदाज़ा था, कि क़ुदरत ख़ुद ऐसी मशीन बनने नहीं देगी। पर ये अंदाज़ा है, सबूत नहीं। सच ये है, कि पीछे जाना मुमकिन है या नहीं, आज साइंस नहीं जानती।
+~ Ise *grandfather paradox* kehte hain. Hawking ka andaaza tha ki *kudrat khud* aisi machine banne nahi degi. Par ye andaaza hai, saboot nahi. Sach ye hai: peeche jaana mumkin hai ya nahi, *aaj science nahi jaanti*.
+## 7.05 | Seeing is time travel: the Sun | hold=0.4 | kit=sun,light-ray,info-card,ishu,ivai | from=8.1 | key=1 | draw=sun | label=≈ 8.3 MIN OLD
+V [3D] A photon leaves the lit Sun module (or the NASA/SDO image, credit NASA/SDO), a timer runs "≈ 8.3 min" as it crosses to Earth. [CHAR] Ishu deflated (think); IV-AI gentle point.
+R Sun at the top of the centre column, Earth at the bottom, the photon travels down; the timer between them.
+ISHU: तो कुल मिलाकर, पीछे जाने का कोई रास्ता नहीं?
+~ Toh kul milaakar, peeche jaane ka *koi raasta nahi*?
+IVAI[E]: जाने का, पता नहीं। पर देखने का एक रास्ता है, इशू। लाइट को सफ़र में टाइम लगता है। जो सूरज तुम देखते हो, वो लगभग सवा आठ मिनट पुराना है।
+~ Jaane ka, *pata nahi*. Par *dekhne* ka ek raasta hai, Ishu. Light ko safar mein time lagta hai. Jo Suraj tum dekhte ho, woh lagbhag *8.3 minute purana* hai.
+## 7.06 | Andromeda: 2.5 million years ago | hold=1.0 | kit=andromeda,starfield,timeline-card,info-card,ishu | from=8.2 | key=1 | draw=andromeda | label=LIGHT LEFT 2.5 MILLION YEARS AGO
+V [IMG/3D] Andromeda (M31): the Hubble mosaic on science.nasa.gov (NASA, ESA and the PHAT team; check the exact credit and licence on the item page) or a shader galaxy in the kit; then a naked-eye view: a faint smudge in a dark sky. A timeline rewinds 2,500,000 years to a stone-tool icon; chip "NASA: light left when our earliest ancestors figured out stone tools". [CHAR] Ishu surprised, then a slow smile.
+R Andromeda turned to lie along the frame's diagonal; the timeline runs vertically (today at the top, 2.5 million years ago at the bottom).
+IVAI[E]: और किसी साफ़, अंधेरी जगह से, रात में एंड्रोमेडा गैलेक्सी, एक धुंधले धब्बे जैसी, बिना दूरबीन के दिख सकती है। उसकी रोशनी, पच्चीस लाख साल पहले निकली थी।
+~ Saaf, andheri jagah se raat mein *Andromeda galaxy* ek dhundhle dhabbe jaisi *bina doorbeen* dikh sakti hai. Uski roshni *25 lakh saal* pehle nikli thi.
+ISHU[N]: रुको, रुको। पच्चीस लाख साल?
+~ Ruko, ruko. *25 lakh saal?*
+IVAI[E]: नासा के शब्दों में, तब, जब हमारे सबसे पुराने पूर्वज, पत्थर के औज़ार बनाना सीख रहे थे।
+~ NASA ke shabdon mein, tab jab hamare sabse puraane poorvaj *patthar ke auzaar* banana seekh rahe the.
+## 7.07 | The sky is an old photo album | hold=1.0 | kit=starfield,rooftop,ishu,ivai | from=8.2
+V [3D] The stars of the style-frame sky turn into tiny polaroids for a beat, each with a year on it, then back to stars. [CHAR] Two-shot, Ishu smiling up.
+R Stack as 1.02 with more sky: polaroid-stars fill the top half.
+ISHU: मतलब आसमान, एक पुराना फ़ोटो एल्बम है।
+~ Matlab aasmaan ek *purana photo album* hai.
+IVAI: हाँ। हर तारा, किसी और साल की तस्वीर। हम सब, हर रात, अतीत को देखते हैं।
+~ Haan. Har taara kisi aur saal ki tasveer. Hum sab har raat *ateet ko dekhte* hain.
+## 7.08 | Tomorrow: next story | hold=1.0 | kit=sun,rooftop,ivai,part-pill | only=S | from=8.4 | key=1 | draw=sun-out | chars=ishu,ivai | label=EPISODE 2 · TOMORROW
+V [MG] The Sun blinks out for a beat. End pill "Episode 2 · tomorrow" (variant A) or "Full story · long video" (variant B).
+R Sun in the upper third; the pill above the bottom UI zone.
+IVAI[S,E]: कल, नई कहानी। अगर सूरज एक सेकंड के लिए ग़ायब हो जाए, तो क्या होगा?
+~ *Kal*, nayi kahani: agar *Suraj 1 second* ke liye gayab ho jaaye, toh kya hoga?
+## 7.09 | Back to the party (long cut loop) | hold=0.8 | kit=party-room,photo-frame | only=L | from=8.3
+V [AI-plate] The cold-open party room again, now at dusk; the banner sags slightly; the wall clock reads late. Quote card (Hawking, 2012): "I sat there a long time, but no one came." in English. [CHAR] Ishu deadpan on the "invitation late" joke; IV-AI's screen laughs.
+R Long cut only.
+ISHU[L]: और हॉकिंग की पार्टी?
+~ Aur *Hawking ki party*?
+IVAI[L,E]: दो हज़ार बारह में उन्होंने बताया, मैं बहुत देर बैठा रहा, पर कोई नहीं आया।
+~ *2012* mein unhone bataya: "Main bahut der baitha raha, par *koi nahi aaya*."
+ISHU[L]: या फिर, भविष्य वालों को इनविटेशन देर से मिला।
+~ Ya phir future waalon ko *invitation der se* mila.
+
+# OUTRO | Outro (long video only) | Outro: a question for you
+## O.01 | Ask, next episode, end screen | hold=5.0 | kit=rooftop,ishu,ivai,end-screen,sun | from=8.4
+V [CHAR] Both to camera, wide two-shot; IV-AI gestures to a comment-bubble graphic; on Ishu's line the next-episode card "What if the Sun vanished for 1 second?" with a Sun that blinks out. The YouTube end screen (subscribe + 1 video slot) builds over the last 5 s hold and the closing line, calm music; the party balloons drift across so the loop to the cold open feels natural.
+R Long video only.
+IVAI[L,E]: सवाल तुमसे। अगर तुम भविष्य से देख रहे हो, तो कमेंट में बताना, वहाँ क्या चल रहा है।
+~ Sawaal tumse: agar tum *future se* dekh rahe ho, toh *comment* mein batana, wahan kya chal raha hai.
+ISHU[L,E]: और अगली बार का सवाल: अगर सूरज एक सेकंड के लिए ग़ायब हो जाए?
+~ Aur *agli baar* ka sawaal: agar *Suraj 1 second* ke liye gayab ho jaaye?
+IVAI[L,E]: मिलते हैं, ब्रह्मांड में।
+~ Milte hain, *Brahmand* mein.

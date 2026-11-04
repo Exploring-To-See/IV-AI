@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Brahmand style frame</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/build/three.module.js",
+          "three/addons/": "./assets/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      @font-face { font-family: "Anek Devanagari"; font-weight: 100 800; font-stretch: 75% 125%; src: url("assets/fonts/AnekDevanagari-VF.ttf") format("truetype"); }
+      @font-face { font-family: "Mukta"; font-weight: 500; src: url("assets/fonts/Mukta-Medium.ttf") format("truetype"); }
+      @font-face { font-family: "Mukta"; font-weight: 800; src: url("assets/fonts/Mukta-ExtraBold.ttf") format("truetype"); }
+      :root { --night: #0b1026; --abyss: #060915; --starlight: #f5f0e6; --mist: #a9b1d6; --marigold: #ffb547; }
+      body { margin: 0; background: var(--abyss); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--abyss); }
+      #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .layer img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+      #earthCam { position: absolute; inset: 0; transform-origin: 62% 70%; }
+      .bulb { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 236, 190, 0.95) 0 4%, rgba(255, 190, 90, 0.55) 9%, rgba(255, 160, 60, 0.18) 28%, rgba(255, 140, 40, 0) 62%); mix-blend-mode: screen; }
+      #tara { transform-origin: 1450px 902px; }
+      #steam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+      #plane { position: absolute; left: 0; top: 0; width: 6px; height: 6px; border-radius: 50%; background: #ff5a4a; box-shadow: 0 0 10px 3px rgba(255, 90, 74, 0.6); }
+      #endcard { position: absolute; inset: 0; pointer-events: none; }
+      #wordPool { position: absolute; left: 260px; top: 560px; width: 1000px; height: 520px; opacity: 0; background: radial-gradient(closest-side, rgba(4, 6, 16, 0.62), rgba(4, 6, 16, 0)); }
+      #meteor { position: absolute; left: 0; top: 0; width: 260px; height: 3px; border-radius: 3px; opacity: 0; transform-origin: 100% 50%;
+        background: linear-gradient(90deg, rgba(190, 210, 255, 0), rgba(220, 230, 255, 0.55) 70%, #ffffff); box-shadow: 0 0 8px rgba(200, 220, 255, 0.6); }
+      #wordWrap { position: absolute; left: 0; right: 0; top: 0; height: 1080px; }
+      #word { position: absolute; left: 520px; top: 640px; width: 480px; height: auto; opacity: 0;
+        }
+      #credit { position: absolute; left: 72px; right: 72px; bottom: 34px; text-align: center; font: 500 22px/1.35 "Mukta", sans-serif; color: var(--mist); opacity: 0; letter-spacing: 0.01em; }
+      #grain { position: absolute; inset: -64px; background-image: url("assets/art/grain.png"); background-size: 512px 512px; opacity: 0.075; mix-blend-mode: overlay; pointer-events: none; }
+      #vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 50% 48%, rgba(0, 0, 0, 0) 55%, rgba(3, 5, 14, 0.55) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="brahmand-style-frame" data-start="0" data-width="1920" data-height="1080" data-fps="30" data-duration="15">
+      <canvas id="gl" width="1920" height="1080" data-layout-allow-overflow></canvas>
+      <audio id="mix" src="assets/audio/style-frame-mix.wav" data-start="0" data-duration="15"></audio>
+
+      <!-- Earth: painted rooftop layers (src/paint.mjs), far to near; each moves down as the camera tilts up -->
+      <div id="earthCam">
+        <div class="layer" id="lSky"><img src="assets/art/sky-glow.png" alt="" /></div>
+        <div class="layer" id="lPlane"><div id="plane"></div></div>
+        <div class="layer" id="lFar"><img src="assets/art/city-far.png" alt="" /></div>
+        <div class="layer" id="lMid"><img src="assets/art/city-mid.png" alt="" /></div>
+        <div class="layer" id="lRoof">
+          <img src="assets/art/roof.png" alt="" />
+          <div id="bulbs"></div>
+          <div class="layer" id="taraWrap"><img id="tara" src="assets/art/tara.png" alt="Tara on the rooftop, looking up through binoculars" /></div>
+          <svg id="steam" viewBox="0 0 1920 1080"></svg>
+        </div>
+      </div>
+
+      <div id="endcard">
+        <div id="wordPool"></div>
+        <div id="meteor"></div>
+        <div id="wordWrap"><img id="word" src="assets/brand/wordmark.svg" alt="ब्रह्मांड" /></div>
+        <div id="credit">Saturn maps: Solar System Scope, CC BY 4.0, shaded and recoloured. Sky and Pathik: procedural. Pathik is fictional, not a real mission.</div>
+      </div>
+      <div id="grain"></div>
+      <div id="vignette"></div>
+    </div>
+
+    <script type="module">
+      import { buildCosmos, FOCAL, P0, P1 } from "./scene.js";
+
+      const DUR = 15;
+      const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const sm = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+      const inOut = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+      const outCubic = (k) => 1 - Math.pow(1 - k, 3);
+      const outQuint = (k) => 1 - Math.pow(1 - k, 5);
+
+      // ---- cues (seconds) ----
+      const TILT0 = 3.6, TILT1 = 7.8;
+      const GLIDE0 = 7.0, GLIDE1 = 10.6;
+      const TURN0 = 10.1, TURN1 = 11.1;
+      const BLINKS = [[11.4, 11.4 + 4 / 30], [13.9, 13.9 + 4 / 30]];
+      const WORD0 = 12.6;
+      // Pathik says "नमस्ते, तारा।" (Kokoro hm_omega, 0.92) from 11.75 s; mouth open where the voice is loud (src/audio.md)
+      const MOUTH = [[12.25, 12.65], [12.817, 12.95], [13.05, 13.317]];
+
+      function state(t) {
+        const u = inOut(clamp((t - TILT0) / (TILT1 - TILT0), 0, 1));
+        const pitch = lerp(P0, P1, u);
+        const g = clamp((t - GLIDE0) / (GLIDE1 - GLIDE0), 0, 1), k = outCubic(g);
+        const turn = outQuint(clamp((t - TURN0) / (TURN1 - TURN0), 0, 1));
+        const hover = Math.sin(t * 1.55) * 0.025;
+        let face = "rest";
+        for (const [a, b] of MOUTH) if (t >= a && t < b) face = "open";
+        for (const [a, b] of BLINKS) if (t >= a && t < b) face = "blink";
+        return {
+          u, pitch,
+          tiltPx: FOCAL * (Math.tan(pitch) - Math.tan(P0)),
+          yaw: -0.035 * sm(6.5, 15, t),
+          dolly: -0.3 * sm(6.0, 15, t), lift: 0.05 * sm(6.0, 15, t),
+          skyGain: lerp(0.42, 1.0, sm(0.1, 0.8, u)),
+          starGain: lerp(0.75, 1.0, sm(0.1, 0.8, u)),
+          dustGain: sm(0.55, 1.0, u),
+          planetDX: lerp(0.38, -0.08, clamp((t - 4) / 11, 0, 1)),
+          pathik: {
+            visible: t > GLIDE0 - 0.1,
+            x: lerp(-3.2, -0.85, k), y: lerp(-0.9, 0.175, k) + hover, z: lerp(-3.4, -2.35, k),
+            rx: 0.06 + 0.05 * Math.sin(t * 0.9),
+            ry: lerp(lerp(2.05, 1.5, k), 0.33, turn),
+            rz: lerp(lerp(0.34, 0.1, k), -0.07, turn) + 0.02 * Math.sin(t * 1.1),
+            dish: 0.035 * Math.sin(t * 1.55 + 1.6),
+            face,
+          },
+        };
+      }
+
+      // ---- Earth layers (DOM), driven by the same state so the tilt is one camera ----
+      const BULBS = [[368,537],[474,560],[580,578],[686,591],[792,598],[898,599],[1004,596],[1110,587],[1216,573],[1322,553],[1428,528],[1534,498],[1640,462],[1746,421]];
+      const bulbBox = document.getElementById("bulbs");
+      const bulbEls = BULBS.map(([x, y], i) => {
+        const d = document.createElement("div");
+        d.className = "bulb"; d.style.left = x + "px"; d.style.top = y + "px";
+        bulbBox.appendChild(d);
+        return { el: d, w: 1.1 + ((i * 7919) % 13) / 9, ph: (i * 2.39996) % 6.283 };
+      });
+      const steam = document.getElementById("steam");
+      const wisps = [0, 1, 2].map((i) => {
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", "M0 0 C-10 -18 10 -34 0 -52 C-8 -66 6 -80 0 -96");
+        p.setAttribute("fill", "none"); p.setAttribute("stroke", "rgba(245,240,230,0.55)"); p.setAttribute("stroke-width", "5");
+        p.setAttribute("stroke-linecap", "round"); p.style.filter = "blur(2.5px)";
+        steam.appendChild(p);
+        return { p, ph: i / 3 };
+      });
+      const L = (sel) => document.querySelector(sel);
+      const grainEl = L("#grain");
+      const earthCam = L("#earthCam"), lSky = L("#lSky"), lPlane = L("#lPlane"), lFar = L("#lFar"), lMid = L("#lMid"), lRoof = L("#lRoof"), tara = L("#tara"), plane = L("#plane");
+      function drawEarth(t, s) {
+        const off = s.tiltPx;
+        const gone = off > 1500;
+        earthCam.style.visibility = gone ? "hidden" : "visible";
+        if (gone) return;
+        earthCam.style.transform = `scale(${1 + 0.035 * sm(0, 4.4, t)})`;
+        lSky.style.transform = `translate3d(0, ${off * 0.92}px, 0)`;
+        lPlane.style.transform = `translate3d(0, ${off * 0.95}px, 0)`;
+        lFar.style.transform = `translate3d(0, ${off}px, 0)`;
+        lMid.style.transform = `translate3d(0, ${off * 1.1}px, 0)`;
+        lRoof.style.transform = `translate3d(0, ${off * 1.28}px, 0)`;
+        tara.style.transform = `scale(1, ${1 + 0.007 * Math.sin((t / 3.2) * 6.2832)}) rotate(${0.25 * Math.sin(t * 0.8)}deg)`;
+        for (const b of bulbEls) b.el.style.opacity = (0.72 + 0.2 * Math.sin(t * b.w + b.ph) + 0.08 * Math.sin(t * 7.3 + b.ph * 3)).toFixed(3);
+        for (const w of wisps) {
+          const k = (t / 2.6 + w.ph) % 1;
+          const x = 1150 + Math.sin((t + w.ph * 5) * 1.3) * 6 + (w.ph - 0.33) * 14;
+          const y = 838 - k * 70;
+          w.p.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(0.55 + k * 0.5).toFixed(3)})`);
+          w.p.setAttribute("opacity", (Math.sin(Math.PI * k) * 0.8).toFixed(3));
+        }
+        plane.style.transform = `translate3d(${(260 + t * 38).toFixed(1)}px, ${(250 - t * 6).toFixed(1)}px, 0)`;
+        plane.style.opacity = (t % 1.2) < 0.12 ? "1" : "0.12";
+      }
+
+      const cosmos = await buildCosmos(document.getElementById("gl"));
+      const proxy = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      let last = -1;
+      function draw() {
+        const t = proxy.t;
+        if (t === last) return;
+        last = t;
+        const st = state(t);
+        cosmos.render(t, st);
+        drawEarth(t, st);
+        const fr = Math.floor(t * 15); // film grain re-rolls 15 times a second, seeded by frame
+        grainEl.style.transform = `translate3d(${-((fr * 7919) % 61)}px, ${-((fr * 104729) % 59)}px, 0)`;
+      }
+      tl.to(proxy, { t: DUR, duration: DUR, ease: "none", onUpdate: draw }, 0);
+      // end card: the wordmark glows in, then the credit line
+      tl.fromTo("#word", { opacity: 0, y: 22, scale: 1.04, filter: "blur(14px) drop-shadow(0 0 10px rgba(255,214,150,0.65)) drop-shadow(0 0 34px rgba(255,181,71,0.55)) drop-shadow(0 0 90px rgba(255,160,60,0.35))" },
+        { opacity: 1, y: 0, scale: 1, filter: "blur(0px) drop-shadow(0 0 10px rgba(255,214,150,0.65)) drop-shadow(0 0 34px rgba(255,181,71,0.55)) drop-shadow(0 0 90px rgba(255,160,60,0.35))", duration: 1.3, ease: "power3.out", immediateRender: false }, WORD0);
+      tl.fromTo("#wordPool", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power2.out", immediateRender: false }, WORD0 - 0.2);
+      tl.fromTo("#meteor", { x: 300, y: 120, rotation: 24 }, { x: 760, y: 325, rotation: 24, duration: 0.55, ease: "power1.in", immediateRender: false }, 5.15);
+      tl.to("#meteor", { opacity: 1, duration: 0.12, ease: "none" }, 5.15);
+      tl.to("#meteor", { opacity: 0, duration: 0.2, ease: "power1.in" }, 5.5);
+      tl.fromTo("#credit", { opacity: 0 }, { opacity: 0.85, duration: 0.6, ease: "power2.out", immediateRender: false }, WORD0 + 1.2);
+      window.addEventListener("hf-seek", (e) => { proxy.t = e.detail.time; draw(); });
+      draw();
+      window.__timelines["brahmand-style-frame"] = tl;
+    </script>
+  </body>
+</html>

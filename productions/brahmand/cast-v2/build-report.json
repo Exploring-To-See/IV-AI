@@ -1,0 +1,71 @@
+{
+  "times": {
+    "ivai": "24.0 s",
+    "total": "63.5 s",
+    "ishu": "68.5 s",
+    "page": "36.4 s",
+    "sheet": "63.5 s"
+  },
+  "ivaiShotMs": {
+    "hero-talk": 9273,
+    "hero-think": 2019,
+    "hero-surprised": 1823,
+    "hero-point": 1682,
+    "turn-front": 1089,
+    "turn-three-quarter": 156,
+    "turn-side": 116,
+    "icon": 605
+  },
+  "ishuTimes": {
+    "A_heroFrameMs": 4889,
+    "A": "22.0 s",
+    "B_heroFrameMs": 4151,
+    "B": "19.4 s",
+    "C_heroFrameMs": 2425,
+    "C": "10.0 s",
+    "D_heroFrameMs": 2601,
+    "D": "13.2 s"
+  },
+  "pageAssetMs": {
+    "ishuSurprised": 1000,
+    "banner": 2624
+  },
+  "bannerSafeArea": {
+    "safe": {
+      "x": 507,
+      "y": 508,
+      "w": 1546,
+      "h": 423
+    },
+    "lockup": {
+      "x": 785.3555690063477,
+      "y": 568,
+      "w": 969.2888619873048,
+      "h": 210
+    },
+    "inside": true
+  },
+  "renderSpeed": {
+    "note": "median of 3, 1920x1080, this cloud container (4 CPUs, software WebGL). B includes rebuilding Ishu's meshes and face texture every shot (an upper bound); 2D includes building the SVG and rasterising it once (in a video the pose and mouth layers are rasterised once, then reused).",
+    "ivaiOnlyMs": 1769,
+    "ivaiPlusIshuBMs": 3787,
+    "ishu2DLayerMs": 1064,
+    "raw": {
+      "ivaiOnly": [
+        4470,
+        1510,
+        1769
+      ],
+      "ivaiPlusIshuB": [
+        3209,
+        3787,
+        3961
+      ],
+      "ishu2DLayer": [
+        1462,
+        1008,
+        1064
+      ]
+    }
+  }
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"res","type":"number","label":"Shader resolution scale (1 = 1920x1080, 0.5 for fast previews)","default":1,"min":0.25,"max":1,"step":0.25}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Brahmand black hole plate</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Mukta"; font-weight: 500; src: url("assets/fonts/Mukta-Medium.ttf") format("truetype"); }
+      body { margin: 0; background: #060915; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #060915; }
+      #bh { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      #note { position: absolute; left: 72px; bottom: 40px; font: 500 22px/1.3 "Mukta", sans-serif; color: #a9b1d6; opacity: 0.8; }
+    </style>
+  </head>
+  <body>
+    <!-- A WebGL fragment-shader plate (hyperframes-animation techniques.md section 13): a Schwarzschild black hole
+         ray-traced per pixel. Light bends around the hole (lensing), the hot disk is seen above AND below it,
+         the side turning toward us is brighter (Doppler beaming). Our own shader and our own procedural sky. -->
+    <div id="root" data-composition-id="brahmand-black-hole" data-start="0" data-width="1920" data-height="1080" data-fps="30" data-duration="6">
+      <canvas id="bh" width="1920" height="1080"></canvas>
+      <div id="note">Shader test: ray-traced gravitational lensing, procedural sky. Illustrative, not to scale.</div>
+    </div>
+    <script>
+      (function () {
+        var DUR = 6;
+        var vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+        var res = Math.min(1, Math.max(0.25, Number(vars.res) || 1));
+        var canvas = document.getElementById("bh");
+        canvas.width = Math.round(1920 * res);
+        canvas.height = Math.round(1080 * res);
+        var gl = null;
+        try { gl = canvas.getContext("webgl", { preserveDrawingBuffer: true, antialias: false }); } catch (e) { gl = null; }
+
+        var VS = "attribute vec2 p; varying vec2 v; void main(){ v = p*0.5+0.5; gl_Position = vec4(p,0.0,1.0); }";
+        var FS = [
+          "precision highp float;",
+          "varying vec2 v; uniform vec2 uRes; uniform float uT;",
+          "float h13(vec3 p){ p = fract(p*0.1031); p += dot(p, p.zyx+31.32); return fract((p.x+p.y)*p.z); }",
+          "float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);",
+          "  return mix(mix(mix(h13(i),h13(i+vec3(1,0,0)),f.x),mix(h13(i+vec3(0,1,0)),h13(i+vec3(1,1,0)),f.x),f.y),",
+          "             mix(mix(h13(i+vec3(0,0,1)),h13(i+vec3(1,0,1)),f.x),mix(h13(i+vec3(0,1,1)),h13(i+vec3(1,1,1)),f.x),f.y),f.z); }",
+          "float fbm(vec3 p){ float a=0.5, s=0.0; for(int i=0;i<4;i++){ s+=a*vn(p); p=p*2.07+3.1; a*=0.5; } return s; }",
+          // procedural sky: faint tonal nebula + stars, looked up by the bent ray's final direction
+          "vec3 sky(vec3 d){",
+          "  float n = fbm(d*2.2);",
+          "  vec3 c = vec3(0.004,0.006,0.016) + vec3(0.09,0.07,0.24)*pow(n,3.0)*0.6 + vec3(0.02,0.08,0.11)*pow(fbm(d*1.5+7.0),4.0);",
+          "  vec3 g = floor(d*300.0); float s = h13(g); vec3 o = vec3(h13(g+1.3),h13(g+2.7),h13(g+4.1));",
+          "  vec3 cp = (g+0.2+0.6*o)/300.0; float dd = length(d-normalize(cp))*300.0;",
+          "  float star = step(0.99, s) * exp(-dd*dd*5.0) * (0.22 + 1.8*pow(h13(g+9.0), 8.0));",
+          "  return c + vec3(star)*mix(vec3(0.8,0.88,1.0), vec3(1.0,0.85,0.65), h13(g+5.0));",
+          "}",
+          "void main(){",
+          "  vec2 uv = (v*2.0-1.0)*vec2(uRes.x/uRes.y, 1.0);",
+          "  float ang = 0.35 + uT*0.05;",
+          "  float dist = 21.0 - uT*0.6;",
+          "  float elev = 0.11 + 0.02*sin(uT*0.4);",
+          "  vec3 ro = vec3(sin(ang)*cos(elev), sin(elev), cos(ang)*cos(elev))*dist;",
+          "  vec3 fw = normalize(-ro), rt = normalize(cross(fw, vec3(0.0,1.0,0.0))), up = cross(rt, fw);",
+          "  vec3 rd = normalize(fw*2.1 + rt*uv.x + up*uv.y);",
+          "  rd = normalize(rd + rt*0.0);",
+          "  vec3 pos = ro, vel = rd;",
+          "  vec3 hv = cross(pos, vel); float h2 = dot(hv, hv);",
+          "  vec3 col = vec3(0.0); float tr = 1.0;",
+          "  for (int i = 0; i < 240; i++) {",
+          "    float r2 = dot(pos,pos); float r = sqrt(r2);",
+          "    if (r < 1.0) { tr = 0.0; break; }",
+          "    if (r > 45.0) break;",
+          "    float dt = clamp(0.035*r, 0.012, 0.8);",
+          "    vec3 acc = -1.5*h2*pos/(r2*r2*r);",
+          "    vec3 np = pos + vel*dt; vel = normalize(vel + acc*dt);",
+          "    if (pos.y*np.y < 0.0) {",
+          "      vec3 hit = mix(pos, np, pos.y/(pos.y-np.y)); float rr = length(hit.xz);",
+          "      if (rr > 3.0 && rr < 9.5) {",
+          "        float om = pow(rr, -1.5); float phi = atan(hit.z, hit.x) + uT*om*2.2;",
+          "        float sp = phi*2.0 + log(rr)*5.0;",
+          "        float tex = fbm(vec3(cos(sp)*1.5 + rr*1.2, sin(sp)*1.5, rr*0.7));",
+          "        float streak = fbm(vec3(rr*5.0, cos(phi)*2.0, sin(phi)*2.0));",
+          "        float temp = pow(3.0/rr, 1.8);",
+          "        vec3 tang = normalize(vec3(-hit.z, 0.0, hit.x));",
+          "        float beta = 0.55*sqrt(3.0/rr)*0.75;",
+          "        float dop = sqrt(1.0-beta*beta)/(1.0 - beta*dot(tang, -vel));",
+          "        float beam = pow(dop, 3.5);",
+          "        vec3 hot = mix(vec3(0.9,0.22,0.03), vec3(1.0,0.62,0.2), smoothstep(0.15,0.55,temp));",
+          "        hot = mix(hot, vec3(1.0,0.93,0.82), smoothstep(0.55,1.0,temp));",
+          "        float edge = smoothstep(3.0, 3.35, rr)*(1.0 - smoothstep(6.5, 9.5, rr));",
+          "        float dens = clamp((0.25 + 0.9*tex*tex + 0.35*streak)*edge, 0.0, 1.0)*0.9;",
+          "        col += tr*hot*dens*(0.3 + 2.6*temp)*beam*1.4;",
+          "        tr *= 1.0 - dens*0.85;",
+          "      }",
+          "    }",
+          "    pos = np;",
+          "  }",
+          "  col += tr*sky(normalize(vel));",
+          "  col = 1.0 - exp(-col*1.15);",
+          "  col = pow(col, vec3(1.0/1.9));",
+          "  float vig = 1.0 - 0.35*dot(v-0.5, v-0.5)*2.0;",
+          "  gl_FragColor = vec4(col*vig, 1.0);",
+          "}",
+        ].join("\n");
+
+        var draw;
+        if (gl) {
+          var sh = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+          var prog = gl.createProgram();
+          gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+          gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+          gl.linkProgram(prog);
+          gl.useProgram(prog);
+          var buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+          var loc = gl.getAttribLocation(prog, "p");
+          gl.enableVertexAttribArray(loc);
+          gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+          var uRes = gl.getUniformLocation(prog, "uRes"), uT = gl.getUniformLocation(prog, "uT");
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          gl.uniform2f(uRes, canvas.width, canvas.height);
+          draw = function (t) { gl.uniform1f(uT, t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+        } else {
+          // Canvas 2D fallback: a dark disc with a warm ring, so the plate still renders without WebGL
+          var c2 = canvas.getContext("2d");
+          draw = function (t) {
+            var w = canvas.width, h = canvas.height;
+            c2.fillStyle = "#060915"; c2.fillRect(0, 0, w, h);
+            var g = c2.createRadialGradient(w / 2, h / 2, h * 0.08, w / 2, h / 2, h * 0.4);
+            g.addColorStop(0, "#000"); g.addColorStop(0.3, "#000"); g.addColorStop(0.36, "#ffd9a0"); g.addColorStop(0.5, "#ff8a2a"); g.addColorStop(1, "rgba(255,120,40,0)");
+            c2.fillStyle = g; c2.beginPath(); c2.ellipse(w / 2, h / 2, h * 0.5, h * 0.16 + t, 0, 0, 7); c2.fill();
+            c2.fillStyle = "#000"; c2.beginPath(); c2.arc(w / 2, h / 2, h * 0.12, 0, 7); c2.fill();
+          };
+        }
+        var proxy = { t: 0 }, last = -1;
+        var tl = gsap.timeline({ paused: true });
+        tl.to(proxy, { t: DUR, duration: DUR, ease: "none", onUpdate: function () { if (proxy.t !== last) { last = proxy.t; draw(proxy.t); } } }, 0);
+        draw(0);
+        window.__timelines["brahmand-black-hole"] = tl;
+      })();
+    </script>
+  </body>
+</html>

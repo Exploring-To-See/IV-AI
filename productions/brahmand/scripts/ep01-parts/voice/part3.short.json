@@ -1,0 +1,216 @@
+{
+ "title": "Brahmand Ep01 Part 3 (Short)",
+ "gap_seconds": 0.3,
+ "lead_in_seconds": 0.0,
+ "tail_seconds": 1.0,
+ "characters": {
+  "ishu": {
+   "voice": "hm_psi",
+   "speed": 1.04,
+   "gain_db": 0,
+   "fx": "asetrate=24000*1.122462,aresample=24000,atempo=0.890899",
+   "note": "Ishu's existing Kokoro voice (productions/ivai-cast/cast/ishu/CHARACTER.md): hm_psi 1.04 then +2 semitones"
+  },
+  "ivai": {
+   "voice": "hm_omega",
+   "speed": 0.92,
+   "gain_db": 0,
+   "fx": "",
+   "note": "the probe's style-frame voice (hm_omega 0.92, 'Namaste'); the channel-2 IV-AI used hf_beta + chorus: Ishan picks"
+  }
+ },
+ "lines": [
+  {
+   "who": "ivai",
+   "tts": [
+    "उन्नीस सौ इकहत्तर में, चार घड़ियाँ हवाई जहाज़ से दुनिया घूमकर आईं, और उनका टाइम बदल चुका था।"
+   ],
+   "caption": [
+    "*1971* mein chaar ghadiyan *hawai jahaz* se duniya ghoomkar aayin, aur unka *time badal* chuka tha."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हेफ़ेले और कीटिंग नाम के दो वैज्ञानिक, चार एटॉमिक क्लॉक लेकर आम यात्री विमानों में बैठे।",
+    "पहले पूरब की तरफ़ दुनिया का एक चक्कर, फिर पश्चिम की तरफ़।"
+   ],
+   "caption": [
+    "*Hafele aur Keating* naam ke do vaigyanik, chaar atomic clock lekar aam yatri vimaanon mein baithe.",
+    "Pehle *poorab* ki taraf duniya ka ek chakkar, phir *pashchim* ki taraf."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "फिर?",
+    "घड़ियाँ बदलीं?"
+   ],
+   "caption": [
+    "Phir?",
+    "Ghadiyan *badlin*?"
+   ],
+   "hold_after": 0.2
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "पूरब वाले सफ़र में, उड़ती घड़ियाँ लगभग उनसठ नैनोसेकंड पीछे रह गईं।",
+    "और पश्चिम वाले सफ़र में, लगभग दो सौ तिहत्तर नैनोसेकंड आगे निकल गईं।"
+   ],
+   "caption": [
+    "Poorab waale safar mein ghadiyan lagbhag *59 nanosecond peeche*.",
+    "Pashchim waale mein lagbhag *273 nanosecond aage*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "रुको, रुको, एक मिनट!",
+    "पीछे भी, और आगे भी?",
+    "ये तो उल्टा-पुल्टा है।"
+   ],
+   "caption": [
+    "Ruko, ruko, *ek minute!*",
+    "Peeche bhi aur aage bhi?",
+    "Ye toh ulta-pulta hai."
+   ],
+   "hold_after": 0.8
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "क्योंकि दो असर एक साथ थे।",
+    "स्पीड, और ऊँचाई, जिसकी बात कल करेंगे।",
+    "धरती ख़ुद भी पूरब की तरफ़ घूमती है, तो पूरब वाला जहाज़, असल में ज़्यादा तेज़ चल रहा था।"
+   ],
+   "caption": [
+    "Kyunki do asar ek saath the:",
+    "*speed* aur *oonchaai*, jiski baat kal karenge.",
+    "Dharti khud bhi poorab ki taraf ghoomti hai, toh poorab waala jahaz asal mein *zyada tez* tha."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "और नतीजे, आइंस्टीन की थ्योरी से निकले अंदाज़ों के क़रीब बैठे।"
+   ],
+   "caption": [
+    "Aur nateeje Einstein ki theory ke *andaazon ke kareeb* baithe."
+   ],
+   "hold_after": 0.6
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "ये तो घड़ियों की बात हुई।",
+    "कुछ असली चीज़ भी?"
+   ],
+   "caption": [
+    "Ye toh ghadiyon ki baat hui.",
+    "Kuch *asli cheez* bhi?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "असली चीज़, इशू, अभी तुम्हारे सिर के ऊपर से गुज़र रही है।",
+    "म्यूऑन।"
+   ],
+   "caption": [
+    "Asli cheez, Ishu, abhi tumhare *sir ke upar* se guzar rahi hai:",
+    "*muon*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "म्यूऑन?",
+    "ये कौन सी मिठाई है?"
+   ],
+   "caption": [
+    "Muon?",
+    "Ye kaun si *mithai* hai?"
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "एक बहुत छोटा कण।",
+    "जब कॉस्मिक किरणें, वायुमंडल के ऊपरी हिस्से से टकराती हैं, तो म्यूऑन बनते हैं।",
+    "और ये औसतन, लगभग दो माइक्रोसेकंड में ख़त्म।"
+   ],
+   "caption": [
+    "Ek bahut chhota *kan*.",
+    "Cosmic kirnein jab vaayumandal ke upari hisse se takraati hain, toh muon bante hain.",
+    "Aur ye ausatan lagbhag *2.2 microsecond* mein khatam."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "दो माइक्रोसेकंड में, ये कितनी दूर जा पाएँगे?"
+   ],
+   "caption": [
+    "2 microsecond mein ye *kitni door* ja paayenge?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "लाइट की स्पीड से भी चलें, तो भी कोई साढ़े छह सौ मीटर।",
+    "ज़मीन से बहुत पहले, ख़त्म।"
+   ],
+   "caption": [
+    "Light ki speed se bhi chalein, toh bhi koi *660 metre*.",
+    "Zameen se bahut pehle *khatam*."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "पर तुमने कहा, अभी मेरे सिर के ऊपर से गुज़र रहे हैं।"
+   ],
+   "caption": [
+    "Par tumne kaha abhi *mere sir ke upar* se guzar rahe hain."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "यही तो!",
+    "वो ज़मीन तक पहुँचते हैं।",
+    "क्योंकि हमारे हिसाब से, उनकी घड़ी धीमी चलती है।",
+    "उनके दो माइक्रोसेकंड, हमारे लिए कई गुना लंबे हो जाते हैं।"
+   ],
+   "caption": [
+    "Yahi toh!",
+    "Woh zameen tak pahunchte",
+    "hain, kyunki hamare hisaab se unki *ghadi dheemi*",
+    "hai. Unke 2 microsecond hamare liye *kai guna lambe*."
+   ],
+   "hold_after": 0.8
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "कल, भाग चार में: क्यों ऊँची बिल्डिंग की आख़िरी मंज़िल वाला, जल्दी बूढ़ा होता है।"
+   ],
+   "caption": [
+    "*Kal, Part 4*: kyun oonchi building ki *aakhri manzil* waala *jaldi boodha* hota hai."
+   ],
+   "hold_after": 1.0
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+  "title": "Chand pe din kitna lamba?",
+  "duration": 17.76,
+  "sample_rate": 24000,
+  "lines": [
+    {
+      "who": "dadi",
+      "start": 0.5,
+      "end": 3.91,
+      "captions": [
+        {
+          "start": 0.5,
+          "end": 2.42,
+          "text": "Botu, *chand* pe ek din"
+        },
+        {
+          "start": 2.42,
+          "end": 3.91,
+          "text": "kitna lamba hota hai?"
+        }
+      ]
+    },
+    {
+      "who": "botu",
+      "start": 4.16,
+      "end": 9.09,
+      "captions": [
+        {
+          "start": 4.16,
+          "end": 6.6,
+          "text": "Dadi, lagbhag *29.5* din!"
+        },
+        {
+          "start": 6.6,
+          "end": 7.93,
+          "text": "15 din dhoop,"
+        },
+        {
+          "start": 7.93,
+          "end": 9.09,
+          "text": "phir 15 din *raat*."
+        }
+      ]
+    },
+    {
+      "who": "dadi",
+      "start": 9.34,
+      "end": 13.15,
+      "captions": [
+        {
+          "start": 9.34,
+          "end": 10.26,
+          "text": "Arre baap re!"
+        },
+        {
+          "start": 10.26,
+          "end": 12.22,
+          "text": "Itne mein toh poora *mahina*"
+        },
+        {
+          "start": 12.22,
+          "end": 13.15,
+          "text": "nikal jaata hai."
+        }
+      ]
+    },
+    {
+      "who": "botu",
+      "start": 13.4,
+      "end": 16.56,
+      "captions": [
+        {
+          "start": 13.4,
+          "end": 15.06,
+          "text": "Bilkul! Chand ka *ek din*,"
+        },
+        {
+          "start": 15.06,
+          "end": 16.56,
+          "text": "hamara *ek mahina*."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+<title>Chai Pe AI Playground</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow phone-first column, like a stall menu board: Botu greets, then three counters (Scam ya Sahi, Prompt Banao, AI Shabdkosh). */
+:root {
+  --paper: #FFF4E0;
+  --card: #FFFBF3;
+  --chai: #6B4226;
+  --ink: #1E1A17;
+  --muted: #7A6656;
+  --line: #EBD9BE;
+  --masala: #FF7A1A;
+  --masala-ink: #B4500A;
+  --sahi: #1F8F5A;
+  --ai: #D93C42;
+  --sahi-bg: #E3F4EA;
+  --ai-bg: #FCE6E6;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1B1511; --card: #261D17; --chai: #E7C49E; --ink: #FFF4E0; --muted: #BFA88F; --line: #3D2F25;
+    --masala: #FF8A33; --masala-ink: #FFA25C; --sahi: #4CC98A; --ai: #FF6B70; --sahi-bg: #17352A; --ai-bg: #3A1C1E;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1B1511; --card: #261D17; --chai: #E7C49E; --ink: #FFF4E0; --muted: #BFA88F; --line: #3D2F25;
+  --masala: #FF8A33; --masala-ink: #FFA25C; --sahi: #4CC98A; --ai: #FF6B70; --sahi-bg: #17352A; --ai-bg: #3A1C1E;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 640px; margin: 0 auto; padding-block: 24px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; text-wrap: balance; color: var(--ink); }
+h1 { font-size: clamp(2.2rem, 8vw, 3rem); font-weight: 800; }
+h2 { font-size: 1.6rem; font-weight: 800; }
+p { margin: 0; }
+.eyebrow { font-family: var(--display); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--masala-ink); }
+
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+.hero svg { width: 108px; height: auto; }
+.hero .lead { color: var(--muted); margin-top: 6px; }
+.hero h1 span { color: var(--masala); }
+@media (max-width: 420px) { .hero { grid-template-columns: 1fr; } .hero svg { width: 92px; } }
+.steam path { animation: rise 2.6s ease-out infinite; transform-origin: center; }
+.steam path:nth-child(2) { animation-delay: .8s; }
+.steam path:nth-child(3) { animation-delay: 1.6s; }
+@keyframes rise { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .steam path { animation: none; opacity: .8; } }
+
+nav.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+nav.tabs button { font: 700 1rem var(--display); padding: 8px 16px 6px; border-radius: 999px; border: 2px solid var(--chai); background: transparent; color: var(--chai); cursor: pointer; }
+nav.tabs button[aria-selected="true"] { background: var(--chai); color: var(--paper); }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--masala); outline-offset: 2px; }
+
+section.panel { display: flex; flex-direction: column; gap: 16px; }
+.counter { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: block; }
+.dots i.ok { background: var(--sahi); } .dots i.bad { background: var(--ai); } .dots i.now { background: var(--masala); }
+
+.situation { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.situation .from { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.situation .msg { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.3; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choices button { font: 800 1.35rem var(--display); padding: 14px 10px 10px; border-radius: 14px; border: 3px solid currentColor; background: transparent; cursor: pointer; }
+.choices .scam { color: var(--ai); } .choices .sahi { color: var(--sahi); }
+.choices button:disabled { cursor: default; opacity: .45; }
+.choices button.picked { opacity: 1; }
+.verdict { border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.verdict.good { background: var(--sahi-bg); } .verdict.bad { background: var(--ai-bg); }
+.verdict strong { font-family: var(--display); font-size: 1.2rem; }
+.verdict .rule { font-weight: 600; }
+.primary { align-self: flex-start; font: 800 1.1rem var(--display); background: var(--masala); color: #1E1A17; border: 0; border-radius: 999px; padding: 10px 22px 8px; cursor: pointer; }
+.result { text-align: left; display: flex; flex-direction: column; gap: 10px; }
+.result .score { font-family: var(--display); font-weight: 800; font-size: 3rem; color: var(--masala); font-variant-numeric: tabular-nums; line-height: 1; }
+
+.form { display: grid; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-weight: 600; font-size: .95rem; }
+.field .hint { color: var(--muted); font-size: .85rem; }
+select, input, textarea { font: 1rem var(--body); color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; width: 100%; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 420px) { .row2 { grid-template-columns: 1fr; } }
+.prompt-out { background: var(--card); border: 2px dashed var(--masala); border-radius: 16px; padding: 16px; font-size: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copyrow { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.copyrow .ok { color: var(--sahi); font-weight: 600; }
+.tip { color: var(--muted); font-size: .9rem; }
+
+dl.words { margin: 0; display: grid; gap: 0; }
+dl.words div { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 9.5rem 1fr; gap: 12px; }
+dl.words div:last-child { border-bottom: 1px solid var(--line); }
+dl.words dt { font-family: var(--display); font-weight: 800; font-size: 1.15rem; color: var(--chai); }
+dl.words dd { margin: 0; min-width: 0; }
+dl.words dd em { display: block; color: var(--muted); font-style: normal; font-size: .9rem; margin-top: 4px; }
+@media (max-width: 420px) { dl.words div { grid-template-columns: 1fr; gap: 2px; } }
+
+footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+footer b { color: var(--ink); }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <svg viewBox="0 0 120 150" role="img" aria-label="Botu, the Chai Pe AI robot">
+      <g class="steam" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round">
+        <path d="M44 30 q-6 -8 0 -16 q6 -8 0 -16"/>
+        <path d="M60 28 q-6 -8 0 -16 q6 -8 0 -16"/>
+        <path d="M76 30 q-6 -8 0 -16 q6 -8 0 -16"/>
+      </g>
+      <path d="M28 38 h64 l-7 52 a8 8 0 0 1 -8 7 h-34 a8 8 0 0 1 -8 -7 z" fill="var(--card)" stroke="var(--chai)" stroke-width="4"/>
+      <path d="M31 52 h58 l-5 37 a6 6 0 0 1 -6 5 h-36 a6 6 0 0 1 -6 -5 z" fill="#C8873F"/>
+      <path d="M38 44 v40 M60 44 v44 M82 44 v40" stroke="var(--chai)" stroke-opacity=".18" stroke-width="3"/>
+      <circle cx="49" cy="68" r="5" fill="#1E1A17"/>
+      <circle cx="71" cy="68" r="5" fill="#1E1A17"/>
+      <path d="M52 80 q8 6 16 0" fill="none" stroke="#1E1A17" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="36" y="100" width="48" height="34" rx="14" fill="var(--masala)"/>
+      <circle cx="60" cy="117" r="5" fill="var(--paper)"/>
+      <path d="M36 110 q-16 -4 -18 -20" fill="none" stroke="var(--chai)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M84 110 q14 4 18 18" fill="none" stroke="var(--chai)" stroke-width="5" stroke-linecap="round"/>
+      <rect x="44" y="134" width="10" height="12" rx="4" fill="var(--chai)"/>
+      <rect x="66" y="134" width="10" height="12" rx="4" fill="var(--chai)"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Chai Pe AI · Playground</p>
+      <h1>AI seekho, <span>chai ke time mein.</span></h1>
+      <p class="lead">Botu ki stall pe teen khel: scam pakdo, apna prompt banao, aur AI ke shabd samjho. Phone pe, free, bina login.</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Playground sections">
+    <button role="tab" id="tab-scam" aria-controls="scam" aria-selected="true">Scam ya Sahi?</button>
+    <button role="tab" id="tab-prompt" aria-controls="prompt" aria-selected="false">Prompt Banao</button>
+    <button role="tab" id="tab-shabd" aria-controls="shabd" aria-selected="false">AI Shabdkosh</button>
+  </nav>
+
+  <section class="panel" id="scam" role="tabpanel" aria-labelledby="tab-scam">
+    <div>
+      <h2>Scam ya Sahi?</h2>
+      <p class="tip">Har situation padho. Scam lag raha hai ya bilkul theek? Choose karo, phir Botu ka rule yaad rakho.</p>
+    </div>
+    <div class="counter"><span id="qcount">Sawaal 1 / 6</span><span class="dots" id="dots" aria-hidden="true"></span></div>
+    <div id="quiz"></div>
+  </section>
+
+  <section class="panel" id="prompt" role="tabpanel" aria-labelledby="tab-prompt" hidden>
+    <div>
+      <h2>Prompt Banao</h2>
+      <p class="tip">AI ko jitna saaf batao, utna achha jawab. Neeche bharo, Botu tumhara prompt likh dega. Copy karke ChatGPT, Gemini ya Meta AI mein paste karo.</p>
+    </div>
+    <form class="form" id="pform">
+      <div class="field">
+        <label for="task">Kya kaam hai?</label>
+        <select id="task">
+          <option value="leave">Office ke liye chhutti ki application</option>
+          <option value="wish">Birthday wish (family WhatsApp group ke liye)</option>
+          <option value="explain">Koi mushkil cheez simple mein samjhao</option>
+          <option value="shop">Dukaan ke liye WhatsApp offer message</option>
+          <option value="plan">Hafte ka khaana plan, budget mein</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="detail">Details (jitna zyada, utna behtar)</label>
+        <textarea id="detail" rows="3">Mujhe 28 se 30 October tak chhutti chahiye, bhai ki shaadi hai. Manager ka naam Mr. Sharma.</textarea>
+        <span class="hint">Naam, tareekh, jagah, budget. OTP, Aadhaar ya password kabhi mat likho.</span>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="tone">Tone</label>
+          <select id="tone">
+            <option value="polite and formal">Formal aur polite</option>
+            <option value="warm and friendly">Pyaar bhara, friendly</option>
+            <option value="funny but respectful">Thoda funny</option>
+            <option value="simple, like explaining to a 12-year-old">Bilkul simple</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lang">Bhasha</label>
+          <select id="lang">
+            <option value="simple English">Simple English</option>
+            <option value="Hindi (Devanagari script)">Hindi</option>
+            <option value="Hinglish (Hindi in Roman letters)">Hinglish</option>
+            <option value="Bengali">Bengali</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="len">Kitna lamba?</label>
+        <select id="len">
+          <option value="under 120 words">Chhota (120 words tak)</option>
+          <option value="under 60 words">Bahut chhota (60 words tak)</option>
+          <option value="about 250 words">Detail mein (250 words)</option>
+        </select>
+      </div>
+    </form>
+    <div class="prompt-out" id="out" aria-live="polite"></div>
+    <div class="copyrow">
+      <button class="primary" type="button" id="copy">Prompt copy karo</button>
+      <span id="copied" class="ok" hidden>Copy ho gaya. Ab AI app mein paste karo.</span>
+    </div>
+    <p class="tip">Botu ka rule: AI ka jawab hamesha ek baar khud padho. Galti ho sakti hai, aur bhejne wale tum ho.</p>
+  </section>
+
+  <section class="panel" id="shabd" role="tabpanel" aria-labelledby="tab-shabd" hidden>
+    <div>
+      <h2>AI Shabdkosh</h2>
+      <p class="tip">Sabse zyada sune jaane wale AI shabd, chai-wale bhaiya ki bhasha mein.</p>
+    </div>
+    <dl class="words">
+      <div><dt>AI</dt><dd>Computer program jo bahut saare examples dekh ke likhna, bolna, tasveer banana seekh gaya.<em>Jaise naya ladka jo stall pe roz dekh ke chai banana seekh jaata hai.</em></dd></div>
+      <div><dt>Chatbot</dt><dd>AI jisse tum chat karte ho, jaise ChatGPT, Gemini ya WhatsApp mein Meta AI.<em>Sawaal likho, jawab milta hai.</em></dd></div>
+      <div><dt>Prompt</dt><dd>Jo tum AI ko likh ke bolte ho. Saaf prompt, achha jawab.<em>"Chai do" vs "kam cheeni, adrak wali, cutting do".</em></dd></div>
+      <div><dt>Deepfake</dt><dd>AI se banaya nakli video ya photo jisme koi asli insaan kuch aisa karta dikhe jo usne kiya hi nahi.<em>Famous chehra + "paise double" = ruk jao.</em></dd></div>
+      <div><dt>Voice clone</dt><dd>AI jo kisi ki awaaz ki nakal kar sakta hai, chhoti si recording se bhi.<em>Isliye family mein ek code word rakho.</em></dd></div>
+      <div><dt>Galat jawab</dt><dd>AI kabhi kabhi poore confidence se galat baat bol deta hai. Ise "hallucination" bhi kehte hain.<em>Dawai, paisa, kanoon: hamesha expert se confirm karo.</em></dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <p><b>Chai Pe AI</b> · Roz ek AI trick, Instagram aur YouTube pe. Jald aa raha hai.</p>
+    <p>Yeh page sirf seekhne ke liye hai. Scam lage toh National Cyber Crime helpline 1930 pe call karo ya cybercrime.gov.in pe report karo.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('nav.tabs button'));
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('aria-controls')); }); });
+  var h = (location.hash || '').slice(1);
+  if (h === 'scam' || h === 'prompt' || h === 'shabd') show(h);
+
+  // Scam ya Sahi quiz
+  var Q = [
+    { from: 'Phone call', msg: '"Main bank se bol raha hoon. Aapka KYC expire ho gaya hai. Abhi aaye OTP batao, warna account band."', scam: true,
+      why: 'RBI ki salah: OTP, PIN ya password kisi ko bhi mat do. KYC ke naam pe darana scam ka purana tareeka hai.', rule: 'Phone kaato. Bank ki official website se number lo aur khud call karo.' },
+    { from: 'Call, beta ki awaaz mein', msg: '"Papa, accident ho gaya. Abhi ₹20,000 is number pe bhejo. Mummy ko mat batana."', scam: true,
+      why: 'AI kisi ki awaaz ki nakal kar sakta hai. Jaldi + secret + paisa = khatre ka nishaan.', rule: 'Phone rakho, beta ko uske saved number pe khud call karo. Family code word rakho.' },
+    { from: 'Tumne khud kiya', msg: 'ChatGPT se chhutti ki application likhwayi, ek baar padhi, apna naam aur tareekh theek ki, phir manager ko bheji.', scam: false,
+      why: 'Yeh AI ka sahi use hai: AI ne draft likha, tumne check kiya.', rule: 'AI ka likha hamesha bhejne se pehle padho.' },
+    { from: 'WhatsApp forward', msg: 'Video mein ek famous actor bol raha hai: "Is app mein ₹5,000 lagao, ek hafte mein double milega."', scam: true,
+      why: 'Aise videos AI se nakli banaye ja sakte hain, aur "paise double" ka vaada khud mein khatra hai.', rule: 'Kisi video ke bharose paisa mat lagao. Forward bhi mat karo.' },
+    { from: 'Tumne khud kiya', msg: 'Google Lens se dawai ke packet ka English likha Hindi mein translate kiya, phir doctor se dose confirm kiya.', scam: false,
+      why: 'Translate ke liye AI badhiya hai. Dose ka faisla doctor ka.', rule: 'Samajhne ke liye AI, faisle ke liye expert.' },
+    { from: 'SMS link', msg: '"Free ₹500 recharge! Is link pe apna Aadhaar number aur selfie upload karo."', scam: true,
+      why: 'Free inaam ke badle ID aur photo maangna scam ka purana tareeka hai.', rule: 'Anjaan link pe ID, photo ya OTP kabhi mat do.' }
+  ];
+  var i = 0, score = 0, marks = [];
+  var quiz = document.getElementById('quiz'), qcount = document.getElementById('qcount'), dots = document.getElementById('dots');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function drawDots() {
+    dots.innerHTML = Q.map(function (_, k) {
+      var c = k < marks.length ? (marks[k] ? 'ok' : 'bad') : (k === i ? 'now' : '');
+      return '<i class="' + c + '"></i>';
+    }).join('');
+  }
+  function render() {
+    drawDots();
+    if (i >= Q.length) {
+      qcount.textContent = 'Khel khatam';
+      var line = score === Q.length ? 'Ekdum pakka! Ab yeh page family group mein bhejo.' :
+                 score >= 4 ? 'Badhiya! Bas ek do rule aur yaad rakho.' : 'Koi baat nahi. Ek baar aur khelo, rules yaad ho jayenge.';
+      quiz.innerHTML = '<div class="result"><span class="score">' + score + ' / ' + Q.length + '</span><p>' + line + '</p>' +
+        '<button class="primary" type="button" id="again">Phir se khelo</button></div>';
+      document.getElementById('again').addEventListener('click', function () { i = 0; score = 0; marks = []; render(); });
+      return;
+    }
+    var q = Q[i];
+    qcount.textContent = 'Sawaal ' + (i + 1) + ' / ' + Q.length;
+    quiz.innerHTML = '<div class="situation"><span class="from">' + esc(q.from) + '</span><p class="msg">' + esc(q.msg) + '</p></div>' +
+      '<div class="choices"><button type="button" class="scam" data-v="1">Scam</button><button type="button" class="sahi" data-v="0">Sahi</button></div>' +
+      '<div id="verdict"></div>';
+    Array.prototype.forEach.call(quiz.querySelectorAll('.choices button'), function (b) {
+      b.addEventListener('click', function () { answer(b); });
+    });
+  }
+  function answer(b) {
+    var q = Q[i], pickedScam = b.getAttribute('data-v') === '1', right = pickedScam === q.scam;
+    if (right) score++;
+    marks.push(right);
+    Array.prototype.forEach.call(quiz.querySelectorAll('.choices button'), function (x) { x.disabled = true; });
+    b.classList.add('picked');
+    var v = document.getElementById('verdict');
+    v.innerHTML = '<div class="verdict ' + (right ? 'good' : 'bad') + '"><strong>' + (right ? 'Sahi pakda!' : 'Arre, yeh ' + (q.scam ? 'scam tha.' : 'theek tha.')) + '</strong>' +
+      '<p>' + esc(q.why) + '</p><p class="rule">Botu ka rule: ' + esc(q.rule) + '</p></div>' +
+      '<button class="primary" type="button" id="next" style="margin-top:12px">' + (i + 1 < Q.length ? 'Agla sawaal' : 'Score dekho') + '</button>';
+    drawDots();
+    var n = document.getElementById('next');
+    n.addEventListener('click', function () { i++; render(); });
+    n.focus();
+  }
+  render();
+
+  // Prompt builder
+  var tasks = {
+    leave: 'Write a leave application to my manager.',
+    wish: 'Write a birthday wish I can post in my family WhatsApp group.',
+    explain: 'Explain this topic to me.',
+    shop: 'Write a WhatsApp message announcing an offer at my shop.',
+    plan: 'Make a 7-day home food plan for my family.'
+  };
+  var ids = ['task', 'detail', 'tone', 'lang', 'len'];
+  var out = document.getElementById('out');
+  function build() {
+    var v = {}; ids.forEach(function (k) { v[k] = document.getElementById(k).value.trim(); });
+    var lines = [
+      'You are a helpful assistant for an ordinary person in India.',
+      tasks[v.task],
+      v.detail ? 'Details: ' + v.detail : 'Ask me for the details you need before writing.',
+      'Tone: ' + v.tone + '.',
+      'Write it in ' + v.lang + ', ' + v.len + '.',
+      'Use simple everyday words. If something important is missing, ask me one question first.'
+    ];
+    out.textContent = lines.join('\n');
+  }
+  ids.forEach(function (k) { var el = document.getElementById(k); el.addEventListener('input', build); el.addEventListener('change', build); });
+  document.getElementById('pform').addEventListener('submit', function (e) { e.preventDefault(); });
+  build();
+  var copied = document.getElementById('copied');
+  document.getElementById('copy').addEventListener('click', function () {
+    var text = out.textContent;
+    function selectIt() { var r = document.createRange(); r.selectNodeContents(out); var s = getSelection(); s.removeAllRanges(); s.addRange(r); copied.textContent = 'Text select ho gaya. Ab Copy dabao.'; copied.hidden = false; }
+    try {
+      navigator.clipboard.writeText(text).then(function () { copied.textContent = 'Copy ho gaya. Ab AI app mein paste karo.'; copied.hidden = false; }, selectIt);
+    } catch (e) { selectIt(); }
+  });
+})();
+</script>

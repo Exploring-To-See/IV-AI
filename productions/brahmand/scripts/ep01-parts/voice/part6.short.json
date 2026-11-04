@@ -1,0 +1,212 @@
+{
+ "title": "Brahmand Ep01 Part 6 (Short)",
+ "gap_seconds": 0.3,
+ "lead_in_seconds": 0.0,
+ "tail_seconds": 1.0,
+ "characters": {
+  "ishu": {
+   "voice": "hm_psi",
+   "speed": 1.04,
+   "gain_db": 0,
+   "fx": "asetrate=24000*1.122462,aresample=24000,atempo=0.890899",
+   "note": "Ishu's existing Kokoro voice (productions/ivai-cast/cast/ishu/CHARACTER.md): hm_psi 1.04 then +2 semitones"
+  },
+  "ivai": {
+   "voice": "hm_omega",
+   "speed": 0.92,
+   "gain_db": 0,
+   "fx": "",
+   "note": "the probe's style-frame voice (hm_omega 0.92, 'Namaste'); the channel-2 IV-AI used hf_beta + chorus: Ishan picks"
+  }
+ },
+ "lines": [
+  {
+   "who": "ivai",
+   "tts": [
+    "रॉकेट में एक साल, और धरती पर दस साल।",
+    "ये कहानी नहीं, आइंस्टीन का हिसाब है।"
+   ],
+   "caption": [
+    "Rocket mein *1 saal*, aur dharti pe *10 saal*.",
+    "Ye kahani nahi, *Einstein ka hisaab* hai."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो सीधी बात।",
+    "भविष्य में जाना, मुमकिन है?"
+   ],
+   "caption": [
+    "Toh seedhi baat:",
+    "*future mein jaana* mumkin hai?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हाँ।",
+    "और ये साइंस की सबसे पक्की बातों में से एक है।",
+    "तेज़ भागो, या भारी चीज़ के पास जाओ, तो तुम्हारा टाइम धीमा, और दुनिया आगे।",
+    "लौटोगे, तो उनके भविष्य में।"
+   ],
+   "caption": [
+    "Haan.",
+    "Aur ye science ki sabse *pakki* baaton mein se ek hai.",
+    "Tez bhaago ya bhaari cheez ke paas jao: tumhara time dheema, duniya aage.",
+    "Lautoge toh unke *future* mein."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो कोई गया है?"
+   ],
+   "caption": [
+    "Toh *koi gaya* hai?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "थोड़ा सा।",
+    "इंटरनेशनल स्पेस स्टेशन, लगभग चार सौ किलोमीटर ऊपर, लगभग अट्ठाईस हज़ार किलोमीटर प्रति घंटा की स्पीड से घूमता है।"
+   ],
+   "caption": [
+    "Thoda sa.",
+    "*International Space Station* lagbhag *400 km* upar, lagbhag *28,000 km/h* se ghoomta hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "वहाँ स्पीड वाला असर, ऊँचाई वाले असर से बड़ा है।",
+    "हमारा हिसाब कहता है, छह महीने स्टेशन पर रहने वाला, लौटकर हमसे लगभग साढ़े चार मिलीसेकंड कम बूढ़ा होता है।"
+   ],
+   "caption": [
+    "Wahan speed waala asar oonchaai waale se bada hai.",
+    "Hamara hisaab: *6 mahine* station pe rehne waala lagbhag *4.5 millisecond* kam boodha."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "साढ़े चार मिलीसेकंड!",
+    "ये तो किसी भी एंटी-एजिंग क्रीम से कम असर है।"
+   ],
+   "caption": [
+    "4.5 millisecond!",
+    "Ye toh kisi bhi *anti-ageing cream* se kam asar hai."
+   ],
+   "hold_after": 0.6
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और अगर कोई सच में लाइट के पास पहुँच जाए?"
+   ],
+   "caption": [
+    "Aur agar koi sach mein *light ke paas* pahunch jaaye?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "तब खेल बदलता है।",
+    "रॉकेट लाइट की निन्यानवे दशमलव पाँच प्रतिशत स्पीड से जाए, तो अंदर की घड़ी लगभग दस गुना धीमी।",
+    "रॉकेट में एक साल, धरती पर दस साल।"
+   ],
+   "caption": [
+    "Tab khel badalta hai.",
+    "Rocket light ki *99.5%* speed se jaaye, toh andar ki ghadi lagbhag *10 guna dheemi*.",
+    "Rocket mein *1 saal*, dharti pe *10 saal*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मतलब मैं जाऊँ, एक साल घूमूँ, लौटूँ, तो मेरा जुड़वाँ भाई, मुझसे नौ साल बड़ा हो चुका होगा?"
+   ],
+   "caption": [
+    "Matlab main jaaun, ek saal ghoomun, lautun, toh mera *judwaan bhai* mujhse *9 saal bada*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "बिल्कुल।",
+    "इसे ट्विन पैराडॉक्स कहते हैं।",
+    "पैराडॉक्स सिर्फ़ नाम का है, हिसाब पक्का है।",
+    "मुश्किल बस इंजन की है।"
+   ],
+   "caption": [
+    "Bilkul.",
+    "Ise *twin paradox* kehte hain.",
+    "Paradox sirf naam ka, hisaab pakka.",
+    "Mushkil bas *engine* ki hai."
+   ],
+   "hold_after": 0.8
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "क्यों?",
+    "बड़ा इंजन बना लो।"
+   ],
+   "caption": [
+    "*Kyun?*",
+    "Bada engine bana lo."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "क्योंकि लाइट के जितना पास जाओ, एनर्जी की ज़रूरत उतनी तेज़ी से बढ़ती है।",
+    "और लाइट से तेज़, कोई चीज़ जा ही नहीं सकती।",
+    "ऐसा रॉकेट, आज किसी के पास नहीं।"
+   ],
+   "caption": [
+    "Kyunki light ke jitna paas jao, *energy* ki zaroorat utni tezi se badhti hai.",
+    "Aur *light se tez* koi cheez ja hi nahi sakti.",
+    "Aisa rocket aaj kisi ke paas *nahi*."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "ठीक है, भविष्य का टिकट मिल सकता है।",
+    "पर असली सवाल तो उल्टा है।",
+    "क्या मैं पीछे जा सकता हूँ?"
+   ],
+   "caption": [
+    "Theek hai, *future* ka ticket mil sakta hai.",
+    "Par asli sawaal ulta hai.",
+    "Kya main *peeche* ja sakta hoon?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "कल, भाग सात में।",
+    "साइंस का सबसे अजीब कमरा।"
+   ],
+   "caption": [
+    "*Kal, Part 7.* Science",
+    "ka *sabse ajeeb kamra*."
+   ],
+   "hold_after": 1.2
+  }
+ ]
+}

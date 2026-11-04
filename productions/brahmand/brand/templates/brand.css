@@ -1,0 +1,16 @@
+/* Brahmand brand tokens for HTML templates (same values as src/tokens.mjs) */
+@font-face { font-family: 'Anek'; src: url('../fonts/AnekDevanagari-VF.ttf'); font-weight: 100 800; font-stretch: 75% 125%; }
+@font-face { font-family: 'Mukta'; src: url('../fonts/Mukta-Medium.ttf'); font-weight: 500; }
+@font-face { font-family: 'Mukta'; src: url('../fonts/Mukta-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: 'Mukta'; src: url('../fonts/Mukta-ExtraBold.ttf'); font-weight: 800; }
+:root {
+  --night: #0B1026; --abyss: #060915; --panel: #161D44; --line: #2A3366;
+  --starlight: #F5F0E6; --mist: #A9B1D6; --marigold: #FFB547;
+  --display: 'Anek', sans-serif; --body: 'Mukta', sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+html, body { margin: 0; background: var(--night); }
+.display { font-family: var(--display); font-weight: 800; font-stretch: 100%; }
+/* outlined headline: the stroke is painted under the fill, so half of it shows outside the letters */
+.outlined { -webkit-text-stroke: var(--stroke, 14px) var(--abyss); paint-order: stroke fill; }
+.key { color: var(--marigold); }

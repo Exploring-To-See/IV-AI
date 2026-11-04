@@ -1,0 +1,292 @@
+{
+  "id": "channapatna",
+  "series": {
+    "deva": "आज का ज़िला",
+    "roman": "Aaj ka Zila",
+    "no": 1
+  },
+  "place": {
+    "name": "Channapatna",
+    "state": "Karnataka",
+    "lat": 12.653,
+    "lon": 77.205,
+    "kind": "shehar (taluk)",
+    "note_district": "District name left off the screen on purpose: Karnataka notified Ramanagara as Bengaluru South in May 2025, the Centre reportedly objected, and no source read says the matter is closed (FACTS.md F9). The map highlights the district polygon but does not name it."
+  },
+  "product": {
+    "name": "Channapatna Toys and Dolls",
+    "gi_state": "Karnataka"
+  },
+  "hook": {
+    "kicker": "एक सवाल",
+    "question": "Yeh *khilona* kahan banta hai?",
+    "sub": "Ek chhote shehar ki kahani"
+  },
+  "map": {
+    "source": "data/karnataka-districts.geojson",
+    "show": "Karnataka",
+    "highlight": "Ramanagara",
+    "zoomTo": [
+      "Ramanagara",
+      "Bangalore",
+      "Bangalore Rural",
+      "Mandya",
+      "Tumkur",
+      "Mysore"
+    ],
+    "stateLabel": "KARNATAKA",
+    "pinLabel": "Channapatna",
+    "labels": {
+      "Bangalore": "Bengaluru",
+      "Bangalore Rural": "Bengaluru Rural",
+      "Mysore": "Mysuru",
+      "Tumkur": "Tumakuru",
+      "Mandya": "Mandya"
+    },
+    "cities": [
+      {
+        "name": "Bengaluru",
+        "lat": 12.97889,
+        "lon": 77.59167
+      },
+      {
+        "name": "Mysuru",
+        "lat": 12.30861,
+        "lon": 76.65306
+      }
+    ],
+    "note": "Zila-seemayen: LGD (2021 data), geoBoundaries"
+  },
+  "numbers": [
+    {
+      "id": "filed",
+      "value": "2005",
+      "label": "GI arzi darj hui",
+      "detail": "7 Feb 2005 · arzi no. 23",
+      "tag": "GI Registry, 31 Dec 2025"
+    },
+    {
+      "id": "granted",
+      "value": "2006",
+      "label": "GI tag mila",
+      "detail": "Channapatna Toys and Dolls",
+      "tag": "PIB, 4 Aug 2026"
+    },
+    {
+      "id": "state",
+      "value": "45",
+      "label": "Karnataka ki GI entries",
+      "detail": "registry mein, 20 hastshilp ki",
+      "tag": "GI Registry, 31 Dec 2025"
+    }
+  ],
+  "craft": {
+    "title": "Lakh aur haath ka kaam",
+    "chips": [
+      {
+        "text": "Aale mara ki lakdi",
+        "sub": "Wrightia tinctoria",
+        "tag": "IWST (ICFRE)"
+      },
+      {
+        "text": "Lakh + paudhon ke rang",
+        "sub": "ragad ki garmi se pighalti hai",
+        "tag": "Incredible India (MoT)"
+      }
+    ]
+  },
+  "chart": {
+    "title": "Karnataka ki GI entries, kism ke hisaab se",
+    "bars": [
+      {
+        "label": "Kheti",
+        "value": 21
+      },
+      {
+        "label": "Hastshilp",
+        "value": 20,
+        "highlight": true,
+        "note": "Channapatna yahin"
+      },
+      {
+        "label": "Factory",
+        "value": 3
+      },
+      {
+        "label": "Khaana",
+        "value": 1
+      }
+    ],
+    "tag": "GI Registry, 31 Dec 2025",
+    "note": "Channapatna: hastshilp wali 20 mein se ek"
+  },
+  "end": {
+    "cta_deva": "अगला ज़िला?",
+    "cta": "Agla zila? Comment karo",
+    "sub": "Mera zila! likho",
+    "tagline": "Naksha kholo, sach dekho."
+  },
+  "credits": [
+    "Photos: KartikMistry, MaximusPrasad · CC BY-SA 4.0 · Wikimedia Commons",
+    "Map: geoBoundaries / LGD, ODbL 1.0 · AI voices (Kokoro) · Ishu, IV-AI are fictional"
+  ],
+  "lines": [
+    {
+      "who": "ishu",
+      "scene": "hook",
+      "tts": "यह खिलौना कहाँ बनता है? कर्नाटक के एक छोटे शहर में!",
+      "caption": "Yeh *khilona* kahan banta hai? Karnataka ke ek chhote shehar mein!"
+    },
+    {
+      "who": "ivai",
+      "scene": "map",
+      "tts": "आज का ज़िला: चन्नपटना। बेंगलुरु और मैसूर के रास्ते पर।",
+      "caption": "Aaj ka zila: *Channapatna*. Bengaluru aur Mysuru ke raste par.",
+      "cues": [
+        {
+          "at": 0.04,
+          "do": "map.draw"
+        },
+        {
+          "on": "Channapatna",
+          "do": "map.pin"
+        }
+      ]
+    },
+    {
+      "who": "ivai",
+      "scene": "facts",
+      "tts": "चन्नपटना खिलौनों की जी आई अर्ज़ी दो हज़ार पाँच में लगी, टैग दो हज़ार छह में मिला।",
+      "caption": "Channapatna khilono ki GI arzi *2005* mein lagi, tag *2006* mein mila.",
+      "cues": [
+        {
+          "on": "2005",
+          "do": "number.0"
+        },
+        {
+          "on": "2006",
+          "do": "number.1"
+        }
+      ]
+    },
+    {
+      "who": "ishu",
+      "scene": "craft",
+      "tts": "बनता कैसे है? आले मरा की घूमती लकड़ी पर लाख रगड़ से पिघलकर रंग चढ़ाती है।",
+      "caption": "Banta kaise hai? *Aale mara* ki ghoomti lakdi par lakh ragad se pighalkar rang chadhati hai.",
+      "cues": [
+        {
+          "on": "Aale",
+          "do": "chip.0"
+        },
+        {
+          "on": "lakh",
+          "do": "chip.1"
+        }
+      ]
+    },
+    {
+      "who": "ivai",
+      "scene": "chart",
+      "tts": "कर्नाटक की पैंतालीस एंट्री में बीस हस्तशिल्प हैं। चन्नपटना उनमें से एक।",
+      "caption": "Karnataka ki *45* entries mein 20 hastshilp hain. Channapatna unmein se ek.",
+      "cues": [
+        {
+          "on": "45",
+          "do": "chart.draw"
+        },
+        {
+          "on": "20",
+          "do": "chart.highlight"
+        }
+      ]
+    },
+    {
+      "who": "ishu",
+      "scene": "end",
+      "tts": "तो अगला ज़िला कौन सा? कमेंट में बताओ!",
+      "caption": "Toh *agla zila*? Comment mein batao!"
+    },
+    {
+      "who": "ivai",
+      "scene": "end",
+      "tts": "जानकारी है, सलाह नहीं। सोर्स डिस्क्रिप्शन में।",
+      "caption": "Jaankari hai, salah nahi. *Source* description mein."
+    }
+  ],
+  "photos": [
+    {
+      "id": "hook",
+      "file": "photo-hook.jpg",
+      "alt": "Finished Channapatna lacquer toys on a table",
+      "crop": [
+        545,
+        100,
+        1225,
+        700
+      ],
+      "credit": "KartikMistry, CC BY-SA 4.0",
+      "commons": "File:Finished_Channapatna_toys.jpg",
+      "note": "cropped to the lacquer toys; the Mysore souvenir box in the original is cropped out"
+    },
+    {
+      "id": "craft",
+      "file": "photo-craft.jpg",
+      "alt": "An artisan paints a Channapatna figure by hand",
+      "crop": [
+        150,
+        120,
+        1280,
+        834
+      ],
+      "credit": "MaximusPrasad, CC BY-SA 4.0",
+      "commons": "File:Channapatna_toys13.jpg",
+      "note": "1280 px wide Commons thumbnail"
+    }
+  ],
+  "sources": [
+    {
+      "label": "GI Registry (Controller General of Patents, Designs and Trade Marks), Details of GI Applications Registered as on 31 Dec 2025",
+      "date": "read 27 Oct 2026",
+      "url": "https://ipindia.gov.in/frontend/pdf/gi/registered/State_wise_Registered_GI_of_India.pdf",
+      "used": "app. no. 23, filed 7 Feb 2005; 45 Karnataka entries"
+    },
+    {
+      "label": "PIB Research, GI Tags: Scaling Traditional Wealth into Global Brands",
+      "date": "4 Aug 2026",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc202684942501.pdf",
+      "used": "GI recognition in 2006"
+    },
+    {
+      "label": "Incredible India (Ministry of Tourism), Channapatna Toys and Dolls",
+      "date": "read 27 Oct 2026",
+      "url": "https://www.incredibleindia.gov.in/en/karnataka/channapatna-toys-and-dolls",
+      "used": "lac melted by friction, vegetal dyes, GI 2006"
+    },
+    {
+      "label": "Institute of Wood Science and Technology (ICFRE), Channapatna Toys",
+      "date": "read 27 Oct 2026",
+      "url": "https://iwst.icfre.gov.in/channapatna_toys.html",
+      "used": "Wrightia tinctoria (Aale mara), vegetable dyes"
+    },
+    {
+      "label": "Wikipedia, Channapatna (reference, not official)",
+      "date": "read 27 Oct 2026",
+      "url": "https://en.wikipedia.org/wiki/Channapatna",
+      "used": "on the Bangalore-Mysore highway; coordinates"
+    }
+  ],
+  "youtube": {
+    "title": "Channapatna ke khilone: GI tag kab mila? | Aaj ka Zila #1",
+    "body": [
+      "Karnataka ka chhota shehar Channapatna: GI arzi 2005, GI tag 2006, aur ghoomti lakdi par lakh ke rang.",
+      "Agla zila kaun sa ho? Comment mein likho."
+    ],
+    "hashtags": "#Shorts #AajKaZila #Channapatna #GITag #Karnataka #IVAIBharat"
+  },
+  "facts": {
+    "head": "*GI tag* kisi product ko uski jagah se jodta hai",
+    "tag": "PIB, 4 Aug 2026",
+    "sealSmall": "Geographical Indication"
+  }
+}
