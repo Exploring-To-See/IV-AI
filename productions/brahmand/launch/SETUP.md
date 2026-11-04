@@ -1,5 +1,7 @@
 # Brahmand: account setup (YouTube + Instagram)
 
+> **Superseded for YouTube (4 Nov 2026):** use `youtube-kit/YOUTUBE-SETUP.md` (name IV-AI Brahmand, handle @IVAIBrahmand, satellite logo, cast Ishu and IV-AI, daily parts). This file is the 26 Oct record (old cast and plan).
+
 For Ishan, on the phone, with a laptop browser only where a step says so. Do it in one sitting the evening before Week 1 of `PLAN-90.md` (Day 0). **Nothing goes public until you say go** (CHANNEL.md section 9).
 
 Written 26 Oct 2026 by the social strategist (team `2026-10-26-brahmand`), adapted from `productions/chai-pe-ai/launch/SETUP.md`. Source of truth for name, promise, pillars and rules: `../CHANNEL.md`. Brand files: `../brand/` (`BRAND.md`). Cast: Tara (the curious one) and Pathik (the one who knows), `../brand/cast/README.md`.
