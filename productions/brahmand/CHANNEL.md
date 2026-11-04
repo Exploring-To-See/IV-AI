@@ -12,6 +12,8 @@ Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) to
 
 **27 Oct, approvals (Ishan):** **Ishu approved as the 3D toy**, with a likeness pass ("not the exact face, some resemblance: hairstyle, face cut, eye cut, smile"): oval face tapering to a rounded chin, smaller almond eyes, a diagonal fringe from the part, lighter arched brows (`cast-v3/`). **Logo approved: the IV-AI satellite.** **YouTube handle @IVAIBrahmand is available** (Ishan checked); Instagram `@ivai.brahmand` not yet confirmed. **"Let's start":** Part 1 production begins (`parts/ep01-part1/`).
 
+**4 Nov (Ishan):** Ishu should look like the single hero render he sent (realistic-looking toy, green shirt): made as a **HeyGen talking photo** lip-synced to the Sarvam voice (test done, 4 credits for 10 s). **IV-AI rebuilt in 3D** to match his gold satellite render (`cast-v3/src/ivai2.js`). See `cast-final/README.md`. YouTube setup kit: `launch/youtube-kit/`.
+
 This file is the source of truth for the channel. Change it here first.
 
 ## 1. The promise

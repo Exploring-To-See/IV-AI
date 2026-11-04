@@ -7,7 +7,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { makeSky, makeStars, makeSaturn, makeEnv } from "/productions/brahmand/cast-v2/src/three/cosmos.js";
-import { makeIVAI, IVAI_EXPR } from "/productions/brahmand/cast-v2/src/three/ivai.js";
+import { makeIVAI, IVAI_EXPR } from "/productions/brahmand/cast-v3/src/ivai2.js"; // IV-AI v2: the satellite rebuilt to match Ishan's reference (4 Nov)
 import { makeIshu, POSES } from "/productions/brahmand/cast-v3/src/ishu.js";
 
 export { THREE, POSES, IVAI_EXPR };
