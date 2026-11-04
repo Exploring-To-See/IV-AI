@@ -1,0 +1,256 @@
+{
+ "title": "Brahmand Ep01 Part 1 (Short, v2)",
+ "hook": "Hawking threw a party. Nobody came.",
+ "idea": "Light's speed is the same for everyone, whoever is watching and however they move.",
+ "gap_seconds": 0.25,
+ "lead_in_seconds": 0.0,
+ "tail_seconds": 1.0,
+ "characters": {
+  "ishu": {
+   "voice": "kabir_hi_conversational",
+   "speed": 1.05,
+   "gain_db": 0,
+   "fx": "",
+   "note": "Sarvam Bulbul v4 Flash Kabir, pace 1.05, fixed by Ishan 27 Oct (CHANNEL.md section 7). On screen: the HeyGen talking photo lip-synced to this voice (cast-final/README.md)."
+  },
+  "ivai": {
+   "voice": "anand_hi_documentary",
+   "speed": 0.95,
+   "gain_db": 0,
+   "fx": "highpass=f=110,equalizer=f=3000:t=q:w=1.2:g=1.5",
+   "note": "Sarvam Bulbul v4 Flash Anand, pace 0.95, fixed by Ishan 27 Oct; fx as used in parts/ep01-part1/work/voices.json. IV-AI's lines avoid first-person gendered verbs."
+  }
+ },
+ "lines": [
+  {
+   "who": "ivai",
+   "tts": [
+    "स्टीफ़न हॉकिंग ने पार्टी दी।",
+    "एक भी मेहमान नहीं आया।"
+   ],
+   "caption": [
+    "*Stephen Hawking* ne party di.",
+    "*Ek bhi mehmaan nahi* aaya."
+   ],
+   "hold_after": 0.2
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "क्यों?",
+    "इतने बड़े साइंटिस्ट की पार्टी में?"
+   ],
+   "caption": [
+    "*Kyun?*",
+    "Itne bade scientist ki party mein?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "क्योंकि इनविटेशन, पार्टी के बाद भेजा गया।"
+   ],
+   "caption": [
+    "Kyunki invitation *party ke baad* bheja gaya."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मतलब शादी का कार्ड, शादी के बाद?"
+   ],
+   "caption": [
+    "Matlab *shaadi ka card*, shaadi ke baad?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "आ सकता था सिर्फ़ वो, जो फ़्यूचर से आए।"
+   ],
+   "caption": [
+    "Aa sakta tha sirf woh, jo *future se* aaye."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "ओह, एक एक्सपेरिमेंट!",
+    "तो टाइम ट्रैवल नामुमकिन?"
+   ],
+   "caption": [
+    "Oh, ek *experiment*!",
+    "Toh time travel *naamumkin*?"
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "एक तरह का टाइम ट्रैवल, साबित हो चुका है।",
+    "तुम्हारे फ़ोन में भी।"
+   ],
+   "caption": [
+    "Ek tarah ka time travel *saabit* ho chuka hai.",
+    "Tumhare *phone* mein bhi."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "फ़ोन में?",
+    "उसमें तो बस रील्स हैं!"
+   ],
+   "caption": [
+    "Phone mein?",
+    "Usmein toh bas *reels* hain!"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "रील्स भी, आइंस्टीन भी।",
+    "बताओ, टाइम सबके लिए एक जैसा है?"
+   ],
+   "caption": [
+    "Reels bhi, *Einstein* bhi.",
+    "Batao, time *sabke liye ek jaisa* hai?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मेरी घड़ी, तुम्हारी घड़ी, एक ही रफ़्तार।"
+   ],
+   "caption": [
+    "Meri ghadi, tumhari ghadi, *ek hi raftaar*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "न्यूटन भी यही मानते थे।",
+    "फिर उन्नीस सौ पाँच में आए आइंस्टीन।"
+   ],
+   "caption": [
+    "*Newton* bhi yahi maante the.",
+    "Phir *1905* mein aaye *Einstein*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "क्या लाए?"
+   ],
+   "caption": [
+    "Kya laaye?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "एक नियम।",
+    "लाइट की स्पीड, हर देखने वाले के लिए एक जैसी।"
+   ],
+   "caption": [
+    "Ek niyam.",
+    "*Light ki speed*, har dekhne waale ke liye *ek jaisi*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "खड़े हो या रॉकेट में, लाइट लगभग तीन लाख किलोमीटर प्रति सेकंड।"
+   ],
+   "caption": [
+    "Khade ho ya rocket mein, light lagbhag *3 lakh km/s*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "रुको, रुको।",
+    "एक सेकंड में तीन लाख?"
+   ],
+   "caption": [
+    "Ruko, ruko.",
+    "*Ek second* mein 3 lakh?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "एक सेकंड में, धरती के लगभग साढ़े सात चक्कर।"
+   ],
+   "caption": [
+    "Ek second mein dharti ke lagbhag *7.5 chakkar*."
+   ],
+   "hold_after": 0.5
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और मैं ऑफ़िस तक, एक घंटा!"
+   ],
+   "caption": [
+    "Aur main *office* tak, ek ghanta!"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "लाइट को ट्रैफ़िक नहीं मिलता।"
+   ],
+   "caption": [
+    "Light ko *traffic* nahi milta."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "और यही नियम, टाइम को खींच देता है।"
+   ],
+   "caption": [
+    "Aur yahi niyam *time ko kheench* deta hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "टाइम खिंचता है?",
+    "कैसे?"
+   ],
+   "caption": [
+    "Time khinchta hai?",
+    "*Kaise?*"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "कल: एक ट्रेन, एक टॉर्च, और एक धीमी घड़ी।"
+   ],
+   "caption": [
+    "*Kal*: ek train, ek torch, aur ek *dheemi ghadi*."
+   ],
+   "hold_after": 0.8
+  }
+ ]
+}

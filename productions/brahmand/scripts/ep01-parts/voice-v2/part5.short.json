@@ -1,0 +1,244 @@
+{
+ "title": "Brahmand Ep01 Part 5 (Short, v2)",
+ "hook": "Without Einstein, your map drifts 10 km a day",
+ "idea": "GPS satellite clocks gain about 38 microseconds a day (minus 7 from speed, plus 45 from weaker gravity); uncorrected, positions would drift about 10 km a day, so engineers build the correction in.",
+ "gap_seconds": 0.25,
+ "lead_in_seconds": 0.0,
+ "tail_seconds": 1.0,
+ "characters": {
+  "ishu": {
+   "voice": "kabir_hi_conversational",
+   "speed": 1.05,
+   "gain_db": 0,
+   "fx": "",
+   "note": "Sarvam Bulbul v4 Flash Kabir, pace 1.05, fixed by Ishan 27 Oct (CHANNEL.md section 7). On screen: the HeyGen talking photo lip-synced to this voice (cast-final/README.md)."
+  },
+  "ivai": {
+   "voice": "anand_hi_documentary",
+   "speed": 0.95,
+   "gain_db": 0,
+   "fx": "highpass=f=110,equalizer=f=3000:t=q:w=1.2:g=1.5",
+   "note": "Sarvam Bulbul v4 Flash Anand, pace 0.95, fixed by Ishan 27 Oct; fx as used in parts/ep01-part1/work/voices.json. IV-AI's lines avoid first-person gendered verbs."
+  }
+ },
+ "lines": [
+  {
+   "who": "ivai",
+   "tts": [
+    "तुम्हारा मैप, रोज़ लगभग दस किलोमीटर भटकता।",
+    "अगर आइंस्टीन का हिसाब ना जुड़ता।"
+   ],
+   "caption": [
+    "Tumhara *map*, roz lagbhag *10 km* bhatakta.",
+    "Agar *Einstein ka hisaab* na judta."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मेरा मैप?",
+    "आइंस्टीन का क्या लेना-देना?"
+   ],
+   "caption": [
+    "Mera map?",
+    "Einstein ka *kya lena-dena*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "मैप चलता है जीपीएस से।",
+    "ऊपर सैटेलाइट्स, हर एक में एटॉमिक क्लॉक।"
+   ],
+   "caption": [
+    "Map chalta hai *GPS* se.",
+    "Upar satellites, har ek mein *atomic clock*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "कितना ऊपर?"
+   ],
+   "caption": [
+    "Kitna upar?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "लगभग बीस हज़ार दो सौ किलोमीटर।",
+    "दिन में धरती के दो चक्कर।"
+   ],
+   "caption": [
+    "Lagbhag *20,200 km*.",
+    "Din mein dharti ke *do chakkar*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "फ़ोन सिग्नल की देरी नापता है।",
+    "देरी से दूरी, दूरी से लोकेशन।"
+   ],
+   "caption": [
+    "Phone signal ki *deri* naapta hai.",
+    "Deri se doori, doori se *location*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो घड़ी ज़रा सी ग़लत हुई तो?"
+   ],
+   "caption": [
+    "Toh ghadi *zara si galat* hui toh?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "लाइट एक नैनोसेकंड में, लगभग तीस सेंटीमीटर चलती है।"
+   ],
+   "caption": [
+    "Light *1 nanosecond* mein, lagbhag *30 cm* chalti hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "इसलिए घड़ियाँ, बीस-तीस नैनोसेकंड तक सही चाहिए।"
+   ],
+   "caption": [
+    "Isliye ghadiyan, *20-30 nanosecond* tak sahi chahiye."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और यहाँ आते हैं आइंस्टीन।"
+   ],
+   "caption": [
+    "Aur yahan aate hain *Einstein*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "दोनों रूप में!",
+    "स्पीड से घड़ी रोज़ सात माइक्रोसेकंड धीमी।"
+   ],
+   "caption": [
+    "Dono roop mein!",
+    "*Speed* se ghadi roz *7 microsecond dheemi*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "पर ऊपर ग्रैविटी कम, तो रोज़ पैंतालीस माइक्रोसेकंड तेज़।"
+   ],
+   "caption": [
+    "Par upar gravity kam, toh roz *45 microsecond tez*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "पैंतालीस माइनस सात... अड़तीस!"
+   ],
+   "caption": [
+    "45 minus 7... *38!*"
+   ],
+   "hold_after": 0.6
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "शाबाश!",
+    "रोज़ लगभग अड़तीस माइक्रोसेकंड आगे।"
+   ],
+   "caption": [
+    "Shabaash!",
+    "Roz lagbhag *38 microsecond aage*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "ना सुधारो, तो ग़लती रोज़ लगभग दस किलोमीटर बढ़े।"
+   ],
+   "caption": [
+    "Na sudhaaro, toh galti roz lagbhag *10 km* badhe."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "हफ़्ते में सत्तर किलोमीटर!",
+    "डिलीवरी वाला मुझे दूसरे शहर में ढूँढेगा!"
+   ],
+   "caption": [
+    "Hafte mein *70 km*!",
+    "Delivery waala mujhe *doosre shehar* mein dhoondhega!"
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "इसीलिए इंजीनियर, ये फ़र्क़ पहले से जोड़ देते हैं।"
+   ],
+   "caption": [
+    "Isiliye engineer, ye farq *pehle se* jod dete hain."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हर सही गली में, आइंस्टीन की दोनों थ्योरी काम करती हैं।"
+   ],
+   "caption": [
+    "Har sahi gali mein, Einstein ki *dono theory* kaam karti hain."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो क्या मैं फ़्यूचर में भी जा सकता हूँ?"
+   ],
+   "caption": [
+    "Toh kya main *future* mein bhi ja sakta hoon?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "कल: फ़्यूचर का टिकट।",
+    "सिर्फ़ जाने का।"
+   ],
+   "caption": [
+    "*Kal*: future ka *ticket*.",
+    "Sirf jaane ka."
+   ],
+   "hold_after": 0.8
+  }
+ ]
+}

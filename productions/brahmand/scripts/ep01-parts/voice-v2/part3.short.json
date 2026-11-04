@@ -1,0 +1,248 @@
+{
+ "title": "Brahmand Ep01 Part 3 (Short, v2)",
+ "hook": "4 clocks flew. Time changed.",
+ "idea": "Time dilation is measured, not just theory: atomic clocks flown round the world came back changed, and muons that should die within about 660 m reach the ground.",
+ "gap_seconds": 0.25,
+ "lead_in_seconds": 0.0,
+ "tail_seconds": 1.0,
+ "characters": {
+  "ishu": {
+   "voice": "kabir_hi_conversational",
+   "speed": 1.05,
+   "gain_db": 0,
+   "fx": "",
+   "note": "Sarvam Bulbul v4 Flash Kabir, pace 1.05, fixed by Ishan 27 Oct (CHANNEL.md section 7). On screen: the HeyGen talking photo lip-synced to this voice (cast-final/README.md)."
+  },
+  "ivai": {
+   "voice": "anand_hi_documentary",
+   "speed": 0.95,
+   "gain_db": 0,
+   "fx": "highpass=f=110,equalizer=f=3000:t=q:w=1.2:g=1.5",
+   "note": "Sarvam Bulbul v4 Flash Anand, pace 0.95, fixed by Ishan 27 Oct; fx as used in parts/ep01-part1/work/voices.json. IV-AI's lines avoid first-person gendered verbs."
+  }
+ },
+ "lines": [
+  {
+   "who": "ivai",
+   "tts": [
+    "चार घड़ियाँ, दुनिया घूमीं।",
+    "लौटीं, तो उनका टाइम बदल चुका था।"
+   ],
+   "caption": [
+    "*Chaar ghadiyan*, duniya ghoomin.",
+    "Lautin, toh unka *time badal* chuka tha."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "कौन सी?",
+    "दादाजी की चाबी वाली?"
+   ],
+   "caption": [
+    "Kaun si?",
+    "Dadaji ki *chaabi waali*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "एटॉमिक क्लॉक।",
+    "अक्टूबर उन्नीस सौ इकहत्तर, प्लेन में।"
+   ],
+   "caption": [
+    "*Atomic clock*.",
+    "*October 1971*, plane mein."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हफ़ेले और कीटिंग, आम यात्री विमानों में।",
+    "पहले पूरब का चक्कर, फिर पश्चिम।"
+   ],
+   "caption": [
+    "*Hafele aur Keating*, aam yatri vimaanon mein.",
+    "Pehle *poorab* ka chakkar, phir *pashchim*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "फिर?",
+    "रिज़ल्ट बोलो!"
+   ],
+   "caption": [
+    "Phir?",
+    "*Result* bolo!"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "पूरब वाली लगभग उनसठ नैनोसेकंड पीछे।",
+    "पश्चिम वाली लगभग दो सौ तिहत्तर आगे।"
+   ],
+   "caption": [
+    "Poorab waali lagbhag *59 nanosecond peeche*.",
+    "Pashchim waali lagbhag *273 aage*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "पीछे भी, आगे भी?",
+    "ये तो उल्टा-पुल्टा है!"
+   ],
+   "caption": [
+    "Peeche bhi, aage bhi?",
+    "Ye toh *ulta-pulta* hai!"
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "दो असर: स्पीड और ऊँचाई।",
+    "और धरती ख़ुद पूरब की तरफ़ घूमती है।"
+   ],
+   "caption": [
+    "Do asar: *speed* aur *oonchaai*.",
+    "Aur dharti khud *poorab* ki taraf ghoomti hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "नतीजे, आइंस्टीन के अंदाज़ों के क़रीब निकले।"
+   ],
+   "caption": [
+    "Nateeje, Einstein ke *andaazon ke kareeb* nikle."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और कोई असली चीज़?"
+   ],
+   "caption": [
+    "Aur koi *asli cheez*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "अभी तुम्हारे सिर के ऊपर से गुज़र रही है: म्यूऑन।"
+   ],
+   "caption": [
+    "Abhi tumhare *sir ke upar* se guzar rahi hai: *muon*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "म्यूऑन?",
+    "कोई नई मिठाई है?"
+   ],
+   "caption": [
+    "Muon?",
+    "Koi nayi *mithai* hai?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "मिठाई होती, तो तुम खा चुके होते।"
+   ],
+   "caption": [
+    "Mithai hoti, toh tum *kha chuke* hote."
+   ],
+   "hold_after": 0.2
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "एक छोटा कण।",
+    "कॉस्मिक किरणें ऊपर की हवा से टकराती हैं, तब बनते हैं।"
+   ],
+   "caption": [
+    "Ek chhota *kan*.",
+    "Cosmic kirnein upar ki hawa se takraati hain, tab bante hain."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "और लगभग दो दशमलव दो माइक्रोसेकंड में ख़त्म।"
+   ],
+   "caption": [
+    "Aur lagbhag *2.2 microsecond* mein khatam."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "लाइट की स्पीड से भी, बस छह सौ साठ मीटर।"
+   ],
+   "caption": [
+    "Light ki speed se bhi, bas *660 metre*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो ज़मीन तक पहुँचते ही नहीं?"
+   ],
+   "caption": [
+    "Toh zameen tak *pahunchte hi nahi*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "पहुँचते हैं!",
+    "क्योंकि हमारे हिसाब से, उनकी घड़ी धीमी है।"
+   ],
+   "caption": [
+    "Pahunchte hain!",
+    "Kyunki hamare hisaab se, unki *ghadi dheemi* hai."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मिठाई नहीं, टाइम ट्रैवलर निकला!"
+   ],
+   "caption": [
+    "Mithai nahi, *time traveller* nikla!"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "कल: तुम्हारा सिर, तुम्हारे पैरों से ज़्यादा बूढ़ा क्यों है।"
+   ],
+   "caption": [
+    "*Kal*: tumhara *sir*, tumhare pairon se *zyada boodha* kyun hai."
+   ],
+   "hold_after": 0.8
+  }
+ ]
+}

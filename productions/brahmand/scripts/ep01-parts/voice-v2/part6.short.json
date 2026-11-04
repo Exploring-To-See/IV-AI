@@ -1,0 +1,238 @@
+{
+ "title": "Brahmand Ep01 Part 6 (Short, v2)",
+ "hook": "1 year in a rocket = 10 years on Earth",
+ "idea": "Travelling to the future is established physics; at 99.5% of light speed, 1 year on board is about 10 on Earth. The limit is energy, not the maths.",
+ "gap_seconds": 0.25,
+ "lead_in_seconds": 0.0,
+ "tail_seconds": 1.0,
+ "characters": {
+  "ishu": {
+   "voice": "kabir_hi_conversational",
+   "speed": 1.05,
+   "gain_db": 0,
+   "fx": "",
+   "note": "Sarvam Bulbul v4 Flash Kabir, pace 1.05, fixed by Ishan 27 Oct (CHANNEL.md section 7). On screen: the HeyGen talking photo lip-synced to this voice (cast-final/README.md)."
+  },
+  "ivai": {
+   "voice": "anand_hi_documentary",
+   "speed": 0.95,
+   "gain_db": 0,
+   "fx": "highpass=f=110,equalizer=f=3000:t=q:w=1.2:g=1.5",
+   "note": "Sarvam Bulbul v4 Flash Anand, pace 0.95, fixed by Ishan 27 Oct; fx as used in parts/ep01-part1/work/voices.json. IV-AI's lines avoid first-person gendered verbs."
+  }
+ },
+ "lines": [
+  {
+   "who": "ivai",
+   "tts": [
+    "रॉकेट में एक साल।",
+    "धरती पे दस साल।"
+   ],
+   "caption": [
+    "Rocket mein *1 saal*.",
+    "Dharti pe *10 saal*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "ये कौन सी फ़िल्म है?"
+   ],
+   "caption": [
+    "Ye kaun si *film* hai?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "फ़िल्म नहीं, आइंस्टीन का हिसाब।",
+    "लाइट की निन्यानवे दशमलव पाँच प्रतिशत स्पीड पे।"
+   ],
+   "caption": [
+    "Film nahi, *Einstein ka hisaab*.",
+    "Light ki *99.5%* speed pe."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मतलब फ़्यूचर में जाना, सच में पॉसिबल?"
+   ],
+   "caption": [
+    "Matlab *future mein jaana*, sach mein possible?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हाँ।",
+    "साइंस की सबसे पक्की बातों में से एक।"
+   ],
+   "caption": [
+    "Haan.",
+    "Science ki sabse *pakki* baaton mein se ek."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "तेज़ भागो, टाइम धीमा।",
+    "लौटो, दुनिया आगे।"
+   ],
+   "caption": [
+    "Tez bhaago, time *dheema*.",
+    "Lauto, duniya *aage*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "कोई गया है कभी?"
+   ],
+   "caption": [
+    "Koi *gaya* hai kabhi?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "थोड़ा सा।",
+    "स्पेस स्टेशन, लगभग चार सौ किलोमीटर ऊपर।",
+    "स्पीड, लगभग अट्ठाईस हज़ार किलोमीटर प्रति घंटा।"
+   ],
+   "caption": [
+    "Thoda sa.",
+    "*Space Station*, lagbhag *400 km* upar.",
+    "Speed, lagbhag *28,000 km/h*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हमारा हिसाब: वहाँ छह महीने, यानी लगभग साढ़े चार मिलीसेकंड कम बूढ़े।"
+   ],
+   "caption": [
+    "Hamara hisaab: wahan *6 mahine*, yaani lagbhag *4.5 millisecond* kam boodhe."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "बस?",
+    "इतने में तो चाय भी ठंडी नहीं होती।"
+   ],
+   "caption": [
+    "Bas?",
+    "Itne mein toh *chai bhi thandi* nahi hoti."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और अगर लाइट के पास पहुँच गए तो?"
+   ],
+   "caption": [
+    "Aur agar *light ke paas* pahunch gaye toh?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "तब घड़ी लगभग दस गुना धीमी।",
+    "एक साल घूमो, धरती पे दस साल।"
+   ],
+   "caption": [
+    "Tab ghadi lagbhag *10 guna dheemi*.",
+    "Ek saal ghoomo, dharti pe *10 saal*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो लौटूँ, तो मेरा जुड़वाँ भाई मुझसे नौ साल बड़ा?"
+   ],
+   "caption": [
+    "Toh lautoon, toh mera *judwaan bhai* mujhse *9 saal bada*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हाँ।",
+    "इसे ट्विन पैराडॉक्स कहते हैं।",
+    "नौ बर्थडे गिफ़्ट बाक़ी रहेंगे।"
+   ],
+   "caption": [
+    "Haan.",
+    "Ise *twin paradox* kehte hain.",
+    "*9 birthday gift* baaki rahenge."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो बड़ा इंजन बना लो!"
+   ],
+   "caption": [
+    "Toh bada *engine* bana lo!"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "लाइट के जितना पास, एनर्जी उतनी तेज़ी से बढ़ती है।"
+   ],
+   "caption": [
+    "Light ke jitna paas, *energy* utni tezi se badhti hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "और लाइट से तेज़, कोई चीज़ जा ही नहीं सकती।"
+   ],
+   "caption": [
+    "Aur *light se tez*, koi cheez ja hi nahi sakti."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "फ़्यूचर का टिकट मिल गया।",
+    "पर पीछे जा सकते हैं?"
+   ],
+   "caption": [
+    "Future ka ticket mil gaya.",
+    "Par *peeche* ja sakte hain?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "कल: साइंस का सबसे अजीब सवाल।"
+   ],
+   "caption": [
+    "*Kal*: science ka *sabse ajeeb sawaal*."
+   ],
+   "hold_after": 0.8
+  }
+ ]
+}
