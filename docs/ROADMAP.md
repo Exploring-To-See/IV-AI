@@ -38,6 +38,7 @@ Repo is the source of truth; database merged; web app source, mission, packs, sc
 
 ### Self-improvement loop (from 15 Oct)
 - Nightly **IV-AI self-improvement** run (`ops/self-improve.md`, log in `docs/IMPROVEMENTS.md`): library sync, Scout (at most 8 new sources a night, `origin: scout`), pinned-source update checks prepared on `improve/<date>` branches, lessons from production repos, and one improvement from the Next passes list. Ishan's only touch point: "merge improvements" when a branch is waiting.
+- **From 4 Nov (Ishan):** the nightly run improves the IV-AI Brahmand channel (`productions/brahmand/IMPROVE.md`): learn from creators, video lessons and new Claude and AI features, then one desk ships one scored upgrade a night. Library sync and pin checks continue as a short tail.
 
 ### Phase 2: make it excellent
 4. Rebuild the web app with its own `design-kit` (audit first, then fix), add a template gallery with real previews, and show every agent's output with the skills it used.
