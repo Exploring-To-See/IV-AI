@@ -17,8 +17,14 @@ export function faceCanvas2(face, S = 512) {
   const g = c.getContext("2d"); g.scale(S / 512, S / 512);
   const bg = g.createRadialGradient(230, 200, 20, 256, 256, 270); bg.addColorStop(0, "#10131c"); bg.addColorStop(0.6, "#05070c"); bg.addColorStop(1, "#000000");
   g.fillStyle = bg; g.fillRect(0, 0, 512, 512);
+  drawFace2(g, face);
+  return c;
+}
+/** the face glyphs alone, in a 512 x 512 frame (eyes near y 214, mouth near y 322), on any canvas: the image-based IV-AI draws it onto its screen */
+export function drawFace2(g, face, glowScale = 1) {
+  g.save();
   g.fillStyle = FACE_GLOW; g.strokeStyle = FACE_GLOW; g.lineCap = "round"; g.lineJoin = "round";
-  g.shadowColor = FACE_HALO; g.shadowBlur = 26;
+  g.shadowColor = FACE_HALO; g.shadowBlur = 26 * glowScale;
   const lx = (face.look || [0, 0])[0] * 18, ly = (face.look || [0, 0])[1] * -16;
   const eye = (x, kind) => {
     const ex = x + lx, ey = 214 + ly;
@@ -41,7 +47,7 @@ export function faceCanvas2(face, S = 512) {
   const dShape = (w, h, top) => { g.beginPath(); g.moveTo(cx - w / 2, cy + top); g.quadraticCurveTo(cx, cy + top - 6, cx + w / 2, cy + top); g.quadraticCurveTo(cx + w / 2 - 4, cy + top + h, cx, cy + top + h); g.quadraticCurveTo(cx - w / 2 + 4, cy + top + h, cx - w / 2, cy + top); g.closePath(); };
   g.lineWidth = 13;
   switch (m) {
-    case "X": g.beginPath(); g.moveTo(214, 316); g.quadraticCurveTo(256, 346, 298, 316); g.stroke(); break;
+    case "X": g.beginPath(); g.moveTo(204, 314); g.quadraticCurveTo(256, 340, 308, 312); g.stroke(); break;
     case "A": g.beginPath(); g.moveTo(220, 326); g.lineTo(292, 326); g.stroke(); break;
     case "B": g.beginPath(); g.roundRect(204, 312, 104, 26, 12); g.fill(); inner(() => g.fillRect(214, 323, 84, 4)); break;
     case "C": dShape(92, 40, -14); g.fill(); inner(() => { g.beginPath(); g.ellipse(cx, cy + 18, 22, 6, 0, 0, Math.PI * 2); g.fill(); }); break;
@@ -57,7 +63,7 @@ export function faceCanvas2(face, S = 512) {
   }
   if (face.dots) { for (let i = 0; i < 3; i++) { g.globalAlpha = 0.5 + 0.2 * i; g.beginPath(); g.arc(352 + i * 26, 112 - i * 10, 7 + i * 1.5, 0, Math.PI * 2); g.fill(); } g.globalAlpha = 1; }
   if (face.spark) { g.lineWidth = 8; for (const [x, y, a] of [[396, 120, 0.4], [418, 168, 0.0], [380, 84, 0.8]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 22 * Math.cos(a), y - 22 * Math.sin(a)); g.stroke(); } }
-  return c;
+  g.restore();
 }
 function faceTexture(face) { const t = new THREE.CanvasTexture(faceCanvas2(face)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
 

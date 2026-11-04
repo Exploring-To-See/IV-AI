@@ -9,6 +9,7 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { makeSky, makeStars, makeSaturn, makeEnv } from "/productions/brahmand/cast-v2/src/three/cosmos.js";
 import { makeIVAI, IVAI_EXPR } from "/productions/brahmand/cast-v3/src/ivai2.js"; // IV-AI v2: the satellite rebuilt to match Ishan's reference (4 Nov)
 import { makeIshu, POSES } from "/productions/brahmand/cast-v3/src/ishu.js";
+import { loadIVAIImage, makeIVAIImage } from "/productions/brahmand/cast-final/src/ivai-image.js"; // IV-AI, exact look from Ishan's render (4 Nov)
 
 export { THREE, POSES, IVAI_EXPR };
 export const C = { night: "#0B1026", abyss: "#060915", panel: "#161D44", star: "#F5F0E6", mist: "#A9B1D6", marigold: "#FFB547", teal: "#2F8F8A", cyan: "#7FE3FF" };
@@ -18,7 +19,7 @@ const lerp = (a, b, k) => a + (b - a) * k;
 const lerp3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
 
 /** plate: { url, frame: [v0, v1] } = where the style frame's own 16:9 picture sits inside the (taller) plate image */
-export async function createKit({ w, h, plate }) {
+export async function createKit({ w, h, plate, ivaiLook = "image" }) {
   const glCanvas = document.createElement("canvas");
   const gl = glCanvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true, alpha: false });
   const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, context: gl, antialias: true, preserveDrawingBuffer: true });
@@ -103,7 +104,8 @@ export async function createKit({ w, h, plate }) {
     return ishuCache.get(key);
   }
   const ivais = {};
-  const getIvai = (mode) => { if (!ivais[mode]) { ivais[mode] = makeIVAI(envs[mode] || envs.roof); ivais[mode].root.visible = false; scene.add(ivais[mode].root); } return ivais[mode]; };
+  if (ivaiLook === "image") await loadIVAIImage();
+  const getIvai = (mode) => { const k = ivaiLook === "image" ? "image" : mode; if (!ivais[k]) { ivais[k] = ivaiLook === "image" ? makeIVAIImage() : makeIVAI(envs[mode] || envs.roof); ivais[k].root.visible = false; scene.add(ivais[k].root); } return ivais[k]; };
   let armNow = {};
 
   // ---------- 2D overlay ----------
@@ -164,6 +166,12 @@ export async function createKit({ w, h, plate }) {
     ivai({ face, arm = "rest", pos = [0, 0, 0], ry = 0.3, rx = 0, rz = 0, scale = 0.32, dish = 0, t = 0 }) {
       const iv = getIvai(kit.mode === "space" ? "space" : "roof");
       iv.root.visible = true; iv.setFace(face);
+      if (iv.update) { // the image-based IV-AI: a camera-facing card, mirrored to face left when ry < 0
+        iv.root.position.set(pos[0], pos[1] + 0.012 * Math.sin(t * 1.7), pos[2]); iv.root.scale.setScalar(1);
+        iv.update({ time: t, camera, flip: ry < 0, worldSize: scale * 2.25 });
+        iv.body.rotation.set(0, 0, 0); iv.screen.rotateZ((rz + 0.025 * Math.sin(t * 1.1)) * (ry < 0 ? -1 : 1));
+        return iv;
+      }
       if (armNow[kit.mode] !== arm) { iv.setArm(arm); armNow[kit.mode] = arm; }
       iv.root.position.set(pos[0], pos[1] + 0.012 * Math.sin(t * 1.7), pos[2]); iv.root.scale.setScalar(scale);
       iv.body.rotation.set(rx + 0.03 * Math.sin(t * 1.3), ry + 0.04 * Math.sin(t * 0.8), rz + 0.02 * Math.sin(t * 1.1));

@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{ "imports": { "three": "/productions/brahmand/style-frame/assets/vendor/three/build/three.module.js", "three/addons/": "/productions/brahmand/style-frame/assets/vendor/three/examples/jsm/" } }</script>
+</head><body style="margin:0;background:#0B1026"><script type="module">
+// IV-AI (image look): renders one expression or mouth on the satellite at full size, for sheets and checks
+import { loadIVAIImage, makeIVAIImage } from "/productions/brahmand/cast-final/src/ivai-image.js";
+await loadIVAIImage();
+const iv = makeIVAIImage({ size: 1254 });
+window.faceShot = (face) => { iv.setFace(face); iv.update({ time: 0.4 }); const c = iv.screen.material.map.image; return c.toDataURL("image/png"); };
+window.ready = true;
+</script></body></html>
