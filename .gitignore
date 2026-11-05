@@ -26,3 +26,6 @@ productions/brahmand/parts/*/work/frames/
 productions/brahmand/parts/*/work/frames-*/
 productions/brahmand/parts/*/work/stills/
 __pycache__/
+
+# Voice test raw takes and working files (the mp3 dialogues are kept)
+productions/brahmand/voice-test/round3/raw/
