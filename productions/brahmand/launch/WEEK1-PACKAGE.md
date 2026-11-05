@@ -65,7 +65,7 @@ The rule you set: cheaper, without losing quality. What we reuse:
 - **IV-AI costs no video credits**: your satellite image with a face we draw and sync ourselves. The voice is Sarvam (about Rs 1 a Reel) with our free robot effect.
 - **B-roll is our own 3D kit** (party room, envelope, clocks, Earth, cards): free to re-render, reused across Reels.
 
-Reel 1 cost: HeyGen 1 credit (Ishu's voice) + LIPSYNC_CREDITS (lipsync) · Sarvam about Rs 1.1. At that rate the 7 Reels need about 35 to 40 HeyGen credits plus a few new gesture clips (7 credits each) when a script needs one. You have about 230 credits this cycle.
+Reel 1 cost: **5 HeyGen credits** (1 for Ishu's voice take, 4 for the one lipsync job on 28 s of video) and **Sarvam about Rs 1.1**. At that rate the 7 Reels need about 35 HeyGen credits plus a few new gesture clips (7 credits each) when a script needs one. You have 233 credits left this cycle (it resets on 5 Nov at 19:46 UTC).
 
 ## 5. What you need to do to launch Instagram
 
