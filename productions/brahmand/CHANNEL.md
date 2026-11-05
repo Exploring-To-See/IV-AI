@@ -14,6 +14,8 @@ Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) to
 
 **4 Nov (Ishan):** Ishu should look like the single hero render he sent (realistic-looking toy, green shirt): made as a **HeyGen talking photo** lip-synced to the Sarvam voice (test done, 4 credits for 10 s). **IV-AI rebuilt in 3D** to match his gold satellite render (`cast-v3/src/ivai2.js`). See `cast-final/README.md`. YouTube setup kit: `launch/youtube-kit/`.
 
+**4 to 5 Nov (Ishan's feedback, our proposal, waiting for his pick):** the Sarvam Kabir and Anand voices are replaced; proposed **Ishu = ElevenLabs v4 "Sunny Sahil" via HeyGen, IV-AI = Sarvam `ashok_hi_character` + `robot_voice.sh clean0` at tempo 1.12** (test A in `voice-test/round3/`). Ishu moves naturally: HeyGen motion clips from the hero render (`cast-final/motion-library/`), lip-synced once per Reel. IV-AI = his satellite render with a live face. Reels are 60 to 90 s (Reel 1 v3: 84 s); the Saturday long video is 15 to 20 min (`scripts/SERIES-PLAN.md`). Package for Ishan: `launch/WEEK1-PACKAGE.md`.
+
 This file is the source of truth for the channel. Change it here first.
 
 ## 1. The promise
