@@ -15,4 +15,4 @@ Every file reads **the same 25 s**: the opening of Reel 1 v5 (`scripts/ep01-part
 
 Clarity: a speech-to-text pass heard every take's words (the recogniser writes some English words in Devanagari or Roman, so compare by ear, not by its spelling). The tag was not read aloud in any take.
 
-Cost: 6 HeyGen credits (one call per voice). Raw takes in `raw/` (local only).
+Cost: **10 HeyGen credits** for the 6 takes (233 → 223; a 25 s take costs 1 to 2 credits, more than the 1 credit a short line cost earlier). Raw takes in `raw/` (local only).

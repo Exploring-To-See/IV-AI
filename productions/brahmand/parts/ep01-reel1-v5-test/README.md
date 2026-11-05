@@ -11,5 +11,5 @@ This folder is the first 25 s of Reel 1 v5 (`../../scripts/ep01-parts/v5-dense/`
 Files: `reel1-test.js` (the shots), `tools/audio_mix.py`, `work/voices.json` (word timings), `work/voice-mix.mp3`, `STYLE-TEST-frames.jpg` (contact sheet), `renders/ep01-reel1-v5-test-540x960.mp4` (local; renders are not committed).
 Rebuild: `python productions/brahmand/parts/ep01-reel1-v5-test/tools/audio_mix.py productions/brahmand/voice-test/round4/raw/3-rick.wav`, then `node templates/brahmand-kit/kit/render.mjs productions/brahmand/parts/ep01-reel1-v5-test --w 540 --h 960 --fps 24`.
 
-QA: a speech-to-text pass on the final mix heard every phrase over the music; the music sits about 9 dB under the voice in the pauses. Cost: nothing new beyond the 6 audition credits.
+QA: a speech-to-text pass on the final mix heard every phrase over the music; the music sits about 9 dB under the voice in the pauses. Cost: nothing beyond the audition (10 HeyGen credits).
 To check by ear: whether each narrator says "अट्ठाईस" (28) clearly; the recogniser heard "18th" in three takes, which may be its own error.
