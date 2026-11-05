@@ -31,5 +31,6 @@ __pycache__/
 
 # Voice test raw takes and working files (the mp3 dialogues are kept)
 productions/brahmand/voice-test/round3/raw/
+productions/brahmand/voice-test/round4/raw/
 # partial range renders (render.mjs --from/--to)
 productions/brahmand/parts/*/renders/*x*-*-*.mp4
