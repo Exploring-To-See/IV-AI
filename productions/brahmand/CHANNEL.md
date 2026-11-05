@@ -18,6 +18,8 @@ Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) to
 
 **5 Nov (Ishan):** Reels stay **60 to 90 s** but must be dense and crisp: no filler dialogue, a new fact in every line, one narrator (`scripts/ep01-parts/v5-dense/`, waiting for his approval; a 30 s cut, `v4-30s/`, was the wrong reading). The HeyGen lip-sync Ishu was rejected as fake; the visual style and the voice are open again.
 
+**5 Nov (Ishan): the look is a faceless explainer** (no talking faces, IV-AI as the mascot only), one ElevenLabs narrator (audition in `voice-test/round4/`), music and SFX on every Reel. Style test: `parts/ep01-reel1-v5-test/`.
+
 This file is the source of truth for the channel. Change it here first.
 
 ## 1. The promise
