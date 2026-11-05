@@ -22,7 +22,7 @@ YouTube allows the name and handle to be changed only twice in 14 days, so type 
 ## 2. Edit channel (Your channel, pencil icon)
 - **Profile picture:** `1-profile-picture-800.png`
 - **Banner:** `2-banner-2560x1440.png` (use the preview to check phone and TV)
-- **Description** (874 characters; limit 1,000):
+- **Description** (870 characters; limit 1,000):
 
 ```
 IV-AI Brahmand: the universe, told as a story.
@@ -30,8 +30,8 @@ IV-AI Brahmand: the universe, told as a story.
 Space and time explained in Hindi as animated stories. Ishu asks the questions you would ask. IV-AI, a little gold space probe, answers with everyday Indian examples, and says so plainly when science does not know yet.
 
 What you get:
-- A new part every day as a Short (about 2 minutes)
-- The full episode every Saturday (12 to 14 minutes, with chapters)
+- A new part every day as a Short (about a minute)
+- The full story every Saturday as one long episode, in chapters
 - Time and relativity, black holes, planets and galaxies, space missions, the scale of the universe
 
 Every fact has its source in the video description. Spot a mistake? Tell us in the comments and we will correct it.
