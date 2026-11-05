@@ -1,0 +1,117 @@
+{
+  "built": "2026-11-05T23:27:29.124Z",
+  "safe_box": {
+    "x": 60,
+    "y": 600,
+    "w": 900,
+    "h": 720
+  },
+  "surfaces": {
+    "band_3x2": {
+      "x": 0,
+      "y": 600,
+      "w": 1080,
+      "h": 720
+    },
+    "shorts_ui_window": {
+      "x": 60,
+      "y": 380,
+      "w": 900,
+      "h": 1160
+    },
+    "ig_grid_3x4": {
+      "x": 0,
+      "y": 240,
+      "w": 1080,
+      "h": 1440
+    },
+    "shown_width_px": {
+      "shelf": 200,
+      "grid": 128,
+      "phone": 390
+    }
+  },
+  "title_px": 129,
+  "title_cap_height_px": 83,
+  "title_cap_height_on_surface_px": {
+    "shelf": 15.4,
+    "grid": 9.8,
+    "phone": 30
+  },
+  "covers": {
+    "a": {
+      "text": "THE PARTY NOBODY CAME TO",
+      "key": "NOBODY",
+      "fitted_px": 130,
+      "title": {
+        "x": 72,
+        "y": 614,
+        "w": 744,
+        "h": 348
+      },
+      "tag": {
+        "x": 726,
+        "y": 748,
+        "w": 226,
+        "h": 82
+      },
+      "ishu_face": {
+        "x": 72,
+        "y": 1034,
+        "w": 288,
+        "h": 272
+      },
+      "ivai_face": {
+        "x": 717,
+        "y": 1135,
+        "w": 161,
+        "h": 156
+      },
+      "all_inside_safe_box": true
+    },
+    "b": {
+      "text": "A PARTY FOR TIME TRAVELLERS",
+      "key": "TIME,TRAVELLERS",
+      "fitted_px": 129,
+      "title": {
+        "x": 72,
+        "y": 614,
+        "w": 871,
+        "h": 348
+      },
+      "tag": {
+        "x": 726,
+        "y": 748,
+        "w": 226,
+        "h": 82
+      },
+      "ishu_face": {
+        "x": 72,
+        "y": 1034,
+        "w": 288,
+        "h": 272
+      },
+      "ivai_face": {
+        "x": 717,
+        "y": 1135,
+        "w": 161,
+        "h": 156
+      },
+      "all_inside_safe_box": true
+    }
+  },
+  "before": {
+    "file": "productions/brahmand/cast-v3/page/reel-cover/reel-cover-example.png",
+    "title_y": [
+      420,
+      770
+    ],
+    "title_px": 132,
+    "note": "title lines at y 420-549, 549-678, 678-807: in the 3:2 band (y 600-1320) only CAME TO and the lower part of NOBODY survive; no HINDI tag"
+  },
+  "determinism": {
+    "cover_a_render_1": "52cd3ffeb8e22606ada97f69c955d144196c5743f8bac8f9282cbee9fb53c7b5",
+    "cover_a_render_2": "52cd3ffeb8e22606ada97f69c955d144196c5743f8bac8f9282cbee9fb53c7b5",
+    "identical": true
+  }
+}

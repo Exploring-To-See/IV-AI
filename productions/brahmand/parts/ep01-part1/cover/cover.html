@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- IV-AI Brahmand Part cover, built for every surface it shows on (derived from cast-v3/page/reel-cover/reel-cover.html).
+     Everything that must be read or recognised sits in ONE universal safe box: x 60-960, y 600-1320 of 1080x1920 =
+     the intersection of the YouTube Shorts 3:2 centre band (y 600-1320), the Shorts player UI window (x 60-960, y 380-1540)
+     and the Instagram 3:4 grid crop (y 240-1680). Outside it: background and optional pills only.
+     URL params: text (use | for line breaks), key (comma list of words in marigold), tag (default HINDI), series, part,
+     bg, ishu, ivai, size (lock the title px), guide=1 (draw the surface guides), noextras=1 (hide series and part pills). -->
+<style>
+@font-face { font-family: 'Anek'; src: url('/brand/fonts/AnekDevanagari-VF.ttf'); font-weight: 100 800; font-stretch: 75% 125%; }
+@font-face { font-family: 'Mukta'; src: url('/brand/fonts/Mukta-ExtraBold.ttf'); font-weight: 800; }
+html,body{margin:0;background:#0B1026} *{box-sizing:border-box}
+:root{--ink:#060915;--night:#0B1026;--star:#F5F0E6;--mari:#FFB547;--line:#2A3366}
+.disp{font-family:'Anek',sans-serif;font-weight:800;font-stretch:112%;letter-spacing:.01em}
+.out{-webkit-text-stroke:var(--st,18px) var(--ink);paint-order:stroke fill}
+.key{color:var(--mari)}
+.pill{display:inline-block;font:800 26px/1 'Mukta';letter-spacing:.1em;color:var(--star);background:rgba(11,16,38,.82);border:2px solid var(--line);border-radius:999px;padding:11px 20px 9px}
+.tag{display:inline-block;font:800 50px/1 'Mukta';letter-spacing:.12em;color:var(--night);background:var(--mari);border:5px solid var(--ink);border-radius:999px;padding:14px 26px 8px 32px;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--night)}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* darken the title zone, warm glow behind the cast (both inside the 3:2 band) */
+#shade{position:absolute;inset:0;background:
+  radial-gradient(ellipse 560px 260px at 50% 1180px, rgba(255,181,71,.16), rgba(255,181,71,0) 70%),
+  linear-gradient(180deg,rgba(6,9,21,.35) 0,rgba(6,9,21,.70) 560px,rgba(6,9,21,.62) 1000px,rgba(6,9,21,.15) 1150px,rgba(6,9,21,.75) 100%)}
+/* the universal safe box */
+#safe{position:absolute;left:60px;top:600px;width:900px;height:720px}
+#txt{position:absolute;left:12px;top:14px;color:var(--star);line-height:.9;--st:18px}
+#txt div{width:max-content;white-space:nowrap}
+#tag{position:absolute;right:8px;top:148px;z-index:5}
+/* cast: faces inside the box, bodies may run below it */
+#ishu{position:absolute;left:-128px;top:946px;width:720px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+#ivai{position:absolute;left:556px;top:968px;width:500px;filter:drop-shadow(0 0 30px rgba(127,227,255,.22));z-index:3}
+/* optional extras just outside the box */
+#extras{position:absolute;left:72px;right:132px;top:524px;display:flex;justify-content:space-between}
+/* guides */
+#guide{position:absolute;inset:0;z-index:20} #guide div{position:absolute;pointer-events:none}
+#guide span{position:absolute;font:800 24px 'Mukta';color:#fff;background:rgba(0,0,0,.65);padding:4px 10px;white-space:nowrap}
+#guide .b32{left:0;right:0;top:600px;height:720px;border-top:6px dashed #FF5A4A;border-bottom:6px dashed #FF5A4A}
+#guide .b32 span{left:12px;top:-44px;color:#FF8A7E}
+#guide .ui{left:60px;top:380px;width:900px;height:1160px;border:5px dashed #7FE3FF}
+#guide .ui span{left:12px;top:8px;color:#7FE3FF}
+#guide .ui i{position:absolute}
+#guide .g34{left:0;right:0;top:240px;height:1440px;border-top:5px dashed #B48CFF;border-bottom:5px dashed #B48CFF}
+#guide .g34 span{left:12px;bottom:-44px;color:#C9AEFF}
+#guide .sf{left:60px;top:600px;width:900px;height:720px;border:6px solid #FFFFFF;background:rgba(255,255,255,.06)}
+#guide .sf span{right:-6px;bottom:-46px}
+#guide .uimask{background:rgba(127,227,255,.10)}
+</style></head><body>
+<div id="c"><img id="bg" alt=""><div id="shade"></div>
+  <div id="extras"><span class="pill" id="series"></span><span class="pill" id="part"></span></div>
+  <img id="ishu" alt=""><img id="ivai" alt="">
+  <div id="safe"><div id="txt" class="disp out"></div><span class="tag" id="tag"></span></div>
+  <div id="guide">
+    <div class="uimask" style="left:0;top:0;width:1080px;height:380px"></div>
+    <div class="uimask" style="left:0;top:1540px;width:1080px;height:380px"></div>
+    <div class="uimask" style="left:0;top:380px;width:60px;height:1160px"></div>
+    <div class="uimask" style="left:960px;top:380px;width:120px;height:1160px"></div>
+    <div class="g34"><span>INSTAGRAM 3:4 GRID CROP (1080 x 1440, y 240-1680)</span></div>
+    <div class="ui"><span>SHORTS PLAYER UI WINDOW (x 60-960, y 380-1540)</span></div>
+    <div class="b32"><span>SHORTS 3:2 SHELF BAND (1080 x 720, y 600-1320)</span></div>
+    <div class="sf"><span>UNIVERSAL SAFE BOX 900 x 720</span></div>
+  </div>
+</div>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const $ = (i) => document.getElementById(i);
+  $('series').textContent = q.get('series') || 'TIME TRAVEL';
+  $('part').textContent = q.get('part') || 'PART 1 / 7';
+  $('tag').textContent = q.get('tag') || 'HINDI';
+  const keys = (q.get('key') || 'NOBODY').toUpperCase().split(',').map((s) => s.trim()).filter(Boolean);
+  const lines = (q.get('text') || 'THE PARTY|NOBODY|CAME TO').toUpperCase().split('|');
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  $('txt').innerHTML = lines.map((l) => '<div>' + l.split(' ').map((w) => keys.includes(w) ? '<span class="key">' + esc(w) + '</span>' : esc(w)).join(' ') + '</div>').join('');
+  $('bg').src = q.get('bg') || '../../../cast-v3/page/assets/bg-portrait-deep.png';
+  $('ishu').src = q.get('ishu') || '../../../cast-v3/page/assets/ishu-surprised.png';
+  $('ivai').src = q.get('ivai') || '../../../cast-v3/page/assets/ivai-surprised.png';
+  if (!q.get('guide')) $('guide').remove();
+  if (q.get('noextras')) $('extras').remove();
+  await Promise.all([document.fonts.load("800 100px Anek"), document.fonts.load("800 30px Mukta")]);
+  await document.fonts.ready;
+  await Promise.all(Array.from(document.images).map((i) => i.decode().catch(() => {})));
+  // auto-fit: widest line inside 876 px, all lines inside 360 px of height (above the faces)
+  const t = $('txt'), MAXW = 876, MAXH = 352;
+  let s = Number(q.get('size')) || 0;
+  if (!s) {
+    s = 170; t.style.fontSize = s + 'px';
+    const w = () => Math.max(...Array.from(t.children).map((d) => d.getBoundingClientRect().width));
+    while ((w() > MAXW || t.getBoundingClientRect().height > MAXH) && s > 60) { s -= 1; t.style.fontSize = s + 'px'; }
+  }
+  t.style.fontSize = s + 'px';
+  // cap height of the face at this size, for the surface report
+  const cv = document.createElement('canvas').getContext('2d');
+  cv.font = `800 ${s}px Anek`;
+  const cap = cv.measureText('H').actualBoundingBoxAscent;
+  const r = t.getBoundingClientRect(), g = $('tag').getBoundingClientRect();
+  window.coverInfo = { size: s, cap: Math.round(cap * 10) / 10, title: { x: r.left, y: r.top, w: Math.max(...Array.from(t.children).map((d) => d.getBoundingClientRect().width)), h: r.height },
+    tag: { x: g.left, y: g.top, w: g.width, h: g.height } };
+  document.title = 'ready';
+})();
+</script></body></html>

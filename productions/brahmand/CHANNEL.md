@@ -41,7 +41,7 @@ Curious Hindi-speaking adults, 16 to 45: students, young professionals, people w
 | **Exploration** | SpaceX Starship and reusable rockets, ISRO (Chandrayaan, Aditya-L1, Gaganyaan), NASA Artemis, Voyager, the James Webb telescope, Mars missions |
 | **Life and the future** | exoplanets, the search for life, living on Mars, the far future of the universe |
 
-What wins on Hindi space channels (1,035 videos): time topics 1.31×, named planets 1.23×, quantum and "reality" 1.21× the channel median; NASA or ISRO in the title 0.79× and 0.68× (use them inside the story, not as the hook); videos under 10 minutes 0.48×. Creator study (26 Oct): confident statement titles beat questions on the small faceless channels; add a small "हिंदी" tag to thumbnails; no Hindi channel puts characters on an illustrated thumbnail.
+What wins on Hindi space channels (1,035 videos): time topics 1.31×, named planets 1.23×, quantum and "reality" 1.21× the channel median; NASA or ISRO in the title 0.79× and 0.68× (use them inside the story, not as the hook); videos under 10 minutes 0.48×. Creator study (26 Oct): confident statement titles beat questions on the small faceless channels; add a small Hindi tag to thumbnails (written HINDI in Roman letters under the 27 Oct English-only rule); no Hindi channel puts characters on an illustrated thumbnail.
 
 "How tech works" leaves Brahmand except where it is space technology (rockets, satellites, GPS clocks, telescopes). AI and the future of AI go to the new AI channel.
 

@@ -1,8 +1,10 @@
-# Brahmand Ep 01: posting copy for week 1
+# IV-AI Brahmand Ep 01: posting copy for week 1
+
+**27 Oct (Ishan): titles are English.** The Hinglish title options below are kept for reference only; post the English title.
 
 Ready to paste once the parts exist (nothing is posted until Ishan says go; the cast and page-design gate comes first). Titles, cover text and thumbnail text are English (the on-screen rule); descriptions and captions are English with the odd Hinglish phrase the characters say. Every source link below was opened on 26 Oct 2026 (FACT-CHECK.md). This file feeds the short posting PDF Ishan asked for (decision log, step 5).
 
-**Every upload:** set "No, it's not made for kids"; the characters are cartoons with AI voices, so YouTube's altered-content label is not needed (CHANNEL.md section 9) unless a scene ever looks photoreal; use only our own sound (YouTube blocks any Short over 1 minute with an active copyright claim; FACT-CHECK.md, platform fact P1). Handles are still unchecked (CHANNEL.md section 2): replace `@Brahmand` below with the real handle.
+**Every upload:** set "No, it's not made for kids"; the characters are cartoons with AI voices, so YouTube's altered-content label is not needed (CHANNEL.md section 9) unless a scene ever looks photoreal; use only our own sound (YouTube blocks any Short over 1 minute with an active copyright claim; FACT-CHECK.md, platform fact P1). Handles are still unchecked (CHANNEL.md section 2): replace `@Brahmand` below with the real handle (proposed `@IVAIBrahmand`).
 
 **Titles: a choice for Ishan.** The English titles follow the 27 Oct rule. The creator study found English titles weak on a Hindi channel (Kurzgesagt Hindi: 11K median with English titles on 40 of 53 videos) and Roman Hinglish statement titles strong, so each part also carries a Hinglish title in Roman script (still no Devanagari). Recommended: A/B the first two parts, one each way, then keep the winner.
 
@@ -10,12 +12,14 @@ Ready to paste once the parts exist (nothing is posted until Ishan says go; the 
 
 ## Part 1 · {{P1_S}} · posts Sunday (proposal)
 
-**YouTube Shorts title:** Hawking Threw a Party for Time Travellers. Nobody Came. | Hindi
+**YouTube Shorts title (5 Nov upgrade):** One Kind of Time Travel Is Already Proven. Nobody Came to Hawking's Party | Hindi
+Was: Hawking Threw a Party for Time Travellers. Nobody Came. | Hindi (kept as the Instagram side of the test, cover B below). Why the change, with scores: `../../parts/ep01-part1/cover/TITLES.md`. Shorts can't be A/B tested in YouTube's Test & Compare, so this is the one title; "time travel" sits inside the first 40 characters and the claim is F32 in FACT-CHECK.md.
 Hinglish option: Hawking Ne Party Di, Aur Koi Nahi Aaya | Time Travel Part 1
+**Shorts thumbnail:** custom Shorts thumbnails start with Partner Program channels, so pick a frame from the video: the title card frame, words kept in the middle band because the grid and search crop Shorts to roughly 3:2.
 
 **Description:**
 ```
-28 June 2009, Cambridge: Stephen Hawking threw a party and sent the invitations only after it ended. Nobody came. But one kind of time travel is already proven, in planes, in labs and in your phone. Part 1 of 7: the rule that started it (light's speed is the same for everyone).
+One kind of time travel is already proven: in planes, in labs and in your phone. It starts with a party. 28 June 2009, Cambridge: Stephen Hawking threw a party for time travellers and sent the invitations only after it ended. Nobody came. Part 1 of 7: the rule that started it (light's speed is the same for everyone).
 
 Part 2 tomorrow. Full story as one video on Saturday.
 
@@ -31,15 +35,23 @@ Characters are fictional; voices are AI-generated (no real person's voice). Phot
 ```
 **Pinned comment:** Agar aapko Hawking ki party ka invitation milta, toh kis saal se aate? Comment mein bataiye 👇 (Part 2 kal: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.)
 
-**Instagram Reel caption:**
+**Instagram Reel caption** (the first line changes with the cover; see the Trial Reels test below):
 ```
 Hawking threw a party for time travellers. Nobody came.
 He sent the invitations after the party, so only someone from the future could turn up.
 But one kind of time travel is already proven: in planes, in labs, and in your phone.
 Part 1 of 7. Follow for Part 2 tomorrow.
-#timetravel #hawking #einstein #scienceinhindi #brahmand
+#timetravel #hawking #einstein #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** The party nobody came to
+
+**Instagram A/B with Trial Reels (needs Ishan's yes and an Instagram professional account):**
+| | Cover (designer, `../../parts/ep01-part1/cover/`) | Caption first line (the rest of the caption stays word for word the same) |
+|---|---|---|
+| A, mystery | THE PARTY NOBODY CAME TO | Stephen Hawking threw a party in 2009. Nobody came, and that was the point. |
+| B, topic named | A PARTY FOR TIME TRAVELLERS | Hawking threw a party for time travellers. Nobody came. |
+
+Share both as trial Reels in the same hour, auto-share off. At 24 h compare views and non-follower reach; the winner needs at least 1.2× the other's views (our rule of thumb, not a platform figure), otherwise call it a tie and keep B. Share the winner to followers within the 72 h window; the loser stays a trial, off the grid. Not verified: whether Instagram allows two trials of the same Reel. Full steps: `../../parts/ep01-part1/cover/TITLES.md`.
 
 ---
 
@@ -69,7 +81,7 @@ A moving clock runs slow. Einstein's proof needs just a train and a torch.
 Speeds add up for a ball, never for light.
 So time stretches instead: for the watcher outside, the moving clock ticks slower.
 Part 2 of 7. Follow so you don't miss Part 3.
-#einstein #timedilation #physics #scienceinhindi #brahmand
+#einstein #timedilation #physics #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** Why moving clocks run slow
 
@@ -101,7 +113,7 @@ In 1971, four atomic clocks flew around the world. They came back changed.
 East: about 59 billionths of a second behind. West: about 273 ahead.
 And tiny particles that should decay within about 660 m reach the ground anyway.
 Part 3 of 7. Part 4 tomorrow: why the top floor ages faster.
-#einstein #physics #space #scienceinhindi #brahmand
+#einstein #physics #space #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** Clocks that flew and changed
 
@@ -132,7 +144,7 @@ Your head is older than your feet. Very, very slightly.
 Clocks run faster higher up: NIST measured it with clocks just 33 cm apart.
 Over a lifetime the difference is a few hundred billionths of a second.
 Part 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.
-#gravity #einstein #physics #scienceinhindi #brahmand
+#gravity #einstein #physics #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** Your head ages faster
 
@@ -163,7 +175,7 @@ Without Einstein, your map would drift about 10 km a day.
 GPS clocks run about 38 microseconds a day fast: -7 from speed, +45 from weaker gravity.
 Engineers correct for both theories before you ever open the map.
 Part 5 of 7. Tomorrow: a ticket to the future.
-#gps #einstein #space #scienceinhindi #brahmand
+#gps #einstein #space #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** Your phone runs on Einstein
 
@@ -193,7 +205,7 @@ Characters are fictional; voices are AI-generated. NASA does not endorse this ch
 Astronauts already do a tiny version: 6 months on the ISS is about 4.5 milliseconds (our maths).
 The catch: nothing goes faster than light, and the energy bill explodes near it.
 Part 6 of 7. Tomorrow: can anyone go back?
-#timetravel #space #einstein #scienceinhindi #brahmand
+#timetravel #space #einstein #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** A ticket to the future
 
@@ -226,7 +238,7 @@ You see the past every night.
 The Sun you see is about 8.3 minutes old. Andromeda's light left about 2.5 million years ago.
 Going back in time? Honestly, science doesn't know yet.
 Part 7 of 7. The full episode is on our YouTube channel (link in bio).
-#andromeda #space #timetravel #scienceinhindi #brahmand
+#andromeda #space #timetravel #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** Every star is old light
 
@@ -234,13 +246,16 @@ Part 7 of 7. The full episode is on our YouTube channel (link in bio).
 
 ## Saturday long video · {{TOTAL_L}}
 
-**Title options** (English, per the rule; A/B against a Hinglish one):
-1. **Travel to the Future Has Already Happened. The Past? | Time Travel Explained in Hindi** (recommended: a literally true statement; the creator study's suggestion (a), in English)
-2. Is Time Travel Possible? Einstein, GPS and Hawking's Empty Party | Hindi
-3. Hawking Threw a Party for Time Travellers. Nobody Came. | Hindi
+**Title options for YouTube Test & Compare** (5 Nov upgrade; English; the same opening, so each differs in one idea, the ending):
+1. **Time Travel to the Future Is Already Proven. The Past? | Hindi** (recommended to publish with: open loop; thumbnail A)
+2. Time Travel to the Future Is Already Proven. Your Phone Depends on It | Hindi (everyday stake; thumbnail A)
+3. Time Travel to the Future Is Already Proven. Hawking's Party Had No Guests | Hindi (the story; thumbnail A)
+Thumbnail B ("TIME RUNS SLOWER HERE") pairs with title 1 in a second test after the title test ends. Facts: F32 (proven), F25 to F31 (phone), F1 and F4 (party).
+Was: Travel to the Future Has Already Happened. The Past? | Time Travel Explained in Hindi ("Time Travel" started at character 56).
 Hinglish option: Future Mein Time Travel Ho Chuka Hai. Past Mein? | Hindi
+**Test & Compare rules (YouTube Help, support.google.com/youtube/answer/16391400, read 5 Nov 2026):** up to 3 titles and/or thumbnails; the winner is picked by watch time share; desktop YouTube Studio only; the channel needs advanced features; not for Shorts or made-for-kids videos; a test should complete within two weeks. Plan and pairings: `../../parts/ep01-part1/cover/TITLES.md`.
 
-**Thumbnail text:** **TIME TRAVEL: REAL?** (2 lines: "TIME TRAVEL" Starlight, "REAL?" Marigold) + a small chip "Einstein ✓" + the small "HINDI" tag bottom left (replaces "टाइम ट्रैवल: सच?" and the Devanagari tag under the English rule). Visual: one clock face stretched across deep space, Ishu's surprised face at the edge once his design is approved. A/B: "MY PHONE?!" with the drifting map pin.
+**Thumbnail text:** **TIME TRAVEL: REAL?** (2 lines: "TIME TRAVEL" Starlight, "REAL?" Marigold) + a small chip "Einstein ✓" + the small "HINDI" tag bottom left (replaces "टाइम ट्रैवल: सच?" and the Devanagari tag under the English rule). Visual: one clock face stretched across deep space, Ishu's surprised face at the edge once his design is approved. A/B (built, `../../cast-v3/page/thumbnail/`): A = "TIME TRAVEL: REAL?" with the chip "EINSTEIN SAYS YES"; B = "TIME RUNS SLOWER HERE" with the chip "NEAR A BLACK HOLE". The black hole line is cut from this video (F42 went to bonus Short B1), so before B is tested its chip and its black-hole background both need to change to something the video says (Part 4: near heavy things time runs slow, F19 to F23), and Ishu is redrawn unmirrored (for the designer).
 
 **Description:**
 ```
@@ -272,9 +287,9 @@ Numbers marked "our arithmetic" (ISS, head vs feet, 660 m, 99.5% of light speed)
 
 CREDITS
 Images: NASA, GPS.gov (US Government); Andromeda: NASA, ESA and the PHAT team [check the credit line]. NASA does not endorse this channel.
-Characters, animation and script: Brahmand. Characters are fictional; voices are AI-generated (no real person's voice). Illustrated scenes are labelled on screen.
+Characters, animation and script: IV-AI Brahmand. Characters are fictional; voices are AI-generated (no real person's voice). Illustrated scenes are labelled on screen.
 
-#TimeTravel #Einstein #Hindi #Science #Brahmand
+#TimeTravel #Einstein #Hindi #Science #IVAIBrahmand
 ```
 
 **Pinned comment:**

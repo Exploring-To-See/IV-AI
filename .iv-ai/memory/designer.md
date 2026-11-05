@@ -20,3 +20,9 @@
 - 2026-10-26: a DOM-only lit frame (PNG layers, SVG plane, one state function of time) renders a 15 s 1080p scene in about 1.5 min with no WebGL, far cheaper than three.js frames.
 - 2026-10-26: Whisper small never hears a spelled-out letter ("ए"); letter-by-letter lines need a human listen. loudnorm needs two passes for a dynamic mix.
 - 2026-10-27 Ishan's rule (all channels): on-screen text is ENGLISH (Roman script) only, even for Hindi or Hinglish speech; no Devanagari on screen, thumbnails, banners or captions. Logos may keep a Devanagari secondary mark only if Ishan approves it.
+- 2026-11-06 Brahmand: one safe box serves every surface of a 1080x1920 cover: x 60-960, y 600-1320 (Shorts 3:2 shelf band, Shorts UI window, IG 3:4 grid). Title, tag and faces there; the rest is background.
+- 2026-11-06: auto-fit text only after `document.fonts.load(...)` and `img.decode()`; the old reel-cover template fitted before Anek loaded.
+- 2026-11-06: for a fair A/B, fit both titles, lock both to the smaller px, and pixel-diff to prove only the title block changed.
+- 2026-11-06: judge covers on a surfaces sheet at phone size (shelf 200 px, grid 128 px, player 390 px); the old cover passed the grid but failed the shelf.
+- 2026-11-06: a tag pill needs about 50 px Mukta at 1080 to read as a word on the 200 px shelf; at 36 px it is a dot.
+- 2026-11-06: ivai-point aims off-frame when IV-AI stands on the right; don't mirror it (its IV-AI lettering reverses). Don't mirror Ishu either: the kada (right) and watch (left) swap.

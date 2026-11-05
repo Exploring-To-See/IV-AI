@@ -12,12 +12,14 @@ Ready to paste once the parts exist (nothing is posted until Ishan says go; the 
 
 ## Part 1 · 109 s · posts Sunday (proposal)
 
-**YouTube Shorts title:** Hawking Threw a Party for Time Travellers. Nobody Came. | Hindi
+**YouTube Shorts title (5 Nov upgrade):** One Kind of Time Travel Is Already Proven. Nobody Came to Hawking's Party | Hindi
+Was: Hawking Threw a Party for Time Travellers. Nobody Came. | Hindi (kept as the Instagram side of the test, cover B below). Why the change, with scores: `../../parts/ep01-part1/cover/TITLES.md`. Shorts can't be A/B tested in YouTube's Test & Compare, so this is the one title; "time travel" sits inside the first 40 characters and the claim is F32 in FACT-CHECK.md.
 Hinglish option: Hawking Ne Party Di, Aur Koi Nahi Aaya | Time Travel Part 1
+**Shorts thumbnail:** custom Shorts thumbnails start with Partner Program channels, so pick a frame from the video: the title card frame, words kept in the middle band because the grid and search crop Shorts to roughly 3:2.
 
 **Description:**
 ```
-28 June 2009, Cambridge: Stephen Hawking threw a party and sent the invitations only after it ended. Nobody came. But one kind of time travel is already proven, in planes, in labs and in your phone. Part 1 of 7: the rule that started it (light's speed is the same for everyone).
+One kind of time travel is already proven: in planes, in labs and in your phone. It starts with a party. 28 June 2009, Cambridge: Stephen Hawking threw a party for time travellers and sent the invitations only after it ended. Nobody came. Part 1 of 7: the rule that started it (light's speed is the same for everyone).
 
 Part 2 tomorrow. Full story as one video on Saturday.
 
@@ -33,7 +35,7 @@ Characters are fictional; voices are AI-generated (no real person's voice). Phot
 ```
 **Pinned comment:** Agar aapko Hawking ki party ka invitation milta, toh kis saal se aate? Comment mein bataiye 👇 (Part 2 kal: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.)
 
-**Instagram Reel caption:**
+**Instagram Reel caption** (the first line changes with the cover; see the Trial Reels test below):
 ```
 Hawking threw a party for time travellers. Nobody came.
 He sent the invitations after the party, so only someone from the future could turn up.
@@ -42,6 +44,14 @@ Part 1 of 7. Follow for Part 2 tomorrow.
 #timetravel #hawking #einstein #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** The party nobody came to
+
+**Instagram A/B with Trial Reels (needs Ishan's yes and an Instagram professional account):**
+| | Cover (designer, `../../parts/ep01-part1/cover/`) | Caption first line (the rest of the caption stays word for word the same) |
+|---|---|---|
+| A, mystery | THE PARTY NOBODY CAME TO | Stephen Hawking threw a party in 2009. Nobody came, and that was the point. |
+| B, topic named | A PARTY FOR TIME TRAVELLERS | Hawking threw a party for time travellers. Nobody came. |
+
+Share both as trial Reels in the same hour, auto-share off. At 24 h compare views and non-follower reach; the winner needs at least 1.2× the other's views (our rule of thumb, not a platform figure), otherwise call it a tie and keep B. Share the winner to followers within the 72 h window; the loser stays a trial, off the grid. Not verified: whether Instagram allows two trials of the same Reel. Full steps: `../../parts/ep01-part1/cover/TITLES.md`.
 
 ---
 
@@ -236,13 +246,16 @@ Part 7 of 7. The full episode is on our YouTube channel (link in bio).
 
 ## Saturday long video · 13:41 (821 s)
 
-**Title options** (English, per the rule; A/B against a Hinglish one):
-1. **Travel to the Future Has Already Happened. The Past? | Time Travel Explained in Hindi** (recommended: a literally true statement; the creator study's suggestion (a), in English)
-2. Is Time Travel Possible? Einstein, GPS and Hawking's Empty Party | Hindi
-3. Hawking Threw a Party for Time Travellers. Nobody Came. | Hindi
+**Title options for YouTube Test & Compare** (5 Nov upgrade; English; the same opening, so each differs in one idea, the ending):
+1. **Time Travel to the Future Is Already Proven. The Past? | Hindi** (recommended to publish with: open loop; thumbnail A)
+2. Time Travel to the Future Is Already Proven. Your Phone Depends on It | Hindi (everyday stake; thumbnail A)
+3. Time Travel to the Future Is Already Proven. Hawking's Party Had No Guests | Hindi (the story; thumbnail A)
+Thumbnail B ("TIME RUNS SLOWER HERE") pairs with title 1 in a second test after the title test ends. Facts: F32 (proven), F25 to F31 (phone), F1 and F4 (party).
+Was: Travel to the Future Has Already Happened. The Past? | Time Travel Explained in Hindi ("Time Travel" started at character 56).
 Hinglish option: Future Mein Time Travel Ho Chuka Hai. Past Mein? | Hindi
+**Test & Compare rules (YouTube Help, support.google.com/youtube/answer/16391400, read 5 Nov 2026):** up to 3 titles and/or thumbnails; the winner is picked by watch time share; desktop YouTube Studio only; the channel needs advanced features; not for Shorts or made-for-kids videos; a test should complete within two weeks. Plan and pairings: `../../parts/ep01-part1/cover/TITLES.md`.
 
-**Thumbnail text:** **TIME TRAVEL: REAL?** (2 lines: "TIME TRAVEL" Starlight, "REAL?" Marigold) + a small chip "Einstein ✓" + the small "HINDI" tag bottom left (replaces "टाइम ट्रैवल: सच?" and the Devanagari tag under the English rule). Visual: one clock face stretched across deep space, Ishu's surprised face at the edge once his design is approved. A/B: "MY PHONE?!" with the drifting map pin.
+**Thumbnail text:** **TIME TRAVEL: REAL?** (2 lines: "TIME TRAVEL" Starlight, "REAL?" Marigold) + a small chip "Einstein ✓" + the small "HINDI" tag bottom left (replaces "टाइम ट्रैवल: सच?" and the Devanagari tag under the English rule). Visual: one clock face stretched across deep space, Ishu's surprised face at the edge once his design is approved. A/B (built, `../../cast-v3/page/thumbnail/`): A = "TIME TRAVEL: REAL?" with the chip "EINSTEIN SAYS YES"; B = "TIME RUNS SLOWER HERE" with the chip "NEAR A BLACK HOLE". The black hole line is cut from this video (F42 went to bonus Short B1), so before B is tested its chip and its black-hole background both need to change to something the video says (Part 4: near heavy things time runs slow, F19 to F23), and Ishu is redrawn unmirrored (for the designer).
 
 **Description:**
 ```

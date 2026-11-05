@@ -35,7 +35,7 @@ Entries marked queued haven't had their deep read yet: read the library entry be
 |---|---|
 | **Bhaag (daily Part, 90 to 120 s, Short and Reel)** | Hook lands in 2 s with picture and words together · one payoff · cliffhanger into tomorrow · captions readable at 390 px and in sync · cast on-model and lip-synced · every claim in FACT-CHECK with a source · "Poori kahani" bridge to the long video · loudness at −14 LUFS, true peak at most −1.5 dBTP |
 | **Saturday long video (12 to 14 min)** | Cold open earns the click in 30 s · chapters re-timed, not concatenated · chapter titles in English · sources in the description · end screen and cards to the next episode and "Shuru yahan se" |
-| **Title and thumbnail** | Confident statement in English, searchable words in the first ~40 characters · what wins in the niche (time, named planets, reality first; NASA and ISRO inside the story) · thumbnail readable at phone size · "हिंदी" tag · A and B differ in one idea |
+| **Title and thumbnail** | Confident statement in English, searchable words in the first ~40 characters · what wins in the niche (time, named planets, reality first; NASA and ISRO inside the story) · thumbnail readable at phone size (Shorts shelf 3:2, Instagram grid 3:4, Shorts player) · HINDI tag in Roman letters (27 Oct English-only rule) · A and B differ in one idea |
 | **Carousel and community post** | Save-worthy fact sheet · comment-to-get keyword · English on-screen text · sources |
 | **Platform package** | Right spec and safe zone per platform · caption and hashtags per platform · AI disclosure decided (SETUP 1.6) · "not made for kids" |
 | **Pipeline** | One command rebuilds the asset · same frame renders twice identically · a preview at 540×960 exists before any final |
@@ -58,12 +58,19 @@ Every night, whatever the lead desk: the scout spends a short pass on new Claude
 ## 5. Scores (kept by the nightly run)
 | Date | Asset | Before | After | Upgrade | Desk |
 |---|---|---|---|---|---|
+| 6 Nov 2026 | Ep 01 Part 1: title and cover (Short + Reel) | 3/10 (statement 1, time first 1, phone size 1: title cut on the Shorts shelf, HINDI tag 0, A/B 0) | 10/10 | Cover A/B (mystery vs topic named) inside one safe box for the Shorts shelf, IG grid and Shorts player; new Short title with "time travel" at character 13; Instagram Trial Reels A/B plan (`parts/ep01-part1/cover/`, `TITLES.md`, `POSTING.md`) | Designer + copywriter, QA pass with notes |
+| 6 Nov 2026 | Ep 01 long video: titles and thumbnails | 7/10 est. (statement 1, time first 2, phone size 2, HINDI 2, A/B 0: B's black-hole promise is not in the 13:41 cut) | 8/10 | Test & Compare trio of titles, pairing plan; thumbnail B flagged for a rebuild (question below) | Copywriter, QA |
 
 ## 6. Waiting for Ishan
 Each item is a multiple-choice question with the recommended option first. Nothing here blocks the nightly run; the run goes on with other work.
 
 | Since | Question | Options |
 |---|---|---|
+| 6 Nov | Run the Part 1 cover A/B as two Instagram Trial Reels (`parts/ep01-part1/cover/TITLES.md`)? | (a) Yes, both trials once the professional account and @ivai.brahmand are confirmed (recommended) · (b) post cover B only · (c) no test |
+| 6 Nov | Which cover does the YouTube Short carry as its last frame (Shorts can't be A/B tested; see `cover/surfaces-check.png`)? | (a) A, "The party nobody came to" (recommended: matches the Short's title and hook) · (b) B, "A party for time travellers" |
+| 6 Nov | Long-video thumbnail B promises a black hole, but that section (F42) moved to bonus Short B1 | (a) Rebuild B as gravity: "TIME RUNS SLOWER HERE", chip "NEAR HEAVY THINGS", Earth or planet plate, Ishu unmirrored (recommended) · (b) keep B for bonus Short B1 only · (c) put the Interstellar section back in the long cut |
+| 6 Nov | Long title 2 wording | (a) "...Your Phone's Map Depends on It \| Hindi" (recommended, per F28 to F31) · (b) keep "...Your Phone Depends on It" |
+| 6 Nov | Ishu is cut at the waist on Part covers (hard edge near y 1666) | (a) Leave it until a full-body cast render exists (recommended) · (b) move Ishu down, face leaves the 3:2 band · (c) bottom gradient |
 
 ## 7. Platforms that earn money
 YouTube (long videos and Shorts) and Instagram (Reels and carousels) are the channel's platforms (CHANNEL.md section 5). YouTube's Partner Program rules are in `launch/GROWTH.md` section 1. Other platforms are added only after the researcher reads their current monetisation rules for creators in India from the platform's own help pages and writes the source here. Until then, they're candidates for cross-posting the same files, never assumed income.
@@ -74,6 +81,8 @@ YouTube (long videos and Shorts) and Instagram (Reels and carousels) are the cha
 | Instagram | Reels, carousels | To verify | Not yet |
 | Facebook | Reels (cross-post) | To verify | Not yet |
 | Others (Snapchat Spotlight, Moj, ShareChat, Josh) | Shorts cross-post | To verify | Not yet |
+
+**Packaging rules verified (6 Nov 2026):** YouTube Test & Compare tests up to 3 titles and/or thumbnails by watch time share, desktop Studio, advanced features on, not for Shorts or made-for-kids videos (support.google.com/youtube/answer/16391400). Custom Shorts thumbnails rolled out from 25 Jul 2026, Partner Program channels first, and render at roughly 3:2 on the shelf and in search (PPC Land 26 Jul 2026, Relevant Audience 31 Jul 2026); before YPP the cover goes in as the Short's last frame. Instagram's profile grid shows 3:4 (Planoly, Jan 2025). Instagram Trial Reels show to non-followers first, metrics after about 24 h, optional auto-share within 72 h (creators.instagram.com, 10 Dec 2024).
 
 ## 8. Rules the nightly run never bends
 - CHANNEL.md section 9 (accuracy first, no sensationalism, original work, disclosure) and the English-only on-screen text rule.
