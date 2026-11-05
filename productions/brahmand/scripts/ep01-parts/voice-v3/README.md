@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Draft, 5 Nov 2026. Not voiced, not animated, nothing public. **Supersedes `../voice-v2/`** (v2 stays as the record of the first condensed cut). |
+| Status | **Superseded on 5 Nov 2026 by `../v4-30s/WEEK1-SCRIPTS.md`** (Ishan: too stretched; about 30 s each, one narrator). Was: draft, 5 Nov 2026. Not voiced, not animated, nothing public. **Supersedes `../voice-v2/`** (v2 stays as the record of the first condensed cut). |
 | Why | Ishan (4 Nov): Part 1 at 1:45 "sounded way too stretched". The social strategist then set the week's arc and lengths: `research/social/brahmand-instagram-2026-11/WEEK1-RECOMMENDATIONS.md` (sections 2, 3 and 6). Reels and Shorts are 60 to 90 s (hard cap 120); v3 aims at 70 to 80 s. |
 | New order | 1 party · 2 moving clocks · 3 GPS · 4 gravity · **5 black holes (new)** · 6 twins · 7 you see the past. GPS now comes before gravity, which gives the week its best cliffhanger: speed should slow the GPS clock, so why does it run fast? Reel 4 answers it. |
 | Dropped from the Reels | The 1971 flying clocks and the muons (v2 Part 3), the 25th-floor and staircase beats, and the "Suraj gayab" tease. **All of them stay in the long video** (`../../SERIES-PLAN.md`, section 2). |

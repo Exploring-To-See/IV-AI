@@ -16,6 +16,8 @@ Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) to
 
 **4 to 5 Nov (Ishan's feedback, our proposal, waiting for his pick):** the Sarvam Kabir and Anand voices are replaced; proposed **Ishu = ElevenLabs v4 "Sunny Sahil" via HeyGen, IV-AI = Sarvam `ashok_hi_character` + `robot_voice.sh clean0` at tempo 1.12** (test A in `voice-test/round3/`). Ishu moves naturally: HeyGen motion clips from the hero render (`cast-final/motion-library/`), lip-synced once per Reel. IV-AI = his satellite render with a live face. Reels are 60 to 90 s (Reel 1 v3: 84 s); the Saturday long video is 15 to 20 min (`scripts/SERIES-PLAN.md`). Package for Ishan: `launch/WEEK1-PACKAGE.md`.
 
+**5 Nov (Ishan):** Reels are about **30 s**, direct, one narrator, no filler dialogue (`scripts/ep01-parts/v4-30s/`, waiting for his approval). The HeyGen lip-sync Ishu was rejected as fake; the visual style and the voice are open again.
+
 This file is the source of truth for the channel. Change it here first.
 
 ## 1. The promise
