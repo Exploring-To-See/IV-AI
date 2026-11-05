@@ -20,6 +20,8 @@ Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) to
 
 **5 Nov (Ishan): the look is a faceless explainer** (no talking faces, IV-AI as the mascot only), one ElevenLabs narrator (audition in `voice-test/round4/`), music and SFX on every Reel. Style test: `parts/ep01-reel1-v5-test/`.
 
+**5 Nov (Ishan), production standard:** BitSense quality. Reels are built on BitSense's Remotion template (`shorts/`): cinematic HeyGen clips (hands and objects, no AI faces, no text), real NASA and public-domain photos, kinetic captions and impact words, IV-AI's satellite as the sticker host (its screen-face talks, no lips), narrator **Manav** (ElevenLabs eleven_v4 via HeyGen), HeyGen catalogue music and SFX. About 40 HeyGen credits per Reel.
+
 This file is the source of truth for the channel. Change it here first.
 
 ## 1. The promise
