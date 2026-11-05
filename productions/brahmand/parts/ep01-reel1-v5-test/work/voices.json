@@ -1,0 +1,849 @@
+{
+ "total": 26.6,
+ "lead": 0.2,
+ "voice": "Rick (ElevenLabs eleven_v4 via HeyGen), voice-test/round4/raw/3-rick.wav",
+ "words": [
+  {
+   "w": "28",
+   "at": 0.2,
+   "end": 0.84,
+   "key": false
+  },
+  {
+   "w": "June",
+   "at": 0.84,
+   "end": 1.347,
+   "key": false
+  },
+  {
+   "w": "2009,",
+   "at": 1.347,
+   "end": 2.44,
+   "key": false
+  },
+  {
+   "w": "Cambridge.",
+   "at": 2.44,
+   "end": 2.92,
+   "key": false
+  },
+  {
+   "w": "Stephen",
+   "at": 3.48,
+   "end": 3.92,
+   "key": true
+  },
+  {
+   "w": "Hawking",
+   "at": 3.92,
+   "end": 4.28,
+   "key": true
+  },
+  {
+   "w": "ne",
+   "at": 4.28,
+   "end": 4.6,
+   "key": false
+  },
+  {
+   "w": "time",
+   "at": 4.6,
+   "end": 4.92,
+   "key": true
+  },
+  {
+   "w": "travellers",
+   "at": 4.92,
+   "end": 5.44,
+   "key": false
+  },
+  {
+   "w": "ke",
+   "at": 5.44,
+   "end": 5.56,
+   "key": false
+  },
+  {
+   "w": "liye",
+   "at": 5.56,
+   "end": 5.88,
+   "key": false
+  },
+  {
+   "w": "party",
+   "at": 5.88,
+   "end": 6.2,
+   "key": true
+  },
+  {
+   "w": "rakhi:",
+   "at": 6.2,
+   "end": 6.44,
+   "key": false
+  },
+  {
+   "w": "champagne,",
+   "at": 7.08,
+   "end": 7.92,
+   "key": false
+  },
+  {
+   "w": "gubbare,",
+   "at": 7.92,
+   "end": 8.84,
+   "key": false
+  },
+  {
+   "w": "khaana.",
+   "at": 8.84,
+   "end": 9.08,
+   "key": false
+  },
+  {
+   "w": "Invitation",
+   "at": 9.72,
+   "end": 10.36,
+   "key": false
+  },
+  {
+   "w": "bheje",
+   "at": 10.36,
+   "end": 10.84,
+   "key": false
+  },
+  {
+   "w": "party",
+   "at": 10.84,
+   "end": 11.24,
+   "key": true
+  },
+  {
+   "w": "khatam",
+   "at": 11.24,
+   "end": 11.56,
+   "key": false
+  },
+  {
+   "w": "hone",
+   "at": 11.56,
+   "end": 11.8,
+   "key": false
+  },
+  {
+   "w": "ke",
+   "at": 11.8,
+   "end": 11.92,
+   "key": false
+  },
+  {
+   "w": "baad,",
+   "at": 11.92,
+   "end": 12.12,
+   "key": false
+  },
+  {
+   "w": "taaki",
+   "at": 12.56,
+   "end": 13.0,
+   "key": false
+  },
+  {
+   "w": "aa",
+   "at": 13.0,
+   "end": 13.16,
+   "key": false
+  },
+  {
+   "w": "sake",
+   "at": 13.16,
+   "end": 13.56,
+   "key": false
+  },
+  {
+   "w": "sirf",
+   "at": 13.56,
+   "end": 13.96,
+   "key": false
+  },
+  {
+   "w": "woh",
+   "at": 13.96,
+   "end": 14.52,
+   "key": false
+  },
+  {
+   "w": "jo",
+   "at": 14.52,
+   "end": 14.84,
+   "key": false
+  },
+  {
+   "w": "future",
+   "at": 14.84,
+   "end": 15.24,
+   "key": true
+  },
+  {
+   "w": "se",
+   "at": 15.24,
+   "end": 15.4,
+   "key": false
+  },
+  {
+   "w": "aaye.",
+   "at": 15.4,
+   "end": 15.56,
+   "key": false
+  },
+  {
+   "w": "Koi",
+   "at": 16.2,
+   "end": 16.44,
+   "key": true
+  },
+  {
+   "w": "nahi",
+   "at": 16.44,
+   "end": 16.72,
+   "key": true
+  },
+  {
+   "w": "aaya.",
+   "at": 16.72,
+   "end": 16.92,
+   "key": true
+  },
+  {
+   "w": "Par",
+   "at": 17.47,
+   "end": 17.72,
+   "key": false
+  },
+  {
+   "w": "ek",
+   "at": 17.72,
+   "end": 17.96,
+   "key": false
+  },
+  {
+   "w": "tarah",
+   "at": 17.96,
+   "end": 18.24,
+   "key": false
+  },
+  {
+   "w": "ka",
+   "at": 18.24,
+   "end": 18.4,
+   "key": false
+  },
+  {
+   "w": "time",
+   "at": 18.4,
+   "end": 18.6,
+   "key": true
+  },
+  {
+   "w": "travel",
+   "at": 18.6,
+   "end": 19.08,
+   "key": true
+  },
+  {
+   "w": "roz",
+   "at": 19.08,
+   "end": 19.4,
+   "key": true
+  },
+  {
+   "w": "hota",
+   "at": 19.4,
+   "end": 19.72,
+   "key": false
+  },
+  {
+   "w": "hai,",
+   "at": 19.72,
+   "end": 19.8,
+   "key": false
+  },
+  {
+   "w": "aur",
+   "at": 20.12,
+   "end": 20.36,
+   "key": false
+  },
+  {
+   "w": "naapa",
+   "at": 20.36,
+   "end": 20.72,
+   "key": false
+  },
+  {
+   "w": "ja",
+   "at": 20.72,
+   "end": 20.84,
+   "key": false
+  },
+  {
+   "w": "chuka",
+   "at": 20.84,
+   "end": 21.16,
+   "key": false
+  },
+  {
+   "w": "hai:",
+   "at": 21.16,
+   "end": 21.72,
+   "key": false
+  },
+  {
+   "w": "hawai",
+   "at": 21.72,
+   "end": 22.04,
+   "key": true
+  },
+  {
+   "w": "jahaz",
+   "at": 22.04,
+   "end": 22.44,
+   "key": true
+  },
+  {
+   "w": "mein,",
+   "at": 22.44,
+   "end": 22.96,
+   "key": false
+  },
+  {
+   "w": "labs",
+   "at": 22.96,
+   "end": 23.4,
+   "key": true
+  },
+  {
+   "w": "mein,",
+   "at": 23.4,
+   "end": 23.88,
+   "key": false
+  },
+  {
+   "w": "aur",
+   "at": 23.88,
+   "end": 24.04,
+   "key": false
+  },
+  {
+   "w": "tumhare",
+   "at": 24.04,
+   "end": 24.48,
+   "key": false
+  },
+  {
+   "w": "phone",
+   "at": 24.48,
+   "end": 24.76,
+   "key": true
+  },
+  {
+   "w": "mein.",
+   "at": 24.76,
+   "end": 24.84,
+   "key": false
+  }
+ ],
+ "chunks": [
+  {
+   "words": [
+    {
+     "w": "28",
+     "at": 0.2,
+     "end": 0.84,
+     "key": false
+    },
+    {
+     "w": "June",
+     "at": 0.84,
+     "end": 1.347,
+     "key": false
+    },
+    {
+     "w": "2009,",
+     "at": 1.347,
+     "end": 2.44,
+     "key": false
+    }
+   ],
+   "at": 0.2,
+   "until": 2.44
+  },
+  {
+   "words": [
+    {
+     "w": "Cambridge.",
+     "at": 2.44,
+     "end": 2.92,
+     "key": false
+    }
+   ],
+   "at": 2.44,
+   "until": 3.07
+  },
+  {
+   "words": [
+    {
+     "w": "Stephen",
+     "at": 3.48,
+     "end": 3.92,
+     "key": true
+    },
+    {
+     "w": "Hawking",
+     "at": 3.92,
+     "end": 4.28,
+     "key": true
+    },
+    {
+     "w": "ne",
+     "at": 4.28,
+     "end": 4.6,
+     "key": false
+    }
+   ],
+   "at": 3.48,
+   "until": 4.6
+  },
+  {
+   "words": [
+    {
+     "w": "time",
+     "at": 4.6,
+     "end": 4.92,
+     "key": true
+    },
+    {
+     "w": "travellers",
+     "at": 4.92,
+     "end": 5.44,
+     "key": false
+    },
+    {
+     "w": "ke",
+     "at": 5.44,
+     "end": 5.56,
+     "key": false
+    }
+   ],
+   "at": 4.6,
+   "until": 5.56
+  },
+  {
+   "words": [
+    {
+     "w": "liye",
+     "at": 5.56,
+     "end": 5.88,
+     "key": false
+    },
+    {
+     "w": "party",
+     "at": 5.88,
+     "end": 6.2,
+     "key": true
+    },
+    {
+     "w": "rakhi:",
+     "at": 6.2,
+     "end": 6.44,
+     "key": false
+    }
+   ],
+   "at": 5.56,
+   "until": 6.590000000000001
+  },
+  {
+   "words": [
+    {
+     "w": "champagne,",
+     "at": 7.08,
+     "end": 7.92,
+     "key": false
+    }
+   ],
+   "at": 7.08,
+   "until": 7.92
+  },
+  {
+   "words": [
+    {
+     "w": "gubbare,",
+     "at": 7.92,
+     "end": 8.84,
+     "key": false
+    }
+   ],
+   "at": 7.92,
+   "until": 8.84
+  },
+  {
+   "words": [
+    {
+     "w": "khaana.",
+     "at": 8.84,
+     "end": 9.08,
+     "key": false
+    }
+   ],
+   "at": 8.84,
+   "until": 9.23
+  },
+  {
+   "words": [
+    {
+     "w": "Invitation",
+     "at": 9.72,
+     "end": 10.36,
+     "key": false
+    },
+    {
+     "w": "bheje",
+     "at": 10.36,
+     "end": 10.84,
+     "key": false
+    },
+    {
+     "w": "party",
+     "at": 10.84,
+     "end": 11.24,
+     "key": true
+    }
+   ],
+   "at": 9.72,
+   "until": 11.24
+  },
+  {
+   "words": [
+    {
+     "w": "khatam",
+     "at": 11.24,
+     "end": 11.56,
+     "key": false
+    },
+    {
+     "w": "hone",
+     "at": 11.56,
+     "end": 11.8,
+     "key": false
+    },
+    {
+     "w": "ke",
+     "at": 11.8,
+     "end": 11.92,
+     "key": false
+    }
+   ],
+   "at": 11.24,
+   "until": 11.92
+  },
+  {
+   "words": [
+    {
+     "w": "baad,",
+     "at": 11.92,
+     "end": 12.12,
+     "key": false
+    }
+   ],
+   "at": 11.92,
+   "until": 12.27
+  },
+  {
+   "words": [
+    {
+     "w": "taaki",
+     "at": 12.56,
+     "end": 13.0,
+     "key": false
+    },
+    {
+     "w": "aa",
+     "at": 13.0,
+     "end": 13.16,
+     "key": false
+    },
+    {
+     "w": "sake",
+     "at": 13.16,
+     "end": 13.56,
+     "key": false
+    }
+   ],
+   "at": 12.56,
+   "until": 13.56
+  },
+  {
+   "words": [
+    {
+     "w": "sirf",
+     "at": 13.56,
+     "end": 13.96,
+     "key": false
+    },
+    {
+     "w": "woh",
+     "at": 13.96,
+     "end": 14.52,
+     "key": false
+    },
+    {
+     "w": "jo",
+     "at": 14.52,
+     "end": 14.84,
+     "key": false
+    }
+   ],
+   "at": 13.56,
+   "until": 14.84
+  },
+  {
+   "words": [
+    {
+     "w": "future",
+     "at": 14.84,
+     "end": 15.24,
+     "key": true
+    },
+    {
+     "w": "se",
+     "at": 15.24,
+     "end": 15.4,
+     "key": false
+    },
+    {
+     "w": "aaye.",
+     "at": 15.4,
+     "end": 15.56,
+     "key": false
+    }
+   ],
+   "at": 14.84,
+   "until": 15.71
+  },
+  {
+   "words": [
+    {
+     "w": "Koi",
+     "at": 16.2,
+     "end": 16.44,
+     "key": true
+    },
+    {
+     "w": "nahi",
+     "at": 16.44,
+     "end": 16.72,
+     "key": true
+    },
+    {
+     "w": "aaya.",
+     "at": 16.72,
+     "end": 16.92,
+     "key": true
+    }
+   ],
+   "at": 16.2,
+   "until": 17.07
+  },
+  {
+   "words": [
+    {
+     "w": "Par",
+     "at": 17.47,
+     "end": 17.72,
+     "key": false
+    },
+    {
+     "w": "ek",
+     "at": 17.72,
+     "end": 17.96,
+     "key": false
+    },
+    {
+     "w": "tarah",
+     "at": 17.96,
+     "end": 18.24,
+     "key": false
+    }
+   ],
+   "at": 17.47,
+   "until": 18.24
+  },
+  {
+   "words": [
+    {
+     "w": "ka",
+     "at": 18.24,
+     "end": 18.4,
+     "key": false
+    },
+    {
+     "w": "time",
+     "at": 18.4,
+     "end": 18.6,
+     "key": true
+    },
+    {
+     "w": "travel",
+     "at": 18.6,
+     "end": 19.08,
+     "key": true
+    }
+   ],
+   "at": 18.24,
+   "until": 19.08
+  },
+  {
+   "words": [
+    {
+     "w": "roz",
+     "at": 19.08,
+     "end": 19.4,
+     "key": true
+    },
+    {
+     "w": "hota",
+     "at": 19.4,
+     "end": 19.72,
+     "key": false
+    },
+    {
+     "w": "hai,",
+     "at": 19.72,
+     "end": 19.8,
+     "key": false
+    }
+   ],
+   "at": 19.08,
+   "until": 19.95
+  },
+  {
+   "words": [
+    {
+     "w": "aur",
+     "at": 20.12,
+     "end": 20.36,
+     "key": false
+    },
+    {
+     "w": "naapa",
+     "at": 20.36,
+     "end": 20.72,
+     "key": false
+    },
+    {
+     "w": "ja",
+     "at": 20.72,
+     "end": 20.84,
+     "key": false
+    }
+   ],
+   "at": 20.12,
+   "until": 20.84
+  },
+  {
+   "words": [
+    {
+     "w": "chuka",
+     "at": 20.84,
+     "end": 21.16,
+     "key": false
+    },
+    {
+     "w": "hai:",
+     "at": 21.16,
+     "end": 21.72,
+     "key": false
+    }
+   ],
+   "at": 20.84,
+   "until": 21.72
+  },
+  {
+   "words": [
+    {
+     "w": "hawai",
+     "at": 21.72,
+     "end": 22.04,
+     "key": true
+    },
+    {
+     "w": "jahaz",
+     "at": 22.04,
+     "end": 22.44,
+     "key": true
+    },
+    {
+     "w": "mein,",
+     "at": 22.44,
+     "end": 22.96,
+     "key": false
+    }
+   ],
+   "at": 21.72,
+   "until": 22.96
+  },
+  {
+   "words": [
+    {
+     "w": "labs",
+     "at": 22.96,
+     "end": 23.4,
+     "key": true
+    },
+    {
+     "w": "mein,",
+     "at": 23.4,
+     "end": 23.88,
+     "key": false
+    }
+   ],
+   "at": 22.96,
+   "until": 23.88
+  },
+  {
+   "words": [
+    {
+     "w": "aur",
+     "at": 23.88,
+     "end": 24.04,
+     "key": false
+    },
+    {
+     "w": "tumhare",
+     "at": 24.04,
+     "end": 24.48,
+     "key": false
+    },
+    {
+     "w": "phone",
+     "at": 24.48,
+     "end": 24.76,
+     "key": true
+    }
+   ],
+   "at": 23.88,
+   "until": 24.76
+  },
+  {
+   "words": [
+    {
+     "w": "mein.",
+     "at": 24.76,
+     "end": 24.84,
+     "key": false
+    }
+   ],
+   "at": 24.76,
+   "until": 24.99
+  }
+ ]
+}
