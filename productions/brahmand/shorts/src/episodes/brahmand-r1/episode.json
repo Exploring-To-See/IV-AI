@@ -1,0 +1,801 @@
+{
+ "episode": 1,
+ "of": 7,
+ "hook": "Nobody came to this party",
+ "next": {
+  "n": 2,
+  "title": "A moving clock runs slow"
+ },
+ "intro": {
+  "morphAt": 2.58,
+  "accent": "party",
+  "fit": 0.6
+ },
+ "bosAt": {
+  "w": 170
+ },
+ "hud": {
+  "title": "lift"
+ },
+ "pillHide": [],
+ "media": {
+  "dir": "brahmand/r1",
+  "narration": "narration.wav",
+  "roomtone": "roomtone.wav",
+  "cutout": "ivai-host.webm",
+  "nextStill": "",
+  "presenterStill": "",
+  "sfxDir": "/brahmand/sfx",
+  "bed": "bed.mp3",
+  "endBg": {
+   "clip": "c12-watch.mp4",
+   "fromS": 3.5
+  }
+ },
+ "endAt": 76.3,
+ "endS": 3.0,
+ "frame0": {
+  "clip": "c01-party",
+  "t": 0
+ },
+ "end": {
+  "tagline": "The universe, explained in Hindi",
+  "cta": "FOLLOW",
+  "save": "Part 2 tomorrow. Save this one.",
+  "disclaimer": "Sources in the caption",
+  "presenter": {
+   "from": {
+    "x": 540,
+    "y": 900,
+    "s": 0.55
+   },
+   "to": {
+    "x": 820,
+    "y": 1000,
+    "s": 0.5
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "from": 0.0,
+   "to": 3.15,
+   "volume": 0,
+   "look": "stroke",
+   "clip": "c01-party"
+  },
+  {
+   "id": "hawking",
+   "from": 3.15,
+   "to": 6.44,
+   "volume": 0,
+   "look": "stroke",
+   "art": "hawking",
+   "tin": "zoom"
+  },
+  {
+   "id": "party",
+   "from": 6.44,
+   "to": 8.94,
+   "volume": 0,
+   "look": "stroke",
+   "clip": "c01-party",
+   "fromS": 3.0,
+   "tin": "whip"
+  },
+  {
+   "id": "invite",
+   "from": 8.94,
+   "to": 15.13,
+   "volume": 0,
+   "look": "box",
+   "clip": "c02-envelope",
+   "fit": true,
+   "tin": "zoom"
+  },
+  {
+   "id": "empty",
+   "from": 15.13,
+   "to": 21.067,
+   "volume": 0,
+   "look": "box",
+   "clip": "c03-empty",
+   "fit": true,
+   "tin": "spin"
+  },
+  {
+   "id": "plane",
+   "from": 21.067,
+   "to": 26.38,
+   "volume": 0,
+   "look": "condensed",
+   "clip": "c04-plane",
+   "fit": true,
+   "tin": "whip"
+  },
+  {
+   "id": "lab",
+   "from": 26.38,
+   "to": 27.67,
+   "volume": 0,
+   "look": "condensed",
+   "clip": "c05-lab",
+   "tin": "zoom"
+  },
+  {
+   "id": "phone",
+   "from": 27.67,
+   "to": 31.34,
+   "volume": 0,
+   "look": "condensed",
+   "clip": "c06-phone",
+   "tin": "whip"
+  },
+  {
+   "id": "skyclock",
+   "from": 31.34,
+   "to": 41.68,
+   "volume": 0,
+   "look": "stroke",
+   "clip": "c07-skyclock",
+   "fit": true,
+   "tin": "zoom"
+  },
+  {
+   "id": "desk1905",
+   "from": 41.68,
+   "to": 45.9,
+   "volume": 0,
+   "look": "box",
+   "clip": "c08-desk1905",
+   "tin": "spin"
+  },
+  {
+   "id": "rocket",
+   "from": 45.9,
+   "to": 54.14,
+   "volume": 0,
+   "look": "stroke",
+   "clip": "c09-rocket",
+   "fit": true,
+   "tin": "whip"
+  },
+  {
+   "id": "earth",
+   "from": 54.14,
+   "to": 61.76,
+   "volume": 0,
+   "look": "condensed",
+   "clip": "c10-earthlaps",
+   "fit": true,
+   "tin": "zoom"
+  },
+  {
+   "id": "train",
+   "from": 61.76,
+   "to": 68.6,
+   "volume": 0,
+   "look": "box",
+   "clip": "c11-train",
+   "fit": true,
+   "tin": "whip"
+  },
+  {
+   "id": "watch",
+   "from": 68.6,
+   "to": 76.3,
+   "volume": 0,
+   "look": "stroke",
+   "clip": "c12-watch",
+   "fit": true,
+   "tin": "zoom"
+  }
+ ],
+ "cutoutSegments": [
+  {
+   "id": "full",
+   "narrFrom": 0,
+   "narrTo": 76.3,
+   "cutFrom": 0
+  }
+ ],
+ "cuts": [
+  {
+   "from": 9.04,
+   "to": 15.08,
+   "frame": "bust",
+   "keys": [
+    {
+     "t": 9.04,
+     "x": 460,
+     "y": 860,
+     "s": 0.5,
+     "rot": 4,
+     "o": 0
+    },
+    {
+     "t": 9.39,
+     "x": 760,
+     "y": 860,
+     "s": 0.5,
+     "rot": -4
+    },
+    {
+     "t": 15.08,
+     "x": 760,
+     "y": 860,
+     "s": 0.5,
+     "rot": -4
+    }
+   ]
+  },
+  {
+   "from": 21.187,
+   "to": 25.05,
+   "frame": "news",
+   "keys": [
+    {
+     "t": 21.187,
+     "x": 0,
+     "y": 880,
+     "s": 0.5,
+     "rot": 6,
+     "o": 0
+    },
+    {
+     "t": 21.537,
+     "x": 300,
+     "y": 880,
+     "s": 0.5,
+     "rot": -2
+    },
+    {
+     "t": 25.05,
+     "x": 300,
+     "y": 880,
+     "s": 0.5,
+     "rot": -2
+    }
+   ],
+   "label": "PROVEN",
+   "glowAt": {
+    "w": 52
+   }
+  },
+  {
+   "from": 31.44,
+   "to": 35.4,
+   "frame": "lens",
+   "keys": [
+    {
+     "t": 31.44,
+     "x": 460,
+     "y": 900,
+     "s": 0.5,
+     "rot": 11,
+     "o": 0
+    },
+    {
+     "t": 31.79,
+     "x": 760,
+     "y": 900,
+     "s": 0.5,
+     "rot": 3
+    },
+    {
+     "t": 35.4,
+     "x": 760,
+     "y": 900,
+     "s": 0.5,
+     "rot": 3
+    }
+   ]
+  },
+  {
+   "from": 46.0,
+   "to": 49.367,
+   "frame": "facecam",
+   "keys": [
+    {
+     "t": 46.0,
+     "x": -30,
+     "y": 880,
+     "s": 0.48,
+     "rot": 6,
+     "o": 0
+    },
+    {
+     "t": 46.35,
+     "x": 270,
+     "y": 880,
+     "s": 0.48,
+     "rot": -2
+    },
+    {
+     "t": 49.367,
+     "x": 270,
+     "y": 880,
+     "s": 0.48,
+     "rot": -2
+    }
+   ],
+   "label": "THE RULE"
+  },
+  {
+   "from": 62.2,
+   "to": 66.78,
+   "frame": "circle",
+   "keys": [
+    {
+     "t": 62.2,
+     "x": 490,
+     "y": 900,
+     "s": 0.48,
+     "rot": 12,
+     "o": 0
+    },
+    {
+     "t": 62.55,
+     "x": 790,
+     "y": 900,
+     "s": 0.48,
+     "rot": 4
+    },
+    {
+     "t": 66.78,
+     "x": 790,
+     "y": 900,
+     "s": 0.48,
+     "rot": 4
+    }
+   ]
+  },
+  {
+   "from": 72.24,
+   "to": 76.3,
+   "frame": "coin",
+   "keys": [
+    {
+     "t": 72.24,
+     "x": 240,
+     "y": 900,
+     "s": 0.55,
+     "rot": 8,
+     "o": 0
+    },
+    {
+     "t": 72.59,
+     "x": 540,
+     "y": 900,
+     "s": 0.55,
+     "rot": 0
+    },
+    {
+     "t": 76.3,
+     "x": 540,
+     "y": 900,
+     "s": 0.55,
+     "rot": 0
+    }
+   ]
+  }
+ ],
+ "stills": [],
+ "impacts": [
+  {
+   "at": {
+    "w": 32
+   },
+   "to": {
+    "w": 34,
+    "d": 0.6
+   },
+   "text": "NOBODY CAME",
+   "style": "stamp",
+   "x": 540,
+   "y": 640,
+   "size": 150,
+   "rot": -8,
+   "color": "#D64545"
+  },
+  {
+   "at": {
+    "w": 52
+   },
+   "to": {
+    "w": 54,
+    "d": 0.3
+   },
+   "text": "EVERY DAY",
+   "style": "slam",
+   "x": 600,
+   "y": 420,
+   "size": 170,
+   "rot": -4,
+   "color": "#FFB547"
+  },
+  {
+   "at": {
+    "w": 100
+   },
+   "to": {
+    "w": 102,
+    "d": 0.5
+   },
+   "text": "1905",
+   "style": "slam",
+   "x": 540,
+   "y": 600,
+   "size": 230,
+   "rot": -3,
+   "color": "#FFB547"
+  },
+  {
+   "at": {
+    "w": 134
+   },
+   "to": {
+    "w": 139,
+    "d": 0.5
+   },
+   "text": "3 LAKH KM/S",
+   "style": "slam",
+   "x": 540,
+   "y": 600,
+   "size": 150,
+   "rot": -3,
+   "color": "#F5EFE6"
+  },
+  {
+   "at": {
+    "w": 149
+   },
+   "to": {
+    "w": 150,
+    "d": 0.5
+   },
+   "text": "7.5 LAPS",
+   "style": "scramble",
+   "x": 540,
+   "y": 560,
+   "size": 180,
+   "rot": -3,
+   "color": "#FFB547"
+  }
+ ],
+ "chips": [
+  {
+   "at": 2.98,
+   "to": 6.41,
+   "text": "28 JUNE 2009"
+  },
+  {
+   "at": 3.18,
+   "to": 6.41,
+   "text": "CAMBRIDGE",
+   "row": 1
+  },
+  {
+   "at": 33.8,
+   "to": 41.65,
+   "text": "NEWTON: ONE CLOCK FOR ALL"
+  },
+  {
+   "at": 41.8,
+   "to": 45.85,
+   "text": "EINSTEIN"
+  },
+  {
+   "at": 43.18,
+   "to": 45.85,
+   "text": "SPECIAL RELATIVITY",
+   "row": 1
+  },
+  {
+   "at": 56.62,
+   "to": 57.06,
+   "text": "c = 299,792,458 m/s (exact)"
+  }
+ ],
+ "accents": [
+  {
+   "kind": "listCard",
+   "at": 25.1,
+   "to": 28.85,
+   "x": 470,
+   "y": 400,
+   "mark": "check",
+   "size": 72,
+   "w": 520,
+   "items": [
+    {
+     "text": "PLANES",
+     "at": {
+      "w": 60
+     }
+    },
+    {
+     "text": "LABS",
+     "at": {
+      "w": 63
+     }
+    },
+    {
+     "text": "YOUR PHONE",
+     "at": {
+      "w": 67
+     }
+    }
+   ]
+  },
+  {
+   "kind": "chipRow",
+   "at": 29.0,
+   "to": 31.34,
+   "y": 520,
+   "items": [
+    {
+     "text": "7 DAYS",
+     "at": {
+      "w": 71
+     }
+    },
+    {
+     "text": "7 QUESTIONS",
+     "at": {
+      "w": 73
+     }
+    }
+   ]
+  },
+  {
+   "kind": "sticker",
+   "at": 13.71,
+   "to": 14.82,
+   "text": "FROM THE FUTURE?",
+   "x": 560,
+   "y": 470,
+   "rot": -6,
+   "shape": "bubble",
+   "bg": "#F5EFE6"
+  },
+  {
+   "kind": "sticker",
+   "at": 62.2,
+   "to": 63.92,
+   "text": "PLOT TWIST",
+   "x": 300,
+   "y": 470,
+   "rot": 6,
+   "shape": "tag"
+  },
+  {
+   "kind": "listCard",
+   "at": 63.74,
+   "to": 68.57,
+   "x": 80,
+   "y": 400,
+   "size": 64,
+   "w": 640,
+   "items": [
+    {
+     "text": "BALL: SPEEDS ADD",
+     "at": {
+      "w": 156
+     }
+    },
+    {
+     "text": "LIGHT: ALWAYS c",
+     "at": {
+      "w": 165
+     }
+    }
+   ]
+  },
+  {
+   "kind": "bos",
+   "at": 68.67,
+   "to": 72.09,
+   "label": "THE BIG IDEA",
+   "title": "LIGHT'S SPEED IS FIXED, SO",
+   "box": {
+    "x": 110,
+    "y": 380,
+    "w": 860
+   },
+   "titleSize": 66,
+   "strike": {
+    "text": "SPEED",
+    "at": {
+     "w": 170
+    },
+    "strikeAt": {
+     "w": 172
+    }
+   },
+   "answer": {
+    "text": "TIME",
+    "at": {
+     "w": 177
+    },
+    "note": "time has to stretch",
+    "noteAt": {
+     "w": 177,
+     "d": 0.4
+    }
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "at": 3.15,
+   "sfx": "whoosh-short",
+   "v": 0.35
+  },
+  {
+   "at": 6.44,
+   "sfx": "whoosh-short",
+   "v": 0.35
+  },
+  {
+   "at": 8.94,
+   "sfx": "whoosh-short",
+   "v": 0.35
+  },
+  {
+   "at": 15.13,
+   "sfx": "whoosh-short",
+   "v": 0.35
+  },
+  {
+   "at": 21.067,
+   "sfx": "whoosh-short",
+   "v": 0.35
+  },
+  {
+   "at": 26.38,
+   "sfx": "whoosh-short",
+   "v": 0.35
+  },
+  {
+   "at": 27.67,
+   "sfx": "whoosh-short",
+   "v": 0.35
+  },
+  {
+   "at": 31.34,
+   "sfx": "whoosh-short",
+   "v": 0.35
+  },
+  {
+   "at": 41.68,
+   "sfx": "whoosh-short",
+   "v": 0.35
+  },
+  {
+   "at": 45.9,
+   "sfx": "whoosh-short",
+   "v": 0.35
+  },
+  {
+   "at": 54.14,
+   "sfx": "whoosh-short",
+   "v": 0.35
+  },
+  {
+   "at": 61.76,
+   "sfx": "whoosh-short",
+   "v": 0.35
+  },
+  {
+   "at": 68.6,
+   "sfx": "whoosh-short",
+   "v": 0.35
+  },
+  {
+   "at": 13.76,
+   "sfx": "chime",
+   "v": 0.35
+  },
+  {
+   "at": 15.28,
+   "sfx": "thud",
+   "v": 0.6
+  },
+  {
+   "at": 15.68,
+   "sfx": "tick",
+   "v": 0.25
+  },
+  {
+   "at": 21.137,
+   "sfx": "riser",
+   "v": 0.3
+  },
+  {
+   "at": 22.68,
+   "sfx": "boom",
+   "v": 0.5
+  },
+  {
+   "at": 25.2,
+   "sfx": "pop",
+   "v": 0.45
+  },
+  {
+   "at": 26.48,
+   "sfx": "pop",
+   "v": 0.45
+  },
+  {
+   "at": 27.92,
+   "sfx": "pop",
+   "v": 0.45
+  },
+  {
+   "at": 29.6,
+   "sfx": "pop",
+   "v": 0.4
+  },
+  {
+   "at": 30.48,
+   "sfx": "pop",
+   "v": 0.4
+  },
+  {
+   "at": 41.8,
+   "sfx": "boom",
+   "v": 0.45
+  },
+  {
+   "at": 54.24,
+   "sfx": "whoosh",
+   "v": 0.4
+  },
+  {
+   "at": 60.24,
+   "sfx": "chime",
+   "v": 0.3
+  },
+  {
+   "at": 62.2,
+   "sfx": "pop",
+   "v": 0.4
+  },
+  {
+   "at": 69.36,
+   "sfx": "thud",
+   "v": 0.5
+  },
+  {
+   "at": 71.2,
+   "sfx": "boom",
+   "v": 0.5
+  }
+ ],
+ "clipEvents": [
+  {
+   "at": 14.32,
+   "what": "envelope sealed"
+  },
+  {
+   "at": 57.52,
+   "what": "light rings the Earth"
+  }
+ ],
+ "clipDurS": {
+  "c01-party": 6,
+  "c02-envelope": 6,
+  "c03-empty": 6,
+  "c04-plane": 6,
+  "c05-lab": 6,
+  "c06-phone": 6,
+  "c07-skyclock": 6,
+  "c08-desk1905": 6,
+  "c09-rocket": 6,
+  "c10-earthlaps": 6,
+  "c11-train": 6,
+  "c12-watch": 6
+ }
+}

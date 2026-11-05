@@ -1,0 +1,4 @@
+Poppins and Rajdhani (Indian Type Foundry) and Inter (Rasmus Andersson) are licensed under the SIL Open Font License 1.1: https://openfontlicense.org
+Barlow Condensed (Jeremy Tribby) is licensed under the SIL Open Font License 1.1.
+Playfair Display (Claus Eggers Sørensen) is licensed under the SIL Open Font License 1.1.
+Kalam (Indian Type Foundry) and IBM Plex Mono (IBM) are licensed under the SIL Open Font License 1.1.

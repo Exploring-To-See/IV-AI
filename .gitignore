@@ -34,3 +34,7 @@ productions/brahmand/voice-test/round3/raw/
 productions/brahmand/voice-test/round4/raw/
 # partial range renders (render.mjs --from/--to)
 productions/brahmand/parts/*/renders/*x*-*-*.mp4
+# Brahmand Remotion project (BitSense template copy): renders and regenerable media stay local
+productions/brahmand/shorts/out/
+productions/brahmand/shorts/public/brahmand/*/ivai-host.webm
+productions/brahmand/shorts/public/brahmand/*/*.wav
