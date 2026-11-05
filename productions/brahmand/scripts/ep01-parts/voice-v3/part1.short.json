@@ -16,7 +16,7 @@
  ],
  "gap_seconds": 0.25,
  "lead_in_seconds": 0.0,
- "tail_seconds": 1.0,
+ "tail_seconds": 2.6,
  "characters": {
   "ishu": {
    "voice": "kabir_hi_conversational",

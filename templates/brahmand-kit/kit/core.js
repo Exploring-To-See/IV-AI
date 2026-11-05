@@ -179,6 +179,8 @@ export async function createKit({ w, h, plate, ivaiLook = "image" }) {
       iv.screenMat.envMapIntensity = kit.mode === "space" ? 0.9 : 0.25; iv.screenMat.emissiveIntensity = kit.mode === "space" ? 1.35 : 1.15;
       return iv;
     },
+    /** the image IV-AI's drawn canvas (face set, time advanced), for 2D shots */
+    ivaiCanvas(face, t = 0) { const iv = getIvai("roof"); iv.setFace(face); iv.update({ time: t }); iv.root.visible = false; return iv.canvas; },
     /** project a world point to overlay pixels */
     toScreen(p) { const v = new THREE.Vector3(...p).project(camera); return [(v.x * 0.5 + 0.5) * w, (1 - (v.y * 0.5 + 0.5)) * h]; },
     finish() {

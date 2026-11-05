@@ -39,8 +39,9 @@ export function makeIVAIImage({ size = 1024 } = {}) {
     tex.needsUpdate = true;
   }
   draw();
+  // api.canvas: the drawn satellite, for 2D shots (call update first)
   const api = {
-    root, body, dish: new THREE.Group(), screen: card, screenMat: { envMapIntensity: 0, emissiveIntensity: 1 },
+    root, body, dish: new THREE.Group(), screen: card, canvas: c, screenMat: { envMapIntensity: 0, emissiveIntensity: 1 },
     setFace(f) { face = f || {}; },
     setArm() {},                                    // the cable arm is part of the picture
     /** per frame: time, facing (flip true = facing screen left), world size, tilt */

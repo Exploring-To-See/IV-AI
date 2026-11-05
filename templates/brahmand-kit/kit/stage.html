@@ -20,6 +20,6 @@ const [voices, mouth, part] = await Promise.all([fetch(q.get("work") + "/voices.
 const kit = await createKit({ w, h, plate: { url: "/templates/brahmand-kit/assets/plates/roof-tall-1920x2160.png", frame: [0, 0.5] } });
 const S = await part.setup(kit, { voices, mouth });
 window.total = voices.total;
-window.render = (t) => part.frame(kit, S, t);
+window.render = async (t) => { if (part.prepare) await part.prepare(kit, S, t); return part.frame(kit, S, t); }; // prepare: load per-frame media (video frames)
 window.ready = true;
 </script></body></html>
