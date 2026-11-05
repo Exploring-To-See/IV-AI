@@ -1,5 +1,7 @@
 # IV-AI Brahmand, Week 1 "TIME": 7 Reels of about 30 seconds (v4)
 
+**Superseded on 5 Nov 2026 by `../v5-dense/`.** Ishan: he did not want 30 s Reels; he wants the same length with much more content. Kept as the record.
+
 Ishan, 5 Nov 2026, on the Reel 1 sample: the lines were stretched, "Matlab shaadi ka card, shaadi ke baad" type dialogue wastes time, and the whole of Episode 1 could be said directly and more engagingly in 30 s at most. **Supersedes `../voice-v3/`** (72 to 84 s each, kept as the record).
 
 **How v4 is written**
