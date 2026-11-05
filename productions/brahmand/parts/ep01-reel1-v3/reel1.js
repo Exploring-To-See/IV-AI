@@ -140,7 +140,7 @@ export function frame(kit, S, t) {
     case "ishu": {
       kit.begin(FLAT);
       const img = S.frameCache.get(clipFrame(S, t));
-      if (img) cover(kit, img, 1.06 + 0.03 * ease(st), 0.5, 0.15);
+      if (img) cover(kit, img, 1.02 + 0.03 * ease(st), 0.5, 0.0);
       vignette(kit); break;
     }
     case "party": {
