@@ -64,6 +64,19 @@ Status key (unchanged): **read** = we opened the page and it states the claim ·
 | F48 | Andromeda is about 2.5 million light-years away; we see it as it was 2.5 million years ago | 8.2 | 7.06 | https://spaceplace.nasa.gov/light-year/en/ | read | The spoken distance "25 lakh prakash-varsh door" is cut; the voice keeps "light left 25 lakh saal pehle". Same source. |
 | F49 | Andromeda can be seen as a fuzzy patch with unaided eyes from a dark site; its light left "when our earliest ancestors figured out stone tools" | 8.2 | 7.06 | https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/ | read | none |
 
+## New sources for Week 1 v3, Reel 5 "Black holes" (added 5 Nov 2026)
+
+Read by the social strategist on 4 Nov 2026 (`research/social/brahmand-instagram-2026-11/WEEK1-RECOMMENDATIONS.md`, section 6). The claims and URL are copied exactly as the strategist cites them; the script team has not re-opened the page. Used in `voice-v3/part5.short.json`, and in chapter 6 of the long video (`../SERIES-PLAN.md`).
+
+| ID | Claim | Used in (v3) | Source | Status |
+|---|---|---|---|---|
+| N1 | In NASA's scenario, an astronaut who flies a 6-hour round trip near the black hole, while her colleagues stay far away, returns 36 minutes younger | Reel 5 hook and lines 1 to 3 ("Door ruke apne saathiyon se. Ye NASA ka hisaab hai.") | NASA, "New NASA Black Hole Visualization Takes Viewers Beyond the Brink", 6 May 2024: https://science.nasa.gov/universe/black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/ | read (social strategist, 4 Nov 2026) |
+| N2 | The simulated black hole is 4.3 million times the Sun's mass, "equivalent to the monster located at the center of our Milky Way galaxy" | Reel 5 ("Suraj se 43 lakh guna bhaari... jitna hamari galaxy ke beech waala") | same | read (social strategist, 4 Nov 2026) |
+| N3 | To a distant observer, a falling camera's image "would slow and then seem to freeze just shy of" the horizon, which is why black holes were once called "frozen stars" | Reel 5 ("Door khade dost ko... jaise ruk jaoge", "frozen stars"); chip "as seen from far away" | same | read (social strategist, 4 Nov 2026) |
+| N4 | A rapidly spinning black hole "like the one shown in the 2014 movie 'Interstellar'" would make the traveller return younger still (Jeremy Schnittman, NASA Goddard) | Reel 5 ("Tez ghoomne waala black hole, jaisa film mein tha, aur bhi jawaan lautaayega") | same | read (social strategist, 4 Nov 2026) |
+
+Notes (the strategist's): N1 is NASA's own calculation, so the voice says "NASA ka hisaab", never "hamara". The time the camera takes to fall ("about 3 hours" in NASA's piece) is not used. N3 is what a distant observer sees, so keep the chip "as seen from far away" on screen. Reel 5 also uses F42 (23 years on the Endurance). Credit NASA's visualisation as the source of the numbers, not as footage, unless its licence is checked first.
+
 ## Platform facts used in the plan (not science, read 27 Oct 2026)
 
 | ID | Fact | Source | Status |

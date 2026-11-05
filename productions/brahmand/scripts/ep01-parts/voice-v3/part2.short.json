@@ -1,0 +1,268 @@
+{
+ "title": "Brahmand Ep01 Reel 2 (Short, v3)",
+ "hook": "A moving clock runs slow",
+ "idea": "Because light's speed cannot change, time does: a moving clock ticks slower for an outside observer (time dilation), and that covers every process, ageing included.",
+ "end_card": "Part 3 tomorrow",
+ "facts": [
+  "F7",
+  "F10",
+  "F11",
+  "F24",
+  "F25"
+ ],
+ "gap_seconds": 0.25,
+ "lead_in_seconds": 0.0,
+ "tail_seconds": 1.0,
+ "characters": {
+  "ishu": {
+   "voice": "kabir_hi_conversational",
+   "speed": 1.05,
+   "gain_db": 0,
+   "fx": "",
+   "note": "Sarvam Bulbul v4 Flash Kabir, pace 1.05, fixed by Ishan 27 Oct (CHANNEL.md section 7). On screen: the HeyGen talking photo lip-synced to this voice (cast-final/README.md)."
+  },
+  "ivai": {
+   "voice": "anand_hi_documentary",
+   "speed": 0.95,
+   "gain_db": 0,
+   "fx": "highpass=f=110,equalizer=f=3000:t=q:w=1.2:g=1.5",
+   "note": "Sarvam Bulbul v4 Flash Anand, pace 0.95, fixed by Ishan 27 Oct; fx as used in parts/ep01-part1/work/voices.json. IV-AI's lines avoid first-person gendered verbs."
+  }
+ },
+ "lines": [
+  {
+   "who": "ivai",
+   "tts": [
+    "चलती घड़ी, धीमी चलती है।",
+    "बाहर से देखने वाले के लिए।"
+   ],
+   "caption": [
+    "*Chalti ghadi*, dheemi chalti hai.",
+    "Bahar se dekhne waale ke liye."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "बैटरी वीक होगी।"
+   ],
+   "caption": [
+    "Battery *weak* hogi."
+   ],
+   "hold_after": 0.2
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "बैटरी नहीं, इशू।",
+    "सोचो, तुम राजधानी एक्सप्रेस में हो।"
+   ],
+   "caption": [
+    "Battery nahi, Ishu.",
+    "Socho, tum *Rajdhani Express* mein ho."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "ट्रेन सौ पे, और तुम आगे गेंद फेंको, बीस से।"
+   ],
+   "caption": [
+    "Train 100 pe, aur tum aage gend phenko, 20 se."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "प्लेटफ़ॉर्म वाले को एक सौ बीस।",
+    "ईज़ी।"
+   ],
+   "caption": [
+    "Platform waale ko *120*.",
+    "Easy."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "अब गेंद की जगह टॉर्च।",
+    "अंदर, बाहर, दोनों को लाइट उतनी ही तेज़।"
+   ],
+   "caption": [
+    "Ab gend ki jagah *torch*.",
+    "Andar, bahar, dono ko light *utni hi tez*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "ये तो चीटिंग है!",
+    "स्पीड जुड़नी चाहिए।"
+   ],
+   "caption": [
+    "Ye toh *cheating* hai!",
+    "Speed judni chahiye."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "लाइट चीटिंग नहीं करती, इशू।",
+    "स्पीड फ़िक्स है, तो बदलेंगे दूरी और टाइम।"
+   ],
+   "caption": [
+    "Light cheating nahi karti, Ishu.",
+    "Speed fix hai, toh badlenge *doori aur time*."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "एक लाइट क्लॉक सोचो: दो शीशे, बीच में एक किरण।"
+   ],
+   "caption": [
+    "Ek *light clock* socho: do sheeshe, beech mein ek kiran."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "शीशे और लाइट... डिस्को है?"
+   ],
+   "caption": [
+    "Sheeshe aur light... *disco* hai?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "डिस्को नहीं, घड़ी।",
+    "हर टक्कर, एक टिक।"
+   ],
+   "caption": [
+    "Disco nahi, ghadi.",
+    "Har takkar, *ek tick*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "अब इसे ट्रेन में रखो।",
+    "बाहर से, लाइट ज़िगज़ैग।"
+   ],
+   "caption": [
+    "Ab ise train mein rakho.",
+    "Bahar se, light *zig-zag*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "स्पीड सेम, रास्ता लंबा... तो हर टिक में ज़्यादा टाइम!"
+   ],
+   "caption": [
+    "Speed same, raasta lamba... toh har tick mein *zyada time*!"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "बिल्कुल!",
+    "इसे कहते हैं टाइम डाइलेशन।"
+   ],
+   "caption": [
+    "Bilkul!",
+    "Ise kehte hain *time dilation*."
+   ],
+   "hold_after": 0.6
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "सिर्फ़ इस खिलौने के साथ?"
+   ],
+   "caption": [
+    "Sirf is *khilaune* ke saath?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हर चीज़ के साथ।",
+    "दिल की धड़कन, चाय का ठंडा होना, बूढ़ा होना।"
+   ],
+   "caption": [
+    "Har cheez ke saath.",
+    "Dil ki dhadkan, *chai ka thanda hona*, boodha hona."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो मैं बाइक तेज़ चलाऊँ, तो जवान रहूँगा?"
+   ],
+   "caption": [
+    "Toh main *bike tez* chalaun, toh jawaan rahunga?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "फ़र्क़ इतना छोटा, कि एटॉमिक क्लॉक चाहिए।",
+    "और हेलमेट भी।"
+   ],
+   "caption": [
+    "Farq itna chhota, ki *atomic clock* chahiye.",
+    "Aur *helmet* bhi."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "और ऐसी एटॉमिक घड़ियाँ, अभी तुम्हारे सिर के ऊपर घूम रही हैं।"
+   ],
+   "caption": [
+    "Aur aisi *atomic ghadiyan*, abhi tumhare *sir ke upar* ghoom rahi hain."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मेरे सिर के ऊपर?",
+    "कहाँ?"
+   ],
+   "caption": [
+    "Mere sir ke upar?",
+    "*Kahan?*"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "कल: तुम्हारा फ़ोन।"
+   ],
+   "caption": [
+    "*Kal*: tumhara *phone*."
+   ],
+   "hold_after": 0.8
+  }
+ ]
+}

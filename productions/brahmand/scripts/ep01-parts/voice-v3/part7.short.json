@@ -1,0 +1,261 @@
+{
+ "title": "Brahmand Ep01 Reel 7 (Short, v3)",
+ "hook": "You see the past every night",
+ "idea": "The past: science does not know if we can go back, but we see it every night, because light takes time to reach us.",
+ "end_card": "Full story tonight on YouTube · link in bio",
+ "facts": [
+  "F1",
+  "F43",
+  "F44",
+  "F45",
+  "F46",
+  "F47",
+  "F48",
+  "F49"
+ ],
+ "gap_seconds": 0.25,
+ "lead_in_seconds": 0.0,
+ "tail_seconds": 1.0,
+ "characters": {
+  "ishu": {
+   "voice": "kabir_hi_conversational",
+   "speed": 1.05,
+   "gain_db": 0,
+   "fx": "",
+   "note": "Sarvam Bulbul v4 Flash Kabir, pace 1.05, fixed by Ishan 27 Oct (CHANNEL.md section 7). On screen: the HeyGen talking photo lip-synced to this voice (cast-final/README.md)."
+  },
+  "ivai": {
+   "voice": "anand_hi_documentary",
+   "speed": 0.95,
+   "gain_db": 0,
+   "fx": "highpass=f=110,equalizer=f=3000:t=q:w=1.2:g=1.5",
+   "note": "Sarvam Bulbul v4 Flash Anand, pace 0.95, fixed by Ishan 27 Oct; fx as used in parts/ep01-part1/work/voices.json. IV-AI's lines avoid first-person gendered verbs."
+  }
+ },
+ "lines": [
+  {
+   "who": "ivai",
+   "tts": [
+    "तुम हर रात अतीत देखते हो।",
+    "बिना टाइम मशीन।"
+   ],
+   "caption": [
+    "Tum *har raat ateet* dekhte ho.",
+    "Bina *time machine*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "पहले मशीन।",
+    "मैं पीछे जा सकता हूँ?"
+   ],
+   "caption": [
+    "Pehle machine.",
+    "Main *peeche* ja sakta hoon?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "आइंस्टीन की थ्योरी, काग़ज़ पे कुछ अजीब रास्ते देती है, जैसे वर्महोल।"
+   ],
+   "caption": [
+    "Einstein ki theory, *kaagaz pe* kuch ajeeb raaste deti hai, jaise *wormhole*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "पर वो एक बहुत बड़े अगर पे टिकी है।"
+   ],
+   "caption": [
+    "Par woh ek bahut bade *agar* pe tiki hai."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मान लो गया, और दादाजी की शादी रुकवा दी।"
+   ],
+   "caption": [
+    "Maan lo gaya, aur *dadaji ki shaadi* rukwa di."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "तो तुम पैदा ही नहीं हुए।",
+    "तो गया कौन?"
+   ],
+   "caption": [
+    "Toh tum *paida hi nahi* hue.",
+    "Toh *gaya kaun*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "मेरा दिमाग़ गोल-गोल घूम रहा है।"
+   ],
+   "caption": [
+    "Mera dimaag *gol-gol* ghoom raha hai."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "ये है ग्रैंडफ़ादर पैराडॉक्स।",
+    "बहस आज भी जारी।"
+   ],
+   "caption": [
+    "Ye hai *grandfather paradox*.",
+    "Bahas aaj bhi jaari."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "हॉकिंग का अंदाज़ा: क़ुदरत ऐसी मशीन बनने नहीं देगी।",
+    "पर सबूत नहीं।"
+   ],
+   "caption": [
+    "*Hawking* ka andaaza: kudrat aisi machine banne nahi degi.",
+    "Par *saboot nahi*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "सच: पीछे जाना मुमकिन है या नहीं, साइंस नहीं जानती।"
+   ],
+   "caption": [
+    "Sach: peeche jaana mumkin hai ya nahi, *science nahi jaanti*."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और अतीत देखने वाली बात?"
+   ],
+   "caption": [
+    "Aur *ateet dekhne* waali baat?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "लाइट को सफ़र में टाइम लगता है।"
+   ],
+   "caption": [
+    "Light ko safar mein *time lagta* hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "जो सूरज दिखता है, वो लगभग आठ दशमलव तीन मिनट पुराना।"
+   ],
+   "caption": [
+    "Jo Suraj dikhta hai, woh lagbhag *8.3 minute purana*."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "साफ़, अंधेरी जगह से, एंड्रोमेडा गैलेक्सी बिना दूरबीन दिख सकती है।"
+   ],
+   "caption": [
+    "Saaf, andheri jagah se, *Andromeda galaxy* bina doorbeen dikh sakti hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "उसकी रोशनी, पच्चीस लाख साल पहले निकली थी।"
+   ],
+   "caption": [
+    "Uski roshni, *25 lakh saal* pehle nikli thi."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "रुको, रुको।",
+    "पच्चीस लाख साल?"
+   ],
+   "caption": [
+    "Ruko, ruko.",
+    "*25 lakh saal?*"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "जब हमारे पूर्वज, पत्थर के औज़ार बनाना सीख रहे थे।"
+   ],
+   "caption": [
+    "Jab hamare poorvaj, *patthar ke auzaar* banana seekh rahe the."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तो आसमान, एक पुराना फ़ोटो एल्बम है!"
+   ],
+   "caption": [
+    "Toh aasmaan, ek *purana photo album* hai!"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "और बिना फ़िल्टर के।"
+   ],
+   "caption": [
+    "Aur *bina filter* ke."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और हॉकिंग की पार्टी?",
+    "शायद फ़्यूचर वालों को इनविटेशन देर से मिला!"
+   ],
+   "caption": [
+    "Aur *Hawking ki party*?",
+    "Shayad future waalon ko *invitation der se* mila!"
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "पूरी कहानी, आज रात, यूट्यूब पे।"
+   ],
+   "caption": [
+    "*Poori kahani*, aaj raat, *YouTube* pe."
+   ],
+   "hold_after": 1.0
+  }
+ ]
+}

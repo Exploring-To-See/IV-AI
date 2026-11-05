@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Draft, 4 Nov 2026. Not voiced, not animated, nothing public. |
+| Status | Draft, 4 Nov 2026. Not voiced, not animated, nothing public. **Superseded on 5 Nov by `../voice-v3/`** (the social strategist's order, with a new black-hole Reel; the flying clocks and muons move to the long video). |
 | Why | Ishan (4 Nov), on Part 1 at 1:45: "sounded way too stretched; people don't have so much time". v1 parts ran 107 to 118 s (estimated; Part 1 measured 104.7 s on Sarvam). v2 targets 60 to 80 s. |
 | Files | `part1.short.json` to `part7.short.json` (same schema as `../voice/`, plus two top-level fields: `hook`, the English on-screen hook text, and `idea`, the one idea of the part) |
 | Facts | Only claims already in `../FACT-CHECK.md`, numbers kept as verified there. Nothing new. The fact ids used per part are listed below. |

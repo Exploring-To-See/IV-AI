@@ -1,0 +1,260 @@
+{
+ "title": "Brahmand Ep01 Reel 5 (Short, v3)",
+ "hook": "6 hours here = 36 min younger",
+ "idea": "Near a black hole gravity slows time a lot: in NASA's scenario (a black hole of 4.3 million Suns, like our galaxy's centre) a 6-hour trip leaves the traveller 36 minutes younger than colleagues far away; seen from far away, a falling camera seems to freeze at the edge.",
+ "end_card": "Part 6 tomorrow",
+ "facts": [
+  "N1",
+  "N2",
+  "N3",
+  "N4",
+  "F42"
+ ],
+ "gap_seconds": 0.25,
+ "lead_in_seconds": 0.0,
+ "tail_seconds": 1.0,
+ "characters": {
+  "ishu": {
+   "voice": "kabir_hi_conversational",
+   "speed": 1.05,
+   "gain_db": 0,
+   "fx": "",
+   "note": "Sarvam Bulbul v4 Flash Kabir, pace 1.05, fixed by Ishan 27 Oct (CHANNEL.md section 7). On screen: the HeyGen talking photo lip-synced to this voice (cast-final/README.md)."
+  },
+  "ivai": {
+   "voice": "anand_hi_documentary",
+   "speed": 0.95,
+   "gain_db": 0,
+   "fx": "highpass=f=110,equalizer=f=3000:t=q:w=1.2:g=1.5",
+   "note": "Sarvam Bulbul v4 Flash Anand, pace 0.95, fixed by Ishan 27 Oct; fx as used in parts/ep01-part1/work/voices.json. IV-AI's lines avoid first-person gendered verbs."
+  }
+ },
+ "lines": [
+  {
+   "who": "ivai",
+   "tts": [
+    "ब्लैक होल के पास छह घंटे का चक्कर।",
+    "वापस आओ, छत्तीस मिनट जवान।"
+   ],
+   "caption": [
+    "*Black hole* ke paas *6 ghante* ka chakkar.",
+    "Wapas aao, *36 minute jawaan*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "छत्तीस मिनट?",
+    "किससे जवान?"
+   ],
+   "caption": [
+    "36 minute?",
+    "*Kisse* jawaan?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "दूर रुके अपने साथियों से।",
+    "ये नासा का हिसाब है।"
+   ],
+   "caption": [
+    "Door ruke apne *saathiyon* se.",
+    "Ye *NASA ka hisaab* hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "पर क्यों?"
+   ],
+   "caption": [
+    "Par *kyun*?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "वही कल वाली ग्रैविटी।",
+    "बस बहुत, बहुत ज़्यादा।"
+   ],
+   "caption": [
+    "Wahi kal waali *gravity*.",
+    "Bas bahut, bahut zyada."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "नासा का ब्लैक होल, सूरज से तैंतालीस लाख गुना भारी।"
+   ],
+   "caption": [
+    "NASA ka black hole, Suraj se *43 lakh guna* bhaari."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "उतना ही, जितना हमारी गैलेक्सी के बीच वाला।"
+   ],
+   "caption": [
+    "Utna hi, jitna hamari *galaxy ke beech* waala."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "तैंतालीस लाख सूरज!",
+    "मैं तो मई की गर्मी में ही पिघल जाता हूँ।"
+   ],
+   "caption": [
+    "43 lakh Suraj!",
+    "Main toh *May ki garmi* mein hi pighal jaata hoon."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और अगर मैं सीधा अंदर गिर जाऊँ?"
+   ],
+   "caption": [
+    "Aur agar main *seedha andar* gir jaaun?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "दूर खड़े दोस्त को, तुम धीरे, और धीरे दिखोगे।"
+   ],
+   "caption": [
+    "Door khade dost ko, tum *dheere, aur dheere* dikhoge."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "और किनारे के पास, जैसे रुक जाओगे।"
+   ],
+   "caption": [
+    "Aur kinare ke paas, jaise *ruk jaoge*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "फ़्रीज़?",
+    "जैसे मेरा लैपटॉप?"
+   ],
+   "caption": [
+    "*Freeze*?",
+    "Jaise mera laptop?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "बिल्कुल वैसे।",
+    "बस रीस्टार्ट नहीं होता।"
+   ],
+   "caption": [
+    "Bilkul waise.",
+    "Bas *restart* nahi hota."
+   ],
+   "hold_after": 0.3
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "इसीलिए पहले ब्लैक होल्स को, फ़्रोज़न स्टार्स कहते थे।"
+   ],
+   "caption": [
+    "Isiliye pehle black holes ko, *frozen stars* kehte the."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "इंटरस्टेलर वाली बात सच थी?"
+   ],
+   "caption": [
+    "*Interstellar* waali baat sach thi?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "फ़िल्म में क्रू एक प्लैनेट पे गई, और शिप पे तेईस साल गुज़र गए।"
+   ],
+   "caption": [
+    "Film mein crew ek planet pe gayi, aur ship pe *23 saal* guzar gaye."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "ड्रामा हॉलीवुड का।",
+    "पर नासा के साइंटिस्ट कहते हैं:"
+   ],
+   "caption": [
+    "Drama Hollywood ka.",
+    "Par NASA ke scientist kehte hain:"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "तेज़ घूमने वाला ब्लैक होल, जैसा फ़िल्म में था, और भी जवान लौटाएगा।"
+   ],
+   "caption": [
+    "Tez ghoomne waala black hole, jaisa film mein tha, *aur bhi jawaan* lautaayega."
+   ],
+   "hold_after": 0.4
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "ब्लैक होल तक जाना तो मुश्किल है।"
+   ],
+   "caption": [
+    "Black hole tak jaana toh *mushkil* hai."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "दूसरा रास्ता भी है: स्पीड।"
+   ],
+   "caption": [
+    "Doosra raasta bhi hai: *speed*."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "कल: दो जुड़वाँ भाई, एक रॉकेट।"
+   ],
+   "caption": [
+    "*Kal*: do *judwaan bhai*, ek *rocket*."
+   ],
+   "hold_after": 0.8
+  }
+ ]
+}
