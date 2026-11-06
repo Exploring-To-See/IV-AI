@@ -1,0 +1,669 @@
+{
+  "_about": "Week-1 platform pack for IV-AI Brahmand Ep 01 (Time Travel). Source of truth for PACK.md: edit this file, then run `node productions/brahmand/launch/week-01/check-pack.mjs --write` from the repo root. Copy is reused word for word from scripts/ep01-parts/POSTING.md (the checker fails on drift). Nothing here is posted; Ishan says go first.",
+  "written": "2026-11-07 IST, social strategist desk (nightly run)",
+  "week": "Week 1 = the week Ishan says go. Dates follow the go; days are fixed: Part 1 Sunday to Part 7 Saturday morning, long video Saturday evening (CHANNEL.md, 27 Oct). Posting hours are our starting choice, not data: after week 2, reset them from YouTube Studio (When your viewers are on YouTube) and Instagram insights.",
+  "sources": {
+    "posting": "productions/brahmand/scripts/ep01-parts/POSTING.md",
+    "timings": "productions/brahmand/scripts/ep01-parts/timings.json",
+    "rules": ".iv-ai/teams/2026-10-26-brahmand/agents/researcher/out/platform-rules-2026-11-07.md",
+    "cover": "productions/brahmand/parts/ep01-part1/cover/README.md"
+  },
+  "limits": {
+    "ig_hashtags_max": 5,
+    "yt_shorts_hashtags_max": 3,
+    "yt_hashtags_ignored_above": 60,
+    "yt_title_max": 100,
+    "yt_description_max": 5000,
+    "ig_caption_max": 2200,
+    "fb_caption_max": 2200,
+    "short_min_s": 90,
+    "short_max_s": 180,
+    "ig_in_app_warn_s": 90,
+    "cover_frame_s": 1
+  },
+  "specs": {
+    "youtube_short": {
+      "file": "1080x1920 (9:16) MP4 H.264, the clean master; never a file downloaded back from Instagram, never 16:9 with bars",
+      "length": "Part length + 1 s cover as the last frame (lengths are timings.json estimates until the Parts are voiced; re-check against each render)",
+      "cover": "Last 1 s = the Part's cover PNG; pick that frame in Studio's thumbnail frame selector (custom Shorts thumbnails start with Partner Program channels, PPC Land 26 Jul 2026)",
+      "safe_zone": "Text and faces inside x 60-960, y 380-1540 (Shorts player UI, vidIQ); cover title, HINDI tag and faces inside the universal box x 60-960, y 600-1320 (3:2 shelf band)",
+      "audio": "Original audio only: a Short over 1 min with any active Content ID claim is blocked globally (YouTube Help 15424877, verified 7 Nov 2026)",
+      "confidence": "Length rule and hashtag rule verified (YouTube Help); safe-zone pixels are working values"
+    },
+    "instagram_reel": {
+      "file": "The same 1080x1920 master, no other platform's watermark",
+      "length": "Same file as the Short (108-119 s with the cover frame). In-app camera allows 3 min for most accounts but some still see 90 s: check the length selector before Part 1 (secondary)",
+      "cover": "Upload the cover PNG as a custom cover before publishing (it cannot be edited after); profile grid shows the centre 3:4, 1080x1440, y 240-1680",
+      "safe_zone": "UI covers about the top 250 px and bottom 350 px; keep words and faces in the universal box x 60-960, y 600-1320 (working values, not verified this run: one private test or Trial Reel with a grid overlay settles it)",
+      "audio": "Original audio",
+      "confidence": "Secondary / working values (researcher 5a-5c)"
+    },
+    "facebook_reel": {
+      "file": "Only if Ishan says yes to Facebook (SETUP 2.5): the same 1080x1920 master, uploaded natively to the Facebook Page (not the Instagram share toggle), so the caption can be adapted",
+      "length": "No length limit for Reels since June 2025 (Tubefilter 17 Jun 2025, secondary)",
+      "cover": "The same cover PNG as Instagram",
+      "safe_zone": "Meta's unified Facebook and Instagram safe zone (March 2026, skill value): same box as Instagram",
+      "audio": "Original audio",
+      "confidence": "Secondary; no Facebook income is planned or claimed (Content Monetization is invite-only, India not confirmed)"
+    },
+    "youtube_long": {
+      "file": "16:9 master, 1920x1080, from the same scenes as the Parts",
+      "length": "821.22 s (13:41), 7 chapters + cold open + outro",
+      "cover": "Thumbnail A (cast-v3/page/thumbnail/thumb-ep01-a-time-travel-real.png); B waits for its rebuild (IMPROVE.md section 6)",
+      "safe_zone": "Thumbnail checked at 168 px wide (thumbs-at-168px.png); keep the bottom-right corner clear of words (timestamp)",
+      "audio": "Original audio",
+      "confidence": "Thumbnail size: check in app"
+    }
+  },
+  "parts": [
+    {
+      "part": 1,
+      "chapter": "Hawking's party that nobody came to",
+      "short_s": 108.98,
+      "length_s": 109.98,
+      "day": "Sunday",
+      "slot": "Evening, 19:00 IST (proposed)",
+      "cover_text": "The party nobody came to",
+      "cover_status": "Built: cover A and B (parts/ep01-part1/cover/), safe box passes",
+      "youtube_short": {
+        "title": "One Kind of Time Travel Is Already Proven. Nobody Came to Hawking's Party | Hindi",
+        "description": "One kind of time travel is already proven: in planes, in labs and in your phone. It starts with a party. 28 June 2009, Cambridge: Stephen Hawking threw a party for time travellers and sent the invitations only after it ended. Nobody came. Part 1 of 7: the rule that started it (light's speed is the same for everyone).\n\nPart 2 tomorrow. Full story as one video on Saturday.\n\nSources:\n- Hawking's time traveller party: https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party\n- Newton on absolute time (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/newton-stm/\n- A very brief history of relativity (Physics World): https://physicsworld.com/a/a-very-brief-history-of-relativity/\n- Speed of light, exact value (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c\n- Earth fact sheet (NASA): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\n\nCharacters are fictional; voices are AI-generated (no real person's voice). Photos: credit on screen.\n#TimeTravel #Hawking #Shorts",
+        "hashtags": [
+          "#TimeTravel",
+          "#Hawking",
+          "#Shorts"
+        ],
+        "pinned_comment": "Agar aapko Hawking ki party ka invitation milta, toh kis saal se aate? Comment mein bataiye 👇 (Part 2 kal: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.)",
+        "related_video": "None at post time (no public target yet). Saturday evening, once the long video is public: set it to the long video.",
+        "ai_disclosure": {
+          "value": "No",
+          "reason": "Altered or synthetic content: No. Ishu (3D toy cartoon) and IV-AI (cartoon satellite probe) are clearly animated, not realistic, and the voices are fictional characters' TTS, not a real person's voice (YouTube Help 14328491, read 25 Oct; SETUP 1.6). Say Yes only if a shot ever looks photoreal."
+        },
+        "india_sgi": {
+          "value": "No",
+          "reason": "IT Rules 2026: SGI means content indistinguishable from a real person or event. A 3D toy cartoon with fictional voices is not; never clone a real voice (researcher 7)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Written for adults 16 to 45 (CHANNEL.md section 3); made-for-kids would switch off comments, end screens and Test & Compare."
+        },
+        "comment_keyword": "None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel)",
+        "cover": "Cover A as the last frame: the default pending Ishan's answer (IMPROVE.md section 6, option a recommended; B is the other option)"
+      },
+      "instagram_reel": {
+        "caption": "Hawking threw a party for time travellers. Nobody came.\nHe sent the invitations after the party, so only someone from the future could turn up.\nBut one kind of time travel is already proven: in planes, in labs, and in your phone.\nPart 1 of 7. Follow for Part 2 tomorrow.\n#timetravel #hawking #einstein #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#timetravel",
+          "#hawking",
+          "#einstein",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "cover": "Default pending Ishan's answer to the Trial Reels question (IMPROVE.md section 6): cover B with caption B (TITLES.md fallback and tie winner). If he says yes (option a, recommended), post A and B as two trials instead (TITLES.md section 2)",
+        "trial_variant": {
+          "cover": "THE PARTY NOBODY CAME TO",
+          "caption_first_line": "Stephen Hawking threw a party in 2009. Nobody came, and that was the point."
+        },
+        "pinned_comment": "Agar aapko Hawking ki party ka invitation milta, toh kis saal se aate? Comment mein bataiye 👇 (Part 2 kal: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.)",
+        "link": "No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Meta asks for the label on 'photorealistic video or realistic-sounding audio'. The video is a cartoon (no), but the natural TTS voices (Sarvam; Kokoro as fallback) are realistic-sounding synthetic speech, and Meta gives no cartoon exemption, so we label (researcher 4a/4b, secondary, 7 Nov 2026). Ishan confirms (SETUP 1.6)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "No such setting on Instagram; the account and copy are for adults (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "share_to_facebook_toggle": "Off (Facebook gets its own native upload)"
+      },
+      "facebook_reel": {
+        "caption": "Hawking threw a party for time travellers. Nobody came.\nHe sent the invitations after the party, so only someone from the future could turn up.\nBut one kind of time travel is already proven: in planes, in labs, and in your phone.\nPart 1 of 7. Follow for Part 2 tomorrow.\n#timetravel #hawking #einstein #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#timetravel",
+          "#hawking",
+          "#einstein",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "adapted_from": "Instagram caption, word for word",
+        "pinned_comment": "Agar aapko Hawking ki party ka invitation milta, toh kis saal se aate? Comment mein bataiye 👇 (Part 2 kal: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.)",
+        "link": "Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app)",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Same Meta policy as Instagram (one policy for both): realistic-sounding TTS audio, so label it (researcher 4b)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Adult audience (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "income": "None claimed or planned"
+      }
+    },
+    {
+      "part": 2,
+      "chapter": "A moving clock runs slow",
+      "short_s": 116.13,
+      "length_s": 117.13,
+      "day": "Monday",
+      "slot": "Evening, 19:00 IST (proposed)",
+      "cover_text": "Why moving clocks run slow",
+      "cover_status": "To build (designer): same cover.html template, same safe box",
+      "youtube_short": {
+        "title": "A Moving Clock Runs Slow: Einstein's Torch on a Train | Hindi",
+        "description": "Throw a ball forward on a moving train and the speeds add up. Switch on a torch and they don't: light's speed is the same for everyone. So something else has to give: time. A light clock shows why a moving clock ticks slower for anyone watching from outside, and that includes heartbeats and ageing. Part 2 of 7.\n\nPart 3 tomorrow: clocks that flew around the world.\n\nSources:\n- Special relativity (overview): https://en.wikipedia.org/wiki/Special_relativity\n- NIST (2010): everyday speeds need atomic clocks to see the effect: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale\n\nCharacters are fictional; voices are AI-generated.\n#Einstein #TimeDilation #Shorts",
+        "hashtags": [
+          "#Einstein",
+          "#TimeDilation",
+          "#Shorts"
+        ],
+        "pinned_comment": "Train mein torch jalao: light ki speed badhti kyun nahi? Apne shabdon mein samjhaiye 👇",
+        "related_video": "Part 1 Short (public by then). Saturday evening, once the long video is public: switch to the long video.",
+        "ai_disclosure": {
+          "value": "No",
+          "reason": "Altered or synthetic content: No. Ishu (3D toy cartoon) and IV-AI (cartoon satellite probe) are clearly animated, not realistic, and the voices are fictional characters' TTS, not a real person's voice (YouTube Help 14328491, read 25 Oct; SETUP 1.6). Say Yes only if a shot ever looks photoreal."
+        },
+        "india_sgi": {
+          "value": "No",
+          "reason": "IT Rules 2026: SGI means content indistinguishable from a real person or event. A 3D toy cartoon with fictional voices is not; never clone a real voice (researcher 7)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Written for adults 16 to 45 (CHANNEL.md section 3); made-for-kids would switch off comments, end screens and Test & Compare."
+        },
+        "comment_keyword": "None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel)",
+        "cover": "This Part's cover as the last frame"
+      },
+      "instagram_reel": {
+        "caption": "A moving clock runs slow. Einstein's proof needs just a train and a torch.\nSpeeds add up for a ball, never for light.\nSo time stretches instead: for the watcher outside, the moving clock ticks slower.\nPart 2 of 7. Follow so you don't miss Part 3.\n#einstein #timedilation #physics #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#einstein",
+          "#timedilation",
+          "#physics",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "cover": "This Part's cover PNG, custom upload",
+        "trial_variant": null,
+        "pinned_comment": "Train mein torch jalao: light ki speed badhti kyun nahi? Apne shabdon mein samjhaiye 👇",
+        "link": "No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Meta asks for the label on 'photorealistic video or realistic-sounding audio'. The video is a cartoon (no), but the natural TTS voices (Sarvam; Kokoro as fallback) are realistic-sounding synthetic speech, and Meta gives no cartoon exemption, so we label (researcher 4a/4b, secondary, 7 Nov 2026). Ishan confirms (SETUP 1.6)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "No such setting on Instagram; the account and copy are for adults (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "share_to_facebook_toggle": "Off (Facebook gets its own native upload)"
+      },
+      "facebook_reel": {
+        "caption": "A moving clock runs slow. Einstein's proof needs just a train and a torch.\nSpeeds add up for a ball, never for light.\nSo time stretches instead: for the watcher outside, the moving clock ticks slower.\nPart 2 of 7. Follow so you don't miss Part 3.\n#einstein #timedilation #physics #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#einstein",
+          "#timedilation",
+          "#physics",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "adapted_from": "Instagram caption, word for word",
+        "pinned_comment": "Train mein torch jalao: light ki speed badhti kyun nahi? Apne shabdon mein samjhaiye 👇",
+        "link": "Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app)",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Same Meta policy as Instagram (one policy for both): realistic-sounding TTS audio, so label it (researcher 4b)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Adult audience (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "income": "None claimed or planned"
+      }
+    },
+    {
+      "part": 3,
+      "chapter": "The proof: planes, clocks and muons",
+      "short_s": 117.56,
+      "length_s": 118.56,
+      "day": "Tuesday",
+      "slot": "Evening, 19:00 IST (proposed)",
+      "cover_text": "Clocks that flew and changed",
+      "cover_status": "To build (designer): same cover.html template, same safe box",
+      "youtube_short": {
+        "title": "In 1971, Four Clocks Flew Around the World and Came Back Changed | Hindi",
+        "description": "October 1971: Hafele and Keating flew four atomic clocks around the world on ordinary airliners, east and then west. Eastward the flying clocks lost about 59 nanoseconds; westward they gained about 273, close to Einstein's predictions. And muons made high in the atmosphere should die out after about 660 m, yet they reach the ground. Part 3 of 7.\n\nSources:\n- Hafele–Keating experiment (HyperPhysics, Georgia State University): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html\n- Hafele–Keating experiment (overview): https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment\n- Rossi–Hall muon experiment, 1940: https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment\n- Speed of light (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c\n\nCharacters are fictional; voices are AI-generated.\n#Einstein #Physics #Shorts",
+        "hashtags": [
+          "#Einstein",
+          "#Physics",
+          "#Shorts"
+        ],
+        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao.",
+        "related_video": "Part 1 Short (public by then). Saturday evening, once the long video is public: switch to the long video.",
+        "ai_disclosure": {
+          "value": "No",
+          "reason": "Altered or synthetic content: No. Ishu (3D toy cartoon) and IV-AI (cartoon satellite probe) are clearly animated, not realistic, and the voices are fictional characters' TTS, not a real person's voice (YouTube Help 14328491, read 25 Oct; SETUP 1.6). Say Yes only if a shot ever looks photoreal."
+        },
+        "india_sgi": {
+          "value": "No",
+          "reason": "IT Rules 2026: SGI means content indistinguishable from a real person or event. A 3D toy cartoon with fictional voices is not; never clone a real voice (researcher 7)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Written for adults 16 to 45 (CHANNEL.md section 3); made-for-kids would switch off comments, end screens and Test & Compare."
+        },
+        "comment_keyword": "None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel)",
+        "cover": "This Part's cover as the last frame"
+      },
+      "instagram_reel": {
+        "caption": "In 1971, four atomic clocks flew around the world. They came back changed.\nEast: about 59 billionths of a second behind. West: about 273 ahead.\nAnd tiny particles that should decay within about 660 m reach the ground anyway.\nPart 3 of 7. Part 4 tomorrow: why the top floor ages faster.\n#einstein #physics #space #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#einstein",
+          "#physics",
+          "#space",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "cover": "This Part's cover PNG, custom upload",
+        "trial_variant": null,
+        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao.",
+        "link": "No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Meta asks for the label on 'photorealistic video or realistic-sounding audio'. The video is a cartoon (no), but the natural TTS voices (Sarvam; Kokoro as fallback) are realistic-sounding synthetic speech, and Meta gives no cartoon exemption, so we label (researcher 4a/4b, secondary, 7 Nov 2026). Ishan confirms (SETUP 1.6)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "No such setting on Instagram; the account and copy are for adults (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "share_to_facebook_toggle": "Off (Facebook gets its own native upload)"
+      },
+      "facebook_reel": {
+        "caption": "In 1971, four atomic clocks flew around the world. They came back changed.\nEast: about 59 billionths of a second behind. West: about 273 ahead.\nAnd tiny particles that should decay within about 660 m reach the ground anyway.\nPart 3 of 7. Part 4 tomorrow: why the top floor ages faster.\n#einstein #physics #space #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#einstein",
+          "#physics",
+          "#space",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "adapted_from": "Instagram caption, word for word",
+        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao.",
+        "link": "Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app)",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Same Meta policy as Instagram (one policy for both): realistic-sounding TTS audio, so label it (researcher 4b)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Adult audience (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "income": "None claimed or planned"
+      }
+    },
+    {
+      "part": 4,
+      "chapter": "Gravity slows time too",
+      "short_s": 106.95,
+      "length_s": 107.95,
+      "day": "Wednesday",
+      "slot": "Evening, 19:00 IST (proposed)",
+      "cover_text": "Your head ages faster",
+      "cover_status": "To build (designer): same cover.html template, same safe box",
+      "youtube_short": {
+        "title": "Your Head Ages Faster Than Your Feet (by Nanoseconds) | Hindi",
+        "description": "Gravity slows time. In 2010 NIST lifted one atomic clock by just 33 cm and it ran faster: two steps up a staircase adds about 90 billionths of a second over a 79-year life. In 2022, JILA measured the effect across 1 millimetre. Your head vs your feet: a few hundred nanoseconds in a lifetime (our arithmetic). Part 4 of 7.\n\nSources:\n- A very brief history of relativity, 1915 (Physics World): https://physicsworld.com/a/a-very-brief-history-of-relativity/\n- NIST 2010, clocks 33 cm apart: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale\n- JILA 2022, time dilation over 1 mm (NIST): https://www.nist.gov/node/1693351\n\nCharacters are fictional; voices are AI-generated.\n#Gravity #Einstein #Shorts",
+        "hashtags": [
+          "#Gravity",
+          "#Einstein",
+          "#Shorts"
+        ],
+        "pinned_comment": "Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge.",
+        "related_video": "Part 1 Short (public by then). Saturday evening, once the long video is public: switch to the long video.",
+        "ai_disclosure": {
+          "value": "No",
+          "reason": "Altered or synthetic content: No. Ishu (3D toy cartoon) and IV-AI (cartoon satellite probe) are clearly animated, not realistic, and the voices are fictional characters' TTS, not a real person's voice (YouTube Help 14328491, read 25 Oct; SETUP 1.6). Say Yes only if a shot ever looks photoreal."
+        },
+        "india_sgi": {
+          "value": "No",
+          "reason": "IT Rules 2026: SGI means content indistinguishable from a real person or event. A 3D toy cartoon with fictional voices is not; never clone a real voice (researcher 7)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Written for adults 16 to 45 (CHANNEL.md section 3); made-for-kids would switch off comments, end screens and Test & Compare."
+        },
+        "comment_keyword": "None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel)",
+        "cover": "This Part's cover as the last frame"
+      },
+      "instagram_reel": {
+        "caption": "Your head is older than your feet. Very, very slightly.\nClocks run faster higher up: NIST measured it with clocks just 33 cm apart.\nOver a lifetime the difference is a few hundred billionths of a second.\nPart 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.\n#gravity #einstein #physics #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#gravity",
+          "#einstein",
+          "#physics",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "cover": "This Part's cover PNG, custom upload",
+        "trial_variant": null,
+        "pinned_comment": "Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge.",
+        "link": "No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Meta asks for the label on 'photorealistic video or realistic-sounding audio'. The video is a cartoon (no), but the natural TTS voices (Sarvam; Kokoro as fallback) are realistic-sounding synthetic speech, and Meta gives no cartoon exemption, so we label (researcher 4a/4b, secondary, 7 Nov 2026). Ishan confirms (SETUP 1.6)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "No such setting on Instagram; the account and copy are for adults (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "share_to_facebook_toggle": "Off (Facebook gets its own native upload)"
+      },
+      "facebook_reel": {
+        "caption": "Your head is older than your feet. Very, very slightly.\nClocks run faster higher up: NIST measured it with clocks just 33 cm apart.\nOver a lifetime the difference is a few hundred billionths of a second.\nPart 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.\n#gravity #einstein #physics #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#gravity",
+          "#einstein",
+          "#physics",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "adapted_from": "Instagram caption, word for word",
+        "pinned_comment": "Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge.",
+        "link": "Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app)",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Same Meta policy as Instagram (one policy for both): realistic-sounding TTS audio, so label it (researcher 4b)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Adult audience (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "income": "None claimed or planned"
+      }
+    },
+    {
+      "part": 5,
+      "chapter": "Your phone runs on Einstein",
+      "short_s": 116.23,
+      "length_s": 117.23,
+      "day": "Thursday",
+      "slot": "Evening, 19:00 IST (proposed)",
+      "cover_text": "Your phone runs on Einstein",
+      "cover_status": "To build (designer): same cover.html template, same safe box",
+      "youtube_short": {
+        "title": "Without Einstein, Your Map Would Drift 10 km a Day | Hindi",
+        "description": "Your phone finds you by timing signals from GPS satellites about 20,000 km up. Their clocks lose about 7 microseconds a day from speed but gain about 45 from weaker gravity: net about +38 a day. Left uncorrected, positions would drift about 10 km a day, so engineers build the correction in. Part 5 of 7.\n\nSources:\n- Real-world relativity: the GPS navigation system (R. Pogge, Ohio State University): https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html\n- GPS space segment (GPS.gov): https://www.gps.gov/space-segment\n- Speed of light (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c\n\nCharacters are fictional; voices are AI-generated. GPS.gov is a US Government site; no endorsement implied.\n#GPS #Einstein #Shorts",
+        "hashtags": [
+          "#GPS",
+          "#Einstein",
+          "#Shorts"
+        ],
+        "pinned_comment": "Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (Fact: 45 − 7 = 38 microsecond roz, Ohio State University.)",
+        "related_video": "Part 1 Short (public by then). Saturday evening, once the long video is public: switch to the long video.",
+        "ai_disclosure": {
+          "value": "No",
+          "reason": "Altered or synthetic content: No. Ishu (3D toy cartoon) and IV-AI (cartoon satellite probe) are clearly animated, not realistic, and the voices are fictional characters' TTS, not a real person's voice (YouTube Help 14328491, read 25 Oct; SETUP 1.6). Say Yes only if a shot ever looks photoreal."
+        },
+        "india_sgi": {
+          "value": "No",
+          "reason": "IT Rules 2026: SGI means content indistinguishable from a real person or event. A 3D toy cartoon with fictional voices is not; never clone a real voice (researcher 7)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Written for adults 16 to 45 (CHANNEL.md section 3); made-for-kids would switch off comments, end screens and Test & Compare."
+        },
+        "comment_keyword": "None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel)",
+        "cover": "This Part's cover as the last frame"
+      },
+      "instagram_reel": {
+        "caption": "Without Einstein, your map would drift about 10 km a day.\nGPS clocks run about 38 microseconds a day fast: -7 from speed, +45 from weaker gravity.\nEngineers correct for both theories before you ever open the map.\nPart 5 of 7. Tomorrow: a ticket to the future.\n#gps #einstein #space #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#gps",
+          "#einstein",
+          "#space",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "cover": "This Part's cover PNG, custom upload",
+        "trial_variant": null,
+        "pinned_comment": "Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (Fact: 45 − 7 = 38 microsecond roz, Ohio State University.)",
+        "link": "No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Meta asks for the label on 'photorealistic video or realistic-sounding audio'. The video is a cartoon (no), but the natural TTS voices (Sarvam; Kokoro as fallback) are realistic-sounding synthetic speech, and Meta gives no cartoon exemption, so we label (researcher 4a/4b, secondary, 7 Nov 2026). Ishan confirms (SETUP 1.6)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "No such setting on Instagram; the account and copy are for adults (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "share_to_facebook_toggle": "Off (Facebook gets its own native upload)"
+      },
+      "facebook_reel": {
+        "caption": "Without Einstein, your map would drift about 10 km a day.\nGPS clocks run about 38 microseconds a day fast: -7 from speed, +45 from weaker gravity.\nEngineers correct for both theories before you ever open the map.\nPart 5 of 7. Tomorrow: a ticket to the future.\n#gps #einstein #space #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#gps",
+          "#einstein",
+          "#space",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "adapted_from": "Instagram caption, word for word",
+        "pinned_comment": "Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (Fact: 45 − 7 = 38 microsecond roz, Ohio State University.)",
+        "link": "Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app)",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Same Meta policy as Instagram (one policy for both): realistic-sounding TTS audio, so label it (researcher 4b)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Adult audience (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "income": "None claimed or planned"
+      }
+    },
+    {
+      "part": 6,
+      "chapter": "A ticket to the future",
+      "short_s": 116.67,
+      "length_s": 117.67,
+      "day": "Friday",
+      "slot": "Evening, 19:00 IST (proposed)",
+      "cover_text": "A ticket to the future",
+      "cover_status": "To build (designer): same cover.html template, same safe box",
+      "youtube_short": {
+        "title": "1 Year in a Rocket, 10 Years on Earth: Travel to the Future Is Real Physics | Hindi",
+        "description": "Going to the future is established physics: move fast or sit near something heavy and your clock runs slow while the world moves on. Six months on the space station is about 4.5 milliseconds (our arithmetic). At 99.5% of light speed, 1 year on board would be about 10 years on Earth: the twin paradox. The hard part is the engine, not the maths. Part 6 of 7.\n\nSources:\n- International Space Station facts (NASA): https://www.nasa.gov/international-space-station/space-station-facts-and-figures/\n- Special relativity, twin paradox and the speed limit: https://en.wikipedia.org/wiki/Special_relativity\n\nCharacters are fictional; voices are AI-generated. NASA does not endorse this channel.\n#TimeTravel #Space #Shorts",
+        "hashtags": [
+          "#TimeTravel",
+          "#Space",
+          "#Shorts"
+        ],
+        "pinned_comment": "Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇 Hamara hisaab: 1/√(1 − 0.995²) ≈ 10; ISS pe 6 mahine ≈ 4.5 ms.",
+        "related_video": "Part 1 Short (public by then). Saturday evening, once the long video is public: switch to the long video.",
+        "ai_disclosure": {
+          "value": "No",
+          "reason": "Altered or synthetic content: No. Ishu (3D toy cartoon) and IV-AI (cartoon satellite probe) are clearly animated, not realistic, and the voices are fictional characters' TTS, not a real person's voice (YouTube Help 14328491, read 25 Oct; SETUP 1.6). Say Yes only if a shot ever looks photoreal."
+        },
+        "india_sgi": {
+          "value": "No",
+          "reason": "IT Rules 2026: SGI means content indistinguishable from a real person or event. A 3D toy cartoon with fictional voices is not; never clone a real voice (researcher 7)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Written for adults 16 to 45 (CHANNEL.md section 3); made-for-kids would switch off comments, end screens and Test & Compare."
+        },
+        "comment_keyword": "None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel)",
+        "cover": "This Part's cover as the last frame"
+      },
+      "instagram_reel": {
+        "caption": "1 year in a rocket. 10 years on Earth. That's not a story, it's Einstein's maths.\nAstronauts already do a tiny version: 6 months on the ISS is about 4.5 milliseconds (our maths).\nThe catch: nothing goes faster than light, and the energy bill explodes near it.\nPart 6 of 7. Tomorrow: can anyone go back?\n#timetravel #space #einstein #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#timetravel",
+          "#space",
+          "#einstein",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "cover": "This Part's cover PNG, custom upload",
+        "trial_variant": null,
+        "pinned_comment": "Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇 Hamara hisaab: 1/√(1 − 0.995²) ≈ 10; ISS pe 6 mahine ≈ 4.5 ms.",
+        "link": "No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Meta asks for the label on 'photorealistic video or realistic-sounding audio'. The video is a cartoon (no), but the natural TTS voices (Sarvam; Kokoro as fallback) are realistic-sounding synthetic speech, and Meta gives no cartoon exemption, so we label (researcher 4a/4b, secondary, 7 Nov 2026). Ishan confirms (SETUP 1.6)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "No such setting on Instagram; the account and copy are for adults (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "share_to_facebook_toggle": "Off (Facebook gets its own native upload)"
+      },
+      "facebook_reel": {
+        "caption": "1 year in a rocket. 10 years on Earth. That's not a story, it's Einstein's maths.\nAstronauts already do a tiny version: 6 months on the ISS is about 4.5 milliseconds (our maths).\nThe catch: nothing goes faster than light, and the energy bill explodes near it.\nPart 6 of 7. Tomorrow: can anyone go back?\n#timetravel #space #einstein #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#timetravel",
+          "#space",
+          "#einstein",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "adapted_from": "Instagram caption, word for word",
+        "pinned_comment": "Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇 Hamara hisaab: 1/√(1 − 0.995²) ≈ 10; ISS pe 6 mahine ≈ 4.5 ms.",
+        "link": "Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app)",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Same Meta policy as Instagram (one policy for both): realistic-sounding TTS audio, so label it (researcher 4b)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Adult audience (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "income": "None claimed or planned"
+      }
+    },
+    {
+      "part": 7,
+      "chapter": "Back to the past? And you see the past every night",
+      "short_s": 117.36,
+      "length_s": 118.36,
+      "day": "Saturday",
+      "slot": "Morning, 09:00 IST (proposed)",
+      "cover_text": "Every star is old light",
+      "cover_status": "To build (designer): same cover.html template, same safe box",
+      "youtube_short": {
+        "title": "You See the Past Every Night | Hindi",
+        "description": "Can anyone go back in time? Wormhole time machines rest on a very big \"if\", the grandfather paradox is still argued over, and Hawking's idea that nature forbids time machines is a conjecture. Honest answer: science does not know yet. But you see the past every night: the Sun you see is about 8.3 minutes old, and Andromeda's light left about 2.5 million years ago. Part 7 of 7. The full story, as one video, is on the channel today.\n\nSources:\n- Wormholes, time machines and the weak energy condition (Morris, Thorne, Yurtsever, 1988; Caltech): https://authors.library.caltech.edu/records/m644f-tbz27\n- Time travel (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/time-travel/\n- Chronology protection conjecture: https://en.wikipedia.org/wiki/Chronology_protection_conjecture\n- What is a light-year? (NASA Space Place): https://spaceplace.nasa.gov/light-year/en/\n- Catch Andromeda rising (NASA Night Sky Network): https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/\n\nCharacters are fictional; voices are AI-generated. Images: NASA, ESA (credit on screen). NASA does not endorse this channel.\n#Andromeda #TimeTravel #Shorts",
+        "hashtags": [
+          "#Andromeda",
+          "#TimeTravel",
+          "#Shorts"
+        ],
+        "pinned_comment": "Aaj raat aasmaan dekho: jo taara sabse pehle dikhe, uski roshni kitni purani hogi? 👇 Poora episode aaj shaam 7 baje channel par.",
+        "related_video": "Part 1 Short (public by then). Saturday evening, once the long video is public: switch to the long video. The pinned comment now says the episode arrives at 7 pm (POSTING fix, 7 Nov).",
+        "ai_disclosure": {
+          "value": "No",
+          "reason": "Altered or synthetic content: No. Ishu (3D toy cartoon) and IV-AI (cartoon satellite probe) are clearly animated, not realistic, and the voices are fictional characters' TTS, not a real person's voice (YouTube Help 14328491, read 25 Oct; SETUP 1.6). Say Yes only if a shot ever looks photoreal."
+        },
+        "india_sgi": {
+          "value": "No",
+          "reason": "IT Rules 2026: SGI means content indistinguishable from a real person or event. A 3D toy cartoon with fictional voices is not; never clone a real voice (researcher 7)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Written for adults 16 to 45 (CHANNEL.md section 3); made-for-kids would switch off comments, end screens and Test & Compare."
+        },
+        "comment_keyword": "None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel)",
+        "cover": "This Part's cover as the last frame"
+      },
+      "instagram_reel": {
+        "caption": "You see the past every night.\nThe Sun you see is about 8.3 minutes old. Andromeda's light left about 2.5 million years ago.\nGoing back in time? Honestly, science doesn't know yet.\nPart 7 of 7. The full episode comes to our YouTube channel tonight at 7 pm IST (link in bio).\n#andromeda #space #timetravel #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#andromeda",
+          "#space",
+          "#timetravel",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "cover": "This Part's cover PNG, custom upload",
+        "trial_variant": null,
+        "pinned_comment": "Aaj raat aasmaan dekho: jo taara sabse pehle dikhe, uski roshni kitni purani hogi? 👇 Poora episode aaj shaam 7 baje channel par.",
+        "link": "No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set. Part 7 posts at 09:00 and the long video at 19:00, so the caption and pinned comment say 'tonight at 7 pm' (POSTING.md fix after QA, 7 Nov 2026)",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Meta asks for the label on 'photorealistic video or realistic-sounding audio'. The video is a cartoon (no), but the natural TTS voices (Sarvam; Kokoro as fallback) are realistic-sounding synthetic speech, and Meta gives no cartoon exemption, so we label (researcher 4a/4b, secondary, 7 Nov 2026). Ishan confirms (SETUP 1.6)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "No such setting on Instagram; the account and copy are for adults (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "share_to_facebook_toggle": "Off (Facebook gets its own native upload)"
+      },
+      "facebook_reel": {
+        "caption": "You see the past every night.\nThe Sun you see is about 8.3 minutes old. Andromeda's light left about 2.5 million years ago.\nGoing back in time? Honestly, science doesn't know yet.\nPart 7 of 7. The full episode comes to our YouTube channel tonight at 7 pm IST (search IV-AI Brahmand on YouTube).\n#andromeda #space #timetravel #scienceinhindi #ivaibrahmand",
+        "hashtags": [
+          "#andromeda",
+          "#space",
+          "#timetravel",
+          "#scienceinhindi",
+          "#ivaibrahmand"
+        ],
+        "adapted_from": "Instagram caption, word for word; '(link in bio)' becomes '(search IV-AI Brahmand on YouTube)' because 'link in bio' points to the Instagram bio, which Facebook viewers don't see",
+        "pinned_comment": "Aaj raat aasmaan dekho: jo taara sabse pehle dikhe, uski roshni kitni purani hogi? 👇 Poora episode aaj shaam 7 baje channel par.",
+        "link": "Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app)",
+        "ai_disclosure": {
+          "value": "AI info: On",
+          "reason": "Same Meta policy as Instagram (one policy for both): realistic-sounding TTS audio, so label it (researcher 4b)."
+        },
+        "made_for_kids": {
+          "value": "No",
+          "reason": "Adult audience (CHANNEL.md section 3)"
+        },
+        "comment_keyword": "None",
+        "income": "None claimed or planned"
+      }
+    }
+  ],
+  "long": {
+    "title": "Time Travel to the Future Is Already Proven. The Past? | Hindi",
+    "length_s": 821.22,
+    "day": "Saturday",
+    "slot": "Evening, 19:00 IST (proposed)",
+    "thumbnail_text": "TIME TRAVEL: REAL?",
+    "thumbnail": "A (thumb-ep01-a-time-travel-real.png). Test & Compare: titles 1-3 with thumbnail A first (TITLES.md section 3)",
+    "description": "Is time travel possible? One kind is already proven: in planes, in labs and in the GPS in your phone. Going back? The honest answer: science does not know yet. Brahmand's first story, told by Ishu and IV-AI.\n\nCHAPTERS\n0:00 Cold open: one party, one big question\n0:26 1. Hawking's party that nobody came to\n2:08 2. A moving clock runs slow\n4:05 3. The proof: planes, clocks and muons\n5:57 4. Gravity slows time too\n7:46 5. Your phone runs on Einstein\n9:36 6. A ticket to the future\n11:32 7. Back to the past? And you see the past every night\n13:21 Outro: a question for you\n\nSOURCES (we opened every link)\n- Hawking's time traveller party (28 June 2009): https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party\n- Hawking quotes, Seattle Science Festival 2012 (reported): https://www.sciencealert.com/stephen-hawking-s-memorial-service-is-open-to-time-travellers\n- Speed of light, exact value (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c\n- A very brief history of relativity (Physics World): https://physicsworld.com/a/a-very-brief-history-of-relativity/\n- Newton on absolute time (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/newton-stm/\n- Hafele–Keating experiment, 1971 (HyperPhysics): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html\n- Rossi–Hall muon experiment, 1940: https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment\n- NIST 2010, clocks 33 cm apart: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale\n- JILA 2022, time dilation over 1 mm: https://www.nist.gov/node/1693351\n- GPS and relativity (R. Pogge, Ohio State University): https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html\n- GPS space segment (GPS.gov): https://www.gps.gov/space-segment\n- International Space Station facts (NASA): https://www.nasa.gov/international-space-station/space-station-facts-and-figures/\n- Special relativity: https://en.wikipedia.org/wiki/Special_relativity\n- Wormholes, time machines and the weak energy condition, 1988 (Caltech): https://authors.library.caltech.edu/records/m644f-tbz27\n- Time travel (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/time-travel/\n- Chronology protection conjecture: https://en.wikipedia.org/wiki/Chronology_protection_conjecture\n- What is a light-year? (NASA Space Place): https://spaceplace.nasa.gov/light-year/en/\n- Andromeda (NASA Night Sky Network): https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/\nNumbers marked \"our arithmetic\" (ISS, head vs feet, 660 m, 99.5% of light speed) are our own calculations; formulas in the pinned comment.\n\nCREDITS\nImages: NASA, GPS.gov (US Government); Andromeda: NASA, ESA and the PHAT team [check the credit line]. NASA does not endorse this channel.\nCharacters, animation and script: IV-AI Brahmand. Characters are fictional; voices are AI-generated (no real person's voice). Illustrated scenes are labelled on screen.\n\n#TimeTravel #Einstein #Hindi #Science #IVAIBrahmand",
+    "hashtags": [
+      "#TimeTravel",
+      "#Einstein",
+      "#Hindi",
+      "#Science",
+      "#IVAIBrahmand"
+    ],
+    "pinned_comment": "Ek sawaal: ticket mile, rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇\n\nOur arithmetic (with formulas):\n- ISS, 6 months: v²/2c² minus gh/c² ≈ 2.85 × 10⁻¹⁰ × 6 months ≈ 4.5 ms\n- Head vs feet (1.75 m), 79 years: g·h/c² × time ≈ 476 ns (NIST's 33 cm = 90 ns, same formula)\n- Muon without time dilation: 299,792 km/s × 2.2 µs ≈ 660 m\n- 99.5% of light speed: 1/√(1 − 0.995²) ≈ 10×\nSpot a mistake? Tell us and we'll fix it.",
+    "end_screen": "Subscribe + one video element (Ep 02 Part 1 once it is public; until then the Part 1 Short) (check in app)",
+    "after_publish": "Set every Part's Related video to this video (Shorts: Studio, Content, the Short, Related video). Needs YouTube advanced features on (SETUP section 4) and a public or unlisted target (YouTube Help 14075157)",
+    "ai_disclosure": {
+      "value": "No",
+      "reason": "Altered or synthetic content: No. Ishu (3D toy cartoon) and IV-AI (cartoon satellite probe) are clearly animated, not realistic, and the voices are fictional characters' TTS, not a real person's voice (YouTube Help 14328491, read 25 Oct; SETUP 1.6). Say Yes only if a shot ever looks photoreal."
+    },
+    "india_sgi": {
+      "value": "No",
+      "reason": "IT Rules 2026: SGI means content indistinguishable from a real person or event. A 3D toy cartoon with fictional voices is not; never clone a real voice (researcher 7)."
+    },
+    "made_for_kids": {
+      "value": "No",
+      "reason": "Written for adults 16 to 45 (CHANNEL.md section 3); made-for-kids would switch off comments, end screens and Test & Compare."
+    },
+    "comment_keyword": "None"
+  }
+}

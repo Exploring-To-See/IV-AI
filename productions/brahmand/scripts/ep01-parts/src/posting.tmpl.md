@@ -230,14 +230,14 @@ Sources:
 Characters are fictional; voices are AI-generated. Images: NASA, ESA (credit on screen). NASA does not endorse this channel.
 #Andromeda #TimeTravel #Shorts
 ```
-**Pinned comment:** Aaj raat aasmaan dekho: jo taara sabse pehle dikhe, uski roshni kitni purani hogi? 👇 Poora episode channel par hai.
+**Pinned comment:** Aaj raat aasmaan dekho: jo taara sabse pehle dikhe, uski roshni kitni purani hogi? 👇 Poora episode aaj shaam 7 baje channel par.
 
 **Instagram Reel caption:**
 ```
 You see the past every night.
 The Sun you see is about 8.3 minutes old. Andromeda's light left about 2.5 million years ago.
 Going back in time? Honestly, science doesn't know yet.
-Part 7 of 7. The full episode is on our YouTube channel (link in bio).
+Part 7 of 7. The full episode comes to our YouTube channel tonight at 7 pm IST (link in bio).
 #andromeda #space #timetravel #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** Every star is old light

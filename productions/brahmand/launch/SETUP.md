@@ -116,7 +116,7 @@ Names put the searchable phrase first (claude-youtube `seo`: mobile cuts titles 
   Galti dikhe toh comment karo, source ke saath. Hum pinned comment mein sudhaarenge.
   #Brahmand #ScienceInHindi #SpaceInHindi
   ```
-  (3 hashtags; the first ones show above the title; more than 15 makes YouTube ignore them all.)
+  (3 hashtags. YouTube shows "up to three hashtags that are considered most engaging" by the title, and if a video has more than 60 hashtags it ignores every one of them: YouTube Help 6390658, read 7 Nov 2026. The earlier "more than 15" here was wrong.)
 - **Subtitles:** upload the Hindi (Devanagari) track made from the TTS text, so search can read every word. Burned-in Roman Hinglish captions stay on Shorts only.
 - **End screen** (last 20 s): next episode in the same playlist + "Shuru yahan se" playlist + subscribe. **Cards** where another episode's topic comes up (each script names its card moments).
 - **Pinned comment** from the script (a question plus "galti dikhe toh batao").
@@ -136,10 +136,19 @@ YouTube asks on every upload (check in app). Rule from YouTube Help 14328491 (re
 
 | What is in the upload | YouTube "altered or synthetic": | India SGI declaration (IT Rules 2026, if asked) | On screen |
 |---|---|---|---|
-| Tara and Pathik (flat vector) with Kokoro or Sarvam voices; our motion graphics; NASA/ESA real images | **No** | No (not indistinguishable from real) | Image credits only |
+| Ishu (3D toy cartoon) and IV-AI (cartoon satellite probe) with their Sarvam voices (Kokoro as fallback); our motion graphics; NASA/ESA real images | **No** | No (not indistinguishable from real) | Image credits only |
 | A flat-vector AI illustration (the script's [AI] tag: "always flat vector, never photoreal") | **No** | No | the word "illustration" on the frame, as the script specifies |
 | **Any photorealistic AI render** of a real place, object or event (a realistic "Mars surface", a realistic "Voyager in space") | **Yes** | **Yes** | "AI illustration" chip on every such shot |
-| A real person's likeness or voice (an AI Einstein, Hawking or a real scientist speaking) | **Never make it.** Quote them in Pathik's voice with the source | | |
+| A real person's likeness or voice (an AI Einstein, Hawking or a real scientist speaking) | **Never make it.** Quote them in IV-AI's voice with the source | | |
+
+**Instagram and Facebook "AI info" label (decided 7 Nov 2026, social strategist; Ishan confirms):** **On for every Reel with Ishu's or IV-AI's voice, on Instagram and on the Facebook cross-post.** Meta asks creators to label "photorealistic video or realistic-sounding audio that was digitally created or altered". The video test is No (a 3D toy cartoon is not photorealistic), but the audio test is separate: a natural Sarvam or Kokoro voice is realistic-sounding synthetic speech, and Meta gives no cartoon exemption, so we label rather than guess. Carousels of our own graphics need no label (Meta: "does not apply to images"). Source: researcher, `.iv-ai/teams/2026-10-26-brahmand/agents/researcher/out/platform-rules-2026-11-07.md` rows 4a and 4b (secondary: Meta's own pages did not load; check in app). The per-post ticks for week 1 are in `week-01/PACK.md`.
+
+| Platform | Setting | Set to |
+|---|---|---|
+| YouTube (Shorts and long) | Altered or synthetic content | No (as the table above) |
+| Instagram Reel | AI info label | On |
+| Facebook Reel (cross-post) | AI info label | On |
+| Any platform asking for India's SGI declaration | Synthetically generated? | No (not indistinguishable from a real person or event) |
 
 Our scripts are written to stay in the first two rows. If an editor adds a photoreal render, the uploader must tick Yes for that video; consistent failure to disclose can lead to removal or YPP suspension (`monetisation.md` 1.3). YouTube may add its own label for AI audio in the description; that is fine.
 
@@ -203,11 +212,11 @@ Post one story each on Day 0 (a frame from Ep 01 or the pilot Short with a text 
 | **"AI creator" account label** (optional, May 2026) | Leave off at launch; your call | Meta says it "will not impact" distribution; its effect on monetisation is unknown (`monetisation.md` 3). The per-post label below already tells viewers |
 
 ### 2.5 Every post
-- **Reel:** the same clean 9:16 file as the Short. Cover chosen before posting, title in the middle 1080 x 1440 (the grid crops reels to 3:4). Caption from the script + one hashtag set (2.6). **"AI info" label: On for every Reel with Tara's or Pathik's voice.** Meta "may require an AI label when content has photorealistic video or realistic-sounding audio" (`monetisation.md` 3); a TTS voice is realistic-sounding synthetic audio, so we label rather than guess. Also share to Facebook: off.
+- **Reel:** the same clean 9:16 file as the Short. Cover chosen before posting, title in the middle 1080 x 1440 (the grid crops reels to 3:4). Caption from the script + one hashtag set (2.6). **"AI info" label: On for every Reel with Ishu's or IV-AI's voice** (section 1.6, decided 7 Nov 2026). Meta "may require an AI label when content has photorealistic video or realistic-sounding audio" (`monetisation.md` 3); a TTS voice is realistic-sounding synthetic audio, so we label rather than guess. Also share to Facebook: off; if Ishan says yes to Facebook, the Reel goes to the Page as its own upload with the adapted caption in `week-01/PACK.md` (AI info On there too).
 - **Carousel:** 1080 x 1350 from `brand/templates/carousel.html` (a source box on every fact slide). Caption ends with the comment keyword (`ENGAGEMENT.md`) and a hashtag set. No AI label needed for our own graphics.
 - After posting: pin the first comment (the source link line), then the first-hour routine (`ENGAGEMENT.md` 2).
 
-### 2.6 Hashtags (Instagram allows at most 5 per post since Dec 2025, as recorded in the marketing-kit `ig-caption` skill; check in app)
+### 2.6 Hashtags (Instagram allows at most 5 per post or Reel: announced by Instagram on 19 Dec 2025, rolling out gradually; Social Samosa and Metricool, secondary; check in app)
 One set per post, on its own line at the end, never two sets. Hashtags label the topic; the caption's words do more for search.
 
 | Pillar | Set (5) |
@@ -227,6 +236,7 @@ Week 1 of `PLAN-90.md` posts four Reels and two carousels, Mon 9 Nov adds the fl
 ## 4. Launch-day checklist
 - [ ] Handles checked on both apps; same name on both; banner and carousel footer rebuilt if a backup handle is used
 - [ ] YouTube: verified, 2-Step Verification on, not made for kids, upload defaults, keywords, six playlists, watermark, trailer = Ep 01
+- [ ] YouTube: **advanced features on** (Studio, Settings, Channel, Feature eligibility; phone verification, or channel history or ID, check in app). Needed for every Short's **Related video** link (the target must be public or unlisted; YouTube Help 14075157, read 7 Nov 2026) and for Test & Compare
 - [ ] Instagram: Creator account, bio A or B, two-factor on, four highlights, Hidden Words
 - [ ] **Buffer in hand** (`PLAN-90.md` "Go gate"): Ep 01 and Ep 02 final renders watched end to end; Week 1's four Shorts and two carousels final; Ep 03 script fact-checked
 - [ ] You said go

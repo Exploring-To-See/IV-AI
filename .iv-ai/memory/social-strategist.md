@@ -9,3 +9,7 @@
 - 2026-10-27: data-dated episodes in a one-week-ahead pipeline: build the frame early, leave the chart slot empty, move the go to the Friday after the release.
 - 2026-10-27: before the first long video exists, Shorts have no Related-video target; point the pinned comment at the launch date. Count characters with a script, emoji as both 1 and 2.
 - 2026-10-27 Ishan's rule: on-screen text, captions, thumbnails and covers are ENGLISH (Roman script) only, even when speech is Hindi/Hinglish. Devanagari stays only in TTS input.
+- 2026-11-07: Bhaag Parts (about 108 to 119 s with the cover frame) exceed the 90 s Instagram cap some accounts still have; check the length selector before Part 1.
+- 2026-11-07: a Related video target must be public or unlisted and needs advanced features: plan the Saturday switch-over (Parts 2 to 7 point to Part 1 until the long video is up).
+- 2026-11-07: make a pack checker test drift from the copy source word for word, and allow cross-post copy to change only the CTA line, with income words banned.
+- 2026-11-07: YouTube Shorts series (seasons and episodes, 23 Sep 2026, YPP creators first) fits the Bhaag format: plan each episode as a season once in YPP.

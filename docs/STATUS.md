@@ -1,6 +1,6 @@
 # IV-AI status
 
-Updated 6 Nov 2026. This file is the one place that says what IV-AI is, where every piece lives and what happened in each session. Read it before starting IV-AI work.
+Updated 7 Nov 2026. This file is the one place that says what IV-AI is, where every piece lives and what happened in each session. Read it before starting IV-AI work.
 
 ## One home
 
@@ -76,6 +76,7 @@ Work on IV-AI happens in Claude Code against this repo (the Master Repo project'
 | 3 Nov, 23:30 UTC (4 Nov, 05:00 IST) | Nightly self-improvement run | Library in sync apart from the same 16 entries waiting for the `claude/chai-pe-ai-channel` merge. Scout queued 3 sources (Sarvam MCP, Kapwing MCP, a skincare packshot guide). Branch `improve/2026-11-03` (supersedes `improve/2026-11-02`): diagram-design f24d98b, superpowers 22f0b46 (v7.0.2). New house skill `packshot-guide` closes the packshot gap (roadmap item 6). No new production lessons |
 | 4 Nov, 23:00 UTC (5 Nov, 04:30 IST) | Master Repo code session | Ishan moved the nightly run's focus to the IV-AI Brahmand channel. Merged `claude/chai-pe-ai-channel` into main (16 library entries landed, 209 in both libraries). Wrote `productions/brahmand/IMPROVE.md` (desks with their skills, scorecard, weekday rotation, money platforms, waiting list) and `LEARNINGS.md`, rewrote `ops/self-improve.md` and updated the scheduled task's prompt and name |
 | 5 Nov, 23:20 UTC (6 Nov, 04:50 IST) | Nightly Brahmand channel run (designer + copywriter) | First channel run. Part 1 title and cover rebuilt for the Shorts shelf, Instagram grid and Shorts player: score 3/10 to 10/10 (`productions/brahmand/parts/ep01-part1/cover/`), cover A/B planned as Instagram Trial Reels, long-video Test & Compare titles. Verified: Shorts can't be A/B tested on YouTube. 5 packaging sources filed. No pin changes |
+| 6 Nov, 23:20 UTC (7 Nov, 04:50 IST) | Nightly Brahmand channel run (social strategist) | Week-1 platform package for all 7 Parts and the long video on YouTube Shorts, Instagram, Facebook and YouTube long, with a checker for tag caps, lengths, Devanagari, disclosure and copy drift: score 5/8 to 8/8 (`productions/brahmand/launch/week-01/`). SETUP.md disclosure and hashtag fixes; Part 7 CTA fixed. Instagram and Facebook money rules read (secondary). 5 sources filed. No pin changes (hyperframes held: large upstream restructure) |
 
 ## Known gaps
 
