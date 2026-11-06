@@ -125,6 +125,12 @@ New techniques arrive through `link-learn` and `creator-study`. Add them in the 
 - **Rebuild:** scribbles as SVG paths drawn on with stroke-dashoffset; silhouettes from a cutout filled with a flat colour; VHS bloom with ffmpeg (`gblur` + `colorbalance`, slight chroma shift). The surreal composites in the original came from an AI tool: treat them as a paid plate needing approval.
 - **Use when:** energetic promo and event reels (Kendu, Hashtag Fridays). Never on Unravel (premium, calm).
 
+### Arena-lights credit stage
+- **Looks like:** sponsor and title cards on a dark arena: stadium lights switch on one by one with a flicker, a neon court draws itself in, a flare burst lands on each logo, and the lights switch off at the end.
+- **Seen in:** our own MPL S1 reel v2.1 (`productions/mpl/reel-v2/`, 6 Nov 2026). Own suggestion, informed by written sports-edit breakdowns (flare overlays as transitions); the reference films could not be watched (YouTube bot check, Vimeo login). Confirm against real aftermovies with `creator-study`.
+- **Rebuild:** beams are clip-path wedges with a screen blend and slow rotation; lamps are radial gradients; the court is an SVG with `pathLength="1"` drawn by `strokeDashoffset`; flare = radial core + 1680 px streak scaled on X. Pair with warm leak sweeps and impact freeze frames (extracted still, desaturate to colour, red stripes, shake) during the action.
+- **Use when:** tournament and event reels with sponsor credits (Kendu, MPL, Turf Slam, Sprint Society). Too loud for calm premium brands.
+
 ### Ken Burns on still plates
 - **Looks like:** slow push-ins and drifts that give period photos or product stills motion.
 - **Seen in:** Hex Creatives (DeTi33ICNIC); Unravel reel jar reveal.
