@@ -26,3 +26,6 @@ productions/brahmand/parts/*/work/frames/
 productions/brahmand/parts/*/work/frames-*/
 productions/brahmand/parts/*/work/stills/
 __pycache__/
+
+# MPL reel v2: source footage and renders stay local
+productions/mpl/reel-v2/assets/footage.mp4

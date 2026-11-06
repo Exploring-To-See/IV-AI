@@ -35,5 +35,5 @@ Ishan's live work, so IV-AI knows what it is producing for. One row per producti
 
 | Production | What to reuse |
 |---|---|
-| Monsoon Pickle League S1 (23 Aug) | `pickleball-tournament-repo`, `print-pipeline`, mplstats scoreboard |
+| Monsoon Pickle League S1 (23 Aug) | `pickleball-tournament-repo`, `print-pipeline`, mplstats scoreboard. **Reel v2** (6 Nov): `productions/mpl/reel-v2/`, credits + finish built with logo placeholders; waiting for the 7 logo PNGs, photographer Instagram id, 20 to 25 edited photos (then the story carousel) |
 | Twin Strings at Hashtag (25 Sep) | Event promo assets |
