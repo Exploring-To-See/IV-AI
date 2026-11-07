@@ -165,7 +165,7 @@ export function frame(kit, S, t) {
         else { slam(kit, "CHAMPAGNE", W / 2, 230 * U, t, A("champagne"), { size: 34, color: C.marigold }); slam(kit, "BALLOONS", W / 2, 278 * U, t, A("gubbare"), { size: 34, color: C.marigold }); slam(kit, "FOOD", W / 2, 326 * U, t, A("khaana"), { size: 34, color: C.marigold }); }
       } else {
         g.fillStyle = "rgba(8,10,24,0.25)"; g.fillRect(0, 0, W, kit.h);
-        slam(kit, "NOBODY CAME", W / 2, 300 * U, t, A("Koi"), { size: 56, color: "#E86A5A" });
+        slam(kit, "NOBODY CAME", W / 2, 640 * U, t, A("Koi"), { size: 56, color: "#E86A5A" });
         card(kit, W / 2, 470 * U, 400 * U, [{ text: "HAWKING:", size: 16, color: "#8a5a2a" }, { text: "“experimental evidence that", size: 20 }, { text: "time travel is not possible”", size: 20 }], t, A("kaha"));
       }
       pill(g, "ILLUSTRATION", W - 30 * U, 900 * U, { size: 10 * U, align: "right", bg: "rgba(11,16,38,0.6)", fg: C.mist });
