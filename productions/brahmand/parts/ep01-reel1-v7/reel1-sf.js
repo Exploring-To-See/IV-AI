@@ -39,8 +39,10 @@ export async function setup(kit, { voices, mouth }) {
 
 // ---------- animated painted shots (HeyGen image-to-video of our painted frames, 7 Nov) ----------
 const CLIPDIR = new URL("./work/clips/", import.meta.url).pathname;
-const CLIP = { roofOpen: ["a1-lookup", 1], roofProof: ["a3-phone", 0.6], roofRule: ["a2-point", 1], roofTrain: ["a5-think", 1], roofIdea: ["a4-surprised", 1] }; // [clip, how much of it to use]
-const NF = { "a1-lookup": 160, "a2-point": 160, "a3-phone": 160, "a4-surprised": 160, "a5-think": 194 };
+// Ishu as Ishan's approved render (7 Nov: "the painted Ishu looks bad, use this"): HeyGen reference_to_video with the
+// hero render, IV-AI's satellite render and our empty rooftop as references (render-ishu/README.md)
+const CLIP = { roofOpen: ["r1-lookup", 1], roofProof: ["r3-phone", 1], roofRule: ["r2-point", 1], roofTrain: ["r4-think", 1], roofIdea: ["r5-surprised", 1] }; // [clip, how much of it to use]
+const NF = { "r1-lookup": 160, "r2-point": 194, "r3-phone": 194, "r4-think": 194, "r5-surprised": 160 };
 function clipSrc(S, t) {
   const s = sec(S, t); let name = s.name, t0 = s.t0, len = s.t1 - s.t0;
   if (name === "tilt" && t - s.t0 < 1.3) { const pv = S.secs[S.secs.indexOf(s) - 1]; name = pv.name; t0 = pv.t0; len = pv.t1 - pv.t0; } // the previous roof clip keeps running into the tilt
@@ -115,6 +117,19 @@ function slam(kit, text, x, y, t, t0, { size = 60, color = C.star } = {}) {
   g.save(); g.globalAlpha = k; g.translate(x, y); g.scale(s, s); g.font = `800 ${size * U}px Anek`; g.textAlign = "center"; g.textBaseline = "middle";
   g.lineWidth = size * U * 0.12; g.strokeStyle = "rgba(6,9,21,0.85)"; g.lineJoin = "round"; g.strokeText(text, 0, 0); g.fillStyle = color; g.fillText(text, 0, 0); g.restore();
 }
+/** the rooftop shots' text, kept in a slim strip at the very top so it never covers IV-AI or Ishu: rows of pills */
+function strip(kit, t, rows) {
+  const g = kit.g, U = kit.U, W = kit.w;
+  g.save(); const k = ease(clamp01((t - rows[0][0].at + 0.05) / 0.3)); if (k > 0) { const gr = g.createLinearGradient(0, 0, 0, 150 * U); gr.addColorStop(0, `rgba(4,6,18,${0.75 * k})`); gr.addColorStop(1, "rgba(4,6,18,0)"); g.fillStyle = gr; g.fillRect(0, 0, W, 150 * U); } g.restore();
+  rows.forEach((row, ri) => {
+    const y = (40 + ri * 40) * U; const vis = row.filter((p) => t >= p.at);
+    if (!vis.length) return;
+    g.save(); const sizes = row.map((p) => (p.size || 15) * U); g.font = `800 ${sizes[0]}px Mukta`;
+    const ws = row.map((p, i) => { g.font = `800 ${sizes[i]}px Mukta`; return g.measureText(p.text).width + sizes[i] * 1.2; }); const gap = 10 * U;
+    const tot = ws.reduce((a, b) => a + b, 0) + gap * (row.length - 1); let x = W / 2 - tot / 2; g.restore();
+    row.forEach((p, i) => { const a = ease(clamp01((t - p.at) / 0.25)); if (a > 0) pill(kit.g, p.text, x + ws[i] / 2, y, { size: sizes[i], bg: p.bg || C.marigold, fg: p.fg || C.night, alpha: a }); x += ws[i] + gap; });
+  });
+}
 function card(kit, x, y, w, lines, t, t0, { tilt = -0.04 } = {}) { // a cream paper card with lines of text, popping in
   const g = kit.g, U = kit.U; const k = ease(clamp01((t - t0) / 0.25)); if (k <= 0) return;
   g.save(); g.globalAlpha = k; g.translate(x, y); g.rotate(tilt); g.scale(0.85 + 0.15 * k, 0.85 + 0.15 * k);
@@ -174,10 +189,7 @@ export function frame(kit, S, t) {
       drawIvai(kit, S, t, ix - (1 - k) * 360 * U, iy - (1 - k) * 60 * U, 190 * U, { rot: -0.15 * (1 - k) });
       }
       grainVignette(kit, t, 0.6);
-      richText(g, "Nobody came to *this party*", W / 2, 150 * U, { size: 40 * U, font: "Anek" });
-      pill(g, "PART 1 / 7 · TIME TRAVEL", W / 2, 198 * U, { size: 14 * U });
-      slam(kit, "28 JUNE 2009", W / 2, 268 * U, t, A("June"), { size: 46, color: C.marigold });
-      slam(kit, "CAMBRIDGE", W / 2, 318 * U, t, A("Cambridge"), { size: 30 });
+      strip(kit, t, [[{ text: "NOBODY CAME TO THIS PARTY", at: 0, size: 19 }], [{ text: "PART 1 / 7 · TIME TRAVEL", at: 0, size: 13, bg: "rgba(11,16,38,0.88)", fg: C.star }, { text: "28 JUNE 2009 · CAMBRIDGE", at: A("June"), size: 13, bg: "rgba(11,16,38,0.88)", fg: C.marigold }]]);
       break;
     }
     case "party": case "empty": { // the lit 3D party room; Hawking's photo card; then nobody came
@@ -211,10 +223,8 @@ export function frame(kit, S, t) {
       const [ix, iy] = m(1000, 1330); drawIvai(kit, S, t, ix, iy, 190 * U, { eyes: t > A("roz") && t < A("roz") + 1.2 ? "happy" : undefined });
       }
       grainVignette(kit, t, 0.6);
-      slam(kit, "TIME TRAVEL", W / 2, 140 * U, t, A("time", 2), { size: 50, color: C.marigold });
-      slam(kit, "IS REAL", W / 2, 192 * U, t, A("roz"), { size: 36 });
-      if (t > A("roz") + 0.3) pill(g, "INTO THE FUTURE · MEASURED", W / 2, 234 * U, { size: 13 * U, bg: "rgba(11,16,38,0.8)", fg: C.cyan });
-      iconPop(kit, "PLANES", "plane", W * 0.2, 312 * U, t, A("hawai")); iconPop(kit, "LABS", "lab", W * 0.5, 312 * U, t, A("labs")); iconPop(kit, "YOUR PHONE", "phone", W * 0.8, 312 * U, t, A("phone"));
+      strip(kit, t, [[{ text: "TIME TRAVEL IS REAL", at: A("time", 2), size: 19 }, { text: "INTO THE FUTURE · MEASURED", at: A("roz") + 0.3, size: 13, bg: "rgba(11,16,38,0.88)", fg: C.cyan }],
+        [{ text: "PLANES", at: A("hawai"), size: 14, bg: C.star }, { text: "LABS", at: A("labs"), size: 14, bg: C.star }, { text: "YOUR PHONE", at: A("phone"), size: 14, bg: C.star }]]);
       break;
     }
     case "tilt": case "tease": { // the style frame's tilt: from the roof up into the stars, Saturn drifts in
@@ -269,10 +279,9 @@ export function frame(kit, S, t) {
       const [ix, iy] = m(980, 1330); drawIvai(kit, S, t, ix, iy, 180 * U);
       }
       grainVignette(kit, t, 0.6);
-      lightRay(kit, t, A("light"), 236 * U, 300 * U);
-      slam(kit, "LIGHT'S SPEED = SAME FOR EVERYONE", W / 2, 106 * U, t, A("same"), { size: 22, color: C.marigold });
-      const tags = [["STANDING", A("khade"), 0.27], ["IN A ROCKET", A("rocket"), 0.73]];
-      for (const [lab, at, fx] of tags) { const a = ease(clamp01((t - at) / 0.3)); if (a <= 0) continue; pill(g, lab, W * fx, 156 * U, { size: 12 * U, bg: "rgba(11,16,38,0.85)", fg: C.star, alpha: a }); pill(g, "light = c", W * fx, 188 * U, { size: 14 * U, alpha: a }); }
+      lightRay(kit, t, A("light"), 128 * U, 190 * U);
+      strip(kit, t, [[{ text: "LIGHT'S SPEED = SAME FOR EVERYONE", at: A("light"), size: 17 }],
+        [{ text: "STANDING: c", at: A("khade"), size: 13, bg: "rgba(11,16,38,0.88)", fg: C.star }, { text: "IN A ROCKET: c", at: A("rocket"), size: 13, bg: "rgba(11,16,38,0.88)", fg: C.star }]]);
       break;
     }
     case "earth": {
@@ -292,9 +301,8 @@ export function frame(kit, S, t) {
       const [ix, iy] = m(980, 1330); drawIvai(kit, S, t, ix, iy, 180 * U, { brows: "up" });
       }
       grainVignette(kit, t, 0.6);
-      ghostTrain(kit, t, A("gadbad") - 0.2, 5.5, 300 * U);
-      card(kit, W * 0.5, 120 * U, 380 * U, [{ text: "BALL ON A TRAIN", size: 16, color: "#8a5a2a" }, { text: "train speed + throw", size: 24 }], t, A("gend"));
-      card(kit, W * 0.5, 222 * U, 380 * U, [{ text: "LIGHT ON A TRAIN", size: 16, color: "#8a5a2a" }, { text: "always c. It doesn't add.", size: 24, color: "#B5452F" }], t, A("light", 2), { tilt: 0.03 });
+      ghostTrain(kit, t, A("gadbad") - 0.2, 5.5, 118 * U);
+      strip(kit, t, [[{ text: "BALL ON A TRAIN: SPEEDS ADD", at: A("gend"), size: 15, bg: C.star }], [{ text: "LIGHT ON A TRAIN: ALWAYS c", at: A("light", 2), size: 15 }]]);
       break;
     }
     case "roofIdea": { // the big idea: speed can't change, so time does
@@ -305,14 +313,7 @@ export function frame(kit, S, t) {
       const [ix, iy] = m(980, 1330); drawIvai(kit, S, t, ix, iy, 180 * U, { eyes: t > A("time", 5) ? "round" : undefined });
       }
       grainVignette(kit, t, 0.6);
-      const k = ease(clamp01((t - s.t0) / 0.3)); g.save(); g.globalAlpha = k;
-      g.fillStyle = "#F5EFE6"; g.shadowColor = "rgba(0,0,0,0.5)"; g.shadowBlur = 20 * U; g.beginPath(); g.roundRect(W / 2 - 200 * U, 90 * U, 400 * U, 250 * U, 18 * U); g.fill(); g.shadowBlur = 0;
-      g.fillStyle = C.marigold; g.font = `800 ${15 * U}px Mukta`; g.textAlign = "center"; g.fillText("THE BIG IDEA", W / 2, 122 * U);
-      g.fillStyle = C.night; g.font = `800 ${22 * U}px Mukta`; g.fillText("Light's speed can't change, so", W / 2, 156 * U);
-      g.fillStyle = "#6a6a7a"; g.font = `800 ${50 * U}px Anek`; g.fillText("SPEED", W / 2, 218 * U);
-      const sk = clamp01((t - A("badal")) / 0.3); if (sk > 0) { g.strokeStyle = "#D64545"; g.lineWidth = 7 * U; g.beginPath(); g.moveTo(W / 2 - 80 * U, 206 * U); g.lineTo(W / 2 - 80 * U + 160 * U * sk, 200 * U); g.stroke(); }
-      g.restore();
-      slam(kit, "TIME", W / 2, 290 * U, t, A("time", 5), { size: 64, color: C.marigold });
+      strip(kit, t, [[{ text: "THE BIG IDEA", at: s.t0, size: 13, bg: "rgba(11,16,38,0.88)", fg: C.marigold }], [{ text: "SPEED: FIXED", at: A("badal"), size: 17, bg: "#8a8f9e", fg: C.night }, { text: "TIME: STRETCHES", at: A("time", 5), size: 19 }]]);
       break;
     }
   }
