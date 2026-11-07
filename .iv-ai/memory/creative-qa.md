@@ -8,3 +8,8 @@
 - 2026-11-07: check each post's CTA against its posting hour (Part 7 posted at 09:00 said the long video was already up; it goes up at 19:00).
 - 2026-11-07: run a checker on deliberately broken inputs, not only the clean one; check that "verified" in a generated header matches each row.
 - 2026-11-07: Brahmand timings.json lengths are word-rate estimates, not measured; label them so wherever a platform limit depends on them.
+- 2026-11-08: check `*key*` highlight spans across caption chunks; richText restarts per chunk, so a split span highlights the wrong words.
+- 2026-11-08: hash stills twice in both render orders; the first frame after load can differ (PSNR 57 dB) while later frames match.
+- 2026-11-08: gen_parts.py has no check mode (it always writes); run it on a scratch copy and diff -rq against the repo.
+- 2026-11-08: when a fix lands in a template, grep every copy of the same CTA (YouTube description, pinned comment, IG caption); the 7 Nov Part 7 fix missed the YouTube description.
+- 2026-11-08: gate loudness on your own AAC encode made with the exact mux args; test a missing-input path by deleting the file in a scratch copy, not in the repo.

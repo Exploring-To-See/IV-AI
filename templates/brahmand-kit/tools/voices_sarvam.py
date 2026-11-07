@@ -8,7 +8,7 @@ Reads  a voice script: {"gap_seconds", "lead_in_seconds", "tail_seconds", "lines
        "caption": [Roman with *key* words...], "hold_after": s}]}
 Writes <work>/voices.json     per line: start, end, caption chunks, word times; total length; cost and timings
        <work>/voice-<who>.wav each character on the full timeline (mono, 48 kHz)
-       <work>/voice-mix.wav   both, mastered to -14 LUFS
+       <work>/voice-mix.wav   both, dual-mono stereo at -14 LUFS (then run tools/master.mjs)
        <work>/line-NN.wav     every line alone, for the listen-check
        <work>/mouth.json      one Rhubarb-style letter (X, A-H) per 30 fps frame for each character
 Reads SARVAM_API_KEY from the environment or the repo's .env; never prints it. Lines are cached by (voice, pace, text),
@@ -112,10 +112,12 @@ def main():
     json.dump({who: letters(a, SR) for who, a in tracks.items()}, open(work / "mouth.json", "w"))
     mix = work / "voice-mix-raw.wav"
     sf.write(mix, sum(tracks.values()), SR)
-    # two-pass loudnorm to -14 LUFS
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mix), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
+    # two-pass loudnorm to -14 LUFS on DUAL-MONO STEREO (a mono master on both channels reads +3 LU); TP -2.0 leaves
+    # room for AAC overshoot. tools/master.mjs re-masters this file and proves it on an AAC test encode.
+    up = "pan=stereo|c0=c0|c1=c0"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(mix), "-af", f"{up},loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
     m = json.loads(r.stderr[r.stderr.rindex("{"):])
-    ff("-i", str(mix), "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true", "-ar", "48000", str(work / "voice-mix.wav"))
+    ff("-i", str(mix), "-af", f"{up},loudnorm=I=-14:TP=-2.0:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true", "-ar", "48000", str(work / "voice-mix.wav"))
     mix.unlink()
     out = {"fps": FPS, "total": total, "lines": placed, "engine": MODEL, "cast": CAST,
            "stage": {"speak_s": round(t_speak, 1), "characters_sent": chars, "approx_cost_inr": round(chars / 1000, 2)}}

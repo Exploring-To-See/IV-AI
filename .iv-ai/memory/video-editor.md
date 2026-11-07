@@ -15,3 +15,8 @@
 - 2026-10-26 voices: a mono voice master played on both stereo channels reads +3 LU; master dual-mono stereo when the target is -14 LUFS.
 - 2026-10-26: place caption breaks with Whisper word timings matched by running letter count, not the longest pause.
 - 2026-10-27 Ishan's rule: on-screen text, captions, thumbnails and covers are ENGLISH (Roman script) only, even when speech is Hindi/Hinglish. Devanagari stays only in TTS input.
+- 2026-11-08 Brahmand: a mono mix at -16.0 LUFS reads -13.0 as dual-mono stereo; measure and loudnorm after the pan to stereo, never before.
+- 2026-11-08: a loudnorm true-peak target of -2.0 leaves room for AAC 160k overshoot (wav -2.22 became -1.76 dBTP), at about -14.06 LUFS.
+- 2026-11-08: write master wavs with -map_metadata -1 -fflags +bitexact -flags:a +bitexact so the sha256 repeats on every run.
+- 2026-11-08: a 12 s excerpt of a -14 LUFS master read -15.1; judge loudness on the full-length file only.
+- 2026-11-08: the Brahmand kit needs a global Playwright fallback; productions/brahmand/brand/src has no node_modules in a fresh clone.

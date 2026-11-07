@@ -1,0 +1,59 @@
+{
+ "tool": "templates/brahmand-kit/tools/master.mjs",
+ "targets": {
+  "integrated_lufs": -14,
+  "tolerance_lu": 0.5,
+  "max_true_peak_dbtp": -1.5,
+  "loudnorm_true_peak_target_dbtp": -2,
+  "lra_lu": 11
+ },
+ "source": {
+  "file": "productions/brahmand/parts/ep01-part1/work/voice-mix.mp3",
+  "sha256": "bf0039fb526db299f7c1e6a68b0af8bd96746db8f8e4983e5acd0180610e5d52",
+  "codec": "mp3",
+  "channels": 1,
+  "sample_rate": 48000,
+  "duration_s": 104.712
+ },
+ "before": {
+  "as_is": {
+   "integrated_lufs": -16.04,
+   "true_peak_dbtp": -1.25,
+   "lra_lu": 4.4,
+   "pass_loudness": false,
+   "pass_true_peak": false
+  },
+  "as_dual_mono_stereo": {
+   "integrated_lufs": -13.03,
+   "true_peak_dbtp": -1.25,
+   "lra_lu": 4.5,
+   "pass_loudness": false,
+   "pass_true_peak": false
+  }
+ },
+ "output": {
+  "file": "productions/brahmand/parts/ep01-part1/work/voice-mix.wav",
+  "sha256": "a77037b08e4829f3e41ca6743796e715cbfbd8c493e302959b4f35073ecbc847",
+  "codec": "pcm_s16le",
+  "channels": 2,
+  "sample_rate": 48000,
+  "duration_s": 104.674,
+  "loudnorm_mode": "linear"
+ },
+ "after_wav": {
+  "integrated_lufs": -14.01,
+  "true_peak_dbtp": -2.22,
+  "lra_lu": 4.5,
+  "pass_loudness": true,
+  "pass_true_peak": true
+ },
+ "after_aac": {
+  "encode": "aac 160k stereo, as render.mjs muxes",
+  "integrated_lufs": -14.06,
+  "true_peak_dbtp": -1.76,
+  "lra_lu": 4.5,
+  "pass_loudness": true,
+  "pass_true_peak": true
+ },
+ "pass": true
+}

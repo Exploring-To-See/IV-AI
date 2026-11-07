@@ -1,7 +1,7 @@
 // IV-AI Brahmand kit: render one part to video. Run from the repo root (PowerShell):
 //   node templates/brahmand-kit/kit/render.mjs productions/brahmand/parts/ep01-part1 --w 540 --h 960 --fps 24 [--from 0 --to 10] [--still 12.5]
-// Reads <part>/part1.js-style module (<part>/part.js or the first *.js), <part>/work/voices.json, mouth.json, voice-mix.wav.
-// Writes <part>/work/frames-<w>x<h>/ (JPEG, gitignored) and <part>/renders/<id>-<w>x<h>.mp4 (H.264 + AAC).
+// Reads <part>/part1.js-style module (<part>/part.js or the first *.js), <part>/work/voices.json, mouth.json, voice-mix.wav (mastered dual-mono stereo by tools/master.mjs; run automatically when missing).
+// Writes <part>/work/frames-<w>x<h>/ (JPEG, gitignored) and <part>/renders/<id>-<w>x<h>.mp4 (H.264 + AAC stereo). Check the final: node templates/brahmand-kit/tools/master.mjs <part> --check <mp4>
 import fs from 'fs';
 import path from 'path';
 import http from 'http';
@@ -9,14 +9,22 @@ import { execFileSync } from 'child_process';
 import { createRequire } from 'module';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
-const require = createRequire(path.join(ROOT, 'productions/brahmand/brand/src/package.json'));
-const { chromium } = require('playwright');
+// Playwright is pinned in productions/brahmand/brand/src; without its node_modules, fall back to a global install.
+const loadPlaywright = () => { try { return createRequire(path.join(ROOT, 'productions/brahmand/brand/src/package.json'))('playwright'); } catch { const g = execFileSync('npm', ['root', '-g'], { encoding: 'utf8', shell: process.platform === 'win32' }).trim(); return createRequire(path.join(g, 'noop.js'))('playwright'); } };
+const { chromium } = loadPlaywright();
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
 const partDir = path.resolve(args[0]);
 const W = +opt('w', 540), H = +opt('h', 960), FPS = +opt('fps', 24);
 const id = path.basename(partDir);
 const mod = fs.readdirSync(partDir).find((f) => f.endsWith('.js'));
+const voiceWav = path.join(partDir, 'work', 'voice-mix.wav');
+if (opt('still', null) === null && !fs.existsSync(voiceWav)) {
+  // voice-mix.wav is gitignored; master it from the committed voice-mix.mp3 (free, local): tools/master.mjs
+  console.log('no work/voice-mix.wav: running node templates/brahmand-kit/tools/master.mjs ' + path.relative(ROOT, partDir));
+  try { execFileSync(process.execPath, [path.join(ROOT, 'templates/brahmand-kit/tools/master.mjs'), partDir], { stdio: 'inherit', cwd: ROOT }); }
+  catch { console.error('mastering failed: run node templates/brahmand-kit/tools/master.mjs <part> and read its output'); process.exit(1); }
+}
 const rel = (p) => '/' + path.relative(ROOT, p).split(path.sep).join('/');
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.ttf': 'font/ttf', '.svg': 'image/svg+xml' };
@@ -53,8 +61,8 @@ if (still !== null) {
   const secPerFrame = (Date.now() - t0) / 1000 / Math.max(1, n1 - n0);
   const outDir = path.join(partDir, 'renders'); fs.mkdirSync(outDir, { recursive: true });
   const mp4 = path.join(outDir, `${id}-${W}x${H}${from || to < total ? `-${from}-${to}` : ''}.mp4`);
-  execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(FPS), '-start_number', String(n0), '-i', path.join(frames, 'f%05d.jpg'), '-ss', String(from), '-t', String(to - from), '-i', path.join(partDir, 'work', 'voice-mix.wav'),
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', mp4]);
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(FPS), '-start_number', String(n0), '-i', path.join(frames, 'f%05d.jpg'), '-ss', String(from), '-t', String(to - from), '-i', voiceWav,
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ac', '2', '-shortest', '-movflags', '+faststart', mp4]);
   console.log(JSON.stringify({ mp4, frames: n1 - n0, secPerFrame: +secPerFrame.toFixed(2), total }));
 }
 await browser.close(); server.close();
