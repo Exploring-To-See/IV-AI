@@ -22,6 +22,8 @@ Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) to
 
 **5 Nov (Ishan), production standard:** BitSense quality. Reels are built on BitSense's Remotion template (`shorts/`): cinematic HeyGen clips (hands and objects, no AI faces, no text), real NASA and public-domain photos, kinetic captions and impact words, IV-AI's satellite as the sticker host (its screen-face talks, no lips), narrator **Manav** (ElevenLabs eleven_v4 via HeyGen), HeyGen catalogue music and SFX. About 40 HeyGen credits per Reel.
 
+**7 Nov (Ishan), the look:** back to the **26 Oct style frame** (painted lit rooftop + three.js/shader cosmos, one continuous camera, grain), with **Ishu painted like Tara** (reacting, never lip-synced) and **IV-AI's satellite narrating in Manav's voice**, its screen-face talking. Replaces the BitSense-template version (`shorts/`, kept as an option). Reel 1: `parts/ep01-reel1-v7/`.
+
 This file is the source of truth for the channel. Change it here first.
 
 ## 1. The promise

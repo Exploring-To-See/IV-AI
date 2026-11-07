@@ -1,0 +1,2715 @@
+{
+"total": 78.8,
+"lead": 0.0,
+"voice": "Manav (ElevenLabs eleven_v4 via HeyGen, 1.1x), the Reel 1 v6 take",
+"words": [
+{
+"w": "28",
+"at": 0.0,
+"end": 0.48,
+"key": false
+},
+{
+"w": "June,",
+"at": 0.56,
+"end": 0.8,
+"key": false
+},
+{
+"w": "2009,",
+"at": 1.08,
+"end": 1.68,
+"key": false
+},
+{
+"w": "Cambridge.",
+"at": 2.08,
+"end": 2.64,
+"key": false
+},
+{
+"w": "Stephen",
+"at": 3.2,
+"end": 3.52,
+"key": true
+},
+{
+"w": "Hawking",
+"at": 3.6,
+"end": 3.92,
+"key": true
+},
+{
+"w": "ne",
+"at": 3.96,
+"end": 4.0,
+"key": false
+},
+{
+"w": "time",
+"at": 4.24,
+"end": 4.48,
+"key": true
+},
+{
+"w": "travellers",
+"at": 4.56,
+"end": 4.96,
+"key": false
+},
+{
+"w": "ke",
+"at": 5.0,
+"end": 5.04,
+"key": false
+},
+{
+"w": "liye",
+"at": 5.12,
+"end": 5.28,
+"key": false
+},
+{
+"w": "party",
+"at": 5.36,
+"end": 5.6,
+"key": true
+},
+{
+"w": "rakhi:",
+"at": 5.68,
+"end": 5.84,
+"key": false
+},
+{
+"w": "champagne,",
+"at": 6.56,
+"end": 7.2,
+"key": false
+},
+{
+"w": "gubbare,",
+"at": 7.413,
+"end": 7.84,
+"key": false
+},
+{
+"w": "khaana.",
+"at": 8.2,
+"end": 8.4,
+"key": false
+},
+{
+"w": "Invitation",
+"at": 9.04,
+"end": 9.6,
+"key": false
+},
+{
+"w": "bheje",
+"at": 9.64,
+"end": 9.84,
+"key": false
+},
+{
+"w": "party",
+"at": 10.027,
+"end": 10.24,
+"key": true
+},
+{
+"w": "khatam",
+"at": 10.4,
+"end": 10.64,
+"key": false
+},
+{
+"w": "hone",
+"at": 10.68,
+"end": 10.8,
+"key": false
+},
+{
+"w": "ke",
+"at": 10.88,
+"end": 10.92,
+"key": false
+},
+{
+"w": "baad,",
+"at": 11.04,
+"end": 11.28,
+"key": false
+},
+{
+"w": "taaki",
+"at": 11.64,
+"end": 11.84,
+"key": false
+},
+{
+"w": "aa",
+"at": 12.08,
+"end": 12.16,
+"key": false
+},
+{
+"w": "sake",
+"at": 12.24,
+"end": 12.4,
+"key": false
+},
+{
+"w": "sirf",
+"at": 12.64,
+"end": 12.88,
+"key": false
+},
+{
+"w": "woh,",
+"at": 12.96,
+"end": 13.04,
+"key": false
+},
+{
+"w": "jo",
+"at": 13.52,
+"end": 13.6,
+"key": false
+},
+{
+"w": "future",
+"at": 13.76,
+"end": 14.08,
+"key": true
+},
+{
+"w": "se",
+"at": 14.16,
+"end": 14.2,
+"key": false
+},
+{
+"w": "aaye.",
+"at": 14.32,
+"end": 14.48,
+"key": false
+},
+{
+"w": "Koi",
+"at": 15.28,
+"end": 15.44,
+"key": true
+},
+{
+"w": "nahi",
+"at": 15.52,
+"end": 15.6,
+"key": true
+},
+{
+"w": "aaya.",
+"at": 15.76,
+"end": 15.92,
+"key": true
+},
+{
+"w": "Hawking",
+"at": 16.6,
+"end": 16.88,
+"key": true
+},
+{
+"w": "ne",
+"at": 16.92,
+"end": 16.96,
+"key": false
+},
+{
+"w": "kaha:",
+"at": 17.04,
+"end": 17.28,
+"key": false
+},
+{
+"w": "yeh",
+"at": 17.84,
+"end": 17.92,
+"key": false
+},
+{
+"w": "time",
+"at": 18.12,
+"end": 18.32,
+"key": true
+},
+{
+"w": "travel",
+"at": 18.4,
+"end": 18.68,
+"key": false
+},
+{
+"w": "ke",
+"at": 18.72,
+"end": 18.8,
+"key": false
+},
+{
+"w": "khilaaf",
+"at": 18.9,
+"end": 19.28,
+"key": false
+},
+{
+"w": "experimental",
+"at": 19.4,
+"end": 20.16,
+"key": true
+},
+{
+"w": "saboot",
+"at": 20.2,
+"end": 20.48,
+"key": false
+},
+{
+"w": "hai.",
+"at": 20.56,
+"end": 20.587,
+"key": false
+},
+{
+"w": "Par",
+"at": 21.187,
+"end": 21.36,
+"key": false
+},
+{
+"w": "ek",
+"at": 21.44,
+"end": 21.6,
+"key": true
+},
+{
+"w": "tarah",
+"at": 21.68,
+"end": 21.84,
+"key": false
+},
+{
+"w": "ka",
+"at": 21.88,
+"end": 21.92,
+"key": false
+},
+{
+"w": "time",
+"at": 22.04,
+"end": 22.24,
+"key": true
+},
+{
+"w": "travel",
+"at": 22.32,
+"end": 22.64,
+"key": false
+},
+{
+"w": "roz",
+"at": 22.68,
+"end": 22.88,
+"key": true
+},
+{
+"w": "hota",
+"at": 22.96,
+"end": 23.2,
+"key": false
+},
+{
+"w": "hai,",
+"at": 23.253,
+"end": 23.28,
+"key": false
+},
+{
+"w": "aur",
+"at": 23.68,
+"end": 23.8,
+"key": false
+},
+{
+"w": "naapa",
+"at": 23.84,
+"end": 24.08,
+"key": false
+},
+{
+"w": "ja",
+"at": 24.2,
+"end": 24.24,
+"key": false
+},
+{
+"w": "chuka",
+"at": 24.32,
+"end": 24.52,
+"key": false
+},
+{
+"w": "hai:",
+"at": 24.6,
+"end": 24.64,
+"key": false
+},
+{
+"w": "hawai",
+"at": 25.2,
+"end": 25.44,
+"key": true
+},
+{
+"w": "jahaz",
+"at": 25.52,
+"end": 25.84,
+"key": true
+},
+{
+"w": "mein,",
+"at": 25.92,
+"end": 26.0,
+"key": false
+},
+{
+"w": "labs",
+"at": 26.48,
+"end": 26.8,
+"key": true
+},
+{
+"w": "mein,",
+"at": 26.88,
+"end": 26.92,
+"key": false
+},
+{
+"w": "aur",
+"at": 27.28,
+"end": 27.4,
+"key": false
+},
+{
+"w": "tumhare",
+"at": 27.44,
+"end": 27.68,
+"key": false
+},
+{
+"w": "phone",
+"at": 27.92,
+"end": 28.16,
+"key": true
+},
+{
+"w": "mein.",
+"at": 28.2,
+"end": 28.24,
+"key": false
+},
+{
+"w": "Agle",
+"at": 29.0,
+"end": 29.2,
+"key": false
+},
+{
+"w": "7",
+"at": 29.36,
+"end": 29.52,
+"key": true
+},
+{
+"w": "din,",
+"at": 29.6,
+"end": 29.84,
+"key": false
+},
+{
+"w": "7",
+"at": 30.24,
+"end": 30.4,
+"key": true
+},
+{
+"w": "sawaal.",
+"at": 30.48,
+"end": 30.88,
+"key": true
+},
+{
+"w": "Pehla:",
+"at": 31.44,
+"end": 31.68,
+"key": false
+},
+{
+"w": "time",
+"at": 32.28,
+"end": 32.56,
+"key": true
+},
+{
+"w": "hai",
+"at": 32.72,
+"end": 32.773,
+"key": false
+},
+{
+"w": "kya?",
+"at": 32.96,
+"end": 33.12,
+"key": false
+},
+{
+"w": "Newton",
+"at": 33.8,
+"end": 34.12,
+"key": true
+},
+{
+"w": "ke",
+"at": 34.16,
+"end": 34.2,
+"key": false
+},
+{
+"w": "liye",
+"at": 34.32,
+"end": 34.56,
+"key": false
+},
+{
+"w": "time",
+"at": 34.64,
+"end": 34.96,
+"key": true
+},
+{
+"w": "poore",
+"at": 35.04,
+"end": 35.24,
+"key": false
+},
+{
+"w": "universe",
+"at": 35.36,
+"end": 35.84,
+"key": false
+},
+{
+"w": "mein",
+"at": 35.88,
+"end": 35.92,
+"key": false
+},
+{
+"w": "ek",
+"at": 36.2,
+"end": 36.32,
+"key": true
+},
+{
+"w": "jaisa",
+"at": 36.4,
+"end": 36.56,
+"key": false
+},
+{
+"w": "chalta",
+"at": 36.68,
+"end": 36.88,
+"key": false
+},
+{
+"w": "tha,",
+"at": 37.04,
+"end": 37.12,
+"key": false
+},
+{
+"w": "kisi",
+"at": 37.56,
+"end": 37.72,
+"key": false
+},
+{
+"w": "cheez",
+"at": 37.92,
+"end": 38.08,
+"key": false
+},
+{
+"w": "ki",
+"at": 38.16,
+"end": 38.24,
+"key": false
+},
+{
+"w": "parwaah",
+"at": 38.36,
+"end": 38.72,
+"key": false
+},
+{
+"w": "kiye",
+"at": 38.76,
+"end": 38.96,
+"key": false
+},
+{
+"w": "bina.",
+"at": 39.0,
+"end": 39.12,
+"key": false
+},
+{
+"w": "Ek",
+"at": 39.76,
+"end": 39.92,
+"key": true
+},
+{
+"w": "hi",
+"at": 39.96,
+"end": 40.0,
+"key": false
+},
+{
+"w": "ghadi,",
+"at": 40.12,
+"end": 40.24,
+"key": true
+},
+{
+"w": "sabke",
+"at": 40.72,
+"end": 40.96,
+"key": false
+},
+{
+"w": "liye.",
+"at": 41.04,
+"end": 41.28,
+"key": false
+},
+{
+"w": "1905",
+"at": 41.8,
+"end": 42.48,
+"key": true
+},
+{
+"w": "mein",
+"at": 42.56,
+"end": 42.64,
+"key": false
+},
+{
+"w": "Einstein",
+"at": 42.88,
+"end": 43.36,
+"key": true
+},
+{
+"w": "ne",
+"at": 43.44,
+"end": 43.48,
+"key": false
+},
+{
+"w": "ise",
+"at": 43.56,
+"end": 43.68,
+"key": false
+},
+{
+"w": "tod",
+"at": 43.88,
+"end": 44.02,
+"key": false
+},
+{
+"w": "diya,",
+"at": 44.08,
+"end": 44.32,
+"key": false
+},
+{
+"w": "ek",
+"at": 44.72,
+"end": 44.88,
+"key": true
+},
+{
+"w": "niyam",
+"at": 44.96,
+"end": 45.12,
+"key": true
+},
+{
+"w": "se:",
+"at": 45.2,
+"end": 45.28,
+"key": false
+},
+{
+"w": "light",
+"at": 46.0,
+"end": 46.24,
+"key": true
+},
+{
+"w": "ki",
+"at": 46.32,
+"end": 46.36,
+"key": false
+},
+{
+"w": "speed,",
+"at": 46.48,
+"end": 46.8,
+"key": true
+},
+{
+"w": "har",
+"at": 47.2,
+"end": 47.36,
+"key": false
+},
+{
+"w": "dekhne",
+"at": 47.44,
+"end": 47.68,
+"key": false
+},
+{
+"w": "waale",
+"at": 47.8,
+"end": 48.0,
+"key": false
+},
+{
+"w": "ke",
+"at": 48.08,
+"end": 48.12,
+"key": false
+},
+{
+"w": "liye",
+"at": 48.2,
+"end": 48.32,
+"key": false
+},
+{
+"w": "same",
+"at": 48.48,
+"end": 48.72,
+"key": true
+},
+{
+"w": "hai.",
+"at": 48.8,
+"end": 48.853,
+"key": false
+},
+{
+"w": "Tum",
+"at": 49.467,
+"end": 49.68,
+"key": false
+},
+{
+"w": "khade",
+"at": 49.72,
+"end": 49.84,
+"key": false
+},
+{
+"w": "ho,",
+"at": 50.0,
+"end": 50.08,
+"key": false
+},
+{
+"w": "ya",
+"at": 50.48,
+"end": 50.52,
+"key": false
+},
+{
+"w": "light",
+"at": 50.64,
+"end": 50.88,
+"key": true
+},
+{
+"w": "ki",
+"at": 50.96,
+"end": 51.0,
+"key": false
+},
+{
+"w": "taraf",
+"at": 51.12,
+"end": 51.36,
+"key": false
+},
+{
+"w": "rocket",
+"at": 51.44,
+"end": 51.76,
+"key": true
+},
+{
+"w": "mein",
+"at": 51.84,
+"end": 51.867,
+"key": false
+},
+{
+"w": "bhaag",
+"at": 51.96,
+"end": 52.16,
+"key": false
+},
+{
+"w": "rahe",
+"at": 52.2,
+"end": 52.32,
+"key": false
+},
+{
+"w": "ho,",
+"at": 52.4,
+"end": 52.48,
+"key": false
+},
+{
+"w": "naapoge",
+"at": 52.96,
+"end": 53.36,
+"key": false
+},
+{
+"w": "wahi:",
+"at": 53.48,
+"end": 53.68,
+"key": false
+},
+{
+"w": "lagbhag",
+"at": 54.24,
+"end": 54.72,
+"key": false
+},
+{
+"w": "3",
+"at": 54.76,
+"end": 54.96,
+"key": true
+},
+{
+"w": "lakh",
+"at": 55.12,
+"end": 55.36,
+"key": true
+},
+{
+"w": "km",
+"at": 55.44,
+"end": 55.92,
+"key": true
+},
+{
+"w": "har",
+"at": 56.08,
+"end": 56.24,
+"key": false
+},
+{
+"w": "second.",
+"at": 56.32,
+"end": 56.64,
+"key": false
+},
+{
+"w": "Itni",
+"at": 57.16,
+"end": 57.36,
+"key": false
+},
+{
+"w": "tez,",
+"at": 57.52,
+"end": 57.84,
+"key": false
+},
+{
+"w": "ki",
+"at": 58.08,
+"end": 58.16,
+"key": false
+},
+{
+"w": "ek",
+"at": 58.4,
+"end": 58.56,
+"key": true
+},
+{
+"w": "second",
+"at": 58.64,
+"end": 58.92,
+"key": false
+},
+{
+"w": "mein",
+"at": 58.96,
+"end": 59.04,
+"key": false
+},
+{
+"w": "dharti",
+"at": 59.2,
+"end": 59.48,
+"key": false
+},
+{
+"w": "ke",
+"at": 59.6,
+"end": 59.68,
+"key": false
+},
+{
+"w": "lagbhag",
+"at": 59.76,
+"end": 60.16,
+"key": false
+},
+{
+"w": "7.5",
+"at": 60.24,
+"end": 60.88,
+"key": true
+},
+{
+"w": "chakkar.",
+"at": 60.96,
+"end": 61.28,
+"key": true
+},
+{
+"w": "Ab",
+"at": 61.88,
+"end": 62.16,
+"key": false
+},
+{
+"w": "gadbad",
+"at": 62.2,
+"end": 62.48,
+"key": true
+},
+{
+"w": "dekho:",
+"at": 62.56,
+"end": 62.8,
+"key": false
+},
+{
+"w": "train",
+"at": 63.32,
+"end": 63.6,
+"key": false
+},
+{
+"w": "mein",
+"at": 63.64,
+"end": 63.68,
+"key": false
+},
+{
+"w": "gend",
+"at": 63.84,
+"end": 64.08,
+"key": true
+},
+{
+"w": "phenko,",
+"at": 64.12,
+"end": 64.4,
+"key": false
+},
+{
+"w": "toh",
+"at": 64.68,
+"end": 64.72,
+"key": false
+},
+{
+"w": "train",
+"at": 64.88,
+"end": 65.12,
+"key": false
+},
+{
+"w": "ki",
+"at": 65.2,
+"end": 65.24,
+"key": false
+},
+{
+"w": "speed",
+"at": 65.32,
+"end": 65.68,
+"key": true
+},
+{
+"w": "jud",
+"at": 65.72,
+"end": 65.84,
+"key": false
+},
+{
+"w": "jaati",
+"at": 65.92,
+"end": 66.08,
+"key": false
+},
+{
+"w": "hai.",
+"at": 66.24,
+"end": 66.32,
+"key": false
+},
+{
+"w": "Light",
+"at": 66.88,
+"end": 67.12,
+"key": true
+},
+{
+"w": "ki",
+"at": 67.16,
+"end": 67.2,
+"key": false
+},
+{
+"w": "speed",
+"at": 67.32,
+"end": 67.6,
+"key": true
+},
+{
+"w": "nahi",
+"at": 67.64,
+"end": 67.72,
+"key": true
+},
+{
+"w": "judti.",
+"at": 67.84,
+"end": 68.08,
+"key": true
+},
+{
+"w": "Speed",
+"at": 68.72,
+"end": 69.12,
+"key": true
+},
+{
+"w": "nahi",
+"at": 69.16,
+"end": 69.24,
+"key": true
+},
+{
+"w": "badal",
+"at": 69.36,
+"end": 69.56,
+"key": false
+},
+{
+"w": "sakti,",
+"at": 69.6,
+"end": 69.92,
+"key": false
+},
+{
+"w": "toh",
+"at": 70.28,
+"end": 70.32,
+"key": false
+},
+{
+"w": "badalta",
+"at": 70.44,
+"end": 70.8,
+"key": true
+},
+{
+"w": "hai",
+"at": 70.88,
+"end": 70.96,
+"key": false
+},
+{
+"w": "time.",
+"at": 71.2,
+"end": 71.6,
+"key": true
+},
+{
+"w": "Kal:",
+"at": 72.24,
+"end": 72.56,
+"key": true
+},
+{
+"w": "woh",
+"at": 73.12,
+"end": 73.2,
+"key": false
+},
+{
+"w": "ghadi,",
+"at": 73.36,
+"end": 73.52,
+"key": true
+},
+{
+"w": "jo",
+"at": 73.96,
+"end": 74.0,
+"key": false
+},
+{
+"w": "chalte-chalte",
+"at": 74.24,
+"end": 74.88,
+"key": false
+},
+{
+"w": "dheemi",
+"at": 75.04,
+"end": 75.36,
+"key": true
+},
+{
+"w": "ho",
+"at": 75.467,
+"end": 75.493,
+"key": false
+},
+{
+"w": "jaati",
+"at": 75.6,
+"end": 75.8,
+"key": false
+},
+{
+"w": "hai.",
+"at": 75.92,
+"end": 75.947,
+"key": false
+}
+],
+"chunks": [
+{
+"words": [
+{
+"w": "28",
+"at": 0.0,
+"end": 0.48,
+"key": false
+},
+{
+"w": "June,",
+"at": 0.56,
+"end": 0.8,
+"key": false
+}
+],
+"at": 0.0,
+"until": 1.05
+},
+{
+"words": [
+{
+"w": "2009,",
+"at": 1.08,
+"end": 1.68,
+"key": false
+}
+],
+"at": 1.08,
+"until": 1.93
+},
+{
+"words": [
+{
+"w": "Cambridge.",
+"at": 2.08,
+"end": 2.64,
+"key": false
+}
+],
+"at": 2.08,
+"until": 2.89
+},
+{
+"words": [
+{
+"w": "Stephen",
+"at": 3.2,
+"end": 3.52,
+"key": true
+},
+{
+"w": "Hawking",
+"at": 3.6,
+"end": 3.92,
+"key": true
+},
+{
+"w": "ne",
+"at": 3.96,
+"end": 4.0,
+"key": false
+}
+],
+"at": 3.2,
+"until": 4.24
+},
+{
+"words": [
+{
+"w": "time",
+"at": 4.24,
+"end": 4.48,
+"key": true
+},
+{
+"w": "travellers",
+"at": 4.56,
+"end": 4.96,
+"key": false
+},
+{
+"w": "ke",
+"at": 5.0,
+"end": 5.04,
+"key": false
+}
+],
+"at": 4.24,
+"until": 5.12
+},
+{
+"words": [
+{
+"w": "liye",
+"at": 5.12,
+"end": 5.28,
+"key": false
+},
+{
+"w": "party",
+"at": 5.36,
+"end": 5.6,
+"key": true
+},
+{
+"w": "rakhi:",
+"at": 5.68,
+"end": 5.84,
+"key": false
+}
+],
+"at": 5.12,
+"until": 6.09
+},
+{
+"words": [
+{
+"w": "champagne,",
+"at": 6.56,
+"end": 7.2,
+"key": false
+}
+],
+"at": 6.56,
+"until": 7.413
+},
+{
+"words": [
+{
+"w": "gubbare,",
+"at": 7.413,
+"end": 7.84,
+"key": false
+}
+],
+"at": 7.413,
+"until": 8.09
+},
+{
+"words": [
+{
+"w": "khaana.",
+"at": 8.2,
+"end": 8.4,
+"key": false
+}
+],
+"at": 8.2,
+"until": 8.65
+},
+{
+"words": [
+{
+"w": "Invitation",
+"at": 9.04,
+"end": 9.6,
+"key": false
+},
+{
+"w": "bheje",
+"at": 9.64,
+"end": 9.84,
+"key": false
+},
+{
+"w": "party",
+"at": 10.027,
+"end": 10.24,
+"key": true
+}
+],
+"at": 9.04,
+"until": 10.4
+},
+{
+"words": [
+{
+"w": "khatam",
+"at": 10.4,
+"end": 10.64,
+"key": false
+},
+{
+"w": "hone",
+"at": 10.68,
+"end": 10.8,
+"key": false
+},
+{
+"w": "ke",
+"at": 10.88,
+"end": 10.92,
+"key": false
+}
+],
+"at": 10.4,
+"until": 11.04
+},
+{
+"words": [
+{
+"w": "baad,",
+"at": 11.04,
+"end": 11.28,
+"key": false
+}
+],
+"at": 11.04,
+"until": 11.53
+},
+{
+"words": [
+{
+"w": "taaki",
+"at": 11.64,
+"end": 11.84,
+"key": false
+},
+{
+"w": "aa",
+"at": 12.08,
+"end": 12.16,
+"key": false
+},
+{
+"w": "sake",
+"at": 12.24,
+"end": 12.4,
+"key": false
+}
+],
+"at": 11.64,
+"until": 12.64
+},
+{
+"words": [
+{
+"w": "sirf",
+"at": 12.64,
+"end": 12.88,
+"key": false
+},
+{
+"w": "woh,",
+"at": 12.96,
+"end": 13.04,
+"key": false
+}
+],
+"at": 12.64,
+"until": 13.29
+},
+{
+"words": [
+{
+"w": "jo",
+"at": 13.52,
+"end": 13.6,
+"key": false
+},
+{
+"w": "future",
+"at": 13.76,
+"end": 14.08,
+"key": true
+},
+{
+"w": "se",
+"at": 14.16,
+"end": 14.2,
+"key": false
+}
+],
+"at": 13.52,
+"until": 14.32
+},
+{
+"words": [
+{
+"w": "aaye.",
+"at": 14.32,
+"end": 14.48,
+"key": false
+}
+],
+"at": 14.32,
+"until": 14.73
+},
+{
+"words": [
+{
+"w": "Koi",
+"at": 15.28,
+"end": 15.44,
+"key": true
+},
+{
+"w": "nahi",
+"at": 15.52,
+"end": 15.6,
+"key": true
+},
+{
+"w": "aaya.",
+"at": 15.76,
+"end": 15.92,
+"key": true
+}
+],
+"at": 15.28,
+"until": 16.17
+},
+{
+"words": [
+{
+"w": "Hawking",
+"at": 16.6,
+"end": 16.88,
+"key": true
+},
+{
+"w": "ne",
+"at": 16.92,
+"end": 16.96,
+"key": false
+},
+{
+"w": "kaha:",
+"at": 17.04,
+"end": 17.28,
+"key": false
+}
+],
+"at": 16.6,
+"until": 17.53
+},
+{
+"words": [
+{
+"w": "yeh",
+"at": 17.84,
+"end": 17.92,
+"key": false
+},
+{
+"w": "time",
+"at": 18.12,
+"end": 18.32,
+"key": true
+},
+{
+"w": "travel",
+"at": 18.4,
+"end": 18.68,
+"key": false
+}
+],
+"at": 17.84,
+"until": 18.72
+},
+{
+"words": [
+{
+"w": "ke",
+"at": 18.72,
+"end": 18.8,
+"key": false
+},
+{
+"w": "khilaaf",
+"at": 18.9,
+"end": 19.28,
+"key": false
+},
+{
+"w": "experimental",
+"at": 19.4,
+"end": 20.16,
+"key": true
+}
+],
+"at": 18.72,
+"until": 20.2
+},
+{
+"words": [
+{
+"w": "saboot",
+"at": 20.2,
+"end": 20.48,
+"key": false
+},
+{
+"w": "hai.",
+"at": 20.56,
+"end": 20.587,
+"key": false
+}
+],
+"at": 20.2,
+"until": 20.837
+},
+{
+"words": [
+{
+"w": "Par",
+"at": 21.187,
+"end": 21.36,
+"key": false
+},
+{
+"w": "ek",
+"at": 21.44,
+"end": 21.6,
+"key": true
+},
+{
+"w": "tarah",
+"at": 21.68,
+"end": 21.84,
+"key": false
+}
+],
+"at": 21.187,
+"until": 21.88
+},
+{
+"words": [
+{
+"w": "ka",
+"at": 21.88,
+"end": 21.92,
+"key": false
+},
+{
+"w": "time",
+"at": 22.04,
+"end": 22.24,
+"key": true
+},
+{
+"w": "travel",
+"at": 22.32,
+"end": 22.64,
+"key": false
+}
+],
+"at": 21.88,
+"until": 22.68
+},
+{
+"words": [
+{
+"w": "roz",
+"at": 22.68,
+"end": 22.88,
+"key": true
+},
+{
+"w": "hota",
+"at": 22.96,
+"end": 23.2,
+"key": false
+},
+{
+"w": "hai,",
+"at": 23.253,
+"end": 23.28,
+"key": false
+}
+],
+"at": 22.68,
+"until": 23.53
+},
+{
+"words": [
+{
+"w": "aur",
+"at": 23.68,
+"end": 23.8,
+"key": false
+},
+{
+"w": "naapa",
+"at": 23.84,
+"end": 24.08,
+"key": false
+},
+{
+"w": "ja",
+"at": 24.2,
+"end": 24.24,
+"key": false
+}
+],
+"at": 23.68,
+"until": 24.32
+},
+{
+"words": [
+{
+"w": "chuka",
+"at": 24.32,
+"end": 24.52,
+"key": false
+},
+{
+"w": "hai:",
+"at": 24.6,
+"end": 24.64,
+"key": false
+}
+],
+"at": 24.32,
+"until": 24.89
+},
+{
+"words": [
+{
+"w": "hawai",
+"at": 25.2,
+"end": 25.44,
+"key": true
+},
+{
+"w": "jahaz",
+"at": 25.52,
+"end": 25.84,
+"key": true
+},
+{
+"w": "mein,",
+"at": 25.92,
+"end": 26.0,
+"key": false
+}
+],
+"at": 25.2,
+"until": 26.25
+},
+{
+"words": [
+{
+"w": "labs",
+"at": 26.48,
+"end": 26.8,
+"key": true
+},
+{
+"w": "mein,",
+"at": 26.88,
+"end": 26.92,
+"key": false
+}
+],
+"at": 26.48,
+"until": 27.17
+},
+{
+"words": [
+{
+"w": "aur",
+"at": 27.28,
+"end": 27.4,
+"key": false
+},
+{
+"w": "tumhare",
+"at": 27.44,
+"end": 27.68,
+"key": false
+},
+{
+"w": "phone",
+"at": 27.92,
+"end": 28.16,
+"key": true
+}
+],
+"at": 27.28,
+"until": 28.2
+},
+{
+"words": [
+{
+"w": "mein.",
+"at": 28.2,
+"end": 28.24,
+"key": false
+}
+],
+"at": 28.2,
+"until": 28.49
+},
+{
+"words": [
+{
+"w": "Agle",
+"at": 29.0,
+"end": 29.2,
+"key": false
+},
+{
+"w": "7",
+"at": 29.36,
+"end": 29.52,
+"key": true
+},
+{
+"w": "din,",
+"at": 29.6,
+"end": 29.84,
+"key": false
+}
+],
+"at": 29.0,
+"until": 30.09
+},
+{
+"words": [
+{
+"w": "7",
+"at": 30.24,
+"end": 30.4,
+"key": true
+},
+{
+"w": "sawaal.",
+"at": 30.48,
+"end": 30.88,
+"key": true
+}
+],
+"at": 30.24,
+"until": 31.13
+},
+{
+"words": [
+{
+"w": "Pehla:",
+"at": 31.44,
+"end": 31.68,
+"key": false
+}
+],
+"at": 31.44,
+"until": 31.93
+},
+{
+"words": [
+{
+"w": "time",
+"at": 32.28,
+"end": 32.56,
+"key": true
+},
+{
+"w": "hai",
+"at": 32.72,
+"end": 32.773,
+"key": false
+},
+{
+"w": "kya?",
+"at": 32.96,
+"end": 33.12,
+"key": false
+}
+],
+"at": 32.28,
+"until": 33.37
+},
+{
+"words": [
+{
+"w": "Newton",
+"at": 33.8,
+"end": 34.12,
+"key": true
+},
+{
+"w": "ke",
+"at": 34.16,
+"end": 34.2,
+"key": false
+},
+{
+"w": "liye",
+"at": 34.32,
+"end": 34.56,
+"key": false
+}
+],
+"at": 33.8,
+"until": 34.64
+},
+{
+"words": [
+{
+"w": "time",
+"at": 34.64,
+"end": 34.96,
+"key": true
+},
+{
+"w": "poore",
+"at": 35.04,
+"end": 35.24,
+"key": false
+},
+{
+"w": "universe",
+"at": 35.36,
+"end": 35.84,
+"key": false
+}
+],
+"at": 34.64,
+"until": 35.88
+},
+{
+"words": [
+{
+"w": "mein",
+"at": 35.88,
+"end": 35.92,
+"key": false
+},
+{
+"w": "ek",
+"at": 36.2,
+"end": 36.32,
+"key": true
+},
+{
+"w": "jaisa",
+"at": 36.4,
+"end": 36.56,
+"key": false
+}
+],
+"at": 35.88,
+"until": 36.68
+},
+{
+"words": [
+{
+"w": "chalta",
+"at": 36.68,
+"end": 36.88,
+"key": false
+},
+{
+"w": "tha,",
+"at": 37.04,
+"end": 37.12,
+"key": false
+}
+],
+"at": 36.68,
+"until": 37.37
+},
+{
+"words": [
+{
+"w": "kisi",
+"at": 37.56,
+"end": 37.72,
+"key": false
+},
+{
+"w": "cheez",
+"at": 37.92,
+"end": 38.08,
+"key": false
+},
+{
+"w": "ki",
+"at": 38.16,
+"end": 38.24,
+"key": false
+}
+],
+"at": 37.56,
+"until": 38.36
+},
+{
+"words": [
+{
+"w": "parwaah",
+"at": 38.36,
+"end": 38.72,
+"key": false
+},
+{
+"w": "kiye",
+"at": 38.76,
+"end": 38.96,
+"key": false
+},
+{
+"w": "bina.",
+"at": 39.0,
+"end": 39.12,
+"key": false
+}
+],
+"at": 38.36,
+"until": 39.37
+},
+{
+"words": [
+{
+"w": "Ek",
+"at": 39.76,
+"end": 39.92,
+"key": true
+},
+{
+"w": "hi",
+"at": 39.96,
+"end": 40.0,
+"key": false
+},
+{
+"w": "ghadi,",
+"at": 40.12,
+"end": 40.24,
+"key": true
+}
+],
+"at": 39.76,
+"until": 40.49
+},
+{
+"words": [
+{
+"w": "sabke",
+"at": 40.72,
+"end": 40.96,
+"key": false
+},
+{
+"w": "liye.",
+"at": 41.04,
+"end": 41.28,
+"key": false
+}
+],
+"at": 40.72,
+"until": 41.53
+},
+{
+"words": [
+{
+"w": "1905",
+"at": 41.8,
+"end": 42.48,
+"key": true
+},
+{
+"w": "mein",
+"at": 42.56,
+"end": 42.64,
+"key": false
+},
+{
+"w": "Einstein",
+"at": 42.88,
+"end": 43.36,
+"key": true
+}
+],
+"at": 41.8,
+"until": 43.44
+},
+{
+"words": [
+{
+"w": "ne",
+"at": 43.44,
+"end": 43.48,
+"key": false
+},
+{
+"w": "ise",
+"at": 43.56,
+"end": 43.68,
+"key": false
+},
+{
+"w": "tod",
+"at": 43.88,
+"end": 44.02,
+"key": false
+}
+],
+"at": 43.44,
+"until": 44.08
+},
+{
+"words": [
+{
+"w": "diya,",
+"at": 44.08,
+"end": 44.32,
+"key": false
+}
+],
+"at": 44.08,
+"until": 44.57
+},
+{
+"words": [
+{
+"w": "ek",
+"at": 44.72,
+"end": 44.88,
+"key": true
+},
+{
+"w": "niyam",
+"at": 44.96,
+"end": 45.12,
+"key": true
+},
+{
+"w": "se:",
+"at": 45.2,
+"end": 45.28,
+"key": false
+}
+],
+"at": 44.72,
+"until": 45.53
+},
+{
+"words": [
+{
+"w": "light",
+"at": 46.0,
+"end": 46.24,
+"key": true
+},
+{
+"w": "ki",
+"at": 46.32,
+"end": 46.36,
+"key": false
+},
+{
+"w": "speed,",
+"at": 46.48,
+"end": 46.8,
+"key": true
+}
+],
+"at": 46.0,
+"until": 47.05
+},
+{
+"words": [
+{
+"w": "har",
+"at": 47.2,
+"end": 47.36,
+"key": false
+},
+{
+"w": "dekhne",
+"at": 47.44,
+"end": 47.68,
+"key": false
+},
+{
+"w": "waale",
+"at": 47.8,
+"end": 48.0,
+"key": false
+}
+],
+"at": 47.2,
+"until": 48.08
+},
+{
+"words": [
+{
+"w": "ke",
+"at": 48.08,
+"end": 48.12,
+"key": false
+},
+{
+"w": "liye",
+"at": 48.2,
+"end": 48.32,
+"key": false
+},
+{
+"w": "same",
+"at": 48.48,
+"end": 48.72,
+"key": true
+}
+],
+"at": 48.08,
+"until": 48.8
+},
+{
+"words": [
+{
+"w": "hai.",
+"at": 48.8,
+"end": 48.853,
+"key": false
+}
+],
+"at": 48.8,
+"until": 49.103
+},
+{
+"words": [
+{
+"w": "Tum",
+"at": 49.467,
+"end": 49.68,
+"key": false
+},
+{
+"w": "khade",
+"at": 49.72,
+"end": 49.84,
+"key": false
+},
+{
+"w": "ho,",
+"at": 50.0,
+"end": 50.08,
+"key": false
+}
+],
+"at": 49.467,
+"until": 50.33
+},
+{
+"words": [
+{
+"w": "ya",
+"at": 50.48,
+"end": 50.52,
+"key": false
+},
+{
+"w": "light",
+"at": 50.64,
+"end": 50.88,
+"key": true
+},
+{
+"w": "ki",
+"at": 50.96,
+"end": 51.0,
+"key": false
+}
+],
+"at": 50.48,
+"until": 51.12
+},
+{
+"words": [
+{
+"w": "taraf",
+"at": 51.12,
+"end": 51.36,
+"key": false
+},
+{
+"w": "rocket",
+"at": 51.44,
+"end": 51.76,
+"key": true
+},
+{
+"w": "mein",
+"at": 51.84,
+"end": 51.867,
+"key": false
+}
+],
+"at": 51.12,
+"until": 51.96
+},
+{
+"words": [
+{
+"w": "bhaag",
+"at": 51.96,
+"end": 52.16,
+"key": false
+},
+{
+"w": "rahe",
+"at": 52.2,
+"end": 52.32,
+"key": false
+},
+{
+"w": "ho,",
+"at": 52.4,
+"end": 52.48,
+"key": false
+}
+],
+"at": 51.96,
+"until": 52.73
+},
+{
+"words": [
+{
+"w": "naapoge",
+"at": 52.96,
+"end": 53.36,
+"key": false
+},
+{
+"w": "wahi:",
+"at": 53.48,
+"end": 53.68,
+"key": false
+}
+],
+"at": 52.96,
+"until": 53.93
+},
+{
+"words": [
+{
+"w": "lagbhag",
+"at": 54.24,
+"end": 54.72,
+"key": false
+},
+{
+"w": "3",
+"at": 54.76,
+"end": 54.96,
+"key": true
+},
+{
+"w": "lakh",
+"at": 55.12,
+"end": 55.36,
+"key": true
+}
+],
+"at": 54.24,
+"until": 55.44
+},
+{
+"words": [
+{
+"w": "km",
+"at": 55.44,
+"end": 55.92,
+"key": true
+},
+{
+"w": "har",
+"at": 56.08,
+"end": 56.24,
+"key": false
+},
+{
+"w": "second.",
+"at": 56.32,
+"end": 56.64,
+"key": false
+}
+],
+"at": 55.44,
+"until": 56.89
+},
+{
+"words": [
+{
+"w": "Itni",
+"at": 57.16,
+"end": 57.36,
+"key": false
+},
+{
+"w": "tez,",
+"at": 57.52,
+"end": 57.84,
+"key": false
+}
+],
+"at": 57.16,
+"until": 58.08
+},
+{
+"words": [
+{
+"w": "ki",
+"at": 58.08,
+"end": 58.16,
+"key": false
+},
+{
+"w": "ek",
+"at": 58.4,
+"end": 58.56,
+"key": true
+},
+{
+"w": "second",
+"at": 58.64,
+"end": 58.92,
+"key": false
+}
+],
+"at": 58.08,
+"until": 58.96
+},
+{
+"words": [
+{
+"w": "mein",
+"at": 58.96,
+"end": 59.04,
+"key": false
+},
+{
+"w": "dharti",
+"at": 59.2,
+"end": 59.48,
+"key": false
+},
+{
+"w": "ke",
+"at": 59.6,
+"end": 59.68,
+"key": false
+}
+],
+"at": 58.96,
+"until": 59.76
+},
+{
+"words": [
+{
+"w": "lagbhag",
+"at": 59.76,
+"end": 60.16,
+"key": false
+},
+{
+"w": "7.5",
+"at": 60.24,
+"end": 60.88,
+"key": true
+},
+{
+"w": "chakkar.",
+"at": 60.96,
+"end": 61.28,
+"key": true
+}
+],
+"at": 59.76,
+"until": 61.53
+},
+{
+"words": [
+{
+"w": "Ab",
+"at": 61.88,
+"end": 62.16,
+"key": false
+},
+{
+"w": "gadbad",
+"at": 62.2,
+"end": 62.48,
+"key": true
+},
+{
+"w": "dekho:",
+"at": 62.56,
+"end": 62.8,
+"key": false
+}
+],
+"at": 61.88,
+"until": 63.05
+},
+{
+"words": [
+{
+"w": "train",
+"at": 63.32,
+"end": 63.6,
+"key": false
+},
+{
+"w": "mein",
+"at": 63.64,
+"end": 63.68,
+"key": false
+},
+{
+"w": "gend",
+"at": 63.84,
+"end": 64.08,
+"key": true
+}
+],
+"at": 63.32,
+"until": 64.12
+},
+{
+"words": [
+{
+"w": "phenko,",
+"at": 64.12,
+"end": 64.4,
+"key": false
+}
+],
+"at": 64.12,
+"until": 64.65
+},
+{
+"words": [
+{
+"w": "toh",
+"at": 64.68,
+"end": 64.72,
+"key": false
+},
+{
+"w": "train",
+"at": 64.88,
+"end": 65.12,
+"key": false
+},
+{
+"w": "ki",
+"at": 65.2,
+"end": 65.24,
+"key": false
+}
+],
+"at": 64.68,
+"until": 65.32
+},
+{
+"words": [
+{
+"w": "speed",
+"at": 65.32,
+"end": 65.68,
+"key": true
+},
+{
+"w": "jud",
+"at": 65.72,
+"end": 65.84,
+"key": false
+},
+{
+"w": "jaati",
+"at": 65.92,
+"end": 66.08,
+"key": false
+}
+],
+"at": 65.32,
+"until": 66.24
+},
+{
+"words": [
+{
+"w": "hai.",
+"at": 66.24,
+"end": 66.32,
+"key": false
+}
+],
+"at": 66.24,
+"until": 66.57
+},
+{
+"words": [
+{
+"w": "Light",
+"at": 66.88,
+"end": 67.12,
+"key": true
+},
+{
+"w": "ki",
+"at": 67.16,
+"end": 67.2,
+"key": false
+},
+{
+"w": "speed",
+"at": 67.32,
+"end": 67.6,
+"key": true
+}
+],
+"at": 66.88,
+"until": 67.64
+},
+{
+"words": [
+{
+"w": "nahi",
+"at": 67.64,
+"end": 67.72,
+"key": true
+},
+{
+"w": "judti.",
+"at": 67.84,
+"end": 68.08,
+"key": true
+}
+],
+"at": 67.64,
+"until": 68.33
+},
+{
+"words": [
+{
+"w": "Speed",
+"at": 68.72,
+"end": 69.12,
+"key": true
+},
+{
+"w": "nahi",
+"at": 69.16,
+"end": 69.24,
+"key": true
+},
+{
+"w": "badal",
+"at": 69.36,
+"end": 69.56,
+"key": false
+}
+],
+"at": 68.72,
+"until": 69.6
+},
+{
+"words": [
+{
+"w": "sakti,",
+"at": 69.6,
+"end": 69.92,
+"key": false
+}
+],
+"at": 69.6,
+"until": 70.17
+},
+{
+"words": [
+{
+"w": "toh",
+"at": 70.28,
+"end": 70.32,
+"key": false
+},
+{
+"w": "badalta",
+"at": 70.44,
+"end": 70.8,
+"key": true
+},
+{
+"w": "hai",
+"at": 70.88,
+"end": 70.96,
+"key": false
+}
+],
+"at": 70.28,
+"until": 71.2
+},
+{
+"words": [
+{
+"w": "time.",
+"at": 71.2,
+"end": 71.6,
+"key": true
+}
+],
+"at": 71.2,
+"until": 71.85
+},
+{
+"words": [
+{
+"w": "Kal:",
+"at": 72.24,
+"end": 72.56,
+"key": true
+}
+],
+"at": 72.24,
+"until": 72.81
+},
+{
+"words": [
+{
+"w": "woh",
+"at": 73.12,
+"end": 73.2,
+"key": false
+},
+{
+"w": "ghadi,",
+"at": 73.36,
+"end": 73.52,
+"key": true
+}
+],
+"at": 73.12,
+"until": 73.77
+},
+{
+"words": [
+{
+"w": "jo",
+"at": 73.96,
+"end": 74.0,
+"key": false
+},
+{
+"w": "chalte-chalte",
+"at": 74.24,
+"end": 74.88,
+"key": false
+},
+{
+"w": "dheemi",
+"at": 75.04,
+"end": 75.36,
+"key": true
+}
+],
+"at": 73.96,
+"until": 75.467
+},
+{
+"words": [
+{
+"w": "ho",
+"at": 75.467,
+"end": 75.493,
+"key": false
+},
+{
+"w": "jaati",
+"at": 75.6,
+"end": 75.8,
+"key": false
+},
+{
+"w": "hai.",
+"at": 75.92,
+"end": 75.947,
+"key": false
+}
+],
+"at": 75.467,
+"until": 76.197
+}
+]
+}
