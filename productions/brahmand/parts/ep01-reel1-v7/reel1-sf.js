@@ -33,8 +33,31 @@ export async function setup(kit, { voices, mouth }) {
     [A("Agle") - 0.15, "tilt"], [A("Newton") - 0.2, "clocks"], [A("1905") - 0.12, "einstein"], [A("light") - 0.15, "roofRule"], [A("lagbhag") - 0.12, "earth"],
     [A("Ab") - 0.12, "roofTrain"], [A("Speed", 3) - 0.12, "roofIdea"], [A("Kal") - 0.12, "tease"]];
   S.secs = SEC.map(([t0, name], i) => ({ t0, name, t1: i + 1 < SEC.length ? SEC[i + 1][0] : voices.total }));
-  S.end = 76.35;
+  S.end = 76.35; S.cache = new Map();
   return S;
+}
+
+// ---------- animated painted shots (HeyGen image-to-video of our painted frames, 7 Nov) ----------
+const CLIPDIR = new URL("./work/clips/", import.meta.url).pathname;
+const CLIP = { roofOpen: ["a1-lookup", 1], roofProof: ["a3-phone", 0.6], roofRule: ["a2-point", 1], roofTrain: ["a5-think", 1], roofIdea: ["a4-surprised", 1] }; // [clip, how much of it to use]
+const NF = { "a1-lookup": 160, "a2-point": 160, "a3-phone": 160, "a4-surprised": 160, "a5-think": 194 };
+function clipSrc(S, t) {
+  const s = sec(S, t); let name = s.name, t0 = s.t0, len = s.t1 - s.t0;
+  if (name === "tilt" && t - s.t0 < 1.3) { const pv = S.secs[S.secs.indexOf(s) - 1]; name = pv.name; t0 = pv.t0; len = pv.t1 - pv.t0; } // the previous roof clip keeps running into the tilt
+  const c = CLIP[name]; if (!c) return null;
+  const n = NF[c[0]], dur = (n / 24) * c[1], rate = Math.min(1, dur / Math.max(0.01, len));
+  const fr = Math.min(n, Math.max(1, Math.floor((t - t0) * rate * 24) + 1));
+  return `${CLIPDIR}${c[0]}/f${String(fr).padStart(5, "0")}.jpg`;
+}
+export async function prepare(kit, S, t) {
+  const src = clipSrc(S, t); if (!src || S.cache.has(src)) return;
+  if (S.cache.size > 6) S.cache.delete(S.cache.keys().next().value);
+  S.cache.set(src, await loadImg(src));
+}
+function clipShot(kit, S, t, zoom = 1) { // draw the animated shot to cover the 9:16 frame (a slow extra push)
+  const img = S.cache.get(clipSrc(S, t)); if (!img) return false;
+  const g = kit.g, W = kit.w, H = kit.h; const s = Math.max(W / img.width, H / img.height) * zoom;
+  g.drawImage(img, (W - img.width * s) / 2, (H - img.height * s) / 2, img.width * s, img.height * s); return true;
 }
 
 // ---------- shared pieces ----------
@@ -144,10 +167,12 @@ export function frame(kit, S, t) {
   switch (s.name) {
     case "roofOpen": { // the style frame's opening: the rooftop at night, then IV-AI glides in and turns to camera
       kit.begin(FLAT);
+      if (!clipShot(kit, S, t)) {
       const m = roofCam(kit, S, 1300 - 40 * ease(st), 1296, 1.26 + 0.06 * ease(st));
       ishu(kit, S, t, m, "lookup");
       const k = ease(clamp01((t - 0.2) / 1.4)); const [ix, iy] = m(1000, 1300);
       drawIvai(kit, S, t, ix - (1 - k) * 360 * U, iy - (1 - k) * 60 * U, 190 * U, { rot: -0.15 * (1 - k) });
+      }
       grainVignette(kit, t, 0.6);
       richText(g, "Nobody came to *this party*", W / 2, 150 * U, { size: 40 * U, font: "Anek" });
       pill(g, "PART 1 / 7 · TIME TRAVEL", W / 2, 198 * U, { size: 14 * U });
@@ -180,9 +205,11 @@ export function frame(kit, S, t) {
     }
     case "roofProof": { // back on the roof: one kind of time travel is real, and measured
       kit.begin(FLAT);
+      if (!clipShot(kit, S, t)) {
       const m = roofCam(kit, S, 1290, 1296, 1.3 + 0.05 * ease(st));
       const tp = A("phone") - 0.35; ishu(kit, S, t, m, t < tp ? "lookup" : "phone", t < tp ? null : "lookup", tp);
       const [ix, iy] = m(1000, 1330); drawIvai(kit, S, t, ix, iy, 190 * U, { eyes: t > A("roz") && t < A("roz") + 1.2 ? "happy" : undefined });
+      }
       grainVignette(kit, t, 0.6);
       slam(kit, "TIME TRAVEL", W / 2, 140 * U, t, A("time", 2), { size: 50, color: C.marigold });
       slam(kit, "IS REAL", W / 2, 192 * U, t, A("roz"), { size: 36 });
@@ -193,8 +220,10 @@ export function frame(kit, S, t) {
     case "tilt": case "tease": { // the style frame's tilt: from the roof up into the stars, Saturn drifts in
       const tilt = 1.3, tk = (t - s.t0) / tilt;
       if (tk < 1) {
-        kit.begin(FLAT); const e = ease(tk); const m = roofCam(kit, S, 1290, 1296 - 760 * e, 1.3 - 0.1 * e);
-        ishu(kit, S, t, m, "lookup"); const [ix, iy] = m(1000, 1300); drawIvai(kit, S, t, ix, iy, 190 * U); grainVignette(kit, t, 0.6);
+        kit.begin(FLAT); const e = ease(tk);
+        if (s.name === "tilt" && clipShot(kit, S, t, 1 + 0.25 * e)) { g.fillStyle = `rgba(4,6,16,${0.8 * e})`; g.fillRect(0, 0, W, kit.h); }
+        else { const m = roofCam(kit, S, 1290, 1296 - 760 * e, 1.3 - 0.1 * e); ishu(kit, S, t, m, "lookup"); const [ix, iy] = m(1000, 1300); drawIvai(kit, S, t, ix, iy, 190 * U); }
+        grainVignette(kit, t, 0.6);
       } else {
         const k = ease(clamp01((t - s.t0 - tilt) / 3.5));
         kit.begin({ mode: "space", cam: { pos: [0, 0.2, 9], target: [0, 0.4 - 0.4 * k, 0], fov: 36 }, starGain: 1.1 });
@@ -234,9 +263,11 @@ export function frame(kit, S, t) {
     }
     case "roofRule": { // Ishu points at the sky as the light rule crosses it
       kit.begin(FLAT);
+      if (!clipShot(kit, S, t)) {
       const m = roofCam(kit, S, 1290, 1296, 1.28 + 0.04 * ease(st));
       ishu(kit, S, t, m, "point");
       const [ix, iy] = m(980, 1330); drawIvai(kit, S, t, ix, iy, 180 * U);
+      }
       grainVignette(kit, t, 0.6);
       lightRay(kit, t, A("light"), 236 * U, 300 * U);
       slam(kit, "LIGHT'S SPEED = SAME FOR EVERYONE", W / 2, 106 * U, t, A("same"), { size: 22, color: C.marigold });
@@ -255,9 +286,11 @@ export function frame(kit, S, t) {
     }
     case "roofTrain": { // the puzzle: a ball's speed adds on a train, light's doesn't
       kit.begin(FLAT);
+      if (!clipShot(kit, S, t)) {
       const m = roofCam(kit, S, 1290, 1296, 1.3);
       ishu(kit, S, t, m, "think");
       const [ix, iy] = m(980, 1330); drawIvai(kit, S, t, ix, iy, 180 * U, { brows: "up" });
+      }
       grainVignette(kit, t, 0.6);
       ghostTrain(kit, t, A("gadbad") - 0.2, 5.5, 300 * U);
       card(kit, W * 0.5, 120 * U, 380 * U, [{ text: "BALL ON A TRAIN", size: 16, color: "#8a5a2a" }, { text: "train speed + throw", size: 24 }], t, A("gend"));
@@ -266,9 +299,11 @@ export function frame(kit, S, t) {
     }
     case "roofIdea": { // the big idea: speed can't change, so time does
       kit.begin(FLAT);
+      if (!clipShot(kit, S, t)) {
       const m = roofCam(kit, S, 1290, 1296, 1.3 + 0.06 * ease(st));
       ishu(kit, S, t, m, "surprised");
       const [ix, iy] = m(980, 1330); drawIvai(kit, S, t, ix, iy, 180 * U, { eyes: t > A("time", 5) ? "round" : undefined });
+      }
       grainVignette(kit, t, 0.6);
       const k = ease(clamp01((t - s.t0) / 0.3)); g.save(); g.globalAlpha = k;
       g.fillStyle = "#F5EFE6"; g.shadowColor = "rgba(0,0,0,0.5)"; g.shadowBlur = 20 * U; g.beginPath(); g.roundRect(W / 2 - 200 * U, 90 * U, 400 * U, 250 * U, 18 * U); g.fill(); g.shadowBlur = 0;
