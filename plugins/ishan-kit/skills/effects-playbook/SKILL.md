@@ -21,6 +21,7 @@ New techniques arrive through `link-learn` and `creator-study`. Add them in the 
    | Talking head or founder | Text behind the subject, Split talking head | |
    | Voiceover over stills or archive | Motion inside a held shot, One huge keyword, Ken Burns on still plates | |
    | Story with a payoff | Cold open on the climax, then loop; Word-by-word captions on coloured tabs | |
+   | Festive or occasion greeting for a brand (Diwali, Eid, New Year) | Tagline told as a match-cut chain, Real-pixel product over an AI plate, Ken Burns on still plates | A single animated still card (v1 of EcoScrap: "very average") |
 
 2. **Name the entry you used** for each shot or beat, so the plan can be checked against its source. Prefer a few techniques done cleanly over every entry at once: each extra effect competes for the same 1 to 2 seconds of attention.
 3. **Mark anything not in this playbook** as your own suggestion with no reference behind it, and list it under "gaps to file" so `creator-study` or `link-learn` can confirm it later. This keeps the playbook a record of things actually seen working.
@@ -135,6 +136,12 @@ New techniques arrive through `link-learn` and `creator-study`. Add them in the 
 - **Seen in:** Unravel rough cut (burst 1.6 to 3.6 s, built by `tools/jar_seq.py` in the Unravel repo).
 - **Rebuild:** render the product PNG as an RGBA sequence with its own push-in, overlay it on the plate, and grade both together.
 - **Use when:** any brand reel with a readable label (house rule).
+
+### Tagline told as a match-cut chain
+- **Looks like:** three or four short AI shots linked by one moving element (a spark, a light), each cut hidden by a gold flash, the brand's tagline split across the shots in two-word lines, then the element blooms into a logo end card built from real pixels.
+- **Seen in:** our own EcoScrap Diwali v2 (`productions/ecoscrap-diwali/v2/`, 8 Nov 2026): scrap sparks → firework → diya flame → logo, "From Scrap to Spark". Ishan rejected v1, a single animated greeting card, as "very average".
+- **Rebuild:** HeyGen text-to-video shots of 5 s at 1080p (about 4 to 5 credits each), each prompted to start where the last ends (the spark enters the frame); HyperFrames cuts with 0.2 s overlaps, a screen-blend flash on each cut, a push-in into the final element, then a bloom flash into the end card on its own plate. The logo layers are cut from the brand file with a luminance key.
+- **Use when:** any brand greeting for an occasion, under 20 s. This one is our own suggestion: no outside reference creator yet (a gap to file).
 
 ## Learning queue
 Creators to study next with `creator-study` (on Ishan's computer):

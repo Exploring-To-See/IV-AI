@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>EcoScrap Happy Diwali</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Cinzel"; src: url("assets/cinzel-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Great Vibes"; src: url("assets/great-vibes-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; src: url("assets/poppins-latin-500-normal.woff2") format("woff2"); }
+body { margin: 0; background: #000; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: "Cinzel", serif; }
+.layer { position: absolute; inset: 0; }
+.shot { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+.kb { position: absolute; inset: 0; }
+.shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shade { position: absolute; inset: 0; pointer-events: none; }
+.shade.low { background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 78%, rgba(0,0,0,.7) 100%); }
+.shade.top { background: linear-gradient(180deg, rgba(0,0,0,.65) 0%, rgba(0,0,0,0) 38%); }
+.shade.card { background: radial-gradient(ellipse 75% 55% at 50% 42%, rgba(0,0,0,.72) 0%, rgba(0,0,0,.45) 60%, rgba(0,0,0,.15) 100%), linear-gradient(180deg, rgba(0,0,0,0) 62%, rgba(0,0,0,.6) 72%, rgba(0,0,0,.35) 82%, rgba(0,0,0,0) 92%); }
+.flash { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; pointer-events: none; }
+.flash.gold { background: radial-gradient(circle at 50% 50%, rgba(255,236,190,1) 0%, rgba(255,186,80,.85) 35%, rgba(180,100,20,0) 75%); }
+.flash.bloom { background: radial-gradient(circle at 54% 58%, #fff 0%, #ffe7b0 30%, #f0a840 60%, rgba(120,60,10,0) 100%); }
+.line { position: absolute; left: 60px; right: 60px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; text-align: center; }
+.w { display: block; opacity: 0; color: #f6deA0; font-size: 84px; letter-spacing: .14em; line-height: 1.1; text-shadow: 0 0 28px rgba(255,170,60,.55), 0 4px 18px rgba(0,0,0,.8); }
+.w.small { font-size: 54px; letter-spacing: .2em; }
+.w.gr { color: #a6d65a; text-shadow: 0 0 26px rgba(140,200,70,.5), 0 4px 18px rgba(0,0,0,.8); }
+#l1 { top: 1270px; }
+#l2 { top: 1270px; }
+#l3 { top: 1240px; }
+#l3b { top: 1340px; }
+#particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#card { position: absolute; inset: 0; }
+.halo { position: absolute; left: 140px; top: 470px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(255,196,90,.38) 0%, rgba(255,160,50,.12) 40%, rgba(0,0,0,0) 70%); opacity: 0; }
+#happy { position: absolute; top: 215px; left: 0; right: 0; display: flex; justify-content: center; }
+#happy-txt { display: block; font-family: "Great Vibes", cursive; font-size: 158px; line-height: 1.3; padding: 0 30px; white-space: nowrap; background: linear-gradient(180deg, #fff4cf 0%, #f2c86a 45%, #b9842c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 24px rgba(255,180,70,.45)) drop-shadow(0 6px 10px rgba(0,0,0,.7)); }
+#emblem-wrap { position: absolute; left: 270px; top: 520px; width: 540px; height: 510px; }
+#emblem { position: absolute; inset: 0; background: url("assets/emblem.png") center / contain no-repeat; opacity: 0; }
+#sweep { position: absolute; inset: 0; -webkit-mask: url("assets/emblem.png") center / contain no-repeat; mask: url("assets/emblem.png") center / contain no-repeat; overflow: hidden; }
+#sweep-band { position: absolute; top: -20%; left: 0; width: 34%; height: 140%; background: linear-gradient(90deg, rgba(255,246,220,0) 0%, rgba(255,246,220,0) 15%, rgba(255,246,220,.5) 50%, rgba(255,246,220,0) 85%, rgba(255,246,220,0) 100%); opacity: 0; }
+#wordmark { position: absolute; left: 150px; top: 1075px; width: 780px; height: 99px; background: url("assets/wordmark.png") center / contain no-repeat; opacity: 0; }
+#renew { position: absolute; left: 190px; top: 1190px; width: 700px; height: 44px; background: url("assets/renewables.png") center / contain no-repeat; opacity: 0; }
+#tag { position: absolute; left: 250px; top: 1252px; width: 580px; height: 39px; background: url("assets/tagline.png") center / contain no-repeat; opacity: 0; }
+#rule { position: absolute; left: 340px; top: 1355px; width: 400px; height: 2px; background: linear-gradient(90deg, rgba(214,168,82,0), #d6a852, rgba(214,168,82,0)); opacity: 0; }
+#wish { position: absolute; left: 80px; right: 80px; top: 1390px; display: flex; justify-content: center; }
+#wish-txt { display: block; font-family: "Cinzel", serif; color: #ead4a0; font-size: 36px; letter-spacing: .16em; line-height: 1.5; text-align: center; opacity: 0; text-shadow: 0 2px 12px rgba(0,0,0,.9); }
+#wish-txt b { color: #a6d65a; font-weight: 600; }
+.grain { position: absolute; inset: 0; opacity: .06; pointer-events: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
+.vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,.55) 100%); }
+#black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="15">
+
+  <div id="sh1" class="shot"><div id="kb1" class="kb">
+    <video id="v1" class="clip" src="assets/s1.mp4" muted playsinline data-start="0" data-duration="3.25" data-media-start="1.15" data-track-index="0"></video>
+  </div><div class="shade low"></div></div>
+
+  <div id="sh2" class="shot"><div id="kb2" class="kb">
+    <video id="v2" class="clip" src="assets/s2.mp4" muted playsinline data-start="3.0" data-duration="3.3" data-media-start="0.7" data-track-index="1"></video>
+  </div><div class="shade low"></div></div>
+
+  <div id="sh3" class="shot"><div id="kb3" class="kb">
+    <video id="v3" class="clip" src="assets/s3.mp4" muted playsinline data-start="6.05" data-duration="3.45" data-media-start="0.0" data-track-index="2"></video>
+  </div><div class="shade low"></div></div>
+
+  <div id="sh4" class="shot"><div id="kb4" class="kb">
+    <video id="v4" class="clip" src="assets/s4.mp4" muted playsinline data-start="9.1" data-duration="5.9" data-media-start="0.4" data-track-index="3"></video>
+  </div><div class="shade card"></div></div>
+
+  <canvas id="particles" width="1080" height="1920"></canvas>
+
+  <div id="l1" class="line"><span class="w">Every</span><span class="w">scrap</span></div>
+  <div id="l2" class="line"><span class="w">holds</span><span class="w">a</span><span class="w">spark</span></div>
+  <div id="l3" class="line"><span class="w small">Nothing</span><span class="w small">is</span><span class="w small">wasted.</span></div>
+  <div id="l3b" class="line"><span class="w small">Everything</span><span class="w small">can</span><span class="w small gr">shine.</span></div>
+
+  <div id="card">
+    <div class="halo" id="halo"></div>
+    <div id="happy"><span id="happy-txt">Happy Diwali</span></div>
+    <div id="emblem-wrap"><div id="emblem"></div><div id="sweep"><div id="sweep-band"></div></div></div>
+    <div id="wordmark"></div>
+    <div id="renew"></div>
+    <div id="tag"></div>
+    <div id="rule"></div>
+    <div id="wish"><span id="wish-txt">Wishing you light, prosperity and a <b>greener</b> tomorrow</span></div>
+  </div>
+
+  <div id="f1" class="flash gold"></div>
+  <div id="f2" class="flash gold"></div>
+  <div id="f3" class="flash bloom"></div>
+  <div class="vig"></div>
+  <div class="grain"></div>
+  <div id="black"></div>
+</div>
+<script>
+(function () {
+  // Deterministic gold dust: every particle's position is a pure function of time.
+  var cv = document.getElementById("particles"), cx = cv.getContext("2d");
+  function rnd(i, k) { var x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); }
+  var N = 140;
+  function draw(t) {
+    cx.clearRect(0, 0, 1080, 1920);
+    cx.globalCompositeOperation = "lighter";
+    for (var i = 0; i < N; i++) {
+      var speed = 40 + rnd(i, 1) * 110, life = 1920 + 200;
+      var y = 1980 - ((rnd(i, 2) * life + t * speed) % life);
+      var x = rnd(i, 3) * 1080 + Math.sin(t * (0.4 + rnd(i, 4)) + i) * (18 + rnd(i, 5) * 30);
+      var r = 1 + rnd(i, 6) * 3.2;
+      var tw = 0.45 + 0.55 * Math.abs(Math.sin(t * (1.5 + rnd(i, 7) * 3) + i * 1.7));
+      var a = tw * (0.35 + rnd(i, 8) * 0.55) * Math.min(1, (1980 - y) / 400);
+      var g = cx.createRadialGradient(x, y, 0, x, y, r * 4);
+      g.addColorStop(0, "rgba(255,236,180," + a + ")");
+      g.addColorStop(0.35, "rgba(255,190,90," + (a * 0.5) + ")");
+      g.addColorStop(1, "rgba(255,150,40,0)");
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r * 4, 0, 6.2832); cx.fill();
+    }
+  }
+  var proxy = { t: 0 };
+
+  function words(sel) { return gsap.utils.toArray(sel + " .w"); }
+
+  function build() {
+    var tl = gsap.timeline({ paused: true });
+    tl.to(proxy, { t: 15, duration: 15, ease: "none", onUpdate: function () { draw(proxy.t); } }, 0);
+    gsap.set("#particles", { opacity: 0.55 });
+    tl.to("#particles", { opacity: 0.9, duration: 1, ease: "sine.inOut" }, 9.3);
+
+    // Shots: fades and slow push-ins (Ken Burns, one direction per shot)
+    tl.fromTo("#sh1", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.out" }, 0);
+    tl.fromTo("#kb1", { scale: 1.0 }, { scale: 1.09, duration: 3.25, ease: "none" }, 0);
+    tl.fromTo("#sh2", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 3.0);
+    tl.fromTo("#kb2", { scale: 1.06, yPercent: 2 }, { scale: 1.0, yPercent: -1, duration: 3.3, ease: "none" }, 3.0);
+    tl.fromTo("#sh3", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 6.05);
+    tl.fromTo("#kb3", { scale: 1.0 }, { scale: 1.08, duration: 2.6, ease: "none" }, 6.05);
+    // push into the flame before the bloom
+    tl.to("#kb3", { scale: 1.65, xPercent: -4, yPercent: -6, duration: 0.85, ease: "power2.in" }, 8.65);
+    tl.fromTo("#sh4", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 9.15);
+    tl.fromTo("#kb4", { scale: 1.12 }, { scale: 1.0, duration: 5.9, ease: "power1.out" }, 9.1);
+
+    // Flashes on the cuts
+    tl.fromTo("#f1", { opacity: 0 }, { opacity: 0.85, duration: 0.12, ease: "power2.in" }, 2.95)
+      .to("#f1", { opacity: 0, duration: 0.45, ease: "power2.out" }, 3.07);
+    tl.fromTo("#f2", { opacity: 0 }, { opacity: 0.8, duration: 0.12, ease: "power2.in" }, 6.0)
+      .to("#f2", { opacity: 0, duration: 0.5, ease: "power2.out" }, 6.12);
+    tl.fromTo("#f3", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.in" }, 8.9)
+      .to("#f3", { opacity: 0, duration: 0.9, ease: "power2.out" }, 9.3);
+
+    // Line 1 "Every scrap"
+    tl.fromTo(words("#l1"), { opacity: 0, y: 40, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, stagger: 0.18, ease: "power3.out" }, 0.55);
+    tl.to(words("#l1"), { opacity: 0, y: -24, filter: "blur(8px)", duration: 0.4, stagger: 0.05, ease: "power2.in" }, 2.6);
+    // Line 2 "holds a spark" lands on the firework bloom
+    tl.fromTo(words("#l2"), { opacity: 0, y: 40, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, stagger: 0.16, ease: "power3.out" }, 3.75);
+    tl.fromTo(words("#l2")[2], { scale: 1 }, { scale: 1.08, duration: 1.4, ease: "sine.out" }, 4.4);
+    tl.to(words("#l2"), { opacity: 0, y: -24, filter: "blur(8px)", duration: 0.4, stagger: 0.05, ease: "power2.in" }, 5.7);
+    // Line 3
+    tl.fromTo(words("#l3"), { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, stagger: 0.12, ease: "power3.out" }, 6.5);
+    tl.fromTo(words("#l3b"), { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, stagger: 0.12, ease: "power3.out" }, 7.25);
+    tl.to(words("#l3").concat(words("#l3b")), { opacity: 0, filter: "blur(10px)", duration: 0.35, ease: "power2.in" }, 8.6);
+
+    // End card
+    tl.fromTo("#halo", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, 9.4);
+    tl.to("#halo", { scale: 1.06, opacity: 0.8, duration: 2.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 10.8);
+    tl.fromTo("#emblem", { opacity: 0, scale: 0.8, filter: "blur(16px) brightness(2)" }, { opacity: 1, scale: 1, filter: "blur(0px) brightness(1)", duration: 1.3, ease: "power3.out" }, 9.45);
+    tl.fromTo("#sweep-band", { xPercent: -120, opacity: 1 }, { xPercent: 330, opacity: 1, duration: 1.1, ease: "power2.inOut" }, 10.5);
+    tl.fromTo("#sweep-band", { xPercent: -120, opacity: 0.8 }, { xPercent: 330, opacity: 0.8, duration: 1.2, ease: "power2.inOut", immediateRender: false }, 13.2);
+    tl.fromTo("#happy-txt", { opacity: 0, clipPath: "inset(0% 100% 0% 0%)", y: 10 }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 1.3, ease: "power2.inOut" }, 10.0);
+    tl.fromTo("#wordmark", { opacity: 0, scaleX: 1.12, filter: "blur(10px)" }, { opacity: 1, scaleX: 1, filter: "blur(0px)", duration: 0.9, ease: "power3.out" }, 11.0);
+    tl.fromTo("#renew", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 11.45);
+    tl.fromTo("#tag", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 11.75);
+    tl.fromTo("#rule", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.8, ease: "power2.out" }, 12.1);
+    tl.fromTo("#wish-txt", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 12.35);
+    tl.fromTo("#black", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.in" }, 14.55);
+    // keep card hidden before its time
+    gsap.set("#card", { opacity: 1 });
+    window.__timelines["main"] = tl;
+    draw(0);
+  }
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(build); } else { build(); }
+})();
+</script>
+</body>
+</html>
