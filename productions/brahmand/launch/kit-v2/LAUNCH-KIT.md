@@ -244,3 +244,5 @@ Everything else is free:
 2. **Credits:** about 320 for Week 1 (recommended: yes, checked before and after each call).
 3. **Profile picture:** your IV-AI render in a Marigold ring (`out/profile-picture-800.png`, recommended; it matches the videos), or the earlier 3D badge from 27 Oct.
 4. **Scripts:** approve Reel 1 draft 3 and Reels 2 to 7, or mark the lines to change.
+
+**Answered 8 Nov (Ishan):** launch Sun 22 Nov; about 320 credits approved; profile picture = his IV-AI render; scripts approved with changes (changes to come).
