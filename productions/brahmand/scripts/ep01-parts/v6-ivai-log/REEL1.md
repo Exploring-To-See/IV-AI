@@ -5,7 +5,7 @@ Ishan, 8 Nov 2026: remove Ishu, IV-AI is the only hero; story narration and illu
 **The story in one line:** IV-AI's cousins, the GPS satellites, carry clocks that gain 38 microseconds a day on ours, so, compared with them, everyone on Earth is quietly travelling into the future, and your phone's map only works because engineers correct for it.
 
 **Hook text on screen (English):** You time travel every day
-**Length:** about 150 spoken words, about 60 to 65 s at Manav's measured pace (187 words took 76 s).
+**Length:** 184 spoken words, about 75 s at Manav's measured pace (187 words took 76 s).
 **Voice:** Manav (ElevenLabs eleven_v4 via HeyGen, 1.1×), as IV-AI, first person. Warm, a little cheeky, never a lecture.
 
 | # | IV-AI says (Hinglish; caption = same words) | What we see (IV-AI is in every shot) | Facts |
