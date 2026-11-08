@@ -36,3 +36,6 @@ The brand's own tagline is the story. Research on 2025 Diwali ads (Social Samosa
 
 ## Download page
 https://claude.ai/artifact/ETQQtRcDQ8hZ9VSWH55o6d (private): plays the v3 video, the SFX-only cut and the thumbnail, each with a Save button (6 Mbps copies, about 9.5 MB, made because the full-size files would not download in the app).
+
+## Delivered by email (8 Nov)
+Both 42 MB finals (with music, and SFX only, each with the end-card cover embedded) uploaded to Ishan's HeyGen asset storage and emailed to him. Assets `3451531f601443f8811707a9313a3d31` (with music) and `db8bbb31058f474ba196988b7d59df47` (no music); unlisted links that anyone holding them can open. Checksums of the downloads match the files in `out/`.
