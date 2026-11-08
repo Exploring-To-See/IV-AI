@@ -63,6 +63,9 @@ Status key (unchanged): **read** = we opened the page and it states the claim ·
 | F47 | Sunlight takes about 8.3 minutes to reach us | 8.1, 8.4 | 7.05 | https://spaceplace.nasa.gov/light-year/en/ | read | none |
 | F48 | Andromeda is about 2.5 million light-years away; we see it as it was 2.5 million years ago | 8.2 | 7.06 | https://spaceplace.nasa.gov/light-year/en/ | read | The spoken distance "25 lakh prakash-varsh door" is cut; the voice keeps "light left 25 lakh saal pehle". Same source. |
 | F49 | Andromeda can be seen as a fuzzy patch with unaided eyes from a dark site; its light left "when our earliest ancestors figured out stone tools" | 8.2 | 7.06 | https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/ | read | none |
+| F50 | At 99% of light speed a moving clock runs about 7 times slower (Lorentz factor 7.09) | — | IV-AI's log Reel 3 (line 10), long video ch. 4 | Lorentz factor; speeds above 0.99 c from F18 | our arithmetic: 1/√(1 − 0.99²) = 7.09 (added 8 Nov 2026) | new |
+| F51 | So a muon living 2.2 µs (its own time) covers about 4.7 km instead of 660 m | — | IV-AI's log Reel 3 (line 11) | F17 × F50 | our arithmetic: 659.5 m × 7.09 = 4,675 m ≈ 4.7 km; at speeds above 0.99 c the distance is longer still (added 8 Nov 2026) | new |
+| F52 | A light-year is the distance light travels in one year (a distance, not a time) | — | IV-AI's log Reel 7 (lines 8, 9) | https://spaceplace.nasa.gov/light-year/en/ | verified (definition; same page as F47 and F48) | new |
 
 ## New sources for Week 1 v3, Reel 5 "Black holes" (added 5 Nov 2026)
 
@@ -74,6 +77,9 @@ Read by the social strategist on 4 Nov 2026 (`research/social/brahmand-instagram
 | N2 | The simulated black hole is 4.3 million times the Sun's mass, "equivalent to the monster located at the center of our Milky Way galaxy" | Reel 5 ("Suraj se 43 lakh guna bhaari... jitna hamari galaxy ke beech waala") | same | read (social strategist, 4 Nov 2026) |
 | N3 | To a distant observer, a falling camera's image "would slow and then seem to freeze just shy of" the horizon, which is why black holes were once called "frozen stars" | Reel 5 ("Door khade dost ko... jaise ruk jaoge", "frozen stars"); chip "as seen from far away" | same | read (social strategist, 4 Nov 2026) |
 | N4 | A rapidly spinning black hole "like the one shown in the 2014 movie 'Interstellar'" would make the traveller return younger still (Jeremy Schnittman, NASA Goddard) | Reel 5 ("Tez ghoomne waala black hole, jaisa film mein tha, aur bhi jawaan lautaayega") | same | read (social strategist, 4 Nov 2026) |
+| N5 | The visualisation was produced on a NASA supercomputer (the Discover system at the NASA Center for Climate Simulation) | IV-AI's log Reel 5 (line 2) | same as N1 | read (8 Nov 2026) |
+
+**Re-read 8 Nov 2026 (script team):** N1 to N4 confirmed on NASA's page (published 6 May 2024). N1's 6-hour trip is the scenario where the camera orbits near the horizon without crossing it. N4's exact wording is that the astronaut "would return many years younger than her shipmates", so IV-AI's log Reel 5 says "kai saal younger".
 
 Notes (the strategist's): N1 is NASA's own calculation, so the voice says "NASA ka hisaab", never "hamara". The time the camera takes to fall ("about 3 hours" in NASA's piece) is not used. N3 is what a distant observer sees, so keep the chip "as seen from far away" on screen. Reel 5 also uses F42 (23 years on the Endurance). Credit NASA's visualisation as the source of the numbers, not as footage, unless its licence is checked first.
 

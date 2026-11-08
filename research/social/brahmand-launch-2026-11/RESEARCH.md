@@ -1,0 +1,36 @@
+# IV-AI Brahmand launch: platform research refresh (8 Nov 2026)
+
+For Ishan's request on 8 Nov: "Design Instagram and YouTube channel production and week 1 content, including page setup, photo, video, thumbnail, launch plan; research whatever is needed." This adds to, and where newer overrides, `../brahmand-instagram-2026-11/PLAYBOOK.md` (4 Nov) and `productions/brahmand/launch/youtube-kit/YOUTUBE-SETUP.md` (4 Nov). Searched and read on 8 Nov 2026. "Read" = we opened the page; "search summary" = the claim comes from search results, with the page itself not opened or not readable.
+
+## 1. What changes for Brahmand (the short version)
+
+1. **YouTube pays only for channels that are not "inauthentic".** Since 15 Jul 2025 the "repetitious content" rule is called "inauthentic content". On 16 Jul 2026 YouTube spelled out three kinds that cannot be monetised: generic, repetitive or template-based content; off-putting or distressing content made to manipulate; and AI personas of real people discussing sensitive topics. It is judged **per channel**. **Brahmand is safe if every video has its own storyline and real educational value**, and risky if Reels start to look like one template with the words swapped. So: a new world and new pictures each Reel, a different story shape where the story needs it, and real research in every script (our FACT-CHECK).
+2. **Shorts now take custom thumbnails** (from 25 Jul 2026, Partner Program channels first; desktop Studio only; shown on the homepage and the channel's Home and Shorts tabs, not in the Shorts feed; no A/B test for Shorts). Brahmand will not be in the Partner Program at launch, so **for weeks 1 to 4 the cover is the frame we choose**: we put the cover design in the first 0.5 s of each Reel and pick that frame. Long videos get a custom thumbnail and up to 3 variants to A/B test.
+3. **Disclosure.**
+   - **Instagram:** Meta requires a label on content with "realistic-sounding audio" made or altered with AI, and its examples include a Reel with a realistic AI voiceover (search summary of Instagram Help, help.instagram.com/761121959519495; the page itself did not load for us). Manav's ElevenLabs voice sounds human, so **turn on the AI label on every Reel**.
+   - **Instagram's AI-generated profile label** is for profiles that "feature an AI-generated person" (read). IV-AI is a satellite, not a person, and Ishu is gone. So the profile label is **not needed**; the per-post label covers the voice. (This replaces the 4 Nov advice, which was about Ishu.)
+   - **YouTube:** the "altered or synthetic content" box is for realistic content a viewer could mistake for real footage. Generic text-to-speech narration does not need it unless it imitates a real person (search summary of YouTube's March 2024 announcement and news coverage). Our animated satellite in a painted world: **No**. Say **Yes** on any video that uses photoreal AI clips of real-looking places, people or events (the HeyGen city, plane and lab clips can look real).
+4. **Instagram rewards original creators and sends.** Third-party guides (not Instagram) report a 2026 push that stops recommending accounts that mostly repost, and that DM shares weigh heavily for reach to non-followers. Reels up to 3 minutes can still be recommended to non-followers (Instagram Creators FAQ, already in PLAYBOOK). **Our 90 to 120 s Reels are inside that limit**; Instagram's own earlier advice that Reels over 90 s may perform less well (FACT-CHECK P2) is the risk we test.
+5. **Posting time (India).** No single authoritative India study. Vendor blogs agree most on **weekday evenings around 7:30 PM IST** (SocialPilot, RecurPost), with Saturday 8:30 PM strong (RecurPost) and a midday window (FluxNote). Keep **7:30 PM IST**. After 2 weeks, move to the hour your own Insights show.
+
+## 2. Sources
+
+YouTube monetisation ("inauthentic content")
+- YouTube Help, YouTube channel monetisation policies (read 8 Nov): https://support.google.com/youtube/answer/1311392. Quotes: "Generic or repetitive content includes content that looks like it's made with a template"; not allowed: "Similar or repetitive content with low educational value, commentary, narratives, or minimal variation across videos" and "AI-generated content made with generic or unoriginal templates giving the impression of mass production"; allowed: series where "each video has a distinct storyline, focus, or concept", and AI use where "the final product must still demonstrate your creative vision and provide educational or entertainment value".
+- TechCrunch, 20 Jul 2026, "YouTube clarifies policies around AI slop and upsetting videos" (read): https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/ ("Any YouTube channel that has too much of any of these three types of content will not be able to monetize.")
+- Also reported by: Metricool https://metricool.com/youtube-ai-content-rules-monetization/ ; Digiday https://digiday.com/media/youtubes-ai-slop-crackdown-has-creators-concerned-marketers-cheering ; PPC Land https://ppc.land/youtube-clarifies-inauthentic-content-policy-changes/ ; Social Samosa https://www.socialsamosa.com/news-2/youtube-tightens-monetisation-rules-block-ai-content-9480642
+
+Shorts thumbnails
+- PPC Land, "YouTube ends 2-year wait for Shorts thumbnails but blocks A/B testing" (read 8 Nov): https://ppc.land/youtube-ends-2-year-wait-for-shorts-thumbnails-but-blocks-a-b-testing/ (rollout 25 Jul 2026, Partner Program channels first, desktop upload, not shown in the Shorts feed, "the usable area sits closer to 3:2", "There is no A/B testing for Shorts thumbnails")
+- Also: AlternativeTo https://alternativeto.net/news/2026/7/youtube-introduces-custom-thumbnails-for-shorts-and-ask-studio-ai-thumbnail-generation/ ; vidIQ https://vidiq.com/blog/post/youtube-shorts-custom-thumbnails/
+
+Disclosure
+- Instagram Creators, AI-generated profile label (read 8 Nov): https://creators.instagram.com/blog/ai-generated-profile-label ("can and should apply the label" for profiles that feature an AI-generated person; creators who only use AI tools in the creative process do not need it)
+- Instagram Help, AI labels (search summary; the page did not load): https://help.instagram.com/761121959519495
+- YouTube Official Blog, "How we're helping creators disclose altered or synthetic content" (Mar 2024; search summary): https://blog.youtube/news-and-events/disclosing-ai-generated-content ; NBC News https://www.nbcnews.com/tech/tech-news/youtube-says-will-require-creators-label-ai-content-rcna143937
+
+Instagram ranking and timing (third-party; treat as hints, not rules)
+- SocialPilot, Reels algorithm (Sep 2026): https://www.socialpilot.co/blog/instagram-reels-algorithm ; Buffer https://buffer.com/resources/instagram-algorithms/
+- Posting times: SocialPilot https://www.socialpilot.co/insights/best-time-to-post-reels-on-instagram ; RecurPost https://recurpost.com/blog/best-time-to-post-on-instagram/ ; WsCube https://www.wscubetech.com/blog/instagram-post-time/ ; FluxNote https://fluxnote.io/guides/best-times-to-post-instagram-india-2026
+
+Carried over (still valid, in `../brahmand-instagram-2026-11/PLAYBOOK.md`): at most 5 hashtags, profile grid crops to 3:4, Trial Reels need a follower minimum (sources say 200 or 1,000), check Account Status weekly, upload the clean master.
