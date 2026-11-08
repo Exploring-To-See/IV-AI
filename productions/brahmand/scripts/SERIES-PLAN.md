@@ -1,5 +1,7 @@
 # IV-AI Brahmand: the series plan (macro topics)
 
+> **8 Nov 2026: the format parts are superseded by `SERIES-BIBLE-v2.md`** (IV-AI only, every Reel a story). The macro-topic chain and the long-video structure carry over.
+
 | | |
 |---|---|
 | Status | Draft, 4 Nov 2026; TIME re-ordered on 5 Nov to the social strategist's arc. For Ishan. Nothing here is voiced, animated or public. |

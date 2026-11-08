@@ -1,5 +1,7 @@
 # IV-AI Brahmand: channel bible
 
+> **8 Nov 2026: Ishu is removed; IV-AI, the satellite, is the only hero ("IV-AI's log", true space stories told in the first person).** The cast, format and production sections below are history. The current plan is `scripts/SERIES-BIBLE-v2.md`; the pilot script is `scripts/ep01-parts/v6-ivai-log/REEL1.md`.
+
 Started 26 Oct 2026. Ishan found the first plan (Chai Pe AI, AI phone how-to) too basic and asked for bigger topics. Nine niches were scored on one card (`research/niche/topics-2026-10/`, page https://claude.ai/artifact/58zv4e1tAcYfvjBL34QRsE). **Ishan's decisions (26 Oct):** build **Brahmand** now and **Bharat Darshan** as the second channel later; a **new cast** of talking characters (no human recording); **free AI voices** for Shorts now and a **Sarvam Bulbul** test for long videos (paid, approved as a test; needs his API key). Money: the "content first for 3 months" decision made for Chai Pe AI carries over unless Ishan says otherwise.
 
 **Gate A answers (26 Oct):** episode 1 approved ("Time Travel Sach Mein Possible Hai?"); money stays content-first for 3 months; **Brahmand is cosmos only** ("never-ending cosmos and universe": space exploration such as SpaceX and ISRO missions, galaxies such as Andromeda, black holes, exoplanets, time and relativity, the future of space travel); **AI topics go to a separate new AI channel**; the first cast (Tara + Pathik, flat vector) was judged **too basic**: the look must be made elite before animation.
