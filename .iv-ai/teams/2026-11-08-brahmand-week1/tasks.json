@@ -1,0 +1,116 @@
+[
+ {
+  "id": "T1",
+  "owner": "hook-writer",
+  "title": "Hooks for 9 posts + long video",
+  "deps": [],
+  "brief": "briefs/T1-hooks.md",
+  "accept": [
+   "see brief"
+  ],
+  "status": "doing",
+  "attempts": 1,
+  "result": "agents/hook-writer/out/HOOKS.md",
+  "wave": 1
+ },
+ {
+  "id": "T2",
+  "owner": "scriptwriter",
+  "title": "Line-edit 7 Reel scripts",
+  "deps": [],
+  "brief": "briefs/T2-scripts.md",
+  "accept": [
+   "see brief"
+  ],
+  "status": "doing",
+  "attempts": 1,
+  "result": "agents/scriptwriter/out/CHANGES.md",
+  "wave": 1
+ },
+ {
+  "id": "T3",
+  "owner": "fact-checker",
+  "title": "Verify every claim",
+  "deps": [],
+  "brief": "briefs/T3-facts.md",
+  "accept": [
+   "see brief"
+  ],
+  "status": "doing",
+  "attempts": 1,
+  "result": "agents/fact-checker/out/CLAIMS-AUDIT.md",
+  "wave": 1
+ },
+ {
+  "id": "T4",
+  "owner": "social-strategist",
+  "title": "Packaging and distribution",
+  "deps": [],
+  "brief": "briefs/T4-packaging.md",
+  "accept": [
+   "see brief"
+  ],
+  "status": "doing",
+  "attempts": 1,
+  "result": "agents/social-strategist/out/PACKAGING.md",
+  "wave": 1
+ },
+ {
+  "id": "T5",
+  "owner": "copywriter",
+  "title": "Publish packs",
+  "deps": [],
+  "brief": "briefs/T5-copy.md",
+  "accept": [
+   "see brief"
+  ],
+  "status": "doing",
+  "attempts": 1,
+  "result": "agents/copywriter/out/PUBLISH-PACKS.md",
+  "wave": 1
+ },
+ {
+  "id": "T6",
+  "owner": "designer",
+  "title": "Covers and thumbnails review/rebuild",
+  "deps": [],
+  "brief": "briefs/T6-design.md",
+  "accept": [
+   "see brief"
+  ],
+  "status": "doing",
+  "attempts": 1,
+  "result": "agents/designer/out/DESIGN-REVIEW.md",
+  "wave": 1
+ },
+ {
+  "id": "T7",
+  "owner": "producer",
+  "title": "Shot lists and credit plan",
+  "deps": [],
+  "brief": "briefs/T7-production.md",
+  "accept": [
+   "see brief"
+  ],
+  "status": "doing",
+  "attempts": 1,
+  "result": "agents/producer/out/PRODUCTION-PLAN.md",
+  "wave": 1
+ },
+ {
+  "id": "T8",
+  "owner": "orchestrator",
+  "title": "Merge into scripts, kit, assets; rebuild PDFs",
+  "deps": [
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "T5",
+   "T6",
+   "T7"
+  ],
+  "status": "todo",
+  "wave": 2
+ }
+]
