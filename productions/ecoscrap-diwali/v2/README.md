@@ -35,7 +35,7 @@ The brand's own tagline is the story. Research on 2025 Diwali ads (Social Samosa
 - Files: `out/EcoScrap-Happy-Diwali-v3-bollywood-15s-1080x1920.mp4` (main), `out/EcoScrap-Happy-Diwali-v3-sfx-only-for-instagram-music.mp4`, `out/thumbnail-last-frame.jpg`.
 
 ## Download page
-https://claude.ai/artifact/ETQQtRcDQ8hZ9VSWH55o6d (private): plays the v3 video, the SFX-only cut and the thumbnail, each with a Save button (6 Mbps copies, about 9.5 MB, made because the full-size files would not download in the app).
+https://claude.ai/artifact/ETQQtRcDQ8hZ9VSWH55o6d (private): the two full-size 42 MB finals (with music, without music). Each is published as three parts under 15 MB (the per-file limit); the page rejoins them on the device, checks the SHA-256 against the original and then plays or saves it. Parts downloaded back and rejoined match the originals byte for byte.
 
 ## Delivered by email (8 Nov)
 Both 42 MB finals (with music, and SFX only, each with the end-card cover embedded) uploaded to Ishan's HeyGen asset storage and emailed to him. Assets `3451531f601443f8811707a9313a3d31` (with music) and `db8bbb31058f474ba196988b7d59df47` (no music); unlisted links that anyone holding them can open. Checksums of the downloads match the files in `out/`.
