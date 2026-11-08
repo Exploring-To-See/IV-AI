@@ -27,3 +27,9 @@ The brand's own tagline is the story. Research on 2025 Diwali ads (Social Samosa
 
 ## QA
 1080×1920, 30 fps, 15.0 s, H.264 + AAC. Snapshots checked at every beat: text inside the 9:16 safe area, logo sharp, no AI-drawn text. Not heard by a person yet: listen once before posting. Not posted.
+
+## v3 (8 Nov, later): Bollywood-style music and end-frame thumbnail
+- **Ends on the logo card** (the fade to black is gone), and that last frame is `out/thumbnail-last-frame.jpg`. It is also embedded as the MP4's cover image (attached picture), which file browsers and some apps show. On Instagram, pick it under "Edit cover" → "Add from camera roll"; YouTube Shorts lets you pick a frame from the video; WhatsApp shows the first frame and has no cover option.
+- **Music:** HeyGen catalog `c1209819fc0e456db43c798e4060d15a`, "upbeat Bollywood dance track, rhythmic tabla and dhol, romantic strings, festive energy", from 0 s. Its quiet intro sits under the sparks and the beat lands at about 5 s, on the firework. Mixed with the same SFX via `project/mix.sh`, -13.7 LUFS, -1.4 dBFS. Licence: HeyGen catalog music, for use in videos made with HeyGen tools on a paid plan; no film song is used.
+- **Real Bollywood songs** belong to film labels (T-Series, Saregama, Sony and others): none are licence-free for a brand post. `out/...-sfx-only-for-instagram-music.mp4` has sound effects only, so a song can be added in Instagram's own music picker. Business accounts there mostly get Instagram's royalty-free library, not film songs.
+- Files: `out/EcoScrap-Happy-Diwali-v3-bollywood-15s-1080x1920.mp4` (main), `out/EcoScrap-Happy-Diwali-v3-sfx-only-for-instagram-music.mp4`, `out/thumbnail-last-frame.jpg`.
