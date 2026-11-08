@@ -33,3 +33,6 @@ The brand's own tagline is the story. Research on 2025 Diwali ads (Social Samosa
 - **Music:** HeyGen catalog `c1209819fc0e456db43c798e4060d15a`, "upbeat Bollywood dance track, rhythmic tabla and dhol, romantic strings, festive energy", from 0 s. Its quiet intro sits under the sparks and the beat lands at about 5 s, on the firework. Mixed with the same SFX via `project/mix.sh`, -13.7 LUFS, -1.4 dBFS. Licence: HeyGen catalog music, for use in videos made with HeyGen tools on a paid plan; no film song is used.
 - **Real Bollywood songs** belong to film labels (T-Series, Saregama, Sony and others): none are licence-free for a brand post. `out/...-sfx-only-for-instagram-music.mp4` has sound effects only, so a song can be added in Instagram's own music picker. Business accounts there mostly get Instagram's royalty-free library, not film songs.
 - Files: `out/EcoScrap-Happy-Diwali-v3-bollywood-15s-1080x1920.mp4` (main), `out/EcoScrap-Happy-Diwali-v3-sfx-only-for-instagram-music.mp4`, `out/thumbnail-last-frame.jpg`.
+
+## Download page
+https://claude.ai/artifact/ETQQtRcDQ8hZ9VSWH55o6d (private): plays the v3 video, the SFX-only cut and the thumbnail, each with a Save button (6 Mbps copies, about 9.5 MB, made because the full-size files would not download in the app).
