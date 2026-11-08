@@ -2,7 +2,7 @@
 
 For Ishan. **Supersedes the format parts of `SERIES-PLAN.md` and `CHANNEL.md` sections 5, 6 and 8** (the topic chain and the long-video structure carry over). Draft until Ishan approves. Nothing is public.
 
-**Why a v2 (Ishan, 4 to 8 Nov):** "characters look bad", "off beat", "little value addition and very average script", "remove Ishu, IV-AI is enough, focus on story narration and illustration with the IV-AI satellite being the hero", and "the first video (the style frame) was the best". Evidence: `research/social/brahmand-style-study-2026-11/STYLE-STUDY.md` (10 pages, each Short measured against its own channel's median) and `research/social/brahmand-instagram-2026-11/COMPETITORS.md`. The video-level breakdowns (first frames, cut rate, on-screen text) are pending Ishan's cookies file; section 11 lists what they will settle.
+**Why a v2 (Ishan, 4 to 8 Nov):** "characters look bad", "off beat", "little value addition and very average script", "remove Ishu, IV-AI is enough, focus on story narration and illustration with the IV-AI satellite being the hero", and "the first video (the style frame) was the best". Evidence: `research/social/brahmand-style-study-2026-11/STYLE-STUDY.md` (10 pages, each Short measured against its own channel's median) and `research/social/brahmand-instagram-2026-11/COMPETITORS.md`. Ishan skipped the video-level breakdowns (8 Nov); section 11. Reels are 90 to 120 s and in depth (Ishan, 8 Nov; section 5).
 
 ---
 
@@ -54,18 +54,20 @@ Unchanged from `SERIES-PLAN.md` (Ishan, 4 Nov): **one macro topic a week**, 7 da
 
 What changes: **every Reel is a story from one of the four pillars**, chosen so that together they explain the week's big idea. The idea is never the Reel's subject; a machine or an event is. The long video keeps the cold open, chapter cards, bridges, re-hook and handover from `SERIES-PLAN.md` section 1, with IV-AI as host between chapters.
 
-## 5. The Reel blueprint (60 to 75 s)
+## 5. The Reel blueprint (90 to 120 s, in depth)
+
+**Ishan, 8 Nov:** "Make the videos 90 to 120 seconds and in depth so they get good views and deliver good value." So a Reel explains one mechanism all the way through (how it works, why, what goes wrong, who fixes it, what it means for you), not just the surprise. Known risk: Instagram has said Reels over 90 s may not perform as well (FACT-CHECK P2); YouTube Shorts allow up to 3 minutes (P1). We answer it with a turn every 15 s and measure it in section 10.
 
 | Beat | Time | What happens | Rules |
 |---|---|---|---|
-| **Hook** | 0 to 2 s | Visual: IV-AI already moving in the story's world. Text: an English statement of the twist (5 to 7 words). Voice: the same twist in one line | The first frame moves; no logo, no title card; "LOG 00N" flash on IV-AI's screen |
-| **Set-up** | 2 to 15 s | The real thing: the machine, the mission, the date, the stakes | A name and a number in the first 10 s |
-| **The problem** | 15 to 35 s | What should go wrong, or what nobody expected | One "but" (par / lekin) that turns the story |
-| **The turn** | 35 to 55 s | The clever fix, the measurement, the surprise | The one number that matters goes on screen, big |
-| **Payoff** | 55 to 65 s | What it means for you, or the image that stays | Bring it back to the viewer's life once |
-| **Sign-off** | last 5 to 8 s | IV-AI's personal line + "Kal: ..." | The end pill names tomorrow's Reel |
+| **Hook** | 0 to 5 s | Visual: IV-AI already moving in the story's world. Text: an English statement of the twist (5 to 7 words). Voice: the same twist, plus why it matters to you | The first frame moves; no logo, no title card; "LOG 00N" flash on IV-AI's screen |
+| **Set-up: how it works** | 5 to 30 s | The real thing (machine, mission, date) and how it actually works, in 3 or 4 plain steps | A name and a number in the first 10 s |
+| **The problem** | 30 to 50 s | What should go wrong, or what nobody expected | One "but" (par / lekin) that turns the story |
+| **The turn** | 50 to 65 s | The clever fix, the measurement, the surprise | The one number that matters goes on screen, big |
+| **Payoff** | 65 to 100 s | What it means: the consequence in numbers, the fix, then the same idea brought into the viewer's home | Bring it back to the viewer's life once |
+| **Sign-off** | last 6 to 10 s | IV-AI's personal line + "Kal: ..." | The end pill names tomorrow's Reel |
 
-**Writing rules:** 150 to 185 spoken words (Manav's measured pace: 187 words in 76 s); lines of 14 words or fewer; every line moves the story (no reaction lines, no repeats); numbers in captions as digits; every line carries a fact id from that week's FACT-CHECK; "our arithmetic" is marked as such.
+**Writing rules:** 220 to 290 spoken words (Manav's measured pace: 187 words in 76 s, so about 2.5 words a second; 275 words is about 112 s); sentences of 14 words or fewer; a new turn or question at least every 15 s; every line moves the story (no reaction lines, no repeats); numbers in captions as digits; every line carries a fact id from that week's FACT-CHECK; "our arithmetic" is marked as such. Measure the voiced length; trim to 120 s at most.
 
 **Picture rules:** IV-AI in most shots; the camera follows IV-AI through one world per Reel (the style frame's continuous camera) rather than cutting between labels; a new picture at least every 2 to 3 s (to confirm in section 11); on-screen text only for the hook, the key number and the end pill; captions word by word in the band above the platform UI; music under the voice with sound effects on the beats; grain and vignette on every frame.
 
@@ -75,7 +77,7 @@ Same facts as before (`ep01-parts/FACT-CHECK.md`), now seven stories with a mach
 
 | Day | Reel | Hook (on screen) | The story | Pillar | Facts |
 |---|---|---|---|---|---|
-| Sun | 1 | You time travel every day | IV-AI's cousins, the GPS satellites: their clocks gain 38 µs a day on ours, so you age slower than them; your map only works because engineers correct it. Hawking's empty party is the opening image | C | F1, F4, F10, F20, F24, F25, F27 to F29, F31, F32 |
+| Sun | 1 | You time travel every day | IV-AI's cousins, the GPS satellites: their clocks gain 38 µs a day on ours, so you age slower than them; your map only works because engineers correct it. Goes deep on how GPS times light from 4 satellites, both clock effects, the fix, and NIST's 33 cm clocks (`ep01-parts/v6-ivai-log/REEL1.md`, draft 2, about 112 s). Hawking's party moves to the long video's cold open | C | F8, F10, F12, F13, F19 to F21, F24 to F31 |
 | Mon | 2 | Four clocks flew around the world | October 1971: Hafele and Keating flew atomic clocks around the world twice, east then west, and the clocks came back disagreeing (−59 ns, +273 ns), close to what Einstein's maths predicted. IV-AI explains why: light's speed is the same for everyone, so moving clocks tick slow | A | F7, F10, F12 to F15 |
 | Tue | 3 | These particles should never reach you | Muons made by cosmic rays live about 2.2 µs, enough to travel about 660 m even at light speed, yet they reach the ground, because their clocks run slow (Rossi and Hall, 1940) | A | F16 to F18 |
 | Wed | 4 | Your head is older than your feet | NIST's two clocks 33 cm apart, then JILA's 1 mm: gravity slows time; IV-AI, higher up, ages faster than you | C | F19 to F23 |
@@ -104,7 +106,7 @@ The topic chain stays (`SERIES-PLAN.md` section 3), with one India season added,
 - **IV-AI in action:** HeyGen `reference_to_video` with IV-AI's satellite render as the reference (consistent, about 1 credit a second), used only for IV-AI's hero moments (3 to 4 per Reel). Cheaper motion: HeyGen `image_to_video` on our own composed frames (about 3 credits a clip; it kept our painted style in the 7 Nov test).
 - **Diagrams and numbers:** our three.js kit (Earth, orbits, clocks, party room, Saturn), free to re-render. Real photos: NASA and other public-domain images, credited on screen.
 - **Sound:** Manav's narration (about 4 credits a Reel); the HeyGen catalogue bed and SFX (as BitSense did); -14 LUFS masters.
-- **Budget:** HeyGen Pro gives about 1,180 premium credits a month (the balance after the 5 Nov reset). 28 Reels a month at **30 to 35 credits each** = 840 to 980, leaving room for re-dos. The long video reuses the Reels' footage, plus 3 to 5 new clips.
+- **Budget:** HeyGen Pro gives about 1,180 premium credits a month (the balance after the 5 Nov reset). At 90 to 120 s a Reel needs about **38 credits** (voice about 6, 4 IV-AI hero moments of about 5 s = 20, 4 `image_to_video` clips = 12); 28 Reels a month = about 1,064, leaving about 100 for re-dos. Everything else (diagrams, Earth, clocks, maps) comes from our free three.js kit, so longer Reels add free shots, not paid ones. The long video reuses the Reels' footage, plus 3 to 5 new clips.
 - **Per Reel, in order:** script with fact ids → Ishan's OK on the words → voice (one call) → word timings → shot list → clips (balance checked before and after) → composite → 540×960 preview → Ishan's OK → 1080×1920 master → posting copy.
 
 ## 9. Publishing
@@ -121,11 +123,6 @@ The topic chain stays (`SERIES-PLAN.md` section 3), with one India season added,
 - Each Reel against its pillar: after 4 weeks, shift the pillar shares in section 3 towards what Brahmand's own numbers reward.
 - One test per week: two hook texts for the same Reel (Trial Reels once the account qualifies; PLAYBOOK step 12).
 
-## 11. Waiting on the video breakdowns
+## 11. Video breakdowns: skipped
 
-Ishan chose to send a YouTube cookies file. With it, the 8 study Shorts get the full `reel-breakdown` (contact sheet, first 12 s at 2 fps, cut list, loudness, transcript). They will settle:
-1. The real cut rate and shot length of Primal Space, What If and MinuteEarth (section 5 assumes a new picture every 2 to 3 s).
-2. Their first 2 seconds: what moves, what text appears, the first spoken words.
-3. Narration pace in words per second, and where the music sits.
-4. How each one ends (loop, question, or neither).
-Then sections 5 and 8 get updated, and Reel 1 is built.
+Ishan, 8 Nov: skip the video-level breakdowns of the 8 study Shorts (no cookies file). Sections 5 and 8 rest on the metadata study (`research/social/brahmand-style-study-2026-11/STYLE-STUDY.md`) and on Brahmand's own numbers once Reels are live (section 10). The open assumption is the cut rate (a new picture every 2 to 3 s); the first 4 weeks' retention graphs settle it.

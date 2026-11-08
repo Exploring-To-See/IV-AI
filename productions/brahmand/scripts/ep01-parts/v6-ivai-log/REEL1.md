@@ -1,24 +1,42 @@
-# Reel 1, retold by IV-AI ("IV-AI's log", v6): Time travel happens every day
+# Reel 1, retold by IV-AI ("IV-AI's log"), draft 2: You time travel every day
 
-Ishan, 8 Nov 2026: remove Ishu, IV-AI is the only hero; story narration and illustration; the old script was "very average". Format from `research/social/brahmand-style-study-2026-11/STYLE-STUDY.md` section 4: IV-AI, a satellite, tells a true story in the first person, as a machine that lives it. He picked "Time travel, retold by IV-AI" for the pilot. **Supersedes Reel 1 in `../v5-dense/`** (draft until Ishan approves).
+Ishan, 8 Nov 2026, on draft 1 (75 s): "Rewrite the script first" and "make the videos 90 to 120 seconds and in depth so it gets good views and delivers good value addition". Draft 1 is in git history (commit a90e75f). Format: `../../SERIES-BIBLE-v2.md`. Draft until Ishan approves.
 
-**The story in one line:** IV-AI's cousins, the GPS satellites, carry clocks that gain 38 microseconds a day on ours, so, compared with them, everyone on Earth is quietly travelling into the future, and your phone's map only works because engineers correct for it.
+**The story in one line:** your phone finds you by timing light from GPS satellites, so their clocks must be right to a few billionths of a second; Einstein says those clocks gain 38 microseconds a day, enough to throw your map 10 km off daily, so engineers build his theory into every satellite, and you, down here, are quietly travelling into the future compared with them.
 
-**Hook text on screen (English):** You time travel every day
-**Length:** 184 spoken words, about 75 s at Manav's measured pace (187 words took 76 s).
-**Voice:** Manav (ElevenLabs eleven_v4 via HeyGen, 1.1×), as IV-AI, first person. Warm, a little cheeky, never a lecture.
+**What is deeper than draft 1:** it explains *how* GPS finds you (timing × light speed = distance, 4 satellites, 30 cm per nanosecond), *why* the clocks change (both effects, with Einstein's 1915 theory named), *what* goes wrong without the fix (10 km a day, 70 km a week) and *who* fixes it and how, then brings the same effect down to your own staircase (NIST 2010). Hawking's empty party is cut: it was the hook but taught nothing; it moves to the long video's cold open.
 
-| # | IV-AI says (Hinglish; caption = same words) | What we see (IV-AI is in every shot) | Facts |
-|---|---|---|---|
-| 1 | Main IV-AI hoon, ek satellite. Aur ek raaz batata hoon: mere muqable, tum roz thoda sa future mein jaate ho. | IV-AI glides into frame above a night Earth, turns its screen face to camera, winks. Hook text. | F28, F10 (line 6) |
-| 2 | 2009 mein Stephen Hawking ne time travellers ke liye party rakhi. Invitation bheje party ke baad. Koi nahi aaya. | IV-AI floats past a lit college window; inside, an empty party (balloons, untouched champagne). A clock ticks. | F1, F4 |
-| 3 | Peeche jaana? Pata nahi. Par aage jaana, woh naapa ja chuka hai. Mere cousins se poocho. | IV-AI turns and zooms up toward orbit; GPS satellites glint in a ring around Earth. | F32 |
-| 4 | GPS satellites, 20,200 km upar, din mein dharti ke do chakkar. Har ek mein ek atomic ghadi. | IV-AI flies alongside one GPS satellite; a glowing clock face opens on its side. | F24, F25 |
-| 5 | Upar gravity kam hai, aur kam gravity mein time tez chalta hai. Roz 45 microsecond tez. | The satellite's clock spins a little faster than a clock on the ground below; counter "+45 µs / day". | F20, F28 |
-| 6 | Par hum 14,000 km/h bhaagte bhi hain, aur speed time ko dheema karti hai. 7 microsecond peeche. | Speed lines; the counter ticks back "−7". IV-AI races beside it. | F10, F28 |
-| 7 | Total: hamari ghadi roz 38 microsecond aage. Yaani neeche tum, hamare muqable, roz 38 microsecond kam boodhe hote ho. | "+38 µs / day" lands big. Cut down to a city at night: lights of homes. | F28, F10 (ageing is a process; our reasoning: ground clocks lag 38 µs a day behind the satellites') |
-| 8 | Chhota lagta hai? Light ek microsecond mein 300 metre chalti hai. Theek na karo, toh tumhara map roz lagbhag 10 km bhatak jaaye. | A phone map in a hand; the blue dot slides off the road, "+10 km / day". IV-AI peers at it. | F27, F29 |
-| 9 | Isliye engineers launch se pehle hamari ghadiyan thodi dheemi set karte hain. Tabhi map sahi chalta hai. | Gloved hands nudge a satellite clock before launch; the map dot snaps back. | F31 |
-| 10 | Toh time travel? Aage ki taraf, haan. Tum roz karte ho. Kal batata hoon, speed time ko kaise kheenchti hai. | IV-AI back in orbit, waves; Earth turns below. End pill: Part 2 tomorrow. | F32 |
+- **Hook text on screen (English):** You time travel every day
+- **Key number on screen:** +38 µs / day
+- **Length:** 275 spoken words, about 112 s at Manav's measured pace (187 words in 76 s, 2.46 words a second). Measure after voicing; target 100 to 115 s.
+- **Voice:** Manav (ElevenLabs eleven_v4 via HeyGen, 1.1×), as IV-AI, first person. Warm, a little cheeky, never a lecture.
 
-**What changed from v5:** one hero (IV-AI), told from inside its own world; the story is a real machine with a real twist (the satellites' clocks gain time, so you are the time traveller); every line moves the story forward; Hawking's party is the hook, not the lesson; the abstract "light's speed is the same for everyone" rule moves to Reel 2, where speed is the topic.
+| # | Beat | IV-AI says (Hinglish; caption = same words) | What we see (IV-AI in every shot, one world) | Facts |
+|---|---|---|---|---|
+| 1 | Hook 0–5 s | Main IV-AI hoon, ek satellite. Ek raaz batata hoon: tum roz time travel karte ho. Aage ki taraf. Aur tumhara map isi pe tika hai. | IV-AI glides in above a night Earth, "LOG 001" flashes on its screen, it turns to camera. Hook text. | F28, F31, F32 |
+| 2 | Set-up | Peeche jaana? Pata nahi. Par aage jaana roz hota hai. Saboot mere cousins hain. | IV-AI turns and climbs to orbit; GPS satellites glint in a ring round Earth. | F32 |
+| 3 | Set-up (how GPS works) | GPS satellites. 20,200 km upar, din mein dharti ke do chakkar. Har ek mein ek atomic ghadi. | IV-AI flies alongside one; a glowing clock opens on its side. "20,200 km". | F24, F25 |
+| 4 | Set-up | Tumhara phone chaar satellites ke signal pakadta hai, aur naapta hai: har signal kitni der mein aaya. | Four light-lines run from four satellites down to one phone in a city. | F25 |
+| 5 | Set-up | Time ko light ki speed se guna karo, doori mil gayi. Chaar dooriyan, ek jagah: tum. | The four lines become four circles on the map; they cross at one blue dot. | F8, F25 |
+| 6 | The problem | Par light ek nanosecond mein 30 centimetre chalti hai. Ghadi ek nanosecond galat, tum 30 centimetre idhar. | The blue dot jitters; "1 ns = 30 cm". IV-AI leans in. | F27 (our arithmetic) |
+| 7 | The problem | Isliye hamari ghadiyan 20 se 30 nanosecond tak sahi chahiye. Aur yahin Einstein aate hain. | IV-AI's screen face narrows; Einstein's 1915 page flutters past in the starlight. | F26, F19 |
+| 8 | The turn | Unki 1915 ki theory: gravity jitni kam, ghadi utni tez. Upar hamari ghadi roz 45 microsecond aage. | The satellite clock spins slightly faster than a clock on the ground below; counter "+45 µs". | F19, F20, F28 |
+| 9 | The turn | Par hum 14,000 km/h bhaagte bhi hain, aur speed ghadi dheemi karti hai: 7 microsecond peeche. | Speed lines; IV-AI races beside the satellite; the counter ticks back "−7". | F10, F28 |
+| 10 | The turn | Total: hamari ghadi roz 38 microsecond aage. | "+38 µs / day" lands big (the key number). Eye-glint chime. | F28 |
+| 11 | Payoff | Chhota lagta hai? Ek microsecond mein light 300 metre chalti hai. Theek na karo, toh map roz lagbhag 10 km bhatke. | Down to a phone in a hand: the blue dot slides off the road, "+10 km / day". | F27, F29 |
+| 12 | Payoff | Ek hafte mein 70 km. | The dot lands in another city; "70 km / week". | F30 (our arithmetic) |
+| 13 | Payoff (the fix) | Isliye engineers launch se pehle hamari ghadiyan thodi dheemi set karte hain. Baaki tumhara phone sambhalta hai. | Gloved hands tune a satellite clock before launch; the map dot snaps back. | F31 |
+| 14 | Payoff | Einstein ki theory, roz tumhari jeb mein. | The phone slides into a pocket; IV-AI winks. | F31, F28 |
+| 15 | Payoff (your life) | Ye sirf space mein nahi. 2010 mein NIST ne do atomic ghadiyan 33 centimetre upar-neeche rakhin. Upar waali tez chali. | IV-AI peers into a lab: two clocks, one a foot higher, the upper one ticking faster. | F20 |
+| 16 | Payoff (your life) | Do seedhi upar rehne waala, poori zindagi mein 90 nanosecond zyada boodha hota hai. | A staircase in an Indian home; a figure two steps up, "+90 ns / lifetime". | F21 |
+| 17 | Sign-off | Toh mere muqable, tum roz 38 microsecond kam boodhe hote ho. Thoda sa future mein. | Back up to orbit: city lights below, IV-AI looking down at them. | F28, F10 (ageing is a process; our reasoning: ground clocks lag 38 µs a day behind the satellites') |
+| 18 | Sign-off | Kal: 1971, do ghadiyan hawai jahaz mein duniya ghoomi. Lautin, toh time badal chuka tha. | IV-AI waves; Earth turns below. End pill: "Kal: 1971, two clocks fly round the world". | F12, F13 |
+
+**Fact notes**
+- Every claim is in `../FACT-CHECK.md` (F1 to F49, sources read 26 Oct). Nothing new is claimed.
+- Line 6: 30 cm per nanosecond and line 11: 300 m per microsecond are F27 (our arithmetic from F8). Line 12 (70 km a week) is F30 (our arithmetic, F29 × 7).
+- Line 16: NIST's own wording is "about 90 billionths of a second over a 79-year lifetime" for "a couple of steps higher on a staircase" (F21); 90 billionths of a second = 90 nanoseconds.
+- Line 18 teases Reel 2 as the Hafele–Keating flights (F12, F13), the order in bible section 6.
+- Line 1 "tumhara map isi pe tika hai": the satellites are pre-set and receivers apply the rest (F31).
+
+**Retention checks (for the edit):** a new picture every 2 to 3 s; the four turns sit at lines 6, 7, 9 and 11, so a fresh question opens about every 15 s; the key number lands at about 60 s; the staircase brings the idea into the viewer's home before the sign-off.
