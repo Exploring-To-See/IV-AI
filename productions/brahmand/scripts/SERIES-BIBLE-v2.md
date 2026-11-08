@@ -84,9 +84,11 @@ Same facts as before (`ep01-parts/FACT-CHECK.md`), now seven stories with a mach
 | Tue | 3 | These particles should never reach you | Muons made by cosmic rays live about 2.2 µs, enough to travel about 660 m even at light speed, yet they reach the ground, because their clocks run slow (Rossi and Hall, 1940) | A | F16 to F18 |
 | Wed | 4 | Your head is older than your feet | NIST's two clocks 33 cm apart, then JILA's 1 mm: gravity slows time; IV-AI, higher up, ages faster than you | C | F19 to F23 |
 | Thu | 5 | 6 hours here = 36 min younger | IV-AI flies NASA's 2024 visualisation route around a black hole of 4.3 million Suns; seen from far away, a falling camera seems to freeze | B | N1 to N4 |
-| Fri | 6 | Astronauts come home younger | The ISS at about 28,000 km/h: 6 months there means about 4.5 ms less ageing; at 99.5% of light speed, one year on board means about 10 on Earth (the twins) | A | F33, F34, F37, F38 |
+| Fri | 6 | An Indian astronaut came home younger | Shubhanshu Shukla spent 18 days on the ISS (Axiom-4, 2025): about 0.44 ms less ageing (our arithmetic), 6 months about 4.5 ms; speed beats height there, unlike GPS; then the twins at 99.5% of light speed | A | F33, F34, F37, F38 |
 | Sat am | 7 | You see the past every night | IV-AI looks back at Earth: the Sun you see is about 8.3 minutes old, Andromeda's light left 2.5 million years ago; and Hawking, in 2012, about his party: "I sat there a long time, but no one came" | C | F4, F47 to F49 |
 | Sat pm | Long video | TIME: travel to the future has already happened. The past? | The 7 stories as chapters, plus the long-only beats from `SERIES-PLAN.md` section 2, hosted by IV-AI | | as above |
+
+**India angle (Ishan, 8 Nov):** Every Reel carries a true Indian story or an Indian everyday example, sourced like any other fact (Week 1: NavIC, GRAPES-3 in Ooty, a Mumbai 20th floor, Chandrasekhar, Shubhanshu Shukla, Hanle). Real people appear only in official, credited photos, never as AI likenesses.
 
 ## 7. The season map
 

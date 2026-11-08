@@ -66,6 +66,8 @@ Status key (unchanged): **read** = we opened the page and it states the claim ·
 | F50 | At 99% of light speed a moving clock runs about 7 times slower (Lorentz factor 7.09) | — | IV-AI's log Reel 3 (line 10), long video ch. 4 | Lorentz factor; speeds above 0.99 c from F18 | our arithmetic: 1/√(1 − 0.99²) = 7.09 (added 8 Nov 2026) | new |
 | F51 | So a muon living 2.2 µs (its own time) covers about 4.7 km instead of 660 m | — | IV-AI's log Reel 3 (line 11) | F17 × F50 | our arithmetic: 659.5 m × 7.09 = 4,675 m ≈ 4.7 km; at speeds above 0.99 c the distance is longer still (added 8 Nov 2026) | new |
 | F52 | A light-year is the distance light travels in one year (a distance, not a time) | — | IV-AI's log Reel 7 (lines 8, 9) | https://spaceplace.nasa.gov/light-year/en/ | verified (definition; same page as F47 and F48) | new |
+| F53 | Living on a 20th floor (about 60 m up, assuming about 3 m a floor) ages you about 16 µs more over a 79-year life than the ground floor | — | IV-AI's log Reel 4 (lines 1, 12, 13), Reel 3 (line 17) | formula of F23 | our arithmetic: g·h/c² × 79 yr = 9.81 × 60 / c² × 79 yr = 16.3 µs (added 8 Nov 2026); the 3 m a floor is our assumption, said on screen as "lagbhag 60 metre" | new |
+| F54 | 18 days on the ISS = about 0.44 ms less ageing | — | IV-AI's log Reel 6 (lines 1, 8) | rate from F34 (2.85 × 10⁻¹⁰), duration from I2 | our arithmetic: 2.85 × 10⁻¹⁰ × 18 × 86,400 s = 0.44 ms (same rate gives 4.49 ms for 182.5 days, matching F34) (added 8 Nov 2026) | new |
 
 ## New sources for Week 1 v3, Reel 5 "Black holes" (added 5 Nov 2026)
 
@@ -82,6 +84,24 @@ Read by the social strategist on 4 Nov 2026 (`research/social/brahmand-instagram
 **Re-read 8 Nov 2026 (script team):** N1 to N4 confirmed on NASA's page (published 6 May 2024). N1's 6-hour trip is the scenario where the camera orbits near the horizon without crossing it. N4's exact wording is that the astronaut "would return many years younger than her shipmates", so IV-AI's log Reel 5 says "kai saal younger".
 
 Notes (the strategist's): N1 is NASA's own calculation, so the voice says "NASA ka hisaab", never "hamara". The time the camera takes to fall ("about 3 hours" in NASA's piece) is not used. N3 is what a distant observer sees, so keep the chip "as seen from far away" on screen. Reel 5 also uses F42 (23 years on the Endurance). Credit NASA's visualisation as the source of the numbers, not as footage, unless its licence is checked first.
+
+## India facts for IV-AI's log, Week 1 (added 8 Nov 2026; Ishan asked for "more India angle")
+
+Each page below was opened and read by the script team on 8 Nov 2026, except where marked.
+
+| ID | Claim | Used in | Source | Status |
+|---|---|---|---|---|
+| I1 | NavIC (formerly IRNSS) is India's regional navigation system; all three rubidium atomic clocks on its satellite IRNSS-1A failed (reported Jan 2017); its timing data was no longer used in position calculations, though its signals still carried messages | Reel 1 (lines 1, 14 to 16), long video ch. 6 | GPS World, "3 atomic clocks fail on 1 Indian satellite; replacement prepped", 30 Jan 2017: https://www.gpsworld.com/3-atomic-clocks-fail-on-1-indian-satellite-replacement-prepped/ (quotes ISRO chairman A.S. Kiran Kumar) | read (secondary, trade press quoting ISRO) |
+| I2 | Shubhanshu Shukla (ISRO) flew Axiom Mission 4 in 2025 and spent 18 days aboard the ISS; Axiom: "the first time astronauts from India, Poland, and Hungary have conducted a mission on board the International Space Station"; splashdown 15 Jul 2025 | Reel 6 (lines 1, 3, 8), Reel 5 (line 17), long video ch. 7 | ISRO: https://www.isro.gov.in/Axiom04_mission_successfully_concluded_return_ISRO_Gaganyatri_ShubhanshuShukla.html ("18-day scientific mission aboard the ISS"); Axiom Space: https://www.axiomspace.com/mission-blog/ax4-splashes-down ; The National, 15 Jul 2025 | read |
+| I3 | GRAPES-3 at TIFR's Cosmic Ray Laboratory in Ooty, Tamil Nadu, is "home to the world's largest muon telescope", made of nearly 4,000 proportional counters | Reel 3 (lines 1, 14, 15), Reel 2 (line 18), long video ch. 4 | TIFR scitalks event page: https://scitalks.tifr.res.in/event/8168/ ; SciPost Phys. Proc. 13, 021 (2023), "Highlights of the results from the GRAPES-3 experiment" (560 m² muon telescope; search summary) | read (TIFR page) |
+| I4 | Hanle, Ladakh is India's first Dark Sky Reserve, meant to protect the night sky from light pollution | Reel 7 (line 9), long video ch. 10 | Outlook India Traveller, 20 Jun 2022 (updated 18 Jan 2024): https://outlookindia.com/travel/ladakh-opens-first-dark-sky-reserve-to-boost-astro-tourism-news-203422 ; IIA page https://www.iiap.res.in/outreach/hdsr/about/ (returned 503 on 8 Nov) | read (secondary) |
+| I5 | Subrahmanyan Chandrasekhar studied at Presidency College, Madras; the Chandrasekhar limit (about 1.44 solar masses) is the maximum mass of a white dwarf, above which a stellar remnant collapses into a neutron star or black hole; he shared the 1983 Nobel Prize in Physics (with William Fowler) "for his theoretical studies of the physical processes of importance to the structure and evolution of the stars" | Reel 5 (lines 13 to 15), long video ch. 8 | https://en.wikipedia.org/wiki/Subrahmanyan_Chandrasekhar (nobelprize.org returned 403 on 8 Nov; re-check the citation there before the long video) | read (secondary) |
+
+Notes:
+- **Reel 6:** IV-AI says "pehli baar India ke astronaut ne ISS pe mission kiya", which follows Axiom's wording. It does not say "first Indian in space": that was Rakesh Sharma, 1984.
+- **Reel 5:** Chandrasekhar is shown as an illustration, not a photo.
+- **Reel 6:** Shukla appears only in an official, credited photo after its licence is checked, never as an AI likeness.
+- **Reel 4:** "Shimla is higher than Mumbai" is common geography, used without a number.
 
 ## Platform facts used in the plan (not science, read 27 Oct 2026)
 

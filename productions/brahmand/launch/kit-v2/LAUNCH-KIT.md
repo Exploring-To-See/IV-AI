@@ -20,7 +20,7 @@ It replaces the Ishu-era kit of 4 to 5 Nov: `launch/WEEK1-PACKAGE.md`, the Insta
 
 | When | You | Us |
 |---|---|---|
-| **This week (9 to 13 Nov)** | 1. Approve the Week 1 scripts (Reel 1 draft 3, Reels 2 to 7, `scripts/ep01-parts/v6-ivai-log/`). 2. Create both accounts, **kept private**, with sections 2 and 3 (about 1 hour). 3. Say yes to the credits (section 9). | Voice all 7 Reels (Manav), build Reel 1, send you a 540×960 preview |
+| **This week (9 to 13 Nov)** | 1. Approve the Week 1 scripts (Reel 1 draft 4, Reels 2 to 7 draft 2, `scripts/ep01-parts/v6-ivai-log/`). 2. Create both accounts, **kept private**, with sections 2 and 3 (about 1 hour). 3. Say yes to the credits (section 9). | Voice all 7 Reels (Manav), build Reel 1, send you a 540×960 preview |
 | **14 to 19 Nov** | Watch each preview and say OK or fix | Build Reels 2 to 7, the teaser, the trailer and the long video; 1080×1920 masters |
 | **Fri 20 Nov, 7:30 PM** | **Go public** and post the "Meet IV-AI" teaser | Captions and pinned comments ready |
 | **Sun 22 to Sat 28 Nov** | Post daily (section 5), reply to comments in the first hour | Daily numbers in a sheet; fixes before the next Reel |
@@ -136,7 +136,7 @@ All files are in `launch/kit-v2/out/`. The build script is `src/build.cjs`.
 | Reel 3 | `cover-r3-muons.jpg` | THESE **SHOULDN'T** REACH THE GROUND |
 | Reel 4 | `cover-r4-head-feet.jpg` | YOUR HEAD IS **OLDER** THAN YOUR FEET |
 | Reel 5 | `cover-r5-black-hole.jpg` | 6 HOURS HERE = **36 MIN YOUNGER** |
-| Reel 6 | `cover-r6-astronauts.jpg` | ASTRONAUTS COME HOME **YOUNGER** |
+| Reel 6 | `cover-r6-astronauts.jpg` | HE CAME HOME **YOUNGER** |
 | Reel 7 | `cover-r7-past.jpg` | YOU SEE **THE PAST** EVERY NIGHT |
 
 **Long-video thumbnails** (upload all three to YouTube's Test & Compare and let it pick):
@@ -164,7 +164,7 @@ All files are in `launch/kit-v2/out/`. The build script is `src/build.cjs`.
 | Tue 24 Nov | 7:30 PM | Reel 3: These shouldn't reach the ground | Short | `WEEK1.md` |
 | Wed 25 Nov | 7:30 PM | Reel 4: Your head is older than your feet | Short | `WEEK1.md` |
 | Thu 26 Nov | 7:30 PM | Reel 5: 6 hours here = 36 min younger | Short | `WEEK1.md` |
-| Fri 27 Nov | 7:30 PM | Reel 6: Astronauts come home younger | Short | `WEEK1.md` |
+| Fri 27 Nov | 7:30 PM | Reel 6: An Indian astronaut came home younger (Shubhanshu Shukla) | Short | `WEEK1.md` |
 | Sat 28 Nov | 10:30 AM | Reel 7: You see the past every night | Short | `WEEK1.md` |
 | Sat 28 Nov | 7:30 PM | Story: "Full story is live" with a link sticker | **Long video: TIME** (about 18 min) | `WEEK1.md`, last section |
 
@@ -178,7 +178,7 @@ Every Reel ends on "Kal: ...", so each one sells the next. The same 1080×1920 m
 > Namaste. Main IV-AI hoon, ek chhota sa satellite. Upar se universe dekhta hoon, aur tumhe uski true stories sunaata hoon. Hindi mein. Har fact, source ke saath. Pehla season: TIME. Kya time travel real hai? Sunday se, roz ek story.
 
 **Trailer, "7 days of TIME"** (about 30 s, 69 words). Picture: one fast flash per Reel, cut from the Reels' own footage, each on its hook; a clock ticks under it all.
-> Ek hafta. Saat true stories. Tum roz time travel karte ho. 1971 mein clocks ne duniya ghoomi, aur wapas aake match nahi kiye. Kuch particles ko zameen tak pahunchna hi nahi chahiye. Tumhara head tumhare feet se zyada age karta hai. Black hole ke paas 6 ghante, 36 minute younger. Astronauts wapas aate hain younger. Aur tum har raat past dekhte ho. IV-AI Brahmand. Season 1: TIME. Sunday se.
+> Ek hafta. Saat true stories. Tum roz time travel karte ho. 1971 mein clocks ne duniya ghoomi, aur wapas aake match nahi kiye. Kuch particles ko zameen tak pahunchna hi nahi chahiye. Tumhara head tumhare feet se zyada age karta hai. Black hole ke paas 6 ghante, 36 minute younger. Ek Indian astronaut wapas aaya, thoda younger. Aur tum har raat past dekhte ho. IV-AI Brahmand. Season 1: TIME. Sunday se.
 
 Facts: the same as the Reels (FACT-CHECK F12 to F52, N1 to N5); nothing new.
 
@@ -243,6 +243,6 @@ Everything else is free:
 1. **Launch date:** Sun 22 Nov (recommended), or Sun 15 Nov (tight).
 2. **Credits:** about 320 for Week 1 (recommended: yes, checked before and after each call).
 3. **Profile picture:** your IV-AI render in a Marigold ring (`out/profile-picture-800.png`, recommended; it matches the videos), or the earlier 3D badge from 27 Oct.
-4. **Scripts:** approve Reel 1 draft 3 and Reels 2 to 7, or mark the lines to change.
+4. **Scripts:** approve Reel 1 draft 4 and Reels 2 to 7 (draft 2), or mark the lines to change.
 
-**Answered 8 Nov (Ishan):** launch Sun 22 Nov; about 320 credits approved; profile picture = his IV-AI render; scripts approved with changes (changes to come).
+**Answered 8 Nov (Ishan):** launch Sun 22 Nov; about 320 credits approved; profile picture = his IV-AI render; scripts approved with changes: more India angle, punchier hooks, more natural Hindi on all 7, done in Reel 1 draft 4 and Reels 2 to 7 draft 2.

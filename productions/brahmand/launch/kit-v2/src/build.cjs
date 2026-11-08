@@ -41,7 +41,7 @@ const covers = [
   { id: 'cover-r3-muons', plate: 'plates/r3.jpg', log: 'Log 003', text: 'These <em>shouldn’t</em> reach the ground', ivai: { w: 300, x: 700, y: 300, r: 10 } },
   { id: 'cover-r4-head-feet', plate: 'plates/r4.jpg', log: 'Log 004', text: 'Your head is <em>older</em> than your feet', ivai: { w: 300, x: 690, y: 520, r: 6 } },
   { id: 'cover-r5-black-hole', plate: 'plates/r5.png', log: 'Log 005', text: '6 hours here = <em>36 min younger</em>', ivai: { w: 250, x: 760, y: 330, r: 14 } },
-  { id: 'cover-r6-astronauts', plate: 'plates/r6.jpg', log: 'Log 006', text: 'Astronauts come home <em>younger</em>', ivai: { w: 320, x: 640, y: 380, r: -6 } },
+  { id: 'cover-r6-astronauts', plate: 'plates/r6.jpg', log: 'Log 006', text: 'He came home <em>younger</em>', ivai: { w: 320, x: 640, y: 380, r: -6 } },
   { id: 'cover-r7-past', plate: 'plates/r7.jpg', log: 'Log 007', text: 'You see <em>the past</em> every night', ivai: { w: 300, x: 700, y: 320, r: 8 } },
 ];
 function coverHTML(c) {
