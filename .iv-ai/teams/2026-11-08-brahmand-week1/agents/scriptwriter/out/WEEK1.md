@@ -201,7 +201,7 @@ Posting copy
 | 6 | Set-up | Mere GPS cousins ke upar, gravity jeet jaati hai. Clock fast. | The rope slides to "gravity" beside a GPS satellite; "+45 / −7". | F28 |
 | 7 | The problem | ISS pe ulta hota hai. Wo bahut neeche hai, toh gravity ka fark chhota. Aur speed bahut zyada. | The rope jerks the other way beside the ISS. | F34 |
 | 8 | The problem | Toh speed jeet jaati hai, aur clock slow chalta hai. | The ISS clock ticks slightly behind a ground clock. | F34 |
-| 9 | The turn | Hamare hisaab se, 18 din mein unhone lagbhag 0.44 milliseconds kam age kiya. | "0.44 ms" lands big. Eye-glint chime. | F54 (our arithmetic) |
+| 9 | The turn | Hamare hisaab se, 18 din mein Shukla ne lagbhag 0.44 milliseconds kam age kiya. | "0.44 ms" lands big. Eye-glint chime. | F54 (our arithmetic) |
 | 10 | The turn | Aur 6 mahine rehne waale astronauts? Around 4.5 milliseconds. | A calendar flips six months; "4.5 ms". | F34 (our arithmetic) |
 | 11 | Payoff | Chhota hai na? Par ye real time travel hai, future ki taraf. | The capsule splashes down; a smiling crew steps out (illustration). | F32 |
 | 12 | Payoff | Ab socho, speed of light ke kareeb. Hamare hisaab se, 99.5% speed pe rocket ka clock around 10 times slow. | A sleek rocket at near-light speed; star streaks. "99.5% c". | F37 (our arithmetic) |
