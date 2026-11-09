@@ -138,7 +138,7 @@ New first line: "Saat din. Saat true stories. Sab time ki, sab sach." Then the f
 | 15 | One satellite's three clock lights go dark, one by one | a | kit satellite prop with 3 lamps | 0 |
 | 16 | The satellite still blinks; its line to the map fades | a | kit | 0 |
 | 17 | Back up to orbit: city lights below, IV-AI looking down | c | C3: composed frame of IV-AI over the kit's night Earth, slow drift | 3 |
-| 18 | IV-AI waves (cable arm); Earth turns; end pill "Kal: 1971, two clocks fly round the world" | a | kit | 0 |
+| 18 | IV-AI waves (cable arm); Earth turns; end pill "Tomorrow: 1971, four clocks fly round the world" | a | kit | 0 |
 | | **Reel 1:** 3 (c) = 9 · 2 (d) = 12 · voice 6 | | | **27** |
 
 ### Reel 2: The clocks came back disagreeing (about 255 words, about 104 s; voice 6)
@@ -170,7 +170,7 @@ The heist opens on the end (H1), so the 1970s lab moves from row 10 to frame 0, 
 | 15 | A window seat over India at dusk, the wing lit | a → c | existing `c04-plane`, graded; C4 only if it fails the preview | 0 (3 if C4) |
 | 16 | A wristwatch ticks on the passenger's wrist | a | kit clock as a wristwatch, hand only | 0 |
 | 17 | ★ H4: IV-AI loops round Earth and winks ("bina ticket ke") | d | D2: IV-AI ref + kit Earth still; 5 s | 6 |
-| 18 | End pill: "Kal: the particles that shouldn't reach you" | a | kit | 0 |
+| 18 | End pill: "Tomorrow: the particles that shouldn't reach you" | a | kit | 0 |
 | | **Reel 2:** 3 (c) = 9 (+3 if C4) · 2 (d) = 12 · voice 6 | | | **27 (30 with C4)** |
 
 ### Reel 3: These shouldn't get past 660 m (about 250 words, about 101 s; voice 6)
@@ -196,7 +196,7 @@ New line 1: "Inhe lagbhag 660 metre mein khatam ho jaana chahiye. Phir bhi ye Oo
 | 14 | ★ H4: IV-AI swoops down over Ooty's hills to a long hall of steel tubes | d | D2: IV-AI ref + our painted ridge and hall (an illustration, labelled as one); 5 s | 6 |
 | 15 | Rows of counters light up as muons pass | a | kit: a three.js grid of tubes lighting in a ripple (deterministic) | 0 |
 | 16 | A muon lands beside a chai cup on a hill-station balcony; IV-AI peeks in (kit layer) | c | C3: composed balcony + the style-frame chai glass art (ours) + IV-AI image | 3 |
-| 17 | End pill: "Kal: your head is older than your feet" | a | kit | 0 |
+| 17 | End pill: "Tomorrow: your head is older than your feet" | a | kit | 0 |
 | | **Reel 3:** 3 (c) = 9 · 2 (d) = 12 · voice 6 | | | **27** |
 
 ### Reel 4: Your head is older than your feet (249 words, about 101 s; voice 6)
@@ -218,7 +218,7 @@ New line 1: "Inhe lagbhag 660 metre mein khatam ho jaana chahiye. Phir bhi ye Oo
 | 13 | "+16 µs / lifetime" glows beside the window | a | kit | 0 |
 | 14 | A person standing; a bracket head to feet, "+476 ns" | a | diagram silhouette | 0 |
 | 15 | A hill town at night, warm lights, a toy-train track | c | C3: composed painted hill town (generic, no real landmark) | 3 |
-| 16 | ★ H3: IV-AI turns towards a faint black-hole glow; end pill "Kal: 6 hours near a black hole" | a | kit + a small render of our black-hole shader | 0 |
+| 16 | ★ H3: IV-AI turns towards a faint black-hole glow; end pill "Tomorrow: 6 hours near a black hole" | a | kit + a small render of our black-hole shader | 0 |
 | | **Reel 4:** 3 (c) = 9 · 0 (d) · voice 6 | | | **15** (was 21) |
 
 ### Reel 5: 6 hours here = 36 min younger (259 words, about 105 s; voice 6)
@@ -241,7 +241,7 @@ New line 1: "Inhe lagbhag 660 metre mein khatam ho jaana chahiye. Phir bhi ye Oo
 | 14 | A dying star shrinks; a scale reads "Chandrasekhar limit" | a | kit | 0 |
 | 15 | The star collapses into a dark point; "Nobel 1983" | a | kit | 0 |
 | 16 | ★ H3: IV-AI backs away from the disc with a nervous smile | d | D1: IV-AI ref + our shader still; 5 s | 6 |
-| 17 | End pill: "Kal: an Indian astronaut came home younger" | a | kit | 0 |
+| 17 | End pill: "Tomorrow: an Indian astronaut came home younger" | a | kit | 0 |
 | | **Reel 5:** 0 (c) · 1 (d) = 6 · voice 6 | | | **12** (was 15) |
 
 ### Reel 6: Higher up. Yet he aged less (about 228 words, about 93 s; voice 5)
@@ -266,7 +266,7 @@ New line 1: "Upar time fast chalta hai, na? Par Shubhanshu Shukla 18 din space s
 | 14 | The rocket strains at a glowing wall | a | kit | 0 |
 | 15 | An energy bar climbs off the screen | a | kit | 0 |
 | 16 | ★ H3: IV-AI pats the rocket and grins | d | D2: IV-AI ref + our kit rocket still; 5 s | 6 |
-| 17 | End pill: "Kal: you see the past every night" | a | kit | 0 |
+| 17 | End pill: "Tomorrow: you see the past every night" | a | kit | 0 |
 | | **Reel 6:** 1 (c) = 3 · 1 (d) = 6 · voice 5 | | | **14** (was 20) |
 
 ### Reel 7: No telescope. 2.5 million-year-old light (about 230 words, about 93 s; voice 5)

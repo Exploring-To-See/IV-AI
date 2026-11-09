@@ -412,7 +412,7 @@ export function frame(kit, S, t) {
       const [x, y, sz] = move(kit, t, s.t0, [W / 2, 290 * U, 0.44 * W], [W / 2, 330 * U, 0.42 * W], { kind: "glide", dur: 0.9 });
       drawIvai(kit, S, t, x, y, sz, { eyes: "happy", rot: 0.12 * Math.sin(t * 3) });
       const wk = at("kal");
-      fx.tag(g, { x: W / 2, y: 74 * U, t, t0: wk - 0.05, code: "KAL · LOG 002", label: "" });
+      fx.tag(g, { x: W / 2, y: 74 * U, t, t0: wk - 0.05, code: "TOMORROW · LOG 002", label: "" });
       fx.headline(g, { x: W / 2, y: 124 * U, size: 30 * U, lines: ["1971: FOUR CLOCKS", "FLY ROUND THE WORLD"], t, t0: wk + 0.3, maxW: 480 * U });
       const e0 = S.end + 0.2;
       fx.headline(g, { x: W / 2, y: 640 * U, size: 44 * U, lines: ["*IV-AI* BRAHMAND"], t, t0: e0 });
