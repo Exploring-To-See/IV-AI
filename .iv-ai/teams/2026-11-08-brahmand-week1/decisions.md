@@ -1,1 +1,2 @@
 - 2026-11-08: Ran /team for "use all IV-AI resources" on Week 1. One wave of 7 specialists (general-purpose agents with team-kit personas; team-kit agent types are not in this session's agent list). Why: CLAUDE.md asks for /team when more than one specialist is needed.
+- 2026-11-09: Wave 1 stopped on the account's 5-hour usage limit (reset 23:50 UTC); all 7 specialists resumed from their saved transcripts, not restarted, so no work was lost.
