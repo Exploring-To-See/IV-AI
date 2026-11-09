@@ -42,3 +42,4 @@ productions/brahmand/shorts/public/brahmand/*/*.wav
 # team downloads: originals are re-downloadable from their record.json; keep only what a build uses
 .iv-ai/teams/*/agents/*/out/**/*-orig.jpg
 .iv-ai/teams/*/agents/*/out/nasa-previews/
+.iv-ai/teams/*/agents/*/out/render/_*.html
