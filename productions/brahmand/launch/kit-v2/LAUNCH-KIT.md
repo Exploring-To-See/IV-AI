@@ -31,7 +31,7 @@ It replaces the Ishu-era kit of 4 to 5 Nov: `launch/WEEK1-PACKAGE.md`, the Insta
 
 | When | You | Us |
 |---|---|---|
-| **This week (9 to 13 Nov)** | 1. Approve the Week 1 scripts (Reel 1 draft 4, Reels 2 to 7 draft 2, `scripts/ep01-parts/v6-ivai-log/`). 2. Create both accounts, **kept private**, with sections 2 and 3 (about 1 hour). 3. Say yes to the credits (section 9). | Voice all 7 Reels (Manav), build Reel 1, send you a 540×960 preview |
+| **This week (9 to 13 Nov)** | 1. Approve the Week 1 scripts (Reel 1 draft 5, Reels 2 to 7 draft 3, `scripts/ep01-parts/v6-ivai-log/`). 2. Create both accounts, **kept private**, with sections 2 and 3 (about 1 hour). 3. Say yes to the credits (section 9). | Voice all 7 Reels (Manav), build Reel 1, send you a 540×960 preview |
 | **14 to 19 Nov** | Watch each preview and say OK or fix | Build Reels 2 to 7, the teaser, the trailer and the long video; 1080×1920 masters |
 | **Fri 20 Nov, 7:30 PM** | **Go public** and post the "Meet IV-AI" teaser | Captions and pinned comments ready |
 | **Sun 22 to Sat 28 Nov** | Post daily (section 5), reply to comments in the first hour | Daily numbers in a sheet; fixes before the next Reel |
@@ -69,7 +69,7 @@ Follow `research/social/brahmand-instagram-2026-11/PLAYBOOK.md` steps 1 to 5, **
 | AI-generated profile label | **Off** (IV-AI is not a person); turn on **AI info** on every Reel instead |
 | Privacy | **Private until Fri 20 Nov**, then Public just before the teaser |
 
-**Bio:**
+**Bio** (current version below; the team copywriter proposes a tighter 139-character bio and a rewritten channel description in `PUBLISH-PACKS.md`, which is your pick):
 ```
 True space stories, told by a satellite 🛰️
 Space & time in Hindi, as stories. Every fact sourced.

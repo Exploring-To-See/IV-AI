@@ -4,3 +4,6 @@
 - 2026-11-09: Long-video control title is a statement ('Time Travel to the Future Has Already Happened. The Past? (in Hindi)'), per the Hindi creator study (statement beats question). Strategist titles win over copywriter titles (board rule).
 - 2026-11-09: R13: Reel 1 frame 0 shows IV-AI at cover size (>=22% width, LOG 001 legible), not a small moving light (orchestrator; producer's rule wins over T1's sketch because the cover is frame 0).
 - 2026-11-09: Frame-0 rule adopted: cover = frame 0 + hook card from the same timeline; IV-AI always our kit layer, never a HeyGen redraw, in frame 0.
+- 2026-11-09: Series label uses a comma, not a middle dot ('IV-AI's Log 00N, Season 1: TIME'), because ig-human flags the dot.
+- 2026-11-09: Captions keep their sources and credits (635 to 948 characters) instead of T4's 150 to 300 suggestion; the bio promises 'every fact sourced'.
+- 2026-11-09: v3 covers and thumbnails replace kit v2 (v2 kept in out-v2/); team outputs merged into productions/brahmand.

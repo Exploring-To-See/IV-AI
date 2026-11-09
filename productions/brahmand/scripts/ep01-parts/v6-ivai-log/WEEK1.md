@@ -1,5 +1,7 @@
 # IV-AI Brahmand, Week 1 "TIME": Reels 2 to 7 in the IV-AI's log format (draft 3, 9 Nov 2026)
 
+> **Final posting copy lives in `launch/kit-v2/PUBLISH-PACKS.md`** (titles, captions, descriptions, pins). The "Posting copy" blocks below are drafts kept for history.
+
 Ishan, 8 Nov, on draft 1: approved "with changes", on all 7 Reels:
 - **More India angle**
 - **Punchier hooks**

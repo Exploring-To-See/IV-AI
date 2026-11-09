@@ -22,7 +22,7 @@
   "accept": [
    "see brief"
   ],
-  "status": "doing",
+  "status": "done",
   "attempts": 1,
   "result": "agents/scriptwriter/out/CHANGES.md",
   "wave": 1
@@ -78,7 +78,7 @@
   "accept": [
    "see brief"
   ],
-  "status": "doing",
+  "status": "done",
   "attempts": 1,
   "result": "agents/designer/out/DESIGN-REVIEW.md",
   "wave": 1
@@ -110,7 +110,7 @@
    "T6",
    "T7"
   ],
-  "status": "todo",
+  "status": "done",
   "wave": 2
  }
 ]
