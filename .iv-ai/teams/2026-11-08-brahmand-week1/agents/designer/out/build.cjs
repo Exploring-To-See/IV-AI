@@ -1,11 +1,12 @@
 // IV-AI Brahmand launch kit v3 (designer, team 2026-11-08-brahmand-week1): covers, thumbnails, banner,
-// profile picture, watermark, "Start here" highlight, Instagram profile preview, plus checks and small previews.
+// profile picture, watermark, "Start here" highlight, Instagram profile preview, plus render/check-report.json.
+// Then tools/previews.py (true-size previews) and tools/sheet.cjs (before-after.html/.jpg).
 // Changed from kit-v2/src/build.cjs: see DESIGN-REVIEW.md next to this file.
 //
 // Run from productions/brahmand (PowerShell or bash):
 //   node ../../.iv-ai/teams/2026-11-08-brahmand-week1/agents/designer/out/build.cjs
 // OUT defaults to ./render next to this file; set the OUT environment variable to write elsewhere.
-// NASA photos are read from the nasa-<id>/ folders next to this file (public domain, credit "NASA"; see DESIGN-REVIEW.md).
+// NASA photos are read from nasa-<id>/<id>-4000.jpg next to this file (4000 px copies of the NASA originals; credit "NASA"; see DESIGN-REVIEW.md).
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
@@ -17,7 +18,7 @@ const OUT = path.resolve(process.env.OUT || path.join(HERE, 'render'));
 const PREV = path.join(OUT, 'preview');
 const fileUrl = (abs) => 'file://' + abs.split(path.sep).join('/');
 const u = (p) => fileUrl(path.join(ROOT, p));
-const nasa = (id) => fileUrl(path.join(HERE, `nasa-${id}`, `${id}-orig.jpg`));
+const nasa = (id) => fileUrl(path.join(HERE, `nasa-${id}`, `${id}-4000.jpg`));
 const C = { night: '#0B1026', abyss: '#060915', panel: '#161D44', line: '#2A3366', star: '#F5F0E6', mist: '#A9B1D6', gold: '#FFB547', rim: '#9FB4FF' };
 const ivai = (pose = 'neutral') => (pose === 'cutout' ? u('cast-final/ivai/ivai-cutout.png') : u(`cast-final/ivai/stills/${pose}.png`));
 
@@ -76,7 +77,7 @@ const ivaiImg = (i, num) => `<div class="ivai" data-x="${i.x}" data-y="${i.y}" d
 const covers = [
   { id: 'cover-0a-meet-ivai', layout: 'bottom',
     plate: { src: nasa('iss074e0759993'), size: 'auto 128%', pos: '66% 86%', filter: 'brightness(.95) saturate(1.05)' }, credit: 'Earth from the ISS, over southern India. Photo: NASA',
-    ivai: { pose: 'happy', w: 900, x: 90, y: 260, r: -4 } },
+    ivai: { pose: 'happy', w: 860, x: 110, y: 250, r: -4 } },
   { id: 'cover-0b-trailer', layout: 'bottom',
     plate: { src: u('launch/kit-v2/plates/tr.jpg'), pos: '50% 100%', size: 'auto 112%' },
     ivai: { pose: 'surprised', w: 600, x: 250, y: 250, r: 6 } },
@@ -96,7 +97,7 @@ const covers = [
     plate: { src: u('launch/kit-v2/plates/r5.png'), pos: '50% 0%', size: 'auto 112%' },
     ivai: { pose: 'surprised', w: 560, x: 260, y: 220, r: 10 } },
   { id: 'cover-r6-astronauts', layout: 'bottom',
-    plate: { src: nasa('iss073e0249492'), size: 'auto 110%', pos: '41.5% 100%', filter: 'brightness(.78) saturate(.9)' }, credit: 'The Ax-4 Dragon approaching the ISS, 26 June 2025. Photo: NASA',
+    plate: { src: nasa('iss073e0249492'), size: 'auto 110%', pos: '45% 100%', filter: 'brightness(.78) saturate(.9)' }, credit: 'The Ax-4 Dragon approaching the ISS, 26 June 2025. Photo: NASA',
     ivai: { pose: 'happy', w: 560, x: 170, y: 220, r: -6 } },
   { id: 'cover-r7-past', layout: 'bottom',
     plate: { src: nasa('PIA04921'), size: 'auto 150%', pos: '50% 60%', filter: 'brightness(1.05) saturate(1.1)' }, credit: 'The Andromeda galaxy in ultraviolet (GALEX). Image: NASA/JPL-Caltech',
@@ -129,7 +130,7 @@ const thumbs = [
     plate: { src: nasa('iss073e0685684'), size: '1280px auto', pos: '50% 0%', rot: true, filter: 'brightness(1.05)' }, ivai: { pose: 'talk', w: 430, x: 800, y: 20, r: -8 } },
   // C: many concrete true stories, on our black-hole shader
   { id: 'thumb-c-36-min-younger', box: [56, 660],
-    plate: { src: u('launch/kit-v2/plates/w-bh.png'), size: '1800px auto', pos: '-40px 50%' }, ivai: { pose: 'surprised', w: 400, x: 380, y: 350, r: 10 } },
+    plate: { src: u('launch/kit-v2/plates/w-bh.png'), size: '1800px auto', pos: '-40px 50%' }, ivai: { pose: 'surprised', w: 400, x: 410, y: 342, r: 10 } },
 ];
 function thumbHTML(t0) {
   const t = { ...t0, ...words('thumbs', t0.id) };
@@ -257,7 +258,7 @@ const measure = () => [...document.querySelectorAll('#block, .t, .chip, .safe, .
     const art = { x0: Math.round(ax0), y0: Math.round(ay0), x1: Math.round(ax1), y1: Math.round(ay1) };
     const corner = { x0: 1060, y0: 600, x1: 1280, y1: 720 }; // YouTube timestamp badge zone
     const hits = !(art.x1 < corner.x0 || art.y1 < corner.y0);
-    report.items[t.id] = { block, titleFontPx: boxes.find((x) => /\bt\b/.test(x.cls)).font, ivaiArt: art, timestampCornerClear: !hits, textClearOfIvai: block.x1 <= art.x0 || block.y1 <= art.y0 };
+    report.items[t.id] = { block, titleFontPx: boxes.find((x) => /\bt\b/.test(x.cls)).font, ivaiArt: art, timestampCornerClear: !hits, textClearOfIvai: boxes.filter((x) => /\b(t|chip)\b/.test(x.cls)).every((x) => x.x1 <= art.x0 || x.y1 <= art.y0 || x.x0 >= art.x1 || x.y0 >= art.y1) };
   }
   const banner = await shot('youtube-banner-2560x1440', 2560, 1440, bannerHTML());
   const bsafe = { x0: 507, x1: 2053, y0: 508, y1: 931 };

@@ -12,7 +12,7 @@ What draft 2 does:
 - **Hooks:** the first line is now the twist itself, before "Main IV-AI hoon".
 - **Hindi:** the Hindi joins are warmer ("yaar", "na", "suno", "socho", "ekdum"). Science words stay English.
 
-**Draft 3** (team 2026-11-08-brahmand-week1, 9 Nov). T1's hook winners are merged, plus T7's picture rules: no crew faces, Chandrasekhar from behind, no drawn border maps. The fact fixes: Reel 2's clocks flew round the world twice, not once, and the 1983 Nobel is "shared". Reel 3 no longer says the muons "cannot" reach the ground. Reel 7 says the 25 lakh years is Andromeda's light only. Story shapes are made real (T4): Reel 2 is a heist with timeline chips, Reel 4 one continuous zoom with no problem beat, Reel 7 rising wonder with no problem or turn, and the key number lands between 44 s and 65 s. Only Reels 1 and 2 introduce IV-AI by name; Reels 3 to 7 keep it first person without "Main IV-AI hoon". IV-AI orbits at GPS height (series canon, orchestrator 9 Nov). Every Reel ends on a personal IV-AI line before "Kal:", and verbs moved to English. Line by line: `CHANGES.md` in the team folder.
+**Draft 3** (team 2026-11-08-brahmand-week1, 9 Nov). T1's hook winners are merged, plus T7's picture rules: no crew faces, Chandrasekhar from behind, no drawn border maps. The fact fixes: Reel 2's clocks flew round the world twice, not once, and the 1983 Nobel is "shared". Reel 3 no longer says the muons "cannot" reach the ground. Reel 7 says the 25 lakh years is Andromeda's light only. Story shapes are made real (T4): Reel 2 is a heist with timeline chips, Reel 4 one continuous zoom with no problem beat, Reel 7 rising wonder with no problem or turn, and the key number lands between 44 s and 65 s. Only Reels 1 and 2 introduce IV-AI by name; Reels 3 to 7 keep it first person without "Main IV-AI hoon". IV-AI orbits at GPS height (series canon, orchestrator 9 Nov). Every Reel ends on a personal IV-AI line before "Kal:", and verbs moved to English. T3's fact fixes (`agents/fact-checker/out/CLAIMS-AUDIT.md` sections 1 and 2) are applied last and outrank everything above. They cover Rossi–Hall's qualitative result, 4.6 km, Andromeda-only light, "clock slow", the gravity-only 45 µs, lifetime chips, NASA's credit, and the posting-copy and long-video fixes it lists. Line by line: `CHANGES.md` in the team folder.
 
 **TTS:** the VO column is also the caption, so numbers stay digits here. The TTS text spells numbers as spoken English words (producer's step, `tts.txt`); suggested spoken forms are in `CHANGES.md`.
 
@@ -55,19 +55,19 @@ Each Reel has its own world and story shape, so no two look like one template (Y
 | 6 | The catch | Plane mein dono hain, speed bhi aur height bhi. Toh jeetega kaun? Fark itna chhota ki sirf atomic clock pakad paaye. | Split: speed lines (−) and altitude (+) on two meters, the needles wrestling; IV-AI looks from one to the other. | F11, F14 |
 | 7 | The twist | Ab twist suno. Earth khud ghoomti hai, west se east. | Pull out: Earth spinning under the plane's path. | F14 |
 | 8 | The twist | Toh Earth ke centre se dekho, east jaane waala plane Earth se bhi tez. West waala, Earth se slow. | Two planes on the globe, one with long speed lines, one short. | F14 |
-| 9 | The bet (prediction) | Prediction: east waale clocks time lose karenge. West waale time gain karenge. | Two counters: "east −", "west +". | F13 |
+| 9 | The bet (prediction) | Prediction: east trip pe clocks time lose karenge. West trip pe gain karenge. | Two counters: "east −", "west +". | F13 |
 | 10 | The reveal (back at the lab) | Phir aaya result ka din. Clocks ko US Naval Observatory ke clocks se compare kiya gaya. | Back to the lab from the hook: the four boxes wheeled in like a heist's loot, the "≠" blinking again. IV-AI hovers at the window. | F12 |
-| 11 | The reveal | Result: east waale 59 nanoseconds peeche. West waale 273 nanoseconds aage. | "−59 ns" and "+273 ns" land big. Eye-glint chime. | F13 |
+| 11 | The reveal | Result: east trip pe 59 nanoseconds peeche. West trip pe 273 nanoseconds aage. | "−59 ns" and "+273 ns" land big. Eye-glint chime. | F13 |
 | 12 | The reveal | Aur theory ka prediction? Minus 40, aur plus 275. | The predicted numbers slide in beside the measured ones. | F13 |
 | 13 | The verdict | Nanosecond matlab ek second ka one-billionth. Itna chhota fark, phir bhi theory ke kaafi kareeb. | A second splits into a billion slivers. | F15, F13 (carried-over note: "came close", not "proved") |
 | 14 | The verdict (1972 onward) | 1972 mein ye Science journal mein publish hua. Baad ke aur precise clocks ne ise aur confirm kiya. | Timeline chips tick forward: "1972", "2010", "2022"; a drawn journal page (no scan), then newer clocks glow. | F13, F20, F22 |
 | 15 | The getaway: your flight (India) | Ab apni Delhi se Mumbai waali flight socho. Wahi commercial jet, wahi physics. | A window seat over India at dusk, the wing lit; IV-AI flies alongside, mirroring the 1971 shot. | F12, F14 |
-| 16 | The getaway: your flight (India) | Tumhara time bhi thoda badal raha hai. Bas itna kam, ki koi wristwatch pakad na sake. | A wristwatch ticks on the passenger's wrist, unbothered. | F10, F11, F20 |
+| 16 | The getaway: your flight (India) | Tumhara clock bhi thoda alag chal raha hai. Bas itna kam, ki koi wristwatch pakad na sake. | A wristwatch ticks on the passenger's wrist, unbothered. | F10, F11, F20 |
 | 17 | Sign-off | Wo clocks do baar duniya ghoome. Main toh roz ghoomta hoon, bina ticket ke. | IV-AI loops round Earth, winks. | F12, F24 |
 | 18 | Sign-off | Kal: aise particles jo zameen tak nahi aane chahiye. Phir bhi Ooty mein ek machine unhe pakadti hai. | End pill: "Kal: the particles that shouldn't reach you". | F16, I3 |
 
 Posting copy
-- **YouTube Short title:** They Flew Atomic Clocks Around the World. Time Changed. (in Hindi)
+- **YouTube Short title:** They Flew Atomic Clocks Around the World. The Clocks Disagreed. (in Hindi)
 - **Instagram caption, first line:** In 1971 two scientists flew atomic clocks around the world, and the clocks came back disagreeing.
 - **Hashtags:** #space #physics #einstein
 - **Pinned comment:** Agli flight pe time check karoge? 😄 Sources: Hafele & Keating, Science (1972); HyperPhysics; Wikipedia.
@@ -91,13 +91,13 @@ Posting copy
 | 5 | The mystery: the distance | Speed of light 3 lakh km per second hai. Muon itna fast bhi chale, toh bhi bas wahi 660 metre. | The hook's ruler drops again from the sky: "660 m". | F8, F17 (our arithmetic) |
 | 6 | The mystery | Matlab zameen tak aane se pehle hi, raaste mein khatam. | The ruler stops far above a mountain; the muon's timer hits zero; below, empty ground. | F16, F17 |
 | 7 | The investigation (1940) | Lekin 1940 mein Rossi aur Hall ne muons count kiye. Pahaad pe, Echo Lake, 3,240 metre pe. Aur neeche, Denver, 1,616 metre pe. | A 1940 bench with a clicking counter; a mountain, then a city. | F18 |
-| 8 | The evidence | Neeche bhi muons mile. Jitne bachne chahiye the, usse zyada. | The Denver counter keeps clicking. | F18 |
-| 9 | The solution | Wajah simple hai. Muons 99% speed of light se bhi tez chalte hain. Aur speed time ko slow karti hai. | A muon with speed lines; its timer slows. | F18, F10 |
+| 8 | The evidence | Neeche bhi muons mile. Aur ginti time dilation se roughly match hui. | The Denver counter keeps clicking. | F18 (Rossi–Hall: qualitative) |
+| 9 | The solution | Wajah simple hai. Ye muons 99% speed of light se bhi tez the. Aur speed clock ko slow karti hai. | A muon with speed lines; its timer slows. | F18, F10 |
 | 10 | The solution | Hamare hisaab se, 99% speed pe muon ka clock around 7 times slow. | "×7 slower" lands big. Eye-glint chime. | F50 (our arithmetic) |
-| 11 | The solution | Toh muon 660 metre ki jagah, lagbhag 4.7 km chal leta hai. | The ruler stretches down past the mountain, all the way to the ground. | F51 (our arithmetic) |
+| 11 | The solution | Toh muon 660 metre ki jagah, kam se kam 4.6 km chal leta hai. | The ruler stretches down past the mountain, all the way to the ground; "4.6 km+". | F51 (our arithmetic, corrected by T3: 0.99 c × 2.2 µs × 7.09 = 4,629 m; FACT-CHECK row still says 4.7 km) |
 | 12 | The solution | Muon ke liye bas 2.2 microseconds guzre. Hamare liye usse kaafi zyada. | Two timers side by side: the muon's, ours. | F10, F16 |
-| 13 | The verdict | Rossi aur Hall ke numbers rough the. Par direction ekdum saaf thi: time dilation. | Chip on screen: "Rossi & Hall: counts matched time dilation, roughly". | F18 |
-| 14 | The case today (India) | Aur aaj bhi ye muons count hote hain. Ooty mein TIFR ka GRAPES-3 hai, duniya ka sabse bada muon telescope. | IV-AI follows one muon down over Ooty's hills into a long hall of steel tubes. | I3 |
+| 13 | The verdict | Numbers rough the. Par direction ekdum saaf thi: time dilation. | Chip on screen: "Rossi & Hall: counts matched time dilation, roughly". | F18 |
+| 14 | The case today (India) | Aur aaj bhi ye muons count hote hain. Ooty mein TIFR ka GRAPES-3 hai, duniya ka sabse bada muon telescope. | IV-AI follows one muon down over Ooty's hills into a long hall of steel tubes; chip "TIFR, 2021". | I3 |
 | 15 | The case today (India) | Lagbhag 4,000 counters, in muons ko pakadne ke liye. | Rows of counters light up as muons pass; one lights up for IV-AI's muon. | I3 |
 | 16 | The case today (India) | Ooty mein pakda gaya har muon, ek chhota sa time traveller hai. | The muon lands beside a chai cup on a hill-station balcony. | F10, F18 |
 | 17 | Sign-off | Aur mujhse kahin tez. Mujhe thodi jealousy hoti hai. | IV-AI watches another muon streak past it, screen face sulking. | F18 |
@@ -107,7 +107,7 @@ Posting copy
 - **YouTube Short title:** These Particles Shouldn't Reach Earth. Einstein Explains Why They Do (in Hindi)
 - **Instagram caption, first line:** Muons should die long before they reach the ground. They don't, and India's GRAPES-3 in Ooty catches them.
 - **Hashtags:** #physics #science #space
-- **Pinned comment:** Ooty gaye ho kabhi? Ab agli baar muons ko hi bolna 😄 Sources: Rossi & Hall (1940); TIFR GRAPES-3; our arithmetic in the description.
+- **Pinned comment:** Ooty gaye ho kabhi? Ab agli baar muons ko hi bolna 😄 Sources: Rossi & Hall (Phys. Rev., 1941); TIFR GRAPES-3; our arithmetic in the description.
 
 ---
 
@@ -123,25 +123,25 @@ Posting copy
 |---|---|---|---|---|
 | 1 | Hook [T1, unchanged words] | Tumhara head tumhare feet se zyada age karta hai. Aur 20th floor waale, ground floor waalon se. | A Mumbai high-rise at dusk; one window on the 20th floor glows. Hook text. | F23, F53 |
 | 2 | Hook [T1, intro varied] | Mazaak nahi kar raha, yaar. Ye measure hua hai. | IV-AI peeks in at the window; "LOG 004". | F20 |
-| 3 | Zoom 1: Earth from orbit | 1915 mein Einstein ne kaha: gravity sirf pull nahi karti. Time ko bhi slow karti hai. | Space bends like a sheet under Earth; clocks slow near it. | F19, F20 |
-| 4 | Zoom 1: my orbit | Gravity jitni strong, time utna slow. Isliye upar mera clock roz 45 microseconds fast chalta hai. | IV-AI's own clock spinning a little faster than one on the ground below. | F20, F28 (IV-AI at GPS height: series canon) |
+| 3 | Zoom 1: Earth from orbit | Einstein ki 1915 waali theory: gravity sirf pull nahi karti. Clocks ko bhi slow karti hai. | Space bends like a sheet under Earth; clocks slow near it. | F19, F20 |
+| 4 | Zoom 1: my orbit | Gravity jitni strong, clock utna slow. Isliye upar, gravity se, mera clock roz 45 microseconds fast chalta hai. | IV-AI's own clock spinning a little faster than one on the ground below. | F20, F28 (IV-AI at GPS height: series canon) |
 | 5 | Zoom 2: down to a lab | Chalo, neeche zoom karte hain. Space se seedha ek lab tak. | One continuous push down from orbit, through cloud and city, into a lab window. No cut. | F20 |
 | 6 | Zoom 2: a lab | Yahan fark itna chhota ki normal clock kuch pakad hi nahi sakta. Chahiye duniya ke sabse precise clocks. | A wall clock shrugs; an atomic clock glows. | F11, F20 |
 | 7 | Zoom 2: a lab | 2010 mein America ki NIST lab ne do aluminium-ion atomic clocks liye. Ek ko doosre se sirf 33 centimetre upar rakha. | A lab: two clocks, one a foot higher. | F20 |
 | 8 | Zoom 2: a lab (the key number) | Upar waala clock fast chala. Ek foot ka fark, aur time badal gaya. | "33 cm" lands big. Eye-glint chime. | F20 |
-| 9 | Zoom 2: a lab | NIST ka hisaab: staircase pe do steps upar raho. 79 saal ki life mein, around 90 nanoseconds zyada age. | A staircase; a figure two steps up, "+90 ns / lifetime". | F21 |
+| 9 | Zoom 2: a lab | NIST ka hisaab: staircase pe do steps upar raho. 79 saal ki life mein, around 90 nanoseconds zyada age. | A staircase; a figure two steps up, "+90 ns / lifetime", chip "if you stayed there all your life". | F21 |
 | 10 | Zoom 2: a lab | Phir 2022 mein JILA lab ne strontium atoms ka ek cloud liya. Aur sirf 1 millimetre ki height pe time ka fark measure kiya. | A glowing atom cloud; a 1 mm ruler. | F22 |
 | 11 | Zoom 2: a lab | Ek millimetre, yaar. Universe har millimetre ka hisaab rakhta hai. | The ruler tick pulses. | F22 |
 | 12 | Zoom 3: a Mumbai high-rise (India) | Ab Mumbai ki ek building socho. 20th floor, lagbhag 60 metre upar. | The camera pulls out of the lab and drifts up the Mumbai high-rise; a "60 m" bracket from ground to the 20th floor. | F53 (our assumption: about 3 m a floor) |
-| 13 | Zoom 3: a Mumbai high-rise (India) | Hamare hisaab se, 79 saal mein around 16 microseconds zyada age. | "+16 µs / lifetime" glows beside the window. | F53 (our arithmetic) |
-| 14 | Zoom 3: across to Shimla (India) | Shimla waalon ka time bhi Mumbai waalon se thoda fast. Bas itna kam, ki koi feel nahi karta. | IV-AI drifts north to a hill town at night, warm lights, toy-train track. | F20 (Shimla is higher than Mumbai) |
-| 15 | Zoom 4: your body | Aur tumhara head, feet se 1.75 metre upar. 79 saal mein, lagbhag 476 nanoseconds zyada age. | Back in the Mumbai window: a person standing; a bracket head to feet, "+476 ns". The hook text returns. | F23 (our arithmetic) |
+| 13 | Zoom 3: a Mumbai high-rise (India) | Hamare hisaab se, 79 saal mein around 16 microseconds zyada age. | "+16 µs / lifetime" glows beside the window, chip "if you stayed there all your life". | F53 (our arithmetic) |
+| 14 | Zoom 3: across to Shimla (India) | Shimla waalon ke clocks bhi Mumbai se thoda fast. Bas itna kam, ki koi feel nahi karta. | IV-AI drifts north to a hill town at night, warm lights, toy-train track. | F20 (Shimla is higher than Mumbai) |
+| 15 | Zoom 4: your body | Aur tumhara head, feet se 1.75 metre upar. 79 saal mein, lagbhag 476 nanoseconds zyada age. | Back in the Mumbai window: a person standing; a bracket head to feet, "+476 ns", chip "if you stood all your life". The hook text returns. | F23 (our arithmetic) |
 | 16 | Sign-off | Toh agli baar koi bole tum down to earth ho, thank you bolna. Neeche waale thoda slow age karte hain. | IV-AI grins at the person in the window. | F20 |
 | 17 | Sign-off | Kal: ek jagah jahan ye fark seedha minutes ka ho jaata hai. Black hole. | End pill: "Kal: 6 hours near a black hole". | N1 |
 
 Posting copy
-- **YouTube Short title:** Your Head Is Older Than Your Feet (Measured) | in Hindi
-- **Instagram caption, first line:** Your head ages faster than your feet, and people on the 20th floor age faster than those on the ground floor. Here's the proof.
+- **YouTube Short title:** Your Head Is Older Than Your Feet (NIST Measured It) | in Hindi
+- **Instagram caption, first line:** Over a lifetime, your head ages faster than your feet, and people on the 20th floor age faster than those on the ground floor. Here's how we know.
 - **Hashtags:** #science #physics #einstein
 - **Pinned comment:** Tum kaun se floor pe rehte ho? 😅 Sources: NIST (2010); NIST/JILA (2022); our arithmetic in the description.
 
@@ -165,8 +165,8 @@ Posting copy
 | 6 | The edge | Isliye pehle black holes ko "frozen stars" kehte the. | An old star chart with "frozen stars". | N3 |
 | 7 | The trip | Ab camera ki jagah ek astronaut socho. Wo horizon ke bilkul paas round lagati hai, cross kiye bina. | A small ship orbits close; IV-AI keeps well back. | N1 |
 | 8 | The trip | 6 ghante ka trip. Crew door ship pe rukta hai. | A mothership waits far away; two clocks start together. | N1 |
-| 9 | The trip | Wahan gravity itni strong hai ki time drastically slow ho jaata hai. | The orbiting ship's clock barely moves; the far one races. | F19, N1 |
-| 10 | The return (the twist) | Astronaut wapas aati hai. Crew se 36 minute younger. | The ship docks; "36 min younger" lands big. Eye-glint chime. | N1 |
+| 9 | The trip | Wahan gravity aur speed itni zyada ki clock bahut slow chalta hai. | The orbiting ship's clock barely moves; the far one races. | F19, F10, N1 |
+| 10 | The return (the twist) | Astronaut wapas aati hai. Crew se 36 minute younger. | The ship docks; "36 min younger" lands big with the chip "NASA's calculation". Eye-glint chime. | N1 |
 | 11 | Further: a spinning black hole | Aur agar black hole bahut tez ghoom raha ho, Interstellar waale jaisa? Toh wo kai saal younger wapas aayegi. | The disc spins faster; the counter jumps to years. | N4 |
 | 12 | Further: the film | Film mein crew ek planet pe land karta hai. Ship pe 23 saal nikal jaate hain. | A lone ship in orbit; "23 years". | F42 |
 | 13 | Further: the film | Film ke science adviser the Kip Thorne. 2017 mein unhone Physics Nobel share kiya. | A Nobel medal glints. | F41 |
@@ -181,7 +181,7 @@ Posting copy
 - **YouTube Short title:** 6 Hours Near a Black Hole = 36 Minutes Younger (NASA) | in Hindi
 - **Instagram caption, first line:** NASA calculated it: 6 hours near a black hole, and you come back 36 minutes younger than your crew. And an Indian, Chandrasekhar, showed why some stars must collapse.
 - **Hashtags:** #blackhole #space #nasa
-- **Pinned comment:** Tum jaate? 6 ghante ke liye? 🕳️ Sources: NASA, "New NASA Black Hole Visualization Takes Viewers Beyond the Brink" (6 May 2024); Nobel Prize in Physics 1983. Visualisation: NASA's Goddard Space Flight Center.
+- **Pinned comment:** Tum jaate? 6 ghante ke liye? 🕳️ Sources: NASA, "New NASA Black Hole Visualization Takes Viewers Beyond the Brink" (6 May 2024); Nobel Prize in Physics 1983. Visualisation: NASA's Goddard Space Flight Center/J. Schnittman and B. Powell.
 
 ---
 
@@ -232,23 +232,23 @@ Posting copy
 
 | # | Beat | IV-AI says | What we see | Facts |
 |---|---|---|---|---|
-| 1 | Hook [T1 winner, H4] | Na telescope, na machine. Bas aankhein, aur 25 lakh saal purani light. | IV-AI above Ladakh; a child on a rooftop below; a faint smudge in the dark sky sharpens as the camera pushes in; "LOG 007". Hook text. | F48, F49 |
+| 1 | Hook [T1 winner, H4] | Na telescope, na machine. Bas aankhein, aur 25 lakh saal tak purani light. | IV-AI above Ladakh; a child on a rooftop below; a faint smudge in the dark sky sharpens as the camera pushes in; "LOG 007". Hook text. | F48, F49 |
 | 2 | Hook [T1 winner, line 2] | Bas ek dark sky chahiye, jaise Ladakh ka Hanle. | The Hanle observatory domes under the Milky Way. | F49, I4 |
 | 3 | Intro (varied) | Is week ki aakhri story. Aur meri favourite. | IV-AI hangs above the mountains and turns to camera, screen eyes soft. | — |
 | 4 | Wonder 1: light is fast | Light bahut fast hai. 3 lakh km per second. Ek second mein Earth ke 7.5 round. | A beam laps Earth; counter "7.5". | F8, F9 |
 | 5 | Wonder 1: but it travels | Itni fast, phir bhi instant nahi. Light ko bhi safar karna padta hai. | The beam stretches across black space. | F8 |
 | 6 | Wonder 2: the Sun is 8 minutes old | Sun ki light humein pahunchne mein lagbhag 8.3 minute leti hai. | Sunrise over an Indian city; "8.3 min". | F47 |
-| 7 | Wonder 2: the Sun is 8 minutes old | Matlab jo Sun tum dekhte ho, wo 8 minute purana hai. Abhi wahan kuch ho, toh tumhe 8 minute baad pata chalega. | The sunrise frozen like a photo, a timer running. | F47 |
+| 7 | Wonder 2: the Sun is 8 minutes old | Matlab jo Sun tum dekhte ho, wo lagbhag 8 minute purana hai. Abhi wahan kuch ho, toh tumhe 8 minute baad pata chalega. | The sunrise frozen like a photo, a timer running. | F47 |
 | 8 | Wonder 3: Andromeda, with your eyes | Ab door chalo. Andromeda galaxy. | Pull back past the Milky Way; a soft spiral. | F48 |
 | 9 | Wonder 3: Andromeda, with your eyes | Dark jagah se, bina telescope ke, wo ek halka sa dhundhla patch dikhti hai. | A faint smudge in a dark sky. | F49 |
 | 10 | Wonder 3: from Hanle (India) | Yaad hai Hanle? Wo India ka pehla Dark Sky Reserve hai. | Back to the Hanle domes from the hook, the smudge now overhead. | I4 |
 | 11 | Wonder 4: far means old | Jitna door dekho, utna peeche dekho. Isliye bade telescopes asal mein time machines hain. | The Hanle dome opens; the telescope turns. | F48 (our reasoning) |
 | 12 | Wonder 5: how far | Aur ye kitni door hai? Lagbhag 25 lakh light-years. Light-year matlab wo distance jo light ek saal mein chalti hai. | "2.5 million light-years" stretches across the frame, Hanle's telescope at one end. | F48, F52 |
 | 13 | Wonder 5: how old (the key number, at the peak) | Aaj raat Andromeda ki jo light dikhegi, wo 25 lakh saal pehle chali thi. | "2.5 million years" lands big. Eye-glint chime. The beam travels as calendars blur past. | F48 |
-| 14 | Wonder 5: when it left | NASA kehta hai, tab hamare ancestors stone tools banana seekh rahe the. | Ancient hands knapping stone, lit by the galaxy. | F49 |
+| 14 | Wonder 5: when it left | NASA kehta hai, tab hamare sabse pehle ancestors stone tools banana seekh rahe the. | Ancient hands knapping stone, lit by the galaxy. | F49 |
 | 15 | Wonder 6: every star | Har star ek purana message hai, jo bahut pehle chala tha. | A child on a rooftop points up. | F47, F48 |
 | 16 | Sign-off: personal | Main roz upar se ye messages padhta hoon. Aaj raat tum bhi padhna. | IV-AI turns its dish to the stars; on the rooftop, the child waves up at it. | F47, F48 |
-| 17 | Sign-off: the week | Is week: speed ne time slow kiya, gravity ne bhi. Aur light ne past dikhaya. | Quick montage: GPS, plane, Ooty, the 20th floor, the black hole, the ISS. | F28, F13, F18, F20, N1, F34 |
+| 17 | Sign-off: the week | Is week: speed ne clock slow kiya, gravity ne bhi. Aur light ne past dikhaya. | Quick montage: GPS, plane, Ooty, the 20th floor, the black hole, the ISS. | F28, F13, F18, F20, N1, F34 |
 | 18 | Sign-off: the question | Par asli sawaal baaki hai: kya hum kabhi past mein ja sakte hain? Aaj raat poori kahani YouTube pe. | IV-AI looks back at the camera. End pill: "Full story tonight · YouTube". | F45 |
 
 Posting copy
@@ -273,17 +273,17 @@ It is built from the Reels' footage plus 3 to 5 new clips (bible section 8).
 |---|---|---|---|
 | 0:00 | Cold open: the party nobody came to (Hawking, 28 June 2009) | The hook the Reels dropped | F1 to F4 |
 | 1:00 | Chapter 1. Time was supposed to be the same for everyone (Newton → Einstein 1905) | Why light's speed being fixed changes everything | F5 to F9 |
-| 3:00 | Chapter 2. The light clock: why moving clocks run slow | The one diagram that explains the week | F10, F11 |
+| 3:00 | Chapter 2. The light clock: why moving clocks run slow (as seen from outside; say it in the voice, F10 flag) | The one diagram that explains the week | F10, F11 |
 | 5:00 | Chapter 3. The clocks that flew (Reel 2, extended) | | F12 to F15 |
-| 6:45 | Chapter 4. The particles that shouldn't arrive, and Ooty's GRAPES-3 (Reel 3) | | F16 to F18, F50, F51, I3 |
+| 6:45 | Chapter 4. The particles that shouldn't arrive, and Ooty's GRAPES-3 (Reel 3) | | F16 to F18, F50, F51 (4.6 km, corrected by T3), I3 |
 | 8:30 | Chapter 5. Gravity bends time: your head, your floor (Reel 4) | | F19 to F23, F53 |
 | 10:15 | Chapter 6. Your phone runs on Einstein, and NavIC's lost clocks (Reel 1) | | F24 to F31, I1 |
 | 12:15 | Chapter 7. Shukla, astronauts and twins (Reel 6) | | I2, F33, F34, F37 to F40, F54 |
 | 14:00 | Chapter 8. Near a black hole, and Chandrasekhar (Reel 5) | | N1 to N5, F41, F42, I5 |
-| 15:45 | Chapter 9. And the past? Wormholes, the grandfather paradox, and Hawking's "time police" | The honest answer: science does not know | F43 to F46 |
-| 17:15 | Chapter 10. You see the past every night, from Hanle (Reel 7) + handover | Ends on next week's question: "What is light, that even time bends around it?" | F47 to F49, F52, I4 |
+| 15:45 | Chapter 9. And the past? Wormholes, the grandfather paradox, and Hawking's "safe for historians" idea (1992) | The honest answer: science does not know | F43 to F46 |
+| 17:15 | Chapter 10. You see the past every night, from Hanle (Reel 7) + handover | Ends on next week's question: "What is light, that even time makes way for it?" | F47 to F49, F52, I4 |
 
 Re-hooks at 3:00, 8:30 and 14:00 ("aur ab sabse ajeeb part"). Title A/B (YouTube's test, up to 3):
 - A: **Is Time Travel Real? A Satellite Explains (in Hindi)**
-- B: **You Time Travel Every Day. Here's the Proof (in Hindi)**
+- B: **You Time Travel Every Day. Here's How (in Hindi)**
 - C: **Einstein, GPS, ISRO and Black Holes: Time Travel Explained in Hindi**

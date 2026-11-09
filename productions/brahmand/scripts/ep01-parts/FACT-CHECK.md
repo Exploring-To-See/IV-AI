@@ -64,10 +64,11 @@ Status key (unchanged): **read** = we opened the page and it states the claim ·
 | F48 | Andromeda is about 2.5 million light-years away; we see it as it was 2.5 million years ago | 8.2 | 7.06 | https://spaceplace.nasa.gov/light-year/en/ | read | The spoken distance "25 lakh prakash-varsh door" is cut; the voice keeps "light left 25 lakh saal pehle". Same source. |
 | F49 | Andromeda can be seen as a fuzzy patch with unaided eyes from a dark site; its light left "when our earliest ancestors figured out stone tools" | 8.2 | 7.06 | https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/ | read | none |
 | F50 | At 99% of light speed a moving clock runs about 7 times slower (Lorentz factor 7.09) | — | IV-AI's log Reel 3 (line 10), long video ch. 4 | Lorentz factor; speeds above 0.99 c from F18 | our arithmetic: 1/√(1 − 0.99²) = 7.09 (added 8 Nov 2026) | new |
-| F51 | So a muon living 2.2 µs (its own time) covers about 4.7 km instead of 660 m | — | IV-AI's log Reel 3 (line 11) | F17 × F50 | our arithmetic: 659.5 m × 7.09 = 4,675 m ≈ 4.7 km; at speeds above 0.99 c the distance is longer still (added 8 Nov 2026) | new |
+| F51 | So a muon living 2.2 µs (its own time) covers at least about 4.6 km instead of 660 m | — | IV-AI's log Reel 3 ("kam se kam 4.6 km") | F17 × F50 | our arithmetic: 0.99 × 299,792,458 m/s × 2.2 × 10⁻⁶ s × 7.09 = 4,629 m ≈ 4.6 km; faster muons go further (corrected 9 Nov 2026 by the team fact-checker: the 8 Nov row used c instead of 0.99 c and said 4.7 km) | corrected |
 | F52 | A light-year is the distance light travels in one year (a distance, not a time) | — | IV-AI's log Reel 7 (lines 8, 9) | https://spaceplace.nasa.gov/light-year/en/ | verified (definition; same page as F47 and F48) | new |
 | F53 | Living on a 20th floor (about 60 m up, assuming about 3 m a floor) ages you about 16 µs more over a 79-year life than the ground floor | — | IV-AI's log Reel 4 (lines 1, 12, 13), Reel 3 (line 17) | formula of F23 | our arithmetic: g·h/c² × 79 yr = 9.81 × 60 / c² × 79 yr = 16.3 µs (added 8 Nov 2026); the 3 m a floor is our assumption, said on screen as "lagbhag 60 metre" | new |
 | F54 | 18 days on the ISS = about 0.44 ms less ageing | — | IV-AI's log Reel 6 (lines 1, 8) | rate from F34 (2.85 × 10⁻¹⁰), duration from I2 | our arithmetic: 2.85 × 10⁻¹⁰ × 18 × 86,400 s = 0.44 ms (same rate gives 4.49 ms for 182.5 days, matching F34) (added 8 Nov 2026) | new |
+| F55 | Ground clocks lag GPS satellite clocks by about 38 µs a day, so a person on the ground ages about 38 µs a day less than a GPS satellite's clock | — | IV-AI's log Reel 1 (hook, line 17), long video | from F28 | our reasoning (added 9 Nov 2026) | new |
 
 ## New sources for Week 1 v3, Reel 5 "Black holes" (added 5 Nov 2026)
 
@@ -102,6 +103,30 @@ Notes:
 - **Reel 5:** Chandrasekhar is shown as an illustration, not a photo.
 - **Reel 6:** Shukla appears only in an official, credited photo after its licence is checked, never as an AI likeness.
 - **Reel 4:** "Shimla is higher than Mumbai" is common geography, used without a number.
+
+## Team fact-check, 9 Nov 2026 (`.iv-ai/teams/2026-11-08-brahmand-week1/agents/fact-checker/out/CLAIMS-AUDIT.md`)
+
+Notes added to existing rows:
+- **F18:** Rossi–Hall measured how the decay rate changed with momentum, and found a lifetime of about 2.4 µs. The count of "many more muons than expected" comes from Frisch–Smith (1963), not Rossi–Hall. So scripts credit Rossi–Hall only with "roughly matched".
+- **F33:** NASA's facts-and-figures page (updated 16 Jul 2024) now gives "five miles per second" and "16 sunrises and sunsets". It no longer gives the mph or altitude figures. The 17,500 mph and 250 miles now rest on NASA's grades 5–8 page (updated 20 May 2025). "Every 90 minutes" is now stated by NASA.
+- **I1:** The ISRO chairman, via GPS World, said the rest of the constellation kept providing accurate position, navigation and time. The article gives no date for the failures, so scripts say "2017 mein khabar aayi". IRNSS-1H was prepared as a replacement.
+- **I3:** The TIFR page is dated 3 Dec 2021, so "world's largest" is as of that date.
+- **F30:** 38 µs × 300 m × 7 = 80 km, so "70 km a week" needs "lagbhag". Reel 1 has now cut the line.
+
+Proposed rows (logged, **not used** in any script until Ishan or the scriptwriter needs them):
+
+| ID | Claim | Source | Status |
+|---|---|---|---|
+| N6 | Frisch and Smith (1962–63) counted muons from Mount Washington (1,917 m) down to Cambridge at sea level. They found about 563 an hour on the mountain. Without time dilation about 27 an hour should have reached Cambridge, but about 412 arrived, a measured factor of 8.8 ± 0.8. | https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment (read 8 Nov 2026); primary Am. J. Phys. 31, 342 (1963) not opened | read (secondary) |
+| N7 | About 1 muon per cm² per minute reaches a horizontal surface at sea level. Most are made about 15 km up; mean energy at the ground is about 4 GeV. Our arithmetic: a standing person seen from above (about 1,000 cm², our assumption) gets about 17 a second. | PDG, "30. Cosmic Rays", 2022 edition, section 30.3.1 (read 9 Nov 2026) | read (primary) + our arithmetic |
+
+Pages that refused automated readers on 8–9 Nov:
+- NASA Space Place (503): F47, F48, F52
+- the IIA Hanle page (503): I4
+- nobelprize.org (403): I5
+- the APS Hawking abstract (403): F46
+
+Ishan can open them in his own browser to upgrade these rows to primary sources.
 
 ## Platform facts used in the plan (not science, read 27 Oct 2026)
 

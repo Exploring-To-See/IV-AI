@@ -1,0 +1,371 @@
+{
+  "built": "2026-11-09T01:40:46.305Z",
+  "safe": {
+    "grid": {
+      "x0": 0,
+      "x1": 1080,
+      "y0": 240,
+      "y1": 1680
+    },
+    "text": {
+      "x0": 80,
+      "x1": 940,
+      "y0": 280,
+      "y1": 1440
+    }
+  },
+  "items": {
+    "cover-0a-meet-ivai": {
+      "words": "Meet IV-AI",
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1088,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 176,
+      "titleAt390px": 63.6,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivaiArt": {
+        "x0": 142,
+        "y0": 343,
+        "x1": 938,
+        "y1": 941
+      },
+      "textOverlapsIvai": false,
+      "ivaiWidthPct": 73.7,
+      "ivaiUpperMiddle": true,
+      "screenLog": null
+    },
+    "cover-0b-trailer": {
+      "words": "7 days. 7 true stories of time",
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1116,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 116,
+      "titleAt390px": 41.9,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivaiArt": {
+        "x0": 272,
+        "y0": 315,
+        "x1": 828,
+        "y1": 732
+      },
+      "textOverlapsIvai": false,
+      "ivaiWidthPct": 51.5,
+      "ivaiUpperMiddle": true,
+      "screenLog": null
+    },
+    "cover-r1-gps": {
+      "words": "You time travel every day",
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1231,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 110,
+      "titleAt390px": 39.7,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivaiArt": {
+        "x0": 272,
+        "y0": 293,
+        "x1": 808,
+        "y1": 696
+      },
+      "textOverlapsIvai": false,
+      "ivaiWidthPct": 49.6,
+      "ivaiUpperMiddle": true,
+      "screenLog": {
+        "text": "LOG 001",
+        "numberPx": 58,
+        "numberAt390px": 20.9,
+        "logPx": 24.9
+      }
+    },
+    "cover-r2-flying-clocks": {
+      "words": "The clocks came back disagreeing",
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1250,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 100,
+      "titleAt390px": 36.1,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivaiArt": {
+        "x0": 272,
+        "y0": 293,
+        "x1": 808,
+        "y1": 696
+      },
+      "textOverlapsIvai": false,
+      "ivaiWidthPct": 49.6,
+      "ivaiUpperMiddle": true,
+      "screenLog": {
+        "text": "LOG 002",
+        "numberPx": 58,
+        "numberAt390px": 20.9,
+        "logPx": 24.9
+      }
+    },
+    "cover-r3-muons": {
+      "words": "These shouldn’t get past 660 m",
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1239,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 106,
+      "titleAt390px": 38.3,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivaiArt": {
+        "x0": 272,
+        "y0": 293,
+        "x1": 808,
+        "y1": 696
+      },
+      "textOverlapsIvai": false,
+      "ivaiWidthPct": 49.6,
+      "ivaiUpperMiddle": true,
+      "screenLog": {
+        "text": "LOG 003",
+        "numberPx": 58,
+        "numberAt390px": 20.9,
+        "logPx": 24.9
+      }
+    },
+    "cover-r4-head-feet": {
+      "words": "Your head is older than your feet",
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1265,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 92,
+      "titleAt390px": 33.2,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivaiArt": {
+        "x0": 272,
+        "y0": 293,
+        "x1": 808,
+        "y1": 696
+      },
+      "textOverlapsIvai": false,
+      "ivaiWidthPct": 49.6,
+      "ivaiUpperMiddle": true,
+      "screenLog": {
+        "text": "LOG 004",
+        "numberPx": 58,
+        "numberAt390px": 20.9,
+        "logPx": 24.9
+      }
+    },
+    "cover-r5-black-hole": {
+      "words": "6 hours here = 36 min younger",
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1142,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 114,
+      "titleAt390px": 41.2,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivaiArt": {
+        "x0": 281,
+        "y0": 281,
+        "x1": 799,
+        "y1": 670
+      },
+      "textOverlapsIvai": false,
+      "ivaiWidthPct": 48,
+      "ivaiUpperMiddle": true,
+      "screenLog": {
+        "text": "LOG 005",
+        "numberPx": 56,
+        "numberAt390px": 20.2,
+        "logPx": 24.1
+      }
+    },
+    "cover-r6-astronauts": {
+      "words": "Higher up. Yet Shukla aged less",
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1250,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 100,
+      "titleAt390px": 36.1,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivaiArt": {
+        "x0": 191,
+        "y0": 281,
+        "x1": 709,
+        "y1": 670
+      },
+      "textOverlapsIvai": false,
+      "ivaiWidthPct": 48,
+      "ivaiUpperMiddle": true,
+      "screenLog": {
+        "text": "LOG 006",
+        "numberPx": 56,
+        "numberAt390px": 20.2,
+        "logPx": 24.1
+      }
+    },
+    "cover-r7-past": {
+      "words": "No telescope. 2.5 million‑year‑old light",
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1288,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 80,
+      "titleAt390px": 28.9,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivaiArt": {
+        "x0": 272,
+        "y0": 293,
+        "x1": 808,
+        "y1": 696
+      },
+      "textOverlapsIvai": false,
+      "ivaiWidthPct": 49.6,
+      "ivaiUpperMiddle": true,
+      "screenLog": {
+        "text": "LOG 007",
+        "numberPx": 58,
+        "numberAt390px": 20.9,
+        "logPx": 24.9
+      }
+    },
+    "thumb-a-future-yes-past": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 56,
+        "y0": 52,
+        "x1": 640,
+        "y1": 340
+      },
+      "titleFontPx": 110,
+      "ivaiArt": {
+        "x0": 724,
+        "y0": 81,
+        "x1": 1226,
+        "y1": 464
+      },
+      "timestampCornerClear": true,
+      "textClearOfIvai": true
+    },
+    "thumb-b-time-bends": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 56,
+        "y0": 52,
+        "x1": 700,
+        "y1": 414
+      },
+      "titleFontPx": 150,
+      "ivaiArt": {
+        "x0": 778,
+        "y0": 33,
+        "x1": 1252,
+        "y1": 395
+      },
+      "timestampCornerClear": true,
+      "textClearOfIvai": true
+    },
+    "thumb-c-36-min-younger": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 56,
+        "y0": 52,
+        "x1": 660,
+        "y1": 449
+      },
+      "titleFontPx": 140,
+      "ivaiArt": {
+        "x0": 383,
+        "y0": 348,
+        "x1": 837,
+        "y1": 695
+      },
+      "timestampCornerClear": true,
+      "textClearOfIvai": true
+    },
+    "banner": {
+      "safeArea": {
+        "x0": 507,
+        "x1": 2053,
+        "y0": 508,
+        "y1": 931
+      },
+      "boxes": [
+        {
+          "cls": "safe",
+          "id": "",
+          "x0": 1066,
+          "y0": 584,
+          "x1": 1846,
+          "y1": 708
+        },
+        {
+          "cls": "safe",
+          "id": "",
+          "x0": 1066,
+          "y0": 742,
+          "x1": 1843,
+          "y1": 795
+        },
+        {
+          "cls": "safe chip",
+          "id": "",
+          "x0": 1066,
+          "y0": 830,
+          "x1": 1935,
+          "y1": 895
+        }
+      ],
+      "allTextInsideSafe": true
+    }
+  }
+}

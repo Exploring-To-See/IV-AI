@@ -37,6 +37,10 @@ For Ishan. **Supersedes the format parts of `SERIES-PLAN.md` and `CHANNEL.md` se
 
 **How IV-AI looks on screen:** always Ishan's satellite render, never redrawn. It is *in* the story: flying alongside Voyager, ducking a solar flare, peering at a phone map, floating past a college window. It is never a sticker in a corner.
 
+**Canon (9 Nov 2026):** IV-AI orbits at GPS height, about 20,200 km, alongside its GPS "cousins". Unlike a GPS clock, its clock is not offset before launch, so "mera clock tumse aage" is true in-world (F24, F28).
+
+**Frame 0 rule (9 Nov 2026):** frame 0 of every Reel = its cover. It is rendered from the same timeline at t = 0, with the hook card on. IV-AI is always our own kit layer (Ishan's exact render), at least 22% of the frame width, with "LOG 00N" drawn by code. It is never a HeyGen redraw in frame 0. No real person appears in frame 0.
+
 ## 3. Content pillars (what wins, from the study)
 
 | Pillar | What it is | Evidence (each Short vs its own channel median) | Share of Reels |

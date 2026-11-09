@@ -14,6 +14,17 @@ It replaces the Ishu-era kit of 4 to 5 Nov: `launch/WEEK1-PACKAGE.md`, the Insta
 
 *How the Instagram profile will look on launch Saturday night (mock-up; the follower counts are blank on purpose).*
 
+
+> **9 Nov: improved by an IV-AI team** (hook-writer, scriptwriter, fact-checker, social-strategist, copywriter, designer, producer; `.iv-ai/teams/2026-11-08-brahmand-week1/report.md`). It brought:
+> - new hooks for every post
+> - line-edited scripts with real story shapes per Reel
+> - 12 factual fixes
+> - statement titles
+> - covers and thumbnails rebuilt with real NASA photos
+> - a shot-by-shot credit plan
+>
+> The detailed files sit next to this one: `PACKAGING.md` (titles, distribution, metrics), `PUBLISH-PACKS.md` (captions, descriptions, pins) and `DESIGN-REVIEW.md`.
+
 ---
 
 ## 0. What to do, in order
@@ -37,7 +48,7 @@ Launch on **Sun 22 Nov** (Reel 1). That leaves 9 working days to build 7 Reels a
 3. **AI labels:**
    - **Instagram:** the "AI info" label on every Reel, because Manav's voice sounds human (Meta requires it for "realistic-sounding audio").
    - **Instagram's "AI-generated profile" label:** not needed. It is for profiles that feature an AI-generated *person*, and IV-AI is a satellite.
-   - **YouTube:** the "altered or synthetic content" box is **No** for our painted and 3D worlds. Say **Yes** on any video with photoreal AI clips of real-looking places or people (the HeyGen city, plane and lab shots can look real; Week 1 uses them, so **Yes for Reels 1, 2, 4 and the long video**).
+   - **YouTube:** the "altered or synthetic content" box is **No** for our painted and 3D worlds. Say **Yes** on any video with photoreal AI clips of real-looking places or people (the HeyGen city, plane and lab shots can look real; After the producer's routing: **Yes for Reel 1, Reel 6 and the long video, and Reel 2 only if the plane clip is used; No for the rest** (Reel 4 is now painted).
 4. **Instagram rewards originals and sends (DM shares).** Every Reel ends on a line people want to send to a friend, and the pinned comment asks a question.
 5. **Time:** **7:30 PM IST** on weekdays (the most common finding for India, from vendor studies only). Check your own Insights after 2 weeks.
 
@@ -65,7 +76,7 @@ Space & time in Hindi, as stories. Every fact sourced.
 New Reel daily · full episode on YouTube every Sat
 ```
 
-**Highlights** (cover images: `out/highlight-1-start-here-v2.jpg` plus the three icon covers in `launch/instagram/highlight-covers/`):
+**Highlights** (cover images: `out/highlight-1-start-here-v3.jpg` plus the three icon covers in `launch/instagram/highlight-covers/`):
 
 | Highlight | First Story |
 |---|---|
@@ -117,72 +128,82 @@ IV-AI is an animated character. The narration voice is AI-generated (text to spe
 
 ---
 
-## 4. The look: covers and thumbnails
+## 4. The look: covers and thumbnails (v3, after the team review on 9 Nov)
 
-All files are in `launch/kit-v2/out/`. The build script is `src/build.cjs`.
-- **Fonts:** Anek Devanagari and Mukta, the brand fonts.
-- **Pictures:** our own HeyGen clips, our black-hole shader, and your IV-AI render.
-- **The one Marigold word** on each cover is the twist.
-- **Crop:** the words sit inside the middle 3:4 area, so the Instagram grid never cuts them.
+All files are in `launch/kit-v2/out/`. They are built by `src/build.cjs` from one word table, `src/cover-words.json`; edit a line there and re-run `OUT=launch/kit-v2/out node launch/kit-v2/src/build.cjs` from `productions/brahmand`. The previous set is kept in `out-v2/`.
+
+What v3 changed (designer review, `.iv-ai/teams/2026-11-08-brahmand-week1/agents/designer/out/DESIGN-REVIEW.md`):
+- **Each cover is the Reel's frame 0.** IV-AI (your render) sits in the upper middle, large. On Reels 1 to 7, "LOG 00N" is drawn on its own screen.
+- **One Marigold word per cover.** Chips are now quiet, and the old black band under the words is gone (the study's "AI-slideshow" look).
+- **Real NASA photos** replace the most generic AI plates. They are used under NASA's media guidelines, each with its credit line on the image:
+  - ISS over southern India (teaser)
+  - airglow and the Milky Way from the ISS (Reel 3)
+  - the real Ax-4 Dragon approaching the ISS (Reel 6)
+  - Andromeda from GALEX (Reel 7)
+  - New Delhi at night from the ISS (thumbnail B)
+- **Text safety.** Every words block is checked by the browser: it stays inside the Instagram 3:4 crop and the Shorts text-safe box, and never overlaps IV-AI (`out/check-report.json`).
+- **Banner** now uses the Roman "IV-AI BRAHMAND" wordmark (the on-screen-English rule).
 
 ![All 9 covers](sheet-covers.jpg)
 
-| Cover | File | Words |
+| Cover | File | Words (Marigold word in bold) |
 |---|---|---|
-| Teaser | `cover-0a-meet-ivai.jpg` | MEET **IV-AI** |
-| Trailer | `cover-0b-trailer.jpg` | 7 DAYS OF **TIME** |
+| Teaser (Instagram cover) | `cover-0a-meet-ivai.jpg` | MEET **IV-AI** (the video's frame 0 reads "MY CLOCK RUNS AHEAD OF YOURS") |
+| Trailer | `cover-0b-trailer.jpg` | 7 DAYS. 7 TRUE STORIES OF **TIME** |
 | Reel 1 | `cover-r1-gps.jpg` | YOU TIME TRAVEL **EVERY DAY** |
-| Reel 2 | `cover-r2-flying-clocks.jpg` | THEY FLEW **CLOCKS** ROUND THE WORLD |
-| Reel 3 | `cover-r3-muons.jpg` | THESE **SHOULDN'T** REACH THE GROUND |
+| Reel 2 | `cover-r2-flying-clocks.jpg` | THE CLOCKS CAME BACK **DISAGREEING** |
+| Reel 3 | `cover-r3-muons.jpg` | THESE SHOULDN'T GET PAST **660 M** |
 | Reel 4 | `cover-r4-head-feet.jpg` | YOUR HEAD IS **OLDER** THAN YOUR FEET |
-| Reel 5 | `cover-r5-black-hole.jpg` | 6 HOURS HERE = **36 MIN YOUNGER** |
-| Reel 6 | `cover-r6-astronauts.jpg` | HE CAME HOME **YOUNGER** |
-| Reel 7 | `cover-r7-past.jpg` | YOU SEE **THE PAST** EVERY NIGHT |
+| Reel 5 | `cover-r5-black-hole.jpg` | 6 HOURS HERE = **36 MIN YOUNGER** · NASA's calculation |
+| Reel 6 | `cover-r6-astronauts.jpg` | HIGHER UP. YET SHUKLA **AGED LESS** |
+| Reel 7 | `cover-r7-past.jpg` | NO TELESCOPE. **2.5 MILLION-YEAR-OLD** LIGHT |
 
-**Long-video thumbnails** (upload all three to YouTube's Test & Compare and let it pick):
+**Long-video packages** (upload all three to YouTube's Test & Compare; **upload A first**, since YouTube keeps the first upload when a test is inconclusive):
 
 ![Thumbnails A, B, C](sheet-thumbs.jpg)
 
-| | File | Words | Pairs with title |
+| | File | Thumbnail words | Title |
 |---|---|---|---|
-| A | `thumb-a-is-time-travel-real.jpg` | IS TIME TRAVEL **REAL?** | Is Time Travel Real? A Satellite Explains (in Hindi) |
-| B | `thumb-b-every-day.jpg` | YOU TIME TRAVEL **EVERY DAY** | You Time Travel Every Day. Here's the Proof (in Hindi) |
-| C | `thumb-c-time-bends.jpg` | TIME **BENDS** | Einstein, GPS and Black Holes: Time Travel Explained in Hindi |
+| A (control) | `thumb-a-future-yes-past.jpg` | FUTURE: YES. **PAST: ?** | Time Travel to the Future Has Already Happened. The Past? (in Hindi) |
+| B | `thumb-b-time-bends.jpg` | TIME **BENDS** | According to Physics, You Travel Into the Future Every Day (in Hindi) |
+| C | `thumb-c-36-min-younger.jpg` | **36 MIN** YOUNGER · NASA's calculation | Einstein Was Right About Time: 7 True Stories, From GPS to a Black Hole (in Hindi) |
+
+All titles are statements. Your study of Hindi science channels found that statements beat questions (`research/creators/brahmand-copy-and-avoid.md`). The Short titles for every post, plus a reserve title for each, are in the strategist's `PACKAGING.md` section 1.2.
 
 ![Banner](out/youtube-banner-2560x1440.jpg)
-
----
 
 ## 5. The calendar (IST)
 
 | Date | Time | Instagram | YouTube | Script |
 |---|---|---|---|---|
-| Fri 20 Nov | 7:30 PM | **Go public.** Reel: Meet IV-AI (about 20 s) | Short: same | section 6 |
+| Fri 20 Nov | 7:30 PM | **Go public.** Reel: Meet IV-AI (about 20 s; frame 0 "My clock runs ahead of yours") | Short: same | section 6 |
 | Sat 21 Nov | 7:30 PM | Reel: Trailer, "7 days of TIME" (about 30 s) | Short: same; also the channel trailer | section 6 |
 | Sun 22 Nov | 7:30 PM | Reel 1: You time travel every day | Short | `REEL1.md` |
-| Mon 23 Nov | 7:30 PM | Reel 2: They flew clocks round the world | Short | `WEEK1.md` |
-| Tue 24 Nov | 7:30 PM | Reel 3: These shouldn't reach the ground | Short | `WEEK1.md` |
+| Mon 23 Nov | 7:30 PM | Reel 2: The clocks came back disagreeing (1971) | Short | `WEEK1.md` |
+| Tue 24 Nov | 7:30 PM | Reel 3: These shouldn't get past 660 m (muons, Ooty) | Short | `WEEK1.md` |
 | Wed 25 Nov | 7:30 PM | Reel 4: Your head is older than your feet | Short | `WEEK1.md` |
 | Thu 26 Nov | 7:30 PM | Reel 5: 6 hours here = 36 min younger | Short | `WEEK1.md` |
-| Fri 27 Nov | 7:30 PM | Reel 6: An Indian astronaut came home younger (Shubhanshu Shukla) | Short | `WEEK1.md` |
-| Sat 28 Nov | 10:30 AM | Reel 7: You see the past every night | Short | `WEEK1.md` |
+| Fri 27 Nov | 7:30 PM | Reel 6: Higher up, yet Shukla aged less | Short | `WEEK1.md` |
+| Sat 28 Nov | 10:30 AM | Reel 7: No telescope, 2.5 million-year-old light | Short | `WEEK1.md` |
 | Sat 28 Nov | 7:30 PM | Story: "Full story is live" with a link sticker | **Long video: TIME** (about 18 min) | `WEEK1.md`, last section |
 
 Every Reel ends on "Kal: ...", so each one sells the next. The same 1080×1920 master goes to both apps. Never re-upload a file downloaded from another app (watermarks cut reach).
 
 ---
 
-## 6. Teaser and trailer scripts (English-led Hinglish, Manav as IV-AI)
+## 6. Teaser and trailer scripts (English-led Hinglish, Manav as IV-AI; hooks from the team's hook-writer)
 
-**Meet IV-AI** (about 16 to 20 s, 40 words). Picture: IV-AI powers on in orbit, its screen face blinks awake, turns to camera; Earth below; the cover's words land at the end.
-> Namaste. Main IV-AI hoon, ek chhota sa satellite. Upar se universe dekhta hoon, aur tumhe uski true stories sunaata hoon. Hindi mein. Har fact, source ke saath. Pehla season: TIME. Kya time travel real hai? Sunday se, roz ek story.
+**Meet IV-AI** (about 20 s). The hook is H1, a surprising state that is true in-world: IV-AI orbits at GPS height, and its clock is not offset (bible canon, F24, F28). There is no greeting first; both hook skills rule out opening on "Namaste".
+- Frame 0: IV-AI mid-boot, "LOG 000" on its screen, its clock ticking ahead of a clock on India's coast below.
+- Text: MY CLOCK RUNS AHEAD OF YOURS.
+> Clock check. Mera clock aaj phir tumhare clock se aage nikal gaya. Main IV-AI hoon, ek chhota sa satellite. Upar time thoda alag chalta hai. Main tumhe universe ki true stories sunaata hoon, Hindi mein. Har fact, source ke saath. Pehla season: TIME. Sunday se, roz ek story.
 
-**Trailer, "7 days of TIME"** (about 30 s, 69 words). Picture: one fast flash per Reel, cut from the Reels' own footage, each on its hook; a clock ticks under it all.
-> Ek hafta. Saat true stories. Tum roz time travel karte ho. 1971 mein clocks ne duniya ghoomi, aur wapas aake match nahi kiye. Kuch particles ko zameen tak pahunchna hi nahi chahiye. Tumhara head tumhare feet se zyada age karta hai. Black hole ke paas 6 ghante, 36 minute younger. Ek Indian astronaut wapas aaya, thoda younger. Aur tum har raat past dekhte ho. IV-AI Brahmand. Season 1: TIME. Sunday se.
+**Trailer, "7 days of TIME"** (about 30 s). The hook is H10.
+- Frame 0: seven tiles, SUN to SAT, lighting up one by one as each flash plays.
+- Text: 7 DAYS. 7 TRUE STORIES OF TIME.
+> Saat din. Saat true stories. Sab time ki, sab sach. Tum roz time travel karte ho. 1971 mein chaar clocks ne duniya ghoomi, aur wapas aake match nahi kiye. Kuch particles ko zameen tak pahunchna hi nahi chahiye. Tumhara head tumhare feet se zyada age karta hai. Black hole ke paas 6 ghante: NASA ke hisaab se, 36 minute younger. Ek Indian astronaut wapas aaya, thoda younger. Aur tum har raat past dekhte ho. IV-AI Brahmand. Season 1: TIME. Sunday se.
 
-Facts: the same as the Reels (FACT-CHECK F12 to F52, N1 to N5); nothing new.
-
----
+Facts: the same as the Reels, as audited on 9 Nov (four clocks; the 36 minutes credited to NASA). Nothing new.
 
 ## 7. Every post: the checklist
 
@@ -205,6 +226,16 @@ Facts: the same as the Reels (FACT-CHECK F12 to F52, N1 to N5); nothing new.
 
 ## 8. What we measure (and how we decide Week 2)
 
+The full distribution plan is in `PACKAGING.md` sections 3 and 4:
+- a daily Related-video chain, then every Short pointing to the long video on Saturday
+- playlists, pins and the Story routine
+- the first-hour checklist
+- what to log, and where it is in each app
+- 12 Week 2 rules
+
+The summary below still holds.
+
+
 Every evening we log, for each post on both apps:
 - views at 24 h
 - average watch % and the 3-second hold
@@ -223,20 +254,23 @@ No targets are invented here. Week 1 sets Brahmand's own baseline, and every lat
 
 ## 9. Cost (HeyGen credits; balance last seen 1,127)
 
-| Item | Estimate |
+The producer's shot list is in `productions/brahmand/production/PRODUCTION-PLAN.md`, revision 2, made after the team review. Every row of every script has a route:
+- free: our three.js kit, real NASA images, or clips we already paid for
+- `image_to_video` on our own frames: about 3 credits a clip
+- `reference_to_video`: about 1.14 credits a second, used only where IV-AI must move through the world
+
+| | Credits |
 |---|---|
-| 7 Reels at about 38 each (voice about 6, 4 IV-AI hero shots about 20, 4 animated plates about 12) | about 266 |
-| Meet IV-AI teaser (one hero shot plus voice) | about 12 |
-| Trailer (voice only; footage from the Reels) | about 2 |
-| Long video (new narration of about 6 min, 3 to 5 new clips; the rest is the Reels' footage) | about 40 |
-| **Week 1 total** | **about 320** (leaves about 800 for Weeks 2 to 4 before the monthly reset) |
+| First takes (voice about 64, 22 `image_to_video` clips, 13 `reference_to_video` clips, after the frame-0 savings) | **182** (185 if Reel 2 needs its optional clip) |
+| With retake reserve and contingency | 273 |
+| Worst case (every paid shot retaken once) | 300 |
+| Approved | 320 |
 
-Everything else is free:
-- covers, thumbnails, banner, profile picture and highlights (this kit)
-- diagrams, Earth, clocks and maps (our three.js kit)
-- music bed and SFX (the HeyGen catalogue)
+Every paid call is written in `productions/brahmand/production/ledger.md`: settings, the balance before and after, and whether the take was kept. Rules: at most 2 takes per shot, and stop and ask if spending would pass 352 (320 + 10%).
 
----
+Everything else is free: covers, thumbnails, banner, profile picture, highlights, diagrams, Earth, clocks and maps.
+- **Earth and Saturn maps:** Solar System Scope, CC BY 4.0. Traced on 9 Nov; the credit line is required (`templates/brahmand-kit/assets/textures/CREDITS.md`).
+- **Music and SFX:** the HeyGen catalogue. Its commercial terms are not yet saved in the repo; check them in your HeyGen account before 20 Nov.
 
 ## 10. Your decisions
 

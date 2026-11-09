@@ -26,7 +26,7 @@ Measured prices (Pro plan, 2026-10-06): `create_speech` ~4 per 80 s · Avatar V 
 
 - Instant clones on the default Orca engine sound bad and read ~190 wpm. Switch the voice's default engine to ElevenLabs (multilingual v2 / v3 / v4) in the HeyGen app; Video Agent has no engine parameter.
 - Speed 0.85–0.9× for clones; preset Aaditya K on eleven_v4 at 1.2× ran 82.7 s for 224 words.
-- **Brand glossary** maps Hindi words in Roman script to Devanagari (hai → है, kya → क्या, mein → में). Use phrases for words that are also English ("karte the" → करते थे). "ki" is both की and कि: use a phrase for the conjunction. `create_speech` takes no glossary: apply the respellings to the text yourself for the voice test.
+- **Brand glossary** maps Hindi words in Roman script to Devanagari (hai → है, kya → क्या, mein → में). Use phrases for words that are also English ("karte the" → करते थे). "ki" is both की and कि: use a phrase for the conjunction. `create_speech` now takes a glossary: pass `brandGlossaryId`. Its word timestamps keep the original Roman spelling, so captions stay as written while the pronunciation is fixed. The producer saw this schema on 9 Nov 2026 (Brahmand team); confirm it on the first call. Its text is capped at **5,000 characters**, so long narration needs several calls.
 - Pauses: only `<break time="0.5s"/>` (seconds). On eleven_v4 they overshoot (0.4 s → ~1.4 s); prefer punctuation, or trim silences found with ffmpeg `silencedetect`.
 - After any TTS: per-line pitch check; re-voice lines more than 4 semitones off their neighbours. Keep ambience or room tone under every beat (never digital silence).
 
