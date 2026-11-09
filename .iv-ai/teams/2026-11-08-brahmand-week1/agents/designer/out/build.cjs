@@ -109,7 +109,7 @@ function coverHTML(c0) {
 // Bottom-right (x > 1060, y > 600) is kept clear for the timestamp; IV-AI never enters it.
 const thumbs = [
   { id: 'thumb-a-is-time-travel-real', box: [56, 660],
-    plate: { src: u('launch/kit-v2/plates/w-bh.png'), size: '1800px auto', pos: '-40px 50%' }, ivai: { pose: 'surprised', w: 400, x: 380, y: 300, r: 10 } },
+    plate: { src: u('launch/kit-v2/plates/w-bh.png'), size: '1800px auto', pos: '-40px 50%' }, ivai: { pose: 'surprised', w: 400, x: 380, y: 322, r: 10 } },
   { id: 'thumb-b-every-day', box: [56, 700], credit: 'New Delhi from the ISS. Photo: NASA',
     plate: { src: nasa('iss073e0685684'), size: '1280px auto', pos: '50% 0%', rot: true, filter: 'brightness(1.05)' }, ivai: { pose: 'talk', w: 430, x: 800, y: 20, r: -8 } },
   { id: 'thumb-c-time-bends', box: [56, 620],
