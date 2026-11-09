@@ -37,3 +37,17 @@
 - **8 Nov, Ishan:** "Design Instagram and YouTube channel production and week 1 content, including page setup, photo, video, thumbnail, launch plan; research whatever is needed." Done: platform research refresh (`research/social/brahmand-launch-2026-11/RESEARCH.md`: YouTube's 16 Jul 2026 "inauthentic content" rules, Shorts custom thumbnails for Partner Program channels only, AI labels, India posting times); Week 1 Reels 2 to 7 in the IV-AI's log format (`scripts/ep01-parts/v6-ivai-log/WEEK1.md`, 94 to 101 s each, new arithmetic F50 to F52 and N5 in FACT-CHECK) plus the long-video outline; launch kit v2 (`launch/kit-v2/`: 9 Reel covers, 3 long-video thumbnails, banner, profile picture from Ishan's IV-AI render, watermark, "Start here" highlight, Instagram profile preview, setup copy, calendar with launch on Sun 22 Nov, teaser and trailer scripts, checklist, measurement, cost about 320 credits). Waiting on Ishan: launch date, credits, profile picture, script approval.
 - **8 Nov, Ishan (multiple choice) on launch kit v2:** **Launch on Sun 22 Nov** (teaser Fri 20, trailer Sat 21, long video Sat 28). **About 320 HeyGen credits approved for Week 1** (balance checked before and after each call; stop and ask if over by more than 10%). **Profile picture: his IV-AI render in the Marigold ring** (`launch/kit-v2/out/profile-picture-800.png`) on both apps. **Scripts: "approve with changes"**; changes not yet given, so nothing is voiced until he names them.
 - **8 Nov, Ishan (multiple choice) on the Week 1 scripts:** changes on all 7 Reels: **more India angle, punchier hooks, more natural Hindi mix**. Done: Reel 1 draft 4 (NavIC IRNSS-1A lost its clocks, 2017) and Reels 2 to 7 draft 2. The new India stories are GRAPES-3 in Ooty, a Mumbai 20th floor and Shimla, Chandrasekhar, Shubhanshu Shukla's 18 days on the ISS (Reel 6 is now "An Indian astronaut came home younger"), and Hanle. Every Reel now opens on its twist; Hindi joins are warmer. New facts I1 to I5 (sources opened 8 Nov) and our arithmetic F53, F54 are in FACT-CHECK. Rule added to the bible: real people only in official, credited photos, never AI likenesses. Lengths 91 to 117 s.
+- **9 Nov, Ishan (multiple choice) on the team review:**
+  - Gate 5 test **approved**: about 12 credits on Tue 10 Nov (Reel 1 voice, 1 `image_to_video`, 1 `reference_to_video`), inside the 320.
+  - **Shukla** (Reel 6): an official ISRO/Axiom/NASA photo after its licence page is read; otherwise a name card.
+  - **Chandrasekhar** (Reel 5): an illustration from behind, never AI-animated.
+  - **Covers:** keep v3 as built (NASA photos, LOG 00N on IV-AI's screen).
+  - **Bio:** the new 139-character version.
+  - **TTS numbers:** spoken in English.
+  - **Story text and stickers:** English.
+  - **Long video:** a plain publish at 7:30 PM, with no collabs in weeks 1 to 2.
+  - **Defaults taken without asking** (Ishan can change them):
+    - Reel 1's "70 km a week" line stays cut.
+    - No hook A/B test in Week 1.
+    - Ishan opens the three pages that refused automated readers (nobelprize.org, IIA Hanle, NASA Space Place) when convenient, before Reel 7.
+    - An outside expert read is recommended (free, a physics teacher or friend).

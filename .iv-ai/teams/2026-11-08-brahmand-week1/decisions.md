@@ -7,3 +7,17 @@
 - 2026-11-09: Series label uses a comma, not a middle dot ('IV-AI's Log 00N, Season 1: TIME'), because ig-human flags the dot.
 - 2026-11-09: Captions keep their sources and credits (635 to 948 characters) instead of T4's 150 to 300 suggestion; the bio promises 'every fact sourced'.
 - 2026-11-09: v3 covers and thumbnails replace kit v2 (v2 kept in out-v2/); team outputs merged into productions/brahmand.
+- **9 Nov, Ishan (multiple choice) on the team review:**
+  - Gate 5 test **approved**: about 12 credits on Tue 10 Nov (Reel 1 voice, 1 `image_to_video`, 1 `reference_to_video`), inside the 320.
+  - **Shukla** (Reel 6): an official ISRO/Axiom/NASA photo after its licence page is read; otherwise a name card.
+  - **Chandrasekhar** (Reel 5): an illustration from behind, never AI-animated.
+  - **Covers:** keep v3 as built (NASA photos, LOG 00N on IV-AI's screen).
+  - **Bio:** the new 139-character version.
+  - **TTS numbers:** spoken in English.
+  - **Story text and stickers:** English.
+  - **Long video:** a plain publish at 7:30 PM, with no collabs in weeks 1 to 2.
+  - **Defaults taken without asking** (Ishan can change them):
+    - Reel 1's "70 km a week" line stays cut.
+    - No hook A/B test in Week 1.
+    - Ishan opens the three pages that refused automated readers (nobelprize.org, IIA Hanle, NASA Space Place) when convenient, before Reel 7.
+    - An outside expert read is recommended (free, a physics teacher or friend).

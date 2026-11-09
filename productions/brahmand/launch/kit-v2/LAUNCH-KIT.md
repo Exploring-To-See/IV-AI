@@ -69,7 +69,7 @@ Follow `research/social/brahmand-instagram-2026-11/PLAYBOOK.md` steps 1 to 5, **
 | AI-generated profile label | **Off** (IV-AI is not a person); turn on **AI info** on every Reel instead |
 | Privacy | **Private until Fri 20 Nov**, then Public just before the teaser |
 
-**Bio** (current version below; the team copywriter proposes a tighter 139-character bio and a rewritten channel description in `PUBLISH-PACKS.md`, which is your pick):
+**Bio** (current version below; the team copywriter proposes a tighter 139-character bio and a rewritten channel description in `PUBLISH-PACKS.md`, which Ishan chose on 9 Nov; use that one):
 ```
 True space stories, told by a satellite 🛰️
 Space & time in Hindi, as stories. Every fact sourced.
@@ -280,3 +280,13 @@ Everything else is free: covers, thumbnails, banner, profile picture, highlights
 4. **Scripts:** approve Reel 1 draft 4 and Reels 2 to 7 (draft 2), or mark the lines to change.
 
 **Answered 8 Nov (Ishan):** launch Sun 22 Nov; about 320 credits approved; profile picture = his IV-AI render; scripts approved with changes: more India angle, punchier hooks, more natural Hindi on all 7, done in Reel 1 draft 4 and Reels 2 to 7 draft 2.
+
+**Answered 9 Nov (Ishan):**
+- Gate 5 test approved (about 12 credits, Tue 10 Nov).
+- Shukla: an official photo after its licence is read; otherwise a name card.
+- Chandrasekhar: an illustration from behind.
+- Covers: keep v3.
+- Bio: the new 139-character one (in `PUBLISH-PACKS.md`).
+- Numbers: spoken in English.
+- Stories: in English.
+- Long video: plain publish, no collabs.
