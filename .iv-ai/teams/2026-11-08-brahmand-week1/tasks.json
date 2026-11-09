@@ -36,7 +36,7 @@
   "accept": [
    "see brief"
   ],
-  "status": "doing",
+  "status": "done",
   "attempts": 1,
   "result": "agents/fact-checker/out/CLAIMS-AUDIT.md",
   "wave": 1

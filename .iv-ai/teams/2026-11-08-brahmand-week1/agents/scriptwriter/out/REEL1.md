@@ -5,7 +5,7 @@ Draft history (earlier drafts are in git):
 - **Draft 2.** Ishan, 8 Nov: "make the videos 90 to 120 seconds and in depth".
 - **Draft 3.** "Don't make it too Hindi, like *guna karo*; it's used as multiply."
 - **Draft 4.** Ishan approved the week's scripts "with changes": **more India angle, punchier hooks, more natural Hindi mix**, on all 7 Reels.
-- **Draft 5** (team 2026-11-08-brahmand-week1, scriptwriter line edit). Hook rows untouched. Fixes: the tease said "two" clocks flew in 1971 (F12 says four); the NavIC failure is dated as reported in Jan 2017 (I1), not as failed in 2017; the phone uses four or more satellites (F25), not exactly four; the sign-off now says the 38 µs is the GPS cousins' clocks, not IV-AI's own (IV-AI's orbit is not in FACT-CHECK); one open loop added at about 18 s; "clock" kept masculine throughout. Line by line: `CHANGES.md` in the team folder.
+- **Draft 5** (team 2026-11-08-brahmand-week1, 9 Nov). Merged T1's winning hook (line 1; line 11 is now a callback to its 10 km) and T7's picture rule (no drawn border map). Fixes: the tease said "two" clocks flew in 1971 (F12 says four); the NavIC failure is dated as reported in Jan 2017 (I1), not as failed in 2017; the phone uses four or more satellites (F25), not exactly four; "clock" kept masculine throughout; line 12 (70 km a week) cut for length. IV-AI orbits at GPS height (series canon, orchestrator 9 Nov), so the sign-off keeps "mere comparison mein". Line by line: `CHANGES.md` in the team folder.
 
 Draft 4 opens on a sharper hook and adds a true Indian twist: NavIC satellite IRNSS-1A lost all three atomic clocks (reported in January 2017), and its timing stopped being used for location. Hindi joins are warmer ("na", "bas", "suno"); science words stay English.
 
@@ -40,7 +40,7 @@ Format: `../../SERIES-BIBLE-v2.md`. Facts: `../FACT-CHECK.md` (India facts I1 to
 | 14 | Payoff (India) | Clock kitna zaroori hai, India ne bhi dekha. ISRO ka apna system hai: NavIC. | IV-AI swings over night-side India (city lights only, no drawn border map); NavIC's satellites glint above. | I1 |
 | 15 | Payoff (India) | 2017 mein khabar aayi: uske satellite IRNSS-1A ke teeno atomic clocks fail ho gaye. | One satellite's three clock lights go dark, one by one; IV-AI drifts closer, worried. | I1 (failure reported Jan 2017) |
 | 16 | Payoff (India) | Satellite zinda tha, par location ke kaam ka nahi raha. Clock gaya, map gaya. | The satellite still blinks; its thread of light to the map (the one from line 3) frays and fades out. | I1 |
-| 17 | Sign-off | Mere cousins se compare karo, toh tum roz 38 microseconds kam age karte ho. Thoda sa future mein. | Back up to orbit: city lights below, IV-AI beside a GPS cousin, both looking down at them. | F28, F10 (our reasoning: ground clocks lag 38 µs a day behind the GPS satellites') |
+| 17 | Sign-off | Toh mere comparison mein, tum roz 38 microseconds kam age karte ho. Thoda sa future mein. | Back up to orbit: city lights below, IV-AI looking down at them, its own clock ticking ahead. | F28, F10 (our reasoning: ground clocks lag 38 µs a day behind clocks at GPS height; IV-AI at GPS height is series canon, orchestrator 9 Nov) |
 | 18 | Sign-off | Kal: 1971 mein chaar atomic clocks plane se duniya ghoome. Wapas aaye, toh time match nahi hua. | IV-AI waves; Earth turns below. End pill: "Kal: 1971, four clocks fly round the world". | F12, F13 |
 
 **Fact notes**
@@ -48,12 +48,12 @@ Format: `../../SERIES-BIBLE-v2.md`. Facts: `../FACT-CHECK.md` (India facts I1 to
 - Line 6 (30 cm per nanosecond) and line 11 (300 m per microsecond) are F27, our arithmetic from F8. Line 12 (70 km a week, F30) was cut for length on 9 Nov; restore it only if the voiced Reel runs under 115 s.
 - Line 4: F25 says at least 4 satellites are always visible and receivers usually use 6 to 12, so the voice says "chaar ya zyada"; line 5's "chaar distances" is the minimum the maths needs.
 - Lines 14 to 16 come from GPS World, 30 Jan 2017 (I1). It reports that all three rubidium clocks on IRNSS-1A failed, and that the satellite's timing data was no longer used in position calculations, though its signals still carried messages. "Satellite zinda tha" covers the second half of that. Line 15 says "2017 mein khabar aayi" because I1 dates the report, not the failure.
-- Line 17: the 38 µs a day belongs to GPS satellites at 20,200 km (F28). IV-AI's own orbit is not in FACT-CHECK, so IV-AI compares the viewer with its cousins, not with itself.
+- Line 17: the 38 µs a day is F28, for clocks at GPS height (20,200 km). IV-AI orbiting at that height is series canon (orchestrator, 9 Nov), a story choice and not a FACT-CHECK claim.
 - Line 18 teases Reel 2, the Hafele–Keating flights: four cesium-beam clocks (F12, F13).
 
 **Retention checks (for the edit):**
 - A new picture every 2 to 3 s.
-- Open loops and turns (start times at 2.46 words/s): line 3 "Poora game usi ka hai" about 11 to 19 s, line 6 "Bas ek problem hai" about 36 s, line 7 "yahin aate hain Einstein" about 44 s, line 9 "Par" about 57 s, line 11 "Chhota lagta hai na?" about 65 s, line 14 India about 84 s, line 17 the hook's payoff about 102 s. No gap is longer than about 17 s.
-- The key number lands at about 65 s.
-- The thread of light from line 3 returns in line 16, so the NavIC failure is shown in the picture, not only said.
+- Open loops and turns (start times at 2.46 words/s): the hook's "map roz 10 km galat" opens at 0 s and pays off at line 11 (about 67 s); line 4's mechanism about 20 s; line 6 "Bas ek problem hai" about 36 s; line 7 "Yahin aate hain Einstein" about 44 s; line 9 "Par" about 57 s; line 14 India about 83 s; line 17 the hook's payoff about 100 s. The longest gap without a new question is about 16 s (20 to 36 s), carried by the mechanism's own pictures.
+- The key number lands at about 64 s.
+- The thread of light from line 3 returns in line 16, so the NavIC failure is shown in the picture, not only said. India is shown as night lights, never a drawn border map (T7, R8).
 - The last spoken line before the tease ("Thoda sa future mein") echoes the hook's "future", so a replay loops cleanly.

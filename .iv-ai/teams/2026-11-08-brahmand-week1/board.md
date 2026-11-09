@@ -20,3 +20,10 @@ Conflict rules: FACT-CHECK and house rules > fact-checker > hook-writer (first 1
 - Collab: personal IG as collaborator on trailer + Reel 1, or none; long video plain publish (rec.) vs Premiere.
 - Check in app before 20 Nov: Short as Related-video target / channel trailer; Shorts + long in one playlist; Test & Compare; IG cover editable after posting.
 - Gate 5 test now ~12 credits (producer rev 2). Budget: first takes 182, ceiling 273, worst case 300 of 320.
+- Ishan: open 3 refused pages in his browser (nobelprize 1983, IIA Hanle, Space Place light-year) before Reel 7 (rec.) or keep secondary sources.
+- Ishan: outside expert read of FACT-CHECK: free physics teacher/friend (rec.) / paid / skip.
+
+## Merge to-do (from fact-checker)
+- FACT-CHECK: F51 = 4,629 m; F33 source note; I1, I3, F18 notes; decide N6 (Frisch-Smith), N7 (muon flux, PDG 2022), F55.
+- Bible: IV-AI orbit canon line.
+- Copywriter captions/pins need a fact pass against CLAIMS-AUDIT (e.g. two clocks, 4.7 km, NASA credit line).

@@ -7,3 +7,5 @@
 {"ts":"2026-11-09","from":"producer","act":"done","subject":"T7 production plan: 209 first takes, 306 ceiling"}
 {"ts":"2026-11-09","from":"social-strategist","act":"done","subject":"T4 packaging"}
 {"ts":"2026-11-09","from":"producer","act":"done","subject":"T7 rev 2: frame-0 rule; first takes 182, ceiling 273, worst case 300"}
+{"ts":"2026-11-09","from":"fact-checker","act":"done","subject":"T3 claims audit: 12 lines wrong or overclaimed; F51 4.6 km"}
+{"ts":"2026-11-09","from":"orchestrator","act":"request","subject":"fact fixes routed to scriptwriter"}

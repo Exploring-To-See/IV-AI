@@ -56,53 +56,66 @@ function plate(p) {
   if (!p) return `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#1d2a66 0%,${C.night} 55%,${C.abyss} 100%)"></div>`;
   return `<div style="position:absolute;inset:0;background:url(${p.src}) ${p.pos || 'center'}/${p.size || 'cover'} no-repeat;${p.rot ? 'transform:rotate(180deg);' : ''}filter:${p.filter || 'none'}"></div>`;
 }
-const ivaiImg = (i, cls = 'ivai') => `<img class="${cls}" src="${ivai(i.pose)}" style="position:absolute;left:${i.x}px;top:${i.y}px;width:${i.w}px;transform:rotate(${i.r || 0}deg)${i.flip ? ' scaleX(-1)' : ''};filter:drop-shadow(0 28px 44px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(159,180,255,.22))">`;
+// IV-AI: Ishan's render (cast-final/ivai). With `screen`, "LOG" + the number are drawn by code on its screen
+// (producer's frame-0 rule): the screen ellipse sits at (680, 608), radii 128 x 134, in the 1254 px still.
+const SCR = { cx: 680 / 1254, cy: 608 / 1254, rx: 128 / 1254, ry: 134 / 1254 };
+const screenHTML = (W, num) => `<div style="position:absolute;left:${(SCR.cx - SCR.rx) * W}px;top:${(SCR.cy - SCR.ry) * W}px;width:${2 * SCR.rx * W}px;height:${2 * SCR.ry * W}px;border-radius:50%;
+  background:radial-gradient(circle at 42% 34%,#141b2e 0%,#070a14 55%,#020309 100%);box-shadow:inset 0 0 ${0.02 * W}px rgba(0,0,0,.95);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#E6F6FF;text-shadow:0 0 ${0.01 * W}px rgba(170,225,255,.95),0 0 ${0.03 * W}px rgba(110,190,255,.7)">
+  <div style="font:800 ${0.043 * W}px/1 Mukta;letter-spacing:.18em;margin-left:.18em;opacity:.92">LOG</div>
+  <div style="font-family:Anek;font-weight:800;font-stretch:88%;font-size:${0.1 * W}px;line-height:.92;margin-top:${0.006 * W}px">${num}</div></div>`;
+const ivaiImg = (i, num) => `<div class="ivai" data-x="${i.x}" data-y="${i.y}" data-w="${i.w}" style="position:absolute;left:${i.x}px;top:${i.y}px;width:${i.w}px;height:${i.w}px;transform:rotate(${i.r || 0}deg)">
+  <img src="${ivai(i.pose)}" style="position:absolute;inset:0;width:100%;filter:drop-shadow(0 28px 44px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(159,180,255,.22))">${num ? screenHTML(i.w, num) : ''}</div>`;
 
 // ---------- Reel covers, 1080 x 1920.
 // Words live in cover-words.json (the <em> word is the one Marigold thing on the frame).
 // layout 'top' puts the words high (text block starts y 300); 'bottom' anchors the block's foot at y 1440.
+// Producer's frame-0 rule (T7 rev 2): the cover = video frame 0 + the hook card. IV-AI (Ishan's render) sits in the upper
+// middle at 22% of the frame width or more (here 540 to 900 px, 47 to 77% once margins are removed) with "LOG 00N" on its
+// screen; the words sit at the bottom, inside the middle 3:4. The plate's subject lives in the band between them.
 const covers = [
   { id: 'cover-0a-meet-ivai', layout: 'bottom',
     plate: { src: nasa('iss074e0759993'), size: 'auto 128%', pos: '66% 86%', filter: 'brightness(.95) saturate(1.05)' }, credit: 'Earth from the ISS, over southern India. Photo: NASA',
-    ivai: { pose: 'happy', w: 900, x: 90, y: 300, r: -4 } },
+    ivai: { pose: 'happy', w: 900, x: 90, y: 260, r: -4 } },
   { id: 'cover-0b-trailer', layout: 'bottom',
-    plate: { src: u('launch/kit-v2/plates/tr.jpg'), pos: '50% 30%', size: 'auto 112%' },
-    ivai: { pose: 'surprised', w: 470, x: 560, y: 500, r: 8 } },
-  { id: 'cover-r1-gps', layout: 'top',
-    plate: { src: u('launch/kit-v2/plates/r1.jpg'), pos: '50% 100%', size: 'auto 108%' },
-    ivai: { pose: 'talk', w: 470, x: 560, y: 820, r: 6 } },
+    plate: { src: u('launch/kit-v2/plates/tr.jpg'), pos: '50% 100%', size: 'auto 112%' },
+    ivai: { pose: 'surprised', w: 600, x: 250, y: 250, r: 6 } },
+  { id: 'cover-r1-gps', layout: 'bottom',
+    plate: { src: u('launch/kit-v2/plates/r1.jpg'), pos: '50% 100%', size: 'auto 112%' },
+    ivai: { pose: 'talk', w: 580, x: 250, y: 230, r: 6 } },
   { id: 'cover-r2-flying-clocks', layout: 'bottom',
-    plate: { src: u('launch/kit-v2/plates/r2.jpg'), pos: '50% 20%', size: 'auto 104%' },
-    ivai: { pose: 'surprised', w: 430, x: 60, y: 430, r: -8 } },
+    plate: { src: u('launch/kit-v2/plates/r2.jpg'), pos: '50% 60%', size: 'auto 108%' },
+    ivai: { pose: 'surprised', w: 580, x: 250, y: 230, r: -6 } },
   { id: 'cover-r3-muons', layout: 'bottom',
     plate: { src: nasa('iss073e0982679'), size: 'auto 100%', pos: '50% 50%', filter: 'brightness(.95)' }, credit: 'Airglow and the Milky Way from the ISS. Photo: NASA',
-    ivai: { pose: 'surprised', w: 560, x: 440, y: 470, r: 10 } },
+    ivai: { pose: 'surprised', w: 580, x: 250, y: 230, r: 8 } },
   { id: 'cover-r4-head-feet', layout: 'bottom',
-    plate: { src: u('launch/kit-v2/plates/r4.jpg'), pos: '50% 20%', size: 'auto 104%', filter: 'blur(3px) brightness(.8)' },
-    ivai: { pose: 'think', w: 480, x: 540, y: 380, r: 6 } },
+    plate: { src: u('launch/kit-v2/plates/r4.jpg'), pos: '50% 60%', size: 'auto 108%', filter: 'blur(3px) brightness(.8)' },
+    ivai: { pose: 'think', w: 580, x: 250, y: 230, r: 4 } },
   { id: 'cover-r5-black-hole', layout: 'bottom',
-    plate: { src: u('launch/kit-v2/plates/r5.png'), pos: '50% 30%', size: 'auto 100%' },
-    ivai: { pose: 'surprised', w: 400, x: 620, y: 290, r: 14 } },
-  { id: 'cover-r6-astronauts', layout: 'top',
-    plate: { src: nasa('iss073e0249492'), size: 'auto 100%', pos: '51% 50%', filter: 'brightness(.78) saturate(.9)' }, credit: 'The Ax-4 Dragon approaching the ISS, 26 June 2025. Photo: NASA',
-    ivai: { pose: 'happy', w: 420, x: 610, y: 1230, r: -6 } },
+    plate: { src: u('launch/kit-v2/plates/r5.png'), pos: '50% 0%', size: 'auto 112%' },
+    ivai: { pose: 'surprised', w: 560, x: 260, y: 220, r: 10 } },
+  { id: 'cover-r6-astronauts', layout: 'bottom',
+    plate: { src: nasa('iss073e0249492'), size: 'auto 110%', pos: '41.5% 100%', filter: 'brightness(.78) saturate(.9)' }, credit: 'The Ax-4 Dragon approaching the ISS, 26 June 2025. Photo: NASA',
+    ivai: { pose: 'happy', w: 560, x: 170, y: 220, r: -6 } },
   { id: 'cover-r7-past', layout: 'bottom',
-    plate: { src: nasa('PIA04921'), size: 'auto 150%', pos: '50% 46%', filter: 'brightness(1.05) saturate(1.1)' }, credit: 'The Andromeda galaxy in ultraviolet (GALEX). Image: NASA/JPL-Caltech',
-    ivai: { pose: 'happy', w: 400, x: 620, y: 270, r: 8 } },
+    plate: { src: nasa('PIA04921'), size: 'auto 150%', pos: '50% 60%', filter: 'brightness(1.05) saturate(1.1)' }, credit: 'The Andromeda galaxy in ultraviolet (GALEX). Image: NASA/JPL-Caltech',
+    ivai: { pose: 'happy', w: 580, x: 250, y: 230, r: 6 } },
 ];
 function coverHTML(c0) {
   const c = { ...c0, ...words('covers', c0.id) };
+  const m = /^log\s*(\d+)$/i.exec(c.log || ''); const num = m ? m[1] : null;
   const top = c.layout === 'top';
   const shade = top
     ? `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,21,.9) 0%,rgba(6,9,21,.78) 26%,rgba(6,9,21,.35) 40%,rgba(6,9,21,0) 52%,rgba(6,9,21,0) 82%,rgba(6,9,21,.55) 100%)"></div>`
     : `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,21,.45) 0%,rgba(6,9,21,0) 16%,rgba(6,9,21,0) 48%,rgba(6,9,21,.62) 62%,rgba(6,9,21,.74) 74%,rgba(6,9,21,.6) 90%,rgba(6,9,21,.7) 100%)"></div>`;
   const pos = top ? `top:${SAFE.text.y0 + 20}px` : `bottom:${1920 - SAFE.text.y1}px`;
   const block = `<div id="block" style="position:absolute;left:${SAFE.text.x0}px;width:${SAFE.text.x1 - SAFE.text.x0}px;${pos};display:flex;flex-direction:column;gap:26px">
-      <div><span class="chip" style="font-size:34px;padding:10px 28px 8px">${c.log}</span></div>
+      ${num ? '' : `<div><span class="chip" style="font-size:34px;padding:10px 28px 8px">${c.log}</span></div>`}
       <div class="t fit" data-max="176" data-lh="0.95" data-lines="${c.lines || 3}" style="line-height:.95;font-stretch:${c.stretch || 100}%;text-shadow:0 4px 28px rgba(6,9,21,.85),0 2px 6px rgba(6,9,21,.6)">${c.text}</div>
       ${c.sub ? `<div style="font:600 46px/1.2 Mukta;color:${C.mist};text-shadow:0 2px 16px rgba(6,9,21,.9)">${c.sub}</div>` : ''}</div>`;
   const credit = c.credit ? `<div style="position:absolute;left:${SAFE.text.x0}px;top:1700px;font:500 22px/1.2 Mukta;color:rgba(169,177,214,.8)">${c.credit}</div>` : '';
-  return page(1080, 1920, plate(c.plate) + shade + vignette() + ivaiImg(c.ivai) + block + credit + grain);
+  return page(1080, 1920, plate(c.plate) + shade + vignette() + ivaiImg(c.ivai, num) + block + credit + grain);
 }
 
 // ---------- Long-video thumbnails, 1280 x 720 (YouTube Test & Compare: up to 3).
@@ -224,10 +237,15 @@ const measure = () => [...document.querySelectorAll('#block, .t, .chip, .safe, .
     const { boxes } = await shot(c.id, 1080, 1920, coverHTML(c));
     const block = boxes.find((x) => x.id === 'block');
     const title = boxes.find((x) => /\bt\b/.test(x.cls));
-    const iv = boxes.find((x) => x.cls === 'ivai'), k = (iv.x1 - iv.x0) / 1254;
-    const art = { x0: Math.round(iv.x0 + 47 * k), y0: Math.round(iv.y0 + 136 * k), x1: Math.round(iv.x0 + 1207 * k), y1: Math.round(iv.y0 + 1008 * k) };
+    const iv = c.ivai, k = iv.w / 1254;
+    const art = { x0: Math.round(iv.x + 47 * k), y0: Math.round(iv.y + 136 * k), x1: Math.round(iv.x + 1207 * k), y1: Math.round(iv.y + 1008 * k) };
     const overlap = !(block.x1 <= art.x0 || art.x1 <= block.x0 || block.y1 <= art.y0 || art.y1 <= block.y0);
-    report.items[c.id] = { words: words('covers', c.id).text.replace(/<\/?em>/g, ''), block, titleFontPx: title.font, titleAt390px: +(title.font * 390 / 1080).toFixed(1), insideGridCrop: inside(block, SAFE.grid), insideShortsTextSafe: inside(block, SAFE.text), ivaiArt: art, textOverlapsIvai: overlap };
+    const w = words('covers', c.id), num = (/^log\s*(\d+)$/i.exec(w.log || '') || [])[1] || null;
+    const cx = (art.x0 + art.x1) / 2;
+    report.items[c.id] = { words: w.text.replace(/<\/?em>/g, ''), block, titleFontPx: title.font, titleAt390px: +(title.font * 390 / 1080).toFixed(1),
+      insideGridCrop: inside(block, SAFE.grid), insideShortsTextSafe: inside(block, SAFE.text), ivaiArt: art, textOverlapsIvai: overlap,
+      ivaiWidthPct: +(100 * (art.x1 - art.x0) / 1080).toFixed(1), ivaiUpperMiddle: cx >= 360 && cx <= 720 && art.y0 >= SAFE.grid.y0 && art.y1 <= 960,
+      screenLog: num ? { text: 'LOG ' + num, numberPx: +(0.1 * iv.w).toFixed(1), numberAt390px: +(0.1 * iv.w * 390 / 1080).toFixed(1), logPx: +(0.043 * iv.w).toFixed(1) } : null };
   }
   for (const t of thumbs) {
     const { boxes } = await shot(t.id, 1280, 720, thumbHTML(t));

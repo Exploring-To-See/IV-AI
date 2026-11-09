@@ -71,7 +71,7 @@ Line numbers are file line numbers, with the beat in brackets: R1 = REEL1.md; W 
 | R1:15 hook text | You time travel every day | F28, F32 | OK as a hook | Beat 17's "mere comparison mein" must stay; it carries the qualifier |
 | R1:16 key number | +38 µs / day | F28 | OK (Ohio State re-read: "about 38 microseconds per day (45-7=38)") | — |
 | R1:22 (1) | "Tum roz thoda sa future mein jaate ho. Aur proof tumhari pocket mein hai." | F28, F31, F32 | wording ("proof") | "Aur evidence tumhari pocket mein hai." (same length). GPS is engineering evidence, not a proof. |
-| R1:23 (2) | IV-AI is a satellite (character) | F24 | OK (fiction) | See request 1: the series bible should fix IV-AI's orbit at GPS height, or "hamara/mera clock +38/+45" is not true for it |
+| R1:23 (2) | IV-AI is a satellite (character) | F24 | OK (fiction) | **Canon (orchestrator, 9 Nov): IV-AI orbits at GPS height, about 20,200 km.** So every "hamara/mera clock +45 / +38" line is true in-world, via F24 and F28 |
 | R1:24 (3) | 20,200 km up, Earth twice a day; an atomic clock inside each | F24, F25 | OK, with one nit | gps.gov re-read: "approximately 20,200 km", "circles the Earth twice a day". Each satellite carries several clocks ("Advanced atomic clocks"): "Har ek ke andar, atomic clocks." (−1 word) |
 | R1:25 (4) | The phone picks up signals from four satellites | F25 | OK (simplified) | 4 is the minimum; phones usually use 6 to 12 (Ohio State). The visual shows 4. Optional: "kam se kam chaar" (+3 words) |
 | R1:26 (5) | time × speed of light = distance; four distances, one point | F8, F25 | OK (simplified) | The fourth satellite actually corrects the phone's own clock. Fine for a Reel; the long video could say it |
@@ -110,7 +110,7 @@ Line numbers are file line numbers, with the beat in brackets: R1 = REEL1.md; W 
 | W:57 (14) | Published in Science, 1972; later, more precise clocks confirmed it | F13 + notes | OK | HyperPhysics: "Science 177, 166 (1972)". Wikipedia lists repeats: Maryland 1975–76, NPL 1996, NPL 2010 |
 | W:58 to 59 (15, 16) | On a Delhi–Mumbai flight "tumhara time bhi thoda badal raha hai"; too small for a wristwatch | F10, F11 | wording | "tumhara clock bhi thoda alag chal raha hai" (+1 word) |
 | W:60 (17) | "Wo clocks ek baar ghoome. Main roz ghoomta hoon" | F12, F24 | wrong | Top fix 6 |
-| W:61 (18) | "aise particles jo zameen tak pahunch hi nahi sakte" | F16, F17 | wording | "aise particles jinhe zameen tak pahunchna hi nahi chahiye" (same length; matches the trailer and the cover's "shouldn't") |
+| W:61 (18) | "aise particles jo zameen tak pahunch hi nahi sakte" | F16, F17 | **false as worded** (they shouldn't, by the simple sum, but they do) | "aise particles jinhe zameen tak pahunchna hi nahi chahiye" (same length; matches the trailer and the cover's "shouldn't"). See section 7, T1 item 4 |
 | W:64 title | "...Time Changed." | F13 | imprecise | "...The Clocks Disagreed." (same length) |
 | W:65 caption | Two scientists flew atomic clocks round the world; they came back disagreeing | F12, F13 | OK | — |
 | W:67 pinned | Sources: Hafele & Keating, Science (1972); HyperPhysics; Wikipedia | — | OK | — |
@@ -121,7 +121,7 @@ Line numbers are file line numbers, with the beat in brackets: R1 = REEL1.md; W 
 |---|---|---|---|---|
 | W:73 hook text | These shouldn't reach the ground | F16, F17 | OK | — |
 | W:74 key number | 660 m | F17 | OK (our arithmetic 659.5 m) | — |
-| W:79 (1) | "...jo zameen tak pahunch hi nahi sakte. Phir bhi Ooty mein ek machine unhe pakadti hai." | F16, F17, I3 | wording | "...jinhe zameen tak pahunchna hi nahi chahiye." (same length) |
+| W:79 (1) | "...jo zameen tak pahunch hi nahi sakte. Phir bhi Ooty mein ek machine unhe pakadti hai." | F16, F17, I3 | **false as worded** | "...jinhe zameen tak pahunchna hi nahi chahiye." (same length), or T1's H11 (OK, section 7) |
 | W:81 (3) | Cosmic rays hit the top of the atmosphere; muons form | F16 | OK | — |
 | W:82 (4) | Average muon life 2.2 µs | F16 | OK | Modern value 2.2 µs. Rossi–Hall themselves got about 2.4 µs (Wikipedia) |
 | W:83 (5) | Light 3 lakh km/s; even that fast, about 660 m | F8, F17 | OK | — |
@@ -150,7 +150,7 @@ Line numbers are file line numbers, with the beat in brackets: R1 = REEL1.md; W 
 | W:113 (1) | Head ages more than feet; 20th floor more than ground | F23, F53 | OK | — |
 | W:114 (2) | "Measure hua hai." | F20 | OK (the 33 cm gap was measured) | — |
 | W:115 (3) | "1915 mein Einstein ne kaha: gravity ... time ko bhi slow karti hai" | F19 | imprecise (history) + wording | Einstein first predicted gravitational time dilation before 1915; F19 backs only "the 1915 theory". Fix: "Einstein ki 1915 waali theory: gravity sirf kheenchti nahi. Clocks ko bhi slow karti hai." (same length) |
-| W:116 (4) | "Gravity jitni strong, time utna slow. Isliye upar mera clock roz 45 µs fast." | F20, F28 | imprecise | Top fix 8 (45 is the gravity part only; the net is 38) |
+| W:116 (4) | "Gravity jitni strong, time utna slow. Isliye upar mera clock roz 45 µs fast." | F20, F28 | "mera clock" is OK (canon: GPS height); "45 fast" is imprecise | Top fix 8: 45 is the gravity part only, and the net is 38. Add "gravity se" |
 | W:117 (5) | 20,200 km up | F24 | OK | — |
 | W:118 (6) | Needs the world's most precise clocks | F11, F20 | OK | NIST 2010 re-read: "the world's best experimental atomic clocks" |
 | W:119 (7) | 2010, NIST, two aluminium-ion clocks, one 33 cm higher | F20 | OK ("one-third of a meter (about a foot)") | — |
@@ -187,7 +187,7 @@ Line numbers are file line numbers, with the beat in brackets: R1 = REEL1.md; W 
 | W:158 (13) | Chandrasekhar studied at Presidency College, Madras | I5 | OK (Wikipedia re-read; nobelprize.org 403) | — |
 | W:159 (14) | A limit: a dead star heavier than it can't stay a white dwarf | I5 | OK (simplified) | "a stellar remnant" (Wikipedia). If a number goes on the scale, use "about 1.44 Suns" |
 | W:160 (15) | Collapses to a neutron star or black hole; 1983 Physics Nobel for his work on stars | I5 | OK; a nit | Shared with William Fowler: "1983 ka shared Physics Nobel" (+1 word), the same pattern as Thorne's "share kiya" |
-| W:161 (16) | "Mere liye 38 microseconds hi kaafi hain" | F28 | OK only if IV-AI sits at GPS height | Request 1 |
+| W:161 (16) | "Mere liye 38 microseconds hi kaafi hain" | F28 | OK (canon: IV-AI at GPS height, F24 and F28) | — |
 | W:162 (17) | Tease: Indian astronaut came home younger | I2 | OK | — |
 | W:165 title | "6 Hours Near a Black Hole = 36 Minutes Younger (NASA)" | N1 | OK | — |
 | W:166 caption | NASA calculated it; Chandrasekhar showed why some stars must collapse | N1, I5 | OK | — |
@@ -285,6 +285,11 @@ Line numbers are file line numbers, with the beat in brackets: R1 = REEL1.md; W 
 | F33 | NASA, What is the ISS (grades 5–8, updated 20 May 2025) | "17,500 mph"; "average altitude of approximately 250 miles"; "every 90 minutes" | none |
 | F47, F48, F52 | NASA Space Place, light-year | **Unreachable: HTTP 503 Service Unavailable** (two tries) | F48 is still backed by Night Sky Network (re-read). F47 was cross-checked by our sum (section 4). Re-try before Reel 7 |
 | F49 | NASA Night Sky Network, "Catch Andromeda Rising" (Kat Troche, 1 Oct 2024; updated 4 Nov 2024) | "fuzzy to unaided eyes"; detail visible "with unaided eyes when seen from dark sky sites"; "around 2.5 million light years distant"; "the light you see left M31's stars when our earliest ancestors figured out stone tools"; prominent in northern autumn | none (it also backs F48) |
+| I5 (re-try, 9 Nov) | nobelprize.org/prizes/physics/1983/summary/ and /physics/1983/chandrasekhar/facts/ | **Both unreachable: HTTP 403 Forbidden** | The 1983 citation still rests on Wikipedia (secondary). Check it in a browser on Ishan's side before the long video |
+| I4 (re-try, 9 Nov) | iiap.res.in/outreach/hdsr/about/ | **Unreachable: HTTP 503 Service Unavailable** (third failure: 8 Nov script team, 8 Nov and 9 Nov here) | "First Dark Sky Reserve" still rests on Outlook India (secondary) |
+| F46 (extra) | journals.aps.org/prd/abstract/10.1103/PhysRevD.46.603 | **Unreachable: HTTP 403 Forbidden** (as on 26 Oct) | — |
+| F46 (extra) | Wikipedia, Chronology protection conjecture | "a hypothesis first proposed by Stephen Hawking" (1992 paper); "laws of physics beyond those of standard general relativity prevent time travel", at "macroscopic scales"; quote: "a Chronology Protection Agency which prevents the appearance of closed timelike curves and so makes the universe safe for historians"; unresolved: a decision "would require a full theory of quantum gravity" | none |
+| N7 (proposed) | PDG Review of Particle Physics, "30. Cosmic Rays", revised Oct 2021 by J.J. Beatty, J. Matthews and S.P. Wakely: https://pdg.lbl.gov/2022/reviews/rpp2022-rev-cosmic-rays.pdf (text extracted locally with pdftotext) | Section 30.3.1 "Muons": "Muons are the most numerous charged particles at sea level"; "Most muons are produced high in the atmosphere (typically 15 km)"; "The mean energy of muons at the ground is ≈ 4 GeV"; vertical intensity "≈ 70 m−2 s−1 sr−1", "in the form I ≈ 1 cm−2 min−1 for horizontal detectors"; recent measurements favour a 10–15% lower figure | The 2024 edition (https://pdg.lbl.gov/2024/reviews/rpp2024-rev-cosmic-rays.pdf, revised Mar 2024) no longer has this sea-level muon section, so cite the 2022 edition |
 | F16 to F18 (extra) | Wikipedia, Rossi–Hall experiment | 1940, published 1941; Echo Lake 3,240 m and Denver 1,616 m; muons "above 0.99 c"; measured how the decay rate varied with momentum; mean lifetime about 2.4 µs (modern 2.2); confirmed time dilation "in a qualitative manner". The "more muons than expected" count (27 per hour expected, about 412 arrived; factor 8.8 ± 0.8) is **Frisch–Smith**, Mount Washington 1,917 m to Cambridge, 1962–63 | Shows Reel 3 beat 8 is wrongly attributed (top fix 2) |
 
 ---
@@ -321,6 +326,12 @@ Line numbers are file line numbers, with the beat in brackets: R1 = REEL1.md; W 
 - **I3 (add):** "TIFR page dated 3 Dec 2021; 'largest' is as of then."
 - **F18 (add):** "Rossi–Hall measured how the decay rate changed with momentum (lifetime about 2.4 µs); the 'many more muons than expected' count is Frisch–Smith (1963)."
 - **New N6 (proposed only, secondary):** Frisch and Smith (1962–63), Mount Washington 1,917 m to Cambridge at sea level: about 563 muons an hour on the mountain; without time dilation about 27 an hour should reach Cambridge, but about 412 arrived; measured factor 8.8 ± 0.8. Source: https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment (read 8 Nov 2026). The primary paper (Am. J. Phys. 31, 342, 1963) was not opened.
+- **New N7 (proposed; primary source opened and read, 9 Nov 2026):**
+  - The claim: about 1 muon per cm² per minute reaches a horizontal surface at sea level. Most muons are made about 15 km up. Their mean energy at the ground is about 4 GeV.
+  - Source: PDG "30. Cosmic Rays", revised Oct 2021 (2022 edition), section 30.3.1.
+  - Our arithmetic for "every second": a standing person seen from above is about 1,000 cm² (our assumption: about 45 × 25 cm), giving ≈ 1,000 muons a minute ≈ 17 a second. Even a palm (about 100 cm²) gets ≈ 1.7 a second.
+  - So "har second tumhare through muons guzarte hain" holds as our arithmetic. Ooty sits about 2,200 m up, so it gets more, but the page gives no Ooty number: don't quote one.
+  - Bonus: "typically 15 km" backs Reel 3's "atmosphere ke top pe", and 4 GeV muons (γ ≈ 40) show why real muons travel much further than 4.6 km.
 - **New F55 (our reasoning):** "Ground clocks lag GPS clocks by about 38 µs a day, so a person on the ground ages about 38 µs a day less than a GPS satellite's clock" (from F28). This backs R1 beat 17 and the "you time travel every day" hook.
 
 ## 6. Wording risks (step 5) in one place
@@ -331,4 +342,59 @@ Line numbers are file line numbers, with the beat in brackets: R1 = REEL1.md; W 
 - **"younger" and ageing:** all supported (F10 covers every process, including ageing). Reel 4's lifetime numbers need the stay-there-all-your-life chip. Reel 5's 36 minutes must always be called NASA's.
 - **"time slow" against "the clock":** listed in top fix 8. Prefer "clock slow chalta hai". Keep "bahar se dekhne waale ke liye" where it already exists (Reel 2 beat 4).
 - **History:** Reel 4 beat 3's "1915 mein Einstein ne kaha" becomes "Einstein ki 1915 waali theory". Reel 2 beat 12's "Einstein ka hisaab" becomes "theory ka hisaab". Long-video chapter 9's "Hawking's 'time police'" is not his phrase.
-- **IV-AI's own clock:** "mera clock +45" and "38 microseconds hi kaafi" are true only if IV-AI orbits at GPS height (request 1).
+- **IV-AI's own clock:** settled. The orchestrator ruled on 9 Nov that IV-AI orbits at GPS height (about 20,200 km), and that goes into the bible. So R1 beats 8 to 10, R4 beat 4 ("mera clock") and R5 beat 16 are true in-world (F24, F28). One caveat stays: IV-AI's own clock is not offset before launch like a GPS clock (F31). In-world it is a plain clock, which is why it reads ahead.
+
+---
+
+## 7. Review items from other specialists (added 9 Nov 2026)
+
+### From the copywriter (T5)
+
+**1. Reel 3 line 8: more muons reached Denver "than should have survived". Not OK.**
+- The Rossi–Hall page (re-read) says only that they measured how the decay rate varied with momentum, and confirmed time dilation "in a qualitative manner".
+- The "far more arrived than should have" count is Frisch–Smith (1963): about 27 an hour expected, about 412 arrived.
+- Same-length fix (11 words, as before): **"Neeche bhi muons mile. Aur ginti time dilation se roughly match hui."**
+- If the drama is wanted, use Frisch–Smith instead, as proposed row N6 (secondary source; primary paper not opened). Then name them, never Rossi and Hall.
+- Apply the same fix to any caption or pinned comment that says Denver got "more than expected".
+
+**2. Long-video pin: "in 1992 Hawking proposed that physics itself stops it from ever happening". Acceptable with a tweak.**
+- Right: Hawking, 1992, and "proposed" (Wikipedia: "a hypothesis first proposed by Stephen Hawking").
+- Too strong: "stops it from ever happening". The conjecture is that unknown physics beyond general relativity prevents time travel at macroscopic scales, and it is unresolved.
+- Replacement (same length): **"Can anyone travel to the past? Science doesn't know yet. In 1992 Hawking suggested that the laws of physics may forbid it. Which side are you on, and why? Next week, LIGHT."**
+- The chapter title "Hawking's 1992 idea" is OK.
+
+**3. Primary pages for I5 and I4: re-opened, neither loads.**
+- I5: https://www.nobelprize.org/prizes/physics/1983/summary/ and https://www.nobelprize.org/prizes/physics/1983/chandrasekhar/facts/ both gave **HTTP 403 Forbidden** (9 Nov).
+- I4: https://www.iiap.res.in/outreach/hdsr/about/ gave **HTTP 503 Service Unavailable** (9 Nov; the third failure).
+- Both stay "read (secondary)": Wikipedia for I5, Outlook India for I4.
+- Before the long video and Reel 7, Ishan or the orchestrator should open both in a browser (no login needed) and paste the wording into FACT-CHECK.
+
+### From the hook-writer (T1)
+
+**1. Teaser: "Mera clock aaj phir tumhare clock se aage". OK.**
+- The orchestrator's canon (9 Nov) puts IV-AI at GPS height (about 20,200 km), so its clock gains about 38 µs a day net on the ground's (F24, F28).
+- Keep this line. **Don't use the fallback** "Upar mere cousins ke clocks aaj phir tumse aage": it is wrong for real GPS clocks. Engineers set them to tick slow before launch (F31), so their readings are kept in step with the ground, not ahead.
+- If a fallback is ever needed: "Upar mere cousins ke liye time aaj phir thoda fast chala." That is true by F28, and it is about the rate, not the reading.
+
+**2. Reel 1: "Ise ignore karo, toh tumhara map roz 10 km galat." Literal enough, with two tweaks.**
+- F29: uncorrected, errors grow by about 10 km a day. "Ignore" works as "uncorrected".
+- Tweak 1, add "lagbhag". Ohio State says "about", and our check gives 11.4 km: "...toh tumhara map roz lagbhag 10 km galat." (+1 word)
+- Tweak 2: after "Tum roz thoda sa future mein jaate ho", the word "ise" points at your trip to the future, not at the satellite clock gap. "Ye fark ignore karo" (+1 word) names the gap. Optional; the effect is the same.
+
+**3. Proposed row "muons from the sky pass through you every second". Can go in, as our arithmetic.**
+- A primary source was opened and read: the PDG cosmic-ray review, 2022 edition. It gives "I ≈ 1 cm−2 min−1 for horizontal detectors".
+- With our assumption of about 1,000 cm² for a standing person seen from above, that is about 17 a second.
+- Logged as **N7, proposed** (section 5). Mark it "our arithmetic" wherever it is used, and give no Ooty-specific number.
+- Suggested Hinglish: "Har second, aasmaan se muons tumhare through guzar rahe hain."
+
+**4. "pahunch hi nahi sakte" is false (they shouldn't reach the ground, by the simple sum, but they do). Every place it appears:**
+
+| File:line | Text | Action |
+|---|---|---|
+| `productions/brahmand/scripts/ep01-parts/v6-ivai-log/WEEK1.md:61` | Reel 2 beat 18: "Kal: aise particles jo zameen tak pahunch hi nahi sakte." | Replace: "...jinhe zameen tak pahunchna hi nahi chahiye." The scriptwriter's out/WEEK1.md:67 already has "jo zameen tak nahi aane chahiye" (OK) |
+| `productions/brahmand/scripts/ep01-parts/v6-ivai-log/WEEK1.md:79` | Reel 3 beat 1 (the hook) | Replace. T1's H11 (scriptwriter out/WEEK1.md:87) is OK: "Inhe lagbhag 660 metre mein khatam ho jaana chahiye. Phir bhi ye Ooty mein zameen tak pahunchte hain." (F17; "lagbhag" covers the average life and c) |
+| `.iv-ai/teams/2026-11-08-brahmand-week1/agents/hook-writer/out/HOOKS.md:111` | quotes the current line as "Current" | no action (it is the before) |
+| `productions/brahmand/scripts/ep01-parts/voice-v2/part3.short.json:211` | old Ishu-era question "Toh zameen tak *pahunchte hi nahi*?" | superseded (v2), no action; never re-voice it |
+| `productions/brahmand/scripts/ep01-parts/v6-ivai-log/WEEK1.md:193` and scriptwriter out/WEEK1.md:212 | Reel 6: "Jismein mass hai, wo wahan pahunch hi nahi sakta." | **Keep**: a different claim, and true (F39: nothing with mass reaches light speed) |
+
+Checked and fine: the trailer (LAUNCH-KIT.md:181) says "pahunchna hi nahi chahiye"; the covers and titles say "shouldn't"; the copywriter's PUBLISH-PACKS.md:250 says "should never reach the ground, caught in Ooty".
