@@ -15,3 +15,11 @@
 - 2026-10-26 voices: a mono voice master played on both stereo channels reads +3 LU; master dual-mono stereo when the target is -14 LUFS.
 - 2026-10-26: place caption breaks with Whisper word timings matched by running letter count, not the longest pause.
 - 2026-10-27 Ishan's rule: on-screen text, captions, thumbnails and covers are ENGLISH (Roman script) only, even when speech is Hindi/Hinglish. Devanagari stays only in TTS input.
+
+## From team 2026-11-08-brahmand-week1 (Week 1 builds)
+- Draw +, − and ≠ as strokes; a display-size "−" glyph with a halo reads as a pill.
+- The kit's day/night terminator is fixed in world space: move the camera to show the lit side, don't rotate the Earth.
+- Name extracted clip folders by the key the timeline uses (a mismatch 404s mid-render).
+- Fact-check every on-screen line against FACT-CHECK before the full render, not after.
+- Promo parts can share helpers as a sibling promo.mjs (stays out of render.mjs's first-*.js pick).
+- Hook-card backing gradients must fade at both ends, or they leave a hard edge on plain star backgrounds.
