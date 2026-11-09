@@ -290,3 +290,5 @@ Everything else is free: covers, thumbnails, banner, profile picture, highlights
 - Numbers: spoken in English.
 - Stories: in English.
 - Long video: plain publish, no collabs.
+
+**Launch date (Ishan, 9 Nov):** the earliest ready Friday, with a 3-Reel buffer. Go public on the first Friday after Reels 1 to 3, the teaser and the trailer are approved: Fri 13 Nov if the previews come back quickly, else Fri 20 Nov.

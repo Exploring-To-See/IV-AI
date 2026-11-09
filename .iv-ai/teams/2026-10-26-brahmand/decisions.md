@@ -51,3 +51,4 @@
     - No hook A/B test in Week 1.
     - Ishan opens the three pages that refused automated readers (nobelprize.org, IIA Hanle, NASA Space Place) when convenient, before Reel 7.
     - An outside expert read is recommended (free, a physics teacher or friend).
+- **9 Nov, Ishan:** launch = **the earliest ready Friday, with a 3-Reel buffer**: go public on the first Friday after Reels 1 to 3, the teaser and the trailer are approved (Fri 13 Nov if the previews are approved quickly, else Fri 20 Nov). Never post a Reel that isn't built. The Gate 5 test is blocked: the HeyGen connector token expired (401), 0 credits spent, so Ishan must reconnect HeyGen. Balance 1,096 (31 below 8 Nov; not Brahmand).
