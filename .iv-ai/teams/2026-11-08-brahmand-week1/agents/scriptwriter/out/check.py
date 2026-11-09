@@ -4,6 +4,7 @@
 Per Reel: spoken word count (the "IV-AI says" column), seconds at 2.46 words/s,
 sentences over 14 words, banned textbook-Hindi words, fact ids not in FACT-CHECK,
 and the longest gap between re-hook rows (rows whose Beat cell is marked).
+Also estimates the count with numbers read as spoken English words (what TTS says).
 Usage: python3 check.py FACT-CHECK.md REEL1.md WEEK1.md [--lines]
 """
 import re, sys
@@ -22,6 +23,34 @@ def sentences(s):
     # split after . ? ! unless the period sits between digits (2.2, 99.5)
     parts = re.split(r"(?<=[.?!])(?<!\d\.)\s+", s.strip())
     return [p for p in parts if p]
+
+
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+def int_words(n):
+    """Spoken English word count for an integer (hyphenated tens count as one word)."""
+    if n < 20: return 1
+    if n < 100: return 1
+    if n < 1000: return 2 + (int_words(n % 100) if n % 100 else 0)
+    for size in (10**9, 10**6, 1000):
+        if n >= size:
+            head, rest = divmod(n, size)
+            return int_words(head) + 1 + (int_words(rest) if rest else 0)
+def spoken_count(tok):
+    """Words a TTS voice says for one written token (numbers as English words)."""
+    t = tok.strip(".,:;?!\"'()")
+    if not re.search(r"\d", t) or re.search(r"[A-Za-z]-?\d|\d[A-Za-z]{2,}-", t):
+        return 1  # IRNSS-1A, GRAPES-3, Axiom-4, 20th
+    m = re.fullmatch(r"([\d,]+)(?:\.(\d+))?(%|th|st|nd|rd)?", t)
+    if not m:
+        return 1
+    whole = int(m.group(1).replace(",", ""))
+    if m.group(1).isdigit() and 1900 <= whole <= 2099 and not m.group(2):
+        c = 2  # a year: nineteen seventy-one, twenty seventeen
+    else:
+        c = int_words(whole)
+    if m.group(2): c += 1 + len(m.group(2))
+    if m.group(3) == "%": c += 1
+    return c
 
 reels = []
 for path in args[1:]:
@@ -46,6 +75,7 @@ ok = True
 total_fail = []
 for r in reels:
     wc = sum(len(words(x["vo"])) for x in r["rows"])
+    swc = sum(spoken_count(w) for x in r["rows"] for w in words(x["vo"])) + sum(x["vo"].count("km/h") * 2 for x in r["rows"])
     secs = wc / PACE
     long_s, banned_hits, bad_ids = [], [], []
     for x in r["rows"]:
@@ -71,7 +101,7 @@ for r in reels:
     status = "PASS" if in_range and not long_s and not banned_hits and not bad_ids else "FAIL"
     if status == "FAIL":
         ok = False
-    print(f"{r['name']:8} words {wc:3}  ~{secs:5.1f} s  range {'ok' if in_range else 'OUT'}  "
+    print(f"{r['name']:8} words {wc:3}  ~{secs:5.1f} s  (numbers spoken: {swc} words, ~{swc/PACE:5.1f} s)  range {'ok' if in_range else 'OUT'}  "
           f"long>14: {len(long_s)}  banned: {len(banned_hits)}  unknown ids: {len(bad_ids)}  {status}")
     for n, k, s in long_s:
         print(f"    line {n}: {k} words: {s}")

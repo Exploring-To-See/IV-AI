@@ -67,7 +67,7 @@ const covers = [
     ivai: { pose: 'happy', w: 900, x: 90, y: 300, r: -4 } },
   { id: 'cover-0b-trailer', layout: 'bottom',
     plate: { src: u('launch/kit-v2/plates/tr.jpg'), pos: '50% 30%', size: 'auto 112%' },
-    ivai: { pose: 'surprised', w: 470, x: 560, y: 600, r: 8 } },
+    ivai: { pose: 'surprised', w: 470, x: 560, y: 500, r: 8 } },
   { id: 'cover-r1-gps', layout: 'top',
     plate: { src: u('launch/kit-v2/plates/r1.jpg'), pos: '50% 100%', size: 'auto 108%' },
     ivai: { pose: 'talk', w: 470, x: 560, y: 820, r: 6 } },
@@ -99,7 +99,7 @@ function coverHTML(c0) {
   const pos = top ? `top:${SAFE.text.y0 + 20}px` : `bottom:${1920 - SAFE.text.y1}px`;
   const block = `<div id="block" style="position:absolute;left:${SAFE.text.x0}px;width:${SAFE.text.x1 - SAFE.text.x0}px;${pos};display:flex;flex-direction:column;gap:26px">
       <div><span class="chip" style="font-size:34px;padding:10px 28px 8px">${c.log}</span></div>
-      <div class="t fit" data-max="176" data-lh="0.95" data-lines="3" style="line-height:.95;text-shadow:0 4px 28px rgba(6,9,21,.85),0 2px 6px rgba(6,9,21,.6)">${c.text}</div>
+      <div class="t fit" data-max="176" data-lh="0.95" data-lines="${c.lines || 3}" style="line-height:.95;text-shadow:0 4px 28px rgba(6,9,21,.85),0 2px 6px rgba(6,9,21,.6)">${c.text}</div>
       ${c.sub ? `<div style="font:600 46px/1.2 Mukta;color:${C.mist};text-shadow:0 2px 16px rgba(6,9,21,.9)">${c.sub}</div>` : ''}</div>`;
   const credit = c.credit ? `<div style="position:absolute;left:${SAFE.text.x0}px;top:1700px;font:500 22px/1.2 Mukta;color:rgba(169,177,214,.8)">${c.credit}</div>` : '';
   return page(1080, 1920, plate(c.plate) + shade + vignette() + ivaiImg(c.ivai) + block + credit + grain);
@@ -188,18 +188,28 @@ const measure = () => [...document.querySelectorAll('#block, .t, .chip, .safe, .
   fs.mkdirSync(PREV, { recursive: true });
   const b = await chromium.launch();
   const report = { built: new Date().toISOString(), safe: SAFE, items: {} };
+  // Chromium sometimes fails to capture a frame holding several 8256 px photos; decode images first and retry on a fresh page.
   const shot = async (name, w, h, html) => {
     const f = path.join(OUT, '_' + name + '.html');
     fs.writeFileSync(f, html);
-    const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
-    await p.goto(fileUrl(f));
-    await p.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 60000 });
-    await p.waitForTimeout(400);
-    const boxes = await p.evaluate(measure);
     const png = /^(profile|youtube-watermark)/.test(name);
     const file = path.join(OUT, name + (png ? '.png' : '.jpg'));
-    await p.screenshot(png ? { path: file } : { path: file, type: 'jpeg', quality: 90 });
-    await p.close();
+    let boxes, lastErr;
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+      try {
+        await p.goto(fileUrl(f));
+        await p.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 60000 });
+        await p.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
+        await p.waitForTimeout(400 * attempt);
+        boxes = await p.evaluate(measure);
+        await p.screenshot(png ? { path: file, timeout: 60000 } : { path: file, type: 'jpeg', quality: 90, timeout: 60000 });
+        lastErr = null;
+      } catch (e) { lastErr = e; console.warn(`retry ${name} (${attempt}): ${e.message.split('\n')[0]}`); }
+      await p.close();
+      if (!lastErr) break;
+    }
+    if (lastErr) throw lastErr;
     fs.unlinkSync(f);
     console.log('wrote', path.basename(file));
     return { file, boxes };
@@ -210,7 +220,10 @@ const measure = () => [...document.querySelectorAll('#block, .t, .chip, .safe, .
     const { boxes } = await shot(c.id, 1080, 1920, coverHTML(c));
     const block = boxes.find((x) => x.id === 'block');
     const title = boxes.find((x) => /\bt\b/.test(x.cls));
-    report.items[c.id] = { block, titleFontPx: title.font, insideGridCrop: inside(block, SAFE.grid), insideShortsTextSafe: inside(block, SAFE.text), ivai: boxes.find((x) => x.cls === 'ivai') };
+    const iv = boxes.find((x) => x.cls === 'ivai'), k = (iv.x1 - iv.x0) / 1254;
+    const art = { x0: Math.round(iv.x0 + 47 * k), y0: Math.round(iv.y0 + 136 * k), x1: Math.round(iv.x0 + 1207 * k), y1: Math.round(iv.y0 + 1008 * k) };
+    const overlap = !(block.x1 <= art.x0 || art.x1 <= block.x0 || block.y1 <= art.y0 || art.y1 <= block.y0);
+    report.items[c.id] = { words: words('covers', c.id).text.replace(/<\/?em>/g, ''), block, titleFontPx: title.font, titleAt390px: +(title.font * 390 / 1080).toFixed(1), insideGridCrop: inside(block, SAFE.grid), insideShortsTextSafe: inside(block, SAFE.text), ivaiArt: art, textOverlapsIvai: overlap };
   }
   for (const t of thumbs) {
     const { boxes } = await shot(t.id, 1280, 720, thumbHTML(t));

@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-09T01:29:27.391Z",
+  "built": "2026-11-09T01:32:56.500Z",
   "safe": {
     "grid": {
       "x0": 0,
@@ -16,6 +16,7 @@
   },
   "items": {
     "cover-0a-meet-ivai": {
+      "words": "Meet IV-AI",
       "block": {
         "cls": "block",
         "id": "block",
@@ -25,18 +26,19 @@
         "y1": 1440
       },
       "titleFontPx": 176,
+      "titleAt390px": 63.6,
       "insideGridCrop": true,
       "insideShortsTextSafe": true,
-      "ivai": {
-        "cls": "ivai",
-        "id": "",
-        "x0": 60,
-        "y0": 270,
-        "x1": 1020,
-        "y1": 1230
-      }
+      "ivaiArt": {
+        "x0": 96,
+        "y0": 374,
+        "x1": 984,
+        "y1": 1042
+      },
+      "textOverlapsIvai": false
     },
     "cover-0b-trailer": {
+      "words": "7 days of time",
       "block": {
         "cls": "block",
         "id": "block",
@@ -46,18 +48,19 @@
         "y1": 1440
       },
       "titleFontPx": 176,
+      "titleAt390px": 63.6,
       "insideGridCrop": true,
       "insideShortsTextSafe": true,
-      "ivai": {
-        "cls": "ivai",
-        "id": "",
-        "x0": 530,
-        "y0": 570,
-        "x1": 1060,
-        "y1": 1100
-      }
+      "ivaiArt": {
+        "x0": 550,
+        "y0": 527,
+        "x1": 1040,
+        "y1": 896
+      },
+      "textOverlapsIvai": false
     },
     "cover-r1-gps": {
+      "words": "You time travel every day",
       "block": {
         "cls": "block",
         "id": "block",
@@ -67,18 +70,19 @@
         "y1": 613
       },
       "titleFontPx": 110,
+      "titleAt390px": 39.7,
       "insideGridCrop": true,
       "insideShortsTextSafe": true,
-      "ivai": {
-        "cls": "ivai",
-        "id": "",
-        "x0": 537,
-        "y0": 797,
-        "x1": 1053,
-        "y1": 1313
-      }
+      "ivaiArt": {
+        "x0": 556,
+        "y0": 853,
+        "x1": 1034,
+        "y1": 1212
+      },
+      "textOverlapsIvai": false
     },
     "cover-r2-flying-clocks": {
+      "words": "They flew clocks round the world",
       "block": {
         "cls": "block",
         "id": "block",
@@ -88,18 +92,19 @@
         "y1": 1440
       },
       "titleFontPx": 100,
+      "titleAt390px": 36.1,
       "insideGridCrop": true,
       "insideShortsTextSafe": true,
-      "ivai": {
-        "cls": "ivai",
-        "id": "",
-        "x0": 32,
-        "y0": 402,
-        "x1": 518,
-        "y1": 888
-      }
+      "ivaiArt": {
+        "x0": 50,
+        "y0": 455,
+        "x1": 500,
+        "y1": 793
+      },
+      "textOverlapsIvai": false
     },
     "cover-r3-muons": {
+      "words": "These shouldn’t reach the ground",
       "block": {
         "cls": "block",
         "id": "block",
@@ -109,18 +114,19 @@
         "y1": 1440
       },
       "titleFontPx": 96,
+      "titleAt390px": 34.7,
       "insideGridCrop": true,
       "insideShortsTextSafe": true,
-      "ivai": {
-        "cls": "ivai",
-        "id": "",
-        "x0": 396,
-        "y0": 426,
-        "x1": 1044,
-        "y1": 1074
-      }
+      "ivaiArt": {
+        "x0": 420,
+        "y0": 496,
+        "x1": 1020,
+        "y1": 947
+      },
+      "textOverlapsIvai": false
     },
     "cover-r4-head-feet": {
+      "words": "Your head is older than your feet",
       "block": {
         "cls": "block",
         "id": "block",
@@ -130,18 +136,19 @@
         "y1": 1440
       },
       "titleFontPx": 92,
+      "titleAt390px": 33.2,
       "insideGridCrop": true,
       "insideShortsTextSafe": true,
-      "ivai": {
-        "cls": "ivai",
-        "id": "",
-        "x0": 516,
-        "y0": 356,
-        "x1": 1044,
-        "y1": 884
-      }
+      "ivaiArt": {
+        "x0": 536,
+        "y0": 413,
+        "x1": 1024,
+        "y1": 780
+      },
+      "textOverlapsIvai": false
     },
     "cover-r5-black-hole": {
+      "words": "6 hours here = 36 min younger",
       "block": {
         "cls": "block",
         "id": "block",
@@ -151,18 +158,19 @@
         "y1": 1440
       },
       "titleFontPx": 114,
+      "titleAt390px": 41.2,
       "insideGridCrop": true,
       "insideShortsTextSafe": true,
-      "ivai": {
-        "cls": "ivai",
-        "id": "",
-        "x0": 578,
-        "y0": 248,
-        "x1": 1062,
-        "y1": 732
-      }
+      "ivaiArt": {
+        "x0": 596,
+        "y0": 300,
+        "x1": 1044,
+        "y1": 637
+      },
+      "textOverlapsIvai": false
     },
     "cover-r6-astronauts": {
+      "words": "He came home younger",
       "block": {
         "cls": "block",
         "id": "block",
@@ -172,18 +180,19 @@
         "y1": 647
       },
       "titleFontPx": 128,
+      "titleAt390px": 46.2,
       "insideGridCrop": true,
       "insideShortsTextSafe": true,
-      "ivai": {
-        "cls": "ivai",
-        "id": "",
-        "x0": 589,
-        "y0": 1209,
-        "x1": 1051,
-        "y1": 1671
-      }
+      "ivaiArt": {
+        "x0": 606,
+        "y0": 1259,
+        "x1": 1034,
+        "y1": 1580
+      },
+      "textOverlapsIvai": false
     },
     "cover-r7-past": {
+      "words": "You see the past every night",
       "block": {
         "cls": "block",
         "id": "block",
@@ -193,16 +202,16 @@
         "y1": 1440
       },
       "titleFontPx": 106,
+      "titleAt390px": 38.3,
       "insideGridCrop": true,
       "insideShortsTextSafe": true,
-      "ivai": {
-        "cls": "ivai",
-        "id": "",
-        "x0": 594,
-        "y0": 244,
-        "x1": 1046,
-        "y1": 696
-      }
+      "ivaiArt": {
+        "x0": 611,
+        "y0": 293,
+        "x1": 1029,
+        "y1": 607
+      },
+      "textOverlapsIvai": false
     },
     "thumb-a-is-time-travel-real": {
       "block": {

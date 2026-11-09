@@ -16,3 +16,6 @@ Conflict rules: FACT-CHECK and house rules > fact-checker > hook-writer (first 1
 ## Orchestrator to-do at merge (from producer)
 - production/ledger.md, parts/w1-assets/CREDITS.md; Earth texture licence trace (or Solar System Scope CC BY 4.0); save HeyGen catalogue terms; brand glossary; tool gaps (speech_to_voices, pitch check, SRT, 2-pass loudness).
 - Update heygen-playbook: create_speech now takes brandGlossaryId; 5,000-char cap.
+- Stories on-screen language: English stickers (rec.) vs Roman Hinglish.
+- Collab: personal IG as collaborator on trailer + Reel 1, or none; long video plain publish (rec.) vs Premiere.
+- Check in app before 20 Nov: Short as Related-video target / channel trailer; Shorts + long in one playlist; Test & Compare; IG cover editable after posting.

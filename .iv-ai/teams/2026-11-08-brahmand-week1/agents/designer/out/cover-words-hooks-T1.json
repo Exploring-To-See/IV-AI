@@ -1,0 +1,55 @@
+{
+  "_note": "TEST TABLE: the hook-writer's (T1) proposed cover words of 9 Nov, with my pick of the Marigold word. Not final: the T4 strategist decides, and every claim must be in FACT-CHECK. Render with WORDS=<this file> OUT=<folder>.",
+  "covers": {
+    "cover-0a-meet-ivai": {
+      "log": "Meet IV-AI",
+      "text": "My clock runs <em>ahead</em> of yours"
+    },
+    "cover-0b-trailer": {
+      "log": "Starts Sunday",
+      "text": "7 days. 7 true stories of <em>time</em>"
+    },
+    "cover-r1-gps": {
+      "log": "Log 001",
+      "text": "You time travel <em>every day</em>"
+    },
+    "cover-r2-flying-clocks": {
+      "log": "Log 002",
+      "text": "The clocks came back <em>disagreeing</em>"
+    },
+    "cover-r3-muons": {
+      "log": "Log 003",
+      "text": "These shouldn’t get past <em>660 m</em>"
+    },
+    "cover-r4-head-feet": {
+      "log": "Log 004",
+      "text": "Your head is <em>older</em> than your feet"
+    },
+    "cover-r5-black-hole": {
+      "log": "Log 005",
+      "text": "6 hours here = <em>36 min younger</em>"
+    },
+    "cover-r6-astronauts": {
+      "log": "Log 006",
+      "text": "Higher up. Yet he <em>aged less</em>"
+    },
+    "cover-r7-past": {
+      "log": "Log 007",
+      "text": "No telescope. <em>2.5 million‑year‑old</em> light"
+    }
+  },
+  "thumbs": {
+    "thumb-a-is-time-travel-real": {
+      "text": "Is time travel <em>real?</em>",
+      "tag": "In Hindi"
+    },
+    "thumb-b-every-day": {
+      "text": "You time travel <em>every day</em>",
+      "tag": "In Hindi"
+    },
+    "thumb-c-time-bends": {
+      "text": "Time <em>bends</em>",
+      "tag": "In Hindi"
+    }
+  }
+}
