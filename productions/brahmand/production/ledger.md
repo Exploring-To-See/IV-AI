@@ -12,6 +12,8 @@ Every paid call is recorded here: HeyGen speech and video, and anything else tha
 |---|---|---|---|---|---|---|---|
 | 9 Nov 2026 | get_current_user | — | Gate 5 test: balance check | 1,096 | — | 0 | Balance 1,096, 31 below the 1,127 seen on 8 Nov; no Brahmand call explains the gap (check other projects) |
 | 9 Nov 2026 | create_speech (Manav, ElevenLabs v4, speed 1.1, Devanagari + English, mp3) | Reel 1 draft 5 full text | Gate 5 test: Reel 1 voice | 1,096 | 1,096 | 0 | Not run: the first try was rejected (wav format not accepted); the second got 401 (HeyGen connector token expired). Needs Ishan to reconnect HeyGen |
+| 9 Nov 2026 | create_speech (after Ishan reconnected HeyGen) | same Reel 1 text; ElevenLabs v4 and then the saved default | Gate 5 voice | 1,096 | 1,096 | 0 | Still 401 on POST /v3/models/audio/tts only; every other endpoint works. Reported to HeyGen (feedback d3f131e5). Fallback: Ishan voices `production/voice/reel1-tts.txt` in the HeyGen web app |
+| 9 Nov 2026 | reference_to_video, take 1 | IV-AI ref asset cdfa9d0a..., 9:16, 5 s, 768p, quality, seed 20261109, prompt: IV-AI beside a GPS satellite over India at night | Gate 5 D1 | 1,096 | 1,091 | 5 | Not kept. IV-AI's likeness is good, but the model fused the GPS satellite into IV-AI as one stacked machine and drew India's outline (the plan avoids borders). Lesson: give the second craft its own reference image, or keep it far apart |
 
 Earlier spend (before this ledger; from the decisions log):
 - 5 Nov: BitSense-template Reel 1, 40 credits.
