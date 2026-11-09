@@ -1,2 +1,4 @@
 {"ts":"2026-11-08","from":"orchestrator","act":"inform","subject":"wave 1 dispatched"}
 {"ts":"2026-11-09T01:30Z","from":"orchestrator","act":"inform","subject":"wave 1 hit the 5-hour usage limit; all 7 resumed after the reset"}
+{"ts":"2026-11-09","from":"copywriter","act":"done","subject":"T5 publish packs"}
+{"ts":"2026-11-09","from":"orchestrator","act":"request","subject":"routed 3 copywriter review items to fact-checker"}

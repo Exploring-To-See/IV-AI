@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anek;src:url(file:///home/user/IV-AI/productions/brahmand/brand/fonts/AnekDevanagari-VF.ttf) format('truetype');font-weight:100 800;font-stretch:75% 125%}
+@font-face{font-family:Mukta;font-weight:500;src:url(file:///home/user/IV-AI/productions/brahmand/brand/fonts/Mukta-Medium.ttf)}
+@font-face{font-family:Mukta;font-weight:600;src:url(file:///home/user/IV-AI/productions/brahmand/brand/fonts/Mukta-SemiBold.ttf)}
+@font-face{font-family:Mukta;font-weight:800;src:url(file:///home/user/IV-AI/productions/brahmand/brand/fonts/Mukta-ExtraBold.ttf)}
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B1026}
+.t{font-family:Anek;font-weight:800;font-stretch:100%;color:#F5F0E6;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+.t em{font-style:normal;color:#FFB547}
+.pill{font-family:Mukta;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.chip{display:inline-block;font-family:Mukta;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F5F0E6;background:rgba(22,29,68,.78);border:2px solid #2A3366;border-radius:40px}
+</style></head><body><div id="c" style="position:relative;width:1080px;height:1920px;overflow:hidden"><div style="position:absolute;inset:0;background:#0B1026"></div>
+     <div style="position:absolute;left:190px;top:610px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(30,38,90,.9) 0%,rgba(19,24,55,.6) 55%,rgba(11,16,38,0) 72%)"></div>
+     <div style="position:absolute;left:240px;top:660px;width:600px;height:600px;border-radius:50%;background:#131837;overflow:hidden">
+       <img src="file:///home/user/IV-AI/productions/brahmand/cast-final/ivai/stills/happy.png" style="position:absolute;left:-250px;top:-190px;width:1080px"></div>
+     <div style="position:absolute;left:240px;top:660px;width:600px;height:600px;border-radius:50%;border:10px solid #FFB547"></div></div>
+<script>
+// shrink each .fit until it fits its box (max lines from data-lines); measure lines by height, overflow by scrollWidth
+document.fonts.ready.then(()=>{for(const el of document.querySelectorAll('.fit')){let s=+el.dataset.max;const lh=+el.dataset.lh, L=+el.dataset.lines;
+ el.style.fontSize=s+'px';while((el.scrollHeight>s*lh*L+2||el.scrollWidth>el.clientWidth+1)&&s>40){s-=2;el.style.fontSize=s+'px'}el.dataset.size=s}
+ document.body.dataset.ready=1});
+</script></body></html>

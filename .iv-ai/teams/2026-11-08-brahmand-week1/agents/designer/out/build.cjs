@@ -58,7 +58,7 @@ const ivaiImg = (i, cls = 'ivai') => `<img class="${cls}" src="${ivai(i.pose)}" 
 // layout 'top' puts the words high (text block starts y 300); 'bottom' anchors the block's foot at y 1440.
 const covers = [
   { id: 'cover-0a-meet-ivai', log: 'Meet IV-AI', text: 'Meet <em>IV-AI</em>', sub: 'A satellite with true space stories', layout: 'bottom',
-    plate: { src: nasa('iss074e0759993'), size: 'auto 128%', pos: '64% 46%', filter: 'brightness(.9) saturate(1.05)' }, credit: 'Earth from the ISS, over southern India. Photo: NASA',
+    plate: { src: nasa('iss074e0759993'), size: 'auto 128%', pos: '66% 86%', filter: 'brightness(.95) saturate(1.05)' }, credit: 'Earth from the ISS, over southern India. Photo: NASA',
     ivai: { pose: 'happy', w: 900, x: 90, y: 300, r: -4 } },
   { id: 'cover-0b-trailer', log: 'Starts Sunday', text: '7 days of <em>time</em>', sub: 'A new story every day', layout: 'bottom',
     plate: { src: u('launch/kit-v2/plates/tr.jpg'), pos: '50% 30%', size: 'auto 112%' },
@@ -71,7 +71,7 @@ const covers = [
     ivai: { pose: 'surprised', w: 430, x: 60, y: 430, r: -8 } },
   { id: 'cover-r3-muons', log: 'Log 003', text: 'These <em>shouldn’t</em> reach the ground', layout: 'bottom',
     plate: { src: nasa('iss073e0982679'), size: 'auto 100%', pos: '50% 50%', filter: 'brightness(.95)' }, credit: 'Airglow and the Milky Way from the ISS. Photo: NASA',
-    ivai: { pose: 'surprised', w: 440, x: 590, y: 300, r: 10 } },
+    ivai: { pose: 'surprised', w: 560, x: 440, y: 470, r: 10 } },
   { id: 'cover-r4-head-feet', log: 'Log 004', text: 'Your head is <em>older</em> than your feet', layout: 'bottom',
     plate: { src: u('launch/kit-v2/plates/r4.jpg'), pos: '50% 20%', size: 'auto 104%', filter: 'blur(3px) brightness(.8)' },
     ivai: { pose: 'think', w: 480, x: 540, y: 380, r: 6 } },
@@ -80,7 +80,7 @@ const covers = [
     ivai: { pose: 'surprised', w: 400, x: 620, y: 290, r: 14 } },
   { id: 'cover-r6-astronauts', log: 'Log 006', text: 'He came home <em>younger</em>', layout: 'top',
     plate: { src: nasa('iss073e0249492'), size: 'auto 100%', pos: '51% 50%', filter: 'brightness(.78) saturate(.9)' }, credit: 'The Ax-4 Dragon approaching the ISS, 26 June 2025. Photo: NASA',
-    ivai: { pose: 'happy', w: 430, x: 590, y: 1060, r: -6 } },
+    ivai: { pose: 'happy', w: 420, x: 610, y: 1230, r: -6 } },
   { id: 'cover-r7-past', log: 'Log 007', text: 'You see <em>the past</em> every night', layout: 'bottom',
     plate: { src: nasa('PIA04921'), size: 'auto 150%', pos: '50% 46%', filter: 'brightness(1.05) saturate(1.1)' }, credit: 'The Andromeda galaxy in ultraviolet (GALEX). Image: NASA/JPL-Caltech',
     ivai: { pose: 'happy', w: 400, x: 620, y: 270, r: 8 } },
@@ -89,11 +89,11 @@ function coverHTML(c) {
   const top = c.layout === 'top';
   const shade = top
     ? `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,21,.9) 0%,rgba(6,9,21,.78) 26%,rgba(6,9,21,.35) 40%,rgba(6,9,21,0) 52%,rgba(6,9,21,0) 82%,rgba(6,9,21,.55) 100%)"></div>`
-    : `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,21,.45) 0%,rgba(6,9,21,0) 16%,rgba(6,9,21,0) 46%,rgba(6,9,21,.72) 62%,rgba(6,9,21,.88) 76%,rgba(6,9,21,.9) 100%)"></div>`;
+    : `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,21,.45) 0%,rgba(6,9,21,0) 16%,rgba(6,9,21,0) 48%,rgba(6,9,21,.62) 62%,rgba(6,9,21,.74) 74%,rgba(6,9,21,.6) 90%,rgba(6,9,21,.7) 100%)"></div>`;
   const pos = top ? `top:${SAFE.text.y0 + 20}px` : `bottom:${1920 - SAFE.text.y1}px`;
   const block = `<div id="block" style="position:absolute;left:${SAFE.text.x0}px;width:${SAFE.text.x1 - SAFE.text.x0}px;${pos};display:flex;flex-direction:column;gap:26px">
-      <div><span class="chip" style="font-size:30px;padding:10px 26px 8px">${c.log}</span></div>
-      <div class="t fit" data-max="176" data-lh="0.95" data-lines="3" style="line-height:.95;text-shadow:0 4px 28px rgba(6,9,21,.75)">${c.text}</div>
+      <div><span class="chip" style="font-size:34px;padding:10px 28px 8px">${c.log}</span></div>
+      <div class="t fit" data-max="176" data-lh="0.95" data-lines="3" style="line-height:.95;text-shadow:0 4px 28px rgba(6,9,21,.85),0 2px 6px rgba(6,9,21,.6)">${c.text}</div>
       ${c.sub ? `<div style="font:600 46px/1.2 Mukta;color:${C.mist};text-shadow:0 2px 16px rgba(6,9,21,.9)">${c.sub}</div>` : ''}</div>`;
   const credit = c.credit ? `<div style="position:absolute;left:${SAFE.text.x0}px;top:1700px;font:500 22px/1.2 Mukta;color:rgba(169,177,214,.8)">${c.credit}</div>` : '';
   return page(1080, 1920, plate(c.plate) + shade + vignette() + ivaiImg(c.ivai) + block + credit + grain);
@@ -102,10 +102,10 @@ function coverHTML(c) {
 // ---------- Long-video thumbnails, 1280 x 720 (YouTube Test & Compare: up to 3).
 // Bottom-right (x > 1060, y > 600) is kept clear for the timestamp; IV-AI never enters it.
 const thumbs = [
-  { id: 'thumb-a-is-time-travel-real', text: 'Is time travel <em>real?</em>', box: [56, 640],
+  { id: 'thumb-a-is-time-travel-real', text: 'Is time travel <em>real?</em>', box: [56, 660],
     plate: { src: u('launch/kit-v2/plates/w-bh.png'), size: '1800px auto', pos: '-40px 50%' }, ivai: { pose: 'surprised', w: 400, x: 380, y: 300, r: 10 } },
   { id: 'thumb-b-every-day', text: 'You time travel <em>every day</em>', box: [56, 700], credit: 'New Delhi from the ISS. Photo: NASA',
-    plate: { src: nasa('iss073e0685684'), size: '1280px auto', pos: '50% 50%', rot: true, filter: 'brightness(1.05)' }, ivai: { pose: 'talk', w: 430, x: 800, y: 20, r: -8 } },
+    plate: { src: nasa('iss073e0685684'), size: '1280px auto', pos: '50% 0%', rot: true, filter: 'brightness(1.05)' }, ivai: { pose: 'talk', w: 430, x: 800, y: 20, r: -8 } },
   { id: 'thumb-c-time-bends', text: 'Time <em>bends</em>', box: [56, 620],
     plate: { src: u('launch/kit-v2/plates/tr.jpg'), size: '1280px auto', pos: '50% 46%' }, ivai: { pose: 'think', w: 470, x: 720, y: 60, r: 6 } },
 ];
@@ -122,16 +122,16 @@ function thumbHTML(t) {
 }
 
 // ---------- YouTube banner 2560 x 1440; text inside the 1546 x 423 safe area (x 507 to 2053, y 508 to 931).
-// One Marigold thing: the planet in the wordmark. The IV-AI label and the schedule pill are no longer Marigold.
+// Wordmark: the approved Roman lockup (cast-v3/page/logo/wordmark.png, IV-AI in Marigold over BRAHMAND), replacing the
+// Devanagari brand/logo wordmark (Ishan's rule: on-screen text in Roman only). IV-AI is the one Marigold thing; the pill is Panel.
 function bannerHTML() {
   return page(2560, 1440,
     `<div style="position:absolute;inset:0;background:url(${u('style-frame/stills/frame-9.4s.png')}) 100% 40%/cover"></div>
      <div style="position:absolute;inset:0;background:linear-gradient(90deg,${C.night} 0%,rgba(11,16,38,.96) 34%,rgba(11,16,38,.82) 52%,rgba(11,16,38,.3) 70%,rgba(11,16,38,0) 85%)"></div>${vignette()}
      <img class="ivai" src="${ivai('happy')}" style="position:absolute;left:520px;top:512px;width:500px;transform:rotate(-5deg);filter:drop-shadow(0 24px 40px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(159,180,255,.22))">
-     <div class="pill safe" style="position:absolute;left:1060px;top:540px;font-size:44px;color:${C.star};letter-spacing:.3em">IV-AI</div>
-     <img class="safe" src="${u('brand/logo/wordmark.png')}" style="position:absolute;left:1046px;top:590px;height:190px">
-     <div class="safe" style="position:absolute;left:1062px;top:800px;font:800 46px/1.1 Mukta;color:${C.star}">True space stories, told by a satellite</div>
-     <div class="safe chip" style="position:absolute;left:1062px;top:868px;font-size:26px;padding:8px 22px 6px">New story daily · full episode every Saturday</div>${grain}`);
+     <img class="safe" src="${u('cast-v3/page/logo/wordmark.png')}" style="position:absolute;left:1066px;top:572px;width:860px">
+     <div class="safe" style="position:absolute;left:1066px;top:748px;font:800 50px/1.1 Mukta;color:${C.star}">True space stories, told by a satellite</div>
+     <div class="safe chip" style="position:absolute;left:1066px;top:830px;font-size:28px;padding:8px 24px 6px">New story daily · full episode every Saturday</div>${grain}`);
 }
 
 // ---------- Profile picture 800 x 800 (shown as a circle). The screen face is the focal point: it fills about

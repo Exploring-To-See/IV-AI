@@ -39,11 +39,11 @@ Team `2026-11-08-brahmand-week1`, 8 Nov 2026. Draft for the orchestrator's merge
 
 Facts: none. The teaser makes no science claim, so its sources line says where the sources will be.
 
-**Instagram caption** (483 characters; line 1 is 96 of 125; 3 hashtags)
+**Instagram caption** (486 characters; line 1 is 96 of 125; 3 hashtags)
 ```text
 Meet IV-AI, a small satellite that tells true space stories in Hindi, starting with time travel.
 
-Main IV-AI hoon. I watch the universe from up here, and I tell you its real stories, with a source for every fact.
+Main IV-AI hoon. I'm up here watching the universe, and I'll tell you its real stories, with a source for every fact.
 Season 1 is TIME. Is time travel real? Sunday se, one true story every night at 7:30 PM.
 
 Send this to the friend who asks you space questions at 2 AM.
@@ -53,12 +53,12 @@ Sources: from Sunday, every Reel lists its own, right here in the caption.
 #scienceinhindi #spaceinhindi #timetravel
 ```
 
-**YouTube Short description** (381 of 5,000)
+**YouTube Short description** (414 of 5,000)
 ```text
-Meet IV-AI, a small satellite that tells true space stories in Hindi. Season 1 is TIME, one true story a day from Sunday 22 Nov.
-Every Short lists its sources, and the full episode comes out every Saturday.
+Meet IV-AI, a small satellite that tells true space stories in Hindi. Season 1 is TIME, and it starts Sunday 22 Nov with one true story a day.
+You'll get the sources in every Short, and the full episode every Saturday.
 
-Sources: none in this one. Every story from Sunday lists its own.
+Sources: there's nothing to source in this one. Every story from Sunday lists its own.
 IV-AI is an animated character. The narration voice is AI-generated.
 
 #Shorts #scienceinhindi #spaceinhindi
@@ -83,11 +83,11 @@ The honest answer is "kind of", and Reel 1 gives it on Sunday.
 
 Facts: F12, F13, F20, F23, N1, I2, F54, F47, F48, F28 (the same claims the trailer script speaks; nothing new).
 
-**Instagram caption** (546 characters; line 1 is 102 of 125; 3 hashtags)
+**Instagram caption** (538 characters; line 1 is 102 of 125; 3 hashtags)
 ```text
 7 true stories about time, one a day: GPS clocks, flying clocks, a black hole and an Indian astronaut.
 
-Every one of them has a source. In 1971, clocks flew round the world and came back disagreeing. And your head ages a little faster than your feet, yaar.
+Every one has a source. In 1971, clocks flew round the world and came back disagreeing, and your head ages a little faster than your feet, yaar.
 Sunday se, every night at 7:30 PM. Saturday night, the full story on YouTube.
 
 Send this to the friend you'd watch Interstellar with again.
@@ -97,10 +97,10 @@ Sources: Hafele & Keating (Science, 1972), GPS.gov, NIST (2010), NASA Goddard (2
 #scienceinhindi #timetravel #einstein
 ```
 
-**YouTube Short description** (446 of 5,000)
+**YouTube Short description** (453 of 5,000)
 ```text
 7 true stories about time in Hindi, one a day from Sunday 22 Nov, told by IV-AI the satellite.
-From GPS clocks and a 1971 flight to a black hole and Shubhanshu Shukla's 18 days on the ISS. The full episode is out Saturday 28 Nov.
+From GPS clocks and a 1971 flight to a black hole and Shubhanshu Shukla's 18 days on the ISS, you'll get the full episode on Saturday 28 Nov.
 
 Sources: Hafele & Keating (Science, 1972); GPS.gov; NIST (2010); NASA Goddard (2024); ISRO; NASA Space Place.
 IV-AI is an animated character. The narration voice is AI-generated.
@@ -175,7 +175,7 @@ Facts: F12, F13, F15, F11. The copy says the results came close to Einstein's nu
 In 1971 two scientists flew atomic clocks around the world, and the clocks came back disagreeing.
 
 Hafele and Keating took four atomic clocks on passenger jets, east round the world and then west. Back home, the east clocks were 59 nanoseconds behind and the west ones 273 ahead.
-Einstein's maths had predicted -40 and +275. Itna chhota fark, phir bhi kaafi close.
+Einstein's maths had predicted -40 and +275. Itna chhota fark. Phir bhi kaafi close.
 
 Send this to the friend who's always on a flight.
 
@@ -184,10 +184,10 @@ Sources: Hafele & Keating, Science (1972); HyperPhysics (Georgia State Universit
 #scienceinhindi #einstein #physics
 ```
 
-**YouTube Short description** (538 of 5,000)
+**YouTube Short description** (544 of 5,000)
 ```text
 In October 1971 Hafele and Keating flew four atomic clocks around the world on passenger jets, and the clocks came back disagreeing: -59 ns flying east, +273 ns flying west.
-IV-AI tells the story in Hindi, and why your next Delhi to Mumbai flight changes your time too, by far too little for any watch to catch.
+IV-AI tells you the story in Hindi, and why your next Delhi to Mumbai flight changes your time too. It's far too little for any watch to catch.
 
 Sources: Hafele & Keating, Science (1972); HyperPhysics (Georgia State University); Wikipedia, Hafele-Keating experiment.
 IV-AI is an animated character. The narration voice is AI-generated.
@@ -314,10 +314,10 @@ Sources: NASA Goddard, "New NASA Black Hole Visualization Takes Viewers Beyond t
 #scienceinhindi #blackhole #nasa
 ```
 
-**YouTube Short description** (549 of 5,000)
+**YouTube Short description** (563 of 5,000)
 ```text
 In NASA's 2024 black hole visualisation, an astronaut who spends 6 hours near a black hole of 4.3 million Suns comes back 36 minutes younger than her crew.
-IV-AI tells it in Hindi, with the Indian whose limit explains why some dead stars must collapse: Subrahmanyan Chandrasekhar, Physics Nobel 1983.
+IV-AI tells it in Hindi. You'll also meet the Indian whose limit explains why some dead stars must collapse, Subrahmanyan Chandrasekhar (Physics Nobel, 1983).
 
 Sources: NASA Goddard, "New NASA Black Hole Visualization Takes Viewers Beyond the Brink" (6 May 2024); Wikipedia, Subrahmanyan Chandrasekhar.
 IV-AI is an animated character. The narration voice is AI-generated.
@@ -343,12 +343,12 @@ Sticker (poll): Would you go?  Take me / No thanks
 
 Facts: I2, F33, F34 (our arithmetic), F54 (our arithmetic), F37 (our arithmetic). The copy follows Axiom's wording ("the first time astronauts from India have conducted a mission on board the ISS"). It never says "first Indian in space", because that was Rakesh Sharma in 1984.
 
-**Instagram caption** (675 characters; line 1 is 107 of 125; 3 hashtags)
+**Instagram caption** (667 characters; line 1 is 107 of 125; 3 hashtags)
 ```text
 Shubhanshu Shukla spent 18 days on the space station and came home about 0.44 milliseconds younger than us.
 
-That number is our arithmetic. Axiom-4 in 2025 was the first time astronauts from India conducted a mission on board the ISS. Up there, speed beats gravity, so the station's clocks run slow.
-Six months on the ISS comes to about 4.5 milliseconds. Near light speed it gets wild: at 99.5%, one year on board is about ten on Earth (both our arithmetic).
+That's our arithmetic. Axiom-4 in 2025 was the first time astronauts from India conducted a mission on board the ISS. Up there, speed beats gravity, so the station's clocks run slow.
+Six months on the ISS comes to about 4.5 milliseconds. Near light speed it gets wild. At 99.5%, one year on board is about ten on Earth (both our arithmetic).
 
 Send this to the friend who still says time travel only happens in films.
 
@@ -357,10 +357,10 @@ Sources: ISRO and Axiom Space on Ax-4; NASA, ISS facts and figures; the ageing n
 #scienceinhindi #isro #astronaut
 ```
 
-**YouTube Short description** (436 of 5,000)
+**YouTube Short description** (499 of 5,000)
 ```text
-Shubhanshu Shukla spent 18 days on the ISS on Axiom-4 (2025) and aged about 0.44 milliseconds less than us (our arithmetic).
-IV-AI explains in Hindi why speed beats gravity on the ISS, and what happens to twins near light speed.
+Shubhanshu Shukla spent 18 days on the ISS on Axiom-4 (2025), and he aged about 0.44 milliseconds less than you and me (our arithmetic).
+IV-AI explains in Hindi why speed beats gravity on the ISS, and what happens to twins near light speed. It's a real trip into the future, just a tiny one.
 
 Sources: ISRO and Axiom Space on Ax-4; NASA, ISS facts and figures. The ageing numbers are our arithmetic.
 IV-AI is an animated character. The narration voice is AI-generated.
@@ -439,14 +439,12 @@ Add this Story to the "Time" highlight, as the kit says.
 
 **Chapter timestamps:** copied from the outline in `WEEK1.md`. They are planned times, so **re-time them against the final edit before posting**. YouTube needs the first chapter at 0:00, at least 3 chapters, and each chapter at least 10 s long; this list meets all three.
 
-Two chapter titles differ from the outline:
-- **Chapter 9** drops Hawking's "time police". It is our gloss, the bonus cut removed it, and F46's source says "makes the universe safe for historians", so the chapter title says "Hawking's 1992 idea" instead.
-- **Chapter 6** keeps NavIC.
+One chapter title differs from the outline. **Chapter 9** drops Hawking's "time police": it is our gloss, the bonus cut removed it, and F46's source says "makes the universe safe for historians", so the chapter title says "Hawking's 1992 idea" instead.
 
-**Description** (4,274 of 5,000; line 1 is 97 characters; YouTube shows about the first 100 to 125 before "...more", per `viral-captions-and-ctas`)
+**Description** (4,279 of 5,000; line 1 is 97 characters; YouTube shows about the first 100 to 125 before "...more", per `viral-captions-and-ctas`)
 ```text
 Travel into the future is measured physics, on planes, in GPS satellites and in cosmic-ray muons.
-IV-AI, a small satellite, tells the whole story of TIME in Hindi, from Hawking's empty party to Shubhanshu Shukla's 18 days on the ISS, and ends on the question science can't answer yet: can anyone go back?
+IV-AI, a small satellite, tells the whole story of TIME in Hindi, from Hawking's empty party to Shubhanshu Shukla's 18 days on the ISS, and ends on the question science can't answer yet: can you ever go back?
 
 Chapters
 0:00 Cold open: the party nobody came to
@@ -474,16 +472,16 @@ Ch 8 (NASA's black hole, Interstellar, Chandrasekhar): https://science.nasa.gov/
 Ch 9 (time travel to the past): https://plato.stanford.edu/entries/time-travel/ ; https://authors.library.caltech.edu/records/m644f-tbz27 ; https://en.wikipedia.org/wiki/Chronology_protection_conjecture
 Ch 10 (light from the past, Hanle): https://spaceplace.nasa.gov/light-year/en/ ; https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/ ; https://outlookindia.com/travel/ladakh-opens-first-dark-sky-reserve-to-boost-astro-tourism-news-203422
 
-Spot a mistake? Tell us in the comments. We correct it the same day and pin the fix.
+Spot a mistake? Tell us in the comments. We'll correct it the same day and pin the fix.
 
 IV-AI is an animated character. The narration voice is AI-generated (text to speech). Some scenes use AI-generated video. Real people appear only in official, credited photos. Research, script and animation: the IV-AI Brahmand team.
 
 #scienceinhindi #timetravel #einstein
 ```
 
-**Pinned comment** (153 characters)
+**Pinned comment** (185 characters)
 ```text
-Science doesn't know yet whether anyone can travel to the past. Which way do you lean, and why? Next week: what is light, that even time bends around it?
+Can anyone travel to the past? Science doesn't know yet, and in 1992 Hawking proposed that physics itself stops it from ever happening. Which side are you on, and why? Next week, LIGHT.
 ```
 
 How each chapter's sources map to FACT-CHECK ids (for the fact-checker; not for pasting):
@@ -544,20 +542,20 @@ IV-AI Brahmand | Space Hindi
 
 The search words now sit in a normal sentence, and the rest is kept. The future seasons are said as planned, not promised.
 
-**Proposed** (893 of 1,000)
+**Proposed** (906 of 1,000)
 ```text
 IV-AI Brahmand: true space stories, told by a satellite.
 
-IV-AI is a small satellite that watches the universe from orbit and tells its real stories in Hindi (Hinglish), with the how and the why of each one.
+IV-AI is a small satellite. It watches the universe from orbit and tells you its real stories in Hindi (Hinglish), with the how and the why of each one.
 
 Every week has one big idea:
 - A new Short every day, 90 to 120 seconds, each one a different true story
 - The full story every Saturday as one long episode, in chapters
 - Season 1 is TIME. Light, India in space, gravity, black holes, Voyager and the scale of the universe are planned next
 
-Every fact has its source in the description. Spot a mistake? Tell us in the comments and we will correct it, with credit.
+You'll find every fact's source in the description. Spot a mistake? Tell us in the comments and we'll correct it, with credit.
 
-New here? Start with the Season 1 trailer. It's space and science in Hindi, from Einstein and GPS to ISRO and NASA missions.
+New here? Start with the Season 1 trailer. You'll get space and science in Hindi, from Einstein and GPS to ISRO and NASA missions.
 
 IV-AI is an animated character. The narration voice is AI-generated (text to speech). Research, scripts and animation: the IV-AI Brahmand team.
 ```
@@ -566,41 +564,41 @@ IV-AI is an animated character. The narration voice is AI-generated (text to spe
 
 ## Checks
 
-| Block | Characters | Hashtags | caption.py (Instagram only) | detect.py verdict (overall; weakest check) | humanize.py changes |
+| Block | Characters | Hashtags | caption.py (Instagram captions) | detect.py verdict (score; weakest check) | humanize.py would change |
 |---|---|---|---|---|---|
-| t0-ig | 483 | 3 | REVIEW | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| t0-yt | 381 | 3 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| t0-pin | 130 | 0 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| t1-ig | 546 | 3 | REVIEW | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| t1-yt | 446 | 3 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| t1-pin | 106 | 0 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r1-ig | 717 | 3 | READY | PASS | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r1-yt | 458 | 3 | n/a | PASS | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r1-pin | 111 | 0 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r2-ig | 574 | 3 | REVIEW | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r2-yt | 538 | 3 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r2-pin | 97 | 0 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r3-ig | 768 | 3 | REVIEW | PASS | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r3-yt | 467 | 3 | n/a | PASS | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r3-pin | 84 | 0 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r4-ig | 605 | 3 | REVIEW | PASS | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r4-yt | 474 | 3 | n/a | PASS | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r4-pin | 76 | 0 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r5-ig | 667 | 3 | READY | PASS | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r5-yt | 549 | 3 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r5-pin | 98 | 0 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r6-ig | 675 | 3 | REVIEW | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r6-yt | 436 | 3 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r6-pin | 119 | 0 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r7-ig | 612 | 3 | READY | PASS | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r7-yt | 489 | 3 | n/a | PASS | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| r7-pin | 96 | 0 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| lv-yt | 4,274 | 3 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| lv-pin | 153 | 0 | n/a | FLAGGED | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| bio-old | 148 | 0 | n/a | REVIEW | {"invisible": [], "typographic": [{"name": "\u00b7 MIDDLE DOT", "count": 1, "to": "-"}], "lexical": [], "structures": [] |
-| bio-new | 139 | 0 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| ig-name | 28 | 0 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
-| yt-about | 893 | 0 | n/a | REVIEW | {"invisible": [], "typographic": [], "lexical": [], "structures": []} |
+| `t0-ig` | 486 | 3 | REVIEW | PASS (85.7; VOICE 76.6) | none |
+| `t0-yt` | 414 | 3 | n/a | PASS (73.7; BURSTINESS 57.3) | none |
+| `t0-pin` | 130 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
+| `t1-ig` | 538 | 3 | REVIEW | PASS (75.3; VOICE 57.1) | none |
+| `t1-yt` | 453 | 3 | n/a | PASS (81.8; VOICE 64.9) | none |
+| `t1-pin` | 106 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
+| `r1-ig` | 717 | 3 | READY | PASS (73.4; BURSTINESS 57.2) | none |
+| `r1-yt` | 458 | 3 | n/a | PASS (81.5; VOICE 64.4) | none |
+| `r1-pin` | 111 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
+| `r2-ig` | 574 | 3 | REVIEW | PASS (74.7; VOICE 58.5) | none |
+| `r2-yt` | 544 | 3 | n/a | PASS (77.7; VOICE 57.1) | none |
+| `r2-pin` | 97 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
+| `r3-ig` | 768 | 3 | REVIEW | PASS (85.1; VOICE 72.5) | none |
+| `r3-yt` | 467 | 3 | n/a | PASS (79.2; VOICE 64.9) | none |
+| `r3-pin` | 84 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
+| `r4-ig` | 605 | 3 | REVIEW | PASS (75.1; VOICE 57.3) | none |
+| `r4-yt` | 474 | 3 | n/a | PASS (85.1; VOICE 72.6) | none |
+| `r4-pin` | 76 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
+| `r5-ig` | 667 | 3 | READY | PASS (85.1; BURSTINESS 76.1) | none |
+| `r5-yt` | 563 | 3 | n/a | PASS (77.4; VOICE 60.4) | none |
+| `r5-pin` | 98 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
+| `r6-ig` | 667 | 3 | REVIEW | PASS (74.5; BURSTINESS 59.0) | none |
+| `r6-yt` | 499 | 3 | n/a | PASS (76.3; VOICE 62.3) | none |
+| `r6-pin` | 119 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
+| `r7-ig` | 612 | 3 | READY | PASS (77.8; BURSTINESS 61.2) | none |
+| `r7-yt` | 489 | 3 | n/a | PASS (76.3; BURSTINESS 61.9) | none |
+| `r7-pin` | 96 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
+| `lv-yt` | 4,279 | 3 | n/a | PASS (77.7; VOICE 57.2) | none |
+| `lv-pin` | 185 | 0 | n/a | PASS (85.8; VOICE 75.6) | none |
+| `bio-old` | 148 | 0 | n/a | REVIEW (55.2; BURSTINESS 30.0) | 1x · MIDDLE DOT |
+| `bio-new` | 139 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
+| `ig-name` | 28 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
+| `yt-about` | 906 | 0 | n/a | PASS (80.9; VOICE 70.1) | none |
 
 **AI-tell check:** every block above went through `ig-human`:
 - `humanize.py --report` (`slop.json`: 154 stock words and phrases, 16 structural tells)
@@ -614,7 +612,7 @@ Every Instagram caption also went through `ig-caption`'s `caption.py`. The `copy
 - colon reveals
 - em dashes
 
-Results are in the table. Every WARN is decided in the notes under it.
+Results are in the table. The linter's own WARN lines follow, then how each one is decided.
 
 - `t0-ig`: caption.py ONE ASK: no call to action. Decide what this post is for
 - `t1-ig`: caption.py ONE ASK: no call to action. Decide what this post is for
@@ -622,6 +620,14 @@ Results are in the table. Every WARN is decided in the notes under it.
 - `r3-ig`: caption.py ONE ASK: no call to action. Decide what this post is for
 - `r4-ig`: caption.py ONE ASK: no call to action. Decide what this post is for
 - `r6-ig`: caption.py ONE ASK: no call to action. Decide what this post is for
+
+How each WARN is decided:
+- **caption.py "no call to action"** (on the 6 captions whose ask is a send). The linter's ask patterns match "save this", "share this" and "comment WORD", but not "send this". These captions do have one ask, a send to a named friend, which `viral-captions-and-ctas` ranks as the heaviest action. I kept them: sends and saves alternate across the week on purpose.
+- **detect.py REVIEW on the pinned comments, the bio and the name field.** These are 1 or 2 sentences, so `detect.py` cannot measure burstiness and scores it at a fixed 50 ("too short to judge"), below the 55 a PASS needs. They have no slop words, typographic tells or structural tells.
+- **The old bio's middle dot.** It is the only typographic tell `humanize.py` found in any block, and the proposed bio drops it.
+- **Every block of 3 or more sentences passes `detect.py`.** It took two rewrite rounds: more contractions and "you", varied sentence lengths, and a date and a name added to the long video's pin, whose first version had no specifics.
+- **Hand check against the `copywriting` blacklist.** This covered contrast reveals, negation lists, trailing pile-ons, self-answered questions, colon reveals and em dashes. There are no em dashes and no "not X, it's Y" lines. The colons that remain are labels, list leads or quotes (chapter titles, "Sources:", "Sticker (poll):"). One colon in the long video's second line leads into a question.
+- **Banned textbook Hindi.** I searched every block for guna, doori, ghadi, naapna, boodha, dharti and saboot: 0 hits.
 
 ## What changed from the drafts in `WEEK1.md` and the kit
 
@@ -634,5 +640,5 @@ Results are in the table. Every WARN is decided in the notes under it.
 - **Reel 5's first line.** It now names it as "NASA's 2024 scenario", so the 36 minutes reads as NASA's number from the first word.
 - **Reel 6.** "Our arithmetic" now appears in the caption next to 0.44 ms, 4.5 ms and the 99.5% twins.
 - **Reel 7.** The draft first line is kept. The Hanle line is reworded so it claims only what I4 says: India's first Dark Sky Reserve, meant to protect the night sky.
-- **Trailer.** It says "every one of them has a source", not "measured": Reel 5's 36 minutes is a NASA calculation, not a measurement.
+- **Trailer.** It says "Every one has a source", not "measured": Reel 5's 36 minutes is a NASA calculation, not a measurement.
 - **Long video, chapter 9.** It drops "time police" (see above).
