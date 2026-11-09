@@ -25,7 +25,7 @@ Format: `../../SERIES-BIBLE-v2.md`. Facts: `../FACT-CHECK.md` (India facts I1 to
 | 1 | Hook 0–4 s [T1 slot] | Tum roz thoda sa future mein jaate ho. Aur proof tumhari pocket mein hai. | A phone glows in a hand on a busy Indian street at night; the map's blue dot pulses. Hook text. | F28, F31, F32 |
 | 2 | Hook [T1 slot] | Main IV-AI hoon, ek satellite. Aur ye meri family ki kahani hai. | Pull up through the city lights into orbit; IV-AI turns to camera, "LOG 001". | F24 |
 | 3 | Set-up (how GPS works) | Mere cousins, GPS satellites. 20,200 km upar, din mein Earth ke do round. Har ek mein ek atomic clock. Poora game usi ka hai. | IV-AI flies alongside one; a glowing clock opens on its side, and a thin thread of light runs from it all the way down to the blue dot. "20,200 km". | F24, F25 |
-| 4 | Set-up | Tumhara phone chaar ya zyada satellites ke signals pakadta hai. Aur check karta hai: kaun sa kitni der mein aaya. | Four light-lines (with faint extra ones behind) run from the satellites down to one phone; each line carries a tiny ticking timestamp. | F25 |
+| 4 | Set-up | Tumhara phone chaar ya zyada satellites ke signals pakadta hai. Phir check karta hai: kaun sa kitni der mein aaya. | Four light-lines (with faint extra ones behind) run from the satellites down to one phone; each line carries a tiny ticking timestamp. | F25 |
 | 5 | Set-up | Time ko speed of light se multiply karo, distance mil gaya. Chaar distances, ek point. Wo point ho tum. | The four lines become four circles on the map; they cross at one blue dot. | F8, F25 |
 | 6 | The problem | Bas ek problem hai. Light ek nanosecond mein 30 centimetre chalti hai. Clock ek nanosecond galat, tum 30 centimetre idhar-udhar. | The blue dot jitters; "1 ns = 30 cm". IV-AI leans in. | F27 (our arithmetic) |
 | 7 | The problem | Isliye hamare clocks 20 se 30 nanoseconds tak accurate chahiye. Aur yahin aate hain Einstein. | IV-AI's screen face narrows; Einstein's 1915 page flutters past in the starlight. | F26, F19 |
@@ -38,7 +38,7 @@ Format: `../../SERIES-BIBLE-v2.md`. Facts: `../FACT-CHECK.md` (India facts I1 to
 | 14 | Payoff (India) | Clock kitna zaroori hai, India ne bhi dekha. ISRO ka apna system hai: NavIC. | IV-AI swings over India; NavIC's satellites glint above the subcontinent. | I1 |
 | 15 | Payoff (India) | 2017 mein khabar aayi: uske satellite IRNSS-1A ke teeno atomic clocks fail ho gaye. | One satellite's three clock lights go dark, one by one; IV-AI drifts closer, worried. | I1 (failure reported Jan 2017) |
 | 16 | Payoff (India) | Satellite zinda tha, par location ke kaam ka nahi raha. Clock gaya, map gaya. | The satellite still blinks; its thread of light to the map (the one from line 3) frays and fades out. | I1 |
-| 17 | Sign-off | Toh mere cousins ke comparison mein, tum neeche roz 38 microseconds kam age karte ho. Thoda sa future mein. | Back up to orbit: city lights below, IV-AI beside a GPS cousin, both looking down at them. | F28, F10 (our reasoning: ground clocks lag 38 µs a day behind the GPS satellites') |
+| 17 | Sign-off | Mere cousins se compare karo, toh tum roz 38 microseconds kam age karte ho. Thoda sa future mein. | Back up to orbit: city lights below, IV-AI beside a GPS cousin, both looking down at them. | F28, F10 (our reasoning: ground clocks lag 38 µs a day behind the GPS satellites') |
 | 18 | Sign-off | Kal: 1971 mein chaar atomic clocks plane se duniya ghoome. Wapas aaye, toh time match nahi hua. | IV-AI waves; Earth turns below. End pill: "Kal: 1971, four clocks fly round the world". | F12, F13 |
 
 **Fact notes**
@@ -51,7 +51,7 @@ Format: `../../SERIES-BIBLE-v2.md`. Facts: `../FACT-CHECK.md` (India facts I1 to
 
 **Retention checks (for the edit):**
 - A new picture every 2 to 3 s.
-- Open loops and turns (start times at 2.46 words/s): line 3 "Poora game usi ka hai" about 11 to 19 s, line 6 "Bas ek problem hai" about 36 s, line 7 "yahin aate hain Einstein" about 44 s, line 9 "Par" about 57 s, line 11 "Chhota lagta hai na?" about 65 s, line 14 India about 84 s, line 17 the hook's payoff about 103 s. No gap is longer than about 17 s.
-- The key number lands at about 63 s.
+- Open loops and turns (start times at 2.46 words/s): line 3 "Poora game usi ka hai" about 11 to 19 s, line 6 "Bas ek problem hai" about 36 s, line 7 "yahin aate hain Einstein" about 44 s, line 9 "Par" about 57 s, line 11 "Chhota lagta hai na?" about 65 s, line 14 India about 84 s, line 17 the hook's payoff about 102 s. No gap is longer than about 17 s.
+- The key number lands at about 65 s.
 - The thread of light from line 3 returns in line 16, so the NavIC failure is shown in the picture, not only said.
 - The last spoken line before the tease ("Thoda sa future mein") echoes the hook's "future", so a replay loops cleanly.

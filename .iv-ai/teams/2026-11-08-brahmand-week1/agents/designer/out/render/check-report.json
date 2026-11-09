@@ -1,0 +1,308 @@
+{
+  "built": "2026-11-09T01:26:45.982Z",
+  "safe": {
+    "grid": {
+      "x0": 0,
+      "x1": 1080,
+      "y0": 240,
+      "y1": 1680
+    },
+    "text": {
+      "x0": 80,
+      "x1": 940,
+      "y0": 280,
+      "y1": 1440
+    }
+  },
+  "items": {
+    "cover-0a-meet-ivai": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1094,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 176,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivai": {
+        "cls": "ivai",
+        "id": "",
+        "x0": 60,
+        "y0": 270,
+        "x1": 1020,
+        "y1": 1230
+      }
+    },
+    "cover-0b-trailer": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 926,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 176,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivai": {
+        "cls": "ivai",
+        "id": "",
+        "x0": 530,
+        "y0": 570,
+        "x1": 1060,
+        "y1": 1100
+      }
+    },
+    "cover-r1-gps": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 300,
+        "x1": 940,
+        "y1": 607
+      },
+      "titleFontPx": 110,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivai": {
+        "cls": "ivai",
+        "id": "",
+        "x0": 537,
+        "y0": 797,
+        "x1": 1053,
+        "y1": 1313
+      }
+    },
+    "cover-r2-flying-clocks": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1152,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 100,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivai": {
+        "cls": "ivai",
+        "id": "",
+        "x0": 32,
+        "y0": 402,
+        "x1": 518,
+        "y1": 888
+      }
+    },
+    "cover-r3-muons": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1160,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 96,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivai": {
+        "cls": "ivai",
+        "id": "",
+        "x0": 555,
+        "y0": 265,
+        "x1": 1065,
+        "y1": 775
+      }
+    },
+    "cover-r4-head-feet": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1167,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 92,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivai": {
+        "cls": "ivai",
+        "id": "",
+        "x0": 516,
+        "y0": 356,
+        "x1": 1044,
+        "y1": 884
+      }
+    },
+    "cover-r5-black-hole": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1125,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 114,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivai": {
+        "cls": "ivai",
+        "id": "",
+        "x0": 578,
+        "y0": 248,
+        "x1": 1062,
+        "y1": 732
+      }
+    },
+    "cover-r6-astronauts": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 300,
+        "x1": 940,
+        "y1": 641
+      },
+      "titleFontPx": 128,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivai": {
+        "cls": "ivai",
+        "id": "",
+        "x0": 569,
+        "y0": 1039,
+        "x1": 1041,
+        "y1": 1511
+      }
+    },
+    "cover-r7-past": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 80,
+        "y0": 1141,
+        "x1": 940,
+        "y1": 1440
+      },
+      "titleFontPx": 106,
+      "insideGridCrop": true,
+      "insideShortsTextSafe": true,
+      "ivai": {
+        "cls": "ivai",
+        "id": "",
+        "x0": 594,
+        "y0": 244,
+        "x1": 1046,
+        "y1": 696
+      }
+    },
+    "thumb-a-is-time-travel-real": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 56,
+        "y0": 52,
+        "x1": 640,
+        "y1": 306
+      },
+      "titleFontPx": 92,
+      "ivaiArt": {
+        "x0": 353,
+        "y0": 306,
+        "x1": 807,
+        "y1": 653
+      },
+      "timestampCornerClear": true,
+      "textClearOfIvai": true
+    },
+    "thumb-b-every-day": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 56,
+        "y0": 52,
+        "x1": 700,
+        "y1": 288
+      },
+      "titleFontPx": 82,
+      "ivaiArt": {
+        "x0": 778,
+        "y0": 33,
+        "x1": 1252,
+        "y1": 395
+      },
+      "timestampCornerClear": true,
+      "textClearOfIvai": true
+    },
+    "thumb-c-time-bends": {
+      "block": {
+        "cls": "block",
+        "id": "block",
+        "x0": 56,
+        "y0": 52,
+        "x1": 620,
+        "y1": 414
+      },
+      "titleFontPx": 150,
+      "ivaiArt": {
+        "x0": 704,
+        "y0": 81,
+        "x1": 1206,
+        "y1": 464
+      },
+      "timestampCornerClear": true,
+      "textClearOfIvai": true
+    },
+    "banner": {
+      "safeArea": {
+        "x0": 507,
+        "x1": 2053,
+        "y0": 508,
+        "y1": 931
+      },
+      "boxes": [
+        {
+          "cls": "pill safe",
+          "id": "",
+          "x0": 1060,
+          "y0": 540,
+          "x1": 1218,
+          "y1": 613
+        },
+        {
+          "cls": "safe",
+          "id": "",
+          "x0": 1046,
+          "y0": 590,
+          "x1": 1333,
+          "y1": 780
+        },
+        {
+          "cls": "safe",
+          "id": "",
+          "x0": 1062,
+          "y0": 800,
+          "x1": 1807,
+          "y1": 851
+        },
+        {
+          "cls": "safe chip",
+          "id": "",
+          "x0": 1062,
+          "y0": 868,
+          "x1": 1869,
+          "y1": 929
+        }
+      ],
+      "allTextInsideSafe": true
+    }
+  }
+}

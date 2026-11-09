@@ -38,3 +38,7 @@ productions/brahmand/parts/*/renders/*x*-*-*.mp4
 productions/brahmand/shorts/out/
 productions/brahmand/shorts/public/brahmand/*/ivai-host.webm
 productions/brahmand/shorts/public/brahmand/*/*.wav
+
+# team downloads: originals are re-downloadable from their record.json; keep only what a build uses
+.iv-ai/teams/*/agents/*/out/**/*-orig.jpg
+.iv-ai/teams/*/agents/*/out/nasa-previews/
