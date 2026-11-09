@@ -190,7 +190,7 @@ New line 1: "Inhe lagbhag 660 metre mein khatam ho jaana chahiye. Phir bhi ye Oo
 | 8 | The Denver counter keeps clicking | a | kit counter digits | 0 |
 | 9 | A muon with speed lines; its timer slows | a | kit | 0 |
 | 10 | ★ H3: "×7 slower" lands big; eye-glint | a | kit | 0 |
-| 11 | The ruler stretches down past the mountain; "4.7 km" | a | kit | 0 |
+| 11 | The ruler stretches down past the mountain; "4.6 km" | a | kit | 0 |
 | 12 | Two timers side by side: the muon's and ours | a | kit | 0 |
 | 13 | Chip: "Rossi & Hall: counts matched time dilation, roughly" | a | kit typography | 0 |
 | 14 | ★ H4: IV-AI swoops down over Ooty's hills to a long hall of steel tubes | d | D2: IV-AI ref + our painted ridge and hall (an illustration, labelled as one); 5 s | 6 |
