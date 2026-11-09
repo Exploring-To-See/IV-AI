@@ -92,7 +92,7 @@
   "accept": [
    "see brief"
   ],
-  "status": "doing",
+  "status": "done",
   "attempts": 1,
   "result": "agents/producer/out/PRODUCTION-PLAN.md",
   "wave": 1

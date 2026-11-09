@@ -4,3 +4,4 @@
 {"ts":"2026-11-09","from":"orchestrator","act":"request","subject":"routed 3 copywriter review items to fact-checker"}
 {"ts":"2026-11-09","from":"hook-writer","act":"done","subject":"T1 hooks"}
 {"ts":"2026-11-09","from":"orchestrator","act":"request","subject":"routed T1 fact items to fact-checker; cover words to strategist and designer"}
+{"ts":"2026-11-09","from":"producer","act":"done","subject":"T7 production plan: 209 first takes, 306 ceiling"}

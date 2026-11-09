@@ -21,6 +21,11 @@ const nasa = (id) => fileUrl(path.join(HERE, `nasa-${id}`, `${id}-orig.jpg`));
 const C = { night: '#0B1026', abyss: '#060915', panel: '#161D44', line: '#2A3366', star: '#F5F0E6', mist: '#A9B1D6', gold: '#FFB547', rim: '#9FB4FF' };
 const ivai = (pose = 'neutral') => (pose === 'cutout' ? u('cast-final/ivai/ivai-cutout.png') : u(`cast-final/ivai/stills/${pose}.png`));
 
+// Words come from one table (cover-words.json next to this file, or the file named by the WORDS environment variable),
+// so the strategist's final words can be swapped in without touching the layout.
+const WORDS = JSON.parse(fs.readFileSync(path.resolve(process.env.WORDS || path.join(HERE, 'cover-words.json')), 'utf8'));
+const words = (kind, id) => { const w = WORDS[kind][id]; if (!w) throw new Error('no words for ' + id); return w; };
+
 // Safe areas (1080 x 1920). Instagram grid crop is 3:4, y 240 to 1680. A YouTube Short's first frame is
 // covered by the action rail (x > 940) and the title/channel block (y > ~1450), so text stays inside x 80-940, y 280-1440.
 const SAFE = { grid: { x0: 0, x1: 1080, y0: 240, y1: 1680 }, text: { x0: 80, x1: 940, y0: 280, y1: 1440 } };
@@ -54,38 +59,39 @@ function plate(p) {
 const ivaiImg = (i, cls = 'ivai') => `<img class="${cls}" src="${ivai(i.pose)}" style="position:absolute;left:${i.x}px;top:${i.y}px;width:${i.w}px;transform:rotate(${i.r || 0}deg)${i.flip ? ' scaleX(-1)' : ''};filter:drop-shadow(0 28px 44px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(159,180,255,.22))">`;
 
 // ---------- Reel covers, 1080 x 1920.
-// Words: the T4 strategist owns them; change `text` here (the <em> word is the one Marigold thing on the frame).
+// Words live in cover-words.json (the <em> word is the one Marigold thing on the frame).
 // layout 'top' puts the words high (text block starts y 300); 'bottom' anchors the block's foot at y 1440.
 const covers = [
-  { id: 'cover-0a-meet-ivai', log: 'Meet IV-AI', text: 'Meet <em>IV-AI</em>', sub: 'A satellite with true space stories', layout: 'bottom',
+  { id: 'cover-0a-meet-ivai', layout: 'bottom',
     plate: { src: nasa('iss074e0759993'), size: 'auto 128%', pos: '66% 86%', filter: 'brightness(.95) saturate(1.05)' }, credit: 'Earth from the ISS, over southern India. Photo: NASA',
     ivai: { pose: 'happy', w: 900, x: 90, y: 300, r: -4 } },
-  { id: 'cover-0b-trailer', log: 'Starts Sunday', text: '7 days of <em>time</em>', sub: 'A new story every day', layout: 'bottom',
+  { id: 'cover-0b-trailer', layout: 'bottom',
     plate: { src: u('launch/kit-v2/plates/tr.jpg'), pos: '50% 30%', size: 'auto 112%' },
     ivai: { pose: 'surprised', w: 470, x: 560, y: 600, r: 8 } },
-  { id: 'cover-r1-gps', log: 'Log 001', text: 'You time travel <em>every day</em>', layout: 'top',
+  { id: 'cover-r1-gps', layout: 'top',
     plate: { src: u('launch/kit-v2/plates/r1.jpg'), pos: '50% 100%', size: 'auto 108%' },
     ivai: { pose: 'talk', w: 470, x: 560, y: 820, r: 6 } },
-  { id: 'cover-r2-flying-clocks', log: 'Log 002', text: 'They flew <em>clocks</em> round the world', layout: 'bottom',
+  { id: 'cover-r2-flying-clocks', layout: 'bottom',
     plate: { src: u('launch/kit-v2/plates/r2.jpg'), pos: '50% 20%', size: 'auto 104%' },
     ivai: { pose: 'surprised', w: 430, x: 60, y: 430, r: -8 } },
-  { id: 'cover-r3-muons', log: 'Log 003', text: 'These <em>shouldn’t</em> reach the ground', layout: 'bottom',
+  { id: 'cover-r3-muons', layout: 'bottom',
     plate: { src: nasa('iss073e0982679'), size: 'auto 100%', pos: '50% 50%', filter: 'brightness(.95)' }, credit: 'Airglow and the Milky Way from the ISS. Photo: NASA',
     ivai: { pose: 'surprised', w: 560, x: 440, y: 470, r: 10 } },
-  { id: 'cover-r4-head-feet', log: 'Log 004', text: 'Your head is <em>older</em> than your feet', layout: 'bottom',
+  { id: 'cover-r4-head-feet', layout: 'bottom',
     plate: { src: u('launch/kit-v2/plates/r4.jpg'), pos: '50% 20%', size: 'auto 104%', filter: 'blur(3px) brightness(.8)' },
     ivai: { pose: 'think', w: 480, x: 540, y: 380, r: 6 } },
-  { id: 'cover-r5-black-hole', log: 'Log 005', text: '6 hours here = <em>36 min younger</em>', layout: 'bottom',
+  { id: 'cover-r5-black-hole', layout: 'bottom',
     plate: { src: u('launch/kit-v2/plates/r5.png'), pos: '50% 30%', size: 'auto 100%' },
     ivai: { pose: 'surprised', w: 400, x: 620, y: 290, r: 14 } },
-  { id: 'cover-r6-astronauts', log: 'Log 006', text: 'He came home <em>younger</em>', layout: 'top',
+  { id: 'cover-r6-astronauts', layout: 'top',
     plate: { src: nasa('iss073e0249492'), size: 'auto 100%', pos: '51% 50%', filter: 'brightness(.78) saturate(.9)' }, credit: 'The Ax-4 Dragon approaching the ISS, 26 June 2025. Photo: NASA',
     ivai: { pose: 'happy', w: 420, x: 610, y: 1230, r: -6 } },
-  { id: 'cover-r7-past', log: 'Log 007', text: 'You see <em>the past</em> every night', layout: 'bottom',
+  { id: 'cover-r7-past', layout: 'bottom',
     plate: { src: nasa('PIA04921'), size: 'auto 150%', pos: '50% 46%', filter: 'brightness(1.05) saturate(1.1)' }, credit: 'The Andromeda galaxy in ultraviolet (GALEX). Image: NASA/JPL-Caltech',
     ivai: { pose: 'happy', w: 400, x: 620, y: 270, r: 8 } },
 ];
-function coverHTML(c) {
+function coverHTML(c0) {
+  const c = { ...c0, ...words('covers', c0.id) };
   const top = c.layout === 'top';
   const shade = top
     ? `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,21,.9) 0%,rgba(6,9,21,.78) 26%,rgba(6,9,21,.35) 40%,rgba(6,9,21,0) 52%,rgba(6,9,21,0) 82%,rgba(6,9,21,.55) 100%)"></div>`
@@ -102,14 +108,15 @@ function coverHTML(c) {
 // ---------- Long-video thumbnails, 1280 x 720 (YouTube Test & Compare: up to 3).
 // Bottom-right (x > 1060, y > 600) is kept clear for the timestamp; IV-AI never enters it.
 const thumbs = [
-  { id: 'thumb-a-is-time-travel-real', text: 'Is time travel <em>real?</em>', box: [56, 660],
+  { id: 'thumb-a-is-time-travel-real', box: [56, 660],
     plate: { src: u('launch/kit-v2/plates/w-bh.png'), size: '1800px auto', pos: '-40px 50%' }, ivai: { pose: 'surprised', w: 400, x: 380, y: 300, r: 10 } },
-  { id: 'thumb-b-every-day', text: 'You time travel <em>every day</em>', box: [56, 700], credit: 'New Delhi from the ISS. Photo: NASA',
+  { id: 'thumb-b-every-day', box: [56, 700], credit: 'New Delhi from the ISS. Photo: NASA',
     plate: { src: nasa('iss073e0685684'), size: '1280px auto', pos: '50% 0%', rot: true, filter: 'brightness(1.05)' }, ivai: { pose: 'talk', w: 430, x: 800, y: 20, r: -8 } },
-  { id: 'thumb-c-time-bends', text: 'Time <em>bends</em>', box: [56, 620],
+  { id: 'thumb-c-time-bends', box: [56, 620],
     plate: { src: u('launch/kit-v2/plates/tr.jpg'), size: '1280px auto', pos: '50% 46%' }, ivai: { pose: 'think', w: 470, x: 720, y: 60, r: 6 } },
 ];
-function thumbHTML(t) {
+function thumbHTML(t0) {
+  const t = { ...t0, ...words('thumbs', t0.id) };
   const [x0, x1] = t.box;
   return page(1280, 720,
     `${plate(t.plate)}
@@ -117,7 +124,7 @@ function thumbHTML(t) {
      ${ivaiImg(t.ivai)}
      <div id="block" style="position:absolute;left:${x0}px;width:${x1 - x0}px;top:52px;display:flex;flex-direction:column;gap:22px">
        <div class="t fit" data-max="150" data-lh="0.93" data-lines="3" style="line-height:.93;text-shadow:0 6px 24px rgba(0,0,0,.65);-webkit-text-stroke:2px rgba(6,9,21,.6);paint-order:stroke fill">${t.text}</div>
-       <div><span class="chip" style="font-size:26px;padding:8px 20px 6px">In Hindi</span></div></div>
+       <div><span class="chip" style="font-size:26px;padding:8px 20px 6px">${t.tag || 'In Hindi'}</span></div></div>
      ${t.credit ? `<div style="position:absolute;left:${x0}px;bottom:14px;font:500 15px Mukta;color:rgba(169,177,214,.75)">${t.credit}</div>` : ''}${grain}`);
 }
 

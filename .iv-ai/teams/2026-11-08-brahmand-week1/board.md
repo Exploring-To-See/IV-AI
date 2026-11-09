@@ -9,3 +9,10 @@ Conflict rules: FACT-CHECK and house rules > fact-checker > hook-writer (first 1
 - Bio: proposed 139-char bio (copywriter) vs kit v2 148-char bio; rewritten channel description (906 chars).
 - Story text language: English (rule: on-screen text English) vs Hinglish poll "Pata tha?".
 - Week 1 hook A/B test: (a) Reel 7 option B "dhoop 8 minute purani" (recommended by hook-writer), (b) Reel 1 option B, (c) none.
+- Gate 5 test Tue 10 Nov (~15 credits, inside the approved 320): Reel 1 voice + 1 image_to_video + 1 reference_to_video, to re-price before Reels 2-7.
+- Shukla photo in Reel 6: official licensed photo after licence read (rec.) / name card / drop.
+- Chandrasekhar in Reel 5: illustration from behind (rec.) / licensed photo / text only.
+
+## Orchestrator to-do at merge (from producer)
+- production/ledger.md, parts/w1-assets/CREDITS.md; Earth texture licence trace (or Solar System Scope CC BY 4.0); save HeyGen catalogue terms; brand glossary; tool gaps (speech_to_voices, pitch check, SRT, 2-pass loudness).
+- Update heygen-playbook: create_speech now takes brandGlossaryId; 5,000-char cap.
