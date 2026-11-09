@@ -1,5 +1,5 @@
 {
-  "_note": "Words on every cover and long-video thumbnail. The T4 strategist makes the final call; edit here and rerun build.cjs. <em>word</em> = the one Marigold word. log = the chip. sub = optional second line (Mukta). lines = max title lines (default 3). Keep 7 words at most, English (Roman script) only.",
+  "_note": "Words on every cover and long-video thumbnail: the T4 strategist's final words (PACKAGING.md section 2, 9 Nov 2026). Edit here and rerun build.cjs. <em>word</em> = the one Marigold word. log = the chip. sub = optional second line (Mukta; R5 and thumb C carry the source credit). lines = max title lines (default 3). stretch = Anek width axis in % (75 to 125, default 100; R7 uses 86 so its long unbreakable line stays big). English (Roman script) only, 7 words at most. Teaser: this is the Instagram cover; the video's frame 0 reads 'My clock runs ahead of yours' (built by the producer, not here).",
   "covers": {
     "cover-0a-meet-ivai": {
       "log": "Meet IV-AI",
@@ -8,8 +8,7 @@
     },
     "cover-0b-trailer": {
       "log": "Starts Sunday",
-      "text": "7 days of <em>time</em>",
-      "sub": "A new story every day"
+      "text": "7 days. 7 true stories of <em>time</em>"
     },
     "cover-r1-gps": {
       "log": "Log 001",
@@ -17,11 +16,11 @@
     },
     "cover-r2-flying-clocks": {
       "log": "Log 002",
-      "text": "They flew <em>clocks</em> round the world"
+      "text": "The clocks came back <em>disagreeing</em>"
     },
     "cover-r3-muons": {
       "log": "Log 003",
-      "text": "These <em>shouldn’t</em> reach the ground"
+      "text": "These shouldn’t get past <em>660 m</em>"
     },
     "cover-r4-head-feet": {
       "log": "Log 004",
@@ -29,28 +28,31 @@
     },
     "cover-r5-black-hole": {
       "log": "Log 005",
-      "text": "6 hours here = <em>36 min younger</em>"
+      "text": "6 hours here = <em>36 min younger</em>",
+      "sub": "NASA’s calculation"
     },
     "cover-r6-astronauts": {
       "log": "Log 006",
-      "text": "He came home <em>younger</em>"
+      "text": "Higher up. Yet Shukla <em>aged less</em>"
     },
     "cover-r7-past": {
       "log": "Log 007",
-      "text": "You see <em>the past</em> every night"
+      "text": "No telescope. <em>2.5 million‑year‑old</em> light",
+      "stretch": 86
     }
   },
   "thumbs": {
-    "thumb-a-is-time-travel-real": {
-      "text": "Is time travel <em>real?</em>",
+    "thumb-a-future-yes-past": {
+      "text": "Future: yes. <em>Past: ?</em>",
       "tag": "In Hindi"
     },
-    "thumb-b-every-day": {
-      "text": "You time travel <em>every day</em>",
-      "tag": "In Hindi"
-    },
-    "thumb-c-time-bends": {
+    "thumb-b-time-bends": {
       "text": "Time <em>bends</em>",
+      "tag": "In Hindi"
+    },
+    "thumb-c-36-min-younger": {
+      "text": "<em>36 min</em> younger",
+      "sub": "NASA’s calculation",
       "tag": "In Hindi"
     }
   }

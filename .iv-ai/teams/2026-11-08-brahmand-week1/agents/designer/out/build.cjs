@@ -99,7 +99,7 @@ function coverHTML(c0) {
   const pos = top ? `top:${SAFE.text.y0 + 20}px` : `bottom:${1920 - SAFE.text.y1}px`;
   const block = `<div id="block" style="position:absolute;left:${SAFE.text.x0}px;width:${SAFE.text.x1 - SAFE.text.x0}px;${pos};display:flex;flex-direction:column;gap:26px">
       <div><span class="chip" style="font-size:34px;padding:10px 28px 8px">${c.log}</span></div>
-      <div class="t fit" data-max="176" data-lh="0.95" data-lines="${c.lines || 3}" style="line-height:.95;text-shadow:0 4px 28px rgba(6,9,21,.85),0 2px 6px rgba(6,9,21,.6)">${c.text}</div>
+      <div class="t fit" data-max="176" data-lh="0.95" data-lines="${c.lines || 3}" style="line-height:.95;font-stretch:${c.stretch || 100}%;text-shadow:0 4px 28px rgba(6,9,21,.85),0 2px 6px rgba(6,9,21,.6)">${c.text}</div>
       ${c.sub ? `<div style="font:600 46px/1.2 Mukta;color:${C.mist};text-shadow:0 2px 16px rgba(6,9,21,.9)">${c.sub}</div>` : ''}</div>`;
   const credit = c.credit ? `<div style="position:absolute;left:${SAFE.text.x0}px;top:1700px;font:500 22px/1.2 Mukta;color:rgba(169,177,214,.8)">${c.credit}</div>` : '';
   return page(1080, 1920, plate(c.plate) + shade + vignette() + ivaiImg(c.ivai) + block + credit + grain);
@@ -108,12 +108,15 @@ function coverHTML(c0) {
 // ---------- Long-video thumbnails, 1280 x 720 (YouTube Test & Compare: up to 3).
 // Bottom-right (x > 1060, y > 600) is kept clear for the timestamp; IV-AI never enters it.
 const thumbs = [
-  { id: 'thumb-a-is-time-travel-real', box: [56, 660],
-    plate: { src: u('launch/kit-v2/plates/w-bh.png'), size: '1800px auto', pos: '-40px 50%' }, ivai: { pose: 'surprised', w: 400, x: 380, y: 322, r: 10 } },
-  { id: 'thumb-b-every-day', box: [56, 700], credit: 'New Delhi from the ISS. Photo: NASA',
+  // A (control): the honest verdict, on the gold pocket watch
+  { id: 'thumb-a-future-yes-past', box: [56, 640],
+    plate: { src: u('launch/kit-v2/plates/tr.jpg'), size: '1280px auto', pos: '50% 46%' }, ivai: { pose: 'think', w: 470, x: 740, y: 60, r: 6 } },
+  // B: "about you, every day": Earth at night from orbit (New Delhi from the ISS, real NASA photo)
+  { id: 'thumb-b-time-bends', box: [56, 700], credit: 'New Delhi from the ISS. Photo: NASA',
     plate: { src: nasa('iss073e0685684'), size: '1280px auto', pos: '50% 0%', rot: true, filter: 'brightness(1.05)' }, ivai: { pose: 'talk', w: 430, x: 800, y: 20, r: -8 } },
-  { id: 'thumb-c-time-bends', box: [56, 620],
-    plate: { src: u('launch/kit-v2/plates/tr.jpg'), size: '1280px auto', pos: '50% 46%' }, ivai: { pose: 'think', w: 470, x: 720, y: 60, r: 6 } },
+  // C: many concrete true stories, on our black-hole shader
+  { id: 'thumb-c-36-min-younger', box: [56, 660],
+    plate: { src: u('launch/kit-v2/plates/w-bh.png'), size: '1800px auto', pos: '-40px 50%' }, ivai: { pose: 'surprised', w: 400, x: 380, y: 350, r: 10 } },
 ];
 function thumbHTML(t0) {
   const t = { ...t0, ...words('thumbs', t0.id) };
@@ -123,7 +126,8 @@ function thumbHTML(t0) {
      <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,21,.9) 0%,rgba(6,9,21,.6) 38%,rgba(6,9,21,0) 62%)"></div>${vignette(0.5)}
      ${ivaiImg(t.ivai)}
      <div id="block" style="position:absolute;left:${x0}px;width:${x1 - x0}px;top:52px;display:flex;flex-direction:column;gap:22px">
-       <div class="t fit" data-max="150" data-lh="0.93" data-lines="3" style="line-height:.93;text-shadow:0 6px 24px rgba(0,0,0,.65);-webkit-text-stroke:2px rgba(6,9,21,.6);paint-order:stroke fill">${t.text}</div>
+       <div class="t fit" data-max="150" data-lh="0.93" data-lines="${t.lines || 3}" style="line-height:.93;font-stretch:${t.stretch || 100}%;text-shadow:0 6px 24px rgba(0,0,0,.65);-webkit-text-stroke:2px rgba(6,9,21,.6);paint-order:stroke fill">${t.text}</div>
+       ${t.sub ? `<div style="font:600 34px/1.1 Mukta;color:${C.star};text-shadow:0 2px 12px rgba(6,9,21,.9);margin-top:-6px">${t.sub}</div>` : ''}
        <div><span class="chip" style="font-size:26px;padding:8px 20px 6px">${t.tag || 'In Hindi'}</span></div></div>
      ${t.credit ? `<div style="position:absolute;left:${x0}px;bottom:14px;font:500 15px Mukta;color:rgba(169,177,214,.75)">${t.credit}</div>` : ''}${grain}`);
 }
