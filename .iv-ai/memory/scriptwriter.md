@@ -18,3 +18,10 @@
 - 2026-10-27 Ishan's rule: on-screen text, captions, thumbnails and covers are ENGLISH (Roman script) only, even when speech is Hindi/Hinglish. Devanagari stays only in TTS input.
 - 2026-10-27 ep01-parts: compare "word for word" lines whole, line by line (substring checks pass trimmed lines); anchor markdown section searches with "\n## ".
 - 2026-10-27: storyboard panels must keep the caption band (y 1060 to 1300 on a 1920 frame) clear; a per-part hook after a long-video bridge repeats it: mark such lines Short-only.
+
+## From team 2026-11-08-brahmand-week1
+- Count words twice: as written and with numbers spoken as words ('20,200 km' is 5 spoken words); Brahmand Reel 1 went from 117 s to 120 s on that alone.
+- When a hook is replaced, re-check every later line that restated the old hook's facts.
+- English-only humanizer scores say little about Hinglish under a 14-word cap; use their slop checks and do the structure pass by hand.
+- Keep row ids stable while other roles work from a script table: leave a cut row empty instead of deleting it.
+- Vary story shapes and the self-intro across a week's Reels; identical beat order is a YouTube 'inauthentic content' risk.

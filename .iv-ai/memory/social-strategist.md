@@ -9,3 +9,9 @@
 - 2026-10-27: data-dated episodes in a one-week-ahead pipeline: build the frame early, leave the chart slot empty, move the go to the Friday after the release.
 - 2026-10-27: before the first long video exists, Shorts have no Related-video target; point the pinned comment at the launch date. Count characters with a script, emoji as both 1 and 2.
 - 2026-10-27 Ishan's rule: on-screen text, captions, thumbnails and covers are ENGLISH (Roman script) only, even when speech is Hindi/Hinglish. Devanagari stays only in TTS input.
+
+## From team 2026-11-08-brahmand-week1
+- The cover is the Short's first frame and shelf thumbnail: write the Short title to say what the cover doesn't, never repeat it.
+- Upload the control package first in Test & Compare: new channels' tests come back inconclusive and YouTube keeps the first upload.
+- A daily Related-video chain (yesterday's Short to today's) keeps each 'Kal:' promise before the long video exists.
+- Identical beat structure across a week's scripts is the real inauthentic-content risk, more than identical covers.

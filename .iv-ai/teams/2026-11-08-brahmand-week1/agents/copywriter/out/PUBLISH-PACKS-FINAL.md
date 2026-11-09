@@ -58,7 +58,7 @@ Descriptions add "(cropped and graded)", as the designer asks when the changes a
 - YouTube description: 5,000
 - Channel description: 1,000
 
-**Caption length:** captions run about 450 to 830 characters, varied on purpose. T4's risk table suggests 150 to 300, but the brief's required parts (search line, label, story, ask, sources and hashtags) don't fit in 300 without dropping the sources line, which the bio's "every fact sourced" promise depends on. See requests.
+**Caption length:** captions run 635 to 948 characters, varied on purpose. T4's risk table suggests 150 to 300, but the brief's required parts (search line, label, story, ask, sources and hashtags) don't fit in 300 without dropping the sources line, which the bio's "every fact sourced" promise depends on. See requests.
 
 **Pinned-comment formats, one per post:**
 
@@ -89,18 +89,18 @@ Meet IV-AI, the Satellite Who Tells True Space Stories (in Hindi)
 
 **Facts:** F24, F28 (a clock at GPS height gains about 38 µs a day net; IV-AI at GPS height is series canon).
 
-**Instagram caption** (626 characters; line 1 is 104 of 125; 3 hashtags)
+**Instagram caption** (635 characters; line 1 is 104 of 125; 3 hashtags)
 ```text
 Meet IV-AI, a small satellite whose clock runs ahead of yours, here to tell true space stories in Hindi.
 IV-AI's Log 000 · Season 1: TIME
 
-Main IV-AI hoon. I'm up with the GPS satellites, where clocks gain about 38 microseconds a day on yours.
+Main IV-AI hoon. I'm up with the GPS satellites, where a plain clock gains about 38 microseconds a day on yours.
 Season 1 is TIME. Sunday se, you'll get one true story every night at 7:30 PM, each with its sources.
 
 Send this to the friend who asks you space questions at 2 AM.
 
 Sources: Ohio State University (GPS and relativity), GPS.gov.
-Credits: Cover: Earth from the ISS, over southern India. Photo: NASA. Earth maps: Solar System Scope, CC BY 4.0.
+Credits: Earth from the ISS, over southern India. Photo: NASA (cover). Earth maps: Solar System Scope, CC BY 4.0.
 
 #scienceinhindi #spaceinhindi #satellite
 ```
@@ -112,7 +112,7 @@ Meet IV-AI, a small satellite whose clock runs ahead of yours, here to tell true
 From Sunday 22 Nov you'll get one true story a day, and the full episode every Saturday.
 
 Sources: Ohio State University (GPS and relativity); GPS.gov (space segment).
-Credits: Cover: Earth from the ISS, over southern India. Photo: NASA (cropped and graded). Earth maps: Solar System Scope, CC BY 4.0.
+Credits: Earth from the ISS, over southern India. Photo: NASA (cover, cropped and graded). Earth maps: Solar System Scope, CC BY 4.0.
 IV-AI is an animated character. The narration voice is AI-generated.
 
 #Shorts #scienceinhindi #spaceinhindi
@@ -308,19 +308,19 @@ Muons Reach the Ground Because Their Clocks Run Slow. Ooty Counts Them (in Hindi
 - F16, F18, I3
 - Our arithmetic: F17 (660 m), F50 (7 times), F51 corrected by T3 (4.6 km)
 
-**Instagram caption** (936 characters; line 1 is 120 of 125; 3 hashtags)
+**Instagram caption** (948 characters; line 1 is 120 of 125; 3 hashtags)
 ```text
 Muons should die within about 660 metres, yet they reach the ground, and India's GRAPES-3 telescope in Ooty counts them.
 IV-AI's Log 003 · Season 1: TIME
 
 A muon lives about 2.2 microseconds. Even at light speed that's about 660 metres, and muons are made at the top of the atmosphere.
-In 1940 Rossi and Hall counted them on a mountain and in Denver, and the counts roughly matched time dilation. At 99% of light speed a muon's clock runs about 7 times slow, so it covers at least 4.6 km (our arithmetic, all three numbers).
+In 1940 Rossi and Hall counted them on a mountain and in Denver, and the counts roughly matched time dilation. At 99% of light speed a muon's clock runs about 7 times slow, so it covers at least 4.6 km (660 m, 7 times and 4.6 km are our arithmetic).
 Aur aaj, Ooty mein GRAPES-3 hai, called the world's largest muon telescope (TIFR, 2021), with nearly 4,000 counters.
 
 Send this to the friend who's planning an Ooty trip.
 
 Sources: Rossi & Hall (1940, Physical Review 1941), via Wikipedia; TIFR, GRAPES-3 (Ooty, 2021).
-Credits: Cover: Airglow and the Milky Way from the ISS. Photo: NASA. Earth maps: Solar System Scope, CC BY 4.0.
+Credits: Airglow and the Milky Way from the ISS. Photo: NASA (cover). Earth maps: Solar System Scope, CC BY 4.0.
 
 #scienceinhindi #physics #ooty
 ```
@@ -332,7 +332,7 @@ Muons made by cosmic rays live about 2.2 microseconds, yet they reach the ground
 IV-AI tells you the 1940 Rossi and Hall story in Hindi, then you'll visit GRAPES-3 in Ooty, called the world's largest muon telescope (TIFR, 2021).
 
 Sources: Rossi & Hall (1940, Physical Review 1941), via Wikipedia; TIFR, GRAPES-3 (Ooty, 2021).
-Credits: Cover: Airglow and the Milky Way from the ISS. Photo: NASA (cropped and graded). Earth maps: Solar System Scope, CC BY 4.0.
+Credits: Airglow and the Milky Way from the ISS. Photo: NASA (cover, cropped and graded). Earth maps: Solar System Scope, CC BY 4.0.
 Our arithmetic: 660 m = speed of light x 2.2 microseconds. 7 times slower = the time-dilation factor at 99% of light speed (7.09). At least 4.6 km = 0.99 x speed of light x 2.2 microseconds x 7.09.
 IV-AI is an animated character. The narration voice is AI-generated.
 
@@ -474,18 +474,18 @@ Shubhanshu Shukla's 18 Days on the ISS Left Him About 0.44 ms Younger (in Hindi)
 
 **Wording rule:** the copy follows Axiom's wording, "the first time astronauts from India... conducted a mission on board the ISS". Never write "first Indian in space": that was Rakesh Sharma, 1984.
 
-**Instagram caption** (823 characters; line 1 is 119 of 125; 3 hashtags)
+**Instagram caption** (843 characters; line 1 is 119 of 125; 3 hashtags)
 ```text
 Higher up, clocks run fast. Yet Shubhanshu Shukla spent 18 days on the ISS and came home about 0.44 ms younger than us.
 IV-AI's Log 006 · Season 1: TIME
 
 That's our arithmetic. Axiom-4 in 2025 was the first time astronauts from India conducted a mission on board the ISS. Up there, speed beats gravity, so the station's clocks run slow.
-Six months on the ISS comes to about 4.5 milliseconds, and near light speed it gets wild. At 99.5%, one year on board is about ten on Earth (both our arithmetic).
+Six months there comes to about 4.5 milliseconds. Tiny, but real. And near light speed it gets wild, because at 99.5%, one year on board is about ten on Earth (both our arithmetic).
 
 Send this to the friend who still says time travel only happens in films.
 
 Sources: ISRO and Axiom Space on Ax-4; NASA, ISS facts and figures and "What is the ISS?".
-Credits: Cover: The Ax-4 Dragon approaching the ISS, 26 June 2025. Photo: NASA. Earth maps: Solar System Scope, CC BY 4.0.
+Credits: The Ax-4 Dragon approaching the ISS, 26 June 2025. Photo: NASA (cover). Earth maps: Solar System Scope, CC BY 4.0.
 
 #scienceinhindi #isro #astronaut
 ```
@@ -497,7 +497,7 @@ Higher up, clocks run fast. Yet Shubhanshu Shukla spent 18 days on the ISS on Ax
 IV-AI explains in Hindi why speed beats gravity on the ISS, and what happens to twins near light speed. It's a real trip into the future, just a tiny one.
 
 Sources: ISRO and Axiom Space on Ax-4; NASA, ISS facts and figures and "What is the ISS?" (grades 5-8).
-Credits: Cover: The Ax-4 Dragon approaching the ISS, 26 June 2025. Photo: NASA (cropped and graded). Earth maps: Solar System Scope, CC BY 4.0.
+Credits: The Ax-4 Dragon approaching the ISS, 26 June 2025. Photo: NASA (cover, cropped and graded). Earth maps: Solar System Scope, CC BY 4.0.
 Our arithmetic: on the ISS (7.66 km/s, 400 km up) the speed effect minus the height effect leaves clocks about 2.85 x 10^-10 slow. Over 18 days that's 0.44 ms, over 6 months 4.5 ms. At 99.5% of light speed, clocks run about 10 times slow.
 IV-AI is an animated character. The narration voice is AI-generated.
 
@@ -531,7 +531,7 @@ Every Time You Look at the Night Sky, You See the Past (in Hindi)
 - I4 is secondary (Outlook India); the IIA page gave 503 three times.
 - NASA Space Place gave 503 on T3's re-read; F48 is also backed by Night Sky Network.
 
-**Instagram caption** (773 characters; line 1 is 110 of 125; 3 hashtags)
+**Instagram caption** (774 characters; line 1 is 110 of 125; 3 hashtags)
 ```text
 With no telescope, from a dark site, your eyes can catch Andromeda, whose light left it 2.5 million years ago.
 IV-AI's Log 007 · Season 1: TIME
@@ -542,7 +542,7 @@ Ladakh ka Hanle is India's first Dark Sky Reserve, set up to protect that kind o
 Save this for your next trip to Ladakh.
 
 Sources: NASA Space Place (light-year); NASA Night Sky Network (Andromeda); Outlook India Traveller (Hanle, 2022).
-Credits: Cover: The Andromeda galaxy in ultraviolet (GALEX). Image: NASA/JPL-Caltech. Earth maps: Solar System Scope, CC BY 4.0.
+Credits: The Andromeda galaxy in ultraviolet (GALEX). Image: NASA/JPL-Caltech (cover). Earth maps: Solar System Scope, CC BY 4.0.
 
 #scienceinhindi #astronomy #ladakh
 ```
@@ -554,7 +554,7 @@ Every time you look at the night sky you see the past. Sunlight is about 8.3 min
 IV-AI tells it in Hindi from Hanle, Ladakh, India's first Dark Sky Reserve, and you'll find the full TIME episode on this channel tonight at 7:30 PM.
 
 Sources: NASA Space Place (light-year); NASA Night Sky Network (Andromeda); Outlook India Traveller (Hanle, 2022).
-Credits: Cover: The Andromeda galaxy in ultraviolet (GALEX). Image: NASA/JPL-Caltech (cropped and graded). Earth maps: Solar System Scope, CC BY 4.0.
+Credits: The Andromeda galaxy in ultraviolet (GALEX). Image: NASA/JPL-Caltech (cover, cropped and graded). Earth maps: Solar System Scope, CC BY 4.0.
 IV-AI is an animated character. The narration voice is AI-generated.
 
 #Shorts #scienceinhindi #andromeda
@@ -606,10 +606,10 @@ Einstein Was Right About Time: 7 True Stories, From GPS to a Black Hole (in Hind
 
 **Chapter timestamps:** these are the outline's planned times. Re-time them against the final edit before posting. YouTube needs the first at 0:00, at least 3, and each at least 10 s.
 
-**Description** (4,814 of 5,000; line 1 is 137 characters, about 100 to 125 show before "...more")
+**Description** (4,814 of 5,000; line 1 is 101 characters, about 100 to 125 show before "...more")
 ```text
-Time travel to the future has already happened, on planes, in GPS satellites and in cosmic-ray muons. The past is still an open question.
-IV-AI's Log · Season 1: TIME. A small satellite tells the whole story in Hindi, from Hawking's empty party to Shubhanshu Shukla's 18 days on the ISS, and ends on the question science can't answer yet.
+Time travel to the future has already happened, on planes, in GPS satellites and in cosmic-ray muons.
+The past is still an open question. IV-AI's Log · Season 1: TIME. A small satellite tells the whole story in Hindi, from Hawking's empty party to Shubhanshu Shukla's 18 days on the ISS, and ends on the question science can't answer yet.
 
 Chapters
 0:00 Cold open: the party nobody came to
@@ -687,42 +687,53 @@ Not cited: F46's APS abstract, which gave 403 and was never read.
 - One pinned comment per video, so edit it: the pointer line first, then the original question.
 - Also set every Short's Related video to the long video (PACKAGING 3.1). Related video is the clickable link.
 
-| Post | Chapter | Add this line (Instagram: second pin; YouTube: top of the pinned comment) | Characters |
-|---|---|---|---|
-| Teaser | Cold open 0:00 | block `rp-t0` below | 112 |
-| Trailer | the whole episode | block `rp-t1` below | 115 |
-| Reel 1 | Ch 6, 10:15 | block `rp-r1` below | 116 |
-| Reel 2 | Ch 3, 5:00 | block `rp-r2` below | 101 |
-| Reel 3 | Ch 4, 6:45 | block `rp-r3` below | 100 |
-| Reel 4 | Ch 5, 8:30 | block `rp-r4` below | 96 |
-| Reel 5 | Ch 8, 14:00 | block `rp-r5` below | 108 |
-| Reel 6 | Ch 7, 12:15 | block `rp-r6` below | 104 |
-| Reel 7 | Ch 10, 17:15 (and ch 9, 15:45, for the past) | block `rp-r7` below | 145 |
+Each line below goes on Instagram as a second pin, and on YouTube at the top of the pinned comment.
 
+| Post | Chapter it points to |
+|---|---|
+| Teaser | Cold open 0:00 |
+| Trailer | the whole episode |
+| Reel 1 | Ch 6, 10:15 |
+| Reel 2 | Ch 3, 5:00 |
+| Reel 3 | Ch 4, 6:45 |
+| Reel 4 | Ch 5, 8:30 |
+| Reel 5 | Ch 8, 14:00 |
+| Reel 6 | Ch 7, 12:15 |
+| Reel 7 | Ch 10, 17:15 (and ch 9, 15:45, for the past) |
+
+**Teaser** (112 characters)
 ```text
 The full TIME episode is live on YouTube. It opens with Hawking's party for time travellers (0:00). Link in bio.
 ```
+**Trailer** (115 characters)
 ```text
 All 7 stories in one episode, plus the question of the past: the full TIME episode is live on YouTube. Link in bio.
 ```
+**Reel 1** (116 characters)
 ```text
 Full story: chapter 6 (10:15) of the TIME episode on YouTube, with more on GPS and NavIC's lost clocks. Link in bio.
 ```
+**Reel 2** (101 characters)
 ```text
 Full story: chapter 3 (5:00) of the TIME episode on YouTube, the flying clocks extended. Link in bio.
 ```
+**Reel 3** (100 characters)
 ```text
 Full story: chapter 4 (6:45) of the TIME episode on YouTube, muons and Ooty's GRAPES-3. Link in bio.
 ```
+**Reel 4** (96 characters)
 ```text
 Full story: chapter 5 (8:30) of the TIME episode on YouTube, your head, your floor. Link in bio.
 ```
+**Reel 5** (108 characters)
 ```text
 Full story: chapter 8 (14:00) of the TIME episode on YouTube, the black hole and Chandrasekhar. Link in bio.
 ```
+**Reel 6** (104 characters)
 ```text
 Full story: chapter 7 (12:15) of the TIME episode on YouTube, Shukla, astronauts and twins. Link in bio.
 ```
+**Reel 7** (145 characters)
 ```text
 Can we ever go back? Chapter 9 (15:45) of the TIME episode on YouTube takes it on, and chapter 10 (17:15) starts from tonight's sky. Link in bio.
 ```
@@ -790,8 +801,8 @@ IV-AI is an animated character. The narration voice is AI-generated (text to spe
 | Block | Characters | Hashtags | caption.py | detect.py (score; weakest check) | humanize.py would change |
 |---|---|---|---|---|---|
 | `t0-title` | 65 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
-| `t0-ig` | 626 | 3 | REVIEW | PASS (80.9; BURSTINESS 69.4) | 1x · MIDDLE DOT |
-| `t0-yt` | 547 | 3 | n/a | PASS (75.9; VOICE 57.2) | 1x · MIDDLE DOT |
+| `t0-ig` | 635 | 3 | REVIEW | PASS (83.5; VOICE 72.2) | 1x · MIDDLE DOT |
+| `t0-yt` | 547 | 3 | n/a | PASS (75.7; VOICE 57.2) | 1x · MIDDLE DOT |
 | `t0-pin` | 130 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
 | `t1-title` | 78 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
 | `t1-ig` | 663 | 3 | REVIEW | PASS (77.4; VOICE 62.6) | 1x · MIDDLE DOT |
@@ -806,8 +817,8 @@ IV-AI is an animated character. The narration voice is AI-generated (text to spe
 | `r2-yt` | 650 | 3 | n/a | PASS (80.9; VOICE 63.3) | 1x · MIDDLE DOT |
 | `r2-pin` | 118 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
 | `r3-title` | 81 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
-| `r3-ig` | 936 | 3 | REVIEW | PASS (72.4; BURSTINESS 55.1) | 1x · MIDDLE DOT |
-| `r3-yt` | 822 | 3 | n/a | PASS (80.6; VOICE 66.0) | 1x · MIDDLE DOT |
+| `r3-ig` | 948 | 3 | REVIEW | PASS (78.2; VOICE 65.0) | 1x · MIDDLE DOT |
+| `r3-yt` | 822 | 3 | n/a | PASS (80.5; VOICE 66.0) | 1x · MIDDLE DOT |
 | `r3-pin` | 84 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
 | `r4-title` | 74 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
 | `r4-ig` | 646 | 3 | REVIEW | PASS (77.4; VOICE 60.3) | 1x · MIDDLE DOT |
@@ -818,11 +829,11 @@ IV-AI is an animated character. The narration voice is AI-generated (text to spe
 | `r5-yt` | 633 | 3 | n/a | PASS (82.1; VOICE 65.5) | 1x · MIDDLE DOT |
 | `r5-pin` | 121 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
 | `r6-title` | 80 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
-| `r6-ig` | 823 | 3 | REVIEW | REVIEW (69.6; BURSTINESS 50.4) | 1x · MIDDLE DOT |
-| `r6-yt` | 923 | 3 | n/a | PASS (75.0; VOICE 58.1) | 1x · MIDDLE DOT |
+| `r6-ig` | 843 | 3 | REVIEW | PASS (75.7; VOICE 61.0) | 1x · MIDDLE DOT |
+| `r6-yt` | 923 | 3 | n/a | PASS (74.9; VOICE 58.1) | 1x · MIDDLE DOT |
 | `r6-pin` | 146 | 0 | n/a | REVIEW (69.4; BURSTINESS 50.0) | none |
 | `r7-title` | 65 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
-| `r7-ig` | 773 | 3 | READY | PASS (77.3; BURSTINESS 63.4) | 1x · MIDDLE DOT |
+| `r7-ig` | 774 | 3 | READY | PASS (80.7; VOICE 69.4) | 1x · MIDDLE DOT |
 | `r7-yt` | 703 | 3 | n/a | PASS (84.4; VOICE 70.0) | 1x · MIDDLE DOT |
 | `r7-pin` | 147 | 0 | n/a | REVIEW (74.0; BURSTINESS 50.0) | none |
 | `lv-ta` | 68 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
@@ -844,7 +855,7 @@ IV-AI is an animated character. The narration voice is AI-generated (text to spe
 | `ig-name` | 28 | 0 | n/a | REVIEW (62.0; BURSTINESS 50.0) | none |
 | `yt-about` | 906 | 0 | n/a | PASS (80.9; VOICE 70.1) | none |
 
-**Hashtag sets:** 9 Instagram captions, each exactly {3} tags, 9 distinct sets, no repeats; 10 YouTube descriptions, 10 distinct sets, no repeats.
+**Hashtag sets:** 9 Instagram captions, each with exactly 3 tags, 9 distinct sets, no repeats; 10 YouTube descriptions, 10 distinct sets, no repeats.
 
 **Pinned-comment formats:** 10 posts, 10 formats (see the table at the top).
 
@@ -854,7 +865,7 @@ Linter WARN lines, grouped:
 How each WARN is decided:
 - **`humanize.py` flags the middle dot in the series label "IV-AI's Log 00N · Season 1: TIME".** That is the label's exact form (orchestrator, PACKAGING 3.3), so I kept it. If Ishan prefers, "IV-AI's Log 001, Season 1: TIME" is the tell-free form; use the same choice everywhere. The middle dot is the only typographic change `humanize.py` proposes in any block, apart from the old bio.
 - **`caption.py` "no call to action"** appears on the captions whose ask is a send. The linter matches "save this" but not "send this". Each has exactly one ask, a send to a named friend.
-- **`caption.py` "a hashtag is inside the visible window"** does not apply: every caption puts its tags after the sources line. If it shows, the caption is under 125 characters, which none are.
+- **Every block of 3 or more sentences passes `detect.py`:** 21 of 21 captions, descriptions and the long-video pin PASS.
 - **`detect.py` REVIEW on 1 to 2 sentence blocks** (pins, titles, re-point lines, bio, name). Burstiness is fixed at 50 ("too short to judge"), so these blocks can't reach PASS. They have no slop, typographic or structural tells.
 - **Hand checks:**
   - The `copywriting` blacklist: contrast reveals, negation lists, trailing pile-ons, self-answered questions, colon reveals, em dashes.

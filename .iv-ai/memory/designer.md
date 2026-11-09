@@ -20,3 +20,10 @@
 - 2026-10-26: a DOM-only lit frame (PNG layers, SVG plane, one state function of time) renders a 15 s 1080p scene in about 1.5 min with no WebGL, far cheaper than three.js frames.
 - 2026-10-26: Whisper small never hears a spelled-out letter ("ए"); letter-by-letter lines need a human listen. loudnorm needs two passes for a dynamic mix.
 - 2026-10-27 Ishan's rule (all channels): on-screen text is ENGLISH (Roman script) only, even for Hindi or Hinglish speech; no Devanagari on screen, thumbnails, banners or captions. Logos may keep a Devanagari secondary mark only if Ishan approves it.
+
+## From team 2026-11-08-brahmand-week1
+- A cover that is also a Short's first frame needs words inside x 80-940, y 280-1440, not just the 3:4 grid crop (the action rail covers x > 940).
+- Check overlaps against real boxes (title, chip, the character's alpha bounds), never a wrapper column.
+- Chromium can fail screenshots on pages with several 8000 px photos: img.decode() first, retry on a fresh page, work from 4000 px copies.
+- For a long unbreakable cover phrase use Anek's width axis (~86%) and non-breaking hyphens rather than shrinking.
+- images-api.nasa.gov is searchable without a key over https; descriptions name locations, which finds real India-from-orbit photos.
