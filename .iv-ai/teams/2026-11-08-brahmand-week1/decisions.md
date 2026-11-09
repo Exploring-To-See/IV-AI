@@ -2,3 +2,5 @@
 - 2026-11-09: Wave 1 stopped on the account's 5-hour usage limit (reset 23:50 UTC); all 7 specialists resumed from their saved transcripts, not restarted, so no work was lost.
 - 2026-11-09: IV-AI orbits at GPS height (~20,200 km), alongside its GPS 'cousins': series canon (orchestrator). Why: several script lines and the teaser hook rely on it; it is consistent with F24/F28. Add to bible section 2.
 - 2026-11-09: Long-video control title is a statement ('Time Travel to the Future Has Already Happened. The Past? (in Hindi)'), per the Hindi creator study (statement beats question). Strategist titles win over copywriter titles (board rule).
+- 2026-11-09: R13: Reel 1 frame 0 shows IV-AI at cover size (>=22% width, LOG 001 legible), not a small moving light (orchestrator; producer's rule wins over T1's sketch because the cover is frame 0).
+- 2026-11-09: Frame-0 rule adopted: cover = frame 0 + hook card from the same timeline; IV-AI always our kit layer, never a HeyGen redraw, in frame 0.

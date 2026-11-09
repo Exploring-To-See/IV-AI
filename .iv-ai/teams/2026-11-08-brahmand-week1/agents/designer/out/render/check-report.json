@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-09T01:32:56.500Z",
+  "built": "2026-11-09T01:33:58.442Z",
   "safe": {
     "grid": {
       "x0": 0,
@@ -225,12 +225,12 @@
       "titleFontPx": 94,
       "ivaiArt": {
         "x0": 353,
-        "y0": 306,
+        "y0": 328,
         "x1": 807,
-        "y1": 653
+        "y1": 675
       },
       "timestampCornerClear": true,
-      "textClearOfIvai": false
+      "textClearOfIvai": true
     },
     "thumb-b-every-day": {
       "block": {

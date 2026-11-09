@@ -19,3 +19,4 @@ Conflict rules: FACT-CHECK and house rules > fact-checker > hook-writer (first 1
 - Stories on-screen language: English stickers (rec.) vs Roman Hinglish.
 - Collab: personal IG as collaborator on trailer + Reel 1, or none; long video plain publish (rec.) vs Premiere.
 - Check in app before 20 Nov: Short as Related-video target / channel trailer; Shorts + long in one playlist; Test & Compare; IG cover editable after posting.
+- Gate 5 test now ~12 credits (producer rev 2). Budget: first takes 182, ceiling 273, worst case 300 of 320.

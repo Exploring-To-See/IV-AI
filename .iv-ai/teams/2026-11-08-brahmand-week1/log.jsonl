@@ -6,3 +6,4 @@
 {"ts":"2026-11-09","from":"orchestrator","act":"request","subject":"routed T1 fact items to fact-checker; cover words to strategist and designer"}
 {"ts":"2026-11-09","from":"producer","act":"done","subject":"T7 production plan: 209 first takes, 306 ceiling"}
 {"ts":"2026-11-09","from":"social-strategist","act":"done","subject":"T4 packaging"}
+{"ts":"2026-11-09","from":"producer","act":"done","subject":"T7 rev 2: frame-0 rule; first takes 182, ceiling 273, worst case 300"}
