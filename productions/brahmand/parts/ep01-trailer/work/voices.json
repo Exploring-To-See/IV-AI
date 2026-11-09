@@ -1,0 +1,1146 @@
+{
+ "total": 37.74,
+ "lead": 0.0,
+ "voice": "ESTIMATED timings (no voice yet; Manav pace 2.46 words/s)",
+ "words": [
+  {
+   "w": "Saat",
+   "at": 0.35,
+   "end": 0.659,
+   "key": false
+  },
+  {
+   "w": "din.",
+   "at": 0.686,
+   "end": 0.976,
+   "key": false
+  },
+  {
+   "w": "Saat",
+   "at": 1.423,
+   "end": 1.732,
+   "key": false
+  },
+  {
+   "w": "true",
+   "at": 1.759,
+   "end": 2.068,
+   "key": false
+  },
+  {
+   "w": "stories.",
+   "at": 2.095,
+   "end": 2.46,
+   "key": false
+  },
+  {
+   "w": "Sab",
+   "at": 2.914,
+   "end": 3.204,
+   "key": false
+  },
+  {
+   "w": "time",
+   "at": 3.23,
+   "end": 3.538,
+   "key": false
+  },
+  {
+   "w": "ki,",
+   "at": 3.565,
+   "end": 3.836,
+   "key": false
+  },
+  {
+   "w": "sab",
+   "at": 3.86,
+   "end": 4.15,
+   "key": false
+  },
+  {
+   "w": "sach.",
+   "at": 4.176,
+   "end": 4.484,
+   "key": false
+  },
+  {
+   "w": "Tum",
+   "at": 4.933,
+   "end": 5.224,
+   "key": false
+  },
+  {
+   "w": "roz",
+   "at": 5.249,
+   "end": 5.539,
+   "key": false
+  },
+  {
+   "w": "time",
+   "at": 5.564,
+   "end": 5.874,
+   "key": false
+  },
+  {
+   "w": "travel",
+   "at": 5.9,
+   "end": 6.247,
+   "key": false
+  },
+  {
+   "w": "karte",
+   "at": 6.277,
+   "end": 6.604,
+   "key": false
+  },
+  {
+   "w": "ho.",
+   "at": 6.633,
+   "end": 6.904,
+   "key": false
+  },
+  {
+   "w": "1971",
+   "at": 7.35,
+   "end": 8.276,
+   "key": true
+  },
+  {
+   "w": "mein",
+   "at": 8.357,
+   "end": 8.666,
+   "key": false
+  },
+  {
+   "w": "chaar",
+   "at": 8.693,
+   "end": 9.021,
+   "key": false
+  },
+  {
+   "w": "clocks",
+   "at": 9.049,
+   "end": 9.395,
+   "key": false
+  },
+  {
+   "w": "ne",
+   "at": 9.426,
+   "end": 9.697,
+   "key": false
+  },
+  {
+   "w": "duniya",
+   "at": 9.721,
+   "end": 10.067,
+   "key": false
+  },
+  {
+   "w": "ghoomi,",
+   "at": 10.097,
+   "end": 10.443,
+   "key": false
+  },
+  {
+   "w": "aur",
+   "at": 10.474,
+   "end": 10.764,
+   "key": false
+  },
+  {
+   "w": "wapas",
+   "at": 10.789,
+   "end": 11.117,
+   "key": false
+  },
+  {
+   "w": "aake",
+   "at": 11.146,
+   "end": 11.455,
+   "key": false
+  },
+  {
+   "w": "match",
+   "at": 11.482,
+   "end": 11.809,
+   "key": false
+  },
+  {
+   "w": "nahi",
+   "at": 11.838,
+   "end": 12.147,
+   "key": false
+  },
+  {
+   "w": "kiye.",
+   "at": 12.174,
+   "end": 12.482,
+   "key": false
+  },
+  {
+   "w": "Kuch",
+   "at": 12.931,
+   "end": 13.24,
+   "key": false
+  },
+  {
+   "w": "particles",
+   "at": 13.267,
+   "end": 13.67,
+   "key": false
+  },
+  {
+   "w": "ko",
+   "at": 13.704,
+   "end": 13.976,
+   "key": false
+  },
+  {
+   "w": "zameen",
+   "at": 14.0,
+   "end": 14.346,
+   "key": false
+  },
+  {
+   "w": "tak",
+   "at": 14.376,
+   "end": 14.667,
+   "key": false
+  },
+  {
+   "w": "pahunchna",
+   "at": 14.692,
+   "end": 15.094,
+   "key": false
+  },
+  {
+   "w": "hi",
+   "at": 15.129,
+   "end": 15.401,
+   "key": false
+  },
+  {
+   "w": "nahi",
+   "at": 15.424,
+   "end": 15.733,
+   "key": false
+  },
+  {
+   "w": "chahiye.",
+   "at": 15.76,
+   "end": 16.125,
+   "key": false
+  },
+  {
+   "w": "Tumhara",
+   "at": 16.579,
+   "end": 16.944,
+   "key": false
+  },
+  {
+   "w": "head",
+   "at": 16.976,
+   "end": 17.284,
+   "key": false
+  },
+  {
+   "w": "tumhare",
+   "at": 17.311,
+   "end": 17.677,
+   "key": false
+  },
+  {
+   "w": "feet",
+   "at": 17.708,
+   "end": 18.017,
+   "key": false
+  },
+  {
+   "w": "se",
+   "at": 18.044,
+   "end": 18.316,
+   "key": false
+  },
+  {
+   "w": "zyada",
+   "at": 18.339,
+   "end": 18.667,
+   "key": false
+  },
+  {
+   "w": "age",
+   "at": 18.695,
+   "end": 18.986,
+   "key": false
+  },
+  {
+   "w": "karta",
+   "at": 19.011,
+   "end": 19.339,
+   "key": false
+  },
+  {
+   "w": "hai.",
+   "at": 19.367,
+   "end": 19.658,
+   "key": false
+  },
+  {
+   "w": "Black",
+   "at": 20.105,
+   "end": 20.432,
+   "key": false
+  },
+  {
+   "w": "hole",
+   "at": 20.461,
+   "end": 20.77,
+   "key": false
+  },
+  {
+   "w": "ke",
+   "at": 20.797,
+   "end": 21.068,
+   "key": false
+  },
+  {
+   "w": "paas",
+   "at": 21.091,
+   "end": 21.4,
+   "key": false
+  },
+  {
+   "w": "6",
+   "at": 21.427,
+   "end": 21.68,
+   "key": true
+  },
+  {
+   "w": "ghante:",
+   "at": 21.702,
+   "end": 22.048,
+   "key": false
+  },
+  {
+   "w": "NASA",
+   "at": 22.231,
+   "end": 22.54,
+   "key": false
+  },
+  {
+   "w": "ke",
+   "at": 22.567,
+   "end": 22.838,
+   "key": false
+  },
+  {
+   "w": "hisaab",
+   "at": 22.861,
+   "end": 23.208,
+   "key": false
+  },
+  {
+   "w": "se,",
+   "at": 23.238,
+   "end": 23.509,
+   "key": false
+  },
+  {
+   "w": "36",
+   "at": 23.533,
+   "end": 24.076,
+   "key": true
+  },
+  {
+   "w": "minute",
+   "at": 24.124,
+   "end": 24.47,
+   "key": false
+  },
+  {
+   "w": "younger.",
+   "at": 24.5,
+   "end": 24.865,
+   "key": false
+  },
+  {
+   "w": "Ek",
+   "at": 25.319,
+   "end": 25.59,
+   "key": false
+  },
+  {
+   "w": "Indian",
+   "at": 25.614,
+   "end": 25.96,
+   "key": false
+  },
+  {
+   "w": "astronaut",
+   "at": 25.99,
+   "end": 26.393,
+   "key": false
+  },
+  {
+   "w": "wapas",
+   "at": 26.428,
+   "end": 26.756,
+   "key": false
+  },
+  {
+   "w": "aaya,",
+   "at": 26.784,
+   "end": 27.093,
+   "key": false
+  },
+  {
+   "w": "thoda",
+   "at": 27.12,
+   "end": 27.448,
+   "key": false
+  },
+  {
+   "w": "younger.",
+   "at": 27.476,
+   "end": 27.841,
+   "key": false
+  },
+  {
+   "w": "Aur",
+   "at": 28.295,
+   "end": 28.585,
+   "key": false
+  },
+  {
+   "w": "tum",
+   "at": 28.61,
+   "end": 28.9,
+   "key": false
+  },
+  {
+   "w": "har",
+   "at": 28.926,
+   "end": 29.216,
+   "key": false
+  },
+  {
+   "w": "raat",
+   "at": 29.241,
+   "end": 29.55,
+   "key": false
+  },
+  {
+   "w": "past",
+   "at": 29.577,
+   "end": 29.886,
+   "key": true
+  },
+  {
+   "w": "dekhte",
+   "at": 29.913,
+   "end": 30.259,
+   "key": false
+  },
+  {
+   "w": "ho.",
+   "at": 30.289,
+   "end": 30.561,
+   "key": false
+  },
+  {
+   "w": "IV-AI",
+   "at": 31.007,
+   "end": 31.989,
+   "key": false
+  },
+  {
+   "w": "Brahmand.",
+   "at": 32.075,
+   "end": 32.842,
+   "key": false
+  },
+  {
+   "w": "Season",
+   "at": 33.331,
+   "end": 33.678,
+   "key": false
+  },
+  {
+   "w": "1:",
+   "at": 33.708,
+   "end": 33.961,
+   "key": false
+  },
+  {
+   "w": "TIME.",
+   "at": 34.134,
+   "end": 34.443,
+   "key": true
+  },
+  {
+   "w": "Sunday",
+   "at": 34.892,
+   "end": 35.238,
+   "key": false
+  },
+  {
+   "w": "se.",
+   "at": 35.269,
+   "end": 35.54,
+   "key": false
+  }
+ ],
+ "chunks": [
+  {
+   "words": [
+    {
+     "w": "Saat",
+     "at": 0.35,
+     "end": 0.659,
+     "key": false
+    },
+    {
+     "w": "din.",
+     "at": 0.686,
+     "end": 0.976,
+     "key": false
+    }
+   ],
+   "at": 0.35,
+   "until": 1.423
+  },
+  {
+   "words": [
+    {
+     "w": "Saat",
+     "at": 1.423,
+     "end": 1.732,
+     "key": false
+    },
+    {
+     "w": "true",
+     "at": 1.759,
+     "end": 2.068,
+     "key": false
+    },
+    {
+     "w": "stories.",
+     "at": 2.095,
+     "end": 2.46,
+     "key": false
+    }
+   ],
+   "at": 1.423,
+   "until": 2.914
+  },
+  {
+   "words": [
+    {
+     "w": "Sab",
+     "at": 2.914,
+     "end": 3.204,
+     "key": false
+    },
+    {
+     "w": "time",
+     "at": 3.23,
+     "end": 3.538,
+     "key": false
+    },
+    {
+     "w": "ki,",
+     "at": 3.565,
+     "end": 3.836,
+     "key": false
+    }
+   ],
+   "at": 2.914,
+   "until": 3.86
+  },
+  {
+   "words": [
+    {
+     "w": "sab",
+     "at": 3.86,
+     "end": 4.15,
+     "key": false
+    },
+    {
+     "w": "sach.",
+     "at": 4.176,
+     "end": 4.484,
+     "key": false
+    }
+   ],
+   "at": 3.86,
+   "until": 4.933
+  },
+  {
+   "words": [
+    {
+     "w": "Tum",
+     "at": 4.933,
+     "end": 5.224,
+     "key": false
+    },
+    {
+     "w": "roz",
+     "at": 5.249,
+     "end": 5.539,
+     "key": false
+    },
+    {
+     "w": "time",
+     "at": 5.564,
+     "end": 5.874,
+     "key": false
+    },
+    {
+     "w": "travel",
+     "at": 5.9,
+     "end": 6.247,
+     "key": false
+    }
+   ],
+   "at": 4.933,
+   "until": 6.277
+  },
+  {
+   "words": [
+    {
+     "w": "karte",
+     "at": 6.277,
+     "end": 6.604,
+     "key": false
+    },
+    {
+     "w": "ho.",
+     "at": 6.633,
+     "end": 6.904,
+     "key": false
+    }
+   ],
+   "at": 6.277,
+   "until": 7.35
+  },
+  {
+   "words": [
+    {
+     "w": "1971",
+     "at": 7.35,
+     "end": 8.276,
+     "key": true
+    },
+    {
+     "w": "mein",
+     "at": 8.357,
+     "end": 8.666,
+     "key": false
+    },
+    {
+     "w": "chaar",
+     "at": 8.693,
+     "end": 9.021,
+     "key": false
+    },
+    {
+     "w": "clocks",
+     "at": 9.049,
+     "end": 9.395,
+     "key": false
+    }
+   ],
+   "at": 7.35,
+   "until": 9.426
+  },
+  {
+   "words": [
+    {
+     "w": "ne",
+     "at": 9.426,
+     "end": 9.697,
+     "key": false
+    },
+    {
+     "w": "duniya",
+     "at": 9.721,
+     "end": 10.067,
+     "key": false
+    },
+    {
+     "w": "ghoomi,",
+     "at": 10.097,
+     "end": 10.443,
+     "key": false
+    }
+   ],
+   "at": 9.426,
+   "until": 10.474
+  },
+  {
+   "words": [
+    {
+     "w": "aur",
+     "at": 10.474,
+     "end": 10.764,
+     "key": false
+    },
+    {
+     "w": "wapas",
+     "at": 10.789,
+     "end": 11.117,
+     "key": false
+    },
+    {
+     "w": "aake",
+     "at": 11.146,
+     "end": 11.455,
+     "key": false
+    },
+    {
+     "w": "match",
+     "at": 11.482,
+     "end": 11.809,
+     "key": false
+    }
+   ],
+   "at": 10.474,
+   "until": 11.838
+  },
+  {
+   "words": [
+    {
+     "w": "nahi",
+     "at": 11.838,
+     "end": 12.147,
+     "key": false
+    },
+    {
+     "w": "kiye.",
+     "at": 12.174,
+     "end": 12.482,
+     "key": false
+    }
+   ],
+   "at": 11.838,
+   "until": 12.931
+  },
+  {
+   "words": [
+    {
+     "w": "Kuch",
+     "at": 12.931,
+     "end": 13.24,
+     "key": false
+    },
+    {
+     "w": "particles",
+     "at": 13.267,
+     "end": 13.67,
+     "key": false
+    },
+    {
+     "w": "ko",
+     "at": 13.704,
+     "end": 13.976,
+     "key": false
+    },
+    {
+     "w": "zameen",
+     "at": 14.0,
+     "end": 14.346,
+     "key": false
+    }
+   ],
+   "at": 12.931,
+   "until": 14.376
+  },
+  {
+   "words": [
+    {
+     "w": "tak",
+     "at": 14.376,
+     "end": 14.667,
+     "key": false
+    },
+    {
+     "w": "pahunchna",
+     "at": 14.692,
+     "end": 15.094,
+     "key": false
+    },
+    {
+     "w": "hi",
+     "at": 15.129,
+     "end": 15.401,
+     "key": false
+    },
+    {
+     "w": "nahi",
+     "at": 15.424,
+     "end": 15.733,
+     "key": false
+    },
+    {
+     "w": "chahiye.",
+     "at": 15.76,
+     "end": 16.125,
+     "key": false
+    }
+   ],
+   "at": 14.376,
+   "until": 16.579
+  },
+  {
+   "words": [
+    {
+     "w": "Tumhara",
+     "at": 16.579,
+     "end": 16.944,
+     "key": false
+    },
+    {
+     "w": "head",
+     "at": 16.976,
+     "end": 17.284,
+     "key": false
+    },
+    {
+     "w": "tumhare",
+     "at": 17.311,
+     "end": 17.677,
+     "key": false
+    },
+    {
+     "w": "feet",
+     "at": 17.708,
+     "end": 18.017,
+     "key": false
+    }
+   ],
+   "at": 16.579,
+   "until": 18.044
+  },
+  {
+   "words": [
+    {
+     "w": "se",
+     "at": 18.044,
+     "end": 18.316,
+     "key": false
+    },
+    {
+     "w": "zyada",
+     "at": 18.339,
+     "end": 18.667,
+     "key": false
+    },
+    {
+     "w": "age",
+     "at": 18.695,
+     "end": 18.986,
+     "key": false
+    },
+    {
+     "w": "karta",
+     "at": 19.011,
+     "end": 19.339,
+     "key": false
+    },
+    {
+     "w": "hai.",
+     "at": 19.367,
+     "end": 19.658,
+     "key": false
+    }
+   ],
+   "at": 18.044,
+   "until": 20.105
+  },
+  {
+   "words": [
+    {
+     "w": "Black",
+     "at": 20.105,
+     "end": 20.432,
+     "key": false
+    },
+    {
+     "w": "hole",
+     "at": 20.461,
+     "end": 20.77,
+     "key": false
+    },
+    {
+     "w": "ke",
+     "at": 20.797,
+     "end": 21.068,
+     "key": false
+    },
+    {
+     "w": "paas",
+     "at": 21.091,
+     "end": 21.4,
+     "key": false
+    }
+   ],
+   "at": 20.105,
+   "until": 21.427
+  },
+  {
+   "words": [
+    {
+     "w": "6",
+     "at": 21.427,
+     "end": 21.68,
+     "key": true
+    },
+    {
+     "w": "ghante:",
+     "at": 21.702,
+     "end": 22.048,
+     "key": false
+    }
+   ],
+   "at": 21.427,
+   "until": 22.231
+  },
+  {
+   "words": [
+    {
+     "w": "NASA",
+     "at": 22.231,
+     "end": 22.54,
+     "key": false
+    },
+    {
+     "w": "ke",
+     "at": 22.567,
+     "end": 22.838,
+     "key": false
+    },
+    {
+     "w": "hisaab",
+     "at": 22.861,
+     "end": 23.208,
+     "key": false
+    },
+    {
+     "w": "se,",
+     "at": 23.238,
+     "end": 23.509,
+     "key": false
+    }
+   ],
+   "at": 22.231,
+   "until": 23.533
+  },
+  {
+   "words": [
+    {
+     "w": "36",
+     "at": 23.533,
+     "end": 24.076,
+     "key": true
+    },
+    {
+     "w": "minute",
+     "at": 24.124,
+     "end": 24.47,
+     "key": false
+    },
+    {
+     "w": "younger.",
+     "at": 24.5,
+     "end": 24.865,
+     "key": false
+    }
+   ],
+   "at": 23.533,
+   "until": 25.319
+  },
+  {
+   "words": [
+    {
+     "w": "Ek",
+     "at": 25.319,
+     "end": 25.59,
+     "key": false
+    },
+    {
+     "w": "Indian",
+     "at": 25.614,
+     "end": 25.96,
+     "key": false
+    },
+    {
+     "w": "astronaut",
+     "at": 25.99,
+     "end": 26.393,
+     "key": false
+    },
+    {
+     "w": "wapas",
+     "at": 26.428,
+     "end": 26.756,
+     "key": false
+    }
+   ],
+   "at": 25.319,
+   "until": 26.784
+  },
+  {
+   "words": [
+    {
+     "w": "aaya,",
+     "at": 26.784,
+     "end": 27.093,
+     "key": false
+    },
+    {
+     "w": "thoda",
+     "at": 27.12,
+     "end": 27.448,
+     "key": false
+    },
+    {
+     "w": "younger.",
+     "at": 27.476,
+     "end": 27.841,
+     "key": false
+    }
+   ],
+   "at": 26.784,
+   "until": 28.295
+  },
+  {
+   "words": [
+    {
+     "w": "Aur",
+     "at": 28.295,
+     "end": 28.585,
+     "key": false
+    },
+    {
+     "w": "tum",
+     "at": 28.61,
+     "end": 28.9,
+     "key": false
+    },
+    {
+     "w": "har",
+     "at": 28.926,
+     "end": 29.216,
+     "key": false
+    },
+    {
+     "w": "raat",
+     "at": 29.241,
+     "end": 29.55,
+     "key": false
+    }
+   ],
+   "at": 28.295,
+   "until": 29.577
+  },
+  {
+   "words": [
+    {
+     "w": "past",
+     "at": 29.577,
+     "end": 29.886,
+     "key": true
+    },
+    {
+     "w": "dekhte",
+     "at": 29.913,
+     "end": 30.259,
+     "key": false
+    },
+    {
+     "w": "ho.",
+     "at": 30.289,
+     "end": 30.561,
+     "key": false
+    }
+   ],
+   "at": 29.577,
+   "until": 31.007
+  },
+  {
+   "words": [
+    {
+     "w": "IV-AI",
+     "at": 31.007,
+     "end": 31.989,
+     "key": false
+    },
+    {
+     "w": "Brahmand.",
+     "at": 32.075,
+     "end": 32.842,
+     "key": false
+    }
+   ],
+   "at": 31.007,
+   "until": 33.331
+  },
+  {
+   "words": [
+    {
+     "w": "Season",
+     "at": 33.331,
+     "end": 33.678,
+     "key": false
+    },
+    {
+     "w": "1:",
+     "at": 33.708,
+     "end": 33.961,
+     "key": false
+    },
+    {
+     "w": "TIME.",
+     "at": 34.134,
+     "end": 34.443,
+     "key": true
+    }
+   ],
+   "at": 33.331,
+   "until": 34.892
+  },
+  {
+   "words": [
+    {
+     "w": "Sunday",
+     "at": 34.892,
+     "end": 35.238,
+     "key": false
+    },
+    {
+     "w": "se.",
+     "at": 35.269,
+     "end": 35.54,
+     "key": false
+    }
+   ],
+   "at": 34.892,
+   "until": 36.14
+  }
+ ],
+ "lines": {
+  "1": 0.35,
+  "2": 1.423,
+  "3": 2.914,
+  "4": 4.933,
+  "5": 7.35,
+  "6": 12.931,
+  "7": 16.579,
+  "8": 20.105,
+  "9": 25.319,
+  "10": 28.295,
+  "11": 31.006,
+  "12": 33.331,
+  "13": 34.892
+ }
+}

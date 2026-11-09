@@ -1,0 +1,691 @@
+{
+ "total": 22.7,
+ "lead": 0.0,
+ "voice": "ESTIMATED timings (no voice yet; Manav pace 2.46 words/s)",
+ "words": [
+  {
+   "w": "Clock",
+   "at": 0.35,
+   "end": 0.674,
+   "key": false
+  },
+  {
+   "w": "check.",
+   "at": 0.702,
+   "end": 1.026,
+   "key": false
+  },
+  {
+   "w": "Mera",
+   "at": 1.474,
+   "end": 1.78,
+   "key": false
+  },
+  {
+   "w": "clock",
+   "at": 1.806,
+   "end": 2.13,
+   "key": false
+  },
+  {
+   "w": "aaj",
+   "at": 2.159,
+   "end": 2.445,
+   "key": false
+  },
+  {
+   "w": "phir",
+   "at": 2.47,
+   "end": 2.775,
+   "key": false
+  },
+  {
+   "w": "tumhare",
+   "at": 2.802,
+   "end": 3.163,
+   "key": false
+  },
+  {
+   "w": "clock",
+   "at": 3.195,
+   "end": 3.518,
+   "key": false
+  },
+  {
+   "w": "se",
+   "at": 3.547,
+   "end": 3.815,
+   "key": false
+  },
+  {
+   "w": "aage",
+   "at": 3.838,
+   "end": 4.144,
+   "key": true
+  },
+  {
+   "w": "nikal",
+   "at": 4.17,
+   "end": 4.494,
+   "key": false
+  },
+  {
+   "w": "gaya.",
+   "at": 4.523,
+   "end": 4.828,
+   "key": false
+  },
+  {
+   "w": "Main",
+   "at": 5.275,
+   "end": 5.58,
+   "key": false
+  },
+  {
+   "w": "IV-AI",
+   "at": 5.607,
+   "end": 6.578,
+   "key": false
+  },
+  {
+   "w": "hoon,",
+   "at": 6.663,
+   "end": 6.968,
+   "key": false
+  },
+  {
+   "w": "ek",
+   "at": 6.995,
+   "end": 7.263,
+   "key": false
+  },
+  {
+   "w": "chhota",
+   "at": 7.287,
+   "end": 7.629,
+   "key": false
+  },
+  {
+   "w": "sa",
+   "at": 7.659,
+   "end": 7.927,
+   "key": false
+  },
+  {
+   "w": "satellite.",
+   "at": 7.951,
+   "end": 8.348,
+   "key": false
+  },
+  {
+   "w": "Upar",
+   "at": 8.804,
+   "end": 9.109,
+   "key": false
+  },
+  {
+   "w": "time",
+   "at": 9.136,
+   "end": 9.441,
+   "key": false
+  },
+  {
+   "w": "thoda",
+   "at": 9.467,
+   "end": 9.791,
+   "key": false
+  },
+  {
+   "w": "alag",
+   "at": 9.82,
+   "end": 10.125,
+   "key": false
+  },
+  {
+   "w": "chalta",
+   "at": 10.152,
+   "end": 10.494,
+   "key": false
+  },
+  {
+   "w": "hai.",
+   "at": 10.523,
+   "end": 10.81,
+   "key": false
+  },
+  {
+   "w": "Main",
+   "at": 11.256,
+   "end": 11.561,
+   "key": false
+  },
+  {
+   "w": "tumhe",
+   "at": 11.588,
+   "end": 11.911,
+   "key": false
+  },
+  {
+   "w": "universe",
+   "at": 11.94,
+   "end": 12.319,
+   "key": false
+  },
+  {
+   "w": "ki",
+   "at": 12.352,
+   "end": 12.621,
+   "key": false
+  },
+  {
+   "w": "true",
+   "at": 12.643,
+   "end": 12.949,
+   "key": false
+  },
+  {
+   "w": "stories",
+   "at": 12.975,
+   "end": 13.337,
+   "key": false
+  },
+  {
+   "w": "sunaata",
+   "at": 13.368,
+   "end": 13.729,
+   "key": false
+  },
+  {
+   "w": "hoon,",
+   "at": 13.76,
+   "end": 14.066,
+   "key": false
+  },
+  {
+   "w": "Hindi",
+   "at": 14.092,
+   "end": 14.417,
+   "key": false
+  },
+  {
+   "w": "mein.",
+   "at": 14.444,
+   "end": 14.749,
+   "key": false
+  },
+  {
+   "w": "Har",
+   "at": 15.196,
+   "end": 15.483,
+   "key": false
+  },
+  {
+   "w": "fact,",
+   "at": 15.508,
+   "end": 15.814,
+   "key": false
+  },
+  {
+   "w": "source",
+   "at": 15.84,
+   "end": 16.183,
+   "key": false
+  },
+  {
+   "w": "ke",
+   "at": 16.213,
+   "end": 16.481,
+   "key": false
+  },
+  {
+   "w": "saath.",
+   "at": 16.504,
+   "end": 16.829,
+   "key": false
+  },
+  {
+   "w": "Pehla",
+   "at": 17.276,
+   "end": 17.601,
+   "key": false
+  },
+  {
+   "w": "season:",
+   "at": 17.629,
+   "end": 17.971,
+   "key": false
+  },
+  {
+   "w": "TIME.",
+   "at": 18.152,
+   "end": 18.457,
+   "key": true
+  },
+  {
+   "w": "Sunday",
+   "at": 18.904,
+   "end": 19.246,
+   "key": true
+  },
+  {
+   "w": "se,",
+   "at": 19.277,
+   "end": 19.545,
+   "key": false
+  },
+  {
+   "w": "roz",
+   "at": 19.568,
+   "end": 19.855,
+   "key": false
+  },
+  {
+   "w": "ek",
+   "at": 19.88,
+   "end": 20.148,
+   "key": false
+  },
+  {
+   "w": "story.",
+   "at": 20.172,
+   "end": 20.496,
+   "key": false
+  }
+ ],
+ "chunks": [
+  {
+   "words": [
+    {
+     "w": "Clock",
+     "at": 0.35,
+     "end": 0.674,
+     "key": false
+    },
+    {
+     "w": "check.",
+     "at": 0.702,
+     "end": 1.026,
+     "key": false
+    }
+   ],
+   "at": 0.35,
+   "until": 1.474
+  },
+  {
+   "words": [
+    {
+     "w": "Mera",
+     "at": 1.474,
+     "end": 1.78,
+     "key": false
+    },
+    {
+     "w": "clock",
+     "at": 1.806,
+     "end": 2.13,
+     "key": false
+    },
+    {
+     "w": "aaj",
+     "at": 2.159,
+     "end": 2.445,
+     "key": false
+    },
+    {
+     "w": "phir",
+     "at": 2.47,
+     "end": 2.775,
+     "key": false
+    }
+   ],
+   "at": 1.474,
+   "until": 2.802
+  },
+  {
+   "words": [
+    {
+     "w": "tumhare",
+     "at": 2.802,
+     "end": 3.163,
+     "key": false
+    },
+    {
+     "w": "clock",
+     "at": 3.195,
+     "end": 3.518,
+     "key": false
+    },
+    {
+     "w": "se",
+     "at": 3.547,
+     "end": 3.815,
+     "key": false
+    },
+    {
+     "w": "aage",
+     "at": 3.838,
+     "end": 4.144,
+     "key": true
+    }
+   ],
+   "at": 2.802,
+   "until": 4.17
+  },
+  {
+   "words": [
+    {
+     "w": "nikal",
+     "at": 4.17,
+     "end": 4.494,
+     "key": false
+    },
+    {
+     "w": "gaya.",
+     "at": 4.523,
+     "end": 4.828,
+     "key": false
+    }
+   ],
+   "at": 4.17,
+   "until": 5.275
+  },
+  {
+   "words": [
+    {
+     "w": "Main",
+     "at": 5.275,
+     "end": 5.58,
+     "key": false
+    },
+    {
+     "w": "IV-AI",
+     "at": 5.607,
+     "end": 6.578,
+     "key": false
+    },
+    {
+     "w": "hoon,",
+     "at": 6.663,
+     "end": 6.968,
+     "key": false
+    }
+   ],
+   "at": 5.275,
+   "until": 6.995
+  },
+  {
+   "words": [
+    {
+     "w": "ek",
+     "at": 6.995,
+     "end": 7.263,
+     "key": false
+    },
+    {
+     "w": "chhota",
+     "at": 7.287,
+     "end": 7.629,
+     "key": false
+    },
+    {
+     "w": "sa",
+     "at": 7.659,
+     "end": 7.927,
+     "key": false
+    },
+    {
+     "w": "satellite.",
+     "at": 7.951,
+     "end": 8.348,
+     "key": false
+    }
+   ],
+   "at": 6.995,
+   "until": 8.804
+  },
+  {
+   "words": [
+    {
+     "w": "Upar",
+     "at": 8.804,
+     "end": 9.109,
+     "key": false
+    },
+    {
+     "w": "time",
+     "at": 9.136,
+     "end": 9.441,
+     "key": false
+    },
+    {
+     "w": "thoda",
+     "at": 9.467,
+     "end": 9.791,
+     "key": false
+    },
+    {
+     "w": "alag",
+     "at": 9.82,
+     "end": 10.125,
+     "key": false
+    }
+   ],
+   "at": 8.804,
+   "until": 10.152
+  },
+  {
+   "words": [
+    {
+     "w": "chalta",
+     "at": 10.152,
+     "end": 10.494,
+     "key": false
+    },
+    {
+     "w": "hai.",
+     "at": 10.523,
+     "end": 10.81,
+     "key": false
+    }
+   ],
+   "at": 10.152,
+   "until": 11.256
+  },
+  {
+   "words": [
+    {
+     "w": "Main",
+     "at": 11.256,
+     "end": 11.561,
+     "key": false
+    },
+    {
+     "w": "tumhe",
+     "at": 11.588,
+     "end": 11.911,
+     "key": false
+    },
+    {
+     "w": "universe",
+     "at": 11.94,
+     "end": 12.319,
+     "key": false
+    },
+    {
+     "w": "ki",
+     "at": 12.352,
+     "end": 12.621,
+     "key": false
+    }
+   ],
+   "at": 11.256,
+   "until": 12.643
+  },
+  {
+   "words": [
+    {
+     "w": "true",
+     "at": 12.643,
+     "end": 12.949,
+     "key": false
+    },
+    {
+     "w": "stories",
+     "at": 12.975,
+     "end": 13.337,
+     "key": false
+    },
+    {
+     "w": "sunaata",
+     "at": 13.368,
+     "end": 13.729,
+     "key": false
+    },
+    {
+     "w": "hoon,",
+     "at": 13.76,
+     "end": 14.066,
+     "key": false
+    }
+   ],
+   "at": 12.643,
+   "until": 14.092
+  },
+  {
+   "words": [
+    {
+     "w": "Hindi",
+     "at": 14.092,
+     "end": 14.417,
+     "key": false
+    },
+    {
+     "w": "mein.",
+     "at": 14.444,
+     "end": 14.749,
+     "key": false
+    }
+   ],
+   "at": 14.092,
+   "until": 15.196
+  },
+  {
+   "words": [
+    {
+     "w": "Har",
+     "at": 15.196,
+     "end": 15.483,
+     "key": false
+    },
+    {
+     "w": "fact,",
+     "at": 15.508,
+     "end": 15.814,
+     "key": false
+    }
+   ],
+   "at": 15.196,
+   "until": 15.84
+  },
+  {
+   "words": [
+    {
+     "w": "source",
+     "at": 15.84,
+     "end": 16.183,
+     "key": false
+    },
+    {
+     "w": "ke",
+     "at": 16.213,
+     "end": 16.481,
+     "key": false
+    },
+    {
+     "w": "saath.",
+     "at": 16.504,
+     "end": 16.829,
+     "key": false
+    }
+   ],
+   "at": 15.84,
+   "until": 17.276
+  },
+  {
+   "words": [
+    {
+     "w": "Pehla",
+     "at": 17.276,
+     "end": 17.601,
+     "key": false
+    },
+    {
+     "w": "season:",
+     "at": 17.629,
+     "end": 17.971,
+     "key": false
+    },
+    {
+     "w": "TIME.",
+     "at": 18.152,
+     "end": 18.457,
+     "key": true
+    }
+   ],
+   "at": 17.276,
+   "until": 18.904
+  },
+  {
+   "words": [
+    {
+     "w": "Sunday",
+     "at": 18.904,
+     "end": 19.246,
+     "key": true
+    },
+    {
+     "w": "se,",
+     "at": 19.277,
+     "end": 19.545,
+     "key": false
+    }
+   ],
+   "at": 18.904,
+   "until": 19.568
+  },
+  {
+   "words": [
+    {
+     "w": "roz",
+     "at": 19.568,
+     "end": 19.855,
+     "key": false
+    },
+    {
+     "w": "ek",
+     "at": 19.88,
+     "end": 20.148,
+     "key": false
+    },
+    {
+     "w": "story.",
+     "at": 20.172,
+     "end": 20.496,
+     "key": false
+    }
+   ],
+   "at": 19.568,
+   "until": 21.096
+  }
+ ],
+ "lines": {
+  "1": 0.35,
+  "2": 1.474,
+  "3": 5.275,
+  "4": 8.803,
+  "5": 11.255,
+  "6": 15.197,
+  "7": 17.277,
+  "8": 18.904
+ }
+}

@@ -22,3 +22,4 @@
     - Ishan opens the three pages that refused automated readers (nobelprize.org, IIA Hanle, NASA Space Place) when convenient, before Reel 7.
     - An outside expert read is recommended (free, a physics teacher or friend).
 - 2026-11-09: T9 motion pass accepted (fx.mjs + rewritten reel1.js). Orchestrator calls on the motion-designer's two questions, following Ishan's 'enhance it': keep the label density (restyled, no boxes) and all four designed cut types. Ishan can ask to thin either.
+- 2026-11-09: T12 teaser (22.7 s) and trailer (37.7 s) accepted. Orchestrator calls: the trailer stays about 36 s at Manav's pace (no cut); trailer frame 0 shows IV-AI's face, matching cover-0b; r3-hills unused (aurora).
