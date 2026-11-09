@@ -8,3 +8,4 @@ Conflict rules: FACT-CHECK and house rules > fact-checker > hook-writer (first 1
 ## Open for Ishan (batch at the end)
 - Bio: proposed 139-char bio (copywriter) vs kit v2 148-char bio; rewritten channel description (906 chars).
 - Story text language: English (rule: on-screen text English) vs Hinglish poll "Pata tha?".
+- Week 1 hook A/B test: (a) Reel 7 option B "dhoop 8 minute purani" (recommended by hook-writer), (b) Reel 1 option B, (c) none.

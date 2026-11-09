@@ -127,10 +127,10 @@ function thumbHTML(t) {
 function bannerHTML() {
   return page(2560, 1440,
     `<div style="position:absolute;inset:0;background:url(${u('style-frame/stills/frame-9.4s.png')}) 100% 40%/cover"></div>
-     <div style="position:absolute;inset:0;background:linear-gradient(90deg,${C.night} 0%,rgba(11,16,38,.96) 34%,rgba(11,16,38,.82) 52%,rgba(11,16,38,.3) 70%,rgba(11,16,38,0) 85%)"></div>${vignette()}
+     <div style="position:absolute;inset:0;background:linear-gradient(90deg,${C.night} 0%,rgba(11,16,38,.96) 36%,rgba(11,16,38,.9) 56%,rgba(11,16,38,.5) 72%,rgba(11,16,38,0) 88%)"></div>${vignette()}
      <img class="ivai" src="${ivai('happy')}" style="position:absolute;left:520px;top:512px;width:500px;transform:rotate(-5deg);filter:drop-shadow(0 24px 40px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(159,180,255,.22))">
-     <img class="safe" src="${u('cast-v3/page/logo/wordmark.png')}" style="position:absolute;left:1066px;top:572px;width:860px">
-     <div class="safe" style="position:absolute;left:1066px;top:748px;font:800 50px/1.1 Mukta;color:${C.star}">True space stories, told by a satellite</div>
+     <img class="safe" src="${u('cast-v3/page/logo/wordmark.png')}" style="position:absolute;left:1066px;top:584px;width:780px">
+     <div class="safe" style="position:absolute;left:1066px;top:742px;font:800 48px/1.1 Mukta;color:${C.star}">True space stories, told by a satellite</div>
      <div class="safe chip" style="position:absolute;left:1066px;top:830px;font-size:28px;padding:8px 24px 6px">New story daily · full episode every Saturday</div>${grain}`);
 }
 

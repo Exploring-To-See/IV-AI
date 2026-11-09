@@ -8,7 +8,7 @@
   "accept": [
    "see brief"
   ],
-  "status": "doing",
+  "status": "done",
   "attempts": 1,
   "result": "agents/hook-writer/out/HOOKS.md",
   "wave": 1

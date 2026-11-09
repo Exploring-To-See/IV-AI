@@ -293,7 +293,7 @@ The Reels are 9:16, the long video 16:9. Plan:
 | **Planned (first takes)** | **64** | **22 clips = 66** | **13 clips = 79** | **209** (212 with Reel 2 C4) |
 | Retake reserve (max 2 takes per shot): about 1 in 3 (c) clips and half the (d) heroes retaken | | 7 × 3 = 21 | 6 × 6 = 36 | 57 |
 | Contingency: re-voiced lines after the pitch check or Ishan's fixes, price surprises | | | | 40 |
-| **Ceiling** | | | | **about 309 to 312, within 320** |
+| **Ceiling** | | | | **306 (309 with Reel 2 C4), within 320** |
 
 The worst case is every paid shot retaken once: 209 + 66 + 79 = 354. That is over 320 by 34, about 11%, so it crosses Ishan's stop line. **Cuts, in this order, if the running total heads past 320:**
 1. Reel 2 C4 → `c04-plane` (−3).
