@@ -19,3 +19,11 @@
 - 2026-10-26: build characters from joints (capsules, smooth closed curves), not hand-written paths; full-bleed WebGL canvas trips canvas_content_at_edge, mark it data-layout-allow-overflow.
 - 2026-10-26: Kokoro reads "!" cleaner than "।" on a short Hindi line; check lines with Whisper from in-memory audio (PyAV rejects file paths in this container).
 - 2026-10-27 Ishan's rule: on-screen text, captions, thumbnails and covers are ENGLISH (Roman script) only, even when speech is Hindi/Hinglish. Devanagari stays only in TTS input.
+
+## From team 2026-11-08-brahmand-week1 (T9, Reel 1 motion pass)
+- render.mjs loads the first *.js in a part folder as the timeline: helper modules there must be .mjs or live in the kit folder.
+- render.mjs never overwrites existing frames: clear or move work/frames-* after any code change.
+- Canvas letterSpacing with measureText: add the tracking back to word gaps or spaced caps lose their spaces.
+- Look up cue words from the shot's start (S.at(word, s.t0)), not by occurrence number: robust to repeats and a new voice take.
+- Blurred cut transitions need about 12 frame copies; 7 shows steps.
+- Positions from kit.toScreen must be divided back by any 2D canvas zoom.
