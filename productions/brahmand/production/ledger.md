@@ -10,7 +10,8 @@ Every paid call is recorded here: HeyGen speech and video, and anything else tha
 
 | Date | Tool | Settings | For | Balance before | Balance after | Credits | Result / kept? |
 |---|---|---|---|---|---|---|---|
-| (none yet) | | | | | | | |
+| 9 Nov 2026 | get_current_user | — | Gate 5 test: balance check | 1,096 | — | 0 | Balance 1,096, 31 below the 1,127 seen on 8 Nov; no Brahmand call explains the gap (check other projects) |
+| 9 Nov 2026 | create_speech (Manav, ElevenLabs v4, speed 1.1, Devanagari + English, mp3) | Reel 1 draft 5 full text | Gate 5 test: Reel 1 voice | 1,096 | 1,096 | 0 | Not run: the first try was rejected (wav format not accepted); the second got 401 (HeyGen connector token expired). Needs Ishan to reconnect HeyGen |
 
 Earlier spend (before this ledger; from the decisions log):
 - 5 Nov: BitSense-template Reel 1, 40 credits.
