@@ -41,7 +41,7 @@ Format: `../../SERIES-BIBLE-v2.md`. Facts: `../FACT-CHECK.md` (India facts I1 to
 | 15 | Payoff (India) | 2017 mein khabar aayi: uske satellite IRNSS-1A ke teeno atomic clocks fail ho gaye. | One satellite's three clock lights go dark, one by one; IV-AI drifts closer, worried. | I1 (failure reported Jan 2017) |
 | 16 | Payoff (India) | Satellite zinda tha. Par clock gaya, toh uska location waala kaam gaya. | The satellite still blinks; its thread of light to the map (the one from line 3) frays and fades out, while the other NavIC satellites keep glowing. | I1 (timing data no longer used in position calculations; the rest of the constellation kept working) |
 | 17 | Sign-off | Toh mere comparison mein, tum roz 38 microseconds kam age karte ho. Thoda sa future mein. | Back up to orbit: city lights below, IV-AI looking down at them, its own clock ticking ahead. | F28, F10 (our reasoning: ground clocks lag 38 µs a day behind clocks at GPS height; IV-AI at GPS height is series canon, orchestrator 9 Nov) |
-| 18 | Sign-off | Kal: 1971 mein chaar atomic clocks plane se duniya ghoome. Wapas aaye, toh time match nahi hua. | IV-AI waves; Earth turns below. End pill: "Tomorrow: 1971, four clocks fly round the world". | F12, F13 |
+| 18 | Sign-off | Tomorrow: 1971 mein chaar atomic clocks plane se duniya ghoome. Wapas aaye, toh time match nahi hua. | IV-AI waves; Earth turns below. End pill: "Tomorrow: 1971, four clocks fly round the world". | F12, F13 |
 
 **Fact notes**
 - Every claim is in `../FACT-CHECK.md`.

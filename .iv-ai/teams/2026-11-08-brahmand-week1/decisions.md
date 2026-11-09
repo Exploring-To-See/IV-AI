@@ -23,3 +23,8 @@
     - An outside expert read is recommended (free, a physics teacher or friend).
 - 2026-11-09: T9 motion pass accepted (fx.mjs + rewritten reel1.js). Orchestrator calls on the motion-designer's two questions, following Ishan's 'enhance it': keep the label density (restyled, no boxes) and all four designed cut types. Ishan can ask to thin either.
 - 2026-11-09: T12 teaser (22.7 s) and trailer (37.7 s) accepted. Orchestrator calls: the trailer stays about 36 s at Manav's pace (no cut); trailer frame 0 shows IV-AI's face, matching cover-0b; r3-hills unused (aurora).
+- 2026-11-09: T10 Reel 2 accepted. Orchestrator calls on its four questions:
+  - (1) Keep the length (122 s, estimated) until the real voice exists; trim rows 13-14 if the voiced take runs over 120 s.
+  - (2) Ishan's "no Kal" rule now covers speech too: every spoken sign-off is "Tomorrow:" (scripts, voice text, bible), so captions match the voice.
+  - (3) Frame 0 stays the lab; the Reel 2 cover is rebuilt on the r2-lab plate so cover = frame 0.
+  - (4) Keep the free c04-plane outside view.

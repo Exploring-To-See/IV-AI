@@ -66,7 +66,7 @@ Each Reel has its own world and story shape, so no two look like one template (Y
 | 15 | The getaway: your flight (India) | Ab apni Delhi se Mumbai waali flight socho. Wahi commercial jet, wahi physics. | A window seat over India at dusk, the wing lit; IV-AI flies alongside, mirroring the 1971 shot. | F12, F14 |
 | 16 | The getaway: your flight (India) | Tumhara clock bhi thoda alag chal raha hai. Bas itna kam, ki koi wristwatch pakad na sake. | A wristwatch ticks on the passenger's wrist, unbothered. | F10, F11, F20 |
 | 17 | Sign-off | Wo clocks do baar duniya ghoome. Main toh roz ghoomta hoon, bina ticket ke. | IV-AI loops round Earth, winks. | F12, F24 |
-| 18 | Sign-off | Kal: aise particles jo zameen tak nahi aane chahiye. Phir bhi Ooty mein ek machine unhe pakadti hai. | End pill: "Tomorrow: the particles that shouldn't reach you". | F16, I3 |
+| 18 | Sign-off | Tomorrow: aise particles jo zameen tak nahi aane chahiye. Phir bhi Ooty mein ek machine unhe pakadti hai. | End pill: "Tomorrow: the particles that shouldn't reach you". | F16, I3 |
 
 Posting copy
 - **YouTube Short title:** They Flew Atomic Clocks Around the World. The Clocks Disagreed. (in Hindi)
@@ -103,7 +103,7 @@ Posting copy
 | 15 | The case today (India) | Lagbhag 4,000 counters, in muons ko pakadne ke liye. | Rows of counters light up as muons pass; one lights up for IV-AI's muon. | I3 |
 | 16 | The case today (India) | Ooty mein pakda gaya har muon, ek chhota sa time traveller hai. | The muon lands beside a chai cup on a hill-station balcony. | F10, F18 |
 | 17 | Sign-off | Aur mujhse kahin tez. Mujhe thodi jealousy hoti hai. | IV-AI watches another muon streak past it, screen face sulking. | F18 |
-| 18 | Sign-off | Kal: tumhara head tumhare feet se zyada age karta hai. Aur 20th floor waale, ground floor waalon se. | End pill: "Tomorrow: your head is older than your feet". | F23, F53 |
+| 18 | Sign-off | Tomorrow: tumhara head tumhare feet se zyada age karta hai. Aur 20th floor waale, ground floor waalon se. | End pill: "Tomorrow: your head is older than your feet". | F23, F53 |
 
 Posting copy
 - **YouTube Short title:** These Particles Shouldn't Reach Earth. Einstein Explains Why They Do (in Hindi)
@@ -139,7 +139,7 @@ Posting copy
 | 14 | Zoom 3: across to Shimla (India) | Shimla waalon ke clocks bhi Mumbai se thoda fast. Bas itna kam, ki koi feel nahi karta. | IV-AI drifts north to a hill town at night, warm lights, toy-train track. | F20 (Shimla is higher than Mumbai) |
 | 15 | Zoom 4: your body | Aur tumhara head, feet se 1.75 metre upar. 79 saal mein, lagbhag 476 nanoseconds zyada age. | Back in the Mumbai window: a person standing; a bracket head to feet, "+476 ns", chip "if you stood all your life". The hook text returns. | F23 (our arithmetic) |
 | 16 | Sign-off | Toh agli baar koi bole tum down to earth ho, thank you bolna. Neeche waale thoda slow age karte hain. | IV-AI grins at the person in the window. | F20 |
-| 17 | Sign-off | Kal: ek jagah jahan ye fark seedha minutes ka ho jaata hai. Black hole. | End pill: "Tomorrow: 6 hours near a black hole". | N1 |
+| 17 | Sign-off | Tomorrow: ek jagah jahan ye fark seedha minutes ka ho jaata hai. Black hole. | End pill: "Tomorrow: 6 hours near a black hole". | N1 |
 
 Posting copy
 - **YouTube Short title:** Your Head Is Older Than Your Feet (NIST Measured It) | in Hindi
@@ -177,7 +177,7 @@ Posting copy
 | 16 | Back home (India) | Unhone ek limit calculate ki. Ek dead star usse heavy ho, toh white dwarf ban ke ruk nahi sakta. | A dying star shrinks; a line "Chandrasekhar limit" on a scale. | I5 |
 | 17 | Back home (India) | Wo aur collapse hota hai: neutron star, ya black hole. Stars pe kaam ke liye, 1983 mein unhone Physics Nobel share kiya. | The star collapses into a dark point, back to the disc from the hook; "Nobel 1983". | I5 |
 | 18 | Sign-off | Main black hole ke paas nahi jaata. Mere liye 38 microseconds hi kaafi hain. | IV-AI backs away from the disc, nervous smile. | F28 (IV-AI at GPS height: series canon) |
-| 19 | Sign-off | Kal: ek Indian astronaut space station se lauta, thoda younger. Kitna? Guess karo. | End pill: "Tomorrow: an Indian astronaut came home younger". | I2 |
+| 19 | Sign-off | Tomorrow: ek Indian astronaut space station se lauta, thoda younger. Kitna? Guess karo. | End pill: "Tomorrow: an Indian astronaut came home younger". | I2 |
 
 Posting copy
 - **YouTube Short title:** 6 Hours Near a Black Hole = 36 Minutes Younger (NASA) | in Hindi
@@ -214,7 +214,7 @@ Posting copy
 | 15 | The wall | Toh light ki speed tak kyun nahi jaate? Jismein mass hai, wo wahan pahunch hi nahi sakta. | The rocket strains at a glowing wall. | F39, F40 |
 | 16 | The wall | Jitna paas jaao, utni zyada energy chahiye. Aakhir mein, infinite. | An energy bar climbs off the screen. | F40 |
 | 17 | Sign-off | Toh future ka fast-forward button hai. Bas bahut mehenga hai. | IV-AI pats the rocket, grins. | F32, F40 |
-| 18 | Sign-off | Kal: tum har raat past dekhte ho. Bina kisi machine ke. | End pill: "Tomorrow: you see the past every night". | F47 |
+| 18 | Sign-off | Tomorrow: tum har raat past dekhte ho. Bina kisi machine ke. | End pill: "Tomorrow: you see the past every night". | F47 |
 
 Posting copy
 - **YouTube Short title:** Shubhanshu Shukla Came Home Younger. Here's by How Much (in Hindi)

@@ -474,7 +474,7 @@ export function frame(kit, S, t) {
       B(FLAT); nightSky(kit, S, t); ridges(kit, S, t, { par: t * 0.6 }); grainVignette(kit, S, t, 0.5);
       const [x, y, sz] = move(kit, t, s.t0, [W / 2, 360 * U, 0.5 * W], [W / 2, 360 * U, 0.44 * W], { kind: "glide", dur: 0.9 });
       drawIvai(kit, S, t, x, y, sz, { eyes: "happy", rot: 0.1 * Math.sin(t * 3) });
-      const wk = at("kal");
+      const wk = at("tomorrow"); // the spoken sign-off is "Tomorrow:" (orchestrator, 9 Nov: no "Kal")
       fx.scrim(g, 0, 210 * U, 0.6);
       fx.tag(g, { x: W / 2, y: 74 * U, t, t0: wk - 0.05, code: "TOMORROW · LOG 004", label: "" });
       fx.headline(g, { x: W / 2, y: 124 * U, size: 30 * U, lines: ["YOUR HEAD IS OLDER", "THAN YOUR FEET"], t, t0: wk + 0.3, maxW: 480 * U });

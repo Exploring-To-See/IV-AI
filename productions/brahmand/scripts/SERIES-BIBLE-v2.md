@@ -33,7 +33,7 @@ For Ishan. **Supersedes the format parts of `SERIES-PLAN.md` and `CHANNEL.md` se
 **Signature devices (every Reel, so the feed reads as one series):**
 - **Log number:** IV-AI's screen flashes "LOG 001", "LOG 002"... for half a second in the first shot (no voice for it).
 - **The eye-glint:** IV-AI's screen eyes narrow with a soft chime when the twist lands.
-- **The sign-off:** a short personal line, then "Kal: [tomorrow's question]."
+- **The sign-off:** a short personal line, then "Tomorrow: [tomorrow's question]." (English, spoken and on screen; Ishan, 9 Nov: "don't like Kal")
 
 **How IV-AI looks on screen:** always Ishan's satellite render, never redrawn. It is *in* the story: flying alongside Voyager, ducking a solar flare, peering at a phone map, floating past a college window. It is never a sticker in a corner.
 
@@ -69,7 +69,7 @@ What changes: **every Reel is a story from one of the four pillars**, chosen so 
 | **The problem** | 30 to 50 s | What should go wrong, or what nobody expected | One "but" (par / lekin) that turns the story |
 | **The turn** | 50 to 65 s | The clever fix, the measurement, the surprise | The one number that matters goes on screen, big |
 | **Payoff** | 65 to 100 s | What it means: the consequence in numbers, the fix, then the same idea brought into the viewer's home | Bring it back to the viewer's life once |
-| **Sign-off** | last 6 to 10 s | IV-AI's personal line + "Kal: ..." (spoken Hinglish) | The end card names tomorrow's Reel in **English: "TOMORROW · LOG 00N"**, never "Kal" on screen (Ishan, 9 Nov) |
+| **Sign-off** | last 6 to 10 s | IV-AI's personal line + "Tomorrow: ..." | The end card names tomorrow's Reel in **English: "TOMORROW · LOG 00N"**, never "Kal" on screen (Ishan, 9 Nov) |
 
 **Language rule (Ishan, 8 Nov: "don't make it too Hindi, like *guna karo*"):** English-led Hinglish, the way people in Indian cities talk. Science words, numbers, units and action verbs stay in English (multiply, distance, speed of light, measure, accurate, correct, slow, fast, age, signal, clock, orbit, round). Hindi only joins them and carries the feeling (toh, isliye, matlab, lekin, chhota lagta hai?). Never textbook Hindi: not *guna*, *doori*, *ghadi*, *naapna*, *boodha hona*, *dharti*, *saboot*. Read every line aloud before voicing: if a 25-year-old in Pune would not say it, rewrite it.
 

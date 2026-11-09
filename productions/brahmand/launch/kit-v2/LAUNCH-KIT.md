@@ -187,7 +187,7 @@ All titles are statements. Your study of Hindi science channels found that state
 | Sat 28 Nov | 10:30 AM | Reel 7: No telescope, 2.5 million-year-old light | Short | `WEEK1.md` |
 | Sat 28 Nov | 7:30 PM | Story: "Full story is live" with a link sticker | **Long video: TIME** (about 18 min) | `WEEK1.md`, last section |
 
-Every Reel ends on "Kal: ...", so each one sells the next. The same 1080×1920 master goes to both apps. Never re-upload a file downloaded from another app (watermarks cut reach).
+Every Reel ends on "Tomorrow: ...", so each one sells the next. The same 1080×1920 master goes to both apps. Never re-upload a file downloaded from another app (watermarks cut reach).
 
 ---
 

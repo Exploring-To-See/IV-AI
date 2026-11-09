@@ -48,7 +48,7 @@ From `production/clips-w1/` (paid, already generated; extracted at 24 fps, 540 x
 
 ## Deviations and notes
 
-- **Captions hide the spoken "Kal:"** (house rule: never "Kal" on screen); the TOMORROW · LOG 004 readout types on at that word instead. Reel 1 v9 still shows "Kal:" in its caption.
+- **"Tomorrow:", not "Kal":** the sign-off now starts "Tomorrow:" in WEEK1.md (orchestrator, 9 Nov), so the last captions read "Tomorrow:" and the TOMORROW · LOG 004 readout types on at that word. `captions()` also drops any "Kal" word as a guard. The first render (with "Kal:") was superseded and moved out of the repo.
 - **`r3-hills`:** only its first 1.0 s is used, played at about 0.3x with frame blending over the 3.6 s of row 1b, and its sky is desaturated and darkened, because even frames 1 to 24 carry a faint green and violet cast that grows into the aurora.
 - **Row 11 picture:** the script asks for the ruler to reach the ground. Our 4.6 km is a minimum (0.99 c), so the ruler is drawn not to scale and the sub-line says AT LEAST · FASTER MUONS GO FURTHER (F51's own wording).
 - **Row 12:** "ours" shows no number (the script gives none); its clock laps 7 times for one of the muon's, which is the ×7 already stated.
