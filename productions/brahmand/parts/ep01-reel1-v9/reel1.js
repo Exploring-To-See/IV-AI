@@ -220,7 +220,8 @@ export function frame(kit, S, t) {
       grainVignette(kit, S, t, 0.45);
       const [x, y, sz, rot] = move(kit, t, s.t0, [W * (0.5 + 0.06 * Math.sin(s.t0 * 0.4)), 200 * U, 0.52 * W], [W / 2, 330 * U, (0.45 + 0.2 * k) * W], { kind: "glide", dur: 0.9 });
       drawIvai(kit, S, t, x, y, sz, { rot, log: t < s.t0 + 0.6 ? "001" : null, eyes: t > at("family") ? "happy" : undefined });
-      fx.scrim(g, 0, 150 * U, 0.6 * fx.outQuart(fx.prog(t, s.t0 + 0.2, 0.5))); fx.tag(g, { x: W / 2, y: 58 * U, t, t0: s.t0 + 0.35, code: "LOG 001", label: "SEASON 1 · TIME", out: s.t1 - 0.3 });
+      fx.scrim(g, 0, 180 * U, 0.6 * fx.outQuart(fx.prog(t, s.t0 + 0.2, 0.5))); fx.tag(g, { x: W / 2, y: 58 * U, t, t0: s.t0 + 0.35, code: "LOG 001", label: "SEASON 1 · TIME", out: s.t1 - 0.3 });
+      kicker(kit, t, s.t0 + 0.8, "I'M IV-AI, A SATELLITE", 136, { color: C.star, out: s.t1 - 0.3 }); // the muted view (after IV-AI has glided clear)
       break;
     }
     case "gps": { // paid clip D1: IV-AI beside a GPS satellite

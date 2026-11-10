@@ -30,9 +30,9 @@ export async function setup(kit, { voices, mouth }) {
   S.earth = await earth(kit.envs.space, "/templates/brahmand-kit/assets/textures"); kit.scene.add(S.earth); kit.props.earth = S.earth;
   S.earth.children[3].visible = false; // the kit Earth's orbit ray is Reel 1's; not used here
   S.grain = await loadImg(`${ART}/grain.png`);
-  S.w = (word, nth = 0) => { const xs = voices.words.filter((x) => norm(x.w) === word.toLowerCase()); return (xs[nth] || xs[0] || { at: 0 }).at; };
+  S.w = (word, nth = 0) => { const xs = voices.words.filter((x) => norm(x.w) === norm(word)); return (xs[nth] || xs[0] || { at: 0 }).at; };
   /** the first time `word` is spoken at or after `from` (robust to re-timing: no nth counting) */
-  S.at = (word, from = 0) => { const x = voices.words.find((x) => x.at >= from - 0.05 && norm(x.w) === word.toLowerCase()); return x ? x.at : S.w(word); };
+  S.at = (word, from = 0) => { const x = voices.words.find((x) => x.at >= from - 0.05 && norm(x.w) === norm(word)); return x ? x.at : S.w(word); };
   const L = voices.lines; const order = Object.keys(L).map(Number).sort((a, b) => a - b);
   const starts = order.map((n, i) => ({ name: NAME[n], t0: i === 0 ? 0 : L[n] - 0.1 }));
   for (const [name, n, word] of SPLIT) starts.push({ name, t0: S.at(word, L[n]) - 0.1 });
