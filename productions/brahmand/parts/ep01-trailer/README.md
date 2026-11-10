@@ -35,7 +35,7 @@ Ishan's brief, as applied:
 | intro | "Main IV-AI hoon" | same shot, continuous. IV-AI turns to camera: the LOG leaves its screen in a cyan pulse and the eyes come round | LOG 000 readout (fx `tag`), I'M **IV-AI** |
 | orbit | "Din mein do baar" | Earth small. A cyan orbit draws twice round it, hidden behind the planet; IV-AI rides the head | **2** ORBITS A DAY (counter) |
 | ask | "aur sawaal" | IV-AI close over Earth's limb. Three glowing question marks drop into its screen and stay there, small | I COLLECT **QUESTIONS** |
-| time | "Time kaise" | Reel 2's clock boxes (`r2-cabin`, paid clip, already generated) | HOW DOES / **TIME** FLOW? |
+| time | "Time kaise" | the kit's brass clock, close and low: a push in on the hands, the second hand sweeping (the season shot is wide and ticking) | HOW DOES / **TIME** FLOW? |
 | stars | "Taare kaise" | the Cat's Paw Nebula, a star-forming region (NASA/JPL-Caltech, Spitzer), slow push | HOW ARE / **STARS** BORN? + credit |
 | bh | "Black hole" | our black-hole shader plate (`launch/kit-v2/plates/r5.png`) | WHAT'S INSIDE / A **BLACK HOLE?** |
 | india | "Aryabhata" | IV-AI swings over night India (kit Earth) | FROM **ARYABHATA**, then TO **CHANDRAYAAN**. Only one name is Marigold at a time: ARYABHATA turns white when "Chandrayaan" is said |
@@ -70,7 +70,7 @@ Cuts are the kit's designed cuts (zoom, whip, sweep, rise).
   - the kit's Earth, whose texture credit "Earth maps: Solar System Scope, CC BY 4.0" is on every shot that shows it;
   - the kit's Saturn and brass clock;
   - Ishan's IV-AI render;
-  - `r2-cabin`, one AI-generated clip already made for Reel 2. No new paid call.
+  - no AI-generated clip any more: the "time" shot is the kit's brass clock (10 Nov; it was `r2-cabin`). No paid call.
 
 ## Checks and notes
 - **Facts:**

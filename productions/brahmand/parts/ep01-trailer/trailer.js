@@ -10,7 +10,7 @@
 //   intro     IV-AI turns to camera; LOG 000 readout; I'M IV-AI
 //   orbit     an orbit line draws twice round Earth; 2 ORBITS A DAY (F24, IV-AI at GPS height is series canon)
 //   ask       three glowing question marks drop into IV-AI's screen; I COLLECT QUESTIONS
-//   time      r2-cabin (Reel 2's clock boxes): HOW DOES TIME FLOW?
+//   time      the kit's brass clock, close and low, pushing in on the sweeping hands: HOW DOES TIME FLOW?
 //   stars     the Cat's Paw Nebula (NASA/JPL-Caltech, Spitzer): HOW ARE STARS BORN?
 //   bh        our black-hole plate (launch/kit-v2/plates/r5.png): WHAT'S INSIDE A BLACK HOLE?
 //   india     IV-AI swings over night India: FROM ARYABHATA / TO CHANDRAYAAN (names only)
@@ -49,7 +49,7 @@ export async function setup(kit, { voices, mouth }) {
     ["intro", L[2] - 0.1, "none"],
     ["orbit", L[3] - 0.1, "zoom"],
     ["ask", "aur", "whip"],
-    ["time", L[4] - 0.1, "whip", { clip: "r2-cabin", from: 14 }],
+    ["time", L[4] - 0.1, "whip"],
     ["stars", L[5] - 0.1, "zoom"],
     ["bh", L[6] - 0.1, "whip", { dir: -1 }],
     ["india", L[7] - 0.1, "sweep"],
@@ -167,8 +167,13 @@ export function frame(kit, S, t) {
       fx.headline(g, { x: W / 2, y: 650 * U, size: 46 * U, lines: ["I COLLECT *QUESTIONS*"], t, t0: ts - 0.05, maxW: 480 * U });
       break;
     }
-    case "time": { // Reel 2's clock boxes
-      B(FLAT); P.cover(kit, S.cache.get(P.clipSrc(CLIPDIR, s, t)), 1.06 + 0.05 * st); P.grainVignette(kit, S, t, 0.45);
+    case "time": { // the kit's brass clock, close and low: a push in on the hands while the second hand sweeps smoothly
+      // (the SEASON 1: TIME shot later is wide, square-on and ticking, so the two never read as a repeat)
+      const k = fx.inOutSine(st), dt = t - s.t0;
+      B({ mode: "space", cam: { pos: [0.95 - 0.25 * k, -0.85 + 0.15 * k, 2.75 - 0.55 * k], target: [0.08, -0.32, 0], fov: 36 }, starGain: 0.7 });
+      S.big.visible = true; S.big.scale.setScalar(1); S.big.position.set(0, 0, 0); S.big.rotation.set(0.1, -0.3, 0.05);
+      S.big.userData.set(37 * 60 + dt * 40); S.big.children[5].rotation.z = -((12 + dt * 14) / 60) * Math.PI * 2; // minute hand creeps, second hand sweeps
+      P.grainVignette(kit, S, t, 0.5);
       block(kit, t, ["HOW DOES", "*TIME* FLOW?"], s.t0 + 0.06, s.t1 - 0.2);
       break;
     }
