@@ -1,0 +1,132 @@
+{
+ "fx": 93.8579,
+ "prices": {
+  "claude_max": 9386,
+  "claude_ultra": 18772,
+  "heygen_creator": 2722,
+  "heygen_pro": 4599,
+  "suno_pro": 939,
+  "x_premium": 650
+ },
+ "cadence": [
+  {
+   "name": "Daily, as built today",
+   "reels": 30,
+   "longs": 4,
+   "credits": 670,
+   "heygen": "heygen_pro",
+   "claude": "claude_ultra",
+   "total": 24960
+  },
+  {
+   "name": "Daily, lean (recommended)",
+   "reels": 30,
+   "longs": 4,
+   "credits": 480,
+   "heygen": "heygen_creator",
+   "claude": "claude_max",
+   "total": 13697
+  },
+  {
+   "name": "5 a week + long every 2 weeks",
+   "reels": 22,
+   "longs": 2,
+   "credits": 324,
+   "heygen": "heygen_creator",
+   "claude": "claude_max",
+   "total": 13697
+  },
+  {
+   "name": "3 a week + 1 long a month",
+   "reels": 13,
+   "longs": 1,
+   "credits": 186,
+   "heygen": "heygen_creator",
+   "claude": "claude_max",
+   "total": 13697
+  }
+ ],
+ "scenarios": [
+  {
+   "key": "A",
+   "title": "Slow build",
+   "anchor": "Kapwing's AI-voiced test channel: 157 days to 1,000 subs",
+   "yt_subs": 5000,
+   "ig_f": 5000,
+   "shorts_m": 0.5,
+   "long_k": 20,
+   "yt_long": [
+    500,
+    3000
+   ],
+   "yt_shorts": [
+    0,
+    0
+   ],
+   "brand": [
+    1000,
+    12000
+   ],
+   "fan": [
+    0,
+    0
+   ],
+   "lo": 1500,
+   "hi": 15000
+  },
+  {
+   "key": "B",
+   "title": "Steady niche",
+   "anchor": "Faceless Hindi space peers: Sleep Over It 34K, Cosmion 22K, Science Documentaries 159K in 4 yrs",
+   "yt_subs": 40000,
+   "ig_f": 30000,
+   "shorts_m": 4,
+   "long_k": 150,
+   "yt_long": [
+    3750,
+    22500
+   ],
+   "yt_shorts": [
+    3000.0,
+    20000
+   ],
+   "brand": [
+    16000,
+    160000
+   ],
+   "fan": [
+    2000,
+    5000
+   ],
+   "lo": 24750,
+   "hi": 207500
+  },
+  {
+   "key": "C",
+   "title": "Breakout",
+   "anchor": "GetsetflySCIENCE averaged ~94K subs a month to 4.5M (2017-21); Antriksh TV ~58K a month",
+   "yt_subs": 500000,
+   "ig_f": 300000,
+   "shorts_m": 40,
+   "long_k": 1500,
+   "yt_long": [
+    37500,
+    225000
+   ],
+   "yt_shorts": [
+    30000.0,
+    200000
+   ],
+   "brand": [
+    300000,
+    1300000
+   ],
+   "fan": [
+    10000,
+    30000
+   ],
+   "lo": 377500,
+   "hi": 1755000
+  }
+ ]
+}
