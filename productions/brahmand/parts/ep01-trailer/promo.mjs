@@ -12,9 +12,9 @@ const norm = (s) => s.replace(/[,.:?!]/g, "").toLowerCase();
 
 /** shots from a spec [[name, startWord | seconds, cutIn]]; adds S.at, S.sec, S.cuts */
 export function timeline(S, voices, spec) {
-  S.w = (word, nth = 0) => { const xs = voices.words.filter((x) => norm(x.w) === word.toLowerCase()); return (xs[nth] || xs[0] || { at: 0 }).at; };
+  S.w = (word, nth = 0) => { const xs = voices.words.filter((x) => norm(x.w) === norm(word)); return (xs[nth] || xs[0] || { at: 0 }).at; };
   /** the first time `word` is spoken at or after `from` (robust to re-timing: no nth counting) */
-  S.at = (word, from = 0) => { const x = voices.words.find((x) => x.at >= from - 0.05 && norm(x.w) === word.toLowerCase()); return x ? x.at : S.w(word); };
+  S.at = (word, from = 0) => { const x = voices.words.find((x) => x.at >= from - 0.05 && norm(x.w) === norm(word)); return x ? x.at : S.w(word); };
   let from = 0;
   S.secs = spec.map(([name, start, cut, extra]) => { const t0 = typeof start === "number" ? start : Math.max(0, S.at(start, from) - 0.1); from = t0 + 0.05; return { name, t0, cut: cut || "none", ...(extra || {}) }; });
   S.secs.forEach((s, i) => { s.t1 = i + 1 < S.secs.length ? S.secs[i + 1].t0 : voices.total; s.next = S.secs[i + 1] || null; s.prev = S.secs[i - 1] || null; });

@@ -1,6 +1,6 @@
 # Reel 3 (LOG 003): "These shouldn't get past 660 m"
 
-IV-AI Brahmand, Week 1, Tuesday. Built by T11 (team 2026-11-08-brahmand-week1, video-editor) on 9 Nov 2026 on the brahmand kit, matching the approved Reel 1 v9 (`../ep01-reel1-v9/`): the same timeline structure, `fx.mjs` motion system, designed cuts and word-keyed cues. `fx.mjs` here is a copy of `templates/brahmand-kit/kit/fx.mjs` (identical on 10 Nov); re-copy it before a final render if the kit copy has changed (the motion designer is redesigning `tag()` and the small labels).
+IV-AI Brahmand, Week 1, Tuesday. Built by T11 (team 2026-11-08-brahmand-week1, video-editor) on 9 Nov 2026 on the brahmand kit, matching the approved Reel 1 v9 (`../ep01-reel1-v9/`): the same timeline structure, `fx.mjs` motion system, designed cuts and word-keyed cues. `fx.mjs` here is a copy of `templates/brahmand-kit/kit/fx.mjs` as of 10 Nov 05:27 (T9b: the telemetry-plate LOG readout `tag()` and the dimension-line `kicker()`, which this reel's kickers now use); re-copy it before a final render if the kit copy changes again.
 
 - **Script:** `scripts/ep01-parts/v6-ivai-log/WEEK1.md`, "Reel 3" (draft 3, with T3's fixes). Shot list: `production/PRODUCTION-PLAN.md`, "Reel 3".
 - **Voice:** Manav's real take, `production/voice/out/reel3-manav.mp3` (95.7 s) with `reel3-words.json`, aligned sentence by sentence onto the Roman script by `tools/est_voices.py` (`templates/brahmand-kit/kit/align_voice.py`), mixed with the Reel 1 bed at -14 LUFS into `work/voice-mix.wav`. Length: **97.1 s**.

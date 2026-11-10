@@ -118,12 +118,9 @@ function hookCard(kit, t) {
     fx.headline(g, { x: W / 2, y: (y + k * 64) * U, size: 48 * U, lines: [s], t: 99, t0: 0, maxW: 404 * U }); g.restore(); // inside the middle 3:4 (frame-0 rule)
   });
 }
-/** a tracked kicker with a short rule either side */
+/** a tracked kicker between dimension-line rules (fx.kicker, the kit's small-label style since 10 Nov); y and size in 540 x 960 units */
 function kicker(kit, t, t0, s, y, { color = C.mist, size = 16, out = Infinity } = {}) {
-  const g = kit.g, U = kit.U, W = kit.w; if (t < t0) return;
-  const w = fx.measure(g, s, { size: size * U, track: 0.2 }) / 2 + 14 * U;
-  fx.rule(g, W / 2 - w - 46 * U, (y - size * 0.32) * U, W / 2 - w, t, t0, { from: "right", out }); fx.rule(g, W / 2 + w, (y - size * 0.32) * U, W / 2 + w + 46 * U, t, t0, { from: "left", out });
-  fx.headline(g, { x: W / 2, y: y * U, size: size * U, lines: [s], t, t0: t0 + 0.08, face: "Mukta", track: 0.2, color, out });
+  fx.kicker(kit.g, { x: kit.w / 2, y: y * kit.U, t, t0, text: s, color, size: size * kit.U, out });
 }
 /** a small tracked label with no motion (ILLUSTRATION, credits) */
 function note(g, s, x, y, { size, align = "right", color = "rgba(169,177,214,0.85)", track = 0.16 } = {}) { fx.text(g, s, x, y, { size, face: "Mukta", weight: 800, track, color, align, haloW: 0.28 }); }
@@ -465,7 +462,7 @@ export function frame(kit, S, t) {
       const wk = at("tomorrow"); // the spoken sign-off is "Tomorrow:" (orchestrator, 9 Nov: no "Kal")
       fx.scrim(g, 0, 210 * U, 0.6);
       fx.tag(g, { x: W / 2, y: 74 * U, t, t0: wk - 0.05, code: "TOMORROW · LOG 004", label: "" });
-      fx.headline(g, { x: W / 2, y: 124 * U, size: 30 * U, lines: ["YOUR HEAD IS OLDER", "THAN YOUR FEET"], t, t0: wk + 0.3, maxW: 480 * U });
+      fx.headline(g, { x: W / 2, y: 142 * U, size: 30 * U, lines: ["YOUR HEAD IS OLDER", "THAN YOUR FEET"], t, t0: wk + 0.3, maxW: 480 * U });
       const e0 = S.end + 0.2;
       fx.headline(g, { x: W / 2, y: 610 * U, size: 44 * U, lines: ["*IV-AI* BRAHMAND"], t, t0: e0 });
       fx.headline(g, { x: W / 2, y: 668 * U, size: 20 * U, lines: ["+ FOLLOW"], t, t0: e0 + 0.35, face: "Mukta", track: 0.26, color: C.star });
