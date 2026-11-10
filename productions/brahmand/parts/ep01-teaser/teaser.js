@@ -30,9 +30,10 @@ export async function setup(kit, { voices, mouth }) {
     ["hook", 0, "none"],
     ["intro", L[3] - 0.1, "rise"],
     ["gps", L[5] - 0.1, "zoom", { clip: "d1", from: 20 }],
-    ["wing", "true", "whip", { clip: "r2-ivai-wing", from: 30 }],
-    ["limb", "sunaata", "whip", { clip: "r3-ivai-limb", from: 20, dir: -1 }],
-    ["ooty", "hindi", "whip", { clip: "r3-ivai-ooty", from: 40 }],
+    // the four world flashes split the line evenly (the real take's word times inside it are too bunched to cut on)
+    ["wing", L[5] - 0.1 + (L[6] - L[5]) * 0.25, "whip", { clip: "r2-ivai-wing", from: 30 }],
+    ["limb", L[5] - 0.1 + (L[6] - L[5]) * 0.5, "whip", { clip: "r3-ivai-limb", from: 20, dir: -1 }],
+    ["ooty", L[5] - 0.1 + (L[6] - L[5]) * 0.75, "whip", { clip: "r3-ivai-ooty", from: 40 }],
     ["source", L[6] - 0.1, "zoom"],
     ["end", L[7] - 0.1, "rise"],
   ]);
@@ -77,7 +78,7 @@ export function frame(kit, S, t) {
       if (t >= booted && t < booted + 0.25) fx.shock(g, x, y, t, booted, { color: "127,227,255", r1: 0.5 * sz, dur: 0.5 });
       fx.scrim(g, 0, 150 * U, 0.6 * fx.outQuart(fx.prog(t, s.t0 + 0.2, 0.5))); fx.tag(g, { x: W / 2, y: 58 * U, t, t0: s.t0 + 0.35, code: "LOG 000", label: "MEET IV-AI", out: s.t1 - 0.3 });
       const tu = at("upar");
-      if (t > tu - 0.4) fx.scrim(g, 760 * U, 520 * U, 0.7 * fx.outQuart(fx.prog(t, tu - 0.4, 0.5)));
+      if (t > tu - 0.4) fx.band(g, 500 * U, 800 * U, 0.7 * fx.outQuart(fx.prog(t, tu - 0.4, 0.5)));
       fx.headline(g, { x: W / 2, y: 616 * U, size: 40 * U, lines: [{ s: "UP HERE, TIME RUNS", t0: tu }, { s: "*A LITTLE DIFFERENTLY*", t0: at("alag") }], t, t0: tu, maxW: 480 * U });
       break;
     }
@@ -105,6 +106,7 @@ export function frame(kit, S, t) {
       fx.scrim(g, 0, 210 * U, 0.6 * fx.outQuart(fx.prog(t, s.t0, 0.4)));
       fx.headline(g, { x: W / 2, y: 112 * U, size: 46 * U, lines: ["SEASON 1: TIME"], t, t0: at("pehla") + 0.05, maxW: 470 * U });
       P.kicker(kit, t, at("sunday") - 0.05, "STARTS SUNDAY", 158, { color: C.cyan, size: 20 });
+      fx.headline(g, { x: W / 2, y: 194 * U, size: 17 * U, lines: ["ONE STORY EVERY DAY"], t, t0: at("roz") - 0.05, face: "Mukta", track: 0.16, color: C.star });
       const e0 = S.end + 0.2;
       fx.headline(g, { x: W / 2, y: 640 * U, size: 44 * U, lines: ["*IV-AI* BRAHMAND"], t, t0: e0 });
       fx.headline(g, { x: W / 2, y: 700 * U, size: 20 * U, lines: ["+ FOLLOW"], t, t0: e0 + 0.35, face: "Mukta", track: 0.26, color: C.star });
@@ -115,6 +117,6 @@ export function frame(kit, S, t) {
   g.restore(); // the camera push
   fx.cutFx(kit, t, S.cuts);
   if (earthShown) P.earthCredit(kit);
-  P.captions(kit, S, t);
+  // no burned-in captions (Ishan, 10 Nov): closed captions ship as work/captions.srt
   return kit.finish();
 }

@@ -1,6 +1,7 @@
 // IV-AI Brahmand, Reel 2 "The clocks came back disagreeing" (LOG 002). Script: scripts/ep01-parts/v6-ivai-log/WEEK1.md,
 // section "Reel 2" (draft 3, claims-audit fixes applied). Shots: production/PRODUCTION-PLAN.md, section "Reel 2".
-// Built to match the approved Reel 1 v9 (parts/ep01-reel1-v9/reel1.js): same kit, same fx motion system, same captions.
+// Built to match the approved Reel 1 v9 (parts/ep01-reel1-v9/reel1.js): same kit, same fx motion system.
+// 10 Nov (T9b): no burned-in captions (closed captions ship as work/captions.srt), the telemetry LOG plate, real voice cues.
 // Kit timeline: setup(kit, {voices, mouth}) and frame(kit, S, t). Frame 0 = the cover (IV-AI large, LOG 002 on its
 // screen, the hook card with the cover words of cover-r2-flying-clocks).
 // Paid clips (production/clips-w1): r2-lab (frame 0 world and row 10), r2-jet (row 2), r2-ivai-wing (row 2b),
@@ -23,8 +24,6 @@ const CUT = { jet: "whip", wing: "sweep", cabin: "zoom", sr1905: "whip", sr1915:
 const DIR = { jet: -1, lab2: -1, timeline: 1 }; // whips: -1 = rewind (back in time)
 // line number -> shot; line 2 splits at "Main" (the wing), line 12 continues line 11 (same shot, no cut)
 const NAME = { 1: "hook", 2: "jet", 3: "cabin", 4: "sr1905", 5: "sr1915", 6: "catch", 7: "twist", 8: "planes", 9: "bet", 10: "lab2", 11: "reveal", 13: "billion", 14: "timeline", 15: "flight", 16: "watch", 17: "loop", 18: "tease" };
-// caption display swaps: house rule "never Kal on screen" (Ishan, 9 Nov)
-const CAP_SWAP = { "Kal:": "Tomorrow:" };
 
 export async function setup(kit, { voices, mouth }) {
   const S = { ...voices, mouth: mouth.ivai || [] };
@@ -33,9 +32,9 @@ export async function setup(kit, { voices, mouth }) {
   S.ground = clock(kit.envs.space, { r: 0.8 }); kit.scene.add(S.ground); kit.props.ground = S.ground;
   S.grain = await loadImg(`${ART}/grain.png`);
   S.end = voices.words[voices.words.length - 1].end; S.cache = new Map();
-  S.w = (word, nth = 0) => { const xs = voices.words.filter((x) => norm(x.w) === word.toLowerCase()); return (xs[nth] || xs[0] || { at: 0 }).at; };
+  S.w = (word, nth = 0) => { const xs = voices.words.filter((x) => norm(x.w) === norm(word)); return (xs[nth] || xs[0] || { at: 0 }).at; };
   /** the first time `word` is spoken at or after `from` (robust to re-timing: no nth counting) */
-  S.at = (word, from = 0) => { const x = voices.words.find((x) => x.at >= from - 0.05 && norm(x.w) === word.toLowerCase()); return x ? x.at : S.w(word); };
+  S.at = (word, from = 0) => { const x = voices.words.find((x) => x.at >= from - 0.05 && norm(x.w) === norm(word)); return x ? x.at : S.w(word); };
   const L = voices.lines; const marks = [];
   Object.keys(L).map(Number).sort((a, b) => a - b).forEach((n) => { if (NAME[n]) marks.push({ name: NAME[n], at: n === 1 ? 0 : L[n] - 0.1 }); if (n === 2) marks.push({ name: "wing", at: S.at("main", L[2]) - 0.1 }); });
   S.secs = marks.map((m, i) => ({ n: i, name: m.name, t0: m.at, t1: i + 1 < marks.length ? marks[i + 1].at : voices.total }));
@@ -119,39 +118,21 @@ function grainVignette(kit, S, t, vig = 0.55) {
   const k = Math.floor(t * 15); g.save(); g.globalAlpha = 0.07; g.globalCompositeOperation = "overlay";
   const ox = (k * 137) % 512, oy = (k * 251) % 512; for (let x = -ox; x < W; x += 512) for (let y = -oy; y < H; y += 512) g.drawImage(S.grain, x, y); g.restore();
 }
-function captions(kit, S, t) {
-  const g = kit.g, U = kit.U, W = kit.w; const c = S.chunks.find((c) => t >= c.at && t < c.until); if (!c || t > S.end + 0.3) return;
-  const y = 770 * U, size = 40 * U; g.save(); g.font = `800 ${size}px Mukta`; g.letterSpacing = "0px"; g.textBaseline = "middle";
-  const words = c.words.map((x) => CAP_SWAP[x.w] || x.w);
-  const sp = g.measureText(" ").width, ws = words.map((s) => g.measureText(s).width); const total = ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
-  const sc = Math.min(1, (W * 0.86) / total); g.translate(W / 2, y); g.scale(sc, sc); let x = -total / 2;
-  c.words.forEach((wd, i) => {
-    const on = t >= wd.at, pop = on ? 1 + 0.1 * (1 - fx.outQuart((t - wd.at) / 0.18)) : 1; // a settle, not a bounce
-    g.save(); g.translate(x + ws[i] / 2, 0); g.scale(pop, pop); g.textAlign = "center";
-    g.lineWidth = size * 0.2; g.strokeStyle = "rgba(6,9,21,0.9)"; g.lineJoin = "round"; g.strokeText(words[i], 0, 0);
-    g.fillStyle = on ? (wd.key ? C.marigold : C.star) : "rgba(245,240,230,0.5)"; g.fillText(words[i], 0, 0); g.restore(); x += ws[i] + sp;
-  });
-  g.restore();
-}
+// no burned-in captions (Ishan, 10 Nov): closed captions ship as work/captions.srt.
 /** the hook card: the cover words of cover-r2-flying-clocks, one Marigold word. Frame 0 = the cover; it leaves at
  *  2.6 s by sinking into its own line masks. */
 function hookCard(kit, t) {
   const g = kit.g, U = kit.U, W = kit.w; const a = t < 2.6 ? 1 : 1 - fx.outQuart(fx.prog(t, 2.6, 0.55)); if (a <= 0) return;
-  g.save(); g.globalAlpha = a; const gr = g.createLinearGradient(0, 470 * U, 0, 720 * U); gr.addColorStop(0, "rgba(6,9,21,0)"); gr.addColorStop(0.45, "rgba(6,9,21,0.72)"); gr.addColorStop(1, "rgba(6,9,21,0.8)");
-  g.fillStyle = gr; g.fillRect(0, 470 * U, W, 260 * U); g.restore();
+  g.save(); g.globalAlpha = a; const gr = g.createLinearGradient(0, 470 * U, 0, 820 * U); gr.addColorStop(0, "rgba(6,9,21,0)"); gr.addColorStop(0.34, "rgba(6,9,21,0.74)"); gr.addColorStop(0.62, "rgba(6,9,21,0.8)"); gr.addColorStop(1, "rgba(6,9,21,0)"); // fades out below too (no edge once captions are gone)
+  g.fillStyle = gr; g.fillRect(-W * 0.1, 470 * U, W * 1.2, 350 * U); g.restore();
   [["THE CLOCKS CAME", 590], ["BACK *DISAGREEING*", 645]].forEach(([s, y], i) => {
     const k = t < 2.6 ? 0 : fx.inQuart(fx.prog(t, 2.6 + i * 0.07, 0.34)); if (k >= 1) return;
     g.save(); g.beginPath(); g.rect(0, (y - 54) * U, W, 72 * U); g.clip(); g.letterSpacing = "0px";
     richText(g, s, W / 2, (y + k * 64) * U, { size: 50 * U, font: "Anek", maxW: 500 * U }); g.restore();
   });
 }
-/** a tracked kicker with a short rule either side ("THE PLAN", "THE TWIST") */
-function kicker(kit, t, t0, s, y, { color = C.mist, size = 16, out = Infinity } = {}) {
-  const g = kit.g, U = kit.U, W = kit.w; if (t < t0) return;
-  const w = fx.measure(g, s, { size: size * U, track: 0.2 }) / 2 + 14 * U;
-  fx.rule(g, W / 2 - w - 46 * U, (y - size * 0.32) * U, W / 2 - w, t, t0, { from: "right", out }); fx.rule(g, W / 2 + w, (y - size * 0.32) * U, W / 2 + w + 46 * U, t, t0, { from: "left", out });
-  fx.headline(g, { x: W / 2, y: y * U, size: size * U, lines: [s], t, t0: t0 + 0.08, face: "Mukta", track: 0.2, color, out });
-}
+/** a kicker between dimension-line rules ("THE PLAN", "THE TWIST"): fx.kicker */
+function kicker(kit, t, t0, s, y, { color = C.mist, size = 16, out = Infinity } = {}) { fx.kicker(kit.g, { x: kit.w / 2, y: y * kit.U, t, t0, text: s, color, size: size * kit.U, out }); }
 /** a drawn "not equal" sign (no font has it in the brand faces): two bars and a slash that strokes on */
 function notEqual(g, x, y, s, t, t0, { color = C.marigold, blink = true, out = Infinity } = {}) {
   if (t < t0) return; const U = g.canvas.height / 960; const [k, ko] = fx.env(t, t0, 0.4, out, 0.25); if (ko >= 1) return;
@@ -503,9 +484,10 @@ export function frame(kit, S, t) {
       const k = ease(st); spaceEarth(B, S, t, { pos: [0, 0.3, 6 + 0.5 * k], target: [0, -0.4, 0], fov: 38 }); grainVignette(kit, S, t, 0.45);
       const [x, y, sz] = move(kit, t, s.t0, [W / 2, 400 * U, 0.3 * W], [W / 2, 330 * U, 0.42 * W], { kind: "glide", dur: 0.9 });
       drawIvai(kit, S, t, x, y, sz, { eyes: "happy", rot: 0.12 * Math.sin(t * 3) });
-      const wk = at("kal");
+      const wk = at("tomorrow"); fx.scrim(g, 0, 240 * U, 0.62 * fx.outQuart(fx.prog(t, wk - 0.3, 0.5)));
       fx.tag(g, { x: W / 2, y: 74 * U, t, t0: wk - 0.05, code: "TOMORROW · LOG 003", label: "" });
       fx.headline(g, { x: W / 2, y: 124 * U, size: 30 * U, lines: ["THE PARTICLES THAT", "SHOULDN'T REACH YOU"], t, t0: wk + 0.3, maxW: 480 * U });
+      fx.headline(g, { x: W / 2, y: 196 * U, size: 16 * U, lines: ["YET A MACHINE IN OOTY CATCHES THEM"], t, t0: at("ooty") - 0.1, face: "Mukta", track: 0.12, color: C.star, maxW: 490 * U });
       const e0 = S.end + 0.2;
       fx.headline(g, { x: W / 2, y: 640 * U, size: 44 * U, lines: ["*IV-AI* BRAHMAND"], t, t0: e0 });
       fx.headline(g, { x: W / 2, y: 700 * U, size: 20 * U, lines: ["+ FOLLOW"], t, t0: e0 + 0.35, face: "Mukta", track: 0.26, color: C.star });
@@ -516,6 +498,5 @@ export function frame(kit, S, t) {
   g.restore(); // the camera push
   fx.cutFx(kit, t, S.cuts);
   g.letterSpacing = "0px"; pill(g, "Earth maps: Solar System Scope, CC BY 4.0", W - 14 * U, 942 * U, { size: 9 * U, align: "right", bg: "rgba(0,0,0,0)", fg: "rgba(169,177,214,0.72)" }); // the credit line: the only pill (transparent)
-  captions(kit, S, t);
   return kit.finish();
 }

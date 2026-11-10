@@ -10,7 +10,8 @@
 //   fx.headline(g, { x, y, size, lines: ["TIME × SPEED OF LIGHT", "= *DISTANCE*"], t, t0 });  // *word* = Marigold
 //   fx.counter(g, { x, y, size, t, t0, to: 20200, unit: "km", sub: "2 ORBITS A DAY", subT0 });
 //   fx.callout(g, { pts: [[ax, ay], [ex, ey]], side: "right", label: "UP HERE", t, t0 });
-//   fx.tag(g, { x, y, t, t0, code: "LOG 001", label: "SEASON 1 · TIME" });                      // the series ID
+//   fx.tag(g, { x, y, t, t0, code: "LOG 001", label: "SEASON 1 · TIME" });                      // the series ID (telemetry plate)
+//   fx.kicker(g, { x, y, t, t0, text: "THE FIX", color: C.marigold });                         // a dimension-line kicker
 //   fx.cutFx(kit, t, cuts) after the shot is drawn and before captions; fx.pushZoom(...) for camera pushes.
 // Units: pass pixel values (multiply by kit.U yourself); U is read from the canvas height for line widths.
 //
@@ -157,14 +158,18 @@ export function callout(g, { pts, t, t0, label, sub, side = "right", color = C.s
     const r = (7 + 3 * Math.sin(t * 3.2)) * U * (0.6 + 0.4 * kin);
     g.strokeStyle = HALO; g.lineWidth = 4 * U; g.beginPath(); g.arc(ax, ay, r, 0, Math.PI * 2); g.stroke();
     g.strokeStyle = lineColor; g.lineWidth = 1.6 * U; g.stroke();
-    g.fillStyle = lineColor; g.beginPath(); g.arc(ax, ay, 2.6 * U, 0, Math.PI * 2); g.fill(); g.restore();
+    g.fillStyle = lineColor; g.beginPath(); g.arc(ax, ay, 2.6 * U, 0, Math.PI * 2); g.fill();
+    g.lineWidth = 1.2 * U; g.strokeStyle = lineColor; for (let q = 0; q < 4; q++) { const an = (q * Math.PI) / 2, r0 = r + 2.5 * U, r1 = r + 6 * U; g.beginPath(); g.moveTo(ax + Math.cos(an) * r0, ay + Math.sin(an) * r0); g.lineTo(ax + Math.cos(an) * r1, ay + Math.sin(an) * r1); g.stroke(); } // crosshair ticks
+    g.restore();
   }
   // the line, drawn on by length (and retracted on exit)
   const seg = []; let L = 0; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); L += l; }
   const kl = outQuart(prog(t, t0 + 0.08, 0.42)) * (1 - kout);
   const dr = L * kl; if (dr > 0.5) {
     const path = () => { g.beginPath(); g.moveTo(ax, ay); let left = dr; for (let i = 1; i < pts.length && left > 0; i++) { const f = Math.min(1, left / seg[i - 1]); g.lineTo(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f); left -= seg[i - 1]; } };
-    g.save(); g.lineCap = "round"; g.lineJoin = "round"; path(); g.strokeStyle = HALO; g.lineWidth = 4.2 * U; g.stroke(); path(); g.strokeStyle = lineColor; g.lineWidth = 1.6 * U; g.stroke(); g.restore();
+    g.save(); g.lineCap = "round"; g.lineJoin = "round"; path(); g.strokeStyle = HALO; g.lineWidth = 4.2 * U; g.stroke(); path(); g.strokeStyle = lineColor; g.lineWidth = 1.4 * U; g.stroke();
+    if (kl > 0.98 && pts.length > 1) { const [px, py] = pts[pts.length - 2], an = Math.atan2(ey - py, ex - px) + Math.PI / 2; g.beginPath(); g.moveTo(ex + Math.cos(an) * 4 * U, ey + Math.sin(an) * 4 * U); g.lineTo(ex - Math.cos(an) * 4 * U, ey - Math.sin(an) * 4 * U); g.stroke(); } // end tick
+    g.restore();
   }
   if (!label) return;
   const lt0 = t0 + 0.38; let lx = ex, ly = ey, al = "left";
@@ -185,26 +190,106 @@ export function callout(g, { pts, t, t0, label, sub, side = "right", color = C.s
   if (sub) headline(g, { x: lx, y: ly + h - size + subSize * 1.4, size: subSize, lines: [sub], t, t0: lt0 + 0.12, face: "Mukta", weight: 800, track: 0.1, color: C.mist, align: al, out });
 }
 
+// ---------- telemetry type: tabular numerals, the odometer, the IV-AI glyph ----------
+const TAB = /[0-9A-Z+\-−]/;
+/** fixed-cell (tabular) text: digits and capitals sit in cells of one digit width, ':' '.' ' ' in a narrow cell, so a
+ *  running number never jiggles. Returns the width. */
+export function mono(g, s, x, y, { size, face = "Mukta", weight = 800, color = C.star, align = "left", halo = true } = {}) {
+  font(g, { size, face, weight, track: 0 }); const cw = g.measureText("0").width * 1.02;
+  const cells = [...s].map((c) => (TAB.test(c) ? cw : cw * 0.55)), w = cells.reduce((a, b) => a + b, 0);
+  let xx = align === "center" ? x - w / 2 : align === "right" ? x - w : x; g.textAlign = "center"; g.textBaseline = "alphabetic";
+  [...s].forEach((c, i) => { const cx = xx + cells[i] / 2; if (halo) { g.lineJoin = "round"; g.strokeStyle = HALO; g.lineWidth = size * 0.2; g.strokeText(c, cx, y); } g.fillStyle = color; g.fillText(c, cx, y); xx += cells[i]; });
+  g.textAlign = "left"; return w;
+}
+export function monoW(g, s, size, face = "Mukta") { font(g, { size, face, weight: 800, track: 0 }); const cw = g.measureText("0").width * 1.02; return [...s].reduce((a, c) => a + (TAB.test(c) ? cw : cw * 0.55), 0); }
+/** odometer digits: each digit rolls one full turn plus its value through a masked window (staggered, ease-out quart) */
+export function odometer(g, s, x, y, t, t0, { size, face = "Anek", color = C.star, stagger = 0.07, dur = 0.75 } = {}) {
+  font(g, { size, face, weight: 800, track: 0 }); const cw = g.measureText("0").width * 1.04, sp = size * 1.08;
+  [...s].forEach((c, i) => {
+    const cx = x + cw * (i + 0.5); g.save(); g.beginPath(); g.rect(cx - cw * 0.6, y - size * 0.92, cw * 1.2, size * 1.1); g.clip(); g.textAlign = "center"; g.lineJoin = "round";
+    const draw = (ch, yy, a = 1) => { g.globalAlpha = a; g.strokeStyle = HALO; g.lineWidth = size * 0.16; g.strokeText(ch, cx, yy); g.fillStyle = color; g.fillText(ch, cx, yy); };
+    if (!/[0-9]/.test(c)) { draw(c, y); g.restore(); return; }
+    const d = +c, L = 10 + d, pos = outQuart(prog(t, t0 + i * stagger, dur)) * L;
+    for (const k of [Math.floor(pos), Math.floor(pos) + 1]) { if (k > L) continue; const off = k - pos; draw(String(k % 10), y + off * sp, 1 - Math.min(1, Math.abs(off)) * 0.6); }
+    g.restore();
+  });
+  g.textAlign = "left"; return cw * s.length;
+}
+/** IV-AI's glyph: a tiny satellite (body, two panels, dish) in hairlines, for readouts */
+export function glyph(g, x, y, s, color = C.cyan) {
+  g.save(); g.translate(x, y); g.strokeStyle = color; g.fillStyle = color; g.lineWidth = Math.max(1, s * 0.085); g.lineJoin = "round";
+  g.strokeRect(-s * 0.2, -s * 0.18, s * 0.4, s * 0.4);
+  for (const k of [-1, 1]) { const x0 = k < 0 ? -s * 0.64 : s * 0.3; g.strokeRect(x0, -s * 0.08, s * 0.34, s * 0.2); g.beginPath(); g.moveTo(x0 + s * 0.17, -s * 0.08); g.lineTo(x0 + s * 0.17, s * 0.12); g.stroke(); }
+  g.beginPath(); g.moveTo(0, -s * 0.18); g.lineTo(0, -s * 0.32); g.moveTo(-s * 0.17, -s * 0.42); g.quadraticCurveTo(0, -s * 0.26, s * 0.17, -s * 0.42); g.stroke();
+  g.beginPath(); g.arc(0, s * 0.02, s * 0.07, 0, Math.PI * 2); g.fill(); g.restore();
+}
+/** mission-elapsed time readout: T+MM:SS.s */
+export const timecode = (t) => { const m = Math.floor(Math.max(0, t) / 60), s = Math.max(0, t) - m * 60; return `T+${String(m).padStart(2, "0")}:${s.toFixed(1).padStart(4, "0")}`; };
+
 /**
- * Series ID that is not a chip: IV-AI's cyan data readout typed on with a block cursor, a thin rule, then the
- * label in tracked Mist caps. e.g. tag(g, { x: W/2, y: 70*U, code: "LOG 001", label: "SEASON 1 · TIME", t, t0 })
+ * The series ID: IV-AI's telemetry plate (T9b, 10 Nov; option A of three, see the team's log-options.jpg).
+ * A typographic lockup inside four hairline corner ticks (no box): IV-AI's glyph, "LOG" in spaced Mist caps, the log
+ * number on an odometer (Anek), a hairline divider and a live mission clock (T+MM:SS.s, tabular, cyan); the label
+ * ("SEASON 1 · TIME") on a second row. Motion: the corners open from the centre (500 ms, ease-out quart), a cyan scan
+ * line sweeps left to right and reveals the type behind it (ease-in-out), the digits roll in; on exit the scan sweeps
+ * back and the corners close (300 ms, ease-in). A soft elliptical wash, not a box, keeps it readable on bright plates.
+ *   tag(g, { x, y, t, t0, code: "LOG 001", label: "SEASON 1 · TIME", out })          two rows, with the clock
+ *   tag(g, { x, y, t, t0, code: "TOMORROW · LOG 002", label: "" })                    end card: one row, no clock
+ * y is the plate's top line (as before: 58 for the opening, 74 for the end card). clock: force the T+ readout on/off;
+ * t: the reel time also drives the clock (T+ = time since the Reel started).
  */
-export function tag(g, { x, y, t, t0, code, label, align = "center", size, out = Infinity, color = C.cyan }) {
-  if (t < t0) return; const U = g.canvas.height / 960; size = size || 17 * U;
-  const co = { size, face: "Mukta", weight: 800, track: 0.2 }, lo = { size: size * 0.92, face: "Mukta", weight: 800, track: 0.16 };
-  const wc = measure(g, code, co), wl = label ? measure(g, label, lo) : 0, gap = 12 * U, rl = label ? 22 * U : 0;
-  const tot = wc + (label ? gap * 2 + rl + wl : 0); const x0 = align === "center" ? x - tot / 2 : align === "right" ? x - tot : x;
-  const ko = inQuart(prog(t, out, 0.25)); if (ko >= 1) return;
-  g.save(); g.globalAlpha *= 1 - ko;
-  const n = Math.floor(prog(t, t0, 0.32) * code.length + 0.001), typed = code.slice(0, n);
-  g.save(); g.shadowColor = color; g.shadowBlur = 8 * U; const wt = text(g, typed, x0, y, { ...co, color }); g.restore();
-  const cursorOn = t < t0 + 0.32 || (t < t0 + 1.4 && Math.floor((t - t0) * 4) % 2 === 0);
-  if (cursorOn) { g.fillStyle = color; g.fillRect(x0 + wt + (n ? 3 * U : 0), y - size * 0.72, size * 0.5, size * 0.8); }
-  if (label) {
-    const rx = x0 + wc + gap; rule(g, rx, y - size * 0.3, rx + rl, t, t0 + 0.28, { dur: 0.3, color: "rgba(169,177,214,0.75)", width: 1.4 * U });
-    headline(g, { x: rx + rl + gap, y, size: lo.size, lines: [label], t, t0: t0 + 0.4, face: "Mukta", weight: 800, track: 0.16, color: C.mist, align: "left" });
-  }
+export function tag(g, { x, y, t, t0, code, label, align = "center", size, out = Infinity, color = C.cyan, clock }) {
+  if (t < t0) return; const U = g.canvas.height / 960, k = (size || 17 * U) / (17 * U);
+  const parts = code.split("·").map((p) => p.trim()).filter(Boolean), main = parts.pop() || "", prefix = parts.join(" · ");
+  const m = main.match(/^(.*?)\s*(\d+)$/), word = m ? m[1] : main, num = m ? m[2] : "", two = !!label;
+  if (clock === undefined) clock = two;
+  const sNum = 34 * U * k, sSm = 15 * U * k, sTc = 16 * U * k, gap = 9 * U * k, div = 26 * U * k;
+  const wG = 20 * U * k, wPre = prefix ? measure(g, prefix, { size: sSm, track: 0.24 }) : 0, wWord = word ? measure(g, word, { size: sSm, track: 0.26 }) : 0;
+  const wNum = num ? (font(g, { size: sNum, face: "Anek", weight: 800 }), g.measureText("0").width * 1.04 * num.length) : 0, wTc = clock ? monoW(g, timecode(0), sTc) : 0;
+  const row = wG + gap + (prefix ? wPre + div : 0) + wWord + (num ? 7 * U * k + wNum : 0) + (clock ? div + wTc : 0);
+  const wLab = two ? measure(g, label, { size: sSm, track: 0.22 }) : 0, pw = Math.max(row, wLab) + 40 * U * k;
+  const cx = align === "center" ? x : align === "right" ? x - pw / 2 : x + pw / 2, x0 = cx - pw / 2;
+  const ry = y + (two ? 8 : 6) * U * k, top = y - 26 * U * k, bot = y + (two ? 42 : 18) * U * k;
+  const kin = outQuart(prog(t, t0, 0.5)), kout = inQuart(prog(t, out, 0.32)); if (kout >= 1) return; const open = kin * (1 - kout);
+  g.save();
+  // soft elliptical wash (reads on bright frames without becoming a box)
+  g.save(); g.translate(cx, (top + bot) / 2); g.scale(pw * 0.62, (bot - top) * 0.9); const wsh = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+  wsh.addColorStop(0, `rgba(6,9,21,${0.5 * open})`); wsh.addColorStop(0.6, `rgba(6,9,21,${0.32 * open})`); wsh.addColorStop(1, "rgba(6,9,21,0)"); g.fillStyle = wsh; g.fillRect(-1, -1, 2, 2); g.restore();
+  // four corner ticks that slide out from the centre
+  const hw = (pw / 2) * (0.22 + 0.78 * open), l = 9 * U * k; g.lineCap = "square";
+  const corner = (px, py, dx, dy) => { g.beginPath(); g.moveTo(px + dx * l, py); g.lineTo(px, py); g.lineTo(px, py + dy * l); g.stroke(); };
+  for (const pass of [0, 1]) { g.strokeStyle = pass ? `rgba(169,177,214,${0.9 * open})` : `rgba(6,9,21,${0.55 * open})`; g.lineWidth = (pass ? 1.3 : 3.6) * U;
+    corner(cx - hw, top, 1, 1); corner(cx + hw, top, -1, 1); corner(cx - hw, bot, 1, -1); corner(cx + hw, bot, -1, -1); }
+  // the scan reveal: everything left of the scan line is shown
+  const sIn = inOutCubic(prog(t, t0 + 0.12, 0.55)), sOut = inCubic(prog(t, out, 0.3)), sx = x0 + pw * sIn * (1 - sOut);
+  g.save(); g.beginPath(); g.rect(x0, top - 12 * U, Math.max(0, sx - x0), bot - top + 24 * U); g.clip();
+  let xx = cx - row / 2; glyph(g, xx + wG / 2, ry - 9 * U * k, wG, color); xx += wG + gap;
+  const vline = (px) => { g.strokeStyle = "rgba(169,177,214,0.6)"; g.lineWidth = 1 * U; g.beginPath(); g.moveTo(px, ry - 24 * U * k); g.lineTo(px, ry + 3 * U * k); g.stroke(); };
+  if (prefix) { text(g, prefix, xx, ry, { size: sSm, track: 0.24, color: C.star }); xx += wPre; vline(xx + div / 2); xx += div; }
+  if (word) { text(g, word, xx, ry, { size: sSm, track: 0.26, color: C.mist }); xx += wWord + 7 * U * k; }
+  if (num) { g.save(); g.shadowColor = "rgba(127,227,255,0.35)"; g.shadowBlur = 8 * U; odometer(g, num, xx, ry, t, t0 + 0.25, { size: sNum, color: C.star }); g.restore(); xx += wNum; }
+  if (clock) { vline(xx + div / 2); xx += div; g.save(); g.shadowColor = color; g.shadowBlur = 5 * U; mono(g, timecode(t), xx, ry, { size: sTc, color }); g.restore(); }
+  if (two) text(g, label, cx, y + 31 * U * k, { size: sSm, track: 0.22, color: C.mist, align: "center" });
   g.restore();
+  const sw = sOut > 0 ? sOut : sIn; if (sw > 0 && sw < 1) { const a = Math.sin(Math.PI * sw); g.strokeStyle = `rgba(127,227,255,${0.9 * a})`; g.shadowColor = color; g.shadowBlur = 10 * U; g.lineWidth = 1.6 * U; g.beginPath(); g.moveTo(sx, top - 4 * U); g.lineTo(sx, bot + 4 * U); g.stroke(); }
+  g.restore();
+}
+
+/**
+ * Kicker: a small label in spaced caps between two dimension-line rules (hairline, an end tick, a small square node in
+ * the kicker's colour by the text). Text rises out of its mask; rules extend outward; on exit both retract.
+ *   kicker(g, { x, y, t, t0, text: "THE FIX", color: C.marigold, size, out })
+ */
+export function kicker(g, { x, y, t, t0, text: s, color = C.mist, size, out = Infinity, rule: rl }) {
+  if (t < t0) return; const U = g.canvas.height / 960; size = size || 16 * U; rl = rl || 40 * U;
+  const half = measure(g, s, { size, track: 0.22 }) / 2 + 13 * U, ry = y - size * 0.34;
+  const k = outQuart(prog(t, t0, 0.5)) * (1 - inQuart(prog(t, out, 0.25)));
+  if (k > 0) { g.save(); g.lineCap = "butt";
+    for (const sg of [-1, 1]) { const a = x + sg * half, b = x + sg * (half + rl * k);
+      for (const pass of [0, 1]) { g.strokeStyle = pass ? `rgba(169,177,214,${0.8 * k})` : `rgba(6,9,21,${0.6 * k})`; g.lineWidth = (pass ? 1.2 : 3.4) * U; g.beginPath(); g.moveTo(a, ry); g.lineTo(b, ry); g.moveTo(b, ry - 3.5 * U); g.lineTo(b, ry + 3.5 * U); g.stroke(); }
+      g.fillStyle = color; g.globalAlpha = k; g.fillRect(a - 2 * U - sg * 1 * U, ry - 2 * U, 4 * U, 4 * U); g.globalAlpha = 1; }
+    g.restore(); }
+  headline(g, { x, y, size, lines: [s], t, t0: t0 + 0.08, face: "Mukta", track: 0.22, color, out });
 }
 
 // ---------- marks: rings, reticles, glows ----------
@@ -244,6 +329,11 @@ export function shock(g, x, y, t, t0, { color = "255,181,71", r1, dur = 0.7 } = 
 export function scrim(g, y0, y1, a = 0.75) {
   const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, `rgba(6,9,21,${a})`); gr.addColorStop(1, "rgba(6,9,21,0)");
   g.save(); g.fillStyle = gr; g.fillRect(0, Math.min(y0, y1), g.canvas.width, Math.abs(y1 - y0)); g.restore();
+}
+/** a soft horizontal band (clear at y0 and y1, dark in the middle) behind lower-third type; no hard edge anywhere */
+export function band(g, y0, y1, a = 0.72) {
+  const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, "rgba(6,9,21,0)"); gr.addColorStop(0.38, `rgba(6,9,21,${a})`); gr.addColorStop(0.68, `rgba(6,9,21,${a})`); gr.addColorStop(1, "rgba(6,9,21,0)");
+  g.save(); g.fillStyle = gr; g.fillRect(-g.canvas.width * 0.1, y0, g.canvas.width * 1.2, y1 - y0); g.restore();
 }
 /** draw an arc on by angle with a bright head (a circle being drawn) */
 export function arcOn(g, x, y, r, k, { a0 = -Math.PI / 2, color = "245,240,230", alpha = 0.75, width, head = true } = {}) {

@@ -78,9 +78,11 @@ const covers = [
   { id: 'cover-0a-meet-ivai', layout: 'bottom',
     plate: { src: nasa('iss074e0759993'), size: 'auto 128%', pos: '66% 86%', filter: 'brightness(.95) saturate(1.05)' }, credit: 'Earth from the ISS, over southern India. Photo: NASA',
     ivai: { pose: 'happy', w: 860, x: 110, y: 250, r: -4 } },
+  // trailer v2 "Welcome to the Brahmand" (10 Nov): the plate is the trailer's own frame 0 without IV-AI or words
+  // (parts/ep01-trailer: render.mjs --still -1 --w 1080 --h 1920), IV-AI placed where the video's frame 0 has it
   { id: 'cover-0b-trailer', layout: 'bottom',
-    plate: { src: u('launch/kit-v2/plates/tr.jpg'), pos: '50% 100%', size: 'auto 112%' },
-    ivai: { pose: 'surprised', w: 600, x: 250, y: 250, r: 6 } },
+    plate: { src: u('launch/kit-v2/plates/tr2.jpg'), pos: '50% 50%', size: 'cover' }, credit: 'Earth maps: Solar System Scope, CC BY 4.0',
+    ivai: { pose: 'happy', w: 605, x: 238, y: 262, r: 0 } },
   { id: 'cover-r1-gps', layout: 'bottom',
     plate: { src: u('launch/kit-v2/plates/r1.jpg'), pos: '50% 100%', size: 'auto 112%' },
     ivai: { pose: 'talk', w: 580, x: 250, y: 230, r: 6 } },

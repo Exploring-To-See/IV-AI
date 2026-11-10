@@ -3,7 +3,7 @@
 // the same file sits in ep01-teaser/ and ep01-trailer/ (identical copies). It is .mjs on purpose: the kit renderer
 // loads the FIRST *.js in a part folder as the timeline.
 import { C, clamp01 } from "/templates/brahmand-kit/kit/core.js";
-import * as fx from "/templates/brahmand-kit/kit/fx.mjs";
+import * as fx from "./fx.mjs"; // the kit fx.mjs, copied in before each render (see README)
 
 export const ART = "/productions/brahmand/style-frame/assets/art";
 export const COVERS = "/productions/brahmand/launch/kit-v2/out";

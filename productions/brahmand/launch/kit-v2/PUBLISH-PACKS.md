@@ -134,55 +134,60 @@ Sticker (poll): Is time travel real?  Yes / No / Kind of
 
 ---
 
-## Sat 21 Nov, 7:30 PM: Trailer, "7 days. 7 true stories of time"
+## Sat 21 Nov, 7:30 PM: Trailer v2, "Welcome to the Brahmand"
 
-**YouTube title (T4 control):** Clocks, Muons, a Black Hole and an Indian Astronaut: Season 1, Time (in Hindi) (78 characters)
+> Trailer v2 (orchestrator, 10 Nov; Ishan's brief) replaces "7 days of TIME", which stays in git (commit 8f913b0). It is a channel intro and also the **YouTube channel trailer**, so the video and the YouTube description carry no date and no "7 days". Only the Instagram caption and the Story, which are posted on Sat 21 Nov, say "tomorrow". No copy says what IV-AI's role is: the video shows it.
+
+**YouTube title (T4 control):** Welcome to the Brahmand: True Stories of the Whole Universe (in Hindi) (70 characters)
 ```text
-Clocks, Muons, a Black Hole and an Indian Astronaut: Season 1, Time (in Hindi)
+Welcome to the Brahmand: True Stories of the Whole Universe (in Hindi)
 ```
-**Cover:** 7 DAYS. 7 TRUE STORIES OF TIME.
+**Cover:** WELCOME TO THE BRAHMAND (`out/cover-0b-trailer.jpg`, the same picture as the video's frame 0).
 
-**Facts:** F12, F13, F17, F23, N1 (NASA's calculation), I2, F48, F28. These are the trailer's flashes; nothing new.
+**Facts:**
+- F24: two orbits a day at GPS height. IV-AI's height is series canon.
+- Aryabhata and Chandrayaan are named only, with no dates or claims.
+- The three questions (time, stars, black holes) are questions, not claims. When a Reel answers "what's inside a black hole", the answer is "abhi tak kisi ko nahi pata" (bible rule).
 
-**Instagram caption** (663 characters; line 1 is 121 of 125; 3 hashtags)
+**Instagram caption** (703 characters; line 1 is 108 of 125; 3 hashtags)
 ```text
-7 true stories about time, one a day from Sunday: GPS clocks, flying clocks, muons, a black hole and an Indian astronaut.
+Welcome to the Brahmand: true stories of the whole universe, in Hindi, and every fact comes with its source.
 IV-AI's Log, Season 1: TIME
 
-Sab time ki, sab sach. In 1971 four atomic clocks flew round the world twice and came back disagreeing. And your head ages a little faster than your feet, yaar.
-Every night at 7:30 PM. Saturday night, the full story on YouTube.
+Upar se sab kuch alag dikhta hai. Time kaise chalta hai? Taare kaise bante hain? Black hole ke andar kya hai? And from Aryabhata to Chandrayaan, India's own space stories too.
+Season 1 is TIME: one story a day, from tomorrow at 7:30 PM.
 
-Send this to the friend you'd watch Interstellar with again.
+Which space question should IV-AI pick up first? Drop it below.
 
-Sources: Hafele & Keating (Science, 1972), Ohio State University, NIST (2010), NASA Goddard (2024), ISRO, NASA Night Sky Network.
-Credits: Earth maps: Solar System Scope, CC BY 4.0.
+Sources: GPS.gov (space segment).
+Credits: The Cat's Paw Nebula (Spitzer): NASA/JPL-Caltech. The Moon, from Lunar Reconnaissance Orbiter data: NASA's Goddard Space Flight Center. Earth maps: Solar System Scope, CC BY 4.0.
 
-#scienceinhindi #timetravel #einstein
+#scienceinhindi #spaceinhindi #universe
 ```
 
-**YouTube Short description** (607 of 5,000)
+**YouTube Short description and channel-trailer description** (791 of 5,000; no date, so it can stay up as the channel trailer)
 ```text
 IV-AI's Log, Season 1: TIME
-7 true stories about time in Hindi, one a day from Sunday 22 Nov, told by IV-AI the satellite.
-They run from GPS clocks and a 1971 flight to a black hole and Shubhanshu Shukla's 18 days on the ISS, and you'll get the full episode on Saturday 28 Nov.
+Welcome to the Brahmand: true stories of the whole universe in Hindi. How does time flow? How are stars born? What's inside a black hole? And from Aryabhata to Chandrayaan, India's own space stories too.
+A new story every day, and every fact comes with its source.
 
-Sources: Hafele & Keating (Science, 1972); Ohio State University; NIST (2010); NASA Goddard (2024), whose calculation gives the 36 minutes; ISRO; NASA Night Sky Network.
-Credits: Earth maps: Solar System Scope, CC BY 4.0.
-IV-AI is an animated character. The narration voice is AI-generated.
+Sources: GPS.gov (space segment: GPS satellites orbit about 20,200 km up and circle the Earth twice a day; IV-AI flies at that height).
+Credits: The Cat's Paw Nebula in infrared (Spitzer): NASA/JPL-Caltech. The Moon, visualized from Lunar Reconnaissance Orbiter data: NASA's Goddard Space Flight Center. Earth maps: Solar System Scope, CC BY 4.0.
+IV-AI is an animated character. The voice is AI-generated. One scene (the clock boxes) uses AI-generated video.
 
-#Shorts #scienceinhindi #timetravel
+#Shorts #scienceinhindi #spaceinhindi
 ```
 
-**Pinned comment: spot the odd one out** (106 characters)
+**Pinned comment: collect questions** (84 characters)
 ```text
-Which of these 7 sounds the most made-up to you? Every one has a source, and its Reel comes out this week.
+Drop the one space question you've always wanted answered. IV-AI is collecting them.
 ```
 
 **Story text**
 ```text
 Frame: the trailer, shared.
-Text: 7 nights of TIME start tomorrow.
-Sticker (countdown): Reel 1, Sun 22 Nov, 7:30 PM
+Text: Season 1: TIME starts tomorrow.
+Sticker (question box): Ask IV-AI a space question
 ```
 
 ---

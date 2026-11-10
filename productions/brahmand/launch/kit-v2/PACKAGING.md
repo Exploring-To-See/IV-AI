@@ -68,7 +68,7 @@ Titles are not changed mid-week [PB step 12: "Week 1: learn, don't change anythi
 | Post (IST) | Control (post this) | Chars | Test (reserve) | Chars | Facts |
 |---|---|---|---|---|---|
 | Teaser, Fri 20 Nov 7:30 PM | Meet IV-AI, the Satellite Who Tells True Space Stories (in Hindi) | 65 | True Space Stories, Told by a Satellite. Season 1: Time (in Hindi) | 66 | brand line [BIBLE section 1]; no science claim |
-| Trailer, Sat 21 Nov 7:30 PM | Clocks, Muons, a Black Hole and an Indian Astronaut: Season 1, Time (in Hindi) | 78 | IV-AI's Log, Season 1: Time. A True Story Every Day From Sunday (in Hindi) | 74 | the week's topics only |
+| Trailer v2, Sat 21 Nov 7:30 PM (also the YouTube channel trailer) | Welcome to the Brahmand: True Stories of the Whole Universe (in Hindi) | 70 | Time, Stars, Black Holes and India's Own Space Stories: Welcome to the Brahmand (in Hindi) | 90 | F24; Aryabhata and Chandrayaan named only |
 | Reel 1, Sun 22 | Without Einstein's Fix, GPS Would Drift About 10 km a Day (in Hindi) | 68 | You Time Travel Every Day, and Your Phone's GPS Proves It (in Hindi) | 68 | F29, F31 / F28, F32 |
 | Reel 2, Mon 23 | 1971: Atomic Clocks Flew Around the World on Passenger Jets (in Hindi) | 70 | Hafele and Keating's 1971 Flying Clock Experiment, Told by a Satellite (in Hindi) | 81 | F12 / F12 |
 | Reel 3, Tue 24 | Muons Reach the Ground Because Their Clocks Run Slow. Ooty Counts Them (in Hindi) | 81 | India's Ooty Has the World's Largest Muon Telescope. Here's What It Catches (in Hindi) | 86 | F10, F16, F18, I3 / I3 |
@@ -82,7 +82,7 @@ Notes, post by post:
 **Every title here is checked against the final cover words in section 2,** so that title and frame 0 never say the same thing [TD].
 
 **Teaser and trailer.** These are channel posts, not stories, so they carry no science claim.
-- The trailer's control lists the week's topics, because its cover already says "7 true stories of time".
+- Trailer v2 "Welcome to the Brahmand" (10 Nov) replaces "7 days of TIME". It is also the YouTube channel trailer, so neither title carries a date or "7 days". The cover already says WELCOME TO THE BRAHMAND, so the control adds the promise (true stories, the whole universe) instead of repeating it; the test names the trailer's questions. No title or caption says what IV-AI's role is (Ishan, 10 Nov: show it, don't write it).
 
 **Reel 1.**
 - The control leads with the stake and the number (F29: errors "grow by about 10 km each day"; F31: engineers correct in advance). "Einstein's fix" is the relativity correction F31 describes.
@@ -166,7 +166,7 @@ Why these three:
 | Post | Kit v2 words | T1 hook-writer card | **Final words** | Count | Marigold | Verdict and why | Facts |
 |---|---|---|---|---|---|---|---|
 | Teaser | MEET IV-AI | MY CLOCK RUNS AHEAD OF YOURS | **Frame 0 / YouTube: MY CLOCK RUNS AHEAD OF YOURS. Instagram uploaded cover and end card: MEET IV-AI** | 6 / 2 | AHEAD / IV-AI | **Accept T1 for frame 0, on one condition.** The line is true only if IV-AI orbits at GPS height. T3 (request 1) and T1 both ask the bible to fix that canon. If it is not adopted, frame 0 uses T1's fallback ("MY COUSINS' CLOCKS RUN AHEAD", 5 words, F24, F28). The Instagram grid tile stays MEET IV-AI, because the bottom grid row is "who we are" for a stranger who taps through [PB step 6]. Instagram takes an uploaded cover separate from frame 0 [IRP] | F24, F28 |
-| Trailer | 7 DAYS OF TIME | 7 DAYS. 7 TRUE STORIES OF TIME | **7 DAYS. 7 TRUE STORIES OF TIME** | 7 | TIME | **Accept.** Adds "true stories", the brand promise [BIBLE section 1], which my own draft also asked for | — |
+| Trailer (v2, 10 Nov) | 7 DAYS OF TIME | 7 DAYS. 7 TRUE STORIES OF TIME | **WELCOME TO THE BRAHMAND** | 4 | BRAHMAND | **Replaced 10 Nov (orchestrator, Ishan's brief):** the trailer is now a channel intro and the YouTube channel trailer, so its words carry no date and no "7 days". Frame 0 and the cover are the same picture: IV-AI (LOG 000 on its screen) over night-side Earth | F24 |
 | Reel 1 | YOU TIME TRAVEL **EVERY DAY** | unchanged | **YOU TIME TRAVEL EVERY DAY** | 5 | EVERY DAY | Keep. A strong "you" statement [COMP section 3.3]; no longer repeated by thumbnail B or a title | F28, F32 |
 | Reel 2 | THEY FLEW **CLOCKS** ROUND THE WORLD | THE CLOCKS CAME BACK DISAGREEING | **THE CLOCKS CAME BACK DISAGREEING** | 5 | DISAGREEING | **Accept.** It states the twist, as the bible asks for the on-screen hook text and the kit asks for the Marigold word [BIBLE section 5; KIT section 4]; it equals the Instagram caption's first line [VIR `caption-and-search.md`: same words on screen and in the caption]. The title carries 1971 and the planes | F13 |
 | Reel 3 | THESE **SHOULDN'T** REACH THE GROUND | THESE SHOULDN'T GET PAST 660 M | **THESE SHOULDN'T GET PAST 660 M** | 6 | 660 M | **Accept.** A number makes the paradox concrete, and frame 0's ruler shows what "660 m" means. 660 m is our arithmetic (F17), already shown as such in the Reel | F16, F17, F18 |
@@ -179,7 +179,7 @@ Both the T1 cards and my draft change kept the Marigold word on the twist. Every
 
 For the designer (T6): edit `agents/designer/out/cover-words.json` (`<em>` = Marigold). Final strings:
 - `cover-0a-meet-ivai`: keep `Meet <em>IV-AI</em>` (Instagram cover and end card). Frame 0 of the teaser video: `My clock runs <em>ahead</em> of yours`, or the fallback `My cousins' clocks run <em>ahead</em>`
-- `cover-0b-trailer`: `7 days. 7 true stories of <em>time</em>`
+- `cover-0b-trailer`: `Welcome to the <em>Brahmand</em>` (trailer v2, 10 Nov; log `Log 000`, so the screen shows LOG 000 and no chip)
 - `cover-r2-flying-clocks`: `The clocks came back <em>disagreeing</em>`
 - `cover-r3-muons`: `These shouldn’t get past <em>660 m</em>`
 - `cover-r5-black-hole`: keep the words; `sub`: `NASA's calculation`
@@ -187,7 +187,7 @@ For the designer (T6): edit `agents/designer/out/cover-words.json` (`<em>` = Mar
 - `cover-r7-past`: `No telescope. <em>2.5 million-year-old</em> light`
 - Thumbnail words: A `Future: yes. <em>Past: ?</em>`, B `Time <em>bends</em>`, C `<em>36 min</em> younger` (C also gets the small "NASA's calculation" line, per T3 fix 9)
 
-Re-check that the 7-word trailer and Reel 4 blocks, and Reel 7's long hyphenated word, stay inside the text-safe box (x 80 to 940, y 280 to 1440) at the current font size.
+Re-check that the Reel 4 block, and Reel 7's long hyphenated word, stay inside the text-safe box (x 80 to 940, y 280 to 1440) at the current font size.
 
 The cover is chosen before posting and may not be editable afterwards, so pick it before pressing Share [IRP; *check in app*].
 

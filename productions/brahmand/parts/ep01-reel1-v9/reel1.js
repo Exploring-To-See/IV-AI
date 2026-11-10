@@ -3,13 +3,14 @@
 // and the frame-0 rule (bible v2: frame 0 = the cover, IV-AI is our own layer with "LOG 001" on its screen).
 // Paid clips used: d1 (IV-AI beside a GPS satellite, Gate 5 take 2); free clips reused: c06-phone, c05-lab.
 // Timings come from work/voices.json (estimated until the voice exists; tools/est_voices.py swaps in the real take).
+// v9c (T9b, 10 Nov): no burned-in captions (work/captions.srt instead), the telemetry LOG plate, real voice cues.
 // v9b motion pass (T9, 9 Nov): every pill/chip tag is replaced by ./fx.mjs (kinetic type, rolling counters, leader-line
 // callouts, the LOG readout, designed cuts). Cues are keyed to words with S.at(word, from) = the first time that word
 // is spoken at or after `from` (the shot's start), so a new voice take re-times everything. The v9a file is kept as
 // reel1-v9a-before-motion.js.txt.
 import { C, ease, clamp01, richText, pill } from "/templates/brahmand-kit/kit/core.js";
 import { clock, earth } from "/templates/brahmand-kit/kit/props.js";
-import * as fx from "./fx.mjs";
+import * as fx from "/templates/brahmand-kit/kit/fx.mjs"; // the shared kit copy (./fx.mjs is kept identical)
 
 const ART = "/productions/brahmand/style-frame/assets/art";
 const loadImg = (src) => new Promise((r, e) => { const i = new Image(); i.onload = () => r(i); i.onerror = e; i.src = src; });
@@ -30,9 +31,9 @@ export async function setup(kit, { voices, mouth }) {
   S.secs.forEach((s, i) => { s.next = S.secs[i + 1] || null; s.prev = S.secs[i - 1] || null; });
   S.cuts = S.secs.slice(1).filter((s) => CUT[s.name] !== "none").map((s) => ({ at: s.t0, type: CUT[s.name], dir: s.name === "speed" || s.name === "einstein" ? -1 : 1 }));
   S.end = voices.words[voices.words.length - 1].end; S.cache = new Map();
-  S.w = (word, nth = 0) => { const xs = voices.words.filter((x) => norm(x.w) === word.toLowerCase()); return (xs[nth] || xs[0] || { at: 0 }).at; };
+  S.w = (word, nth = 0) => { const xs = voices.words.filter((x) => norm(x.w) === norm(word)); return (xs[nth] || xs[0] || { at: 0 }).at; };
   /** the first time `word` is spoken at or after `from` (robust to re-timing: no nth counting) */
-  S.at = (word, from = 0) => { const x = voices.words.find((x) => x.at >= from - 0.05 && norm(x.w) === word.toLowerCase()); return x ? x.at : S.w(word); };
+  S.at = (word, from = 0) => { const x = voices.words.find((x) => x.at >= from - 0.05 && norm(x.w) === norm(word)); return x ? x.at : S.w(word); };
   return S;
 }
 
@@ -104,38 +105,21 @@ function grainVignette(kit, S, t, vig = 0.55) {
   const k = Math.floor(t * 15); g.save(); g.globalAlpha = 0.07; g.globalCompositeOperation = "overlay";
   const ox = (k * 137) % 512, oy = (k * 251) % 512; for (let x = -ox; x < W; x += 512) for (let y = -oy; y < H; y += 512) g.drawImage(S.grain, x, y); g.restore();
 }
-function captions(kit, S, t) {
-  const g = kit.g, U = kit.U, W = kit.w; const c = S.chunks.find((c) => t >= c.at && t < c.until); if (!c || t > S.end + 0.3) return;
-  const y = 770 * U, size = 40 * U; g.save(); g.font = `800 ${size}px Mukta`; g.letterSpacing = "0px"; g.textBaseline = "middle";
-  const sp = g.measureText(" ").width, ws = c.words.map((x) => g.measureText(x.w).width); const total = ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
-  const sc = Math.min(1, (W * 0.86) / total); g.translate(W / 2, y); g.scale(sc, sc); let x = -total / 2;
-  c.words.forEach((wd, i) => {
-    const on = t >= wd.at, pop = on ? 1 + 0.1 * (1 - fx.outQuart((t - wd.at) / 0.18)) : 1; // a settle, not a bounce
-    g.save(); g.translate(x + ws[i] / 2, 0); g.scale(pop, pop); g.textAlign = "center";
-    g.lineWidth = size * 0.2; g.strokeStyle = "rgba(6,9,21,0.9)"; g.lineJoin = "round"; g.strokeText(wd.w, 0, 0);
-    g.fillStyle = on ? (wd.key ? C.marigold : C.star) : "rgba(245,240,230,0.5)"; g.fillText(wd.w, 0, 0); g.restore(); x += ws[i] + sp;
-  });
-  g.restore();
-}
+// no burned-in captions (Ishan, 10 Nov): closed captions ship as work/captions.srt; muted viewers follow the English on-screen lines.
 /** the hook card: big English words in the cover style, one Marigold phrase. Frame 0 = exactly the v9 cover; it leaves
  *  at 2.6 s by sinking into its own line masks (no fade-only exit). */
 function hookCard(kit, t) {
   const g = kit.g, U = kit.U, W = kit.w; const a = t < 2.6 ? 1 : 1 - fx.outQuart(fx.prog(t, 2.6, 0.55)); if (a <= 0) return;
-  g.save(); g.globalAlpha = a; const gr = g.createLinearGradient(0, 470 * U, 0, 720 * U); gr.addColorStop(0, "rgba(6,9,21,0)"); gr.addColorStop(0.45, "rgba(6,9,21,0.72)"); gr.addColorStop(1, "rgba(6,9,21,0.8)");
-  g.fillStyle = gr; g.fillRect(0, 470 * U, W, 260 * U); g.restore();
+  g.save(); g.globalAlpha = a; const gr = g.createLinearGradient(0, 470 * U, 0, 820 * U); gr.addColorStop(0, "rgba(6,9,21,0)"); gr.addColorStop(0.34, "rgba(6,9,21,0.74)"); gr.addColorStop(0.62, "rgba(6,9,21,0.8)"); gr.addColorStop(1, "rgba(6,9,21,0)"); // fades out below too (no edge once captions are gone)
+  g.fillStyle = gr; g.fillRect(-W * 0.1, 470 * U, W * 1.2, 350 * U); g.restore();
   [["YOU TIME TRAVEL", 590], ["*EVERY DAY*", 645]].forEach(([s, y], i) => {
     const k = t < 2.6 ? 0 : fx.inQuart(fx.prog(t, 2.6 + i * 0.07, 0.34)); if (k >= 1) return;
     g.save(); g.beginPath(); g.rect(0, (y - 54) * U, W, 72 * U); g.clip(); g.letterSpacing = "0px";
     richText(g, s, W / 2, (y + k * 64) * U, { size: 52 * U, font: "Anek" }); g.restore();
   });
 }
-/** a tracked kicker with a short rule either side ("THE FIX", "REPORTED IN 2017") */
-function kicker(kit, t, t0, s, y, { color = C.mist, size = 16, out = Infinity } = {}) {
-  const g = kit.g, U = kit.U, W = kit.w; if (t < t0) return;
-  const w = fx.measure(g, s, { size: size * U, track: 0.2 }) / 2 + 14 * U;
-  fx.rule(g, W / 2 - w - 46 * U, (y - size * 0.32) * U, W / 2 - w, t, t0, { from: "right", out }); fx.rule(g, W / 2 + w, (y - size * 0.32) * U, W / 2 + w + 46 * U, t, t0, { from: "left", out });
-  fx.headline(g, { x: W / 2, y: y * U, size: size * U, lines: [s], t, t0: t0 + 0.08, face: "Mukta", track: 0.2, color, out });
-}
+/** a kicker between dimension-line rules ("THE FIX", "REPORTED IN 2017"): fx.kicker */
+function kicker(kit, t, t0, s, y, { color = C.mist, size = 16, out = Infinity } = {}) { fx.kicker(kit.g, { x: kit.w / 2, y: y * kit.U, t, t0, text: s, color, size: size * kit.U, out }); }
 /** a one-line equation whose parts arrive on their own words: parts = [{ s, t0 }] (*key* = Marigold) */
 function equation(kit, t, parts, y, size) {
   const g = kit.g, U = kit.U, W = kit.w; const o = { size: size * U, face: "Anek", track: 0.01 }, sp = fx.measure(g, " ", o);
@@ -226,7 +210,7 @@ export function frame(kit, S, t) {
       hookCard(kit, t);
       const w10 = at("10");
       if (t > w10 - 0.4) {
-        fx.scrim(g, 770 * U, 540 * U, 0.72 * fx.outQuart(fx.prog(t, w10 - 0.4, 0.5)));
+        fx.band(g, 520 * U, 800 * U, 0.72 * fx.outQuart(fx.prog(t, w10 - 0.4, 0.5)));
         fx.counter(g, { x: W / 2, y: 652 * U, size: 88 * U, t, t0: w10, dur: 0.75, to: 10, prefix: "+", unit: "KM / DAY", unitScale: 0.36, color: C.marigold, sub: "IF NOBODY CORRECTS IT", subT0: w10 + 0.3, subSize: 16 * U });
       }
       break;
@@ -243,6 +227,7 @@ export function frame(kit, S, t) {
       B(FLAT); clipShot(kit, S, t, 1.02); grainVignette(kit, S, t, 0.4); fx.scrim(g, 0, 210 * U, 0.6);
       fx.counter(g, { x: W / 2, y: 112 * U, size: 60 * U, t, t0: at("20,200"), dur: 1.3, to: 20200, unit: "KM UP", unitScale: 0.36, color: C.marigold, sub: "2 ORBITS A DAY", subT0: at("round"), subSize: 16 * U });
       const [sx, sy] = gpsSat(kit, S, t, 1.02);
+      fx.callout(g, { pts: [[sx, sy], [352 * U, 292 * U], [512 * U, 292 * U]], side: "under", label: "GPS SATELLITE", sub: "MY COUSIN", t, t0: s.t0 + 0.35, out: at("atomic") - 0.45 });
       fx.callout(g, { pts: [[sx, sy], [352 * U, 292 * U], [512 * U, 292 * U]], side: "under", label: ["ATOMIC CLOCKS", "ON BOARD"], t, t0: at("atomic") - 0.15 });
       break;
     }
@@ -283,7 +268,10 @@ export function frame(kit, S, t) {
       B(FLAT); mapBg(kit, t); mapCircles(kit, t, [1, 1, 1, 1], { alpha: 0.22 });
       const wg = at("galat"); youDot(kit, t, { jitter: 0.15 + 0.85 * fx.outQuart(fx.prog(t, wg, 0.4)), rip: 1 - fx.prog(t, wg, 0.4) });
       grainVignette(kit, S, t, 0.4);
-      equation(kit, t, [{ s: "1 ns", t0: at("nanosecond") }, { s: "=", t0: at("30") - 0.1 }, { s: "*30 cm*", t0: at("30") }], 132, 54);
+      kicker(kit, t, s.t0 + 0.1, "ONE PROBLEM", 76);
+      equation(kit, t, [{ s: "1 ns", t0: at("nanosecond") }, { s: "=", t0: at("30") - 0.1 }, { s: "*30 cm*", t0: at("30") }], 136, 54);
+      fx.headline(g, { x: W / 2, y: 176 * U, size: 17 * U, lines: ["LIGHT'S TRAVEL IN ONE NANOSECOND"], t, t0: at("30") + 0.3, face: "Mukta", track: 0.12, color: C.mist, maxW: 490 * U });
+      fx.headline(g, { x: W / 2, y: 204 * U, size: 17 * U, lines: ["CLOCK 1 ns OFF = YOU 30 cm OFF"], t, t0: wg, face: "Mukta", track: 0.12, color: C.star });
       const [x, y, sz, rot] = move(kit, t, s.t0 + 0.1, [W * 1.25, 640 * U, 0.34 * W], [W * 0.78, 620 * U, 0.34 * W]);
       drawIvai(kit, S, t, x, y, sz, { brows: "up", rot: -0.12 + rot });
       break;
@@ -308,7 +296,7 @@ export function frame(kit, S, t) {
       const d = 0.72 * br * 1.04;
       fx.callout(g, { pts: [[bx + d, by - d], [bx + d + 34 * U, by - d - 34 * U], [W - 22 * U, by - d - 34 * U]], side: "tail", label: "UP HERE", color: C.cyan, t, t0: s.t0 + 0.35 });
       fx.callout(g, { pts: [[gx - d, gy - d], [gx - d - 34 * U, gy - d - 34 * U], [22 * U, gy - d - 34 * U]], side: "tail", label: ["ON THE", "GROUND"], t, t0: s.t0 + 0.6 });
-      fx.headline(g, { x: W / 2, y: 452 * U, size: 17 * U, lines: ["GRAVITY"], t, t0: at("gravity"), face: "Mukta", track: 0.24, color: C.mist });
+      fx.headline(g, { x: W / 2, y: 452 * U, size: 17 * U, lines: ["LESS GRAVITY, FASTER CLOCK"], t, t0: at("gravity"), face: "Mukta", track: 0.2, color: C.star, maxW: 300 * U });
       fx.counter(g, { x: W / 2, y: 520 * U, size: 66 * U, t, t0: at("45"), dur: 0.8, to: 45, prefix: "+", unit: "µs / DAY", unitScale: 0.34, color: C.marigold });
       break;
     }
@@ -341,7 +329,7 @@ export function frame(kit, S, t) {
       fx.headline(g, { x: W / 2, y: 118 * U, size: 40 * U, lines: ["*+38 µs* EVERY DAY"], t, t0: s.t0 + 0.2, out: w300 - 0.4 });
       equation(kit, t, [{ s: "1 µs", t0: w300 - 0.15 }, { s: "=", t0: w300 - 0.05 }, { s: "300 m", t0: w300 }], 120, 50);
       if (t > w10 - 0.4) {
-        fx.scrim(g, 770 * U, 540 * U, 0.72 * fx.outQuart(fx.prog(t, w10 - 0.4, 0.5)));
+        fx.band(g, 520 * U, 800 * U, 0.72 * fx.outQuart(fx.prog(t, w10 - 0.4, 0.5)));
         fx.counter(g, { x: W / 2, y: 652 * U, size: 88 * U, t, t0: w10, dur: 0.75, to: 10, prefix: "+", unit: "KM / DAY", unitScale: 0.36, color: C.marigold, sub: "REMEMBER THE 10 KM?", subT0: w10 + 0.3, subSize: 16 * U });
       }
       break;
@@ -394,6 +382,7 @@ export function frame(kit, S, t) {
         g.save(); g.globalAlpha = 1 - e; g.strokeStyle = C.cyan; g.lineWidth = 3 * U; g.lineCap = "round"; g.translate(W / 2 + hx, (a + b) / 2 + 20 * U * e); g.rotate((((i * 37) % 10) / 10 - 0.5) * 1.2 * e); g.beginPath(); g.moveTo(0, -(b - a) / 2); g.lineTo(0, (b - a) / 2); g.stroke(); g.restore();
       }
       satellite(kit, sx, sy, ss, [0, 0, 0], t, { alive: true });
+      fx.callout(g, { pts: [[sx + 52 * ss * U, sy - 30 * ss * U], [sx + 100 * U, sy - 70 * U], [W - 26 * U, sy - 70 * U]], side: "tail", label: "STILL ALIVE", t, t0: at("satellite") + 0.1, out: wg - 0.2 });
       grainVignette(kit, S, t, 0.5);
       fx.headline(g, { x: W / 2, y: 628 * U, size: 40 * U, lines: [{ s: "NO CLOCK,", t0: wg }, { s: "*NO LOCATION.*", t0: at("location") }], t, t0: wg });
       break;
@@ -402,18 +391,20 @@ export function frame(kit, S, t) {
       const k = ease(st); spaceEarth(B, S, t, { pos: [0, 0.4, 5.4 - 0.4 * k], target: [0, -0.5, 0], fov: 38 }); grainVignette(kit, S, t, 0.45);
       const [x, y, sz, rot] = move(kit, t, s.t0, [W / 2, 640 * U, 0.4 * W], [W / 2, 290 * U, 0.44 * W], { omega: 7 });
       drawIvai(kit, S, t, x, y, sz, { look: [0, 0.8], rot });
-      fx.headline(g, { x: W / 2, y: 512 * U, size: 18 * U, lines: ["YOU, EVERY DAY"], t, t0: at("tum"), face: "Mukta", track: 0.26, color: C.star });
+      kicker(kit, t, s.t0 + 0.2, "COMPARED WITH ME", 474, { size: 15 });
+      fx.headline(g, { x: W / 2, y: 514 * U, size: 18 * U, lines: ["YOU, EVERY DAY"], t, t0: at("tum"), face: "Mukta", track: 0.26, color: C.star });
       fx.counter(g, { x: W / 2, y: 598 * U, size: 92 * U, t, t0: at("38"), dur: 0.9, to: 38, unit: "µs", unitScale: 0.4, color: C.marigold });
-      fx.headline(g, { x: W / 2, y: 652 * U, size: 32 * U, lines: ["INTO THE FUTURE"], t, t0: at("future") });
+      fx.headline(g, { x: W / 2, y: 652 * U, size: 32 * U, lines: ["INTO THE FUTURE"], t, t0: at("kam") });
       break;
     }
     case "tease": { // sign-off; tomorrow's story; the end card
       const k = ease(st); spaceEarth(B, S, t, { pos: [0, 0.3, 6 + 0.5 * k], target: [0, -0.4, 0], fov: 38 }); grainVignette(kit, S, t, 0.45);
       const [x, y, sz] = move(kit, t, s.t0, [W / 2, 290 * U, 0.44 * W], [W / 2, 330 * U, 0.42 * W], { kind: "glide", dur: 0.9 });
       drawIvai(kit, S, t, x, y, sz, { eyes: "happy", rot: 0.12 * Math.sin(t * 3) });
-      const wk = at("kal");
+      const wk = at("tomorrow"); fx.scrim(g, 0, 240 * U, 0.62 * fx.outQuart(fx.prog(t, wk - 0.3, 0.5)));
       fx.tag(g, { x: W / 2, y: 74 * U, t, t0: wk - 0.05, code: "TOMORROW · LOG 002", label: "" });
       fx.headline(g, { x: W / 2, y: 124 * U, size: 30 * U, lines: ["1971: FOUR CLOCKS", "FLY ROUND THE WORLD"], t, t0: wk + 0.3, maxW: 480 * U });
+      fx.headline(g, { x: W / 2, y: 196 * U, size: 16 * U, lines: ["THEY CAME BACK. THE TIMES DIDN'T MATCH."], t, t0: at("wapas"), face: "Mukta", track: 0.12, color: C.star, maxW: 490 * U });
       const e0 = S.end + 0.2;
       fx.headline(g, { x: W / 2, y: 640 * U, size: 44 * U, lines: ["*IV-AI* BRAHMAND"], t, t0: e0 });
       fx.headline(g, { x: W / 2, y: 700 * U, size: 20 * U, lines: ["+ FOLLOW"], t, t0: e0 + 0.35, face: "Mukta", track: 0.26, color: C.star });
@@ -424,6 +415,5 @@ export function frame(kit, S, t) {
   g.restore(); // the camera push
   fx.cutFx(kit, t, S.cuts);
   g.letterSpacing = "0px"; pill(g, "Earth maps: Solar System Scope, CC BY 4.0", W - 14 * U, 942 * U, { size: 9 * U, align: "right", bg: "rgba(0,0,0,0)", fg: "rgba(169,177,214,0.72)" }); // the credit line: the only pill left (transparent)
-  captions(kit, S, t);
   return kit.finish();
 }

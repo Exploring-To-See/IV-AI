@@ -1,5 +1,5 @@
 {
-  "built": "2026-11-09T19:19:22.135Z",
+  "built": "2026-11-10T05:30:23.579Z",
   "safe": {
     "grid": {
       "x0": 0,
@@ -41,29 +41,34 @@
       "screenLog": null
     },
     "cover-0b-trailer": {
-      "words": "7 days. 7 true stories of time",
+      "words": "Welcome to the Brahmand",
       "block": {
         "cls": "block",
         "id": "block",
         "x0": 80,
-        "y0": 1116,
+        "y0": 1212,
         "x1": 940,
         "y1": 1440
       },
-      "titleFontPx": 116,
-      "titleAt390px": 41.9,
+      "titleFontPx": 120,
+      "titleAt390px": 43.3,
       "insideGridCrop": true,
       "insideShortsTextSafe": true,
       "ivaiArt": {
-        "x0": 272,
-        "y0": 315,
-        "x1": 828,
-        "y1": 732
+        "x0": 261,
+        "y0": 328,
+        "x1": 820,
+        "y1": 748
       },
       "textOverlapsIvai": false,
-      "ivaiWidthPct": 51.5,
+      "ivaiWidthPct": 51.8,
       "ivaiUpperMiddle": true,
-      "screenLog": null
+      "screenLog": {
+        "text": "LOG 000",
+        "numberPx": 60.5,
+        "numberAt390px": 21.8,
+        "logPx": 26
+      }
     },
     "cover-r1-gps": {
       "words": "You time travel every day",

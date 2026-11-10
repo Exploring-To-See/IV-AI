@@ -12,9 +12,9 @@ const norm = (s) => s.replace(/[,.:?!]/g, "").toLowerCase();
 
 /** shots from a spec [[name, startWord | seconds, cutIn]]; adds S.at, S.sec, S.cuts */
 export function timeline(S, voices, spec) {
-  S.w = (word, nth = 0) => { const xs = voices.words.filter((x) => norm(x.w) === word.toLowerCase()); return (xs[nth] || xs[0] || { at: 0 }).at; };
+  S.w = (word, nth = 0) => { const xs = voices.words.filter((x) => norm(x.w) === norm(word)); return (xs[nth] || xs[0] || { at: 0 }).at; };
   /** the first time `word` is spoken at or after `from` (robust to re-timing: no nth counting) */
-  S.at = (word, from = 0) => { const x = voices.words.find((x) => x.at >= from - 0.05 && norm(x.w) === word.toLowerCase()); return x ? x.at : S.w(word); };
+  S.at = (word, from = 0) => { const x = voices.words.find((x) => x.at >= from - 0.05 && norm(x.w) === norm(word)); return x ? x.at : S.w(word); };
   let from = 0;
   S.secs = spec.map(([name, start, cut, extra]) => { const t0 = typeof start === "number" ? start : Math.max(0, S.at(start, from) - 0.1); from = t0 + 0.05; return { name, t0, cut: cut || "none", ...(extra || {}) }; });
   S.secs.forEach((s, i) => { s.t1 = i + 1 < S.secs.length ? S.secs[i + 1].t0 : voices.total; s.next = S.secs[i + 1] || null; s.prev = S.secs[i - 1] || null; });
@@ -123,13 +123,8 @@ export function hookCard(kit, t, lines, { t0 = -1, out = Infinity, size = 50, al
     g.restore();
   });
 }
-/** a tracked kicker with a short rule either side ("IN HINDI", "1971") */
-export function kicker(kit, t, t0, s, y, { color = C.mist, size = 16, out = Infinity, x } = {}) {
-  const g = kit.g, U = kit.U, W = kit.w; if (t < t0) return; const cx = x != null ? x * U : W / 2;
-  const w = fx.measure(g, s, { size: size * U, track: 0.2 }) / 2 + 14 * U;
-  fx.rule(g, cx - w - 46 * U, (y - size * 0.32) * U, cx - w, t, t0, { from: "right", out }); fx.rule(g, cx + w, (y - size * 0.32) * U, cx + w + 46 * U, t, t0, { from: "left", out });
-  fx.headline(g, { x: cx, y: y * U, size: size * U, lines: [s], t, t0: t0 + 0.08, face: "Mukta", track: 0.2, color, out });
-}
+/** a kicker between dimension-line rules ("IN HINDI", "STARTS SUNDAY"): fx.kicker (10 Nov; this teaser copy only) */
+export function kicker(kit, t, t0, s, y, { color = C.mist, size = 16, out = Infinity, x } = {}) { fx.kicker(kit.g, { x: x != null ? x * kit.U : kit.w / 2, y: y * kit.U, t, t0, text: s, color, size: size * kit.U, out }); }
 
 // ---------- Earth (the kit's lit Earth turned to India, as Reel 1 does) ----------
 export const INDIA = Math.PI / 2 - ((78 + 180) / 360) * Math.PI * 2;
