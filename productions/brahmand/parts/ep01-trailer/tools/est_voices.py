@@ -112,7 +112,7 @@ def main():
     mix = WORK / "voice-mix.wav"
     if real:
         cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(voice), "-stream_loop", "-1", "-i", str(BED), "-filter_complex",
-               f"[1:a]volume=0.16,atrim=0:{total}[b];[0:a]apad=whole_dur={total}[v];[v][b]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[o]", "-map", "[o]", "-ar", "48000", str(mix)]
+               f"[1:a]volume=0.16,atrim=0:{total}[b];[0:a]apad=whole_dur={total}[v];[v][b]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-2.0:LRA=11[o]", "-map", "[o]", "-ar", "48000", str(mix)]
     else:
         cmd = ["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(BED), "-t", str(total), "-af", f"volume=0.5,afade=t=out:st={total - 1.5}:d=1.5", "-ar", "48000", str(mix)]
     subprocess.run(cmd, check=True)

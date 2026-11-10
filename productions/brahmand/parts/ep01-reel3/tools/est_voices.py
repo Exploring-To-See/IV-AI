@@ -57,7 +57,7 @@ def estimate():
     k = (total_spoken / PACE) / (t - GAP_LINE - 0.35)
     for w in words: w["at"] = round(0.35 + (w["at"] - 0.35) * k, 3); w["end"] = round(0.35 + (w["end"] - 0.35) * k, 3)
     line_at = {n: round(0.35 + (v - 0.35) * k, 3) for n, v in line_at.items()}
-    return words, line_at, round(words[-1]["end"] + 1.6, 2)
+    return words, line_at, round(words[-1]["end"] + 3.0, 2)
 
 
 def chunks(words):
@@ -99,7 +99,7 @@ def main():
         from align_voice import align, write_srt
         align(words, ts, lambda w: SPOKEN.get(w, SPOKEN.get(w.strip(",.:?!"), 1)))
         write_srt(words, WORK / "captions.srt")
-        total = round(words[-1]["end"] + 1.6, 2)
+        total = round(words[-1]["end"] + 3.0, 2)
         line_at = {}
         for w in words: line_at.setdefault(w["line"], w["at"])
     voices = {"total": total, "lead": 0.0, "voice": "Manav (ElevenLabs v4 via HeyGen, 1.1x)" if real else "ESTIMATED timings (no voice yet; Manav pace 2.46 words/s)",
@@ -109,7 +109,7 @@ def main():
     mix = WORK / "voice-mix.wav"
     if real:
         cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(voice), "-stream_loop", "-1", "-i", str(BED), "-filter_complex",
-               f"[1:a]volume=0.16,atrim=0:{total}[b];[0:a]apad=whole_dur={total}[v];[v][b]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[o]", "-map", "[o]", "-ar", "48000", str(mix)]
+               f"[1:a]volume=0.16,atrim=0:{total}[b];[0:a]apad=whole_dur={total}[v];[v][b]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-2.0:LRA=11[o]", "-map", "[o]", "-ar", "48000", str(mix)]
     else:
         cmd = ["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(BED), "-t", str(total), "-af", f"volume=0.5,afade=t=out:st={total - 1.5}:d=1.5", "-ar", "48000", str(mix)]
     subprocess.run(cmd, check=True)
