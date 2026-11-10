@@ -97,11 +97,11 @@ def main():
     words, line_at, total = estimate()
     if real:
         vi = sys.argv.index("--voice"); voice = Path(sys.argv[vi + 1]); ts = json.loads(Path(sys.argv[sys.argv.index("--words") + 1]).read_text())
-        if len(ts) == len(words):
-            for w, x in zip(words, ts): w["at"], w["end"] = round(x["start"], 3), round(x["end"], 3)
-        else:
-            scale = ts[-1]["end"] / words[-1]["end"]
-            for w in words: w["at"] = round(w["at"] * scale, 3); w["end"] = round(w["end"] * scale, 3)
+        # sentence-level alignment of the Devanagari take onto the Roman script (kit/align_voice.py)
+        sys.path.insert(0, str(HERE.parents[3] / "templates/brahmand-kit/kit"))
+        from align_voice import align, write_srt
+        align(words, ts, spoken)
+        write_srt(words, WORK / "captions.srt")
         total = round(words[-1]["end"] + TAIL, 2)
         line_at = {}
         for w in words: line_at.setdefault(w["line"], w["at"])

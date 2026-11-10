@@ -7,7 +7,7 @@ Two modes:
                                                  real timings: X.mp3 is the Manav take, W.json is the word timestamps
                                                  (list of {word, start, end}); words are matched to the script in order.
 
-Which script: the part folder's name (ep01-teaser = "Meet IV-AI", ep01-trailer = "7 days of TIME").
+Which script: the part folder's name (ep01-teaser = "Meet IV-AI", ep01-trailer = "Welcome to the Brahmand" (trailer v2, 10 Nov)).
 Captions always use the script's Roman words, numbers as digits. Each sentence is one "line" (lines{} in voices.json).
 Run from the part folder, e.g. productions/brahmand/parts/ep01-teaser.
 """
@@ -24,8 +24,8 @@ TAIL = 2.2             # seconds after the last word (end card hold)
 WHICH = "teaser" if "teaser" in HERE.name else "trailer"
 HEAD = {"teaser": "**Meet IV-AI**", "trailer": "**Trailer"}[WHICH]
 KEY = {"teaser": {"aage", "IV-AI,", "TIME.", "Sunday"},
-       "trailer": {"1971", "6", "36", "past", "TIME."}}[WHICH]
-SPOKEN = {"1971": 3, "36": 2, "6": 1, "1:": 1, "IV-AI": 3, "IV-AI,": 3, "Brahmand.": 2}
+       "trailer": {"alag", "IV-AI", "Brahmand.", "Chandrayaan", "TIME."}}[WHICH]
+SPOKEN = {"1971": 3, "36": 2, "6": 1, "1:": 1, "IV-AI": 4, "IV-AI,": 4, "Brahmand.": 2}
 
 
 def lines():
@@ -97,11 +97,11 @@ def main():
     words, line_at, total = estimate()
     if real:
         vi = sys.argv.index("--voice"); voice = Path(sys.argv[vi + 1]); ts = json.loads(Path(sys.argv[sys.argv.index("--words") + 1]).read_text())
-        if len(ts) == len(words):
-            for w, x in zip(words, ts): w["at"], w["end"] = round(x["start"], 3), round(x["end"], 3)
-        else:
-            scale = ts[-1]["end"] / words[-1]["end"]
-            for w in words: w["at"] = round(w["at"] * scale, 3); w["end"] = round(w["end"] * scale, 3)
+        # sentence-level alignment of the Devanagari take onto the Roman script (kit/align_voice.py)
+        sys.path.insert(0, str(HERE.parents[3] / "templates/brahmand-kit/kit"))
+        from align_voice import align, write_srt
+        align(words, ts, spoken)
+        write_srt(words, WORK / "captions.srt")
         total = round(words[-1]["end"] + TAIL, 2)
         line_at = {}
         for w in words: line_at.setdefault(w["line"], w["at"])

@@ -149,7 +149,7 @@ What v3 changed (designer review, `.iv-ai/teams/2026-11-08-brahmand-week1/agents
 | Cover | File | Words (Marigold word in bold) |
 |---|---|---|
 | Teaser (Instagram cover) | `cover-0a-meet-ivai.jpg` | MEET **IV-AI** (the video's frame 0 reads "MY CLOCK RUNS AHEAD OF YOURS") |
-| Trailer | `cover-0b-trailer.jpg` | 7 DAYS. 7 TRUE STORIES OF **TIME** |
+| Trailer | `cover-0b-trailer.jpg` (to rebuild from trailer v2 frame 0) | WELCOME TO THE **BRAHMAND** |
 | Reel 1 | `cover-r1-gps.jpg` | YOU TIME TRAVEL **EVERY DAY** |
 | Reel 2 | `cover-r2-flying-clocks.jpg` | THE CLOCKS CAME BACK **DISAGREEING** |
 | Reel 3 | `cover-r3-muons.jpg` | THESE SHOULDN'T GET PAST **660 M** |
@@ -177,7 +177,7 @@ All titles are statements. Your study of Hindi science channels found that state
 | Date | Time | Instagram | YouTube | Script |
 |---|---|---|---|---|
 | Fri 20 Nov | 7:30 PM | **Go public.** Reel: Meet IV-AI (about 20 s; frame 0 "My clock runs ahead of yours") | Short: same | section 6 |
-| Sat 21 Nov | 7:30 PM | Reel: Trailer, "7 days of TIME" (about 30 s) | Short: same; also the channel trailer | section 6 |
+| Sat 21 Nov | 7:30 PM | Reel: Trailer v2, "Welcome to the Brahmand" (about 30 s) | Short: same; also the channel trailer | section 6 |
 | Sun 22 Nov | 7:30 PM | Reel 1: You time travel every day | Short | `REEL1.md` |
 | Mon 23 Nov | 7:30 PM | Reel 2: The clocks came back disagreeing (1971) | Short | `WEEK1.md` |
 | Tue 24 Nov | 7:30 PM | Reel 3: These shouldn't get past 660 m (muons, Ooty) | Short | `WEEK1.md` |
@@ -198,12 +198,14 @@ Every Reel ends on "Tomorrow: ...", so each one sells the next. The same 1080×1
 - Text: MY CLOCK RUNS AHEAD OF YOURS.
 > Clock check. Mera clock aaj phir tumhare clock se aage nikal gaya. Main IV-AI hoon, ek chhota sa satellite. Upar time thoda alag chalta hai. Main tumhe universe ki true stories sunaata hoon, Hindi mein. Har fact, source ke saath. Pehla season: TIME. Sunday se, roz ek story.
 
-**Trailer, "7 days of TIME"** (about 30 s). The hook is H10.
-- Frame 0: seven tiles, SUN to SAT, lighting up one by one as each flash plays.
-- Text: 7 DAYS. 7 TRUE STORIES OF TIME.
-> Saat din. Saat true stories. Sab time ki, sab sach. Tum roz time travel karte ho. 1971 mein chaar clocks ne duniya ghoomi, aur wapas aake match nahi kiye. Kuch particles ko zameen tak pahunchna hi nahi chahiye. Tumhara head tumhare feet se zyada age karta hai. Black hole ke paas 6 ghante: NASA ke hisaab se, 36 minute younger. Ek Indian astronaut wapas aaya, thoda younger. Aur tum har raat past dekhte ho. IV-AI Brahmand. Season 1: TIME. Sunday se.
+**Trailer v2, "Welcome to the Brahmand"** (about 30 s; also the YouTube channel trailer, so it carries no date). Ishan, 10 Nov: recreate the trailer as a channel intro. IV-AI Brahmand talks about the whole Brahmand, and IV-AI tells the stories; we show that, we never write or say "narrator". It replaces "7 days of TIME" (that version is in git, commit 8f913b0).
+- Frame 0: IV-AI over night-side Earth (city lights, no drawn border map), stars beyond.
+- Text: WELCOME TO THE **BRAHMAND**.
+> Upar se sab kuch alag dikhta hai. Main IV-AI hoon. Din mein do baar Earth ka chakkar lagata hoon, aur sawaal ikatthe karta hoon. Time kaise chalta hai? Taare kaise bante hain? Black hole ke andar kya hai? Aryabhata se Chandrayaan tak, India ki apni space stories bhi. Ye hai Brahmand. Poore universe ki true stories, Hindi mein. Har fact, source ke saath. Pehla season: TIME. Roz ek story. Chalo, upar chalte hain.
 
-Facts: the same as the Reels, as audited on 9 Nov (four clocks; the 36 minutes credited to NASA). Nothing new.
+Facts: two orbits a day at GPS height (F24; IV-AI's height is series canon). Aryabhata (India's first satellite) and Chandrayaan are named only, with no dates or claims. The three questions are questions, not claims. When a Reel answers "what's inside a black hole", the answer is "abhi tak kisi ko nahi pata" (bible rule).
+
+Teaser facts: the same as the Reels, as audited on 9 Nov. Nothing new.
 
 ## 7. Every post: the checklist
 

@@ -4,7 +4,8 @@ Two modes:
   python -I tools/est_voices.py                  estimated timings (no voice yet): music bed only, so visuals can be built
   python -I tools/est_voices.py --voice X.mp3 --words W.json
                                                  real timings: X.mp3 is the Manav take, W.json is HeyGen's word_timestamps
-                                                 (list of {word, start, end}); words are matched to the script in order.
+                                                 ({words, characters} as saved in production/voice/out); aligned by sentence, see kit/align_voice.py.
+                                                 Also writes work/captions.srt (closed captions to upload; nothing is burned in).
 
 Captions always use the script's Roman words (scripts/ep01-parts/v6-ivai-log/REEL1.md), numbers as digits.
 Run from productions/brahmand/parts/ep01-reel1-v9.
@@ -19,7 +20,7 @@ BED = HERE.parents[1] / "shorts/public/brahmand/r1/bed.mp3"
 PACE = 2.46            # Manav, measured: 187 words in 76 s (spoken words, numbers expanded)
 GAP_LINE, GAP_SENT = 0.32, 0.18
 KEY = {"future", "10", "km", "20,200", "45", "7", "38", "30", "300", "1915", "NavIC.", "ISRO", "IRNSS-1A", "2017", "1971", "chaar", "Einstein."}
-SPOKEN = {"20,200": 5, "14,000": 6, "10": 1, "30": 1, "45": 2, "38": 2, "300": 2, "1915": 2, "2017": 2, "1971": 3, "km/h": 3, "km": 2, "20": 1, "7": 1, "IRNSS-1A": 6}
+SPOKEN = {"20,200": 5, "14,000": 6, "10": 1, "30": 1, "45": 2, "38": 2, "300": 2, "1915": 2, "2017": 2, "1971": 3, "km/h": 3, "km": 2, "20": 1, "7": 1, "IRNSS-1A": 6, "IV-AI": 4, "IV-AI,": 4}
 
 
 def lines():
@@ -84,12 +85,11 @@ def main():
     words, line_at, total = estimate()
     if real:
         vi = sys.argv.index("--voice"); voice = Path(sys.argv[vi + 1]); ts = json.loads(Path(sys.argv[sys.argv.index("--words") + 1]).read_text())
-        # map HeyGen words onto script words in order (same count of tokens after cleaning; else proportional)
-        if len(ts) == len(words):
-            for w, x in zip(words, ts): w["at"], w["end"] = round(x["start"], 3), round(x["end"], 3)
-        else:
-            scale = ts[-1]["end"] / words[-1]["end"]
-            for w in words: w["at"] = round(w["at"] * scale, 3); w["end"] = round(w["end"] * scale, 3)
+        # sentence-level alignment of the Devanagari take onto the Roman script (kit/align_voice.py)
+        sys.path.insert(0, str(HERE.parents[3] / "templates/brahmand-kit/kit"))
+        from align_voice import align, write_srt
+        align(words, ts, lambda w: SPOKEN.get(w, SPOKEN.get(w.strip(",.:?!"), 1)))
+        write_srt(words, WORK / "captions.srt")
         total = round(words[-1]["end"] + 1.6, 2)
         line_at = {}
         for w in words: line_at.setdefault(w["line"], w["at"])

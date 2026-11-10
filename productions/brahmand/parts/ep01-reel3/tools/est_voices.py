@@ -21,7 +21,7 @@ BED = HERE.parents[1] / "shorts/public/brahmand/r1/bed.mp3"
 PACE = 2.46            # Manav, measured: 187 words in 76 s (spoken words, numbers expanded)
 GAP_LINE, GAP_SENT = 0.32, 0.18
 KEY = {"660", "2.2", "1940", "7", "4.6", "GRAPES-3", "4,000", "Einstein", "dilation", "traveller"}
-SPOKEN = {"660": 3, "2.2": 3, "1940": 2, "3,240": 5, "1,616": 5, "99%": 3, "7": 1, "4.6": 3, "km": 2, "4,000": 2, "3": 1, "TIFR": 4, "GRAPES-3": 2, "20th": 1}
+SPOKEN = {"660": 3, "2.2": 3, "1940": 2, "3,240": 5, "1,616": 3, "99%": 3, "7": 1, "4.6": 3, "km": 1, "4,000": 2, "3": 1, "TIFR": 1, "GRAPES-3": 2, "20th": 1}
 
 
 def lines():
@@ -94,12 +94,11 @@ def main():
     words, line_at, total = estimate()
     if real:
         vi = sys.argv.index("--voice"); voice = Path(sys.argv[vi + 1]); ts = json.loads(Path(sys.argv[sys.argv.index("--words") + 1]).read_text())
-        # map HeyGen words onto script words in order (same count of tokens after cleaning; else proportional)
-        if len(ts) == len(words):
-            for w, x in zip(words, ts): w["at"], w["end"] = round(x["start"], 3), round(x["end"], 3)
-        else:
-            scale = ts[-1]["end"] / words[-1]["end"]
-            for w in words: w["at"] = round(w["at"] * scale, 3); w["end"] = round(w["end"] * scale, 3)
+        # sentence-level alignment of the Devanagari take onto the Roman script (kit/align_voice.py)
+        sys.path.insert(0, str(HERE.parents[3] / "templates/brahmand-kit/kit"))
+        from align_voice import align, write_srt
+        align(words, ts, lambda w: SPOKEN.get(w, SPOKEN.get(w.strip(",.:?!"), 1)))
+        write_srt(words, WORK / "captions.srt")
         total = round(words[-1]["end"] + 1.6, 2)
         line_at = {}
         for w in words: line_at.setdefault(w["line"], w["at"])
