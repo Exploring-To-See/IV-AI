@@ -8,7 +8,7 @@
 // timer, the 660 m ruler, the hook card). Timings come from work/voices.json (ESTIMATED until the voice exists).
 import { C, ease, clamp01 } from "/templates/brahmand-kit/kit/core.js";
 import { earth } from "/templates/brahmand-kit/kit/props.js";
-import * as fx from "/templates/brahmand-kit/kit/fx.mjs";
+import * as fx from "./fx.mjs"; // copy of templates/brahmand-kit/kit/fx.mjs (re-copy before a final render if the kit copy changed)
 
 const ART = "/productions/brahmand/style-frame/assets/art";
 const loadImg = (src) => new Promise((r, e) => { const i = new Image(); i.onload = () => r(i); i.onerror = e; i.src = src; });
@@ -106,20 +106,6 @@ function grainVignette(kit, S, t, vig = 0.55) {
   const v = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.78); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, `rgba(0,0,0,${vig})`); g.fillStyle = v; g.fillRect(-W * 0.1, -H * 0.1, W * 1.2, H * 1.2);
   const k = Math.floor(t * 15); g.save(); g.globalAlpha = 0.07; g.globalCompositeOperation = "overlay";
   const ox = (k * 137) % 512, oy = (k * 251) % 512; for (let x = -ox; x < W; x += 512) for (let y = -oy; y < H; y += 512) g.drawImage(S.grain, x, y); g.restore();
-}
-function captions(kit, S, t) {
-  const g = kit.g, U = kit.U, W = kit.w; const c0 = S.chunks.find((c) => t >= c.at && t < c.until); if (!c0 || t > S.end + 0.3) return;
-  const c = { ...c0, words: c0.words.filter((x) => !/^kal\W*$/i.test(x.w)) }; if (!c.words.length) return; // house rule: never "Kal" on screen
-  const y = 770 * U, size = 40 * U; g.save(); g.font = `800 ${size}px Mukta`; g.letterSpacing = "0px"; g.textBaseline = "middle";
-  const sp = g.measureText(" ").width, ws = c.words.map((x) => g.measureText(x.w).width); const total = ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
-  const sc = Math.min(1, (W * 0.86) / total); g.translate(W / 2, y); g.scale(sc, sc); let x = -total / 2;
-  c.words.forEach((wd, i) => {
-    const on = t >= wd.at, pop = on ? 1 + 0.1 * (1 - fx.outQuart((t - wd.at) / 0.18)) : 1; // a settle, not a bounce
-    g.save(); g.translate(x + ws[i] / 2, 0); g.scale(pop, pop); g.textAlign = "center";
-    g.lineWidth = size * 0.2; g.strokeStyle = "rgba(6,9,21,0.9)"; g.lineJoin = "round"; g.strokeText(wd.w, 0, 0);
-    g.fillStyle = on ? (wd.key ? C.marigold : C.star) : "rgba(245,240,230,0.5)"; g.fillText(wd.w, 0, 0); g.restore(); x += ws[i] + sp;
-  });
-  g.restore();
 }
 /** the hook card (cover words, launch/kit-v2/src/cover-words.json "cover-r3-muons"); leaves at 2.8 s into its masks */
 function hookCard(kit, t) {
@@ -288,17 +274,17 @@ export function frame(kit, S, t) {
     case "limb": { // paid clip (row 2): IV-AI at the atmosphere's edge
       B(FLAT); clipShot(kit, S, t, 1.02); grainVignette(kit, S, t, 0.4); fx.scrim(g, 0, 150 * U, 0.6);
       fx.tag(g, { x: W / 2, y: 58 * U, t, t0: s.t0 + 0.3, code: "LOG 003", label: "SEASON 1 · TIME", out: s.t1 - 0.3 });
-      const te = at("einstein"); if (t > te - 0.4) { fx.scrim(g, 720 * U, 560 * U, 0.7 * fx.outQuart(fx.prog(t, te - 0.4, 0.5))); fx.headline(g, { x: W / 2, y: 662 * U, size: 34 * U, lines: ["*EINSTEIN* HAS THE ANSWER"], t, t0: te, maxW: 480 * U }); }
+      const te = at("einstein"); if (t > te - 0.4) { const sa = 0.7 * fx.outQuart(fx.prog(t, te - 0.4, 0.5)); fx.scrim(g, 700 * U, 560 * U, sa); fx.scrim(g, 700 * U, 800 * U, sa); fx.headline(g, { x: W / 2, y: 662 * U, size: 34 * U, lines: ["*EINSTEIN* HAS THE ANSWER"], t, t0: te, maxW: 480 * U }); }
       break;
     }
     case "shower": { // cosmic rays hit the top of the atmosphere; a spray of muons (kit Earth limb)
       B({ mode: "space", cam: { pos: [0, 0.55, 2.9], target: [0, 1.25, 0], fov: 34 }, starGain: 1.1 }); earthShown = true;
       S.earth.visible = true; S.earth.userData.update(t); S.earth.children[0].rotation.y = -2.6 + 0.01 * t; S.earth.children[1].rotation.y = -2.58 + 0.012 * t;
       grainVignette(kit, S, t, 0.45);
-      const th = at("hit"), H0 = [300 * U, 548 * U], ts = th - 1.4;
+      const th = at("hit"), H0 = [300 * U, 548 * U], ts = Math.min(th - 1.2, at("cosmic") - 0.3);
       for (let i = 0; i < 3; i++) { const t0 = at("particles") + i * 0.5, k = fx.prog(t, t0, 0.7); if (k > 0 && k < 1) muon(g, U, (120 + i * 150 + 200 * k) * U, (-30 + 380 * k) * U, { trail: 140, ang: -0.5, r: 4, a: 0.8 * (1 - k) }); }
       if (t > ts) { // the hero ray: in from the top right, hits at "hit"
-        const k = fx.inOutCubic(fx.prog(t, ts, th - ts)), x0 = 520 * U, y0 = -40 * U, hx = x0 + (H0[0] - x0) * k, hy = y0 + (H0[1] - y0) * k;
+        const k = fx.prog(t, ts, th - ts), x0 = 510 * U, y0 = 30 * U, hx = x0 + (H0[0] - x0) * k, hy = y0 + (H0[1] - y0) * k;
         if (t < th + 0.05) { g.save(); g.strokeStyle = "rgba(255,236,200,0.85)"; g.lineWidth = 3 * U; g.lineCap = "round"; const tail = 0.35; g.beginPath(); g.moveTo(hx - (H0[0] - x0) * tail, hy - (H0[1] - y0) * tail); g.lineTo(hx, hy); g.stroke(); g.restore(); muon(g, U, hx, hy, { trail: 0, r: 6 }); }
         if (t < th) fx.callout(g, { pts: [[hx, hy], [hx - 40 * U, hy - 40 * U], [hx - 150 * U, hy - 40 * U]], side: "tail", label: "COSMIC RAY", t, t0: at("cosmic"), out: at("atmosphere") - 0.25 });
       }
@@ -428,6 +414,7 @@ export function frame(kit, S, t) {
     case "ooty": { // paid clip (row 14): IV-AI over Ooty's hills into a tube hall. An illustration, not the real building.
       B(FLAT); clipShot(kit, S, t, 1.02); grainVignette(kit, S, t, 0.4); fx.scrim(g, 0, 270 * U, 0.75);
       const tg = at("grapes-3");
+      fx.headline(g, { x: W / 2, y: 120 * U, size: 36 * U, lines: ["STILL COUNTED", "*TODAY*"], t, t0: s.t0 + 0.2, out: at("ooty") - 0.3, maxW: 470 * U });
       kicker(kit, t, at("ooty") - 0.1, "OOTY · TIFR", 74, { size: 16 });
       fx.headline(g, { x: W / 2, y: 146 * U, size: 58 * U, lines: ["*GRAPES-3*"], t, t0: tg - 0.1 });
       fx.headline(g, { x: W / 2, y: 194 * U, size: 17 * U, lines: ["WORLD’S LARGEST MUON TELESCOPE"], t, t0: at("duniya") - 0.1, face: "Mukta", track: 0.12, color: C.star, maxW: 490 * U });
@@ -468,6 +455,7 @@ export function frame(kit, S, t) {
       const [x, y, sz, rot] = move(kit, t, s.t0, [W / 2, 330 * U, 0.46 * W], [W / 2, 360 * U, 0.5 * W], { kind: "glide", dur: 0.8 });
       const sulky = t > at("jealousy") - 0.2;
       drawIvai(kit, S, t, x, y, sz, { rot: rot + (sulky ? -0.08 : 0), look, eyes: sulky ? "squint" : undefined, brows: sulky ? "worry" : t > tz ? "up" : undefined, rest: "hmm" });
+      fx.headline(g, { x: W / 2, y: 120 * U, size: 38 * U, lines: [{ s: "FASTER THAN ME.", t0: tz - 0.1 }, { s: "*A LITTLE JEALOUS*", t0: at("jealousy") - 0.1 }], t, t0: tz - 0.1, maxW: 470 * U });
       break;
     }
     case "tease": { // sign-off; tomorrow's log; the end card
@@ -488,6 +476,5 @@ export function frame(kit, S, t) {
   g.restore(); // the camera push
   fx.cutFx(kit, t, S.cuts);
   if (earthShown) { g.save(); g.letterSpacing = "0px"; g.font = `800 ${9 * U}px Mukta`; g.textAlign = "right"; g.textBaseline = "middle"; g.fillStyle = "rgba(169,177,214,0.72)"; g.fillText("Earth maps: Solar System Scope, CC BY 4.0", W - 14 * U, 942 * U); g.restore(); }
-  captions(kit, S, t);
-  return kit.finish();
+  return kit.finish(); // no burned-in word captions (Ishan, 10 Nov): English on-screen lines carry it; closed captions ship as work/captions.srt
 }

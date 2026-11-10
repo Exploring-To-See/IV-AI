@@ -1,0 +1,239 @@
+1
+00:00:00,213 --> 00:00:02,469
+Tum roz thoda sa future mein jaate ho.
+
+2
+00:00:02,560 --> 00:00:03,834
+Ye fark ignore karo,
+
+3
+00:00:03,840 --> 00:00:06,607
+toh tumhara map roz lagbhag 10 km galat.
+
+4
+00:00:06,784 --> 00:00:07,936
+Main IV-AI hoon,
+
+5
+00:00:07,936 --> 00:00:08,832
+ek satellite.
+
+6
+00:00:08,832 --> 00:00:10,648
+Aur ye meri family ki kahani hai.
+
+7
+00:00:10,648 --> 00:00:11,672
+Mere cousins,
+
+8
+00:00:11,672 --> 00:00:12,818
+GPS satellites.
+
+9
+00:00:13,294 --> 00:00:16,067
+20,200 km upar,
+
+10
+00:00:16,067 --> 00:00:17,298
+din mein Earth ke do round.
+
+11
+00:00:17,688 --> 00:00:19,432
+Har ek ke andar atomic clocks.
+
+12
+00:00:19,887 --> 00:00:22,234
+Tumhara phone chaar ya zyada satellites ke
+
+13
+00:00:22,234 --> 00:00:23,300
+signals pakadta hai.
+
+14
+00:00:23,300 --> 00:00:24,324
+Phir check karta hai:
+
+15
+00:00:24,324 --> 00:00:25,903
+kaun sa kitni der mein aaya.
+
+16
+00:00:25,903 --> 00:00:27,866
+Time ko speed of light se multiply karo,
+
+17
+00:00:27,866 --> 00:00:28,934
+distance mil gaya.
+
+18
+00:00:28,956 --> 00:00:30,006
+Chaar distances,
+
+19
+00:00:30,023 --> 00:00:31,004
+ek point.
+
+20
+00:00:31,004 --> 00:00:32,054
+Wo point ho tum.
+
+21
+00:00:32,412 --> 00:00:33,558
+Bas ek problem hai.
+
+22
+00:00:33,564 --> 00:00:36,337
+Light ek nanosecond mein 30 centimetre chalti hai.
+
+23
+00:00:36,337 --> 00:00:37,825
+Clock ek nanosecond galat,
+
+24
+00:00:37,916 --> 00:00:39,702
+tum 30 centimetre idhar-udhar.
+
+25
+00:00:39,808 --> 00:00:42,454
+Isliye hamare clocks 20 se 30 nanoseconds
+
+26
+00:00:42,454 --> 00:00:43,642
+tak accurate chahiye.
+
+27
+00:00:43,691 --> 00:00:44,965
+Yahin aate hain Einstein.
+
+28
+00:00:45,270 --> 00:00:47,226
+Unki 1915 waali theory:
+
+29
+00:00:47,403 --> 00:00:48,677
+gravity jitni kam,
+
+30
+00:00:48,768 --> 00:00:49,818
+clock utna fast.
+
+31
+00:00:50,077 --> 00:00:53,413
+Upar hamara clock roz 45 microseconds aage.
+
+32
+00:00:53,618 --> 00:00:56,903
+Par hum 14,000 km/h pe bhaag bhi rahe hain.
+
+33
+00:00:56,903 --> 00:00:59,116
+Aur speed clock ko slow karti hai:
+
+34
+00:00:59,207 --> 00:01:00,787
+7 microseconds peeche.
+
+35
+00:01:00,806 --> 00:01:01,275
+Net:
+
+36
+00:01:01,275 --> 00:01:04,369
+hamara clock roz 38 microseconds aage.
+
+37
+00:01:04,432 --> 00:01:05,456
+Chhota lagta hai na?
+
+38
+00:01:05,456 --> 00:01:08,656
+Ek microsecond mein light 300 metre chalti hai.
+
+39
+00:01:08,656 --> 00:01:09,845
+Yaad hai wo 10 km?
+
+40
+00:01:10,022 --> 00:01:11,031
+Yahin se aata hai.
+
+41
+00:01:11,031 --> 00:01:13,591
+Isliye engineers launch se pehle hamare clocks
+
+42
+00:01:13,591 --> 00:01:15,042
+thode slow set karte hain.
+
+43
+00:01:15,042 --> 00:01:16,629
+Baaki phone sambhal leta hai.
+
+44
+00:01:16,663 --> 00:01:17,943
+Clock kitna zaroori hai,
+
+45
+00:01:17,943 --> 00:01:19,047
+India ne bhi dekha.
+
+46
+00:01:19,138 --> 00:01:20,546
+ISRO ka apna system hai:
+
+47
+00:01:20,546 --> 00:01:21,349
+NavIC.
+
+48
+00:01:21,349 --> 00:01:22,928
+2017 mein khabar aayi:
+
+49
+00:01:22,928 --> 00:01:27,963
+uske satellite IRNSS-1A ke teeno atomic clocks
+
+50
+00:01:27,963 --> 00:01:28,859
+fail ho gaye.
+
+51
+00:01:28,859 --> 00:01:30,076
+Satellite zinda tha.
+
+52
+00:01:30,138 --> 00:01:31,120
+Par clock gaya,
+
+53
+00:01:31,120 --> 00:01:32,895
+toh uska location waala kaam gaya.
+
+54
+00:01:32,895 --> 00:01:34,345
+Toh mere comparison mein,
+
+55
+00:01:34,345 --> 00:01:37,511
+tum roz 38 microseconds kam age karte ho.
+
+56
+00:01:37,545 --> 00:01:38,732
+Thoda sa future mein.
+
+57
+00:01:38,732 --> 00:01:39,585
+Tomorrow:
+
+58
+00:01:39,585 --> 00:01:43,703
+1971 mein chaar atomic clocks plane se duniya ghoome.
+
+59
+00:01:43,766 --> 00:01:44,492
+Wapas aaye,
+
+60
+00:01:44,492 --> 00:01:45,558
+toh time match nahi hua.
