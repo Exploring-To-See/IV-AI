@@ -5,6 +5,7 @@
 import fs from 'fs';
 import path from 'path';
 import http from 'http';
+import crypto from 'crypto';
 import { execFileSync } from 'child_process';
 import { createRequire } from 'module';
 
@@ -19,9 +20,15 @@ const W = +opt('w', 540), H = +opt('h', 960), FPS = +opt('fps', 24);
 const id = path.basename(partDir);
 const mod = fs.readdirSync(partDir).find((f) => f.endsWith('.js'));
 const voiceWav = path.join(partDir, 'work', 'voice-mix.wav');
-if (opt('still', null) === null && !fs.existsSync(voiceWav)) {
-  // voice-mix.wav is gitignored; master it from the committed voice-mix.mp3 (free, local): tools/master.mjs
-  console.log('no work/voice-mix.wav: running node templates/brahmand-kit/tools/master.mjs ' + path.relative(ROOT, partDir));
+// voice-mix.wav is gitignored; master it from the committed voice-mix.mp3 (free, local): tools/master.mjs. Also re-master when
+// the local wav is not the one loudness.json records (an older master, e.g. from before a work/cuts.json edit).
+const loudRec = path.join(partDir, 'work', 'loudness.json');
+const wavStale = () => { try { const r = JSON.parse(fs.readFileSync(loudRec, 'utf8')); return r.output.sha256 !== crypto.createHash('sha256').update(fs.readFileSync(voiceWav)).digest('hex'); } catch { return false; } };
+if (opt('still', null) === null && (!fs.existsSync(voiceWav) || wavStale())) {
+  const stale = fs.existsSync(voiceWav);
+  // Move a stale master aside (never delete it) so master.mjs can't mistake an old output for new voices and cut it twice.
+  if (stale) fs.renameSync(voiceWav, path.join(partDir, 'work', 'voice-mix.stale.wav'));
+  console.log((stale ? 'work/voice-mix.wav differs from loudness.json (moved to voice-mix.stale.wav)' : 'no work/voice-mix.wav') + ': running node templates/brahmand-kit/tools/master.mjs ' + path.relative(ROOT, partDir));
   try { execFileSync(process.execPath, [path.join(ROOT, 'templates/brahmand-kit/tools/master.mjs'), partDir], { stdio: 'inherit', cwd: ROOT }); }
   catch { console.error('mastering failed: run node templates/brahmand-kit/tools/master.mjs <part> and read its output'); process.exit(1); }
 }

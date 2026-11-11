@@ -17,41 +17,60 @@
  },
  "before": {
   "as_is": {
-   "integrated_lufs": -16.04,
+   "integrated_lufs": -16.05,
    "true_peak_dbtp": -1.25,
-   "lra_lu": 4.4,
+   "lra_lu": 4,
    "pass_loudness": false,
    "pass_true_peak": false
   },
   "as_dual_mono_stereo": {
-   "integrated_lufs": -13.03,
+   "integrated_lufs": -13.04,
    "true_peak_dbtp": -1.25,
-   "lra_lu": 4.5,
+   "lra_lu": 4,
    "pass_loudness": false,
    "pass_true_peak": false
   }
  },
+ "cuts": {
+  "file": "productions/brahmand/parts/ep01-part1/work/cuts.json",
+  "sha256": "61ce4ea3d2955e97ec05f9432fb8ff872ea9b87fd633793f307817424638e928",
+  "sample_rate": 48000,
+  "fade_ms": 4,
+  "removed_samples": 22400,
+  "removed_s": 0.466667,
+  "cuts": [
+   {
+    "at": 2.2,
+    "remove": 0.466667,
+    "at_sample": 105600,
+    "remove_samples": 22400
+   }
+  ]
+ },
+ "previous_outputs": [
+  "a77037b08e4829f3e41ca6743796e715cbfbd8c493e302959b4f35073ecbc847"
+ ],
  "output": {
   "file": "productions/brahmand/parts/ep01-part1/work/voice-mix.wav",
-  "sha256": "a77037b08e4829f3e41ca6743796e715cbfbd8c493e302959b4f35073ecbc847",
+  "sha256": "eae5c7e64954d418d0d13289f93cdfaf442705f99030ab690d2ec442cbf48b1d",
   "codec": "pcm_s16le",
   "channels": 2,
   "sample_rate": 48000,
-  "duration_s": 104.674,
+  "duration_s": 104.207,
   "loudnorm_mode": "linear"
  },
  "after_wav": {
-  "integrated_lufs": -14.01,
-  "true_peak_dbtp": -2.22,
-  "lra_lu": 4.5,
+  "integrated_lufs": -14,
+  "true_peak_dbtp": -2.21,
+  "lra_lu": 4,
   "pass_loudness": true,
   "pass_true_peak": true
  },
  "after_aac": {
   "encode": "aac 160k stereo, as render.mjs muxes",
-  "integrated_lufs": -14.06,
-  "true_peak_dbtp": -1.76,
-  "lra_lu": 4.5,
+  "integrated_lufs": -14.05,
+  "true_peak_dbtp": -1.82,
+  "lra_lu": 4,
   "pass_loudness": true,
   "pass_true_peak": true
  },

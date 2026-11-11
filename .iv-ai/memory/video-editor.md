@@ -20,3 +20,7 @@
 - 2026-11-08: write master wavs with -map_metadata -1 -fflags +bitexact -flags:a +bitexact so the sha256 repeats on every run.
 - 2026-11-08: a 12 s excerpt of a -14 LUFS master read -15.1; judge loudness on the full-length file only.
 - 2026-11-08: the Brahmand kit needs a global Playwright fallback; productions/brahmand/brand/src has no node_modules in a fresh clone.
+- 2026-11-12 Brahmand: Sarvam's in-line pauses are digital silence; cut them sample-accurately (atrim by sample, 4 ms fades) and leave about 0.2 s of breath.
+- 2026-11-12: keep cuts as data (work/cuts.json + *.uncut.json), never rewrite the paid mp3; tighten.py --check catches timings that drift from uncut+cuts.
+- 2026-11-12: key overlay fades to word ends (wordEnd), not fixed seconds.
+- 2026-11-12: a stale local wav must be moved aside before re-mastering, or master.mjs takes the old output as new voices and cuts it twice.

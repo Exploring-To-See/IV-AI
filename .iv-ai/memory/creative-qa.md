@@ -17,3 +17,6 @@
 - 2026-11-11: measure caption line widths in the browser against the rail line; a character limit in a code comment is not a width.
 - 2026-11-11: a still's hash can depend on the previous render time, not only on being first after load; hash stills alone and after a neighbour.
 - 2026-11-11: feed a checker a desynced input too; "in sync" needs its own check (rechunk --check doesn't test sync yet).
+- 2026-11-12: when a tool re-masters 'stale' outputs, test a stale file made by a different build.
+- 2026-11-12: check lip sync after a cut by scoring mouth-open frames against audio energy before and after, with zero offset.
+- 2026-11-12: say whether a hook score rests on the on-screen text or the spoken twist; Part 1's twist starts at 2.30 s.

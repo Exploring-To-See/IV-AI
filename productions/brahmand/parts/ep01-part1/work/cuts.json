@@ -1,0 +1,6 @@
+{
+ "note": "Times on the original (uncut) timeline, seconds. Applied by templates/brahmand-kit/tools/tighten.py (timings) and tools/master.mjs (audio). Remove values are whole 30 fps frames.",
+ "cuts": [
+  {"at": 2.2, "remove": 0.466667, "why": "Hook, 2026-11-12: 0.64 s of dead air (digital silence 2.36 to 2.71 s) between 'rakhi.' and 'Aur ek bhi mehmaan nahi aaya.'; keeps a 0.18 s breath so the promise in the hook text is spoken while the hook is on screen"}
+ ]
+}

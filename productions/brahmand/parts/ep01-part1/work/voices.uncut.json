@@ -1,0 +1,1531 @@
+{
+ "fps": 30,
+ "total": 104.674,
+ "lines": [
+  {
+   "who": "ivai",
+   "start": 0.0,
+   "end": 4.453,
+   "dur": 4.453,
+   "tts": [
+    "स्टीफ़न हॉकिंग ने एक पार्टी रखी।",
+    "और एक भी मेहमान नहीं आया।"
+   ],
+   "caption": [
+    "*Stephen Hawking* ne ek party rakhi.",
+    "Aur *ek bhi mehmaan nahi* aaya."
+   ],
+   "chunks": [
+    {
+     "text": "*Stephen Hawking* ne ek party",
+     "at": 0.01,
+     "until": 1.69
+    },
+    {
+     "text": "rakhi. Aur *ek bhi mehmaan*",
+     "at": 1.69,
+     "until": 3.82
+    },
+    {
+     "text": "*nahi* aaya.",
+     "at": 3.82,
+     "until": 4.57
+    }
+   ],
+   "words": [
+    {
+     "w": "*Stephen",
+     "at": 0.01
+    },
+    {
+     "w": "Hawking*",
+     "at": 0.44
+    },
+    {
+     "w": "ne",
+     "at": 0.89
+    },
+    {
+     "w": "ek",
+     "at": 1.04
+    },
+    {
+     "w": "party",
+     "at": 1.35
+    },
+    {
+     "w": "rakhi.",
+     "at": 1.69
+    },
+    {
+     "w": "Aur",
+     "at": 2.77
+    },
+    {
+     "w": "*ek",
+     "at": 2.97
+    },
+    {
+     "w": "bhi",
+     "at": 3.23
+    },
+    {
+     "w": "mehmaan",
+     "at": 3.42
+    },
+    {
+     "w": "nahi*",
+     "at": 3.82
+    },
+    {
+     "w": "aaya.",
+     "at": 4.07
+    }
+   ]
+  },
+  {
+   "who": "ivai",
+   "start": 4.753,
+   "end": 12.568,
+   "dur": 7.815,
+   "tts": [
+    "अट्ठाईस जून, दो हज़ार नौ, कैम्ब्रिज।",
+    "गुब्बारे, शैम्पेन, खाना, सब तैयार था।"
+   ],
+   "caption": [
+    "*28 June 2009*, Cambridge.",
+    "Gubbare, champagne, khaana, sab taiyaar tha."
+   ],
+   "chunks": [
+    {
+     "text": "*28 June 2009*, Cambridge.",
+     "at": 4.763,
+     "until": 7.103
+    },
+    {
+     "text": "Gubbare, champagne, khaana,",
+     "at": 7.103,
+     "until": 10.243
+    },
+    {
+     "text": "sab taiyaar tha.",
+     "at": 10.243,
+     "until": 12.733
+    }
+   ],
+   "words": [
+    {
+     "w": "*28",
+     "at": 4.763
+    },
+    {
+     "w": "June",
+     "at": 5.103
+    },
+    {
+     "w": "2009*,",
+     "at": 5.463
+    },
+    {
+     "w": "Cambridge.",
+     "at": 5.863
+    },
+    {
+     "w": "Gubbare,",
+     "at": 7.103
+    },
+    {
+     "w": "champagne,",
+     "at": 8.263
+    },
+    {
+     "w": "khaana,",
+     "at": 9.373
+    },
+    {
+     "w": "sab",
+     "at": 10.243
+    },
+    {
+     "w": "taiyaar",
+     "at": 10.983
+    },
+    {
+     "w": "tha.",
+     "at": 12.133
+    }
+   ]
+  },
+  {
+   "who": "ishu",
+   "start": 13.268,
+   "end": 16.088,
+   "dur": 2.82,
+   "tts": [
+    "क्यों?",
+    "इतने बड़े वैज्ञानिक की पार्टी में, कोई नहीं?"
+   ],
+   "caption": [
+    "*Kyun?*",
+    "Itne bade vaigyanik ki party mein koi nahi?"
+   ],
+   "chunks": [
+    {
+     "text": "*Kyun?* Itne bade vaigyanik",
+     "at": 13.298,
+     "until": 14.738
+    },
+    {
+     "text": "ki party mein koi nahi?",
+     "at": 14.738,
+     "until": 16.248
+    }
+   ],
+   "words": [
+    {
+     "w": "*Kyun?*",
+     "at": 13.298
+    },
+    {
+     "w": "Itne",
+     "at": 13.518
+    },
+    {
+     "w": "bade",
+     "at": 14.068
+    },
+    {
+     "w": "vaigyanik",
+     "at": 14.298
+    },
+    {
+     "w": "ki",
+     "at": 14.738
+    },
+    {
+     "w": "party",
+     "at": 14.878
+    },
+    {
+     "w": "mein",
+     "at": 15.268
+    },
+    {
+     "w": "koi",
+     "at": 15.508
+    },
+    {
+     "w": "nahi?",
+     "at": 15.768
+    }
+   ]
+  },
+  {
+   "who": "ivai",
+   "start": 16.388,
+   "end": 25.048,
+   "dur": 8.66,
+   "tts": [
+    "क्योंकि इनविटेशन, पार्टी ख़त्म होने के बाद भेजा गया।",
+    "आ सकता था सिर्फ़ वो, जो भविष्य से टाइम ट्रैवल करके आए।"
+   ],
+   "caption": [
+    "Kyunki invitation *party ke baad* bheja gaya.",
+    "Aa sakta tha sirf woh jo *future se* time travel karke aaye."
+   ],
+   "chunks": [
+    {
+     "text": "Kyunki invitation *party ke*",
+     "at": 16.398,
+     "until": 18.568
+    },
+    {
+     "text": "*baad* bheja gaya.",
+     "at": 18.568,
+     "until": 19.678
+    },
+    {
+     "text": "Aa sakta tha sirf woh",
+     "at": 19.678,
+     "until": 22.018
+    },
+    {
+     "text": "jo *future se* time travel",
+     "at": 22.018,
+     "until": 24.128
+    },
+    {
+     "text": "karke aaye.",
+     "at": 24.128,
+     "until": 25.198
+    }
+   ],
+   "words": [
+    {
+     "w": "Kyunki",
+     "at": 16.398
+    },
+    {
+     "w": "invitation",
+     "at": 17.048
+    },
+    {
+     "w": "*party",
+     "at": 17.888
+    },
+    {
+     "w": "ke",
+     "at": 18.378
+    },
+    {
+     "w": "baad*",
+     "at": 18.568
+    },
+    {
+     "w": "bheja",
+     "at": 18.918
+    },
+    {
+     "w": "gaya.",
+     "at": 19.328
+    },
+    {
+     "w": "Aa",
+     "at": 19.678
+    },
+    {
+     "w": "sakta",
+     "at": 20.208
+    },
+    {
+     "w": "tha",
+     "at": 20.728
+    },
+    {
+     "w": "sirf",
+     "at": 21.038
+    },
+    {
+     "w": "woh",
+     "at": 21.358
+    },
+    {
+     "w": "jo",
+     "at": 22.018
+    },
+    {
+     "w": "*future",
+     "at": 22.558
+    },
+    {
+     "w": "se*",
+     "at": 23.038
+    },
+    {
+     "w": "time",
+     "at": 23.238
+    },
+    {
+     "w": "travel",
+     "at": 23.648
+    },
+    {
+     "w": "karke",
+     "at": 24.128
+    },
+    {
+     "w": "aaye.",
+     "at": 24.628
+    }
+   ]
+  },
+  {
+   "who": "ishu",
+   "start": 25.648,
+   "end": 29.293,
+   "dur": 3.644,
+   "tts": [
+    "ओह!",
+    "तो ये पार्टी असल में एक एक्सपेरिमेंट था!"
+   ],
+   "caption": [
+    "Oh!",
+    "Toh ye party asal mein ek *experiment* tha!"
+   ],
+   "chunks": [
+    {
+     "text": "Oh! Toh ye party asal mein",
+     "at": 25.658,
+     "until": 27.888
+    },
+    {
+     "text": "ek *experiment* tha!",
+     "at": 27.888,
+     "until": 29.438
+    }
+   ],
+   "words": [
+    {
+     "w": "Oh!",
+     "at": 25.658
+    },
+    {
+     "w": "Toh",
+     "at": 25.838
+    },
+    {
+     "w": "ye",
+     "at": 26.088
+    },
+    {
+     "w": "party",
+     "at": 26.268
+    },
+    {
+     "w": "asal",
+     "at": 27.178
+    },
+    {
+     "w": "mein",
+     "at": 27.548
+    },
+    {
+     "w": "ek",
+     "at": 27.888
+    },
+    {
+     "w": "*experiment*",
+     "at": 28.078
+    },
+    {
+     "w": "tha!",
+     "at": 28.898
+    }
+   ]
+  },
+  {
+   "who": "ishu",
+   "start": 29.593,
+   "end": 32.191,
+   "dur": 2.599,
+   "tts": [
+    "तो बात ख़त्म?",
+    "टाइम ट्रैवल नामुमकिन है?"
+   ],
+   "caption": [
+    "Toh baat khatam?",
+    "Time travel *naamumkin* hai?"
+   ],
+   "chunks": [
+    {
+     "text": "Toh baat khatam?",
+     "at": 29.623,
+     "until": 30.893
+    },
+    {
+     "text": "Time travel *naamumkin* hai?",
+     "at": 30.893,
+     "until": 32.343
+    }
+   ],
+   "words": [
+    {
+     "w": "Toh",
+     "at": 29.623
+    },
+    {
+     "w": "baat",
+     "at": 29.783
+    },
+    {
+     "w": "khatam?",
+     "at": 30.053
+    },
+    {
+     "w": "Time",
+     "at": 30.893
+    },
+    {
+     "w": "travel",
+     "at": 31.093
+    },
+    {
+     "w": "*naamumkin*",
+     "at": 31.383
+    },
+    {
+     "w": "hai?",
+     "at": 31.923
+    }
+   ]
+  },
+  {
+   "who": "ivai",
+   "start": 32.991,
+   "end": 42.233,
+   "dur": 9.242,
+   "tts": [
+    "इतनी जल्दी नहीं, इशू।",
+    "एक तरह का टाइम ट्रैवल, साबित हो चुका है।",
+    "हवाई जहाज़ में, लैब में, और तुम्हारी जेब के फ़ोन में भी।"
+   ],
+   "caption": [
+    "Itni jaldi nahi, *Ishu*.",
+    "Ek tarah ka time travel *saabit* ho chuka hai:",
+    "hawai jahaz mein, lab mein, aur tumhari jeb ke *phone* mein bhi."
+   ],
+   "chunks": [
+    {
+     "text": "Itni jaldi nahi, *Ishu*.",
+     "at": 33.001,
+     "until": 34.131
+    },
+    {
+     "text": "Ek tarah ka time travel",
+     "at": 34.131,
+     "until": 36.251
+    },
+    {
+     "text": "*saabit* ho chuka hai:",
+     "at": 36.251,
+     "until": 37.761
+    },
+    {
+     "text": "hawai jahaz mein,",
+     "at": 37.761,
+     "until": 39.181
+    },
+    {
+     "text": "lab mein,",
+     "at": 39.181,
+     "until": 39.681
+    },
+    {
+     "text": "aur tumhari jeb ke *phone*",
+     "at": 39.681,
+     "until": 41.621
+    },
+    {
+     "text": "mein bhi.",
+     "at": 41.621,
+     "until": 42.341
+    }
+   ],
+   "words": [
+    {
+     "w": "Itni",
+     "at": 33.001
+    },
+    {
+     "w": "jaldi",
+     "at": 33.301
+    },
+    {
+     "w": "nahi,",
+     "at": 33.611
+    },
+    {
+     "w": "*Ishu*.",
+     "at": 33.871
+    },
+    {
+     "w": "Ek",
+     "at": 34.131
+    },
+    {
+     "w": "tarah",
+     "at": 34.861
+    },
+    {
+     "w": "ka",
+     "at": 35.331
+    },
+    {
+     "w": "time",
+     "at": 35.601
+    },
+    {
+     "w": "travel",
+     "at": 35.891
+    },
+    {
+     "w": "*saabit*",
+     "at": 36.251
+    },
+    {
+     "w": "ho",
+     "at": 36.661
+    },
+    {
+     "w": "chuka",
+     "at": 36.811
+    },
+    {
+     "w": "hai:",
+     "at": 37.201
+    },
+    {
+     "w": "hawai",
+     "at": 37.761
+    },
+    {
+     "w": "jahaz",
+     "at": 38.071
+    },
+    {
+     "w": "mein,",
+     "at": 38.431
+    },
+    {
+     "w": "lab",
+     "at": 39.181
+    },
+    {
+     "w": "mein,",
+     "at": 39.391
+    },
+    {
+     "w": "aur",
+     "at": 39.681
+    },
+    {
+     "w": "tumhari",
+     "at": 40.301
+    },
+    {
+     "w": "jeb",
+     "at": 40.811
+    },
+    {
+     "w": "ke",
+     "at": 41.061
+    },
+    {
+     "w": "*phone*",
+     "at": 41.301
+    },
+    {
+     "w": "mein",
+     "at": 41.621
+    },
+    {
+     "w": "bhi.",
+     "at": 41.881
+    }
+   ]
+  },
+  {
+   "who": "ishu",
+   "start": 42.533,
+   "end": 43.447,
+   "dur": 0.914,
+   "tts": [
+    "मेरे फ़ोन में?"
+   ],
+   "caption": [
+    "Mere *phone* mein?"
+   ],
+   "chunks": [
+    {
+     "text": "Mere *phone* mein?",
+     "at": 42.563,
+     "until": 43.663
+    }
+   ],
+   "words": [
+    {
+     "w": "Mere",
+     "at": 42.563
+    },
+    {
+     "w": "*phone*",
+     "at": 42.813
+    },
+    {
+     "w": "mein?",
+     "at": 43.153
+    }
+   ]
+  },
+  {
+   "who": "ishu",
+   "start": 44.147,
+   "end": 49.306,
+   "dur": 5.159,
+   "tts": [
+    "पर पहले ये बताओ, टाइम तो टाइम है ना?",
+    "मेरी घड़ी और तुम्हारी घड़ी, एक ही रफ़्तार से चलती हैं।"
+   ],
+   "caption": [
+    "Par pehle ye batao: *time toh time hai* na?",
+    "Meri ghadi aur tumhari ghadi ek hi raftaar se chalti hain."
+   ],
+   "chunks": [
+    {
+     "text": "Par pehle ye batao:",
+     "at": 44.187,
+     "until": 44.937
+    },
+    {
+     "text": "*time toh time hai* na?",
+     "at": 44.937,
+     "until": 46.177
+    },
+    {
+     "text": "Meri ghadi aur tumhari ghadi",
+     "at": 46.177,
+     "until": 47.677
+    },
+    {
+     "text": "ek hi raftaar se chalti hain.",
+     "at": 47.677,
+     "until": 49.427
+    }
+   ],
+   "words": [
+    {
+     "w": "Par",
+     "at": 44.187
+    },
+    {
+     "w": "pehle",
+     "at": 44.367
+    },
+    {
+     "w": "ye",
+     "at": 44.597
+    },
+    {
+     "w": "batao:",
+     "at": 44.707
+    },
+    {
+     "w": "*time",
+     "at": 44.937
+    },
+    {
+     "w": "toh",
+     "at": 45.567
+    },
+    {
+     "w": "time",
+     "at": 45.717
+    },
+    {
+     "w": "hai*",
+     "at": 45.907
+    },
+    {
+     "w": "na?",
+     "at": 46.057
+    },
+    {
+     "w": "Meri",
+     "at": 46.177
+    },
+    {
+     "w": "ghadi",
+     "at": 46.727
+    },
+    {
+     "w": "aur",
+     "at": 46.957
+    },
+    {
+     "w": "tumhari",
+     "at": 47.117
+    },
+    {
+     "w": "ghadi",
+     "at": 47.447
+    },
+    {
+     "w": "ek",
+     "at": 47.677
+    },
+    {
+     "w": "hi",
+     "at": 48.147
+    },
+    {
+     "w": "raftaar",
+     "at": 48.257
+    },
+    {
+     "w": "se",
+     "at": 48.597
+    },
+    {
+     "w": "chalti",
+     "at": 48.707
+    },
+    {
+     "w": "hain.",
+     "at": 48.977
+    }
+   ]
+  },
+  {
+   "who": "ivai",
+   "start": 49.606,
+   "end": 58.773,
+   "dur": 9.168,
+   "tts": [
+    "न्यूटन भी यही मानते थे।",
+    "जैसे पूरे ब्रह्मांड में एक ही बड़ी घड़ी है, जो हर जगह एक साथ टिक-टिक करती है।"
+   ],
+   "caption": [
+    "*Newton* bhi yahi maante the:",
+    "poore brahmand mein jaise ek hi badi ghadi hai, jo har jagah ek saath tik-tik karti hai."
+   ],
+   "chunks": [
+    {
+     "text": "*Newton* bhi yahi maante the:",
+     "at": 49.616,
+     "until": 51.726
+    },
+    {
+     "text": "poore brahmand mein jaise",
+     "at": 51.726,
+     "until": 53.516
+    },
+    {
+     "text": "ek hi badi ghadi hai,",
+     "at": 53.516,
+     "until": 55.266
+    },
+    {
+     "text": "jo har jagah ek saath",
+     "at": 55.266,
+     "until": 56.666
+    },
+    {
+     "text": "tik-tik karti hai.",
+     "at": 56.666,
+     "until": 58.916
+    }
+   ],
+   "words": [
+    {
+     "w": "*Newton*",
+     "at": 49.616
+    },
+    {
+     "w": "bhi",
+     "at": 50.026
+    },
+    {
+     "w": "yahi",
+     "at": 50.236
+    },
+    {
+     "w": "maante",
+     "at": 50.506
+    },
+    {
+     "w": "the:",
+     "at": 50.996
+    },
+    {
+     "w": "poore",
+     "at": 51.726
+    },
+    {
+     "w": "brahmand",
+     "at": 52.156
+    },
+    {
+     "w": "mein",
+     "at": 52.686
+    },
+    {
+     "w": "jaise",
+     "at": 52.946
+    },
+    {
+     "w": "ek",
+     "at": 53.516
+    },
+    {
+     "w": "hi",
+     "at": 53.716
+    },
+    {
+     "w": "badi",
+     "at": 53.876
+    },
+    {
+     "w": "ghadi",
+     "at": 54.146
+    },
+    {
+     "w": "hai,",
+     "at": 54.486
+    },
+    {
+     "w": "jo",
+     "at": 55.266
+    },
+    {
+     "w": "har",
+     "at": 55.426
+    },
+    {
+     "w": "jagah",
+     "at": 55.646
+    },
+    {
+     "w": "ek",
+     "at": 55.966
+    },
+    {
+     "w": "saath",
+     "at": 56.126
+    },
+    {
+     "w": "tik-tik",
+     "at": 56.666
+    },
+    {
+     "w": "karti",
+     "at": 57.686
+    },
+    {
+     "w": "hai.",
+     "at": 58.446
+    }
+   ]
+  },
+  {
+   "who": "ishu",
+   "start": 59.073,
+   "end": 59.855,
+   "dur": 0.782,
+   "tts": [
+    "और ये ग़लत है?"
+   ],
+   "caption": [
+    "Aur ye *galat* hai?"
+   ],
+   "chunks": [
+    {
+     "text": "Aur ye *galat* hai?",
+     "at": 59.103,
+     "until": 60.013
+    }
+   ],
+   "words": [
+    {
+     "w": "Aur",
+     "at": 59.103
+    },
+    {
+     "w": "ye",
+     "at": 59.253
+    },
+    {
+     "w": "*galat*",
+     "at": 59.373
+    },
+    {
+     "w": "hai?",
+     "at": 59.603
+    }
+   ]
+  },
+  {
+   "who": "ivai",
+   "start": 60.455,
+   "end": 69.542,
+   "dur": 9.087,
+   "tts": [
+    "उन्नीस सौ पाँच में अल्बर्ट आइंस्टीन ने एक पेपर छापा।",
+    "उसमें एक सीधा सा नियम था, जिसने ये पूरी तस्वीर उलट दी।"
+   ],
+   "caption": [
+    "*1905* mein Albert Einstein ne ek paper chhapa.",
+    "Usmein ek seedha sa niyam tha jisne poori tasveer ulat di."
+   ],
+   "chunks": [
+    {
+     "text": "*1905* mein Albert Einstein",
+     "at": 60.465,
+     "until": 62.635
+    },
+    {
+     "text": "ne ek paper chhapa.",
+     "at": 62.635,
+     "until": 64.545
+    },
+    {
+     "text": "Usmein ek seedha sa niyam",
+     "at": 64.545,
+     "until": 66.455
+    },
+    {
+     "text": "tha jisne poori tasveer ulat di.",
+     "at": 66.455,
+     "until": 69.705
+    }
+   ],
+   "words": [
+    {
+     "w": "*1905*",
+     "at": 60.465
+    },
+    {
+     "w": "mein",
+     "at": 60.795
+    },
+    {
+     "w": "Albert",
+     "at": 61.215
+    },
+    {
+     "w": "Einstein",
+     "at": 61.885
+    },
+    {
+     "w": "ne",
+     "at": 62.635
+    },
+    {
+     "w": "ek",
+     "at": 62.835
+    },
+    {
+     "w": "paper",
+     "at": 63.075
+    },
+    {
+     "w": "chhapa.",
+     "at": 63.685
+    },
+    {
+     "w": "Usmein",
+     "at": 64.545
+    },
+    {
+     "w": "ek",
+     "at": 65.165
+    },
+    {
+     "w": "seedha",
+     "at": 65.395
+    },
+    {
+     "w": "sa",
+     "at": 65.855
+    },
+    {
+     "w": "niyam",
+     "at": 66.055
+    },
+    {
+     "w": "tha",
+     "at": 66.455
+    },
+    {
+     "w": "jisne",
+     "at": 67.025
+    },
+    {
+     "w": "poori",
+     "at": 67.465
+    },
+    {
+     "w": "tasveer",
+     "at": 68.025
+    },
+    {
+     "w": "ulat",
+     "at": 68.665
+    },
+    {
+     "w": "di.",
+     "at": 69.115
+    }
+   ]
+  },
+  {
+   "who": "ishu",
+   "start": 70.142,
+   "end": 70.872,
+   "dur": 0.729,
+   "tts": [
+    "कौन सा नियम?"
+   ],
+   "caption": [
+    "Kaun sa *niyam*?"
+   ],
+   "chunks": [
+    {
+     "text": "Kaun sa *niyam*?",
+     "at": 70.172,
+     "until": 71.022
+    }
+   ],
+   "words": [
+    {
+     "w": "Kaun",
+     "at": 70.172
+    },
+    {
+     "w": "sa",
+     "at": 70.382
+    },
+    {
+     "w": "*niyam*?",
+     "at": 70.512
+    }
+   ]
+  },
+  {
+   "who": "ivai",
+   "start": 71.172,
+   "end": 83.625,
+   "dur": 12.453,
+   "tts": [
+    "लाइट की स्पीड हर देखने वाले के लिए एक जैसी है।",
+    "तुम खड़े हो, या रॉकेट में भाग रहे हो, लाइट तुम्हें हमेशा लगभग तीन लाख किलोमीटर प्रति सेकंड से ही चलती दिखेगी।"
+   ],
+   "caption": [
+    "*Light ki speed* har dekhne waale ke liye ek jaisi hai.",
+    "Khade ho ya rocket mein bhaag rahe ho, light hamesha lagbhag *3 lakh km/s* se chalti dikhegi."
+   ],
+   "chunks": [
+    {
+     "text": "*Light ki speed* har dekhne",
+     "at": 71.182,
+     "until": 73.222
+    },
+    {
+     "text": "waale ke liye ek jaisi hai.",
+     "at": 73.222,
+     "until": 75.932
+    },
+    {
+     "text": "Khade ho ya rocket mein",
+     "at": 75.932,
+     "until": 77.982
+    },
+    {
+     "text": "bhaag rahe ho,",
+     "at": 77.982,
+     "until": 79.102
+    },
+    {
+     "text": "light hamesha lagbhag *3 lakh*",
+     "at": 79.102,
+     "until": 81.842
+    },
+    {
+     "text": "*km/s* se chalti dikhegi.",
+     "at": 81.842,
+     "until": 83.782
+    }
+   ],
+   "words": [
+    {
+     "w": "*Light",
+     "at": 71.182
+    },
+    {
+     "w": "ki",
+     "at": 71.682
+    },
+    {
+     "w": "speed*",
+     "at": 71.992
+    },
+    {
+     "w": "har",
+     "at": 72.392
+    },
+    {
+     "w": "dekhne",
+     "at": 72.682
+    },
+    {
+     "w": "waale",
+     "at": 73.222
+    },
+    {
+     "w": "ke",
+     "at": 73.782
+    },
+    {
+     "w": "liye",
+     "at": 73.982
+    },
+    {
+     "w": "ek",
+     "at": 74.322
+    },
+    {
+     "w": "jaisi",
+     "at": 74.922
+    },
+    {
+     "w": "hai.",
+     "at": 75.322
+    },
+    {
+     "w": "Khade",
+     "at": 75.932
+    },
+    {
+     "w": "ho",
+     "at": 76.452
+    },
+    {
+     "w": "ya",
+     "at": 76.652
+    },
+    {
+     "w": "rocket",
+     "at": 76.852
+    },
+    {
+     "w": "mein",
+     "at": 77.322
+    },
+    {
+     "w": "bhaag",
+     "at": 77.982
+    },
+    {
+     "w": "rahe",
+     "at": 78.562
+    },
+    {
+     "w": "ho,",
+     "at": 78.902
+    },
+    {
+     "w": "light",
+     "at": 79.102
+    },
+    {
+     "w": "hamesha",
+     "at": 79.502
+    },
+    {
+     "w": "lagbhag",
+     "at": 80.422
+    },
+    {
+     "w": "*3",
+     "at": 81.092
+    },
+    {
+     "w": "lakh",
+     "at": 81.292
+    },
+    {
+     "w": "km/s*",
+     "at": 81.842
+    },
+    {
+     "w": "se",
+     "at": 82.212
+    },
+    {
+     "w": "chalti",
+     "at": 82.422
+    },
+    {
+     "w": "dikhegi.",
+     "at": 82.932
+    }
+   ]
+  },
+  {
+   "who": "ishu",
+   "start": 84.225,
+   "end": 88.167,
+   "dur": 3.942,
+   "tts": [
+    "रुको, रुको।",
+    "तीन लाख किलोमीटर, एक सेकंड में?"
+   ],
+   "caption": [
+    "Ruko, ruko.",
+    "3 lakh km, *ek second* mein?"
+   ],
+   "chunks": [
+    {
+     "text": "Ruko, ruko.",
+     "at": 84.255,
+     "until": 85.745
+    },
+    {
+     "text": "3 lakh km,",
+     "at": 85.745,
+     "until": 86.555
+    },
+    {
+     "text": "*ek second* mein?",
+     "at": 86.555,
+     "until": 88.325
+    }
+   ],
+   "words": [
+    {
+     "w": "Ruko,",
+     "at": 84.255
+    },
+    {
+     "w": "ruko.",
+     "at": 85.195
+    },
+    {
+     "w": "3",
+     "at": 85.745
+    },
+    {
+     "w": "lakh",
+     "at": 85.925
+    },
+    {
+     "w": "km,",
+     "at": 86.365
+    },
+    {
+     "w": "*ek",
+     "at": 86.555
+    },
+    {
+     "w": "second*",
+     "at": 86.745
+    },
+    {
+     "w": "mein?",
+     "at": 87.755
+    }
+   ]
+  },
+  {
+   "who": "ivai",
+   "start": 88.467,
+   "end": 92.833,
+   "dur": 4.366,
+   "tts": [
+    "हाँ।",
+    "एक सेकंड में, धरती के लगभग साढ़े सात चक्कर।"
+   ],
+   "caption": [
+    "Haan.",
+    "Ek second mein dharti ke lagbhag *7.5 chakkar*."
+   ],
+   "chunks": [
+    {
+     "text": "Haan. Ek second mein dharti ke",
+     "at": 88.497,
+     "until": 91.217
+    },
+    {
+     "text": "lagbhag *7.5 chakkar*.",
+     "at": 91.217,
+     "until": 92.957
+    }
+   ],
+   "words": [
+    {
+     "w": "Haan.",
+     "at": 88.497
+    },
+    {
+     "w": "Ek",
+     "at": 88.807
+    },
+    {
+     "w": "second",
+     "at": 89.657
+    },
+    {
+     "w": "mein",
+     "at": 90.137
+    },
+    {
+     "w": "dharti",
+     "at": 90.477
+    },
+    {
+     "w": "ke",
+     "at": 91.037
+    },
+    {
+     "w": "lagbhag",
+     "at": 91.217
+    },
+    {
+     "w": "*7.5",
+     "at": 91.727
+    },
+    {
+     "w": "chakkar*.",
+     "at": 91.977
+    }
+   ]
+  },
+  {
+   "who": "ivai",
+   "start": 94.333,
+   "end": 103.674,
+   "dur": 9.34,
+   "tts": [
+    "और यहीं से टाइम खिंचने लगता है।",
+    "कल, भाग दो में: एक ट्रेन, एक टॉर्च, और एक घड़ी जो धीमी हो जाती है।"
+   ],
+   "caption": [
+    "Aur yahin se *time khinchne* lagta hai.",
+    "*Kal, Part 2*: ek train, ek torch, aur ek ghadi jo *dheemi* ho jaati hai."
+   ],
+   "chunks": [
+    {
+     "text": "Aur yahin se *time khinchne*",
+     "at": 94.333,
+     "until": 96.373
+    },
+    {
+     "text": "lagta hai. *Kal*,",
+     "at": 96.373,
+     "until": 97.633
+    },
+    {
+     "text": "*Part 2*:",
+     "at": 97.633,
+     "until": 98.573
+    },
+    {
+     "text": "ek train,",
+     "at": 98.573,
+     "until": 99.673
+    },
+    {
+     "text": "ek torch,",
+     "at": 99.673,
+     "until": 100.503
+    },
+    {
+     "text": "aur ek ghadi jo *dheemi*",
+     "at": 100.503,
+     "until": 102.763
+    },
+    {
+     "text": "ho jaati hai.",
+     "at": 102.763,
+     "until": 103.883
+    }
+   ],
+   "words": [
+    {
+     "w": "Aur",
+     "at": 94.333
+    },
+    {
+     "w": "yahin",
+     "at": 94.573
+    },
+    {
+     "w": "se",
+     "at": 94.943
+    },
+    {
+     "w": "*time",
+     "at": 95.123
+    },
+    {
+     "w": "khinchne*",
+     "at": 95.533
+    },
+    {
+     "w": "lagta",
+     "at": 96.373
+    },
+    {
+     "w": "hai.",
+     "at": 97.113
+    },
+    {
+     "w": "*Kal,",
+     "at": 97.393
+    },
+    {
+     "w": "Part",
+     "at": 97.633
+    },
+    {
+     "w": "2*:",
+     "at": 98.013
+    },
+    {
+     "w": "ek",
+     "at": 98.573
+    },
+    {
+     "w": "train,",
+     "at": 98.923
+    },
+    {
+     "w": "ek",
+     "at": 99.673
+    },
+    {
+     "w": "torch,",
+     "at": 99.863
+    },
+    {
+     "w": "aur",
+     "at": 100.503
+    },
+    {
+     "w": "ek",
+     "at": 101.093
+    },
+    {
+     "w": "ghadi",
+     "at": 101.283
+    },
+    {
+     "w": "jo",
+     "at": 102.093
+    },
+    {
+     "w": "*dheemi*",
+     "at": 102.283
+    },
+    {
+     "w": "ho",
+     "at": 102.763
+    },
+    {
+     "w": "jaati",
+     "at": 102.943
+    },
+    {
+     "w": "hai.",
+     "at": 103.383
+    }
+   ]
+  }
+ ],
+ "engine": "bulbul:v4-flash",
+ "cast": {
+  "ishu": {
+   "speaker": "kabir_hi_conversational",
+   "pace": 1.05
+  },
+  "ivai": {
+   "speaker": "anand_hi_documentary",
+   "pace": 0.95,
+   "fx": "highpass=f=110,equalizer=f=3000:t=q:w=1.2:g=1.5"
+  }
+ },
+ "stage": {
+  "speak_s": 60.2,
+  "characters_sent": 1175,
+  "approx_cost_inr": 1.18
+ }
+}

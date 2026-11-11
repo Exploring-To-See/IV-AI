@@ -34,6 +34,8 @@ const lineAt = (S, t) => S.lines.findIndex((l) => t >= l.start && t <= l.end + 0
 const speaking = (S, who, t) => { const i = lineAt(S, t); return i >= 0 && S.lines[i].who === who ? i : -1; };
 const mouthOf = (S, who, t) => (S.mouth[who] || [])[Math.floor(t * FPS_MOUTH)] || "X";
 const wordT = (S, i, w) => { const ws = S.lines[i].words; const k = ws.findIndex((x) => x.w.replace(/\*/g, "").toLowerCase().startsWith(w.toLowerCase())); return k >= 0 ? ws[k].at : S.lines[i].start; };
+// when a word stops: the next word's start, or the line's voiced end for its last word
+const wordEnd = (S, i, w) => { const ws = S.lines[i].words; const k = ws.findIndex((x) => x.w.replace(/\*/g, "").toLowerCase().startsWith(w.toLowerCase())); return k >= 0 && k + 1 < ws.length ? ws[k + 1].at : S.lines[i].end; };
 function blinkAt(t, seed) { // a blink every 2.6 to 4.4 s, 0.13 s long
   let s = seed * 1.7; let at = 0.8 + (seed % 1) * 1.5;
   while (at < t + 1) { if (t >= at && t < at + 0.13) return true; s = (s * 9301 + 49297) % 233280; at += 2.6 + (s / 233280) * 1.8; }
@@ -71,8 +73,10 @@ function caption(kit, S, t) {
     g.restore(); return;
   }
 }
-function hook(kit, t) {
-  if (t > 2.8) return; const g = kit.g, U = kit.U, a = 1 - ease(clamp01((t - 2.4) / 0.4));
+function hook(kit, S, t) {
+  // the hook holds until its promise is spoken ("... ek bhi mehmaan nahi aaya."), then fades over 0.4 s while line 1 begins
+  const f0 = wordEnd(S, 0, "aaya") + 0.05; if (t > f0 + 0.4) return;
+  const g = kit.g, U = kit.U, a = 1 - ease(clamp01((t - f0) / 0.4));
   g.save(); g.globalAlpha = a;
   // Instagram's top ~250 px (125 U) is UI: pills sit at y 150 U; headline 35 U spans x 66 to 474 U (safe box 30 to 480 U)
   pill(g, "TIME TRAVEL", 66 * U, 150 * U, { size: 18 * U, align: "left", bg: "rgba(11,16,38,0.75)", fg: C.star });
@@ -116,7 +120,7 @@ export function frame(kit, S, t) {
       const tn = wordT(S, 0, "Stephen"); if (t < S.lines[1].start + 0.4) { g.save(); g.globalAlpha = 1 - ease(clamp01((t - S.lines[1].start) / 0.4)); photoCard(kit, S.hawking, t, tn, "Photo: NASA/Paul E. Alers, 2008", "Stephen Hawking"); g.restore(); }
       if (t > S.lines[1].start) pill(g, "28 June 2009 · Cambridge", kit.w / 2, 690 * U, { size: 18 * U, alpha: ease(clamp01((t - S.lines[1].start) / 0.3)) });
       pill(g, "ILLUSTRATION", 36 * U, 762 * U, { size: 14 * U, align: "left", bg: "rgba(11,16,38,0.7)", fg: C.mist });
-      hook(kit, t); break;
+      hook(kit, S, t); break;
     }
     case "envelope": {
       kit.begin({ mode: "party", cam: { pos: [0.1, 1.1, 1.3], target: [0, 0.82, -0.4], fov: 34, bg: "#0a0d1f" }, bloomStrength: 0.3, exposure: 0.8 });

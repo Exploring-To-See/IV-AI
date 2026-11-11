@@ -11,6 +11,11 @@
 //             AAC encode's sample-peak overshoot still lands inside the limit
 //   proof   = a test AAC encode made exactly as render.mjs muxes audio (-c:a aac -b:a 160k -ac 2), measured
 //   record  = <part>/work/loudness.json (committed): source, before, after wav, after aac, pass flags, sha256
+//   cuts    = <part>/work/cuts.json when present (tools/tighten.py; times on the uncut timeline): each cut removes
+//             [at, at + remove) snapped to whole source samples, trimmed and joined sample-accurately with a 4 ms
+//             fade at each join (the cuts sit in digital silence, so no click), before the pan and loudnorm; the
+//             source file itself is never rewritten. loudness.json records the cuts, their sha256 and the source sha256.
+//             No cuts.json: exactly the previous behaviour.
 // Exits 1 when the AAC test encode misses -14 +/- 0.5 LUFS or its true peak is above -1.5 dBTP.
 // --check <file>: measure any final file (mp4, m4a, wav) and print pass or fail; exit 1 on fail.
 import fs from 'fs';
@@ -59,16 +64,43 @@ const record = path.join(work, 'loudness.json');
 const prev = fs.existsSync(record) ? JSON.parse(fs.readFileSync(record, 'utf8')) : null;
 
 // A voice-mix.wav this script did not make (a new voices run) becomes the source; our own output is left to be replaced.
-if (fs.existsSync(wav) && !(prev && prev.output && prev.output.sha256 === sha256(wav))) {
+// Our own earlier outputs (before a cuts.json change, say) are listed in loudness.json previous_outputs: replace those too.
+const ours = new Set(prev ? [prev.output && prev.output.sha256, ...(prev.previous_outputs || [])].filter(Boolean) : []);
+if (fs.existsSync(wav) && !ours.has(sha256(wav))) {
   fs.renameSync(wav, src); console.log('moved the new voice-mix.wav to voice-mix-src.wav (mastering source)');
 }
 const source = fs.existsSync(src) ? src : fs.existsSync(mp3) ? mp3 : null;
 if (!source) { console.error(`no voice mix in ${posix(work)}: run tools/voices_sarvam.py first`); process.exit(2); }
 
+// Cut rhythm (tools/tighten.py): sample-accurate trim + concat of the kept spans, a 4 ms fade either side of each join.
+const FADE_S = 0.004;
+function cutChain(dir, sr) {
+  const f = path.join(dir, 'cuts.json');
+  if (!fs.existsSync(f)) return { filter: '', record: null };
+  const spec = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const cuts = (Array.isArray(spec) ? spec : spec.cuts).map((c) => ({ at: c.at, remove: c.remove, at_sample: Math.round(c.at * sr), remove_samples: Math.round(c.remove * sr) }))
+    .sort((a, b) => a.at_sample - b.at_sample);
+  const fade = Math.round(FADE_S * sr), keep = [];
+  let pos = 0;
+  for (const c of cuts) { if (c.at_sample < pos || c.remove_samples <= 0) throw new Error('cuts.json: overlapping or empty cut at ' + c.at); keep.push([pos, c.at_sample]); pos = c.at_sample + c.remove_samples; }
+  keep.push([pos, null]);
+  const n = keep.length, parts = [`asplit=${n}` + keep.map((_, i) => `[s${i}]`).join('')];
+  keep.forEach(([a, b], i) => {
+    const fx = [];
+    if (i > 0) fx.push(`afade=t=in:start_sample=0:nb_samples=${fade}`);
+    if (b !== null) fx.push(`afade=t=out:start_sample=${b - a - fade}:nb_samples=${fade}`);
+    parts.push(`[s${i}]atrim=start_sample=${a}${b !== null ? `:end_sample=${b}` : ''},asetpts=PTS-STARTPTS${fx.length ? ',' + fx.join(',') : ''}[k${i}]`);
+  });
+  parts.push(keep.map((_, i) => `[k${i}]`).join('') + `concat=n=${n}:v=0:a=1`);
+  const removed = cuts.reduce((s, c) => s + c.remove_samples, 0);
+  return { filter: parts.join(';') + ',', record: { file: posix(f), sha256: sha256(f), sample_rate: sr, fade_ms: FADE_S * 1000, removed_samples: removed, removed_s: +(removed / sr).toFixed(6), cuts } };
+}
+
 const UP = 'pan=stereo|c0=c0|c1=c0'; // dual mono: the same voice on both channels (a stereo source is down-mixed first)
 const srcInfo = probe(source);
-const toMono = srcInfo.channels > 1 ? 'pan=mono|c0=0.5*c0+0.5*c1,' : '';
-const before = measure(source);
+const cut = cutChain(work, srcInfo.sample_rate);
+const toMono = cut.filter + (srcInfo.channels > 1 ? 'pan=mono|c0=0.5*c0+0.5*c1,' : '');
+const before = measure(source, cut.filter ? cut.filter.slice(0, -1) : '');
 const beforeStereo = measure(source, toMono + UP);
 
 const cache = path.join(work, 'cache'); fs.mkdirSync(cache, { recursive: true });
@@ -94,6 +126,8 @@ const rec = {
   targets: { integrated_lufs: TARGET_I, tolerance_lu: TOL_I, max_true_peak_dbtp: MAX_TP, loudnorm_true_peak_target_dbtp: result.tp, lra_lu: LRA },
   source: { file: posix(source), sha256: sha256(source), ...srcInfo },
   before: { as_is: verdict(before), as_dual_mono_stereo: verdict(beforeStereo) },
+  ...(cut.record ? { cuts: cut.record } : {}),
+  ...(() => { const outSha = sha256(wav); const p = [...ours].filter((x) => x !== outSha).sort(); return p.length ? { previous_outputs: p } : {}; })(),
   output: { file: posix(wav), sha256: sha256(wav), ...out, loudnorm_mode: result.mode },
   after_wav: result.afterWav,
   after_aac: { encode: 'aac 160k stereo, as render.mjs muxes', ...result.afterAac },
