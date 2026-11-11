@@ -13,3 +13,7 @@
 - 2026-11-08: gen_parts.py has no check mode (it always writes); run it on a scratch copy and diff -rq against the repo.
 - 2026-11-08: when a fix lands in a template, grep every copy of the same CTA (YouTube description, pinned comment, IG caption); the 7 Nov Part 7 fix missed the YouTube description.
 - 2026-11-08: gate loudness on your own AAC encode made with the exact mux args; test a missing-input path by deleting the file in a scratch copy, not in the repo.
+- 2026-11-11: test a highlight parser on edge inputs (`"*x*"`, `(*x*)`, `un*x*y`), not only the part's own text.
+- 2026-11-11: measure caption line widths in the browser against the rail line; a character limit in a code comment is not a width.
+- 2026-11-11: a still's hash can depend on the previous render time, not only on being first after load; hash stills alone and after a neighbour.
+- 2026-11-11: feed a checker a desynced input too; "in sync" needs its own check (rechunk --check doesn't test sync yet).

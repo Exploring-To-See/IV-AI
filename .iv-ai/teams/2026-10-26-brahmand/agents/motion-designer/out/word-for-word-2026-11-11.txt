@@ -1,0 +1,20 @@
+0 SAME | Stephen Hawking ne ek party rakhi. Aur ek bhi mehmaan nahi aaya.
+1 SAME | 28 June 2009, Cambridge. Gubbare, champagne, khaana, sab taiyaar tha.
+2 SAME | Kyun? Itne bade vaigyanik ki party mein koi nahi?
+3 SAME | Kyunki invitation party ke baad bheja gaya. Aa sakta tha sirf woh jo future se time travel karke aaye.
+4 SAME | Oh! Toh ye party asal mein ek experiment tha!
+5 SAME | Toh baat khatam? Time travel naamumkin hai?
+6 SAME | Itni jaldi nahi, Ishu. Ek tarah ka time travel saabit ho chuka hai: hawai jahaz mein, lab mein, aur tumhari jeb ke phone mein bhi.
+7 SAME | Mere phone mein?
+8 SAME | Par pehle ye batao: time toh time hai na? Meri ghadi aur tumhari ghadi ek hi raftaar se chalti hain.
+9 SAME | Newton bhi yahi maante the: poore brahmand mein jaise ek hi badi ghadi hai, jo har jagah ek saath tik-tik karti hai.
+10 SAME | Aur ye galat hai?
+11 SAME | 1905 mein Albert Einstein ne ek paper chhapa. Usmein ek seedha sa niyam tha jisne poori tasveer ulat di.
+12 SAME | Kaun sa niyam?
+13 SAME | Light ki speed har dekhne waale ke liye ek jaisi hai. Khade ho ya rocket mein bhaag rahe ho, light hamesha lagbhag 3 lakh km/s se chalti dikhegi.
+14 SAME | Ruko, ruko. 3 lakh km, ek second mein?
+15 SAME | Haan. Ek second mein dharti ke lagbhag 7.5 chakkar.
+16 SAME | Aur yahin se time khinchne lagta hai. Kal, Part 2: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.
+ALL LINES IDENTICAL (plain text): True
+non-chunk fields identical: True
+chunks before/after: 59 58

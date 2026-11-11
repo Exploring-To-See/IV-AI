@@ -186,8 +186,19 @@ export async function createKit({ w, h, plate }) {
 /** text with *key* words in marigold; returns width. style: font size px, stroke */
 export function richText(g, text, x, y, { size, font = "Mukta", weight = 800, fill = C.star, key = C.marigold, stroke = C.night, strokeW = 0.16, align = "center", maxW = 1e9 } = {}) {
   g.font = `${weight} ${size}px ${font}`; g.textBaseline = "alphabetic"; g.lineJoin = "round";
-  const parts = []; let k = false;
-  for (const seg of text.split("*")) { if (seg) parts.push({ s: seg, key: k }); k = !k; }
+  // a '*' opens a key span at a word start, closes it at a word end, toggles when it stands alone (same rule as
+  // tools/captions.py star_roles), so an unbalanced chunk such as "nahi* aaya." or "*Kal," never inverts
+  const parts = []; let k = false, seg = "";
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i]; if (ch !== "*") { seg += ch; continue; }
+    const prev = i > 0 ? text[i - 1] : " ", next = i + 1 < text.length ? text[i + 1] : " ", sp = (c) => /\s/.test(c);
+    if (seg) parts.push({ s: seg, key: k }); seg = "";
+    k = sp(prev) && !sp(next) ? true : !sp(prev) ? false : !k;
+  }
+  if (seg) parts.push({ s: seg, key: k });
+  // "nahi* aaya.": a closing star with no opener means the chunk began inside a span
+  const first = text.indexOf("*");
+  if (first > 0 && !/\s/.test(text[first - 1]) && parts.length) parts[0].key = true;
   // wrap into lines by words
   const words = []; for (const p of parts) for (const wd of p.s.split(/(\s+)/)) if (wd) words.push({ s: wd, key: p.key });
   const lines = [[]]; let lw = 0;

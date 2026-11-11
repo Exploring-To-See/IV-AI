@@ -22,7 +22,8 @@ import requests
 import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from voices import word_times, chunk_words, letters, FPS, SR  # noqa: E402  (shared caption and mouth logic)
+from voices import word_times, letters, FPS, SR  # noqa: E402  (shared mouth and word timing logic)
+from captions import build_chunks  # noqa: E402  (shared caption chunking)
 
 ROOT = Path(__file__).resolve().parents[3]
 CAST = {
@@ -100,12 +101,7 @@ def main():
         s = int(pl["start"] * SR); tracks[ln["who"]][s:s + len(b)] += b
         words = " ".join(ln["caption"] if isinstance(ln["caption"], list) else [ln["caption"]]).split()
         wt, last = word_times(words, b, SR)
-        cs, k = [], 0
-        for ch in chunk_words(words):
-            cs.append({"text": " ".join(ch), "at": round(pl["start"] + wt[k], 3)}); k += len(ch)
-        for j, c in enumerate(cs):
-            c["until"] = cs[j + 1]["at"] if j + 1 < len(cs) else round(pl["start"] + last + 0.25, 3)
-        pl["chunks"] = cs
+        pl["chunks"] = build_chunks(words, wt, pl["start"], last)  # balanced *spans*, no chunk under 0.33 s (captions.py)
         pl["words"] = [{"w": w, "at": round(pl["start"] + x, 3)} for w, x in zip(words, wt)]
     for who, a in tracks.items():
         sf.write(work / f"voice-{who}.wav", a, SR)

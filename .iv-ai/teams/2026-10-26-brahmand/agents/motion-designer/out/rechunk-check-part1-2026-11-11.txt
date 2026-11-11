@@ -1,0 +1,1 @@
+{"file": "productions/brahmand/parts/ep01-part1/work/voices.json", "lines": 17, "chunks": 58, "max_starts_in_1s": 2, "shortest_chunk_s": 0.5, "problems": 0, "result": "PASS"}

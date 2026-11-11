@@ -19,3 +19,8 @@
 - 2026-10-26: build characters from joints (capsules, smooth closed curves), not hand-written paths; full-bleed WebGL canvas trips canvas_content_at_edge, mark it data-layout-allow-overflow.
 - 2026-10-26: Kokoro reads "!" cleaner than "।" on a short Hindi line; check lines with Whisper from in-memory audio (PyAV rejects file paths in this container).
 - 2026-10-27 Ishan's rule: on-screen text, captions, thumbnails and covers are ENGLISH (Roman script) only, even when speech is Hindi/Hinglish. Devanagari stays only in TTS input.
+- 2026-11-11 Brahmand: decide each caption `*` by context (opens at a word start, closes at a word end) and balance spans at every chunk break; `rechunk.py --check` before rendering.
+- 2026-11-11: a Brahmand caption at 38 U wraps past about 26 characters; measure widths in the browser against the Instagram rail (x 480 U at 540 wide), not a character count. Caption wrap is now 0.77 of the width.
+- 2026-11-11: render.mjs without --still runs master.mjs when voice-mix.wav is missing, which rewrites the committed loudness.json: render previews in a scratch copy.
+- 2026-11-11: Instagram bands at the 540x960 overlay scale: top ends near y 125 U, bottom starts near y 785 U, right rail bottom right; info chips at least 18 U.
+- 2026-11-11: in the cloud container a 540x960 still takes 1 to 2 s and a preview frame about 1.07 s; Playwright's global install finds Chromium by itself.

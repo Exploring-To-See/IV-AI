@@ -20,6 +20,8 @@ import hashlib, json, os, subprocess, sys, time
 import numpy as np
 import soundfile as sf
 
+from captions import chunk_words, build_chunks  # noqa: F401  (caption chunking lives in captions.py; chunk_words re-exported)
+
 FPS = 30
 SR = 48000
 GAP = 0.35          # default silence after a line (s): turn change and breath
@@ -66,33 +68,6 @@ def word_times(words, line_audio, sr):
         out.append(min(i * 0.01, last))
     out[0] = first
     return out, last
-
-
-def chunk_words(words, max_chars=24, max_words=5):
-    """Caption chunks: at most max_words / max_chars, break after punctuation first, never a one-word orphan."""
-    chunks, cur = [], []
-    for w in words:
-        cur.append(w)
-        plain = " ".join(cur).replace("*", "")
-        end_punct = w.rstrip("*").endswith((".", "!", "?", ",", "।", ":"))
-        if end_punct or len(cur) >= max_words or len(plain) >= max_chars:
-            chunks.append(cur)
-            cur = []
-    if cur:
-        chunks.append(cur)
-    lim = max_chars + 8
-    n = lambda ws: len(" ".join(ws).replace("*", ""))
-    i = 0
-    while i < len(chunks):
-        if len(chunks[i]) == 1 and len(chunks) > 1:
-            if i > 0 and n(chunks[i - 1] + chunks[i]) <= lim:
-                chunks[i - 1] += chunks.pop(i); continue
-            if i + 1 < len(chunks) and n(chunks[i] + chunks[i + 1]) <= lim:
-                chunks[i + 1] = chunks[i] + chunks[i + 1]; chunks.pop(i); continue
-            if i > 0 and len(chunks[i - 1]) >= 3:
-                chunks[i] = [chunks[i - 1].pop()] + chunks[i]
-        i += 1
-    return chunks
 
 
 def letters(a, sr):
@@ -184,14 +159,7 @@ def main():
         tracks[ln["who"]][s:s + len(b)] += b
         words = ln["caption"].split()
         wt, last = word_times(words, b, SR)
-        chunks = chunk_words(words)
-        cs, k = [], 0
-        for ch in chunks:
-            cs.append({"text": " ".join(ch), "at": round(pl["start"] + wt[k], 3)})
-            k += len(ch)
-        for j, c in enumerate(cs):
-            c["until"] = cs[j + 1]["at"] if j + 1 < len(cs) else round(pl["start"] + last + 0.25, 3)
-        pl["chunks"] = cs
+        pl["chunks"] = build_chunks(words, wt, pl["start"], last)  # balanced *spans*, no chunk under 0.33 s
         pl["words"] = [{"w": w, "at": round(pl["start"] + x, 3)} for w, x in zip(words, wt)]
     for who, a in tracks.items():
         sf.write(os.path.join(work, f"voice-{who}.wav"), a, SR)

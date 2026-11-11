@@ -22,12 +22,12 @@
      "until": 1.69
     },
     {
-     "text": "rakhi. Aur *ek bhi mehmaan",
+     "text": "rakhi. Aur *ek bhi mehmaan*",
      "at": 1.69,
      "until": 3.82
     },
     {
-     "text": "nahi* aaya.",
+     "text": "*nahi* aaya.",
      "at": 3.82,
      "until": 4.57
     }
@@ -171,18 +171,13 @@
    ],
    "chunks": [
     {
-     "text": "*Kyun?*",
+     "text": "*Kyun?* Itne bade vaigyanik",
      "at": 13.298,
-     "until": 13.518
+     "until": 14.738
     },
     {
-     "text": "Itne bade vaigyanik ki party",
-     "at": 13.518,
-     "until": 15.268
-    },
-    {
-     "text": "mein koi nahi?",
-     "at": 15.268,
+     "text": "ki party mein koi nahi?",
+     "at": 14.738,
      "until": 16.248
     }
    ],
@@ -240,12 +235,12 @@
    ],
    "chunks": [
     {
-     "text": "Kyunki invitation *party ke",
+     "text": "Kyunki invitation *party ke*",
      "at": 16.398,
      "until": 18.568
     },
     {
-     "text": "baad* bheja gaya.",
+     "text": "*baad* bheja gaya.",
      "at": 18.568,
      "until": 19.678
     },
@@ -1120,12 +1115,12 @@
      "until": 79.102
     },
     {
-     "text": "light hamesha lagbhag *3 lakh",
+     "text": "light hamesha lagbhag *3 lakh*",
      "at": 79.102,
      "until": 81.842
     },
     {
-     "text": "km/s* se chalti dikhegi.",
+     "text": "*km/s* se chalti dikhegi.",
      "at": 81.842,
      "until": 83.782
     }
@@ -1394,12 +1389,12 @@
      "until": 96.373
     },
     {
-     "text": "lagta hai. *Kal,",
+     "text": "lagta hai. *Kal*,",
      "at": 96.373,
      "until": 97.633
     },
     {
-     "text": "Part 2*:",
+     "text": "*Part 2*:",
      "at": 97.633,
      "until": 98.573
     },

@@ -13,6 +13,7 @@ Written 26 Oct 2026 by the social strategist (team `2026-10-26-brahmand`), adapt
 | **Full YPP** (ads, Shorts pool, Premium) | 1,000 subscribers **and** either 4,000 qualified public watch hours in 12 months **or** 10M qualified Shorts views in 90 days | 1,000 subscribers **and** either 8,000 watch hours in 365 days **or** 20M Shorts views in 90 days | Help 72851; 12843009 |
 | **Expanded YPP** (memberships, Super Thanks, Super Chat, Shopping) | 500 subscribers + 3 public uploads in 90 days + either 3,000 watch hours in 12 months or 3M Shorts views in 90 days | **unchanged** | Help 13429240; 12843009 |
 | Already in YPP on 1 Feb | | not affected by the change | Help 12843009 |
+| **Shorts ad revenue share** (any partner, however it joined) | no Shorts views floor | at least **10M qualified Shorts views in the last 90 days** (measured to the 15th); below it Shorts ads stop and restart once back above | Help 12504220 (read 11 Nov 2026) |
 
 - **Watch hours** count only from **public long-form** videos. Shorts Feed hours do not count; private, unlisted and deleted videos do not count (Help 72851).
 - **Other conditions:** YPP available in the country (India is), no active strikes, **2-Step Verification**, one linked **AdSense for YouTube** account, advanced features (phone verification, `SETUP.md` 1.1) (Help 72851).

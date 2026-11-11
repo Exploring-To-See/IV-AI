@@ -1,0 +1,10 @@
+FAIL line 0: unbalanced *span*: "rakhi. Aur *ek bhi mehmaan" at 1.69
+FAIL line 0: unbalanced *span*: "nahi* aaya." at 3.82
+FAIL line 2: chunk 0.22 s < 0.33 s: "*Kyun?*" at 13.298
+FAIL line 3: unbalanced *span*: "Kyunki invitation *party ke" at 16.398
+FAIL line 3: unbalanced *span*: "baad* bheja gaya." at 18.568
+FAIL line 13: unbalanced *span*: "light hamesha lagbhag *3 lakh" at 79.102
+FAIL line 13: unbalanced *span*: "km/s* se chalti dikhegi." at 81.842
+FAIL line 16: unbalanced *span*: "lagta hai. *Kal," at 96.373
+FAIL line 16: unbalanced *span*: "Part 2*:" at 97.633
+{"file": "/tmp/claude-0/-home-claude/6e66b43f-8b0c-5336-9076-4a8363d5bf4d/scratchpad/before/productions/brahmand/parts/ep01-part1/work/voices.json", "lines": 17, "chunks": 59, "max_starts_in_1s": 2, "shortest_chunk_s": 0.22, "problems": 9, "result": "FAIL"}

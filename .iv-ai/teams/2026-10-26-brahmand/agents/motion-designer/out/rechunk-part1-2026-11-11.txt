@@ -1,0 +1,55 @@
+line 0:
+   -    0.010    1.690  *Stephen Hawking* ne ek party
+   -    1.690    3.820  rakhi. Aur *ek bhi mehmaan
+   -    3.820    4.570  nahi* aaya.
+   +    0.010    1.690  *Stephen Hawking* ne ek party
+   +    1.690    3.820  rakhi. Aur *ek bhi mehmaan*
+   +    3.820    4.570  *nahi* aaya.
+line 2:
+   -   13.298   13.518  *Kyun?*
+   -   13.518   15.268  Itne bade vaigyanik ki party
+   -   15.268   16.248  mein koi nahi?
+   +   13.298   14.738  *Kyun?* Itne bade vaigyanik
+   +   14.738   16.248  ki party mein koi nahi?
+line 3:
+   -   16.398   18.568  Kyunki invitation *party ke
+   -   18.568   19.678  baad* bheja gaya.
+   -   19.678   22.018  Aa sakta tha sirf woh
+   -   22.018   24.128  jo *future se* time travel
+   -   24.128   25.198  karke aaye.
+   +   16.398   18.568  Kyunki invitation *party ke*
+   +   18.568   19.678  *baad* bheja gaya.
+   +   19.678   22.018  Aa sakta tha sirf woh
+   +   22.018   24.128  jo *future se* time travel
+   +   24.128   25.198  karke aaye.
+line 13:
+   -   71.182   73.222  *Light ki speed* har dekhne
+   -   73.222   75.932  waale ke liye ek jaisi hai.
+   -   75.932   77.982  Khade ho ya rocket mein
+   -   77.982   79.102  bhaag rahe ho,
+   -   79.102   81.842  light hamesha lagbhag *3 lakh
+   -   81.842   83.782  km/s* se chalti dikhegi.
+   +   71.182   73.222  *Light ki speed* har dekhne
+   +   73.222   75.932  waale ke liye ek jaisi hai.
+   +   75.932   77.982  Khade ho ya rocket mein
+   +   77.982   79.102  bhaag rahe ho,
+   +   79.102   81.842  light hamesha lagbhag *3 lakh*
+   +   81.842   83.782  *km/s* se chalti dikhegi.
+line 16:
+   -   94.333   96.373  Aur yahin se *time khinchne*
+   -   96.373   97.633  lagta hai. *Kal,
+   -   97.633   98.573  Part 2*:
+   -   98.573   99.673  ek train,
+   -   99.673  100.503  ek torch,
+   -  100.503  102.763  aur ek ghadi jo *dheemi*
+   -  102.763  103.883  ho jaati hai.
+   +   94.333   96.373  Aur yahin se *time khinchne*
+   +   96.373   97.633  lagta hai. *Kal*,
+   +   97.633   98.573  *Part 2*:
+   +   98.573   99.673  ek train,
+   +   99.673  100.503  ek torch,
+   +  100.503  102.763  aur ek ghadi jo *dheemi*
+   +  102.763  103.883  ho jaati hai.
+{"legacy_chunker_matches_file": true}
+{"file": "productions/brahmand/parts/ep01-part1/work/voices.json", "lines": 17, "chunks": 58, "max_starts_in_1s": 2, "shortest_chunk_s": 0.5, "problems": 0, "result": "PASS"}
+wrote productions/brahmand/parts/ep01-part1/work/voices.json
