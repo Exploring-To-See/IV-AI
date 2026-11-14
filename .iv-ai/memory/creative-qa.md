@@ -20,3 +20,7 @@
 - 2026-11-12: when a tool re-masters 'stale' outputs, test a stale file made by a different build.
 - 2026-11-12: check lip sync after a cut by scoring mouth-open frames against audio energy before and after, with zero offset.
 - 2026-11-12: say whether a hook score rests on the on-screen text or the spoken twist; Part 1's twist starts at 2.30 s.
+- 2026-11-15: a checker that tests a time must take it from the schedule data; move the slot in a scratch pack and confirm stale copy fails.
+- 2026-11-15: test the "after" line (switch reply) pasted before its hour; an "already up" pattern needs the team's own wording.
+- 2026-11-15: when a mutation fails only on drift, the rule doesn't cover it; filter drift out and count again.
+- 2026-11-15: score a Short's bridge on what the viewer sees; copy below "...more" caps it at 1.

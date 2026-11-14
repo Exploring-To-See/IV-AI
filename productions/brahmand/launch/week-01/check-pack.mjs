@@ -49,6 +49,30 @@ function inPosting(text, where) {
   if (!posting.includes(text)) fail(`${where}: text is not word for word in POSTING.md (drift: rerun the seed or fix the copy)`);
 }
 
+// Bridge to the long video ("Poori kahani"): every Part's YouTube description, Instagram caption and Facebook
+// caption must name the long video and its hour (plus the day before Saturday, "tonight" on Saturday morning), and no
+// copy of a Part posted before the long video (Parts 1 to 6, and Part 7 at 09:00 Saturday) may say it is already up.
+const hourOf = (slot) => { const m = /(\d{1,2}):(\d{2})/.exec(slot || ""); return m ? +m[1] + +m[2] / 60 : NaN; };
+// the bridge hour comes from the long video's slot (19:00 -> "7 pm" / "7 baje"), so moving the long video fails stale bridges
+const LONG_H12 = ((Math.floor(hourOf(pack.long?.slot)) + 11) % 12) + 1;
+const BRIDGE = new RegExp(`^.*\\b(poori kahani|poora episode|full (story|episode))\\b.*\\b${LONG_H12} (pm|baje)\\b.*$`, "im");
+const ALREADY_UP = /\b(on the channel today|channel par hai|(is|are|now) (up|live|out)\b|already (up|live|out)\b|ab (live|channel par|youtube par)|now on (youtube|the channel|this channel)\b|ab ek video mein hai|watch it now|out now)/i;
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+// true when the post goes out before the long video: an earlier day, or the same day at an earlier hour
+const beforeLong = (p) => { const d = DAYS.indexOf(p.day), ld = DAYS.indexOf(pack.long.day); return d < ld || (d === ld && hourOf(p.slot) < hourOf(pack.long.slot)); };
+function bridge(p, text, where) {
+  const m = text && text.match(BRIDGE);
+  if (!m) { fail(`${where}: no bridge to the long video (a line naming the full story / poori kahani and its ${LONG_H12} pm hour)`); return; }
+  const sameDay = p.day === pack.long.day;
+  if (!beforeLong(p)) return; // posted after the long video: the Saturday switch line applies instead
+  if (!sameDay && !new RegExp(`\\b${pack.long.day}\\b`, "i").test(m[0])) fail(`${where}: bridge "${m[0]}" must name the day (${pack.long.day}): the long video is not up on ${p.day}`);
+  if (sameDay && !/\b(tonight|aaj (shaam|raat))\b/i.test(m[0])) fail(`${where}: posts ${p.slot}, before the long video (${pack.long.slot}): the bridge must say tonight at ${LONG_H12} pm`);
+}
+function notYetUp(p, text, where) {
+  const m = beforeLong(p) && text && text.match(ALREADY_UP);
+  if (m) fail(`${where}: says the long video is already up ("${m[0]}"), but this posts ${p.slot}, before the long video (${pack.long.slot})`);
+}
+
 // ---- Parts ----
 const overIg = [];
 if (!Array.isArray(pack.parts) || pack.parts.length !== 7) fail(`parts: expected 7, found ${pack.parts?.length}`);
@@ -122,6 +146,23 @@ for (const p of pack.parts) {
   need(f, "pinned_comment", wf); noDeva(f?.pinned_comment, `${wf} pinned comment`);
   need(f, "ai_disclosure", wf); need(f?.ai_disclosure, "reason", `${wf} ai_disclosure`);
   if (need(f, "made_for_kids", wf) && f.made_for_kids.value !== "No") fail(`${wf}: made_for_kids must be No`);
+
+  bridge(p, y?.description, `${wy} description`);
+  bridge(p, g?.caption, `${wg} caption`);
+  bridge(p, f?.caption, `${wf} caption`);
+  for (const [t, n] of [[y?.description, "YouTube description"], [y?.pinned_comment, "YouTube pinned comment"], [g?.caption, "Instagram caption"], [g?.pinned_comment, "Instagram pinned comment"], [f?.caption, "Facebook caption"], [f?.pinned_comment, "Facebook pinned comment"]]) notYetUp(p, t, `${w} ${n}`);
+}
+
+// ---- Saturday switch (once the long video is public) ----
+{
+  const s = pack.saturday_switch;
+  const w = "Saturday switch";
+  if (need(s, "reply", w)) {
+    noDeva(s.reply, `${w} reply`);
+    inPosting(s.reply, `${w} reply`);
+    if (/https?:|www\.|link (below|neeche)|\[|\]/i.test(s.reply)) fail(`${w}: reply promises or holds a link or placeholder; the URL is pasted by hand once the video is public`);
+  }
+  if (!Array.isArray(s?.steps) || !s.steps.length) fail(`${w}: missing steps`);
 }
 
 if (overIg.length) warn(`Parts ${overIg.join(", ")}: over ${L.ig_in_app_warn_s} s; some Instagram accounts still cap Reels at 90 s (check the length selector before Part 1)`);
@@ -211,6 +252,10 @@ function render() {
     o.push(`| Income | ${esc(f.income)} |`, "");
     o.push(`Caption (${len(f.caption)} chars):`, code(f.caption), "", `Pinned comment: ${f.pinned_comment}`, "");
   }
+  const s = pack.saturday_switch;
+  o.push("## Saturday 19:00 switch (once the long video is public)", "", `When: ${s.when}.`, "", "Reply line (pinned-comment reply on every Part, every platform):", code(s.reply), "");
+  s.steps.forEach((x, i) => o.push(`${i + 1}. ${x}`));
+  o.push("");
   const g = pack.long;
   o.push(`## Saturday long video (${g.day} evening, 13:41)`, "", "### YouTube long", "", "| Field | Value |", "|---|---|");
   o.push(`| Post | ${g.day}, ${esc(g.slot)} |`);
@@ -224,7 +269,7 @@ function render() {
   o.push(`| Made for kids | ${g.made_for_kids.value} |`);
   o.push(`| Comment keyword | ${esc(g.comment_keyword)} |`, "");
   o.push(`Description (${len(g.description)} chars):`, code(g.description), "", "Pinned comment:", code(g.pinned_comment), "");
-  o.push("## Checker", "", "`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, and a stale PACK.md. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.", "");
+  o.push("## Checker", "", "`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, a Part whose YouTube description, Instagram caption or Facebook caption has no bridge to the long video (a line naming the full story or poori kahani and its 7 pm hour, plus the day for Parts posted before Saturday and \"tonight\" for Part 7), any Part 7 copy that says the long video is already up before its 19:00 slot, a Saturday-switch reply that holds a link or placeholder, and a stale PACK.md. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.", "");
   return o.join("\n");
 }
 let md = null;

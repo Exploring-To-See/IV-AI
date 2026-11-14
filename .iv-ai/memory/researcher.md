@@ -20,3 +20,7 @@
 - 2026-11-07: help.instagram.com returns a one-line stub; meta.com/help pages are JS-rendered (metadata only), and curl of them is bot-check circumvention: don't. facebook.com/business/help and transparency.meta.com need a permission prompt nobody answers in an unattended run. support.google.com/youtube loads fully.
 - 2026-11-07: readable dated secondaries for Meta rules: oakgen.ai AI disclosure guide, lilachbullock.com (Facebook monetisation), socialsamosa and metricool (Instagram limits), Khaitan (India IT Rules). Vendor guides that state India eligibility without citing Meta (fluxnote, bosswallah): don't use.
 - 2026-11-07: yt-dlp 2026.10.26 per-video pages still hit the bot check from the cloud box; results-URL listings work. Install with pip first (not preinstalled).
+- 2026-11-15: yt-dlp 2026.10.26 per-video page: HTTP 429 then bot check on the first try (sixth run); pip -U found no newer version; results-URL listings still work.
+- 2026-11-15: blog.youtube creator-stories pages can stop on an unanswered permission prompt in unattended runs; use the Social Media Today report of the same post.
+- 2026-11-15: code.claude.com changelog is over 1.1M characters; the first 100k reached only 2.1.312 (27 Oct). Use a release tracker for the newest versions.
+- 2026-11-15: docs.sarvam.ai changelog lists only voice-cloning and agent entries; TTS model details live in the sarvamai/skills text-to-speech page and Bulbul model docs.

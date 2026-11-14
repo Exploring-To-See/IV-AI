@@ -6,7 +6,7 @@
 > node productions/brahmand/launch/week-01/check-pack.mjs --write
 > ```
 
-Written 2026-11-07 IST, social strategist desk (nightly run). Week 1 = the week Ishan says go. Dates follow the go; days are fixed: Part 1 Sunday to Part 7 Saturday morning, long video Saturday evening (CHANNEL.md, 27 Oct). Posting hours are our starting choice, not data: after week 2, reset them from YouTube Studio (When your viewers are on YouTube) and Instagram insights. Nothing is posted until Ishan says go. Copy is reused word for word from `../../scripts/ep01-parts/POSTING.md`; the checker fails if it drifts. Platform rules: `.iv-ai/teams/2026-10-26-brahmand/agents/researcher/out/platform-rules-2026-11-07.md` (YouTube length, hashtag, Content ID and Related video rules verified on YouTube Help 7 Nov 2026; the Shorts cover rule and every safe-zone pixel value are secondary or working values; Meta rows secondary). Settings marked (check in app) may have moved.
+Written 2026-11-07 IST, social strategist desk (nightly run); bridge lines and Saturday switch 2026-11-15 IST, copywriter desk. Week 1 = the week Ishan says go. Dates follow the go; days are fixed: Part 1 Sunday to Part 7 Saturday morning, long video Saturday evening (CHANNEL.md, 27 Oct). Posting hours are our starting choice, not data: after week 2, reset them from YouTube Studio (When your viewers are on YouTube) and Instagram insights. Nothing is posted until Ishan says go. Copy is reused word for word from `../../scripts/ep01-parts/POSTING.md`; the checker fails if it drifts. Platform rules: `.iv-ai/teams/2026-10-26-brahmand/agents/researcher/out/platform-rules-2026-11-07.md` (YouTube length, hashtag, Content ID and Related video rules verified on YouTube Help 7 Nov 2026; the Shorts cover rule and every safe-zone pixel value are secondary or working values; Meta rows secondary). Settings marked (check in app) may have moved.
 
 ## 1. File spec and safe zone per platform
 
@@ -57,11 +57,12 @@ Written 2026-11-07 IST, social strategist desk (nightly run). Week 1 = the week 
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (1014 chars):
+Description (1038 chars):
 ```
 One kind of time travel is already proven: in planes, in labs and in your phone. It starts with a party. 28 June 2009, Cambridge: Stephen Hawking threw a party for time travellers and sent the invitations only after it ended. Nobody came. Part 1 of 7: the rule that started it (light's speed is the same for everyone).
 
-Part 2 tomorrow. Full story as one video on Saturday.
+Part 2 tomorrow.
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Sources:
 - Hawking's time traveller party: https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party
@@ -74,7 +75,7 @@ Characters are fictional; voices are AI-generated (no real person's voice). Phot
 #TimeTravel #Hawking #Shorts
 ```
 
-Pinned comment: Agar aapko Hawking ki party ka invitation milta, toh kis saal se aate? Comment mein bataiye 👇 (Part 2 kal: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.)
+Pinned comment: Agar aapko Hawking ki party ka invitation milta, toh kis saal se aate? Comment mein bataiye 👇 (Part 2 kal: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.) Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Instagram Reel
 
@@ -90,16 +91,17 @@ Pinned comment: Agar aapko Hawking ki party ka invitation milta, toh kis saal se
 | Share to Facebook toggle | Off (Facebook gets its own native upload) |
 | Comment keyword | None |
 
-Caption (331 chars):
+Caption (392 chars):
 ```
 Hawking threw a party for time travellers. Nobody came.
 He sent the invitations after the party, so only someone from the future could turn up.
 But one kind of time travel is already proven: in planes, in labs, and in your phone.
 Part 1 of 7. Follow for Part 2 tomorrow.
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #timetravel #hawking #einstein #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Agar aapko Hawking ki party ka invitation milta, toh kis saal se aate? Comment mein bataiye 👇 (Part 2 kal: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.)
+Pinned comment: Agar aapko Hawking ki party ka invitation milta, toh kis saal se aate? Comment mein bataiye 👇 (Part 2 kal: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.) Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Facebook Reel (cross-post)
 
@@ -109,20 +111,21 @@ Pinned comment: Agar aapko Hawking ki party ka invitation milta, toh kis saal se
 | File | the same 1080x1920 master and cover |
 | Adapted from | Instagram caption, word for word |
 | Hashtags (5) | #timetravel #hawking #einstein #scienceinhindi #ivaibrahmand |
-| Link | Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app) |
+| Link | Saturday evening, once the long video is public: reply under the pinned comment with the switch line and paste the long video's URL after it (section 'Saturday 19:00 switch'; Facebook comments allow links; check in app) |
 | AI info label | AI info: On (see section 3) |
 | Income | None claimed or planned |
 
-Caption (331 chars):
+Caption (392 chars):
 ```
 Hawking threw a party for time travellers. Nobody came.
 He sent the invitations after the party, so only someone from the future could turn up.
 But one kind of time travel is already proven: in planes, in labs, and in your phone.
 Part 1 of 7. Follow for Part 2 tomorrow.
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #timetravel #hawking #einstein #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Agar aapko Hawking ki party ka invitation milta, toh kis saal se aate? Comment mein bataiye 👇 (Part 2 kal: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.)
+Pinned comment: Agar aapko Hawking ki party ka invitation milta, toh kis saal se aate? Comment mein bataiye 👇 (Part 2 kal: ek train, ek torch, aur ek ghadi jo dheemi ho jaati hai.) Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ## Part 2: A moving clock runs slow (Monday, 117.13 s)
 
@@ -140,11 +143,12 @@ Pinned comment: Agar aapko Hawking ki party ka invitation milta, toh kis saal se
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (732 chars):
+Description (793 chars):
 ```
 Throw a ball forward on a moving train and the speeds add up. Switch on a torch and they don't: light's speed is the same for everyone. So something else has to give: time. A light clock shows why a moving clock ticks slower for anyone watching from outside, and that includes heartbeats and ageing. Part 2 of 7.
 
 Part 3 tomorrow: clocks that flew around the world.
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Sources:
 - Special relativity (overview): https://en.wikipedia.org/wiki/Special_relativity
@@ -154,7 +158,7 @@ Characters are fictional; voices are AI-generated.
 #Einstein #TimeDilation #Shorts
 ```
 
-Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne shabdon mein samjhaiye 👇
+Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne shabdon mein samjhaiye 👇 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Instagram Reel
 
@@ -169,16 +173,17 @@ Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne sh
 | Share to Facebook toggle | Off (Facebook gets its own native upload) |
 | Comment keyword | None |
 
-Caption (309 chars):
+Caption (370 chars):
 ```
 A moving clock runs slow. Einstein's proof needs just a train and a torch.
 Speeds add up for a ball, never for light.
 So time stretches instead: for the watcher outside, the moving clock ticks slower.
 Part 2 of 7. Follow so you don't miss Part 3.
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #einstein #timedilation #physics #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne shabdon mein samjhaiye 👇
+Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne shabdon mein samjhaiye 👇 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Facebook Reel (cross-post)
 
@@ -188,20 +193,21 @@ Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne sh
 | File | the same 1080x1920 master and cover |
 | Adapted from | Instagram caption, word for word |
 | Hashtags (5) | #einstein #timedilation #physics #scienceinhindi #ivaibrahmand |
-| Link | Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app) |
+| Link | Saturday evening, once the long video is public: reply under the pinned comment with the switch line and paste the long video's URL after it (section 'Saturday 19:00 switch'; Facebook comments allow links; check in app) |
 | AI info label | AI info: On (see section 3) |
 | Income | None claimed or planned |
 
-Caption (309 chars):
+Caption (370 chars):
 ```
 A moving clock runs slow. Einstein's proof needs just a train and a torch.
 Speeds add up for a ball, never for light.
 So time stretches instead: for the watcher outside, the moving clock ticks slower.
 Part 2 of 7. Follow so you don't miss Part 3.
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #einstein #timedilation #physics #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne shabdon mein samjhaiye 👇
+Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne shabdon mein samjhaiye 👇 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ## Part 3: The proof: planes, clocks and muons (Tuesday, 118.56 s)
 
@@ -219,9 +225,11 @@ Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne sh
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (831 chars):
+Description (893 chars):
 ```
 October 1971: Hafele and Keating flew four atomic clocks around the world on ordinary airliners, east and then west. Eastward the flying clocks lost about 59 nanoseconds; westward they gained about 273, close to Einstein's predictions. And muons made high in the atmosphere should die out after about 660 m, yet they reach the ground. Part 3 of 7.
+
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Sources:
 - Hafele–Keating experiment (HyperPhysics, Georgia State University): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html
@@ -233,7 +241,7 @@ Characters are fictional; voices are AI-generated.
 #Einstein #Physics #Shorts
 ```
 
-Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao.
+Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Instagram Reel
 
@@ -248,16 +256,17 @@ Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs
 | Share to Facebook toggle | Off (Facebook gets its own native upload) |
 | Comment keyword | None |
 
-Caption (341 chars):
+Caption (402 chars):
 ```
 In 1971, four atomic clocks flew around the world. They came back changed.
 East: about 59 billionths of a second behind. West: about 273 ahead.
 And tiny particles that should decay within about 660 m reach the ground anyway.
 Part 3 of 7. Part 4 tomorrow: why the top floor ages faster.
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #einstein #physics #space #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao.
+Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Facebook Reel (cross-post)
 
@@ -267,20 +276,21 @@ Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs
 | File | the same 1080x1920 master and cover |
 | Adapted from | Instagram caption, word for word |
 | Hashtags (5) | #einstein #physics #space #scienceinhindi #ivaibrahmand |
-| Link | Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app) |
+| Link | Saturday evening, once the long video is public: reply under the pinned comment with the switch line and paste the long video's URL after it (section 'Saturday 19:00 switch'; Facebook comments allow links; check in app) |
 | AI info label | AI info: On (see section 3) |
 | Income | None claimed or planned |
 
-Caption (341 chars):
+Caption (402 chars):
 ```
 In 1971, four atomic clocks flew around the world. They came back changed.
 East: about 59 billionths of a second behind. West: about 273 ahead.
 And tiny particles that should decay within about 660 m reach the ground anyway.
 Part 3 of 7. Part 4 tomorrow: why the top floor ages faster.
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #einstein #physics #space #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao.
+Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ## Part 4: Gravity slows time too (Wednesday, 107.95 s)
 
@@ -298,9 +308,11 @@ Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (768 chars):
+Description (830 chars):
 ```
 Gravity slows time. In 2010 NIST lifted one atomic clock by just 33 cm and it ran faster: two steps up a staircase adds about 90 billionths of a second over a 79-year life. In 2022, JILA measured the effect across 1 millimetre. Your head vs your feet: a few hundred nanoseconds in a lifetime (our arithmetic). Part 4 of 7.
+
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Sources:
 - A very brief history of relativity, 1915 (Physics World): https://physicsworld.com/a/a-very-brief-history-of-relativity/
@@ -311,7 +323,7 @@ Characters are fictional; voices are AI-generated.
 #Gravity #Einstein #Shorts
 ```
 
-Pinned comment: Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge.
+Pinned comment: Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Instagram Reel
 
@@ -326,16 +338,17 @@ Pinned comment: Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time 
 | Share to Facebook toggle | Off (Facebook gets its own native upload) |
 | Comment keyword | None |
 
-Caption (335 chars):
+Caption (396 chars):
 ```
 Your head is older than your feet. Very, very slightly.
 Clocks run faster higher up: NIST measured it with clocks just 33 cm apart.
 Over a lifetime the difference is a few hundred billionths of a second.
 Part 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #gravity #einstein #physics #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge.
+Pinned comment: Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Facebook Reel (cross-post)
 
@@ -345,20 +358,21 @@ Pinned comment: Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time 
 | File | the same 1080x1920 master and cover |
 | Adapted from | Instagram caption, word for word |
 | Hashtags (5) | #gravity #einstein #physics #scienceinhindi #ivaibrahmand |
-| Link | Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app) |
+| Link | Saturday evening, once the long video is public: reply under the pinned comment with the switch line and paste the long video's URL after it (section 'Saturday 19:00 switch'; Facebook comments allow links; check in app) |
 | AI info label | AI info: On (see section 3) |
 | Income | None claimed or planned |
 
-Caption (335 chars):
+Caption (396 chars):
 ```
 Your head is older than your feet. Very, very slightly.
 Clocks run faster higher up: NIST measured it with clocks just 33 cm apart.
 Over a lifetime the difference is a few hundred billionths of a second.
 Part 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #gravity #einstein #physics #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge.
+Pinned comment: Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ## Part 5: Your phone runs on Einstein (Thursday, 117.23 s)
 
@@ -376,9 +390,11 @@ Pinned comment: Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time 
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (734 chars):
+Description (796 chars):
 ```
 Your phone finds you by timing signals from GPS satellites about 20,000 km up. Their clocks lose about 7 microseconds a day from speed but gain about 45 from weaker gravity: net about +38 a day. Left uncorrected, positions would drift about 10 km a day, so engineers build the correction in. Part 5 of 7.
+
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Sources:
 - Real-world relativity: the GPS navigation system (R. Pogge, Ohio State University): https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html
@@ -389,7 +405,7 @@ Characters are fictional; voices are AI-generated. GPS.gov is a US Government si
 #GPS #Einstein #Shorts
 ```
 
-Pinned comment: Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (Fact: 45 − 7 = 38 microsecond roz, Ohio State University.)
+Pinned comment: Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (Fact: 45 − 7 = 38 microsecond roz, Ohio State University.) Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Instagram Reel
 
@@ -404,16 +420,17 @@ Pinned comment: Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (F
 | Share to Facebook toggle | Off (Facebook gets its own native upload) |
 | Comment keyword | None |
 
-Caption (311 chars):
+Caption (372 chars):
 ```
 Without Einstein, your map would drift about 10 km a day.
 GPS clocks run about 38 microseconds a day fast: -7 from speed, +45 from weaker gravity.
 Engineers correct for both theories before you ever open the map.
 Part 5 of 7. Tomorrow: a ticket to the future.
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #gps #einstein #space #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (Fact: 45 − 7 = 38 microsecond roz, Ohio State University.)
+Pinned comment: Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (Fact: 45 − 7 = 38 microsecond roz, Ohio State University.) Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Facebook Reel (cross-post)
 
@@ -423,20 +440,21 @@ Pinned comment: Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (F
 | File | the same 1080x1920 master and cover |
 | Adapted from | Instagram caption, word for word |
 | Hashtags (5) | #gps #einstein #space #scienceinhindi #ivaibrahmand |
-| Link | Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app) |
+| Link | Saturday evening, once the long video is public: reply under the pinned comment with the switch line and paste the long video's URL after it (section 'Saturday 19:00 switch'; Facebook comments allow links; check in app) |
 | AI info label | AI info: On (see section 3) |
 | Income | None claimed or planned |
 
-Caption (311 chars):
+Caption (372 chars):
 ```
 Without Einstein, your map would drift about 10 km a day.
 GPS clocks run about 38 microseconds a day fast: -7 from speed, +45 from weaker gravity.
 Engineers correct for both theories before you ever open the map.
 Part 5 of 7. Tomorrow: a ticket to the future.
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #gps #einstein #space #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (Fact: 45 − 7 = 38 microsecond roz, Ohio State University.)
+Pinned comment: Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (Fact: 45 − 7 = 38 microsecond roz, Ohio State University.) Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ## Part 6: A ticket to the future (Friday, 117.67 s)
 
@@ -454,9 +472,11 @@ Pinned comment: Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (F
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (714 chars):
+Description (776 chars):
 ```
 Going to the future is established physics: move fast or sit near something heavy and your clock runs slow while the world moves on. Six months on the space station is about 4.5 milliseconds (our arithmetic). At 99.5% of light speed, 1 year on board would be about 10 years on Earth: the twin paradox. The hard part is the engine, not the maths. Part 6 of 7.
+
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Sources:
 - International Space Station facts (NASA): https://www.nasa.gov/international-space-station/space-station-facts-and-figures/
@@ -466,7 +486,7 @@ Characters are fictional; voices are AI-generated. NASA does not endorse this ch
 #TimeTravel #Space #Shorts
 ```
 
-Pinned comment: Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇 Hamara hisaab: 1/√(1 − 0.995²) ≈ 10; ISS pe 6 mahine ≈ 4.5 ms.
+Pinned comment: Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇 Hamara hisaab: 1/√(1 − 0.995²) ≈ 10; ISS pe 6 mahine ≈ 4.5 ms. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Instagram Reel
 
@@ -481,16 +501,17 @@ Pinned comment: Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayeng
 | Share to Facebook toggle | Off (Facebook gets its own native upload) |
 | Comment keyword | None |
 
-Caption (361 chars):
+Caption (422 chars):
 ```
 1 year in a rocket. 10 years on Earth. That's not a story, it's Einstein's maths.
 Astronauts already do a tiny version: 6 months on the ISS is about 4.5 milliseconds (our maths).
 The catch: nothing goes faster than light, and the energy bill explodes near it.
 Part 6 of 7. Tomorrow: can anyone go back?
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #timetravel #space #einstein #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇 Hamara hisaab: 1/√(1 − 0.995²) ≈ 10; ISS pe 6 mahine ≈ 4.5 ms.
+Pinned comment: Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇 Hamara hisaab: 1/√(1 − 0.995²) ≈ 10; ISS pe 6 mahine ≈ 4.5 ms. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Facebook Reel (cross-post)
 
@@ -500,20 +521,21 @@ Pinned comment: Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayeng
 | File | the same 1080x1920 master and cover |
 | Adapted from | Instagram caption, word for word |
 | Hashtags (5) | #timetravel #space #einstein #scienceinhindi #ivaibrahmand |
-| Link | Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app) |
+| Link | Saturday evening, once the long video is public: reply under the pinned comment with the switch line and paste the long video's URL after it (section 'Saturday 19:00 switch'; Facebook comments allow links; check in app) |
 | AI info label | AI info: On (see section 3) |
 | Income | None claimed or planned |
 
-Caption (361 chars):
+Caption (422 chars):
 ```
 1 year in a rocket. 10 years on Earth. That's not a story, it's Einstein's maths.
 Astronauts already do a tiny version: 6 months on the ISS is about 4.5 milliseconds (our maths).
 The catch: nothing goes faster than light, and the energy bill explodes near it.
 Part 6 of 7. Tomorrow: can anyone go back?
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #timetravel #space #einstein #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇 Hamara hisaab: 1/√(1 − 0.995²) ≈ 10; ISS pe 6 mahine ≈ 4.5 ms.
+Pinned comment: Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇 Hamara hisaab: 1/√(1 − 0.995²) ≈ 10; ISS pe 6 mahine ≈ 4.5 ms. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ## Part 7: Back to the past? And you see the past every night (Saturday, 118.36 s)
 
@@ -531,9 +553,9 @@ Pinned comment: Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayeng
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (1187 chars):
+Description (1207 chars):
 ```
-Can anyone go back in time? Wormhole time machines rest on a very big "if", the grandfather paradox is still argued over, and Hawking's idea that nature forbids time machines is a conjecture. Honest answer: science does not know yet. But you see the past every night: the Sun you see is about 8.3 minutes old, and Andromeda's light left about 2.5 million years ago. Part 7 of 7. The full story, as one video, is on the channel today.
+Can anyone go back in time? Wormhole time machines rest on a very big "if", the grandfather paradox is still argued over, and Hawking's idea that nature forbids time machines is a conjecture. Honest answer: science does not know yet. But you see the past every night: the Sun you see is about 8.3 minutes old, and Andromeda's light left about 2.5 million years ago. Part 7 of 7. The full story, as one video, goes up on this channel tonight at 7 pm IST.
 
 Sources:
 - Wormholes, time machines and the weak energy condition (Morris, Thorne, Yurtsever, 1988; Caltech): https://authors.library.caltech.edu/records/m644f-tbz27
@@ -580,7 +602,7 @@ Pinned comment: Aaj raat aasmaan dekho: jo taara sabse pehle dikhe, uski roshni 
 | File | the same 1080x1920 master and cover |
 | Adapted from | Instagram caption, word for word; '(link in bio)' becomes '(search IV-AI Brahmand on YouTube)' because 'link in bio' points to the Instagram bio, which Facebook viewers don't see |
 | Hashtags (5) | #andromeda #space #timetravel #scienceinhindi #ivaibrahmand |
-| Link | Saturday evening: add the long video's URL as a reply under the pinned comment (Facebook comments allow links; check in app) |
+| Link | Saturday evening, once the long video is public: reply under the pinned comment with the switch line and paste the long video's URL after it (section 'Saturday 19:00 switch'; Facebook comments allow links; check in app) |
 | AI info label | AI info: On (see section 3) |
 | Income | None claimed or planned |
 
@@ -595,6 +617,20 @@ Part 7 of 7. The full episode comes to our YouTube channel tonight at 7 pm IST (
 
 Pinned comment: Aaj raat aasmaan dekho: jo taara sabse pehle dikhe, uski roshni kitni purani hogi? 👇 Poora episode aaj shaam 7 baje channel par.
 
+## Saturday 19:00 switch (once the long video is public)
+
+When: Saturday evening, as soon as the long video is public (19:00 IST proposed).
+
+Reply line (pinned-comment reply on every Part, every platform):
+```
+Poori kahani ab ek video mein hai, YouTube par: IV-AI Brahmand channel par dekho.
+```
+
+1. Reply under each Part's pinned comment on YouTube, Instagram and Facebook with the reply line.
+2. Facebook only: paste the long video's URL after the reply line, copied from YouTube once it is public (check in app). Never write a URL before the video exists.
+3. Replace the bridge line in each Part's YouTube description, Instagram caption and Facebook caption with the reply line (Parts 1 to 6: 'Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.'; Part 7: the 'tonight at 7 pm IST' sentence). Check in app that the edit is allowed after posting.
+4. YouTube: set every Part's Related video to the long video (long video, After publishing).
+
 ## Saturday long video (Saturday evening, 13:41)
 
 ### YouTube long
@@ -607,7 +643,7 @@ Pinned comment: Aaj raat aasmaan dekho: jo taara sabse pehle dikhe, uski roshni 
 | Thumbnail | A (thumb-ep01-a-time-travel-real.png). Test & Compare: titles 1-3 with thumbnail A first (TITLES.md section 3) |
 | Hashtags (5; YouTube shows up to 3) | #TimeTravel #Einstein #Hindi #Science #IVAIBrahmand |
 | End screen | Subscribe + one video element (Ep 02 Part 1 once it is public; until then the Part 1 Short) (check in app) |
-| After publishing | Set every Part's Related video to this video (Shorts: Studio, Content, the Short, Related video). Needs YouTube advanced features on (SETUP section 4) and a public or unlisted target (YouTube Help 14075157) |
+| After publishing | Set every Part's Related video to this video (Shorts: Studio, Content, the Short, Related video). Needs YouTube advanced features on (SETUP section 4) and a public or unlisted target (YouTube Help 14075157). Then do the Saturday 19:00 switch (pinned-comment replies and bridge-line edits, its own section in this pack) |
 | AI disclosure | No (see section 3) |
 | Made for kids | No |
 | Comment keyword | None |
@@ -669,4 +705,4 @@ Spot a mistake? Tell us and we'll fix it.
 
 ## Checker
 
-`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, and a stale PACK.md. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.
+`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, a Part whose YouTube description, Instagram caption or Facebook caption has no bridge to the long video (a line naming the full story or poori kahani and its 7 pm hour, plus the day for Parts posted before Saturday and "tonight" for Part 7), any Part 7 copy that says the long video is already up before its 19:00 slot, a Saturday-switch reply that holds a link or placeholder, and a stale PACK.md. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.
