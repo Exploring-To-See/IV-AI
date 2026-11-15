@@ -24,3 +24,6 @@
 - 2026-11-15: blog.youtube creator-stories pages can stop on an unanswered permission prompt in unattended runs; use the Social Media Today report of the same post.
 - 2026-11-15: code.claude.com changelog is over 1.1M characters; the first 100k reached only 2.1.312 (27 Oct). Use a release tracker for the newest versions.
 - 2026-11-15: docs.sarvam.ai changelog lists only voice-cloning and agent entries; TTS model details live in the sarvamai/skills text-to-speech page and Bulbul model docs.
+- 2026-11-16: in unattended runs bbc.co.uk, arstechnica.com and sciencealert.com stop on a permission prompt when the URL came from a fetched page; RNZ republishes BBC stories and loads. ui.adsabs.harvard.edu abstracts load where journals.aps.org gives 403; pdglive.lbl.gov, arxiv.org PDFs, plato.stanford.edu, varsity.co.uk, euronews.com, livescience.com, nbcnews.com, geneseo.edu load.
+- 2026-11-16: for an old paper's full text, search its title plus a quoted phrase: it found a university-hosted PDF (lweb.cfa.harvard.edu).
+- 2026-11-16: yt-dlp 2026.10.26 per-video page: bot check on the first try (seventh run, LkC0rkA0sxo); results-URL listings still work.

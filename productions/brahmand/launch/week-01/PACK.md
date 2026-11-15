@@ -57,7 +57,7 @@ Written 2026-11-07 IST, social strategist desk (nightly run); bridge lines and S
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (1038 chars):
+Description (1278 chars):
 ```
 One kind of time travel is already proven: in planes, in labs and in your phone. It starts with a party. 28 June 2009, Cambridge: Stephen Hawking threw a party for time travellers and sent the invitations only after it ended. Nobody came. Part 1 of 7: the rule that started it (light's speed is the same for everyone).
 
@@ -65,7 +65,8 @@ Part 2 tomorrow.
 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Sources:
-- Hawking's time traveller party: https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party
+- Hawking's party for time travellers, 28 June 2009 (Live Science): https://www.livescience.com/62562-stephen-hawking-interment-time-travelers.html
+- Hawking: no guests was "experimental evidence that time travel is not possible" (BBC News, via RNZ): https://www.rnz.co.nz/news/top/357222/stephen-hawking-service-time-travellers-welcome
 - Newton on absolute time (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/newton-stm/
 - A very brief history of relativity (Physics World): https://physicsworld.com/a/a-very-brief-history-of-relativity/
 - Speed of light, exact value (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c
@@ -143,7 +144,7 @@ Pinned comment: Agar aapko Hawking ki party ka invitation milta, toh kis saal se
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (793 chars):
+Description (1028 chars):
 ```
 Throw a ball forward on a moving train and the speeds add up. Switch on a torch and they don't: light's speed is the same for everyone. So something else has to give: time. A light clock shows why a moving clock ticks slower for anyone watching from outside, and that includes heartbeats and ageing. Part 2 of 7.
 
@@ -151,7 +152,8 @@ Part 3 tomorrow: clocks that flew around the world.
 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Sources:
-- Special relativity (overview): https://en.wikipedia.org/wiki/Special_relativity
+- The Special Theory of Relativity, ch 15 (The Feynman Lectures on Physics, Caltech): https://www.feynmanlectures.caltech.edu/I_15.html
+- Constancy of the speed of light (Einstein Online, Max Planck Institute for Gravitational Physics): https://www.einstein-online.info/en/explandict/constancy-of-the-speed-of-light/
 - NIST (2010): everyday speeds need atomic clocks to see the effect: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale
 
 Characters are fictional; voices are AI-generated.
@@ -225,7 +227,7 @@ Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne sh
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (893 chars):
+Description (1047 chars):
 ```
 October 1971: Hafele and Keating flew four atomic clocks around the world on ordinary airliners, east and then west. Eastward the flying clocks lost about 59 nanoseconds; westward they gained about 273, close to Einstein's predictions. And muons made high in the atmosphere should die out after about 660 m, yet they reach the ground. Part 3 of 7.
 
@@ -234,7 +236,8 @@ Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 Sources:
 - Hafele–Keating experiment (HyperPhysics, Georgia State University): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html
 - Hafele–Keating experiment (overview): https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment
-- Rossi–Hall muon experiment, 1940: https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment
+- Rossi and Hall, muon decay and moving clocks, Phys. Rev. 59, 223 (1941) (NASA ADS): https://ui.adsabs.harvard.edu/abs/1941PhRv...59..223R/abstract
+- Muon mean life, 2.197 microseconds (Particle Data Group, 2026): https://pdglive.lbl.gov/view/S004T
 - Speed of light (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c
 
 Characters are fictional; voices are AI-generated.
@@ -472,7 +475,7 @@ Pinned comment: Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (F
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (776 chars):
+Description (919 chars):
 ```
 Going to the future is established physics: move fast or sit near something heavy and your clock runs slow while the world moves on. Six months on the space station is about 4.5 milliseconds (our arithmetic). At 99.5% of light speed, 1 year on board would be about 10 years on Earth: the twin paradox. The hard part is the engine, not the maths. Part 6 of 7.
 
@@ -480,7 +483,8 @@ Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Sources:
 - International Space Station facts (NASA): https://www.nasa.gov/international-space-station/space-station-facts-and-figures/
-- Special relativity, twin paradox and the speed limit: https://en.wikipedia.org/wiki/Special_relativity
+- The twin paradox, ch 16 (The Feynman Lectures on Physics, Caltech): https://www.feynmanlectures.caltech.edu/I_16.html
+- c as the speed limit (HyperPhysics, Georgia State University): http://hyperphysics.phy-astr.gsu.edu/hbase/Relativ/ltrans.html
 
 Characters are fictional; voices are AI-generated. NASA does not endorse this channel.
 #TimeTravel #Space #Shorts
@@ -553,14 +557,14 @@ Pinned comment: Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayeng
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (1207 chars):
+Description (1256 chars):
 ```
 Can anyone go back in time? Wormhole time machines rest on a very big "if", the grandfather paradox is still argued over, and Hawking's idea that nature forbids time machines is a conjecture. Honest answer: science does not know yet. But you see the past every night: the Sun you see is about 8.3 minutes old, and Andromeda's light left about 2.5 million years ago. Part 7 of 7. The full story, as one video, goes up on this channel tonight at 7 pm IST.
 
 Sources:
 - Wormholes, time machines and the weak energy condition (Morris, Thorne, Yurtsever, 1988; Caltech): https://authors.library.caltech.edu/records/m644f-tbz27
 - Time travel (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/time-travel/
-- Chronology protection conjecture: https://en.wikipedia.org/wiki/Chronology_protection_conjecture
+- Hawking, chronology protection conjecture, Phys. Rev. D 46, 603 (1992) (NASA ADS): https://ui.adsabs.harvard.edu/abs/1992PhRvD..46..603H/abstract
 - What is a light-year? (NASA Space Place): https://spaceplace.nasa.gov/light-year/en/
 - Catch Andromeda rising (NASA Night Sky Network): https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/
 
@@ -648,7 +652,7 @@ Poori kahani ab ek video mein hai, YouTube par: IV-AI Brahmand channel par dekho
 | Made for kids | No |
 | Comment keyword | None |
 
-Description (3048 chars):
+Description (4208 chars):
 ```
 Is time travel possible? One kind is already proven: in planes, in labs and in the GPS in your phone. Going back? The honest answer: science does not know yet. Brahmand's first story, told by Ishu and IV-AI.
 
@@ -664,28 +668,33 @@ CHAPTERS
 13:21 Outro: a question for you
 
 SOURCES (we opened every link)
-- Hawking's time traveller party (28 June 2009): https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party
-- Hawking quotes, Seattle Science Festival 2012 (reported): https://www.sciencealert.com/stephen-hawking-s-memorial-service-is-open-to-time-travellers
+- Hawking's party for time travellers, 28 June 2009 (Live Science): https://www.livescience.com/62562-stephen-hawking-interment-time-travelers.html
+- Hawking: no guests was "experimental evidence that time travel is not possible" (BBC News, via RNZ): https://www.rnz.co.nz/news/top/357222/stephen-hawking-service-time-travellers-welcome
+- Hawking quotes, Seattle Science Festival 2012 (NBC News, Alan Boyle): https://www.nbcnews.com/science/science-news/stephen-hawking-keeping-his-eyes-prize-nobel-prize-f832621
 - Speed of light, exact value (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c
+- Earth fact sheet, equatorial radius (NASA): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
 - A very brief history of relativity (Physics World): https://physicsworld.com/a/a-very-brief-history-of-relativity/
 - Newton on absolute time (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/newton-stm/
 - Hafele–Keating experiment, 1971 (HyperPhysics): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html
-- Rossi–Hall muon experiment, 1940: https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment
+- Rossi and Hall, muon decay and moving clocks, Phys. Rev. 59, 223 (1941) (NASA ADS): https://ui.adsabs.harvard.edu/abs/1941PhRv...59..223R/abstract
+- Muon mean life, 2.197 microseconds (Particle Data Group, 2026): https://pdglive.lbl.gov/view/S004T
 - NIST 2010, clocks 33 cm apart: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale
 - JILA 2022, time dilation over 1 mm: https://www.nist.gov/node/1693351
 - GPS and relativity (R. Pogge, Ohio State University): https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html
 - GPS space segment (GPS.gov): https://www.gps.gov/space-segment
 - International Space Station facts (NASA): https://www.nasa.gov/international-space-station/space-station-facts-and-figures/
-- Special relativity: https://en.wikipedia.org/wiki/Special_relativity
+- The Special Theory of Relativity, ch 15 (The Feynman Lectures on Physics, Caltech): https://www.feynmanlectures.caltech.edu/I_15.html
+- The twin paradox, ch 16 (The Feynman Lectures on Physics, Caltech): https://www.feynmanlectures.caltech.edu/I_16.html
+- Constancy of the speed of light (Einstein Online, Max Planck Institute for Gravitational Physics): https://www.einstein-online.info/en/explandict/constancy-of-the-speed-of-light/
 - Wormholes, time machines and the weak energy condition, 1988 (Caltech): https://authors.library.caltech.edu/records/m644f-tbz27
 - Time travel (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/time-travel/
-- Chronology protection conjecture: https://en.wikipedia.org/wiki/Chronology_protection_conjecture
+- Hawking, chronology protection conjecture, Phys. Rev. D 46, 603 (1992) (NASA ADS): https://ui.adsabs.harvard.edu/abs/1992PhRvD..46..603H/abstract
 - What is a light-year? (NASA Space Place): https://spaceplace.nasa.gov/light-year/en/
 - Andromeda (NASA Night Sky Network): https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/
 Numbers marked "our arithmetic" (ISS, head vs feet, 660 m, 99.5% of light speed) are our own calculations; formulas in the pinned comment.
 
 CREDITS
-Images: NASA, GPS.gov (US Government); Andromeda: NASA, ESA and the PHAT team [check the credit line]. NASA does not endorse this channel.
+Images: NASA, GPS.gov (US Government); Andromeda (M31), if the photo is used: NASA, ESA, J. Dalcanton (University of Washington, USA), B. F. Williams (University of Washington, USA), L. C. Johnson (University of Washington, USA), the PHAT team, and R. Gendler (CC BY 4.0, esahubble.org/images/heic1502a), also shown in full on screen. NASA does not endorse this channel.
 Characters, animation and script: IV-AI Brahmand. Characters are fictional; voices are AI-generated (no real person's voice). Illustrated scenes are labelled on screen.
 
 #TimeTravel #Einstein #Hindi #Science #IVAIBrahmand

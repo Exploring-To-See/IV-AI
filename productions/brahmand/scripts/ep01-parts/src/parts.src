@@ -237,7 +237,7 @@ ISHU: दो माइक्रोसेकंड में, ये कितन
 IVAI[E]: लाइट की स्पीड से भी चलें, तो भी कोई साढ़े छह सौ मीटर। ज़मीन से बहुत पहले, ख़त्म।
 ~ Light ki speed se bhi chalein, toh bhi koi *660 metre*. Zameen se bahut pehle *khatam*.
 ## 3.08 | They reach the ground | hold=0.8 | kit=muon-drop,info-card,ishu | from=3.4 | key=1 | draw=muon | label=SHOULD STOP AT ~660 m
-V [MG] The real path reaches the ground. Then a mountain silhouette "Echo Lake, 3,240 m" and a city "Denver, 1,616 m" with muon counters on both, chip "1940 · Rossi & Hall: counts matched time dilation, roughly" (the spoken Rossi–Hall line is cut; the chip carries it). [CHAR] Ishu points up, then surprised.
+V [MG] The real path reaches the ground. Then a mountain silhouette "Echo Lake, ~3,200 m" and a city "Denver, ~1,600 m lower" with muon counters on both, chip "1940 · Rossi & Hall: counts matched time dilation, roughly" (the spoken Rossi–Hall line is cut; the chip carries it). [CHAR] Ishu points up, then surprised.
 R Mountain at the top, city at the bottom of the centre column, counters beside each; the chip in the top third.
 ISHU: पर तुमने कहा, अभी मेरे सिर के ऊपर से गुज़र रहे हैं।
 ~ Par tumne kaha abhi *mere sir ke upar* se guzar rahe hain.
@@ -485,7 +485,7 @@ ISHU: तो कुल मिलाकर, पीछे जाने का क�
 IVAI[E]: जाने का, पता नहीं। पर देखने का एक रास्ता है, इशू। लाइट को सफ़र में टाइम लगता है। जो सूरज तुम देखते हो, वो लगभग सवा आठ मिनट पुराना है।
 ~ Jaane ka, *pata nahi*. Par *dekhne* ka ek raasta hai, Ishu. Light ko safar mein time lagta hai. Jo Suraj tum dekhte ho, woh lagbhag *8.3 minute purana* hai.
 ## 7.06 | Andromeda: 2.5 million years ago | hold=1.0 | kit=andromeda,starfield,timeline-card,info-card,ishu | from=8.2 | key=1 | draw=andromeda | label=LIGHT LEFT 2.5 MILLION YEARS AGO
-V [IMG/3D] Andromeda (M31): the Hubble mosaic on science.nasa.gov (NASA, ESA and the PHAT team; check the exact credit and licence on the item page) or a shader galaxy in the kit; then a naked-eye view: a faint smudge in a dark sky. A timeline rewinds 2,500,000 years to a stone-tool icon; chip "NASA: light left when our earliest ancestors figured out stone tools". [CHAR] Ishu surprised, then a slow smile.
+V [IMG/3D] Andromeda (M31): the Hubble PHAT mosaic esahubble.org/images/heic1502a (CC BY 4.0; if used, the full credit "NASA, ESA, J. Dalcanton (University of Washington, USA), B. F. Williams (University of Washington, USA), L. C. Johnson (University of Washington, USA), the PHAT team, and R. Gendler" stays on screen with the image, 18 U minimum, outside the IG bands) or a shader galaxy in the kit (no credit needed); then a naked-eye view: a faint smudge in a dark sky. A timeline rewinds 2,500,000 years to a stone-tool icon; chip "NASA: light left when our earliest ancestors figured out stone tools". [CHAR] Ishu surprised, then a slow smile.
 R Andromeda turned to lie along the frame's diagonal; the timeline runs vertically (today at the top, 2.5 million years ago at the bottom).
 IVAI[E]: और किसी साफ़, अंधेरी जगह से, रात में एंड्रोमेडा गैलेक्सी, एक धुंधले धब्बे जैसी, बिना दूरबीन के दिख सकती है। उसकी रोशनी, पच्चीस लाख साल पहले निकली थी।
 ~ Saaf, andheri jagah se raat mein *Andromeda galaxy* ek dhundhle dhabbe jaisi *bina doorbeen* dikh sakti hai. Uski roshni *25 lakh saal* pehle nikli thi.

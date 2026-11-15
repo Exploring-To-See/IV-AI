@@ -3,37 +3,37 @@
   "id": "F1",
   "claim": "Hawking held a party for time travellers on 28 June 2009 at Gonville and Caius College, Cambridge, and sent the invitations only after it",
   "gate_a_beat": "1.1, 8.3",
-  "source": "https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party",
-  "status": "read (secondary; cites The Daily Telegraph and Live Science)",
+  "source": "https://www.livescience.com/62562-stephen-hawking-interment-time-travelers.html ; https://varsity.co.uk/news/15169 ; https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party",
+  "status": "read (secondary: Live Science, 14 May 2018: date and invitations sent the next day; Varsity, Cambridge student newspaper, 15 Mar 2018: Gonville & Caius College). No first-hand 2009 report or Caius/University page found; BBC 2018 page and Ars Technica 2012 page stopped on an unanswered permission prompt.",
   "used": "1.01, 1.03, C.03, 7.09 (long)",
-  "change": ""
+  "change": "16 Nov 2026: sources upgraded (authoritative secondary found)."
  },
  {
   "id": "F2",
   "claim": "Champagne, balloons and nibbles were laid out",
   "gate_a_beat": "1.1",
-  "source": "https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party",
-  "status": "read (secondary)",
+  "source": "https://euronews.com/culture/2023/06/28/culture-re-view-the-day-stephen-hawking-threw-a-time-traveller-party ; https://atlasobscura.com/articles/stephen-hawking-time-travelers-party ; https://varsity.co.uk/news/15169 ; https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party",
+  "status": "read (secondary: Euronews, Jonny Walfisz, 27 Jun 2023: balloons, champagne and nibbles; Atlas Obscura, undated page: balloons, Krug champagne, three trays of canapes; Varsity, 15 Mar 2018: champagne and canapes). Primary footage is the Discovery 'Into the Universe' clip (linked by Open Culture, YouTube elah3i_WiFI), not opened.",
   "used": "1.01",
-  "change": ""
+  "change": "16 Nov 2026: sources upgraded (authoritative secondary found)."
  },
  {
   "id": "F3",
   "claim": "Hawking called it \"experimental evidence that time travel is not possible\"",
   "gate_a_beat": "1.1 (\"experiment\"), 8.3",
-  "source": "https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party",
-  "status": "read (secondary; cites BBC News and Ars Technica)",
+  "source": "https://www.rnz.co.nz/news/top/357222/stephen-hawking-service-time-travellers-welcome ; https://euronews.com/culture/2023/06/28/culture-re-view-the-day-stephen-hawking-threw-a-time-traveller-party ; https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party",
+  "status": "read (BBC News report, 12 May 2018, as republished by RNZ with BBC credit; the bbc.co.uk original stopped on an unanswered permission prompt). Euronews 27 Jun 2023 gives the first-person form.",
   "used": "1.04 (\"experiment\")",
-  "change": ""
+  "change": "16 Nov 2026: sources upgraded (primary found)."
  },
  {
   "id": "F4",
-  "claim": "Hawking, 2012 Seattle Science Festival: \"I gave a party for time-travellers, but I didn't send out the invitations until after the party\" and \"I sat there a long time, but no one came\"",
+  "claim": "Hawking, at a press Q&A before his Seattle Science Festival talk, June 2012: \"I gave a party for time travelers, but I didn't send out the invitation until after the party. I sat there a long time, but no one came.\"",
   "gate_a_beat": "8.3",
-  "source": "https://www.sciencealert.com/stephen-hawking-s-memorial-service-is-open-to-time-travellers",
-  "status": "read (secondary, reported quote)",
+  "source": "https://www.nbcnews.com/science/science-news/stephen-hawking-keeping-his-eyes-prize-nobel-prize-f832621 ; https://www.sciencealert.com/stephen-hawking-s-memorial-service-is-open-to-time-travellers",
+  "status": "read (NBC News Cosmic Log, Alan Boyle, report from the pre-talk press Q&A at Seattle's Paramount Theater, Seattle Science Festival symposium; page shows no date, describes a Father's Day weekend visit; year 2012 rests on the ScienceAlert row and KUOW 16 Mar 2018 'in 2012, Hawking came to Seattle'). ScienceAlert not re-opened this run (permission prompt).",
   "used": "1.01 (\"not a single guest came\"), 7.09 (long cut only)",
-  "change": "The 2012 quote is now spoken only in the long cut; the Gate A line \"unke liye ye ek mazaakiya saboot tha...\" is cut."
+  "change": "The 2012 quote is now spoken only in the long cut; the Gate A line \"unke liye ye ek mazaakiya saboot tha...\" is cut. 16 Nov 2026: sources upgraded (primary found); claim wording tightened to what the opened pages state."
  },
  {
   "id": "F5",
@@ -48,19 +48,19 @@
   "id": "F6",
   "claim": "In 1905 Einstein published the paper \"On the Electrodynamics of Moving Bodies\" (special relativity)",
   "gate_a_beat": "2.1, 2.2",
-  "source": "https://en.wikipedia.org/wiki/Special_relativity ; https://physicsworld.com/a/a-very-brief-history-of-relativity/",
-  "status": "read",
+  "source": "https://doi.org/10.1002/andp.19053221004 ; https://www.feynmanlectures.caltech.edu/I_15.html ; https://physicsworld.com/a/a-very-brief-history-of-relativity/ ; https://en.wikipedia.org/wiki/Special_relativity",
+  "status": "read (Annalen der Physik record via Crossref DOI metadata api.crossref.org/works/10.1002/andp.19053221004; Feynman Lectures Vol I ch 15, Caltech). Physics World kept from the earlier read, not reopened tonight.",
   "used": "1.08, 5.07",
-  "change": "Trimmed: \"chalti hui cheezon ke baare mein\" dropped from the spoken line; the paper's title stays on the chip."
+  "change": "Trimmed: \"chalti hui cheezon ke baare mein\" dropped from the spoken line; the paper's title stays on the chip. 16 Nov 2026: sources upgraded (primary found)."
  },
  {
   "id": "F7",
   "claim": "\"The speed of light in vacuum is the same for all observers, regardless of the motion of light source or observer\"",
   "gate_a_beat": "2.2, 2.3",
-  "source": "https://en.wikipedia.org/wiki/Special_relativity",
-  "status": "read (secondary)",
+  "source": "https://www.einstein-online.info/en/explandict/constancy-of-the-speed-of-light/ ; https://www.einstein-online.info/en/speed_of_light/ ; https://www.feynmanlectures.caltech.edu/I_15.html ; https://en.wikipedia.org/wiki/Special_relativity",
+  "status": "read (secondary: Einstein Online, Max Planck Institute for Gravitational Physics; Feynman Lectures Vol I ch 15, Caltech)",
   "used": "1.09, 2.03",
-  "change": ""
+  "change": "16 Nov 2026: sources upgraded (authoritative secondary found)."
  },
  {
   "id": "F8",
@@ -76,7 +76,7 @@
   "claim": "Light goes round the Earth about 7.5 times in one second",
   "gate_a_beat": "2.2",
   "source": "Earth equatorial radius 6,378.137 km: https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
-  "status": "our arithmetic: 2π × 6,378.137 = 40,075 km; 299,792 ÷ 40,075 = 7.48",
+  "status": "our arithmetic: 2π × 6,378.137 = 40,075 km; 299,792 ÷ 40,075 = 7.48 (page re-read 16 Nov 2026: \"Equatorial radius (km) 6378.137\", updated 15 Nov 2024)",
   "used": "1.10",
   "change": ""
  },
@@ -84,10 +84,10 @@
   "id": "F10",
   "claim": "Moving clocks tick slower for an outside observer (time dilation); the light clock shows why; it applies to every process, including ageing",
   "gate_a_beat": "2.4, 2.5",
-  "source": "https://en.wikipedia.org/wiki/Special_relativity",
-  "status": "read (secondary); light-clock picture is the standard textbook derivation, not quoted from the page",
+  "source": "https://www.feynmanlectures.caltech.edu/I_15.html ; https://www.einstein-online.info/en/spotlight/light-clocks-time-dilation/ ; http://hyperphysics.phy-astr.gsu.edu/hbase/Relativ/tdil.html ; https://en.wikipedia.org/wiki/Special_relativity",
+  "status": "read (secondary: Feynman Lectures Vol I ch 15 sec 15-4, Caltech; Einstein Online spotlight by Markus Pössel; HyperPhysics, Georgia State University)",
   "used": "2.01 (hook), 2.05 to 2.07",
-  "change": "Flag: the new Part 2 hook \"chalti hui ghadi dheemi chalti hai\" and the Short title drop the qualifier \"for an outside observer\" for the first few seconds; the part states it at 2.06 and 2.08. Standard textbook wording (\"moving clocks run slow\"), not a change of claim."
+  "change": "Flag: the new Part 2 hook \"chalti hui ghadi dheemi chalti hai\" and the Short title drop the qualifier \"for an outside observer\" for the first few seconds; the part states it at 2.06 and 2.08. Standard textbook wording (\"moving clocks run slow\"), not a change of claim. 16 Nov 2026: sources upgraded (authoritative secondary found)."
  },
  {
   "id": "F11",
@@ -138,10 +138,10 @@
   "id": "F16",
   "claim": "Muons are made when cosmic rays hit the upper atmosphere; mean lifetime about 2.2 µs",
   "gate_a_beat": "3.3",
-  "source": "https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment",
-  "status": "read (secondary)",
+  "source": "https://pdglive.lbl.gov/view/S004T ; https://www.geneseo.edu/muons/learn/ ; https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment",
+  "status": "read (Particle Data Group, Review of Particle Physics 2026, muon mean life; SUNY Geneseo 'Learn About Muons', last modified 19 Mar 2026)",
   "used": "3.07",
-  "change": "Voice now \"lagbhag do microsecond\" (was \"do microsecond ke aaspaas\"); caption 2.2 µs. Same claim."
+  "change": "Voice now \"lagbhag do microsecond\" (was \"do microsecond ke aaspaas\"); caption 2.2 µs. Same claim. 16 Nov 2026: sources upgraded (primary found)."
  },
  {
   "id": "F17",
@@ -154,12 +154,12 @@
  },
  {
   "id": "F18",
-  "claim": "1940: Rossi and Hall counted muons at Echo Lake (3,240 m) and Denver (1,616 m); speeds above 0.99 c; results confirmed time dilation \"in a qualitative manner\"",
+  "claim": "1940 (published Feb 1941): Rossi and Hall counted muons at Echo Lake (about 3,200 m) and in Denver, about 1,600 m lower; the muons moved at nearly the speed of light; the counts agreed with time dilation, though not yet as a quantitative proof",
   "gate_a_beat": "3.4",
-  "source": "https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment",
-  "status": "read (secondary)",
+  "source": "https://ui.adsabs.harvard.edu/abs/1941PhRv...59..223R/abstract ; https://arxiv.org/pdf/physics/0008012 ; https://www.aps.org/funding-recognition/historic-sites/mount-evans-echo-lake ; https://en.wikipedia.org/wiki/Rossi%E2%80%93Hall_experiment",
+  "status": "read (Rossi and Hall, Phys. Rev. 59, 223, Feb 1941, abstract via NASA ADS; Bonizzoni and Giuliani, arXiv physics/0008012, Aug 2000, history paper quoting the original; APS Historic Site 'Mount Evans and Echo Lake', plaque 19 Oct 2017). Not on any primary page opened: the separate altitudes 3,240 m and 1,616 m (only the 1,624 m difference; APS gives Echo Lake 'about 3200 m') and 'above 0.99 c' (the abstract gives momentum about 5x10^8 eV/c, which is roughly 0.98 c by my arithmetic for a 105.7 MeV muon).",
   "used": "3.08 (on-screen chip only)",
-  "change": "Flag: the spoken Rossi–Hall line is cut (bonus Short B4). The chip \"1940 · Rossi & Hall: counts matched time dilation, roughly\" carries it and must stay on screen, because 3.08's \"they reach the ground because their clock runs slow\" rests on it."
+  "change": "Flag: the spoken Rossi–Hall line is cut (bonus Short B4). The chip \"1940 · Rossi & Hall: counts matched time dilation, roughly\" carries it and must stay on screen, because 3.08's \"they reach the ground because their clock runs slow\" rests on it. 16 Nov 2026: sources upgraded (primary found); claim wording tightened to what the opened pages state."
  },
  {
   "id": "F19",
@@ -336,19 +336,19 @@
   "id": "F38",
   "claim": "Twin paradox: the travelling twin returns to an Earth that has aged more",
   "gate_a_beat": "6.4",
-  "source": "https://en.wikipedia.org/wiki/Special_relativity",
-  "status": "read (secondary)",
+  "source": "https://www.feynmanlectures.caltech.edu/I_16.html ; http://hyperphysics.phy-astr.gsu.edu/hbase/Relativ/twin.html ; https://en.wikipedia.org/wiki/Special_relativity",
+  "status": "read (secondary: Feynman Lectures Vol I ch 16 sec 16-2 \"The twin paradox\", Caltech; HyperPhysics, Georgia State University). Note: the twin paradox is in ch 16, not ch 15.",
   "used": "6.05",
-  "change": ""
+  "change": "16 Nov 2026: sources upgraded (authoritative secondary found)."
  },
  {
   "id": "F39",
   "claim": "No material object can travel faster than light in vacuum",
   "gate_a_beat": "6.5",
-  "source": "https://en.wikipedia.org/wiki/Special_relativity",
-  "status": "read (secondary)",
+  "source": "http://hyperphysics.phy-astr.gsu.edu/hbase/Relativ/ltrans.html ; https://www.einstein-online.info/en/speed_of_light/ ; https://www.feynmanlectures.caltech.edu/I_15.html ; https://en.wikipedia.org/wiki/Special_relativity",
+  "status": "read (secondary: HyperPhysics \"c as Speed Limit\", Georgia State University; Einstein Online, Max Planck Institute for Gravitational Physics; Feynman Lectures Vol I ch 15 sec 15-8, Caltech)",
   "used": "6.06",
-  "change": ""
+  "change": "16 Nov 2026: sources upgraded (authoritative secondary found)."
  },
  {
   "id": "F40",
@@ -408,10 +408,10 @@
   "id": "F46",
   "claim": "Hawking (1992) proposed the chronology protection conjecture: physics prevents closed timelike curves, \"makes the universe safe for historians\"; it is unresolved whether quantum gravity prevents time machines",
   "gate_a_beat": "7.4",
-  "source": "https://en.wikipedia.org/wiki/Chronology_protection_conjecture (APS abstract https://journals.aps.org/prd/abstract/10.1103/PhysRevD.46.603 not opened: 403)",
-  "status": "read (secondary)",
+  "source": "https://ui.adsabs.harvard.edu/abs/1992PhRvD..46..603H/abstract ; https://lweb.cfa.harvard.edu/~loeb/Hawking_C.pdf ; https://arxiv.org/pdf/gr-qc/0204022 ; https://plato.stanford.edu/ENTRIES/time-travel-phys/ ; https://en.wikipedia.org/wiki/Chronology_protection_conjecture",
+  "status": "read (Hawking, Phys. Rev. D 46, 603, 15 Jul 1992: abstract via NASA ADS and full text PDF hosted on a Harvard CfA faculty page; Visser, arXiv gr-qc/0204022, 2 Apr 2002, on status; SEP 'Time Travel and Modern Physics', Tim Maudlin, revised 6 Mar 2023). APS journals page not retried.",
   "used": "7.04",
-  "change": "The name \"chronology protection conjecture\", the \"agency / historians\" joke and \"time ki police\" are cut (bonus Short B3); the year and name stay on the chip."
+  "change": "The name \"chronology protection conjecture\", the \"agency / historians\" joke and \"time ki police\" are cut (bonus Short B3); the year and name stay on the chip. 16 Nov 2026: sources upgraded (primary found)."
  },
  {
   "id": "F47",

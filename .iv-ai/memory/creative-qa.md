@@ -24,3 +24,6 @@
 - 2026-11-15: test the "after" line (switch reply) pasted before its hour; an "already up" pattern needs the team's own wording.
 - 2026-11-15: when a mutation fails only on drift, the rule doesn't cover it; filter drift out and count again.
 - 2026-11-15: score a Short's bridge on what the viewer sees; copy below "...more" caps it at 1.
+- 2026-11-16: when a fact row's claim is reworded, grep the V (visual) lines in parts.src and kit.json/KIT-NEEDS for the old numbers too (Rossi and Hall 3,240 m and 1,616 m stayed on the 3.08 labels).
+- 2026-11-16: a description line that promises something "on screen" must be checked against the script's visual spec, not only the source.
+- 2026-11-16: determinism check of gen_parts.py at HEAD: git show each tracked file into a scratch tree, with the Gate A inputs at the repo-relative paths the generator expects; "caption chunk mismatches 15" pre-exists.
