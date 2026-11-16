@@ -27,3 +27,6 @@
 - 2026-11-16: when a fact row's claim is reworded, grep the V (visual) lines in parts.src and kit.json/KIT-NEEDS for the old numbers too (Rossi and Hall 3,240 m and 1,616 m stayed on the 3.08 labels).
 - 2026-11-16: a description line that promises something "on screen" must be checked against the script's visual spec, not only the source.
 - 2026-11-16: determinism check of gen_parts.py at HEAD: git show each tracked file into a scratch tree, with the Gate A inputs at the repo-relative paths the generator expects; "caption chunk mismatches 15" pre-exists.
+- 2026-11-17: after a parts.src change, grep parts.tmpl.md's hand-written tables for the old line and rebuild storyboard-sheet.html (prove it matched at HEAD in scratch first); the generator checks neither.
+- 2026-11-17: a "would" form can be heard as present tense until its condition arrives; judge what the first 2 s say alone.
+- 2026-11-17: a two-sentence voice line is one Sarvam request; its full-stop pause is not in the 2.45 words/s estimate, so measure the hook at voicing.

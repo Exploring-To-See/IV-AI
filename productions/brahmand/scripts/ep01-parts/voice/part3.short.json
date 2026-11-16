@@ -23,21 +23,23 @@
   {
    "who": "ivai",
    "tts": [
-    "उन्नीस सौ इकहत्तर में, चार घड़ियाँ हवाई जहाज़ से दुनिया घूमकर आईं, और उनका टाइम बदल चुका था।"
+    "घड़ियाँ उड़ीं।",
+    "टाइम बदल गया।"
    ],
    "caption": [
-    "*1971* mein chaar ghadiyan *hawai jahaz* se duniya ghoomkar aayin, aur unka *time badal* chuka tha."
+    "*Ghadiyan udin*.",
+    "*Time badal* gaya."
    ],
    "hold_after": 0.3
   },
   {
    "who": "ivai",
    "tts": [
-    "हेफ़ेले और कीटिंग नाम के दो वैज्ञानिक, चार एटॉमिक क्लॉक लेकर आम यात्री विमानों में बैठे।",
+    "उन्नीस सौ इकहत्तर में, हेफ़ेले और कीटिंग नाम के दो वैज्ञानिक, चार एटॉमिक क्लॉक लेकर आम यात्री विमानों में बैठे।",
     "पहले पूरब की तरफ़ दुनिया का एक चक्कर, फिर पश्चिम की तरफ़।"
    ],
    "caption": [
-    "*Hafele aur Keating* naam ke do vaigyanik, chaar atomic clock lekar aam yatri vimaanon mein baithe.",
+    "*1971* mein *Hafele aur Keating* naam ke do vaigyanik, chaar atomic clock lekar aam yatri vimaanon mein baithe.",
     "Pehle *poorab* ki taraf duniya ka ek chakkar, phir *pashchim* ki taraf."
    ],
    "hold_after": 0.0

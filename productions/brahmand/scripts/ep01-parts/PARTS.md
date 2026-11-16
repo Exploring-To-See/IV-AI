@@ -6,7 +6,7 @@
 | From | The Gate A script `../ep01-time-travel.md` (17:54, approved 26 Oct) and its source `ep01.src` |
 | Cast | **Ishu** (the curious one, an adult man; design to be rebuilt from Ishan's photo) and **IV-AI** (the gold-foil space probe from the style frame, the one who knows). Tara and Pathik are retired. |
 | Text rule | Everything on screen is English or Roman script: titles, hook text, labels, chips, chapter titles, captions (the spoken Hinglish in Roman letters). Devanagari exists only as the line Kokoro reads. |
-| Shorts | 7 parts, **107.0 to 117.6 s** each (sum 800 s (13:20)) |
+| Shorts | 7 parts, **107.0 to 116.7 s** each (sum 791 s (13:11)) |
 | Long video | **13:41 (821 s)** = cold open 26.4 s + 7 chapters (1.5 s chapter card + the part, re-timed) + outro 20.6 s |
 | Files | `STORYBOARD.md` (every shot) · `storyboard-sheet.png` (key frames) · `KIT-NEEDS.md` · `FACT-CHECK.md` · `POSTING.md` · `timings.json` · `voice/*.json` · `src/` |
 
@@ -25,11 +25,11 @@ The generator refuses to write if: a line without a flag is not word for word in
 |---|---|---|---|---|---|---|---|
 | 1 | Hawking's party that nobody came to | Hawking Threw a Party for Time Travellers. Nobody Came. · Time Travel, Part 1 · Hindi | Nobody came to the party | **109.0 s** | 17 (63 / 180) | 0:26 (102 s) | The party was an experiment, and one kind of time travel is already proven; the rule behind it: light's speed is the same for everyone. |
 | 2 | A moving clock runs slow | A Moving Clock Runs Slow: Einstein's Torch on a Train · Time Travel, Part 2 · Hindi | A moving clock runs slow | **116.1 s** | 16 (53 / 208) | 2:08 (117 s) | Light's speed cannot add up, so time does: a moving clock ticks slower for an outside observer (time dilation), and that includes heartbeats and ageing. |
-| 3 | The proof: planes, clocks and muons | In 1971, Four Clocks Flew Around the World and Came Back Changed · Time Travel, Part 3 · Hindi | Clocks flew. Time changed. | **117.6 s** | 16 (52 / 213) | 4:05 (112 s) | Measured twice: atomic clocks flown round the world came back changed, close to Einstein's numbers; and muons that should die after about 660 m reach the ground. |
+| 3 | The proof: planes, clocks and muons | In 1971, Four Clocks Flew Around the World and Came Back Changed · Time Travel, Part 3 · Hindi | Clocks flew. Time changed. | **113.9 s** | 16 (52 / 204) | 4:05 (112 s) | Measured twice: atomic clocks flown round the world came back changed, close to Einstein's numbers; and muons that should die after about 660 m reach the ground. |
 | 4 | Gravity slows time too | Your Head Ages Faster Than Your Feet (by Nanoseconds) · Time Travel, Part 4 · Hindi | Your head is older than your feet | **107.0 s** | 17 (63 / 176) | 5:57 (109 s) | Gravity slows time: higher clocks run faster, measured by NIST over 33 cm (about 90 ns in 79 years) and by JILA over 1 mm; head vs feet is a few hundred nanoseconds in a lifetime. |
-| 5 | Your phone runs on Einstein | Without Einstein, Your Map Would Drift 10 km a Day · Time Travel, Part 5 · Hindi | Your map: 10 km off a day | **116.2 s** | 16 (52 / 209) | 7:46 (110 s) | GPS satellite clocks run about 38 µs a day fast (−7 from speed, +45 from weaker gravity); uncorrected, positions would drift about 10 km a day, so engineers build the correction in. |
+| 5 | Your phone runs on Einstein | Without Einstein, Your Map Would Drift 10 km a Day · Time Travel, Part 5 · Hindi | Your map: 10 km off a day | **112.6 s** | 16 (52 / 200) | 7:46 (110 s) | GPS satellite clocks run about 38 µs a day fast (−7 from speed, +45 from weaker gravity); uncorrected, positions would drift about 10 km a day, so engineers build the correction in. |
 | 6 | A ticket to the future | 1 Year in a Rocket, 10 Years on Earth: Travel to the Future Is Real Physics · Time Travel, Part 6 · Hindi | 1 year in a rocket = 10 on Earth | **116.7 s** | 15 (78 / 188) | 9:36 (116 s) | Going to the future is established physics: the ISS gives about 4.5 ms in 6 months (our arithmetic); at 99.5% of light speed, 1 year on board is about 10 on Earth; the limit is energy, not the maths. |
-| 7 | Back to the past? And you see the past every night | You See the Past Every Night · Time Travel, Part 7 · Hindi | You see the past every night | **117.4 s** | 15 (59 / 205) | 11:32 (108 s) | Going back: wormholes rest on a huge "if", the grandfather paradox is still argued, Hawking's protection idea is a conjecture: science does not know. Seeing the past: the Sun is about 8.3 minutes old, Andromeda's light left about 2.5 million years ago. |
+| 7 | Back to the past? And you see the past every night | You See the Past Every Night · Time Travel, Part 7 · Hindi | You see the past every night | **115.6 s** | 16 (59 / 200) | 11:32 (108 s) | Going back: wormholes rest on a huge "if", the grandfather paradox is still argued, Hawking's protection idea is a conjecture: science does not know. Seeing the past: the Sun is about 8.3 minutes old, Andromeda's light left about 2.5 million years ago. |
 
 Each Short stands alone: frame 0 is already moving, the hook text (English) and the first line land inside 2 s, there is one payoff, and the last line tees up tomorrow ("Kal, Part N"). The Gate A arc is kept in order: Hawking's party and the rule (Part 1), time is not the same for everyone (2), the proof (3), gravity (4), the phone (5), the ticket to the future (6), and "can we go back" merged with "you see the past every day" (7).
 
@@ -66,25 +66,27 @@ Chapters for the YouTube description:
 
 What changes between a part and its chapter (re-timed, not concatenated):
 - The hook text and the "Part N · tomorrow" pill exist only in the Short; the long cut has the chapter card instead.
-- Short-only lines (`S`): each Short's standalone hook where it would repeat the chapter before (Part 1 opener, Parts 2, 6 and 7 hooks, Ishu's Part 7 opener) and every "kal, Part N" tease.
-- Long-only lines (`L`): the cold open; Part 1's Gate A opening line; the bridges at the end of Parts 1 and 4; the soft CTA inside the open loop at the end of Part 2 at **3:53 (28%)** (Gate A put it at about 22%; the memory rule says about 25%); Part 3's "jiski baat abhi aage karenge" (the Short says "kal"); Part 6's "sabse ajeeb kamra" re-hook; the return to Hawking's room after Part 7 (the loop to frame 0); the outro.
+- Short-only lines (`S`): each Short's standalone hook where it would repeat the chapter before (Part 1 opener, Parts 2, 6 and 7 hooks, Ishu's Part 7 opener), the 2 s Short openers of Parts 3 and 5 and the Short version of 3.02 (with the spoken year), and every "kal, Part N" tease.
+- Long-only lines (`L`): the cold open; Part 1's Gate A opening line; the Gate A lines of 3.01, 3.02 and 5.01 (the Shorts open on shorter lines); the bridges at the end of Parts 1 and 4; the soft CTA inside the open loop at the end of Part 2 at **3:53 (28%)** (Gate A put it at about 22%; the memory rule says about 25%); Part 3's "jiski baat abhi aage karenge" (the Short says "kal"); Part 6's "sabse ajeeb kamra" re-hook; the return to Hawking's room after Part 7 (the loop to frame 0); the outro.
 - Part 5's hook ("without Einstein your map would drift 10 km a day") is the re-hook at **7:46 (57%)** of the long video.
 - If the voiced long cut runs over 14:00, cut in this order: the 7.09 loop (keep the quote card silent under music), Ishu's "anti-ageing cream" joke (6.03), Ishu's "kitni tez?" + the staircase line (4.05 to 4.06, keep the counter on screen), the Newton clock line (1.07).
 
 ## 3. Lines: what is Gate A, what is new
 
-129 line entries in `src/parts.src`: **73** word for word from Gate A, **39** edited (trimmed, merged, "Ishu" or his catchphrase "ruko, ruko" added), **17** new. 15 are Short-only and 17 long-only. Every edited and new line is marked in `STORYBOARD.md` so Ishan can read just those. New lines and what they are for:
+133 line entries in `src/parts.src`: **73** word for word from Gate A, **40** edited (trimmed, merged, "Ishu" or his catchphrase "ruko, ruko" added), **20** new. 19 are Short-only and 20 long-only. Every edited and new line is marked in `STORYBOARD.md` so Ishan can read just those. New lines and what they are for:
 
 | Shot | New line (caption) | Why |
 |---|---|---|
 | C.01 to C.03 | Ghadiyan jo hawai jahaz mein... / Aur sabse bada sawaal? / Chalo Ishu, shuru karte hain ek party se... | the long-video cold open (flash-forwards, the big question, into the party) |
 | 1.01 | Stephen Hawking ne ek party rakhi. Aur ek bhi mehmaan nahi aaya. | Part 1 hook inside 2 s (Gate A opened on the date) |
+| 3.01 (Short) | Ghadiyan udin. Time badal gaya. | Part 3 hook inside 2 s; the Gate A line stays in the long cut (`L`), and the Short's 3.02 now speaks the year ("1971 mein...") |
+| 5.01 (Short) | Map roz 10 km bhatakta, bina Einstein. | Part 5 hook: the number by about 1.6 s, the condition in the same sentence and on the frame-0 "EINSTEIN: OFF" chip; the Gate A line stays in the long cut (`L`) |
 | 1.11, 2.09, 3.09, 4.08, 5.08, 6.07, 7.08 | "Kal, Part N: ..." | the daily tease (the decision's cliffhanger rule) |
 | 2.01 | Chalti hui ghadi dheemi chalti hai... bas ek train chahiye. | Part 2 hook |
 | 4.01 | (Ruko.) Mera sir, mere pairon se zyada boodha hai? / ...wajah hai gravity. | Part 4 hook, from Gate A's Shorts table #2 |
 | 4.07 | 1 mm! Toh mere sir aur pairon mein kitna farq? | sets up the head-vs-feet payoff now that the hook asked it first |
 | 6.01 | Rocket mein 1 saal, aur dharti pe 10 saal. Ye kahani nahi, Einstein ka hisaab hai. | Part 6 hook |
-| 7.01, 7.02 | Peeche jaane ka pakka raasta... ateet ko dekhne ka raasta tum har raat... / Pehle jaane ki baat... / Einstein ki theory kaagaz pe kuch ajeeb raaste deti hai... ek bahut bade agar pe tiki hai. | Part 7 hook and the compressed Godel + wormhole beat |
+| 7.01, 7.02 | Tum har raat ateet dekhte ho. / Par peeche jaane ka pakka raasta ab tak kisi ko nahi mila. / Pehle jaane ki baat... / Einstein ki theory kaagaz pe kuch ajeeb raaste deti hai... ek bahut bade agar pe tiki hai. | Part 7 hook and the compressed Godel + wormhole beat |
 
 Edits that change meaning are flagged in `FACT-CHECK.md` (none changes a claim; three need care on screen: F10, F18, F37).
 
@@ -105,7 +107,7 @@ Edits that change meaning are flagged in `FACT-CHECK.md` (none changes a claim; 
 ## 5. Platform notes (read 27 Oct 2026)
 
 - **YouTube Shorts can run up to 3 minutes** for uploads on or after 15 Oct 2024 (YouTube Help, "Understand three-minute YouTube Shorts", support.google.com/youtube/answer/15424877). The same page: **any Short over 1 minute with an active copyright claim is blocked globally.** Every part is over 1 minute, so the sound bed, effects and music must be our own or licensed for this use; no trending audio, no film clips.
-- **Instagram Reels can run up to 3 minutes** (announced by Adam Mosseri in January 2025; Social Media Today, 18 Jan 2025, secondary). The same article reports Instagram's advice that Reels over 90 seconds may not perform as well. Our parts are 107.0 to 117.6 s: post them as they are and watch completion; if Reels lag, a 60 to 90 s Reel cut per part (drop one example beat) is the fallback, decided after week 1 numbers.
+- **Instagram Reels can run up to 3 minutes** (announced by Adam Mosseri in January 2025; Social Media Today, 18 Jan 2025, secondary). The same article reports Instagram's advice that Reels over 90 seconds may not perform as well. Our parts are 107.0 to 116.7 s: post them as they are and watch completion; if Reels lag, a 60 to 90 s Reel cut per part (drop one example beat) is the fallback, decided after week 1 numbers.
 
 ## 6. Voices (provisional, Ishan picks)
 
@@ -113,7 +115,7 @@ Edits that change meaning are flagged in `FACT-CHECK.md` (none changes a claim; 
 
 ## 7. What to watch
 
-- IV-AI speaks 77% of the Shorts' words (Gate A: 79% for "B"). The longest single line is IV-AI in 7.04, 15.1 s (37 words); split it across two shots if it drags in the animatic.
+- IV-AI speaks 76% of the Shorts' words (Gate A: 79% for "B"). The longest single line is IV-AI in 7.04, 15.1 s (37 words); split it across two shots if it drags in the animatic.
 - Ishu is now a man; his lines use masculine forms (as Gate A's "A" did), so most of them are word for word from Gate A again.
 - The brand wordmark and the logo tagline are Devanagari (BRAND.md section 3); under the text rule the title card and end screen need a Roman lockup (`BRAHMAND`). This is part of the page-design gate.
 - The stencil "पथिक-१" on the probe must become "IV-AI".

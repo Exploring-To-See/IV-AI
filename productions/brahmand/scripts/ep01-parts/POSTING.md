@@ -93,7 +93,7 @@ Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ---
 
-## Part 3 · 118 s · Tuesday
+## Part 3 · 114 s · Tuesday
 
 **YouTube Shorts title:** In 1971, Four Clocks Flew Around the World and Came Back Changed | Hindi
 Hinglish option: 1971 Mein Ghadiyan Duniya Ghoomkar Aayin, Aur Unka Time Badal Gaya
@@ -163,7 +163,7 @@ Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ---
 
-## Part 5 · 116 s · Thursday
+## Part 5 · 113 s · Thursday
 
 **YouTube Shorts title:** Without Einstein, Your Map Would Drift 10 km a Day | Hindi
 Hinglish option: Einstein Ke Bina Tumhara Map Roz 10 Km Bhatakta
@@ -231,7 +231,7 @@ Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ---
 
-## Part 7 · 117 s · Saturday morning
+## Part 7 · 116 s · Saturday morning
 
 **YouTube Shorts title:** You See the Past Every Night | Hindi
 Hinglish option: Aap Har Raat Ateet Dekhte Ho | Time Travel Part 7

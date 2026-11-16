@@ -39,8 +39,8 @@ Chapters for the YouTube description:
 
 What changes between a part and its chapter (re-timed, not concatenated):
 - The hook text and the "Part N · tomorrow" pill exist only in the Short; the long cut has the chapter card instead.
-- Short-only lines (`S`): each Short's standalone hook where it would repeat the chapter before (Part 1 opener, Parts 2, 6 and 7 hooks, Ishu's Part 7 opener) and every "kal, Part N" tease.
-- Long-only lines (`L`): the cold open; Part 1's Gate A opening line; the bridges at the end of Parts 1 and 4; the soft CTA inside the open loop at the end of Part 2 at **{{SOFT_CTA}}** (Gate A put it at about 22%; the memory rule says about 25%); Part 3's "jiski baat abhi aage karenge" (the Short says "kal"); Part 6's "sabse ajeeb kamra" re-hook; the return to Hawking's room after Part 7 (the loop to frame 0); the outro.
+- Short-only lines (`S`): each Short's standalone hook where it would repeat the chapter before (Part 1 opener, Parts 2, 6 and 7 hooks, Ishu's Part 7 opener), the 2 s Short openers of Parts 3 and 5 and the Short version of 3.02 (with the spoken year), and every "kal, Part N" tease.
+- Long-only lines (`L`): the cold open; Part 1's Gate A opening line; the Gate A lines of 3.01, 3.02 and 5.01 (the Shorts open on shorter lines); the bridges at the end of Parts 1 and 4; the soft CTA inside the open loop at the end of Part 2 at **{{SOFT_CTA}}** (Gate A put it at about 22%; the memory rule says about 25%); Part 3's "jiski baat abhi aage karenge" (the Short says "kal"); Part 6's "sabse ajeeb kamra" re-hook; the return to Hawking's room after Part 7 (the loop to frame 0); the outro.
 - Part 5's hook ("without Einstein your map would drift 10 km a day") is the re-hook at **{{REHOOK}}** of the long video.
 - If the voiced long cut runs over 14:00, cut in this order: the 7.09 loop (keep the quote card silent under music), Ishu's "anti-ageing cream" joke (6.03), Ishu's "kitni tez?" + the staircase line (4.05 to 4.06, keep the counter on screen), the Newton clock line (1.07).
 
@@ -52,12 +52,14 @@ What changes between a part and its chapter (re-timed, not concatenated):
 |---|---|---|
 | C.01 to C.03 | Ghadiyan jo hawai jahaz mein... / Aur sabse bada sawaal? / Chalo Ishu, shuru karte hain ek party se... | the long-video cold open (flash-forwards, the big question, into the party) |
 | 1.01 | Stephen Hawking ne ek party rakhi. Aur ek bhi mehmaan nahi aaya. | Part 1 hook inside 2 s (Gate A opened on the date) |
+| 3.01 (Short) | Ghadiyan udin. Time badal gaya. | Part 3 hook inside 2 s; the Gate A line stays in the long cut (`L`), and the Short's 3.02 now speaks the year ("1971 mein...") |
+| 5.01 (Short) | Map roz 10 km bhatakta, bina Einstein. | Part 5 hook: the number by about 1.6 s, the condition in the same sentence and on the frame-0 "EINSTEIN: OFF" chip; the Gate A line stays in the long cut (`L`) |
 | 1.11, 2.09, 3.09, 4.08, 5.08, 6.07, 7.08 | "Kal, Part N: ..." | the daily tease (the decision's cliffhanger rule) |
 | 2.01 | Chalti hui ghadi dheemi chalti hai... bas ek train chahiye. | Part 2 hook |
 | 4.01 | (Ruko.) Mera sir, mere pairon se zyada boodha hai? / ...wajah hai gravity. | Part 4 hook, from Gate A's Shorts table #2 |
 | 4.07 | 1 mm! Toh mere sir aur pairon mein kitna farq? | sets up the head-vs-feet payoff now that the hook asked it first |
 | 6.01 | Rocket mein 1 saal, aur dharti pe 10 saal. Ye kahani nahi, Einstein ka hisaab hai. | Part 6 hook |
-| 7.01, 7.02 | Peeche jaane ka pakka raasta... ateet ko dekhne ka raasta tum har raat... / Pehle jaane ki baat... / Einstein ki theory kaagaz pe kuch ajeeb raaste deti hai... ek bahut bade agar pe tiki hai. | Part 7 hook and the compressed Godel + wormhole beat |
+| 7.01, 7.02 | Tum har raat ateet dekhte ho. / Par peeche jaane ka pakka raasta ab tak kisi ko nahi mila. / Pehle jaane ki baat... / Einstein ki theory kaagaz pe kuch ajeeb raaste deti hai... ek bahut bade agar pe tiki hai. | Part 7 hook and the compressed Godel + wormhole beat |
 
 Edits that change meaning are flagged in `FACT-CHECK.md` (none changes a claim; three need care on screen: F10, F18, F37).
 

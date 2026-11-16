@@ -25,11 +25,11 @@ Written 2026-11-07 IST, social strategist desk (nightly run); bridge lines and S
 |---|---|---|---|---|---|
 | Part 1: Hawking's party that nobody came to | Sunday | Evening, 19:00 IST (proposed) | 109.98 s | The party nobody came to | Built: cover A and B (parts/ep01-part1/cover/), safe box passes |
 | Part 2: A moving clock runs slow | Monday | Evening, 19:00 IST (proposed) | 117.13 s | Why moving clocks run slow | To build (designer): same cover.html template, same safe box |
-| Part 3: The proof: planes, clocks and muons | Tuesday | Evening, 19:00 IST (proposed) | 118.56 s | Clocks that flew and changed | To build (designer): same cover.html template, same safe box |
+| Part 3: The proof: planes, clocks and muons | Tuesday | Evening, 19:00 IST (proposed) | 114.89 s | Clocks that flew and changed | To build (designer): same cover.html template, same safe box |
 | Part 4: Gravity slows time too | Wednesday | Evening, 19:00 IST (proposed) | 107.95 s | Your head ages faster | To build (designer): same cover.html template, same safe box |
-| Part 5: Your phone runs on Einstein | Thursday | Evening, 19:00 IST (proposed) | 117.23 s | Your phone runs on Einstein | To build (designer): same cover.html template, same safe box |
+| Part 5: Your phone runs on Einstein | Thursday | Evening, 19:00 IST (proposed) | 113.56 s | Your phone runs on Einstein | To build (designer): same cover.html template, same safe box |
 | Part 6: A ticket to the future | Friday | Evening, 19:00 IST (proposed) | 117.67 s | A ticket to the future | To build (designer): same cover.html template, same safe box |
-| Part 7: Back to the past? And you see the past every night | Saturday | Morning, 09:00 IST (proposed) | 118.36 s | Every star is old light | To build (designer): same cover.html template, same safe box |
+| Part 7: Back to the past? And you see the past every night | Saturday | Morning, 09:00 IST (proposed) | 116.61 s | Every star is old light | To build (designer): same cover.html template, same safe box |
 | Long video | Saturday | Evening, 19:00 IST (proposed) | 821.22 s (13:41) | TIME TRAVEL: REAL? | A (thumb-ep01-a-time-travel-real.png). Test & Compare: titles 1-3 with thumbnail A first (TITLES.md section 3) |
 
 ## 3. Disclosure and audience (same for every post)
@@ -211,14 +211,14 @@ Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne shabdon mein samjhaiye 👇 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
-## Part 3: The proof: planes, clocks and muons (Tuesday, 118.56 s)
+## Part 3: The proof: planes, clocks and muons (Tuesday, 114.89 s)
 
 ### YouTube Short
 
 | Field | Value |
 |---|---|
 | Post | Tuesday, Evening, 19:00 IST (proposed) |
-| File | 1080x1920, 118.56 s (117.56 s + 1 s cover) |
+| File | 1080x1920, 114.89 s (113.89 s + 1 s cover) |
 | Cover / last frame | This Part's cover as the last frame |
 | Title (72 chars) | In 1971, Four Clocks Flew Around the World and Came Back Changed \| Hindi |
 | Hashtags (3, max 3 shown) | #Einstein #Physics #Shorts |
@@ -251,7 +251,7 @@ Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs
 | Field | Value |
 |---|---|
 | Post | Tuesday, Evening, 19:00 IST (proposed) |
-| File | the same 1080x1920 master, 118.56 s |
+| File | the same 1080x1920 master, 114.89 s |
 | Cover | This Part's cover PNG, custom upload |
 | Hashtags (5 of 5) | #einstein #physics #space #scienceinhindi #ivaibrahmand |
 | Link | No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set |
@@ -377,14 +377,14 @@ Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Pinned comment: Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
-## Part 5: Your phone runs on Einstein (Thursday, 117.23 s)
+## Part 5: Your phone runs on Einstein (Thursday, 113.56 s)
 
 ### YouTube Short
 
 | Field | Value |
 |---|---|
 | Post | Thursday, Evening, 19:00 IST (proposed) |
-| File | 1080x1920, 117.23 s (116.23 s + 1 s cover) |
+| File | 1080x1920, 113.56 s (112.56 s + 1 s cover) |
 | Cover / last frame | This Part's cover as the last frame |
 | Title (58 chars) | Without Einstein, Your Map Would Drift 10 km a Day \| Hindi |
 | Hashtags (3, max 3 shown) | #GPS #Einstein #Shorts |
@@ -415,7 +415,7 @@ Pinned comment: Aapke phone ka map kabhi galat jagah le gaya hai? Kahan? 👇 (F
 | Field | Value |
 |---|---|
 | Post | Thursday, Evening, 19:00 IST (proposed) |
-| File | the same 1080x1920 master, 117.23 s |
+| File | the same 1080x1920 master, 113.56 s |
 | Cover | This Part's cover PNG, custom upload |
 | Hashtags (5 of 5) | #gps #einstein #space #scienceinhindi #ivaibrahmand |
 | Link | No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set |
@@ -541,14 +541,14 @@ Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Pinned comment: Ticket mile: rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇 Hamara hisaab: 1/√(1 − 0.995²) ≈ 10; ISS pe 6 mahine ≈ 4.5 ms. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
-## Part 7: Back to the past? And you see the past every night (Saturday, 118.36 s)
+## Part 7: Back to the past? And you see the past every night (Saturday, 116.61 s)
 
 ### YouTube Short
 
 | Field | Value |
 |---|---|
 | Post | Saturday, Morning, 09:00 IST (proposed) |
-| File | 1080x1920, 118.36 s (117.36 s + 1 s cover) |
+| File | 1080x1920, 116.61 s (115.61 s + 1 s cover) |
 | Cover / last frame | This Part's cover as the last frame |
 | Title (36 chars) | You See the Past Every Night \| Hindi |
 | Hashtags (3, max 3 shown) | #Andromeda #TimeTravel #Shorts |
@@ -579,7 +579,7 @@ Pinned comment: Aaj raat aasmaan dekho: jo taara sabse pehle dikhe, uski roshni 
 | Field | Value |
 |---|---|
 | Post | Saturday, Morning, 09:00 IST (proposed) |
-| File | the same 1080x1920 master, 118.36 s |
+| File | the same 1080x1920 master, 116.61 s |
 | Cover | This Part's cover PNG, custom upload |
 | Hashtags (5 of 5) | #andromeda #space #timetravel #scienceinhindi #ivaibrahmand |
 | Link | No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set. Part 7 posts at 09:00 and the long video at 19:00, so the caption and pinned comment say 'tonight at 7 pm' (POSTING.md fix after QA, 7 Nov 2026) |

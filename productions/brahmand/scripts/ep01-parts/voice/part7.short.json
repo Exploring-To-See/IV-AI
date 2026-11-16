@@ -23,12 +23,20 @@
   {
    "who": "ivai",
    "tts": [
-    "पीछे जाने का पक्का रास्ता, अब तक किसी को नहीं मिला।",
-    "पर अतीत को देखने का रास्ता, तुम हर रात इस्तेमाल करते हो।"
+    "तुम हर रात अतीत देखते हो।"
    ],
    "caption": [
-    "Peeche jaane ka *pakka raasta* ab tak kisi ko nahi mila.",
-    "Par *ateet ko dekhne* ka raasta tum *har raat* istemaal karte ho."
+    "Tum *har raat ateet* dekhte ho."
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "पर पीछे जाने का पक्का रास्ता, अब तक किसी को नहीं मिला।"
+   ],
+   "caption": [
+    "Par peeche jaane ka *pakka raasta* ab tak kisi ko nahi mila."
    ],
    "hold_after": 0.3
   },

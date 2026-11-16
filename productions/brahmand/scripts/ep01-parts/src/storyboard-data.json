@@ -139,7 +139,7 @@
    "num": 3,
    "chapter": "The proof: planes, clocks and muons",
    "title": "In 1971, Four Clocks Flew Around the World and Came Back Changed | Time Travel, Part 3 | Hindi",
-   "len": 117.6,
+   "len": 113.9,
    "hook": "Clocks flew. Time changed.",
    "panels": [
     {
@@ -150,14 +150,14 @@
      "chars": [],
      "text": "OCTOBER 1971",
      "speaker": "IV-AI",
-     "caption": "1971 mein chaar ghadiyan hawai jahaz se duniya ghoomkar aayin, aur unka time badal chuka tha.",
+     "caption": "Ghadiyan udin. Time badal gaya.",
      "hook": "Clocks flew. Time changed.",
      "tease": false
     },
     {
      "id": "3.03",
      "label": "The result",
-     "t": 21.4,
+     "t": 17.7,
      "draw": "readout",
      "chars": [],
      "text": "EAST −59 ns · WEST +273 ns",
@@ -169,7 +169,7 @@
     {
      "id": "3.06",
      "label": "Muons over your head",
-     "t": 57.4,
+     "t": 53.7,
      "draw": "sky-rays",
      "chars": [
       "ishu"
@@ -183,7 +183,7 @@
     {
      "id": "3.08",
      "label": "They reach the ground",
-     "t": 92.8,
+     "t": 89.1,
      "draw": "muon",
      "chars": [],
      "text": "SHOULD STOP AT ~660 m",
@@ -195,7 +195,7 @@
     {
      "id": "3.09",
      "label": "Tomorrow: Part 4",
-     "t": 110.1,
+     "t": 106.5,
      "draw": "rooftop-tower",
      "chars": [
       "ishu",
@@ -275,7 +275,7 @@
    "num": 5,
    "chapter": "Your phone runs on Einstein",
    "title": "Without Einstein, Your Map Would Drift 10 km a Day | Time Travel, Part 5 | Hindi",
-   "len": 116.2,
+   "len": 112.6,
    "hook": "Your map: 10 km off a day",
    "panels": [
     {
@@ -286,14 +286,14 @@
      "chars": [],
      "text": "+10 km / day",
      "speaker": "IV-AI",
-     "caption": "Einstein ki theory ke bina tumhara map har din lagbhag 10 km aur galat hota jaata.",
+     "caption": "Map roz 10 km bhatakta, bina Einstein.",
      "hook": "Your map: 10 km off a day",
      "tease": false
     },
     {
      "id": "5.04",
      "label": "Time is distance",
-     "t": 28.4,
+     "t": 24.7,
      "draw": "rings",
      "chars": [],
      "text": "1 ns = 30 cm",
@@ -305,7 +305,7 @@
     {
      "id": "5.05",
      "label": "Both Einsteins at once: 38 µs",
-     "t": 56.6,
+     "t": 52.9,
      "draw": "balance",
      "chars": [],
      "text": "+38 µs / day",
@@ -317,7 +317,7 @@
     {
      "id": "5.08",
      "label": "Tomorrow: Part 6",
-     "t": 108.5,
+     "t": 104.8,
      "draw": "ticket",
      "chars": [
       "ishu",
@@ -396,7 +396,7 @@
    "num": 7,
    "chapter": "Back to the past? And you see the past every night",
    "title": "You See the Past Every Night | Time Travel, Part 7 | Hindi",
-   "len": 117.4,
+   "len": 115.6,
    "hook": "You see the past every night",
    "panels": [
     {
@@ -409,14 +409,14 @@
      ],
      "text": "",
      "speaker": "IV-AI",
-     "caption": "Peeche jaane ka pakka raasta ab tak kisi ko nahi mila. Par ateet ko dekhne ka raasta tum har raat istemaal karte ho.",
+     "caption": "Tum har raat ateet dekhte ho.",
      "hook": "You see the past every night",
      "tease": false
     },
     {
      "id": "7.02",
      "label": "Wormholes: a very big \"if\"",
-     "t": 10.0,
+     "t": 8.2,
      "draw": "wormhole",
      "chars": [],
      "text": "IF",
@@ -428,7 +428,7 @@
     {
      "id": "7.04",
      "label": "The honest answer",
-     "t": 43.7,
+     "t": 42.0,
      "draw": "stamp",
      "chars": [
       "ivai"
@@ -442,7 +442,7 @@
     {
      "id": "7.05",
      "label": "Seeing is time travel: the Sun",
-     "t": 59.7,
+     "t": 58.0,
      "draw": "sun",
      "chars": [],
      "text": "≈ 8.3 MIN OLD",
@@ -454,7 +454,7 @@
     {
      "id": "7.06",
      "label": "Andromeda: 2.5 million years ago",
-     "t": 76.6,
+     "t": 74.9,
      "draw": "andromeda",
      "chars": [],
      "text": "LIGHT LEFT 2.5 MILLION YEARS AGO",
@@ -466,7 +466,7 @@
     {
      "id": "7.08",
      "label": "Tomorrow: next story",
-     "t": 109.9,
+     "t": 108.2,
      "draw": "sun-out",
      "chars": [
       "ishu",

@@ -188,14 +188,18 @@ cover: Clocks that flew and changed
 payoff: Measured twice: atomic clocks flown round the world came back changed, close to Einstein's numbers; and muons that should die after about 660 m reach the ground.
 tease: Kal, Part 4: oonchi building ki aakhri manzil waala jaldi boodha kyun hota hai.
 ## 3.01 | Hook: four clocks went round the world | hold=0.3 | kit=globe-flight,year-card | from=3.1 (Gate A Shorts table #4 hook) | key=1 | draw=globe | label=OCTOBER 1971
-V [MG] Frame 0: two generic airliners (no livery) loop a lit globe, one east, one west, small clock icons on board; year card "October 1971" in the history-mini-doc manner.
-R Globe centred in the upper two-thirds; the two flight loops are drawn as tilted rings around it; the year card in the top third under the hook text.
-IVAI: उन्नीस सौ इकहत्तर में, चार घड़ियाँ हवाई जहाज़ से दुनिया घूमकर आईं, और उनका टाइम बदल चुका था।
+V [MG] Frame 0: two generic airliners (no livery) loop a lit globe, one east, one west, small clock icons on board; year card "October 1971" in the history-mini-doc manner. Short: on "बदल" the clock icon on each plane flickers out of step with a small ground clock icon (no numbers; the readouts come in 3.03), so picture and words say the hook together.
+R Globe centred in the upper two-thirds; the two flight loops are drawn as tilted rings around it; the hook text "Clocks flew. Time changed." in the top third, the year card under it.
+IVAI[S,N]: घड़ियाँ उड़ीं। टाइम बदल गया।
+~ *Ghadiyan udin*. *Time badal* gaya.
+IVAI[L]: उन्नीस सौ इकहत्तर में, चार घड़ियाँ हवाई जहाज़ से दुनिया घूमकर आईं, और उनका टाइम बदल चुका था।
 ~ *1971* mein chaar ghadiyan *hawai jahaz* se duniya ghoomkar aayin, aur unka *time badal* chuka tha.
 ## 3.02 | Hafele and Keating | hold=0.2 | kit=globe-flight,info-card,ishu | from=3.1
 V [MG] The globe; a ground clock labelled "US NAVAL OBSERVATORY" waits on the map; names chip "Hafele & Keating". [CHAR] Ishu cut-in on "फिर?".
 R Ground clock and names chip stack under the globe in the centre column.
-IVAI[E]: हेफ़ेले और कीटिंग नाम के दो वैज्ञानिक, चार एटॉमिक क्लॉक लेकर आम यात्री विमानों में बैठे। पहले पूरब की तरफ़ दुनिया का एक चक्कर, फिर पश्चिम की तरफ़।
+IVAI[S,E]: उन्नीस सौ इकहत्तर में, हेफ़ेले और कीटिंग नाम के दो वैज्ञानिक, चार एटॉमिक क्लॉक लेकर आम यात्री विमानों में बैठे। पहले पूरब की तरफ़ दुनिया का एक चक्कर, फिर पश्चिम की तरफ़।
+~ *1971* mein *Hafele aur Keating* naam ke do vaigyanik, chaar atomic clock lekar aam yatri vimaanon mein baithe. Pehle *poorab* ki taraf duniya ka ek chakkar, phir *pashchim* ki taraf.
+IVAI[L,E]: हेफ़ेले और कीटिंग नाम के दो वैज्ञानिक, चार एटॉमिक क्लॉक लेकर आम यात्री विमानों में बैठे। पहले पूरब की तरफ़ दुनिया का एक चक्कर, फिर पश्चिम की तरफ़।
 ~ *Hafele aur Keating* naam ke do vaigyanik, chaar atomic clock lekar aam yatri vimaanon mein baithe. Pehle *poorab* ki taraf duniya ka ek chakkar, phir *pashchim* ki taraf.
 ISHU: फिर? घड़ियाँ बदलीं?
 ~ Phir? Ghadiyan *badlin*?
@@ -330,9 +334,11 @@ cover: Your phone runs on Einstein
 payoff: GPS satellite clocks run about 38 µs a day fast (−7 from speed, +45 from weaker gravity); uncorrected, positions would drift about 10 km a day, so engineers build the correction in.
 tease: Kal, Part 6: future ka ticket.
 ## 5.01 | Hook: the drifting pin | hold=0.3 | kit=phone-map,info-card | from=Gate A Short pilot S1 | key=1 | draw=phone | label=+10 km / day
-V [MG] Frame 0 already moving: a generic phone map (no Google UI or logo) with the blue pin sliding off the road, a red trail growing, counter "+10 km / day".
+V [MG] Frame 0 already moving: a generic phone map (no Google UI or logo) with the blue pin sliding off the road, a red trail growing, counter "+10 km / day", and beside it a small toggle chip "EINSTEIN: OFF" (it flips to ON in 5.07).
 R The phone fills the centre column; in 16:9 the phone sits centre with Ishu and IV-AI at the sides.
-IVAI: आइंस्टीन की थ्योरी के बिना, तुम्हारा मैप हर दिन लगभग दस किलोमीटर और ग़लत होता जाता।
+IVAI[S,N]: मैप रोज़ दस किलोमीटर भटकता, बिना आइंस्टीन।
+~ *Map* roz *10 km* bhatakta, bina *Einstein*.
+IVAI[L]: आइंस्टीन की थ्योरी के बिना, तुम्हारा मैप हर दिन लगभग दस किलोमीटर और ग़लत होता जाता।
 ~ Einstein ki theory ke bina tumhara *map* har din lagbhag *10 km* aur galat hota jaata.
 ## 5.02 | Ishu: my phone? | hold=0.2 | kit=rooftop,ishu | from=5.1, Gate A Short pilot S2
 V [CHAR] Ishu sceptical, arms crossed, phone in hand.
@@ -374,7 +380,7 @@ IVAI: हर दिन, लगभग अड़तीस माइक्रोस
 ISHU: सात दिन में सत्तर किलोमीटर! कैब वाला मुझे दूसरे शहर में ढूँढ रहा होगा!
 ~ Saat din mein *70 km!* Cab waala mujhe *doosre shehar* mein dhoondh raha hoga!
 ## 5.07 | The fix | hold=0.8 | kit=phone-map,rooftop,ivai,info-card | from=5.4
-V [MG] A wrench icon "ENGINEERS CORRECT IT IN ADVANCE"; the pin snaps back onto the right lane with a soft click; chips "1905" and "1915" light up on the phone. [CHAR] IV-AI calm, points.
+V [MG] A wrench icon "ENGINEERS CORRECT IT IN ADVANCE"; the pin snaps back onto the right lane with a soft click and the 5.01 toggle chip flips to "EINSTEIN: ON"; chips "1905" and "1915" light up on the phone. [CHAR] IV-AI calm, points.
 R Phone in the centre column, the two year chips either side of it in the top third.
 IVAI: इसीलिए इंजीनियर ये फ़र्क़ पहले से जोड़कर चलते हैं। हर बार जब तुम्हारा मैप सही गली दिखाता है, उसमें उन्नीस सौ पाँच और उन्नीस सौ पंद्रह, दोनों थ्योरी काम कर रही होती हैं।
 ~ Isiliye engineer ye farq *pehle se* jodkar chalte hain. Har baar jab map sahi gali dikhata hai, usmein *1905 aur 1915*, dono theory kaam kar rahi hoti hain.
@@ -452,10 +458,12 @@ cover: Every star is old light
 payoff: Going back: wormholes rest on a huge "if", the grandfather paradox is still argued, Hawking's protection idea is a conjecture: science does not know. Seeing the past: the Sun is about 8.3 minutes old, Andromeda's light left about 2.5 million years ago.
 tease: Variant A (Ep 2 Part 1 ready): Kal, nayi kahani: agar Suraj 1 second ke liye gayab ho jaaye? Variant B: Poori kahani, ek saath, lambe video mein.
 ## 7.01 | Hook: two kinds of past | hold=0.3 | kit=starfield,rooftop,ishu | only=S | from=new | key=1 | draw=milkyway | chars=ishu
-V [3D+2D] Frame 0: the style-frame move reversed: from the Milky Way the camera tilts down to Ishu on the ledge, looking up.
+V [3D+2D] Frame 0: the Milky Way full of stars under the hook text; on "अतीत" one star glints, then the style-frame move reversed: from the Milky Way the camera tilts down to Ishu on the ledge, looking up.
 R The tilt is a natural vertical column: sky at the top, Ishu at the bottom; the hook text over the sky.
-IVAI[S,N]: पीछे जाने का पक्का रास्ता, अब तक किसी को नहीं मिला। पर अतीत को देखने का रास्ता, तुम हर रात इस्तेमाल करते हो।
-~ Peeche jaane ka *pakka raasta* ab tak kisi ko nahi mila. Par *ateet ko dekhne* ka raasta tum *har raat* istemaal karte ho.
+IVAI[S,N]: तुम हर रात अतीत देखते हो।
+~ Tum *har raat ateet* dekhte ho.
+IVAI[S,N]: पर पीछे जाने का पक्का रास्ता, अब तक किसी को नहीं मिला।
+~ Par peeche jaane ka *pakka raasta* ab tak kisi ko nahi mila.
 ## 7.02 | Wormholes: a very big "if" | hold=0.4 | kit=rooftop,ishu,ivai,wormhole,info-card | from=7.1, 7.2 | key=1 | draw=wormhole | label=IF
 V [MG] Two funnel mouths joined by a tunnel through a folded sheet of space; a giant "IF" in Marigold leans on the tunnel. Chip "Morris, Thorne, Yurtsever · 1988". [CHAR] Ishu eager; IV-AI raises his gripper.
 R The folded sheet turns 90 degrees: one mouth at the top, one at the bottom, the tunnel down the centre column; "IF" across the middle.
