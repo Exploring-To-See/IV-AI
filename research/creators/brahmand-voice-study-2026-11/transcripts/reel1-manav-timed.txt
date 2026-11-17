@@ -1,0 +1,39 @@
+# Reel 1, Manav take (reel1-manav.mp3, 10 Nov 2026), word timings from reel1-words.json.
+# One sentence per line: start-end, words/s, then the text. ‖x.xx‖ = silence (s) after a word when >= 0.25 s; [no pause] = sentence end read straight through (< 0.25 s).
+  0.21-  2.22  3.99 w/s  तुम रोज़ थोड़ा सा future में जाते हो। ‖0.34‖
+  2.56-  6.36  3.16 w/s  ये फ़र्क ignore करो, ‖0.26‖ तो तुम्हारा map रोज़ लगभग ten kilometre ग़लत। ‖0.43‖
+  6.78-  8.53  4.57 w/s  मैं आई वी ए आई हूँ, एक satellite. ‖0.30‖
+  8.83- 10.52  4.15 w/s  और ये मेरी family की कहानी है। [no pause]
+ 10.65- 12.57  2.08 w/s  मेरे cousins, ‖0.47‖ GPS satellites. ‖0.73‖
+ 13.29- 17.05  3.20 w/s  Twenty thousand two hundred kilometre ऊपर, ‖0.43‖ दिन में Earth के दो round. ‖0.64‖
+ 17.69- 19.18  4.02 w/s  हर एक के अंदर atomic clocks. ‖0.71‖
+ 19.89- 23.10  3.11 w/s  तुम्हारा phone चार या ज़्यादा satellites के signals पकड़ता है। [no pause]
+ 23.30- 25.68  4.21 w/s  फिर check करता है: कौन सा कितनी देर में आया। [no pause]
+ 25.90- 28.68  3.96 w/s  Time को speed of light से multiply करो, distance ‖0.26‖ मिल गया। ‖0.27‖
+ 28.96- 30.41  2.76 w/s  चार distances, ‖0.51‖ एक point. ‖0.60‖
+ 31.00- 31.77  5.21 w/s  वो point हो तुम। ‖0.64‖
+ 32.41- 33.31  4.46 w/s  बस एक problem है। ‖0.26‖
+ 33.56- 36.11  3.14 w/s  Light एक nanosecond में thirty centimetre चलती है। [no pause]
+ 36.34- 39.45  2.89 w/s  Clock एक nanosecond ग़लत, ‖0.34‖ तुम thirty centimetre इधर उधर। ‖0.36‖
+ 39.81- 43.39  2.79 w/s  इसलिए हमारे clocks twenty से thirty nanoseconds तक accurate चाहिए। ‖0.30‖
+ 43.69- 44.72  3.91 w/s  यहीं आते हैं Einstein. ‖0.55‖
+ 45.27- 49.54  2.58 w/s  उनकी nineteen fifteen वाली theory: ‖0.43‖ gravity जितनी कम, ‖0.34‖ clock उतना fast. ‖0.54‖
+ 50.08- 53.16  2.59 w/s  ऊपर हमारा clock रोज़ forty five microseconds आगे। ‖0.46‖
+ 53.62- 56.69  3.91 w/s  पर हम fourteen thousand kilometre per hour पे भाग भी रहे हैं। [no pause]
+ 56.90- 60.54  2.75 w/s  और speed clock को slow करती है: ‖0.34‖ seven microseconds पीछे। ‖0.27‖
+ 60.81- 64.12  2.41 w/s  Net: ‖0.26‖ हमारा clock रोज़ thirty eight microseconds आगे। ‖0.31‖
+ 64.43- 65.23  5.02 w/s  छोटा लगता है ना? [no pause]
+ 65.46- 68.46  3.00 w/s  एक microsecond में light three hundred metre चलती है। [no pause]
+ 68.66- 69.59  5.32 w/s  याद है वो ten kilometre? ‖0.43‖
+ 70.02- 70.81  5.06 w/s  यहीं से आता है। [no pause]
+ 71.03- 74.89  3.11 w/s  इसलिए engineers launch से पहले हमारे clocks थोड़े slow set करते हैं। [no pause]
+ 75.04- 76.38  3.74 w/s  बाक़ी phone संभाल लेता है। ‖0.28‖
+ 76.66- 78.80  3.75 w/s  Clock कितना ज़रूरी है, India ने भी देखा। ‖0.34‖
+ 79.14- 80.97  3.27 w/s  इसरो का अपना system है: नाविक। ‖0.38‖
+ 81.35- 88.39  2.98 w/s  Twenty seventeen में ख़बर आई: उसके satellite, ‖0.43‖ I R N S S one A, ‖0.43‖ के तीनों atomic clocks fail हो गए। ‖0.47‖
+ 88.86- 89.83  3.10 w/s  Satellite ज़िंदा था। ‖0.31‖
+ 90.14- 92.65  3.58 w/s  पर clock गया, ‖0.26‖ तो उसका location वाला काम गया। [no pause]
+ 92.89- 97.26  2.98 w/s  तो मेरे comparison में, तुम रोज़ thirty eight microseconds ‖0.26‖ कम age करते हो। ‖0.28‖
+ 97.55- 98.54  4.00 w/s  थोड़ा सा future में। [no pause]
+ 98.73-103.45  2.54 w/s  Tomorrow: ‖0.38‖ nineteen seventy one में चार atomic clocks plane से दुनिया घूमे। ‖0.31‖
+103.77-105.56  3.91 w/s  वापस आए, तो time match नहीं हुआ। 
