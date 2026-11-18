@@ -30,3 +30,7 @@
 - 2026-11-17: after a parts.src change, grep parts.tmpl.md's hand-written tables for the old line and rebuild storyboard-sheet.html (prove it matched at HEAD in scratch first); the generator checks neither.
 - 2026-11-17: a "would" form can be heard as present tense until its condition arrives; judge what the first 2 s say alone.
 - 2026-11-17: a two-sentence voice line is one Sarvam request; its full-stop pause is not in the 2.45 words/s estimate, so measure the hook at voicing.
+- 2026-11-18: when a running sum is replaced by its closed form, check frames after a shot where update was skipped; equality there may only mean the prop is off camera.
+- 2026-11-18: prove a determinism checker on the old code in a scratch copy (exit 1) and compare whole sequential runs old against new, not only spot frames.
+- 2026-11-18: match still md5s to sequential frame md5s (t x fps) to prove a still equals the preview frame.
+- 2026-11-18: flag `new URL(import.meta.url).pathname` in Node tools Ishan runs on Windows; use fileURLToPath.

@@ -24,3 +24,7 @@
 - 2026-11-11: render.mjs without --still runs master.mjs when voice-mix.wav is missing, which rewrites the committed loudness.json: render previews in a scratch copy.
 - 2026-11-11: Instagram bands at the 540x960 overlay scale: top ends near y 125 U, bottom starts near y 785 U, right rail bottom right; info chips at least 18 U.
 - 2026-11-11: in the cloud container a 540x960 still takes 1 to 2 s and a preview frame about 1.07 s; Playwright's global install finds Chromium by itself.
+- 2026-11-18: never `+=` scene state inside a prop or part update(t); every still then depends on earlier frames (Brahmand balloons). Motion must be a pure function of t.
+- 2026-11-18: to keep old frames byte-identical while making motion pure, use the closed form of the old per-frame sum at the preview fps, not the continuous integral.
+- 2026-11-18: `node templates/brahmand-kit/tools/determinism.mjs <part>` checks stills in 4 orders (~75 s for 5), never runs master.mjs; run it before any gate that compares hashes. Bisect order bugs by shot.
+- 2026-11-18: in Node tools Ishan runs on Windows, use fileURLToPath(import.meta.url), not new URL(...).pathname.

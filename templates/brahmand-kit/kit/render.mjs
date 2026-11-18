@@ -8,8 +8,9 @@ import http from 'http';
 import crypto from 'crypto';
 import { execFileSync } from 'child_process';
 import { createRequire } from 'module';
+import { fileURLToPath } from 'url';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 // Playwright is pinned in productions/brahmand/brand/src; without its node_modules, fall back to a global install.
 const loadPlaywright = () => { try { return createRequire(path.join(ROOT, 'productions/brahmand/brand/src/package.json'))('playwright'); } catch { const g = execFileSync('npm', ['root', '-g'], { encoding: 'utf8', shell: process.platform === 'win32' }).trim(); return createRequire(path.join(g, 'noop.js'))('playwright'); } };
 const { chromium } = loadPlaywright();

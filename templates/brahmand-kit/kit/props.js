@@ -51,7 +51,7 @@ export function partyRoom(env) {
   const balloons = [];
   for (let i = 0; i < 9; i++) {
     const b = new THREE.Group(); const x = (i % 2 ? 1 : -1) * (1.25 + (i * 0.37) % 0.7), y = 1.55 + (i * 0.53) % 0.8, z = -1.2 + (i * 0.29) % 0.5;
-    b.position.set(x, y, z);
+    b.position.set(x, y, z); b.userData.y0 = y;
     const ball = new THREE.Mesh(new THREE.SphereGeometry(0.17, 28, 20), phys(env, { color: bcol[i % bcol.length], roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.15 })); ball.scale.set(1, 1.18, 1); b.add(ball);
     const knot = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.04, 10), ball.material); knot.position.y = -0.21; knot.rotation.x = Math.PI; b.add(knot);
     const pts = []; for (let k = 0; k <= 10; k++) pts.push(new THREE.Vector3(0.02 * Math.sin(k * 0.9), -0.23 - k * 0.09, 0.015 * Math.cos(k * 1.3)));
@@ -63,7 +63,12 @@ export function partyRoom(env) {
   lamp.add(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.06, 0.32, 16), phys(env, { color: "#B78A4A", metalness: 0.8, roughness: 0.3 }))).position.y = 0.16;
   const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.17, 0.18, 24, 1, true), new THREE.MeshStandardMaterial({ color: "#FFE6B8", emissive: new THREE.Color("#FFB45A"), emissiveIntensity: 1.6, side: THREE.DoubleSide })); shade.position.y = 0.4; lamp.add(shade);
   g.add(lamp);
-  g.userData.update = (t) => { balloons.forEach((b, i) => { b.rotation.z = 0.05 * Math.sin(t * 0.6 + i); b.position.y += 0.0005 * Math.sin(t * 0.8 + i * 2); }); };
+  // the bob is a pure function of t. It used to accumulate (y += 0.0005 sin(0.8 t + 2i) on every rendered frame), so
+  // a still depended on every frame the session rendered before it. bobY is that running sum in closed form for a
+  // 24 fps render with update called on every frame from t = 0; Part 1's 24 fps preview keeps its old balloon heights
+  // (after the "two" shot, which skips update, they differ but are off camera). At other fps the bob keeps its 24 fps size.
+  const D = 0.8 / 24, bobY = (t, i) => { const n = t * 24; return 0.0005 * Math.sin((n + 1) * D / 2) * Math.sin(i * 2 + n * D / 2) / Math.sin(D / 2); };
+  g.userData.update = (t) => { balloons.forEach((b, i) => { b.rotation.z = 0.05 * Math.sin(t * 0.6 + i); b.position.y = b.userData.y0 + bobY(t, i); }); };
   return g;
 }
 
