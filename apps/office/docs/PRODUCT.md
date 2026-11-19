@@ -23,7 +23,7 @@ This is the buyer list from `docs/STRATEGY.md` (13 Oct): "Ishan first, then free
 | | v0.1 (built 19 Nov) | Next |
 |---|---|---|
 | **The clone** | Ishu (or the owner's own avatar) triages chat vs work, plans up to 6 tasks, routes all mail, writes the cover note | Owner's own photo turned into their clone sprite |
-| **Desks** | 12 desks, each with a manual and IV-AI kit skills on its card | Desks load real IV-AI skills through Anthropic's Skills API; tools per desk (web search for research, code execution for data) |
+| **The team** | Designed per business by Ishu from the IV-AI library (28 roles, 109 skills, 17 workflows); contractors for new kinds of work; a retrospective after every job that retrains desks, adopts playbooks and proposes hires, promotions and departures from scorecards; alumni rehired with their memory | Desks load the real IV-AI skills through Anthropic's Skills API; tools per desk (web search for research, code execution for data); playbook versions scored and rolled back if worse |
 | **Quality gate** | Deterministic hooks, then IV-Check grades each acceptance criterion; 2 attempts, then blocked and escalated | Rubric graders per desk, eval sets from real runs (Benchmarker) |
 | **Approvals** | Every outbound action (post, send, publish, paid media) is a card you approve or reject; decisions are logged | Approved actions carried out by connectors (Gmail drafts, Drive, Instagram scheduling, WhatsApp Business) |
 | **Memory** | IV-Libra files lessons per desk after each task; desks read their last 8 | Shared office knowledge base; the IV-AI library as a starting brain |
@@ -39,6 +39,17 @@ This is the buyer list from `docs/STRATEGY.md` (13 Oct): "Ishan first, then free
 | Who runs it | A developer, at a terminal, with their own subscriptions | A team that wants its own workspace | A business owner, in a browser or on a phone |
 | Strength we keep | The office metaphor, the clone boss, mailboxes, a blackboard, escalation only for critical items | The distribution model: one-click self-host or one container, plus a paid hosted cloud | Both of those, plus verification before delivery and approvals before anything leaves |
 | Licence | MIT code; its floor tileset is LimeZu's (credit required); Pro is paid ($150 a year after launch, per its README) | AGPL-3.0; Cloud "from $4" per its README | Ishan's (private repo). No code copied from either; sprites drawn in code; Ishu is Ishan's own likeness |
+
+## A company that grows (v0.2, 19 Nov)
+
+Ishan's direction: Ishu should prepare the team for each business from what the IV-AI repo holds, and the company should keep getting better like a real one. That is now the product's core:
+
+1. **Day one:** the owner fills in what they sell and who buys it. Ishu hires a founding team of 3 to 6 from the catalog, each with a mandate and a desk playbook written for this business and the IV-AI skills that fit. A bakery that takes corporate orders gets sales, copy, social and a front desk; a dev shop would get product, frontend, backend and QA release.
+2. **Every job:** work goes to the team; if nobody has the skills, a contractor comes in for that job only.
+3. **After every job:** a retrospective. Lessons retrain desks (playbook v2, v3…), routines that worked become company playbooks the planner reuses, and Ishu proposes people changes on evidence. The owner approves, or lets Ishu decide.
+4. **Over months:** the org chart, every playbook version and every decision with its reason stay in the log, so the owner can see why the company looks the way it does.
+
+This is also the selling point against fixed-agent products: the team fits the business on day one and fits it better each week, and IV-AI's library (Ishan's vetted skills and roles) is the talent pool no competitor has.
 
 ## Offers (proposal)
 

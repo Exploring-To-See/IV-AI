@@ -1,13 +1,18 @@
-// IV-AI Office roster: the clone who runs the floor and the IV-AI bots at the desks.
-// Every seat maps to the IV-AI kits and skills it would load in Claude Code (`/team`),
-// so a hosted office and Ishan's own repo speak the same language.
-// Pure data: runs in Node and in the browser.
+// IV-AI Office roster. Only three seats are fixed, because the harness needs them:
+//   Ishu (the owner's clone, who designs and runs the company), IV-Check (the checker:
+//   no work reaches the owner unverified) and IV-Libra (memory). Everyone else is hired
+//   by Ishu from the catalog (engine/catalog.json, built from the IV-AI repo) for this
+//   business, and the team changes as the company learns (see harness.mjs: designOrg,
+//   retro). Pure data and helpers: runs in Node and in the browser.
 
 export const BOSS_ID = 'boss';
 export const QA_ID = 'qa';
 export const LIBRARIAN_ID = 'librarian';
+export const CORE_IDS = [BOSS_ID, QA_ID, LIBRARIAN_ID];
+// Catalog roles the core already covers; Ishu does not hire them again.
+export const NOT_HIREABLE = ['librarian', 'creative-qa'];
 
-// Floor is 36 x 24 tiles. desk = where the agent sits (tile x, y).
+// Floor is 36 x 24 tiles.
 export const ROOMS = [
   { id: 'boss', name: "Boss's cabin", x: 0, y: 0, w: 9, h: 8, floor: 'wood' },
   { id: 'meet', name: 'War room', x: 9, y: 0, w: 10, h: 8, floor: 'carpet' },
@@ -19,124 +24,111 @@ export const ROOMS = [
 ];
 
 export const STATIONS = {
-  meeting: [13, 4],   // planning table
-  qaDrop: [16, 20],   // where work is handed in for checking
-  bossDoor: [6, 6],   // reporting spot outside the boss's desk
-  mailroom: [27, 5],
+  meeting: [13, 4],
+  qaDrop: [16, 20],
+  bossDoor: [6, 6],
+  entrance: [22, 8],   // where new hires walk in and leavers walk out
 };
 
-export const AGENTS = [
+// Desks a hire can sit at. Capacity is a scope rule: the company cannot outgrow its floor.
+export const SEATS = [
+  { room: 'front', at: [23, 3] },
+  { room: 'open', at: [3, 10] }, { room: 'open', at: [9, 10] }, { room: 'open', at: [15, 10] },
+  { room: 'open', at: [21, 10] }, { room: 'open', at: [27, 10] }, { room: 'open', at: [33, 10] },
+  { room: 'open', at: [3, 14] }, { room: 'open', at: [9, 14] }, { room: 'open', at: [15, 14] },
+  { room: 'open', at: [21, 14] }, { room: 'open', at: [27, 14] }, { room: 'open', at: [33, 14] },
+  { room: 'studio', at: [3, 20] }, { room: 'studio', at: [8, 20] },
+];
+export const MAX_STAFF = SEATS.length;
+
+// Default IV-AI names for hires from catalog roles (Ishu may pick others).
+export const ROLE_NAMES = {
+  researcher: 'IV-Scout', scriptwriter: 'IV-Script', 'hook-writer': 'IV-Hook', designer: 'IV-Pixel', 'motion-designer': 'IV-Motion',
+  'video-editor': 'IV-Reel', copywriter: 'IV-Quill', 'social-strategist': 'IV-Buzz', 'fact-checker': 'IV-Fact', producer: 'IV-Prod',
+  'print-designer': 'IV-Print', 'product-pm': 'IV-Plan', 'growth-pm': 'IV-Grow', 'frontend-lead': 'IV-Front', 'backend-lead': 'IV-Back',
+  'ai-algo-lead': 'IV-Algo', 'qa-release': 'IV-Ship', 'brand-studio': 'IV-Brand', 'code-simplifier': 'IV-Lean',
+  'front-desk': 'IV-Desk', sales: 'IV-Pitch', finance: 'IV-Ledger', people: 'IV-People', legal: 'IV-Lex', support: 'IV-Care', data: 'IV-Data',
+};
+
+export const ACCENTS = ['#7AA2F7', '#F7768E', '#FF9E64', '#BB9AF7', '#E0AF68', '#9ECE6A', '#73DACA', '#C0CAF5', '#A9B1D6', '#2AC3DE', '#7DCFFF', '#4FD1C5', '#F4A6C4', '#B4E06B', '#FFC777'];
+
+export const CORE = [
   {
-    id: BOSS_ID, name: 'Ishu', title: "Owner's clone · runs the floor", dept: 'Boss', kind: 'clone',
-    room: 'boss', desk: [4, 3], accent: '#F5B335',
-    does: 'Talks to you, turns a request into a plan, hires the desks, routes their mail, gates anything risky and hands you the finished package.',
-    skills: ['team-kit:team-orchestrator', 'dev-kit:interview-me', 'dev-kit:writing-plans', 'ishan-kit:gated-production'],
+    id: BOSS_ID, name: 'Ishu', title: "Owner's clone · runs the company", dept: 'Leadership', kind: 'clone', core: true,
+    room: 'boss', desk: [4, 3], accent: '#F5B335', status: 'staff',
+    mandate: 'Talks to you, designs the team from the IV-AI library, plans each request, hires and retrains, routes all mail, gates anything risky, and runs a retrospective after every delivery.',
+    skills: ['team-orchestrator', 'interview-me', 'writing-plans', 'gated-production'],
   },
   {
-    id: 'front', name: 'IV-Desk', title: 'Front desk & inbox', dept: 'Front desk', kind: 'bot',
-    room: 'front', desk: [23, 3], accent: '#4FD1C5',
-    does: 'Triage of incoming customer messages, reply drafts, FAQs, booking and follow-up notes.',
-    skills: ['marketing-kit:copy-editing', 'marketing-kit:copywriting'],
+    id: QA_ID, name: 'IV-Check', title: 'QA lab · the checker', dept: 'Quality', kind: 'bot', core: true,
+    room: 'qa', desk: [17, 21], accent: '#FF5F5F', status: 'staff',
+    mandate: 'Checks every deliverable against its acceptance criteria before you see it. Never grades its own work. Cannot be retired: no checker, no company.',
+    skills: ['verification-before-completion', 'gated-production', 'cosmetics-claims-check'],
   },
   {
-    id: 'research', name: 'IV-Scout', title: 'Research & strategy', dept: 'Research', kind: 'bot',
-    room: 'open', desk: [3, 10], accent: '#7AA2F7',
-    does: 'Market and competitor research, customer insight, positioning, options with trade-offs. Sources for every claim.',
-    skills: ['team-kit:researcher', 'ishan-kit:creator-study', 'ishan-kit:link-learn', 'marketing-kit:platform-fluency'],
-  },
-  {
-    id: 'marketing', name: 'IV-Buzz', title: 'Marketing & content', dept: 'Marketing', kind: 'bot',
-    room: 'open', desk: [9, 10], accent: '#F7768E',
-    does: 'Campaigns, social calendars, posts, captions, hooks, emails and landing-page copy.',
-    skills: ['marketing-kit:copywriting', 'marketing-kit:content-calendar', 'marketing-kit:viral-hooks', 'marketing-kit:ig-caption', 'marketing-kit:product-marketing'],
-  },
-  {
-    id: 'sales', name: 'IV-Pitch', title: 'Sales & partnerships', dept: 'Sales', kind: 'bot',
-    room: 'open', desk: [15, 10], accent: '#FF9E64',
-    does: 'Proposals, pitch decks outlines, outreach sequences, objection handling, CRM notes.',
-    skills: ['ishan-kit:client-proposal', 'marketing-kit:marketing-psychology', 'marketing-kit:product-marketing'],
-  },
-  {
-    id: 'design', name: 'IV-Pixel', title: 'Design studio', dept: 'Design', kind: 'bot',
-    room: 'studio', desk: [3, 20], accent: '#BB9AF7',
-    does: 'Brand and visual briefs, layouts, thumbnails, decks and web page design specs. Images from paid models need your approval.',
-    skills: ['design-kit:impeccable', 'design-kit:frontend-design', 'design-kit:design-dna', 'marketing-kit:thumbnail-design', 'ishan-kit:craft-apps'],
-  },
-  {
-    id: 'video', name: 'IV-Reel', title: 'Video studio', dept: 'Video', kind: 'bot',
-    room: 'studio', desk: [8, 20], accent: '#E0AF68',
-    does: 'Reel and video scripts, storyboards, shot lists, captions. Renders and paid voices need your approval.',
-    skills: ['video-kit:hyperframes', 'marketing-kit:ig-reel', 'marketing-kit:scripting-and-storyboarding', 'ishan-kit:hook-library', 'ishan-kit:gated-production'],
-  },
-  {
-    id: 'eng', name: 'IV-Code', title: 'Engineering', dept: 'Engineering', kind: 'bot',
-    room: 'open', desk: [21, 10], accent: '#9ECE6A',
-    does: 'Specs, code, automations, integrations and site fixes, with tests as the proof.',
-    skills: ['dev-kit:test-driven-development', 'dev-kit:api-and-interface-design', 'dev-kit:security-best-practices', 'dev-kit:verification-before-completion'],
-  },
-  {
-    id: 'finance', name: 'IV-Ledger', title: 'Finance & operations', dept: 'Finance & ops', kind: 'bot',
-    room: 'open', desk: [27, 10], accent: '#73DACA',
-    does: 'Budgets, pricing models, invoices, cash-flow sheets and SOPs. Works only from the numbers you give it.',
-    skills: ['dev-kit:writing-plans', 'ishan-kit:gated-production'],
-  },
-  {
-    id: 'people', name: 'IV-People', title: 'People & hiring', dept: 'People', kind: 'bot',
-    room: 'open', desk: [33, 10], accent: '#C0CAF5',
-    does: 'Job descriptions, interview kits, onboarding plans, policies and team rituals.',
-    skills: ['marketing-kit:copywriting', 'dev-kit:documentation-and-adrs'],
-  },
-  {
-    id: 'legal', name: 'IV-Lex', title: 'Legal & compliance', dept: 'Legal', kind: 'bot',
-    room: 'open', desk: [3, 14], accent: '#A9B1D6',
-    does: 'Claims checks, terms and policy drafts, risk lists. Drafts for a lawyer to review, never legal advice.',
-    skills: ['ishan-kit:cosmetics-claims-check', 'team-kit:fact-checker'],
-  },
-  {
-    id: 'support', name: 'IV-Care', title: 'Customer support', dept: 'Support', kind: 'bot',
-    room: 'open', desk: [9, 14], accent: '#2AC3DE',
-    does: 'Help-centre articles, macros, escalation paths and support playbooks.',
-    skills: ['marketing-kit:educational-content-and-how-to', 'marketing-kit:copy-editing'],
-  },
-  {
-    id: 'data', name: 'IV-Data', title: 'Data & analytics', dept: 'Data', kind: 'bot',
-    room: 'open', desk: [15, 14], accent: '#7DCFFF',
-    does: 'KPI trees, tracking plans, dashboards specs and plain-language readouts of your data.',
-    skills: ['dataviz', 'product-tracking-skills:product-tracking-design-tracking-plan'],
-  },
-  {
-    id: QA_ID, name: 'IV-Check', title: 'QA lab · the checker', dept: 'QA', kind: 'bot',
-    room: 'qa', desk: [17, 21], accent: '#FF5F5F',
-    does: 'Checks every deliverable against its acceptance criteria before you see it. Never grades its own work.',
-    skills: ['team-kit:creative-qa', 'dev-kit:verification-before-completion', 'team-kit:fact-checker'],
-  },
-  {
-    id: LIBRARIAN_ID, name: 'IV-Libra', title: 'Librarian · office memory', dept: 'Library', kind: 'bot',
-    room: 'library', desk: [28, 21], accent: '#D6B36A',
-    does: 'Files lessons from every task so the office gets better each week; finds past work before anyone starts from zero.',
-    skills: ['ishan-kit:master-repo-librarian', 'iv-ai:iv-ai-library'],
+    id: LIBRARIAN_ID, name: 'IV-Libra', title: 'Librarian · company memory', dept: 'Library', kind: 'bot', core: true,
+    room: 'library', desk: [28, 21], accent: '#D6B36A', status: 'staff',
+    mandate: 'Files lessons from every task, keeps each desk\'s playbook and the company\'s adopted playbooks, so the office gets better every week.',
+    skills: ['master-repo-librarian', 'iv-ai-library'],
   },
 ];
 
-// Desks that can own planned work (not the boss, QA or the librarian).
-export const WORK_DESKS = AGENTS.filter((a) => ![BOSS_ID, QA_ID, LIBRARIAN_ID].includes(a.id));
-
-export function agentById(id) {
-  return AGENTS.find((a) => a.id === id);
+// Every agent on the payroll right now (core + staff + contractors).
+export function activeAgents(state) {
+  const hired = Object.values(state?.staff || {}).filter((a) => a.status !== 'retired');
+  return [...CORE, ...hired];
+}
+export function findAgent(state, id) {
+  return CORE.find((a) => a.id === id) || state?.staff?.[id] || null;
+}
+export function hiredAgents(state) {
+  return Object.values(state?.staff || {}).filter((a) => a.status !== 'retired');
 }
 
-// Desk manuals: the "instructions" subsystem, one short manual per desk (progressive
-// disclosure: an agent reads its own manual, not the whole office's).
-export function deskManual(agent) {
-  return [
+export function freeSeat(state, preferRoom) {
+  const taken = new Set(hiredAgents(state).map((a) => a.desk.join(',')));
+  const free = SEATS.filter((s) => !taken.has(s.at.join(',')));
+  return free.find((s) => s.room === preferRoom) || free.find((s) => s.room === 'open') || free[0] || null;
+}
+
+export function roomFor(dept = '', title = '') {
+  const t = `${dept} ${title}`.toLowerCase();
+  if (/front|reception|inbox|concierge/.test(t)) return 'front';
+  if (/design|video|motion|studio|brand|photo|edit|print|creative/.test(t)) return 'studio';
+  return 'open';
+}
+
+// Instructions subsystem. The base rules are the company's constitution: written in code,
+// prepended to every manual, and never retrained away. The agent's own manual (trainable,
+// versioned) and its skill cards from the IV-AI library come after.
+export const BASE_RULES = [
+  'Rules for every deliverable (company policy, not negotiable):',
+  '- Do exactly the task in your brief. One task, finished properly. Do not start other work.',
+  '- Meet every acceptance criterion and make it easy for the checker to see where.',
+  '- Never invent facts, numbers, prices, quotes, names or sources. If a number is needed and was not given, write a clearly marked placeholder like [NEED: monthly visitors] and list it in your handoff.',
+  '- Anything that would spend money, contact real people, publish, or delete is a proposal for the owner to approve, never something you claim to have done.',
+  '- Write for a busy business owner: plain words, short sections, ready to use.',
+  '- Output the deliverable as Markdown starting with a # title.',
+].join('\n');
+
+export function deskManual(agent, skillCards = []) {
+  const parts = [
     `You are ${agent.name}, ${agent.title}, an AI agent in IV-AI Office.`,
-    `Your desk does: ${agent.does}`,
-    'Rules for every deliverable:',
-    '- Do exactly the task in your brief. One task, finished properly. Do not start other work.',
-    '- Meet every acceptance criterion and make it easy for the checker to see where.',
-    '- Never invent facts, numbers, prices, quotes, names or sources. If a number is needed and was not given, write a clearly marked placeholder like [NEED: monthly visitors] and list it in your handoff.',
-    '- Anything that would spend money, contact real people, publish, or delete is a proposal for the owner to approve, never something you claim to have done.',
-    '- Write for a busy business owner: plain words, short sections, ready to use.',
-    '- Output the deliverable as Markdown starting with a # title.',
-  ].join('\n');
+    `Your mandate: ${agent.mandate}`,
+    BASE_RULES,
+  ];
+  if (agent.manual) parts.push(`Your desk playbook (v${agent.version || 1}, written and retrained by Ishu):\n${agent.manual}`);
+  if (skillCards.length) parts.push(`Skills you were hired with, from the IV-AI library (apply their methods):\n${skillCards.map((s) => `- ${s.id} (${s.kit}): ${s.description}`).join('\n')}`);
+  return parts.join('\n\n');
+}
+
+export function skillCards(catalog, ids = []) {
+  const by = new Map((catalog?.skills || []).map((s) => [s.id, s]));
+  return ids.map((id) => by.get(id)).filter(Boolean);
+}
+
+// A short catalog digest for prompts: roles with what they own and their skills.
+export function catalogDigest(catalog) {
+  const roles = (catalog?.roles || []).filter((r) => !NOT_HIREABLE.includes(r.id));
+  return roles.map((r) => `- ${r.id} (${r.title}): ${r.owns} | skills: ${r.skills.join(', ')}`).join('\n');
 }

@@ -4,7 +4,7 @@
 //    in this browser with the demo provider. No AI calls, no spend.
 // Either way the page reduces the same events with the same reducer (engine/state.mjs).
 
-import { AGENTS, agentById, BOSS_ID, QA_ID, WORK_DESKS } from './engine/roster.mjs';
+import { CORE, BOSS_ID, MAX_STAFF, findAgent, hiredAgents } from './engine/roster.mjs';
 import { emptyState, apply, MemoryStore } from './engine/state.mjs';
 import { Office } from './engine/harness.mjs';
 import { createDemoProvider } from './engine/providers/demo.mjs';
@@ -13,7 +13,7 @@ import { portrait } from './sprites.mjs';
 import { md, esc } from './md.mjs';
 
 const $ = (s) => document.querySelector(s);
-const SAVE_KEY = 'ivai-office-demo-v1';
+const SAVE_KEY = 'ivai-office-demo-v2'; // v2: the living org (v1 saves had fixed desks)
 const TOKEN_KEY = 'ivai-office-token';
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage off */ } }, del: (k) => { try { localStorage.removeItem(k); } catch { /* storage off */ } } };
 
@@ -32,6 +32,7 @@ const SUGGEST = [
 ];
 
 // ---------- words for events (ticker and log) ----------
+const agentById = (id) => findAgent(state, id);
 const nameOf = (id) => (id === 'owner' ? 'You' : agentById(id)?.name || id);
 function words(e) {
   const d = e.data || {};
@@ -54,13 +55,24 @@ function words(e) {
     case 'mail.sent': return `${nameOf(d.from)} → ${nameOf(d.to)}: ${d.subject}`;
     case 'budget.halted': return `Budget breaker: ${d.reason}`;
     case 'office.configured': return 'Office settings updated';
+    case 'org.designed': return `Ishu designed the company: ${d.hires.length} people hired from the IV-AI library`;
+    case 'agent.hired': return `${d.agent.name} joined as ${d.agent.title}${d.agent.status === 'contractor' ? ' (contractor)' : ''}`;
+    case 'agent.rehired': return `${nameOf(d.agentId)} came back${d.status === 'contractor' ? ' as a contractor' : ''}`;
+    case 'agent.retrained': return `${nameOf(d.agentId)} was retrained (playbook v${d.version})`;
+    case 'agent.promoted': return `${nameOf(d.agentId)} was promoted to ${d.title}`;
+    case 'agent.converted': return `${nameOf(d.agentId)} joined the staff`;
+    case 'agent.retired': return `${nameOf(d.agentId)} left the company: ${d.reason}`;
+    case 'playbook.adopted': return `The company adopted a playbook: ${d.title}`;
+    case 'retro.held': return `Retrospective: ${d.summary}`;
     case 'chat.message': return `${nameOf(d.from)}: ${String(d.text).split('\n')[0].slice(0, 120)}`;
     default: return null;
   }
 }
 const clock = (ms) => new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 const skin = () => state.profile?.skin || 'bots';
-const pic = (id, size = 48) => portrait(agentById(id) || agentById(BOSS_ID), skin(), size);
+const pic = (id, size = 48) => portrait(agentById(id) || CORE[0], skin(), size);
+let catalog = { roles: [], skills: [], workflows: [] };
+const skillInfo = (id) => catalog.skills.find((s) => s.id === id);
 
 // ---------- event intake ----------
 let scheduled = false;
@@ -161,27 +173,50 @@ const VIEWS = {
     if (!list.length) return '<div class="empty">Nothing needs you. When a desk prepares something that would spend money, contact people or go public, it waits here for your yes.</div>';
     const pending = list.filter((a) => a.status === 'pending');
     const past = list.filter((a) => a.status !== 'pending');
+    const KIND = { org: 'Team change', action: 'Leaves the office', budget: 'Budget' };
     const card = (a) => {
       const t = state.tasks[a.taskId];
-      return `<div class="card" style="grid-template-columns:32px minmax(0,1fr)"><img class="av" src="${pic(t?.owner || BOSS_ID, 32)}" alt=""><div class="stack" style="gap:4px"><div class="t">${esc(a.action)}</div><div class="s">${esc(a.reason || '')}${t ? ` · from "${esc(t.title)}"` : ''}</div>
+      const face = a.kind === 'org' ? (a.change?.agentId || BOSS_ID) : (t?.owner || BOSS_ID);
+      return `<div class="card" style="grid-template-columns:32px minmax(0,1fr)"><img class="av" src="${pic(face, 32)}" alt=""><div class="stack" style="gap:4px"><div class="row" style="gap:6px"><span class="pill ${a.kind === 'org' ? 'planning' : 'pending'}">${KIND[a.kind] || 'Approval'}</span></div><div class="t">${esc(a.action)}</div><div class="s">${esc(a.reason || '')}${t ? ` · from "${esc(t.title)}"` : ''}</div>
       ${a.status === 'pending' ? `<div class="row">${t ? `<button class="btn" type="button" data-open="${t.id}">Review draft</button>` : ''}<button class="btn ok" type="button" data-decide="${a.id}" data-d="approved">Approve</button><button class="btn bad" type="button" data-decide="${a.id}" data-d="rejected">Reject</button></div>` : `<span class="pill ${a.status}">${a.status}</span>`}</div></div>`;
     };
     return `${pending.length ? `<h3>Waiting for you · ${pending.length}</h3><div class="stack">${pending.map(card).join('')}</div>` : ''}${past.length ? `<h3>Decided</h3><div class="stack">${past.map(card).join('')}</div>` : ''}`;
   },
   team() {
-    const a = agentById(ui.agent) || agentById(BOSS_ID);
+    const a = agentById(ui.agent) || CORE[0];
     const st = state.agents[a.id] || { status: 'idle' };
     const mem = state.memory[a.id] || [];
-    const grid = `<div class="team">${AGENTS.map((m) => {
-      const s = state.agents[m.id]?.status || 'idle';
-      return `<button class="mate" type="button" data-agent="${m.id}" aria-pressed="${m.id === a.id}"><img src="${pic(m.id, 44)}" alt=""><b>${esc(m.name)}</b><small>${esc(m.dept)}</small><span class="pill ${s}">${s}</span></button>`;
-    }).join('')}</div>`;
-    const detail = `<h3>${esc(a.name)} · ${esc(a.title)}</h3><div class="stack"><div>${esc(a.does)}</div>
-      ${st.note ? `<div class="muted">Now: ${esc(st.note)}</div>` : ''}
-      <div class="tags">${a.skills.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
+    const p = state.perf[a.id];
+    const hired = hiredAgents(state);
+    const alumni = Object.values(state.staff).filter((m) => m.status === 'retired');
+    const mate = (m) => {
+      const s = m.status === 'retired' ? 'left' : m.status === 'contractor' ? 'contractor' : state.agents[m.id]?.status || 'idle';
+      return `<button class="mate" type="button" data-agent="${m.id}" aria-pressed="${m.id === a.id}"><img src="${pic(m.id, 44)}" alt=""><b>${m.lead ? '★ ' : ''}${esc(m.name)}</b><small>${esc(m.title)}</small><span class="pill ${s === 'left' ? 'blocked' : s === 'contractor' ? 'pending' : s}">${s}${m.version > 1 ? ` · v${m.version}` : ''}</span></button>`;
+    };
+    const org = !state.org
+      ? '<div class="empty">No team yet. Fill in Office (what you sell, who your customers are) or give Ishu a first job: he will design the company from the IV-AI library.</div>'
+      : `<div class="muted" style="margin-bottom:8px">${esc(state.org.summary)}</div>`;
+    const sections = `${org}
+      <h3>Leadership and governance</h3><div class="team">${CORE.map(mate).join('')}</div>
+      ${hired.length ? `<h3>Team · ${hired.length} of ${MAX_STAFF} seats</h3><div class="team">${hired.map(mate).join('')}</div>` : ''}
+      ${alumni.length ? `<h3>Alumni · ${alumni.length}</h3><div class="team">${alumni.map(mate).join('')}</div>` : ''}
+      <div class="row" style="margin-top:10px"><button class="btn" type="button" id="reviewBtn" ${state.org ? '' : 'disabled'}>Ask Ishu to review the team</button></div>`;
+    const card = (s) => { const k = skillInfo(s); return `<span class="tag" title="${esc(k?.description || '')}">${esc(s)}${k ? ` · ${esc(k.kit)}` : ''}</span>`; };
+    const score = p && !a.core ? `<div class="stats">${[['tasks', p.tasks], ['first-time passes', p.firstPass], ['sent back', p.reworks], ['blocked', p.blocked], ['done', p.done], ['playbook', `v${a.version || 1}`]].map(([l, n]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>` : '';
+    const history = (a.history || []).slice().reverse().map((h) => `<div><time>${new Date(h.at).toLocaleDateString([], { day: 'numeric', month: 'short' })}</time><span>${esc(h.what)}</span></div>`).join('');
+    const detail = `<h3>${a.lead ? '★ ' : ''}${esc(a.name)} · ${esc(a.title)}</h3><div class="stack">
+      <div>${esc(a.mandate)}</div>
+      ${a.source ? `<div class="muted" style="font-size:12px">Hired from: ${esc(a.source)}${a.status === 'contractor' ? ' · contractor for one job' : ''}</div>` : ''}
+      ${st.note && a.status !== 'retired' ? `<div class="muted">Now: ${esc(st.note)}</div>` : ''}
+      ${score}
+      <div><b style="font-size:12px">Skills from the IV-AI library</b><div class="tags" style="margin-top:4px">${a.skills.map(card).join('')}</div></div>
+      ${a.manual ? `<details><summary style="font-size:12px;font-weight:600;cursor:pointer">Desk playbook v${a.version || 1}</summary><div class="bubble" style="margin-top:6px">${md(a.manual)}</div></details>` : ''}
+      ${history ? `<div><b style="font-size:12px">History</b><div class="log" style="margin-top:4px">${history}</div></div>` : ''}
       <div><b style="font-size:12px">Memory</b>${mem.length ? `<ul style="margin:4px 0;padding-left:18px">${mem.slice(-6).reverse().map((m) => `<li>${esc(m.lesson)}</li>`).join('')}</ul>` : '<div class="muted" style="font-size:12px">No lessons filed yet. IV-Libra adds them after each finished task.</div>'}</div></div>
-      <h3>Chat with ${esc(a.name)}</h3>${thread(a.id) || `<div class="muted" style="font-size:12px">Ask ${esc(a.name)} anything about their desk. New work goes through Ishu.</div>`}`;
-    return grid + detail;
+      ${a.status === 'retired' ? '' : `<h3>Chat with ${esc(a.name)}</h3>${thread(a.id) || `<div class="muted" style="font-size:12px">Ask ${esc(a.name)} anything about their desk. New work goes through Ishu.</div>`}`}`;
+    const pbs = Object.values(state.playbooks);
+    const playbooks = pbs.length ? `<h3>Company playbooks · ${pbs.length}</h3><div class="stack">${pbs.map((b) => `<div class="bubble"><b>${esc(b.title)}</b> <span class="muted" style="font-size:12px">used ${b.uses} time(s) · when: ${esc(b.when || 'similar jobs')}</span><ol>${b.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div>` : '';
+    return sections + detail + playbooks;
   },
   log() {
     const s = state;
@@ -208,12 +243,14 @@ const VIEWS = {
         <div class="row"><button class="btn primary" type="submit">Save</button><span class="muted" id="saved"></span></div>
       </form>
       <h3>Who works here</h3><div class="row"><span class="seg"><button type="button" data-skin="bots" aria-pressed="${skin() === 'bots'}">IV-AI bots</button><button type="button" data-skin="clones" aria-pressed="${skin() === 'clones'}">Ishu clones</button></span></div>
+      <h3>Team changes</h3><p class="muted" style="margin-top:0">After every job Ishu retrains desks and saves good routines on his own. Hiring, keeping a contractor, promoting and letting someone go:</p><div class="row"><span class="seg"><button type="button" data-auto="no" aria-pressed="${!state.profile?.autoOrg}">Ask me first</button><button type="button" data-auto="yes" aria-pressed="${!!state.profile?.autoOrg}">Let Ishu decide</button></span></div>
       <h3>How the harness keeps it reliable</h3>
       ${sub('Instructions', 'Your house rules plus one short manual per desk. Each agent reads only what its job needs.')}
       ${sub('State', 'Every action is an event in an append-only log. The board, inbox and this floor are replays of it; a restart picks up where it stopped.')}
       ${sub('Verification', 'Automatic checks run first, then IV-Check grades each piece against its acceptance criteria. The maker never grades its own work.')}
       ${sub('Scope', `One task per desk at a time, at most 6 tasks a request, 2 attempts a task before it is blocked and brought to you.`)}
       ${sub('Lifecycle and memory', 'Briefs go in, handoff notes and lessons come out; IV-Libra files the lessons so the next task starts smarter.')}
+      ${sub('A company that grows', 'Ishu builds the team from the IV-AI library for your business, brings in contractors for new kinds of work, and after every job retrains desks, adopts playbooks and proposes hires, promotions and departures on the evidence of each scorecard. Company policy stays in code: no retraining can remove it.')}
       ${sub('Control', 'A spend budget with a breaker, and an approvals queue for anything paid, outbound, public or destructive.')}
       <h3>Engine</h3><p class="muted" style="margin-top:0">${demo
         ? 'Demo mode: this office runs in your browser with sample outputs, no AI calls and no spend. Self-host the server with a Claude API key (or use the hosted Office Cloud) to have the desks write real work for your business.'
@@ -254,7 +291,9 @@ function renderFoot() {
   const foot = $('#viewFoot');
   if (ui.tab === 'chat' || ui.tab === 'team') {
     const to = ui.tab === 'chat' ? BOSS_ID : ui.agent;
-    const who = agentById(to).name;
+    const target = agentById(to);
+    if (!target || target.status === 'retired') { foot.innerHTML = ''; return; }
+    const who = target.name;
     foot.innerHTML = `<form class="compose" id="composer"><textarea id="msg-${to}" aria-label="Message ${esc(who)}" placeholder="${ui.tab === 'chat' ? 'Give Ishu work, or ask anything…' : `Ask ${esc(who)}…`}"></textarea><button class="btn primary" type="submit">Send</button></form>`;
     const draft = store.get(`ivai-draft-${to}`);
     if (draft) foot.querySelector('textarea').value = draft;
@@ -291,12 +330,14 @@ function wire() {
   $('#viewFoot').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && e.target.tagName === 'TEXTAREA') { e.preventDefault(); e.target.form.requestSubmit(); } });
   $('#viewFoot').addEventListener('input', (e) => { if (e.target.tagName === 'TEXTAREA') store.set(`ivai-draft-${e.target.id.slice(4)}`, e.target.value); });
   $('#viewBody').addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-suggest],[data-open],[data-decide],[data-agent],[data-skin],#resetBtn');
+    const el = e.target.closest('[data-suggest],[data-open],[data-decide],[data-agent],[data-skin],[data-auto],#resetBtn,#reviewBtn');
     if (!el) return;
     if (el.dataset.suggest) return send(el.dataset.suggest);
     if (el.dataset.open) return openSheet(el.dataset.open);
     if (el.dataset.agent) { ui.agent = el.dataset.agent; floor.select(ui.agent); renderFoot(); return renderBody(true); }
     if (el.dataset.skin) return api.configure({ skin: el.dataset.skin });
+    if (el.dataset.auto) return api.configure({ autoOrg: el.dataset.auto === 'yes' });
+    if (el.id === 'reviewBtn') { el.disabled = true; el.textContent = 'Ishu is reviewing the team…'; return api.review(); }
     if (el.dataset.decide) {
       el.disabled = true;
       try { await api.decide(el.dataset.decide, el.dataset.d); } catch (err) { toast(err.message); }
@@ -334,6 +375,7 @@ async function serverMode(health) {
     chat: (id, text) => authed(`./api/chat/${id}`, { method: 'POST', body: JSON.stringify({ text }) }),
     decide: (id, decision) => authed(`./api/approvals/${id}`, { method: 'POST', body: JSON.stringify({ decision }) }),
     configure: (p) => authed('./api/office', { method: 'POST', body: JSON.stringify(p) }),
+    review: () => authed('./api/review', { method: 'POST', body: '{}' }),
     download: (id) => `./api/tasks/${id}.md?token=${encodeURIComponent(token)}`,
   };
   $('#modeChip').textContent = health.mode === 'claude' ? `Live · ${health.model}` : 'Server · demo engine';
@@ -371,26 +413,28 @@ async function demoMode() {
     pending = setTimeout(() => store.set(SAVE_KEY, JSON.stringify(mem.events.slice(-3000))), 300);
   });
   for (const e of saved) { mem.events.push(e); onEvent(e); }
-  const office = new Office({ store: mem, provider: createDemoProvider(), config: { paceMs: 900 } });
+  const office = new Office({ store: mem, provider: createDemoProvider(), catalog, config: { paceMs: 900 } });
   api = {
     mode: 'demo',
     say: (t) => office.say(t),
     chat: (id, t) => office.chatWith(id, t),
     decide: (id, d) => office.decide(id, d),
     configure: (p) => office.configure(p),
+    review: () => office.reviewTeam(),
     reset: () => { store.del(SAVE_KEY); location.reload(); },
   };
   $('#modeChip').textContent = 'Demo · in your browser';
   await office.init();
   if (!saved.length) {
-    await office.configure({ businessName: 'Sunrise Bakery (example)', ownerName: 'Owner', about: 'Example business: a neighbourhood bakery with cakes, breads and a small cafe.', audience: 'Families and office teams nearby', voice: 'Warm, short, a little playful' });
+    await office.configure({ businessName: 'Sunrise Bakery (example)', ownerName: 'Owner', about: 'Example business: a neighbourhood bakery with cakes, breads and a small cafe. We take corporate orders and post on Instagram.', audience: 'Families and office teams nearby', voice: 'Warm, short, a little playful' });
     setTimeout(() => office.say(SUGGEST[0]), 1500);
   }
 }
 
 // ---------- boot ----------
 async function boot() {
-  $('#brandFace').src = portrait(agentById(BOSS_ID), 'bots', 36);
+  $('#brandFace').src = portrait(CORE[0], 'bots', 36);
+  try { catalog = await (await fetch('./engine/catalog.json')).json(); } catch { /* the office still runs; skill details just will not show */ }
   const saved = store.get('ivai-office-tab');
   if (saved && TABS.some(([id]) => id === saved)) ui.tab = saved;
   try { await document.fonts.load('16px "Silkscreen"'); } catch { /* fallback font */ }

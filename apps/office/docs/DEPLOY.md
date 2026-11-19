@@ -54,6 +54,15 @@ Mailflare deploys to Cloudflare Workers with D1, R2 and Queues. The equivalent f
 
 The engine is already isomorphic (no Node imports in `engine/`), and the store and provider are injected, so this edition needs a new store and a fetch-based provider, not a rewrite.
 
+## The catalog in every build
+
+`engine/catalog.json` is the talent pool Ishu hires from, built from this repo's kits and library. Rebuild it whenever the kits or library change, and **always with `--public` for anything that leaves the private repo** (a customer image, the Office Cloud): the private build includes library workflows that name Ishan's own clients and productions.
+
+```powershell
+node apps/office/scripts/build-catalog.mjs            # private build (Ishan's own office, the private demo)
+node apps/office/scripts/build-catalog.mjs --public   # customer builds: roles and skills only
+```
+
 ## Security checklist before selling
 
 - [x] Owner token required for every API route; constant-time comparison
@@ -64,4 +73,5 @@ The engine is already isomorphic (no Node imports in `engine/`), and the store a
 - [ ] Multiple users per office with roles (owner, staff, read-only client)
 - [ ] Token rotation and expiry
 - [ ] Audit export of approvals
+- [ ] Customer images built with `build-catalog.mjs --public`
 - [ ] A security review (`/security-review`) of the server before the first paying customer

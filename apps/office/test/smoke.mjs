@@ -34,9 +34,14 @@ await page.click('#closeSheet');
 await page.click('[data-tab="approvals"]');
 await page.click('[data-decide][data-d="approved"]');
 await page.waitForFunction(() => document.querySelector('#viewBody').textContent.includes('approved'));
+await page.waitForFunction(() => document.querySelector('#ticker').textContent.includes('Retrospective') || document.querySelector('#ticker').textContent.includes('retrospective'), null, { timeout: 60000 }).catch(() => {});
 await page.click('[data-tab="log"]');
 const log = await page.textContent('#viewBody');
 await page.screenshot({ path: `${out}/office-log.png` });
+await page.click('[data-tab="team"]');
+await page.waitForSelector('#viewBody .mate');
+const hiredCount = await page.$$eval('#viewBody .team', (teams) => (teams[1] ? teams[1].querySelectorAll('.mate').length : 0));
+await page.screenshot({ path: `${out}/office-team.png` });
 
 const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
 phone.on('pageerror', (e) => errors.push(String(e)));
@@ -53,9 +58,12 @@ const result = {
   delivered: true,
   reworkSeen: log.includes('sent') && log.includes('back'),
   approvalLogged: log.includes('You approved'),
+  companyDesigned: log.includes('designed the company'),
+  retroHeld: log.includes('Retrospective'),
+  teamOnChart: hiredCount,
   phoneHorizontalOverflow: overflow,
   consoleErrors: errors,
   tickerLines: sentBack,
 };
 console.log(JSON.stringify(result, null, 2));
-if (errors.length || overflow || !result.reworkSeen || !result.approvalLogged) process.exit(1);
+if (errors.length || overflow || !result.reworkSeen || !result.approvalLogged || !result.companyDesigned || !result.retroHeld || hiredCount < 3) process.exit(1);

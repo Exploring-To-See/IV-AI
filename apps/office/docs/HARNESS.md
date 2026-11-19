@@ -35,6 +35,31 @@ The course's "Designs worth adopting" from its Claude Code harness breakdown, an
 
 Munder Difflin (HarnessMD/munder-difflin, MIT, commit fa9403c) puts a clone ("Michael") in charge of an office of agents with mailboxes, a blackboard and an approvals queue for critical items only. IV-AI Office keeps that shape for business work: Ishu is the only agent the owner briefs; every message between desks is a `mail.sent` event (the envelopes on the floor); desks never talk to each other directly; only spend, outbound actions and scope changes reach the owner.
 
+## The org is part of the harness (v0.2)
+
+Ishan, 19 Nov: "Rather than creating agents upfront, how about Ishu the boss, using the IV-AI repo and its stored data, skills, agents and workflows, prepares the team and agents for the business as per their need? And it keeps evolving and getting better like a real company does."
+
+The team is now state, not code. That makes it the outermost loop of the harness (lecture 13: a loop needs a goal, a maker, a separate checker, memory and a timer):
+
+| Loop part | In the company |
+|---|---|
+| Goal | The business profile and house rules |
+| Maker | Ishu designs the team (`designOrg`) from the catalog, and plans each job onto it, bringing in contractors (`hire`) when nobody has the skills |
+| Checker | Every job's evidence: IV-Check verdicts become per-person scorecards (tasks, first-time passes, sent back, blocked, jobs since last work) |
+| Memory | The event log: every hire, retraining, promotion and departure, with its reason; each desk's lessons; adopted company playbooks |
+| Timer | A retrospective after every delivery, or on demand ("Ask Ishu to review the team") |
+
+The model proposes; code decides what is allowed (`validChange` in `harness.mjs`):
+
+- **Fixed core.** Ishu, IV-Check and IV-Libra cannot be retired, promoted or retrained. No checker means no company.
+- **Company policy is not trainable.** Retraining rewrites a desk's playbook only. The base rules (no invented facts, `[NEED: …]` markers, nothing leaves without approval) are prepended in code to every desk, before the playbook, every time.
+- **Low-risk changes are automatic and logged:** retraining a desk with its lessons (a new playbook version) and adopting a playbook. Contractors leave when their job ends unless they are proposed for a permanent seat.
+- **People changes need the owner:** hiring staff, keeping a contractor, promoting, letting someone go. They are approval cards with the evidence as the reason, unless the owner turns on "Let Ishu decide".
+- **Scope limits:** 15 seats on the floor (the company cannot outgrow its office), never fewer than 2 staff, at most one departure per review in the demo rules, skills only from the catalog, roles only from the catalog or designed with a stated mandate.
+- **Institutional memory survives turnover:** when a role is needed again, a former colleague with a clean record is rehired before a stranger, and comes back with their lessons and playbook version.
+
+Where this goes next: score playbook versions against each other (did v3 raise first-time passes over v2?) and roll back a retraining that made a desk worse, the same keep-or-revert ratchet as Karpathy's autoresearch loop in lecture 13.
+
 ## Observability is the floor
 
 The office floor is the trace viewer. Each animation is an event: a desk walking to the QA lab is `task.submitted`, a red bubble is `task.blocked`, a flying envelope is `mail.sent`, a glowing monitor is a task in progress. The Log tab shows the same events in words with harness counters (events, tasks with criteria, hook runs, QA passes and send-backs, lessons filed, model calls, tokens, cost).

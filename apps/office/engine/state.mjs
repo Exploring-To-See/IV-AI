@@ -1,19 +1,27 @@
 // State subsystem: the office is an append-only event log; everything you see
-// (board, inbox, approvals, the avatars on the floor) is reduce(events).
-// A crashed or restarted office replays its log and carries on where it stopped.
+// (the org chart, scorecards, board, inbox, approvals, the floor) is reduce(events).
+// A crashed or restarted office replays its log and carries on where it stopped,
+// and the company's whole history (who was hired, retrained, promoted, let go and why)
+// is in the same log.
 
 export function emptyState() {
   return {
-    profile: null,          // business profile (OFFICE.md, the house rules)
+    profile: null,          // business profile (house rules)
+    org: null,              // { summary, at } once Ishu has designed the company
+    staff: {},              // agentId -> hired agent (staff, contractor or retired)
+    perf: {},               // agentId -> scorecard
+    playbooks: {},          // id -> adopted company playbook (an SOP the planner reuses)
+    retros: [],             // [{ requestId, summary, applied, proposed, at }]
     requests: {},           // id -> { id, text, from, status, planSummary, taskIds, delivery }
     tasks: {},              // id -> task (the ledger)
-    approvals: {},          // id -> { id, taskId, requestId, action, reason, status }
+    approvals: {},          // id -> { id, kind, taskId, requestId, action, reason, change, status }
     memory: {},             // agentId -> [lessons]
     chats: {},              // thread (agentId) -> [{ from, text, at }]
     mail: [],               // [{ from, to, subject, at }]
-    agents: {},             // agentId -> { status, taskId, note, at }
+    agents: {},             // agentId -> { status, taskId, note } (what the floor shows)
     usage: { inputTokens: 0, outputTokens: 0, costUsd: 0, calls: 0 },
-    halted: null,           // reason, when the budget breaker trips
+    delivered: 0,           // requests delivered so far (the company's clock for reviews)
+    halted: null,
     seq: 0,
   };
 }
@@ -21,6 +29,8 @@ export function emptyState() {
 const set = (s, agentId, status, extra = {}) => {
   s.agents[agentId] = { ...(s.agents[agentId] || {}), status, ...extra };
 };
+const perf = (s, id) => (s.perf[id] ||= { tasks: 0, done: 0, firstPass: 0, reworks: 0, blocked: 0, lastDelivery: s.delivered, sinceHire: s.delivered });
+const story = (s, id, at, what) => { const a = s.staff[id]; if (a) (a.history ||= []).push({ at, what }); };
 
 export function apply(s, e) {
   s.seq = e.seq ?? s.seq + 1;
@@ -29,13 +39,73 @@ export function apply(s, e) {
     case 'office.configured':
       s.profile = { ...(s.profile || {}), ...d };
       break;
+
+    // ---------- the living org ----------
+    case 'org.designed':
+      s.org = { summary: d.summary, at: e.at };
+      break;
+    case 'agent.hired': {
+      const a = d.agent;
+      s.staff[a.id] = { ...a, version: a.version || 1, history: [{ at: e.at, what: `${a.status === 'contractor' ? 'Brought in as a contractor' : 'Hired'}: ${d.reason || ''}`.trim() }] };
+      perf(s, a.id).sinceHire = s.delivered;
+      s.perf[a.id].lastDelivery = s.delivered;
+      set(s, a.id, 'arriving', { note: 'First day' });
+      break;
+    }
+    case 'agent.rehired': {
+      const a = s.staff[d.agentId];
+      if (a) { a.status = d.status; a.desk = d.desk; a.room = d.room; a.hiredFor = d.hiredFor || null; delete a.leftAt; }
+      perf(s, d.agentId).lastDelivery = s.delivered;
+      story(s, d.agentId, e.at, `Came back${d.status === 'contractor' ? ' as a contractor' : ''}: ${d.reason || ''}`);
+      set(s, d.agentId, 'arriving', { note: 'Welcome back' });
+      break;
+    }
+    case 'agent.retrained': {
+      const a = s.staff[d.agentId];
+      if (a) { a.manual = d.manual; a.version = d.version; if (d.skills) a.skills = d.skills; }
+      story(s, d.agentId, e.at, `Retrained to playbook v${d.version}: ${d.reason || ''}`);
+      break;
+    }
+    case 'agent.promoted': {
+      const a = s.staff[d.agentId];
+      if (a) { a.lead = true; a.title = d.title || a.title; if (d.mandate) a.mandate = d.mandate; }
+      story(s, d.agentId, e.at, `Promoted to ${d.title || 'lead'}: ${d.reason || ''}`);
+      break;
+    }
+    case 'agent.converted': {
+      const a = s.staff[d.agentId];
+      if (a) a.status = 'staff';
+      story(s, d.agentId, e.at, `Joined as staff: ${d.reason || ''}`);
+      break;
+    }
+    case 'agent.retired': {
+      const a = s.staff[d.agentId];
+      if (a) { a.status = 'retired'; a.leftAt = e.at; }
+      story(s, d.agentId, e.at, `Left the company: ${d.reason || ''}`);
+      set(s, d.agentId, 'leaving', { note: 'Last day' });
+      break;
+    }
+    case 'playbook.adopted':
+      s.playbooks[d.id] = { ...d, at: e.at, uses: 0 };
+      break;
+    case 'playbook.used': {
+      const p = s.playbooks[d.id];
+      if (p) p.uses += 1;
+      break;
+    }
+    case 'retro.held':
+      s.retros.push({ ...d, at: e.at });
+      if (s.retros.length > 50) s.retros.shift();
+      break;
+
+    // ---------- work ----------
     case 'request.received':
       s.requests[d.id] = { id: d.id, text: d.text, from: d.from, at: e.at, status: 'planning', taskIds: [] };
       set(s, 'boss', 'planning', { note: 'Planning your request', requestId: d.id });
       break;
     case 'plan.made': {
       const r = s.requests[d.requestId];
-      if (r) { r.status = 'working'; r.planSummary = d.summary; r.taskIds = d.taskIds; }
+      if (r) { r.status = 'working'; r.planSummary = d.summary; r.taskIds = d.taskIds; r.playbookId = d.playbookId || null; }
       set(s, 'boss', 'idle', { note: 'Plan sent to the desks' });
       break;
     }
@@ -45,6 +115,7 @@ export function apply(s, e) {
     case 'task.started': {
       const t = s.tasks[d.taskId];
       if (t) { t.status = 'doing'; t.attempts = d.attempt; t.startedAt = e.at; }
+      if (d.attempt === 1) perf(s, d.agentId).tasks += 1;
       set(s, d.agentId, 'working', { taskId: d.taskId, note: t ? t.title : '' });
       break;
     }
@@ -62,25 +133,33 @@ export function apply(s, e) {
     }
     case 'task.checked': {
       const t = s.tasks[d.taskId];
-      if (t) { t.verdict = { pass: d.pass, criteria: d.criteria, fix: d.fix }; t.history.push({ attempt: t.attempts, pass: d.pass, fix: d.fix }); }
+      if (t) {
+        t.verdict = { pass: d.pass, criteria: d.criteria, fix: d.fix };
+        t.history.push({ attempt: t.attempts, pass: d.pass, fix: d.fix });
+        if (d.pass && t.attempts === 1) perf(s, t.owner).firstPass += 1;
+      }
       set(s, 'qa', 'idle', { note: d.pass ? 'Passed' : 'Sent back' });
       break;
     }
     case 'task.rework': {
       const t = s.tasks[d.taskId];
       if (t) t.status = 'rework';
+      perf(s, d.agentId).reworks += 1;
       set(s, d.agentId, 'reworking', { taskId: d.taskId, note: 'Fixing QA notes' });
       break;
     }
     case 'task.done': {
       const t = s.tasks[d.taskId];
       if (t) { t.status = 'done'; t.doneAt = e.at; }
+      // +1: this task belongs to the request in progress, which is not delivered yet.
+      const p = perf(s, d.agentId); p.done += 1; p.lastDelivery = s.delivered + 1;
       set(s, d.agentId, 'reporting', { taskId: d.taskId, note: 'Done, reporting to the boss' });
       break;
     }
     case 'task.blocked': {
       const t = s.tasks[d.taskId];
       if (t) { t.status = 'blocked'; t.blockedReason = d.reason; }
+      perf(s, d.agentId).blocked += 1;
       set(s, d.agentId, 'blocked', { taskId: d.taskId, note: d.reason });
       break;
     }
@@ -98,7 +177,7 @@ export function apply(s, e) {
       if (s.mail.length > 200) s.mail.shift();
       break;
     case 'approval.requested':
-      s.approvals[d.id] = { ...d, status: 'pending', at: e.at };
+      s.approvals[d.id] = { kind: 'action', ...d, status: 'pending', at: e.at };
       break;
     case 'approval.decided': {
       const a = s.approvals[d.id];
@@ -109,6 +188,7 @@ export function apply(s, e) {
     case 'request.delivered': {
       const r = s.requests[d.requestId];
       if (r) { r.status = 'delivered'; r.delivery = { summary: d.summary, nextSteps: d.nextSteps, at: e.at }; }
+      s.delivered += 1;
       set(s, 'boss', 'idle', { note: 'Delivered' });
       break;
     }

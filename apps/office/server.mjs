@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { Office } from './engine/harness.mjs';
 import { createDemoProvider } from './engine/providers/demo.mjs';
-import { AGENTS } from './engine/roster.mjs';
+import { activeAgents, findAgent } from './engine/roster.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8787);
@@ -72,7 +72,8 @@ await mkdir(DATA_DIR, { recursive: true });
 const TOKEN = await ownerToken();
 const store = new FileStore(join(DATA_DIR, 'events.jsonl'));
 const { provider, paceMs } = await makeProvider();
-const office = await new Office({ store, provider, config: { paceMs, budgetUsd: Number(process.env.OFFICE_BUDGET_USD || 5) } }).init();
+const catalog = JSON.parse(await readFile(join(ROOT, 'engine', 'catalog.json'), 'utf8'));
+const office = await new Office({ store, provider, catalog, config: { paceMs, budgetUsd: Number(process.env.OFFICE_BUDGET_USD || 5) } }).init();
 if (!office.state.profile) await office.configure({ businessName: process.env.OFFICE_NAME || 'My business', ownerName: 'Owner' });
 
 // ---------- http helpers ----------
@@ -140,7 +141,7 @@ const server = http.createServer(async (req, res) => {
   const path = url.pathname;
   try {
     if (path === '/api/health') {
-      return send(res, 200, { ok: true, mode: provider.name, model: provider.model || null, office: office.state.profile?.businessName, agents: AGENTS.length });
+      return send(res, 200, { ok: true, mode: provider.name, model: provider.model || null, office: office.state.profile?.businessName, agents: activeAgents(office.state).length });
     }
     if (!path.startsWith('/api/')) return serveStatic(res, path);
     if (!authed(req, url)) return send(res, 401, { error: 'owner token required' });
@@ -174,7 +175,7 @@ const server = http.createServer(async (req, res) => {
     const chat = path.match(/^\/api\/chat\/([\w-]+)$/);
     if (chat) {
       const t = text(b.text); if (!t) return send(res, 400, { error: 'text required' });
-      if (!AGENTS.some((a) => a.id === chat[1])) return send(res, 404, { error: 'no such agent' });
+      const who = findAgent(office.state, chat[1]); if (!who || who.status === 'retired') return send(res, 404, { error: 'no such agent' });
       office.chatWith(chat[1], t).catch((e) => console.error('chat failed', e));
       return send(res, 202, { ok: true });
     }
@@ -186,8 +187,14 @@ const server = http.createServer(async (req, res) => {
     if (path === '/api/office') {
       const p = {};
       for (const k of ['businessName', 'ownerName', 'about', 'audience', 'voice', 'rules', 'skin']) if (k in b) p[k] = text(b[k], 3000);
-      await office.configure(p);
-      return send(res, 200, office.state.profile);
+      if ('autoOrg' in b) p.autoOrg = b.autoOrg === true;
+      // Saving the profile can start Ishu designing the company (model calls), so it runs in the background.
+      office.configure(p).catch((e) => console.error('configure failed', e));
+      return send(res, 202, { ok: true });
+    }
+    if (path === '/api/review') {
+      office.reviewTeam().catch((e) => console.error('review failed', e));
+      return send(res, 202, { ok: true });
     }
     return send(res, 404, { error: 'not found' });
   } catch (err) {

@@ -1,16 +1,26 @@
 // IV-AI Office harness. The model decides what to write; the harness decides when,
 // where and how (learn-harness-engineering's five subsystems):
-//   Instructions  OFFICE profile (house rules) + one desk manual per agent (roster.mjs)
+//   Instructions  house rules + company policy (fixed) + each desk's playbook (trainable)
+//                 + skill cards from the IV-AI library
 //   State         append-only event log -> reduce() (state.mjs); resumable after a crash
 //   Verification  deterministic hooks (hooks.mjs) + a separate checker agent (maker != checker)
-//   Scope         one task per agent at a time, acceptance criteria required, capped plan size
+//   Scope         one task per agent at a time, acceptance criteria required, capped plan
+//                 size, a floor with a fixed number of seats
 //   Lifecycle     brief in, handoff note + lessons out, filed to memory by the librarian
-// Plus the control plane from Munder Difflin's hive: the clone routes all mail, a circuit
-// breaker (2 attempts per task, a call cap per request), a spend budget, and an approvals
-// queue for anything paid, public, outbound or destructive.
-// Isomorphic: no Node imports. Store and provider are injected.
+//
+// The company is not fixed. Ishu designs it from the IV-AI catalog (roles, skills,
+// workflows built from the repo) for this business, brings in contractors when a request
+// needs a skill nobody has, and after every delivery runs a retrospective like a real
+// company: retrains desks with their lessons and adopts good routines as playbooks
+// (automatic, logged), and proposes hires, contractor conversions, promotions and
+// retirements (owner approves, unless the owner lets Ishu run the org).
+// Control plane from Munder Difflin's hive: the clone routes all mail, a circuit breaker,
+// a spend budget and an approvals queue. Isomorphic: no Node imports.
 
-import { AGENTS, WORK_DESKS, BOSS_ID, QA_ID, LIBRARIAN_ID, agentById } from './roster.mjs';
+import {
+  CORE, BOSS_ID, QA_ID, LIBRARIAN_ID, NOT_HIREABLE, MAX_STAFF, ACCENTS, ROLE_NAMES,
+  findAgent, hiredAgents, freeSeat, roomFor, skillCards, catalogDigest,
+} from './roster.mjs';
 import { emptyState, apply } from './state.mjs';
 import { runHooks } from './hooks.mjs';
 
@@ -19,31 +29,35 @@ export const DEFAULT_CONFIG = {
   maxAttempts: 2,           // circuit breaker per task
   maxParallel: 4,           // desks working at once
   maxCallsPerRequest: 40,   // circuit breaker per request
-  budgetUsd: 5,             // spend cap for the office until the owner raises it
+  budgetUsd: 5,             // spend cap until the owner raises it
   paceMs: 0,                // pause between visible steps (demo mode uses it so you can watch)
+  foundingTeam: [3, 6],     // how many people Ishu hires to start the company
+  minStaff: 2,              // Ishu never shrinks the company below this
 };
 
 const rid = (p) => `${p}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'agent';
 
 export class Office {
-  constructor({ store, provider, config = {}, now = () => Date.now(), sleep } = {}) {
+  constructor({ store, provider, catalog = { roles: [], skills: [], workflows: [] }, config = {}, now = () => Date.now(), sleep } = {}) {
     this.store = store;
     this.provider = provider;
+    this.catalog = catalog;
     this.config = { ...DEFAULT_CONFIG, ...config };
     this.now = now;
     this.sleep = sleep || ((ms) => new Promise((r) => setTimeout(r, ms)));
     this.state = emptyState();
-    this.busy = new Set();          // agents with a task in hand (WIP = 1)
+    this.busy = new Set();
     this.waiters = new Set();
-    this.running = new Set();       // request ids with a live runner
-    this.calls = {};                // requestId -> model calls
+    this.running = new Set();
+    this.calls = {};
+    this.designing = null;
   }
 
   // ---------- lifecycle ----------
   async init() {
     const events = await this.store.load();
     for (const e of events) apply(this.state, e);
-    // Resume: anything left mid-flight by a restart goes back on the board.
     for (const r of Object.values(this.state.requests)) {
       if (r.status === 'planning' || r.status === 'working') this.runRequest(r.id, { resume: true });
     }
@@ -64,14 +78,19 @@ export class Office {
   }
 
   async pace(mult = 1) { if (this.config.paceMs) await this.sleep(this.config.paceMs * mult); }
+  budget() { return Number(this.state.profile?.budgetUsd ?? this.config.budgetUsd); }
+  recentChat(thread, n = 10) { return (this.state.chats[thread] || []).slice(-n).map((m) => ({ from: m.from, text: m.text })); }
+  hireableRoles() { return (this.catalog.roles || []).filter((r) => !NOT_HIREABLE.includes(r.id)); }
+  bossSays(text, requestId) { return this.emit('chat.message', { thread: BOSS_ID, from: BOSS_ID, text, requestId }); }
 
   // ---------- owner-facing actions ----------
   async configure(profile) {
     await this.emit('office.configured', profile);
+    const p = this.state.profile || {};
+    if (!this.state.org && p.businessName && (p.about || p.audience)) await this.designOrg('the business profile was set');
     return this.state.profile;
   }
 
-  // Talk to the boss (the clone). It decides whether this is chat or work.
   async say(text, from = 'owner') {
     await this.emit('chat.message', { thread: BOSS_ID, from, text });
     const triage = await this.call(null, 'triage', { message: text, history: this.recentChat(BOSS_ID) });
@@ -79,26 +98,24 @@ export class Office {
       const id = await this.submitRequest(text, from, triage.reply);
       return { kind: 'work', requestId: id };
     }
-    await this.emit('chat.message', { thread: BOSS_ID, from: BOSS_ID, text: triage.reply });
+    await this.bossSays(triage.reply);
     return { kind: 'chat' };
   }
 
   async submitRequest(text, from = 'owner', ack) {
     const id = rid('req');
     await this.emit('request.received', { id, text, from });
-    await this.emit('chat.message', { thread: BOSS_ID, from: BOSS_ID, requestId: id,
-      text: ack || 'On it. I will plan this with the desks and come back with everything checked.' });
+    await this.bossSays(ack || 'On it. I will plan this with the team and come back with everything checked.', id);
     this.runRequest(id);
     return id;
   }
 
-  // Talk to one desk directly (questions, quick edits). Work still goes through the boss.
   async chatWith(agentId, text, from = 'owner') {
-    const agent = agentById(agentId);
-    if (!agent) throw new Error(`No agent ${agentId}`);
+    const agent = findAgent(this.state, agentId);
+    if (!agent || agent.status === 'retired') throw new Error(`No one called ${agentId} works here`);
     if (agentId === BOSS_ID) return this.say(text, from);
     await this.emit('chat.message', { thread: agentId, from, text });
-    const out = await this.call(null, 'chat', { agent, message: text, history: this.recentChat(agentId),
+    const out = await this.call(null, 'chat', { agent, cards: skillCards(this.catalog, agent.skills), message: text, history: this.recentChat(agentId),
       memory: (this.state.memory[agentId] || []).slice(-8).map((m) => m.lesson) });
     await this.emit('chat.message', { thread: agentId, from: agentId, text: out.reply });
     return { kind: 'chat' };
@@ -112,17 +129,190 @@ export class Office {
       await this.emit('office.configured', { budgetUsd: a.newBudgetUsd || this.budget() * 2 });
     }
     await this.emit('approval.decided', { id: approvalId, decision, by });
+    if (a.kind === 'org') {
+      if (decision === 'approved') await this.applyChange(a.change, 'approved by the owner');
+      else if (a.change.type === 'convert') await this.release(a.change.agentId, 'the owner chose not to keep this contractor');
+      await this.bossSays(decision === 'approved' ? `Done: ${a.action}.` : `Understood, no change: ${a.action}.`);
+      return;
+    }
     const what = approvalId === 'budget' ? 'Budget raised; the office continues.' :
       decision === 'approved'
         ? `Approved: "${a.action}". Logged with your name. This version records approvals; the connector that carries it out is on the roadmap, so copy the draft from the Inbox for now.`
         : `Rejected: "${a.action}". Nothing will go out.`;
-    await this.emit('chat.message', { thread: BOSS_ID, from: BOSS_ID, text: what });
+    await this.bossSays(what);
   }
 
-  budget() { return Number(this.state.profile?.budgetUsd ?? this.config.budgetUsd); }
+  // Ask Ishu to review the company now (also runs after every delivery).
+  async reviewTeam() { return this.retro(null); }
 
-  recentChat(thread, n = 10) {
-    return (this.state.chats[thread] || []).slice(-n).map((m) => ({ from: m.from, text: m.text }));
+  // ---------- the company: design, hire, change ----------
+  async designOrg(reason, request) {
+    if (this.state.org) return;
+    if (this.designing) return this.designing;
+    this.designing = (async () => {
+      await this.emit('agent.status', { agentId: BOSS_ID, status: 'meeting', note: 'Designing the company' });
+      await this.pace(1.5);
+      const [min, max] = this.config.foundingTeam;
+      const out = await this.call(null, 'designOrg', { request, roles: this.hireableRoles(), digest: catalogDigest(this.catalog),
+        skillIds: (this.catalog.skills || []).map((s) => s.id), workflows: this.catalog.workflows || [], min, max });
+      const hires = [];
+      for (const spec of (out.hires || []).slice(0, max)) {
+        const a = await this.hire(spec, 'staff', `founding team: ${spec.why || 'needed for this business'}`);
+        if (a) hires.push(a);
+      }
+      if (hires.length < min) {
+        // Never start a company with fewer than `min` people: fill from the best-matching roles.
+        for (const r of this.hireableRoles()) {
+          if (hires.length >= min) break;
+          if (hires.some((h) => h.roleId === r.id)) continue;
+          const a = await this.hire({ roleId: r.id }, 'staff', 'founding team (filled to the minimum)');
+          if (a) hires.push(a);
+        }
+      }
+      await this.emit('org.designed', { summary: out.summary, hires: hires.map((h) => h.id), reason });
+      await this.bossSays(`${out.summary}\n\n${hires.map((h) => `- **${h.name}**, ${h.title}: ${h.mandate}`).join('\n')}\n\nI will add people when the work needs them and review the team after every delivery.`);
+      await this.pace(2);
+      for (const h of hires) await this.emit('agent.idle', { agentId: h.id, note: 'Settled in' });
+    })();
+    try { await this.designing; } finally { this.designing = null; }
+  }
+
+  // Hire from a spec ({roleId?, name?, title?, dept?, mandate?, skills?, manual?}).
+  async hire(spec, status, reason) {
+    if (hiredAgents(this.state).length >= MAX_STAFF) return null;
+    const role = this.hireableRoles().find((r) => r.id === spec.roleId) || null;
+    const title = String(spec.title || role?.title || 'Generalist').slice(0, 60);
+    const dept = String(spec.dept || title).slice(0, 40);
+    const seat = freeSeat(this.state, roomFor(dept, title));
+    if (!seat) return null;
+    // A real company calls back a good former colleague before hiring a stranger:
+    // they come back with their memory and their playbook version.
+    const alum = role && Object.values(this.state.staff).find((a) => a.status === 'retired' && a.roleId === role.id && !(this.state.perf[a.id]?.blocked > 0));
+    if (alum) {
+      await this.emit('agent.rehired', { agentId: alum.id, status, desk: seat.at, room: seat.room, hiredFor: spec.forRequest || null, reason });
+      return this.state.staff[alum.id];
+    }
+    const known = new Set((this.catalog.skills || []).map((s) => s.id));
+    let skills = (spec.skills || []).map(String).filter((s) => known.has(s));
+    if (!skills.length && role) skills = role.skills;
+    skills = [...new Set(skills)].slice(0, 8);
+    const taken = new Set([...CORE, ...Object.values(this.state.staff)].map((a) => a.name.toLowerCase()));
+    let name = String(spec.name || ROLE_NAMES[role?.id] || `IV-${title.split(/\W+/)[0]}`).slice(0, 18);
+    for (let n = 2; taken.has(name.toLowerCase()); n++) name = `${name.replace(/ \d+$/, '')} ${n}`;
+    let id = `a_${slug(name)}`;
+    while (this.state.staff[id]) id = `${id}x`;
+    const agent = {
+      id, name, title, dept, roleId: role?.id || null, source: role?.source || 'designed by Ishu',
+      mandate: String(spec.mandate || role?.owns || title).slice(0, 400),
+      manual: String(spec.manual || role?.persona || '').slice(0, 2500),
+      skills, kind: 'bot', status, lead: false, accent: ACCENTS[Object.keys(this.state.staff).length % ACCENTS.length],
+      desk: seat.at, room: seat.room, hiredFor: spec.forRequest || null,
+    };
+    await this.emit('agent.hired', { agent, reason });
+    return this.state.staff[id];
+  }
+
+  async release(agentId, reason) {
+    const a = this.state.staff[agentId];
+    if (!a || a.status === 'retired') return;
+    await this.emit('agent.retired', { agentId, reason });
+    await this.pace(1);
+  }
+
+  async applyChange(c, why) {
+    const a = c.agentId ? this.state.staff[c.agentId] : null;
+    switch (c.type) {
+      case 'hire': await this.hire(c.hire, 'staff', `${c.reason} (${why})`); break;
+      case 'convert': if (a?.status === 'contractor') await this.emit('agent.converted', { agentId: a.id, reason: `${c.reason} (${why})` }); break;
+      case 'promote': if (a && !a.lead && a.status === 'staff') await this.emit('agent.promoted', { agentId: a.id, title: c.title || `Lead, ${a.dept}`, reason: `${c.reason} (${why})` }); break;
+      case 'retire': if (a && a.status !== 'retired') await this.release(a.id, `${c.reason} (${why})`); break;
+      default: break;
+    }
+  }
+
+  // Policy: which proposed changes are allowed at all (the harness, not the model, decides).
+  validChange(c) {
+    const a = c.agentId ? this.state.staff[c.agentId] : null;
+    const staffCount = hiredAgents(this.state).filter((x) => x.status === 'staff').length;
+    switch (c.type) {
+      case 'hire': return hiredAgents(this.state).length < MAX_STAFF && !!(c.hire?.roleId || c.hire?.title);
+      case 'convert': return a?.status === 'contractor';
+      case 'promote': return a?.status === 'staff' && !a.lead;
+      case 'retire': return !!a && a.status !== 'retired' && (a.status === 'contractor' || staffCount > this.config.minStaff);
+      default: return false;
+    }
+  }
+
+  describeChange(c) {
+    const a = c.agentId ? this.state.staff[c.agentId] : null;
+    switch (c.type) {
+      case 'hire': return `Hire ${c.hire.name || ROLE_NAMES[c.hire.roleId] || 'a new desk'} as ${c.hire.title || this.hireableRoles().find((r) => r.id === c.hire.roleId)?.title || 'staff'}`;
+      case 'convert': return `Keep ${a?.name} (contractor) as permanent staff`;
+      case 'promote': return `Promote ${a?.name} to ${c.title || `Lead, ${a?.dept}`}`;
+      case 'retire': return `Let ${a?.name} go`;
+      default: return c.type;
+    }
+  }
+
+  // The retrospective: how a real company gets better.
+  async retro(requestId) {
+    if (!this.state.org) return;
+    await this.emit('agent.status', { agentId: BOSS_ID, status: 'meeting', note: 'Team retrospective' });
+    await this.pace(1.5);
+    const s = this.state;
+    const req = requestId ? s.requests[requestId] : null;
+    const tasks = req ? req.taskIds.map((id) => s.tasks[id]) : [];
+    const team = hiredAgents(s).map((a) => {
+      const p = s.perf[a.id] || {};
+      return { id: a.id, name: a.name, title: a.title, status: a.status, lead: !!a.lead, roleId: a.roleId, version: a.version || 1, manual: a.manual,
+        tasks: p.tasks || 0, done: p.done || 0, firstPass: p.firstPass || 0, reworks: p.reworks || 0, blocked: p.blocked || 0,
+        idleFor: s.delivered - (p.lastDelivery ?? s.delivered),
+        lessons: (s.memory[a.id] || []).filter((m) => !requestId || tasks.some((t) => t.id === m.taskId)).map((m) => m.lesson) };
+    });
+    const out = await this.call(requestId, 'retro', {
+      request: req?.text || null,
+      tasks: tasks.map((t) => ({ title: t.title, owner: t.owner, status: t.status, attempts: t.attempts })),
+      team, playbooks: Object.values(s.playbooks).map((p) => ({ id: p.id, title: p.title })), roles: this.hireableRoles(), digest: catalogDigest(this.catalog),
+      seatsLeft: MAX_STAFF - hiredAgents(s).length,
+    });
+    const applied = []; const proposed = [];
+    // Automatic and logged: retraining (playbook-level only; company policy stays in code) and playbooks.
+    for (const r of out.retrain || []) {
+      const a = s.staff[r.agentId];
+      const manual = String(r.manual || '').trim().slice(0, 2500);
+      if (!a || a.status === 'retired' || !manual || manual === a.manual) continue;
+      await this.emit('agent.retrained', { agentId: a.id, manual, version: (a.version || 1) + 1, reason: r.reason || 'lessons from this job' });
+      applied.push(`Retrained ${a.name} to playbook v${a.version}`);
+    }
+    if (out.playbook?.title && !Object.values(s.playbooks).some((p) => p.title.toLowerCase() === String(out.playbook.title).toLowerCase())) {
+      const id = rid('pb');
+      await this.emit('playbook.adopted', { id, title: String(out.playbook.title).slice(0, 100), when: String(out.playbook.when || '').slice(0, 300),
+        steps: (out.playbook.steps || []).map(String).slice(0, 8), fromRequest: requestId });
+      applied.push(`Adopted the playbook "${out.playbook.title}"`);
+    }
+    // Org changes: validated by policy, then approved by the owner (or applied if the owner lets Ishu run the org).
+    const kept = new Set();
+    for (const c of out.changes || []) {
+      if (!this.validChange(c)) continue;
+      if (c.type === 'convert') kept.add(c.agentId);
+      const action = this.describeChange(c);
+      if (s.profile?.autoOrg) { await this.applyChange(c, 'Ishu runs the org'); applied.push(action); continue; }
+      await this.emit('approval.requested', { id: rid('org'), kind: 'org', requestId, change: c, action, reason: c.reason || '' });
+      proposed.push(action);
+    }
+    // Contractors whose job is done and who were not proposed for a permanent seat leave.
+    if (requestId) {
+      for (const a of hiredAgents(this.state)) {
+        if (a.status === 'contractor' && a.hiredFor === requestId && !kept.has(a.id)) {
+          await this.release(a.id, 'contract ended with the job');
+          applied.push(`${a.name}'s contract ended`);
+        }
+      }
+    }
+    await this.emit('retro.held', { requestId, summary: out.summary, applied, proposed });
+    const lines = [...applied.map((x) => `- Done: ${x}`), ...proposed.map((x) => `- Needs your yes: ${x}`)];
+    await this.bossSays(`Retrospective${req ? ` on "${req.text.slice(0, 60)}"` : ''}: ${out.summary}${lines.length ? `\n\n${lines.join('\n')}` : ''}`, requestId);
+    await this.emit('agent.idle', { agentId: BOSS_ID, note: 'Back at the desk' });
   }
 
   // ---------- the run graph ----------
@@ -132,20 +322,20 @@ export class Office {
     try {
       const req = this.state.requests[requestId];
       if (!req) return;
+      if (!this.state.org) await this.designOrg('the first request arrived', req.text);
       if (!resume || req.status === 'planning' || !req.taskIds?.length) await this.plan(req);
       else {
         for (const id of req.taskIds) {
           const t = this.state.tasks[id];
-          // Put interrupted work back on the board and give back the attempt it lost.
           if (t && ['doing', 'checking', 'rework'].includes(t.status)) { t.status = 'todo'; t.attempts = Math.max(0, t.attempts - 1); }
         }
       }
       await this.work(requestId);
       await this.deliver(requestId);
+      await this.retro(requestId);
     } catch (err) {
       await this.emit('request.failed', { requestId, reason: String(err?.message || err) });
-      await this.emit('chat.message', { thread: BOSS_ID, from: BOSS_ID, requestId,
-        text: `I had to stop on this one: ${String(err?.message || err)}. Nothing was sent anywhere. Tell me how to proceed.` });
+      await this.bossSays(`I had to stop on this one: ${String(err?.message || err)}. Nothing was sent anywhere. Tell me how to proceed.`, requestId);
     } finally {
       this.running.delete(requestId);
     }
@@ -154,26 +344,43 @@ export class Office {
   async plan(req) {
     await this.emit('agent.status', { agentId: BOSS_ID, status: 'meeting', note: 'Planning in the war room' });
     await this.pace(1.5);
-    const desks = WORK_DESKS.map((a) => ({ id: a.id, name: a.name, does: a.does }));
-    const out = await this.call(req.id, 'plan', { request: req.text, desks, maxTasks: this.config.maxTasks });
-    const tasks = sanitizePlan(out.tasks, this.config.maxTasks);
-    if (!tasks.length) throw new Error('the plan came back empty');
-    const ids = [];
-    for (const t of tasks) {
-      const id = rid('t');
-      t.id = id; ids.push(id);
+    const staff = hiredAgents(this.state).map((a) => ({ id: a.id, name: a.name, title: a.title, roleId: a.roleId, mandate: a.mandate, skills: a.skills, lead: !!a.lead }));
+    const out = await this.call(req.id, 'plan', {
+      request: req.text, staff, roles: this.hireableRoles(), digest: catalogDigest(this.catalog),
+      playbooks: Object.values(this.state.playbooks), maxTasks: this.config.maxTasks, seatsLeft: MAX_STAFF - staff.length,
+    });
+    const raw = (out.tasks || []).slice(0, this.config.maxTasks);
+    // Resolve owners: existing staff, a contractor hired for this job, or the closest fit.
+    const hiredNow = {};
+    for (const t of raw) {
+      if (this.state.staff[t.owner] && this.state.staff[t.owner].status !== 'retired') continue;
+      if (t.hire && (t.hire.roleId || t.hire.title)) {
+        const key = t.hire.roleId || t.hire.title;
+        if (!hiredNow[key]) {
+          const a = await this.hire({ ...t.hire, forRequest: req.id }, 'contractor', `for "${String(t.title).slice(0, 60)}"`);
+          if (a) { hiredNow[key] = a.id; await this.pace(1); }
+        }
+        if (hiredNow[key]) { t.owner = hiredNow[key]; continue; }
+      }
+      t.owner = closestFit(hiredAgents(this.state), `${t.title} ${t.brief}`)?.id;
     }
+    const valid = new Set(hiredAgents(this.state).map((a) => a.id));
+    const tasks = sanitizePlan(raw, this.config.maxTasks, valid);
+    if (!tasks.length) throw new Error('the plan came back empty (no one on the team can take it)');
+    for (const t of tasks) t.id = rid('t');
     const byKey = Object.fromEntries(tasks.map((t) => [t.key, t.id]));
     for (const t of tasks) {
       await this.emit('task.created', {
-        id: t.id, requestId: req.id, key: t.key, title: t.title, owner: t.dept, brief: t.brief,
+        id: t.id, requestId: req.id, key: t.key, title: t.title, owner: t.owner, brief: t.brief,
         acceptance: t.acceptance, deps: t.deps.map((k) => byKey[k]).filter(Boolean), externalAction: t.externalAction,
       });
     }
-    await this.emit('plan.made', { requestId: req.id, summary: out.summary, taskIds: ids });
-    const lines = tasks.map((t, i) => `${i + 1}. **${agentById(t.dept).name}**: ${t.title}`).join('\n');
-    await this.emit('chat.message', { thread: BOSS_ID, from: BOSS_ID, requestId: req.id,
-      text: `${out.summary}\n\n${lines}\n\nEvery piece goes through IV-Check before it reaches you.` });
+    const pb = out.playbookId && this.state.playbooks[out.playbookId] ? out.playbookId : null;
+    if (pb) await this.emit('playbook.used', { id: pb, requestId: req.id });
+    await this.emit('plan.made', { requestId: req.id, summary: out.summary, taskIds: tasks.map((t) => t.id), playbookId: pb });
+    for (const a of Object.values(hiredNow)) await this.emit('agent.idle', { agentId: a, note: 'Ready' });
+    const lines = tasks.map((t, i) => { const a = this.state.staff[t.owner]; return `${i + 1}. **${a.name}**${a.status === 'contractor' ? ' (contractor)' : ''}: ${t.title}`; }).join('\n');
+    await this.bossSays(`${out.summary}${pb ? ` Using our playbook "${this.state.playbooks[pb].title}".` : ''}\n\n${lines}\n\nEvery piece goes through IV-Check before it reaches you.`, req.id);
   }
 
   async work(requestId) {
@@ -184,7 +391,6 @@ export class Office {
       const tasks = ids.map((id) => this.state.tasks[id]);
       const open = tasks.filter((t) => !['done', 'blocked'].includes(t.status));
       if (!open.length && !inflight.size) return;
-      // A task whose dependency is blocked is blocked too (no silent half-finishing).
       for (const t of open) {
         if (t.status === 'todo' && t.deps.some((d) => this.state.tasks[d]?.status === 'blocked')) {
           await this.emit('task.blocked', { taskId: t.id, agentId: t.owner, reason: 'an input it needs was blocked' });
@@ -201,16 +407,13 @@ export class Office {
         inflight.set(t.id, p);
       }
       if (inflight.size) await Promise.race(inflight.values());
-      else if (open.length) {
-        // Nothing runnable and nothing in flight: the owner desk is busy on another request.
-        await this.sleep(250);
-      }
+      else if (open.length) await this.sleep(250);
     }
   }
 
   async runTask(taskId) {
     let t = this.state.tasks[taskId];
-    const agent = agentById(t.owner);
+    const agent = findAgent(this.state, t.owner);
     let fix = null;
     for (let attempt = t.attempts + 1; attempt <= this.config.maxAttempts; attempt++) {
       await this.budgetGate(t.requestId);
@@ -218,25 +421,21 @@ export class Office {
       await this.emit('task.started', { taskId, agentId: agent.id, attempt });
       await this.pace(2);
       const inputs = t.deps.map((d) => this.state.tasks[d]).map((d) => ({
-        from: agentById(d.owner).name, title: d.title, handoff: d.handoff, deliverable: d.deliverable,
+        from: findAgent(this.state, d.owner)?.name || d.owner, title: d.title, handoff: d.handoff, deliverable: d.deliverable,
       }));
       const made = await this.call(t.requestId, 'make', {
-        agent, task: t, inputs, fix,
+        agent: findAgent(this.state, agent.id), cards: skillCards(this.catalog, agent.skills), task: t, inputs, fix,
         memory: (this.state.memory[agent.id] || []).slice(-8).map((m) => m.lesson),
       });
       await this.emit('task.submitted', { taskId, agentId: agent.id, deliverable: made.deliverable, handoff: made.handoff });
       await this.emit('mail.sent', { from: agent.id, to: QA_ID, subject: `For QA: ${t.title}` });
       t = this.state.tasks[taskId];
-
-      // Verification 1: deterministic hooks.
       const hooks = runHooks(made.deliverable, t);
       await this.emit('hooks.ran', { taskId, checks: hooks.checks });
       await this.pace(1.5);
       let verdict;
-      if (!hooks.pass) {
-        verdict = { pass: false, criteria: [], fix: `Hook checks failed: ${hooks.fix}` };
-      } else {
-        // Verification 2: a different agent grades it against the acceptance criteria.
+      if (!hooks.pass) verdict = { pass: false, criteria: [], fix: `Hook checks failed: ${hooks.fix}` };
+      else {
         const warnings = hooks.checks.filter((c) => !c.ok).map((c) => c.note);
         verdict = await this.call(t.requestId, 'check', { task: t, deliverable: made.deliverable, warnings });
       }
@@ -245,7 +444,8 @@ export class Office {
         await this.emit('task.done', { taskId, agentId: agent.id });
         await this.emit('mail.sent', { from: agent.id, to: BOSS_ID, subject: `Done: ${t.title}` });
         await this.fileLessons(agent, taskId, made.lessons);
-        if (t.externalAction) await this.requestApproval(t);
+        if (t.externalAction) await this.emit('approval.requested', { id: rid('ap'), kind: 'action', taskId: t.id, requestId: t.requestId,
+          action: t.externalAction, reason: `${agent.name} prepared it; it leaves the office, so it needs you.` });
         await this.pace(1.5);
         await this.emit('agent.idle', { agentId: agent.id });
         return;
@@ -272,21 +472,14 @@ export class Office {
     await this.emit('agent.idle', { agentId: LIBRARIAN_ID, note: 'Memory up to date' });
   }
 
-  async requestApproval(t) {
-    await this.emit('approval.requested', { id: rid('ap'), taskId: t.id, requestId: t.requestId,
-      action: t.externalAction, reason: `${agentById(t.owner).name} prepared it; it leaves the office, so it needs you.` });
-  }
-
   async budgetGate(requestId) {
     const budget = this.budget();
     if (this.state.usage.costUsd < budget && !this.state.halted) return;
     if (!this.state.halted) {
       const reason = `Spend reached the office budget of $${budget.toFixed(2)}.`;
-      // Card first, then the halt: anyone watching for the halt finds something to approve.
-      await this.emit('approval.requested', { id: 'budget', requestId, action: `Raise the budget to $${(budget * 2).toFixed(2)}`,
-        reason, newBudgetUsd: budget * 2 });
+      await this.emit('approval.requested', { id: 'budget', kind: 'budget', requestId, action: `Raise the budget to $${(budget * 2).toFixed(2)}`, reason, newBudgetUsd: budget * 2 });
       await this.emit('budget.halted', { reason });
-      await this.emit('chat.message', { thread: BOSS_ID, from: BOSS_ID, requestId, text: `${reason} I paused the desks. Approve a higher budget in Approvals to continue.` });
+      await this.bossSays(`${reason} I paused the desks. Approve a higher budget in Approvals to continue.`, requestId);
     }
     await this.waitFor((s) => !s.halted);
   }
@@ -298,15 +491,14 @@ export class Office {
     await this.pace(1.5);
     const out = await this.call(requestId, 'deliver', {
       request: req.text,
-      tasks: tasks.map((t) => ({ title: t.title, owner: agentById(t.owner).name, status: t.status, handoff: t.handoff, blockedReason: t.blockedReason })),
+      tasks: tasks.map((t) => ({ title: t.title, owner: findAgent(this.state, t.owner)?.name, status: t.status, handoff: t.handoff, blockedReason: t.blockedReason })),
     });
     await this.emit('request.delivered', { requestId, summary: out.summary, nextSteps: out.nextSteps || [] });
     const done = tasks.filter((t) => t.status === 'done').length;
-    const pending = Object.values(this.state.approvals).filter((a) => a.requestId === requestId && a.status === 'pending').length;
-    await this.emit('chat.message', { thread: BOSS_ID, from: BOSS_ID, requestId, text:
-      `${out.summary}\n\n${done} of ${tasks.length} deliverables passed QA and are in your Inbox.` +
+    const pending = Object.values(this.state.approvals).filter((a) => a.requestId === requestId && a.status === 'pending' && a.kind === 'action').length;
+    await this.bossSays(`${out.summary}\n\n${done} of ${tasks.length} deliverables passed QA and are in your Inbox.` +
       (pending ? ` ${pending} action(s) wait for your approval.` : '') +
-      (out.nextSteps?.length ? `\n\nNext:\n${out.nextSteps.map((s) => `- ${s}`).join('\n')}` : '') });
+      (out.nextSteps?.length ? `\n\nNext:\n${out.nextSteps.map((x) => `- ${x}`).join('\n')}` : ''), requestId);
   }
 
   // Every model call goes through here: profile injected, usage metered, call cap enforced.
@@ -321,28 +513,38 @@ export class Office {
   }
 }
 
+// The hired agent whose mandate, title and skills share the most words with the text.
+export function closestFit(agents, text) {
+  const words = new Set(String(text).toLowerCase().match(/[a-z]{4,}/g) || []);
+  let best = null; let score = -1;
+  for (const a of agents) {
+    const own = `${a.title} ${a.mandate} ${(a.skills || []).join(' ')}`.toLowerCase().match(/[a-z]{4,}/g) || [];
+    const s = own.filter((w) => words.has(w)).length + (a.lead ? 0.5 : 0);
+    if (s > score) { best = a; score = s; }
+  }
+  return best;
+}
+
 // Scope: clamp the planner's output to something the harness can run safely.
-export function sanitizePlan(tasks = [], maxTasks = 6) {
-  const deskIds = new Set(WORK_DESKS.map((a) => a.id));
+export function sanitizePlan(tasks = [], maxTasks = 6, validOwners = new Set()) {
   const out = [];
   const seen = new Set();
+  const fallback = [...validOwners][0];
   for (const raw of tasks.slice(0, maxTasks)) {
     const key = String(raw.key || `k${out.length + 1}`);
     if (seen.has(key)) continue;
+    const owner = validOwners.has(raw.owner) ? raw.owner : fallback;
+    if (!owner) continue;
     seen.add(key);
     const acceptance = (raw.acceptance || []).map(String).filter(Boolean).slice(0, 6);
     out.push({
-      key,
+      key, owner,
       title: String(raw.title || 'Untitled task').slice(0, 140),
-      dept: deskIds.has(raw.dept) ? raw.dept : 'research',
       brief: String(raw.brief || raw.title || ''),
       acceptance: acceptance.length ? acceptance : ['The deliverable does what the title says, ready to use'],
-      // Only earlier tasks can be dependencies: no cycles by construction.
       deps: (raw.deps || []).map(String).filter((d) => [...seen].includes(d) && d !== key),
       externalAction: raw.external_action ? String(raw.external_action).slice(0, 200) : null,
     });
   }
   return out;
 }
-
-export { AGENTS };

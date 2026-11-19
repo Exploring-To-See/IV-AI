@@ -2,7 +2,7 @@
 // where an agent stands, what its monitor shows and every flying envelope comes from
 // a real event (task started, handed to QA, reworked, mailed, filed).
 
-import { ROOMS, AGENTS, STATIONS, BOSS_ID, QA_ID, LIBRARIAN_ID } from './engine/roster.mjs';
+import { ROOMS, CORE, SEATS, STATIONS, BOSS_ID, QA_ID, LIBRARIAN_ID, activeAgents, findAgent } from './engine/roster.mjs';
 import { drawBot, drawPerson, BASE } from './sprites.mjs';
 
 const T = 16;            // art pixels per tile
@@ -31,7 +31,8 @@ function route(from, to) {
 
 const BUBBLE = {
   working: 'drafting', reworking: 'fixing', checking: 'checking', 'handing-in': 'for QA',
-  reporting: 'done!', blocked: 'blocked', planning: 'planning', meeting: 'planning', compiling: 'packing', filing: 'filing',
+  reporting: 'done!', blocked: 'blocked', planning: 'planning', meeting: 'meeting', compiling: 'packing', filing: 'filing',
+  arriving: 'first day', leaving: 'bye',
 };
 
 export class Floor {
@@ -45,7 +46,7 @@ export class Floor {
     this.selected = null;
     this.reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.actors = new Map();
-    AGENTS.forEach((a, i) => this.actors.set(a.id, { agent: a, i, x: a.desk[0], y: a.desk[1], path: [], dest: a.desk.join(','), status: 'idle', phase: i * 0.7, step: 0 }));
+    CORE.forEach((a, i) => this.actors.set(a.id, { agent: a, i, x: a.desk[0], y: a.desk[1], path: [], dest: a.desk.join(','), status: 'idle', phase: i * 0.7, step: 0 }));
     this.mails = [];
     this.statics = this.buildStatic();
     canvas.addEventListener('click', (e) => this.click(e));
@@ -58,9 +59,21 @@ export class Floor {
   // ---------- state in ----------
   update(state, skin) {
     this.skin = skin || 'bots';
+    // The payroll decides who is on the floor: hires walk in, leavers walk out.
+    for (const a of activeAgents(state)) {
+      if (this.actors.has(a.id)) { this.actors.get(a.id).agent = a; continue; }
+      const arriving = state.agents[a.id]?.status === 'arriving';
+      const start = arriving && !this.reduced ? STATIONS.entrance : a.desk;
+      this.actors.set(a.id, { agent: a, i: this.actors.size, x: start[0], y: start[1], path: [], dest: start.join(','), status: 'idle', phase: this.actors.size * 0.7, step: 0 });
+    }
     for (const [id, actor] of this.actors) {
+      const current = findAgent(state, id);
+      if (!current || current.status === 'retired') {
+        actor.leaving = true;
+        if (this.reduced) { this.actors.delete(id); continue; }
+      } else actor.agent = current;
       const st = state.agents[id] || { status: 'idle' };
-      actor.status = st.status || 'idle';
+      actor.status = actor.leaving ? 'leaving' : (st.status || 'idle');
       actor.note = st.note || '';
       const d = this.destination(actor);
       const key = d.join(',');
@@ -76,6 +89,7 @@ export class Floor {
   destination(actor) {
     const { agent, status, i } = actor;
     const spread = (p, n) => [p[0] + ((n % 4) - 1.5), p[1] + (n % 2)];
+    if (status === 'leaving') return STATIONS.entrance;
     if (status === 'handing-in') return spread(STATIONS.qaDrop, i);
     if (status === 'reporting') return spread(STATIONS.bossDoor, i);
     if (agent.id === BOSS_ID && (status === 'meeting' || status === 'planning')) return STATIONS.meeting;
@@ -112,8 +126,9 @@ export class Floor {
   frame(t) {
     const dt = Math.min(0.05, (t - (this.last || t)) / 1000);
     this.last = t;
-    for (const a of this.actors.values()) {
+    for (const [id, a] of this.actors) {
       a.phase += dt;
+      if (a.leaving && !a.path.length) { this.actors.delete(id); continue; }  // out of the door
       if (!a.path.length) continue;
       const [tx, ty] = a.path[0];
       const dx = tx - a.x; const dy = ty - a.y;
@@ -175,10 +190,10 @@ export class Floor {
       R(x + w / 2 - 1, y + 1, 2, 2, '#20263A');
       R(x + 3, y + 3, 5, 3, '#E8E1D0');        // papers
     };
-    for (const a of AGENTS) {
-      if (a.id === BOSS_ID) continue;
-      desk(a.desk[0], a.desk[1], a.id === QA_ID ? 30 : 22);
-    }
+    // Every seat on the plan has a desk; a vacant desk is a seat the company can still fill.
+    for (const s of SEATS) desk(s.at[0], s.at[1]);
+    desk(CORE[1].desk[0], CORE[1].desk[1], 30);
+    desk(CORE[2].desk[0], CORE[2].desk[1]);
     // Boss's cabin: big desk, rug, frame with the IV-AI satellite, plant
     R(1 * T, 4 * T, 7 * T, 3 * T, '#7A2E3A'); R(1 * T + 3, 4 * T + 3, 7 * T - 6, 3 * T - 6, '#94404D');
     R(2 * T, 1.6 * T, 5 * T, 12, '#5B3B24'); R(2 * T, 1.6 * T - 2, 5 * T, 10, '#8B5E3C');
@@ -212,7 +227,7 @@ export class Floor {
     R(31 * T, 21.5 * T, 3 * T, 14, '#8B5E3C');
     // Open floor: water cooler, printer, plants
     R(34.3 * T, 9 * T, 10, 18, '#E8EEF6'); R(34.3 * T + 1, 9 * T - 8, 8, 9, '#7DCFFF');
-    R(34 * T, 15 * T, 18, 12, '#C9CED6'); R(34 * T + 2, 15 * T - 3, 14, 4, '#F4F6FA');
+    R(34.4 * T, 16.4 * T, 14, 10, "#C9CED6"); R(34.4 * T + 2, 16.4 * T - 3, 10, 4, "#F4F6FA");
     plant(c, R, 0.4 * T, 16.4 * T); plant(c, R, 18.5 * T, 15.6 * T); plant(c, R, 24.5 * T, 15.6 * T);
 
     // Room labels
@@ -267,7 +282,7 @@ export class Floor {
         drawBot(c, cx * S, (bottom - 2 + bob) * S, S, a.agent.accent, { blink });
       }
       const top = bottom - (asPerson ? 21 : 18) + bob;
-      if (showTags || this.selected === a.agent.id) this.tag(c, a.agent.name, cx, bottom + 2, a.agent.id === BOSS_ID);
+      if (showTags || this.selected === a.agent.id) this.tag(c, a.agent.lead ? `* ${a.agent.name}` : a.agent.name, cx, bottom + 2, a.agent.id === BOSS_ID, a.agent.status === 'contractor');
       const word = BUBBLE[a.status];
       if (word) this.bubble(c, word, cx, top, a.status === 'blocked', t);
     }
@@ -281,11 +296,16 @@ export class Floor {
     }
   }
 
-  tag(c, text, cx, y, boss) {
+  // Gold tag: the boss. Dashed outline: a contractor. A star before the name: a lead.
+  tag(c, text, cx, y, boss, contractor) {
     c.font = `${6 * S}px ${LABEL_FONT}`;
     const w = c.measureText(text).width / S + 6;
     c.fillStyle = boss ? '#F5B335' : 'rgba(15,20,34,0.82)';
     c.fillRect(Math.round((cx - w / 2) * S), Math.round(y * S), Math.round(w * S), 8 * S);
+    if (contractor) {
+      c.strokeStyle = '#F5B335'; c.lineWidth = S * 0.7; c.setLineDash([2 * S, 1.5 * S]);
+      c.strokeRect(Math.round((cx - w / 2) * S), Math.round(y * S), Math.round(w * S), 8 * S); c.setLineDash([]);
+    }
     c.fillStyle = boss ? '#1A1F2B' : '#F5F1E6';
     c.textBaseline = 'top';
     c.fillText(text, Math.round((cx - w / 2 + 3) * S), Math.round((y + 1) * S));

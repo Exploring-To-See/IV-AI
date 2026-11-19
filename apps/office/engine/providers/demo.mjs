@@ -1,90 +1,54 @@
-// Demo provider: runs the whole office with no API key and no spend, so anyone can
-// watch the harness work. Outputs are templates built from your request and labelled
-// as demo samples. It never invents numbers: anything quantitative is a [NEED: ...] marker.
+// Demo provider: runs the whole company with no API key and no spend, so anyone can
+// watch the harness and the living org work. It designs the team by matching the
+// business profile to the catalog roles' "hire when" words, plans requests onto staff
+// (bringing in a contractor when nobody fits), and runs the retrospective with plain
+// rules: retrain with lessons, adopt a playbook, keep good contractors, promote steady
+// performers, let idle people go. Outputs are labelled samples and never invent numbers.
 // One task per request is scripted to fail its first QA check, to show the rework loop.
 
-import { agentById } from '../roster.mjs';
-
 const WORK_VERBS = /^(please\s+)?(make|write|create|plan|draft|build|prepare|research|design|find|analy[sz]e|launch|set up|setup|run|produce|organi[sz]e|fix|improve|review|audit|hire|price|grow|get|start|help me|can you|could you|i need|we need)\b/i;
-
-const TOPICS = [
-  { dept: 'marketing', re: /(launch|campaign|instagram|social|post|content|market|brand|reel|newsletter|seo|ads?)\b/i },
-  { dept: 'video', re: /(reel|video|youtube|short|tiktok|film)\b/i },
-  { dept: 'design', re: /(logo|design|brand|deck|poster|website|landing|visual|thumbnail)\b/i },
-  { dept: 'sales', re: /(sales|proposal|pitch|client|lead|outreach|partner|deal|b2b)\b/i },
-  { dept: 'people', re: /(hire|hiring|recruit|job|onboard|team|intern)\b/i },
-  { dept: 'eng', re: /(website|app|code|automation|integrat|api|bug|site|crm setup)\b/i },
-  { dept: 'finance', re: /(price|pricing|budget|invoice|cost|cash|finance|revenue|forecast)\b/i },
-  { dept: 'support', re: /(support|faq|customer|complaint|help ?cent|refund)\b/i },
-  { dept: 'legal', re: /(legal|terms|policy|privacy|compliance|claims?|contract|gdpr)\b/i },
-  { dept: 'data', re: /(data|kpi|metric|analytics|dashboard|track)\b/i },
-  { dept: 'front', re: /(inbox|email replies|enquir|booking|reception|whatsapp)\b/i },
-];
-
-const TITLES = {
-  research: 'Research brief: customers, competitors and the opening',
-  marketing: 'Campaign plan with ready-to-post copy',
-  video: 'Reel scripts and shot list',
-  design: 'Visual direction and layout spec',
-  sales: 'Proposal and outreach sequence',
-  people: 'Job description and interview kit',
-  eng: 'Build spec with tests',
-  finance: 'Budget and pricing sheet',
-  support: 'Help-centre FAQ and reply macros',
-  legal: 'Claims and policy check',
-  data: 'KPI tree and tracking plan',
-  front: 'Inbox triage rules and reply drafts',
-};
-
-const ACCEPT = {
-  research: ['Names the target customer in one sentence', 'Lists at least three competitor or alternative types to check', 'Every number is sourced or marked [NEED: ...]'],
-  marketing: ['A one-line campaign idea', 'At least five ready-to-post pieces with captions', 'A posting calendar'],
-  video: ['Three reel scripts with a hook in the first line', 'A shot list per script', 'On-screen text kept short'],
-  design: ['A palette and type direction', 'A layout spec for the main asset', 'Notes on what needs a paid image model (approval)'],
-  sales: ['A one-page proposal outline', 'A three-step outreach sequence', 'Objection answers'],
-  people: ['A job description with outcomes, not duties', 'Five interview questions with what good looks like', 'A first-week onboarding plan'],
-  eng: ['Scope and non-goals', 'Steps small enough to test one at a time', 'A test for each step'],
-  finance: ['Cost lines with [NEED: ...] where numbers are missing', 'Two pricing options with trade-offs', 'No invented figures'],
-  support: ['At least eight FAQ entries', 'Reply macros for the three most likely issues', 'An escalation path'],
-  legal: ['A list of claims to verify', 'A risk table', 'A note that a lawyer must review'],
-  data: ['A north-star metric', 'A KPI tree', 'A tracking plan with event names'],
-  front: ['Triage rules by message type', 'Reply drafts for common enquiries', 'A hand-off rule to a human'],
-};
-
-const EXTERNAL = {
-  marketing: 'Post the campaign pieces on your social accounts',
-  sales: 'Send the outreach sequence to your lead list',
-  front: 'Send the reply drafts to waiting customers',
-  people: 'Publish the job post',
-  video: 'Render the reels with paid voice and video models',
-  design: 'Generate the hero images with a paid image model',
-};
-
-function pickDesks(text) {
-  const desks = ['research'];
-  for (const t of TOPICS) if (t.re.test(text) && !desks.includes(t.dept)) desks.push(t.dept);
-  if (desks.length === 1) desks.push('marketing', 'data');
-  return desks.slice(0, 5);
-}
+const DEFAULT_TEAM = ['copywriter', 'social-strategist', 'front-desk', 'finance', 'researcher'];
 
 function short(text, n = 90) {
   const s = String(text).replace(/\s+/g, ' ').trim();
   return s.length > n ? `${s.slice(0, n - 1)}…` : s;
 }
 
+function scoreRoles(roles, text) {
+  const t = ` ${String(text).toLowerCase()} `;
+  return roles.map((r) => ({ r, score: (r.hireWhen || []).filter((w) => t.includes(String(w).toLowerCase())).length }))
+    .filter((x) => x.score > 0).sort((a, b) => b.score - a.score).map((x) => x.r);
+}
+
 const BODY = {
-  research: (r) => `## Who this is for\nThe people most likely to say yes to "${short(r, 60)}": describe them in your own words and I will sharpen it. [NEED: your best three customers today]\n\n## Alternatives they use now\n- Doing nothing and living with the problem\n- A bigger, slower provider\n- A cheaper do-it-yourself route\n\n## The opening\nWin on speed and a personal touch; say it in one line on every channel.\n\n## Numbers to collect\n- Monthly enquiries [NEED: from your inbox]\n- Average order value [NEED: from your sales records]`,
-  marketing: (r) => `## The idea\nOne line: show the before and after of "${short(r, 50)}".\n\n## Ready to post\n1. **Hook post:** "Here is what changed this week." Caption: a short story and one clear ask.\n2. **Behind the scenes:** the team at work. Caption: why you do it this way.\n3. **Proof:** a customer's words (with their permission). Caption: what they got.\n4. **How-to:** three steps your customer can do today.\n5. **Offer:** the ask, with a deadline you choose. [NEED: your offer]\n\n## Calendar\nMonday hook, Wednesday how-to, Friday proof; the offer goes out once the first three are live.`,
-  video: () => `## Script 1\n**Hook:** "You are doing this the hard way."\nBody: show the old way, then yours. End card: one ask.\n\n## Script 2\n**Hook:** "Three things nobody tells you."\nBody: one per beat, on-screen text under six words.\n\n## Script 3\n**Hook:** "Watch this change."\nBody: a single transformation, filmed on a phone.\n\n## Shot list\nPhone, vertical, natural light, close-ups of hands and product, one wide establishing shot per script.`,
-  design: () => `## Direction\nWarm, clear, confident. One accent colour on a calm base; one typeface family in two weights.\n\n## Main asset layout\nHeadline top third, subject centre, call to action in the bottom safe zone.\n\n## Needs approval\nHero images from a paid image model are a proposal; free option: your own phone photos with the same layout.`,
-  sales: () => `## Proposal outline\n1. Their problem in their words\n2. What you will do, in three steps\n3. What it costs and what they get [NEED: your price]\n4. Next step and date\n\n## Outreach sequence\n- Day 1: a short personal note with one useful idea\n- Day 4: a relevant example\n- Day 9: a direct ask for a call\n\n## Objections\n- "Too expensive": compare to the cost of the problem.\n- "Not now": offer a smaller first step.`,
-  people: () => `## Role outcomes\nWithin 90 days the person owns one process end to end and has improved it.\n\n## Interview questions\n1. Tell me about a process you made simpler. Good: a concrete before and after.\n2. A time you missed a deadline. Good: what they changed.\n3. How would you learn our product in a week? Good: a plan, not a guess.\n4. What would you need from me? Good: specific asks.\n5. Walk me through a piece of work you are proud of. Good: their own part is clear.\n\n## First week\nDay 1 tools and people, day 2 to 4 shadowing, day 5 first small win.`,
-  eng: () => `## Scope\nThe smallest version that solves the request. Non-goals are written down so nothing creeps in.\n\n## Steps\n1. Set up the project and a passing empty test.\n2. Build the first feature; test it.\n3. Build the second feature; test it.\n4. Deploy to a preview; test it end to end.\n\n## Tests\nEach step has one test that fails before and passes after.`,
-  finance: () => `## Cost lines\n| Line | Monthly |\n|---|---|\n| Tools and software | [NEED: current subscriptions] |\n| People | [NEED: hours and rates] |\n| Marketing | [NEED: planned spend] |\n\n## Pricing options\n- **Simple:** one price, easy to sell, less room to upsell.\n- **Tiered:** three levels, more revenue per customer, more to explain.\n\nNo figures are invented; fill the [NEED] cells and the sheet totals itself.`,
-  support: () => `## FAQ\n1. How do I get started?\n2. How long does it take?\n3. What does it cost?\n4. Can I change my order?\n5. How do refunds work?\n6. Who do I talk to?\n7. Is my data safe?\n8. Do you work weekends?\nEach answer is two sentences, written in your voice. [NEED: your refund policy]\n\n## Macros\nLate order, wrong item, how-to question.\n\n## Escalation\nAnything about money or safety goes to a person the same day.`,
-  legal: () => `## Claims to verify\nEvery "best", "guaranteed", "clinically" or number in your copy.\n\n## Risks\n| Risk | Why | Fix |\n|---|---|---|\n| Unproven claim | regulators and platforms reject it | reword or add proof |\n| No privacy note | you collect contact details | add a short policy |\n\nThis is a draft for a lawyer to review, not legal advice.`,
-  data: () => `## North-star metric\nCustomers who get the result they came for each week.\n\n## KPI tree\n- Reach, then enquiries, then conversions, then repeat customers\n\n## Tracking plan\n| Event | When |\n|---|---|\n| enquiry_submitted | a form or message comes in |\n| order_placed | a customer pays |\n| order_repeated | a returning customer pays |`,
-  front: () => `## Triage rules\n- Price questions: send the price reply\n- Booking: send the booking link\n- Complaints: flag for a person\n\n## Reply drafts\n"Thanks for reaching out! Here is how it works…" (one per common enquiry)\n\n## Hand-off\nAnything the drafts do not cover goes to you with a one-line summary.`,
+  researcher: (r) => `## Who this is for\nThe people most likely to say yes to "${short(r, 60)}": describe them in your own words and I will sharpen it. [NEED: your best three customers today]\n\n## Alternatives they use now\n- Doing nothing and living with the problem\n- A bigger, slower provider\n- A cheaper do-it-yourself route\n\n## The opening\nWin on speed and a personal touch; say it in one line on every channel.`,
+  copywriter: (r) => `## The line\nOne promise for "${short(r, 50)}", in the customer's words.\n\n## Copy\n- **Headline:** what changes for them, in under ten words\n- **Subline:** how, in one sentence\n- **Call to action:** one verb, one next step\n\n## Captions\n1. A short story and one ask\n2. Behind the scenes and why you do it this way\n3. A customer's words, with their permission`,
+  'social-strategist': () => `## Calendar\nMonday hook, Wednesday how-to, Friday proof; the offer goes out once the first three are live.\n\n## Formats\n- Reels: one idea each, text on screen under six words\n- Carousels: problem, three steps, the ask\n- Stories: polls and behind the scenes\n\n## What to watch\nSaves and shares first, then replies. [NEED: your current follower count]`,
+  designer: () => `## Direction\nWarm, clear, confident. One accent colour on a calm base; one typeface family in two weights.\n\n## Main asset layout\nHeadline top third, subject centre, call to action in the bottom safe zone.\n\n## Needs approval\nHero images from a paid image model are a proposal; free option: your own phone photos with the same layout.`,
+  'video-editor': () => `## Script 1\n**Hook:** "You are doing this the hard way." Then show the old way and yours.\n\n## Script 2\n**Hook:** "Three things nobody tells you." One per beat.\n\n## Shot list\nPhone, vertical, natural light, close-ups of hands and product, one wide shot per script.`,
+  'front-desk': () => `## Triage rules\n- Price questions: send the price reply\n- Booking: send the booking link\n- Complaints: flag for a person\n\n## Reply drafts\n"Thanks for reaching out! Here is how it works…" (one per common enquiry)\n\n## Hand-off\nAnything the drafts do not cover goes to the owner with a one-line summary.`,
+  sales: () => `## Proposal outline\n1. Their problem in their words\n2. What you will do, in three steps\n3. What it costs and what they get [NEED: your price]\n4. Next step and date\n\n## Outreach sequence\n- Day 1: a short personal note with one useful idea\n- Day 4: a relevant example\n- Day 9: a direct ask for a call`,
+  finance: () => `## Cost lines\n| Line | Monthly |\n|---|---|\n| Ingredients and stock | [NEED: supplier invoices] |\n| People | [NEED: hours and rates] |\n| Marketing | [NEED: planned spend] |\n\n## Pricing options\n- **Simple:** one price, easy to sell.\n- **Tiered:** three levels, more to explain.\n\nNo figures are invented; fill the [NEED] cells.`,
+  people: () => `## Role outcomes\nWithin 90 days the person owns one process end to end and has improved it.\n\n## Interview questions\n1. Tell me about a process you made simpler.\n2. A time you missed a deadline, and what you changed.\n3. How would you learn our work in a week?\n\n## First week\nDay 1 tools and people, days 2 to 4 shadowing, day 5 a first small win.`,
+  support: () => `## FAQ\n1. How do I order?\n2. How long does it take?\n3. Can I change my order?\n4. How do refunds work? [NEED: your refund policy]\n5. Who do I talk to?\n\n## Macros\nLate order, wrong item, how-to question.\n\n## Escalation\nAnything about money or safety goes to a person the same day.`,
+  legal: () => `## Claims to verify\nEvery "best", "guaranteed", "fresh daily" or number in your copy.\n\n## Risks\n| Risk | Fix |\n|---|---|\n| Unproven claim | reword or add proof |\n| No privacy note | add a short policy |\n\nThis is a draft for a lawyer to review, not legal advice.`,
+  data: () => `## North-star metric\nCustomers who come back within a month.\n\n## KPI tree\n- Reach, then enquiries, then orders, then repeat orders\n\n## Tracking plan\n| Event | When |\n|---|---|\n| enquiry_submitted | a message comes in |\n| order_placed | a customer pays |`,
+};
+const GENERIC = (r, agent) => `## What ${agent.name} will do\nThe ${agent.title.toLowerCase()} part of "${short(r, 60)}", using ${agent.skills.slice(0, 3).join(', ') || 'the desk playbook'}.\n\n## Steps\n1. Confirm the goal and the audience\n2. Draft the piece\n3. Check it against the criteria\n\n## Open questions\n[NEED: anything only the owner knows]`;
+
+const ACCEPT = (role) => [
+  `Covers the ${String(role || 'desk').toLowerCase()} part of the request`,
+  'Ready to use without rewriting',
+  'Every number is sourced or marked [NEED: ...]',
+];
+const EXTERNAL = {
+  copywriter: 'Publish the copy on your website and social accounts',
+  'social-strategist': 'Post the campaign on your social accounts',
+  sales: 'Send the outreach sequence to your lead list',
+  'front-desk': 'Send the reply drafts to waiting customers',
+  people: 'Publish the job post',
+  'video-editor': 'Render the reels with paid voice and video models',
+  designer: 'Generate the hero images with a paid image model',
 };
 
 export function createDemoProvider() {
@@ -94,52 +58,97 @@ export function createDemoProvider() {
       const work = WORK_VERBS.test(message.trim()) || message.trim().split(/\s+/).length > 12;
       return work
         ? { kind: 'work', reply: 'Got it. Taking this to the war room now; watch the floor.' }
-        : { kind: 'chat', reply: 'Hi! I run this office. Give me any piece of work, for example "Plan the launch of our new menu" or "Write a proposal for a wedding client", and the desks will do it, checked by IV-Check. (Demo mode: sample outputs, no AI calls.)' };
+        : { kind: 'chat', reply: 'Hi! I run this company for you. I build the team from the IV-AI library to fit your business, and I change it as we learn. Give me any piece of work, for example "Plan the launch of our new menu", and watch the floor. (Demo mode: sample outputs, no AI calls.)' };
     },
     async chat({ agent, message, memory }) {
-      return { reply: `${agent.name} here, ${agent.title}. ${agent.does} ${memory?.length ? `I remember ${memory.length} lesson(s) from earlier work.` : ''} For new work, ask Ishu so it gets planned and checked. (Demo reply to: "${short(message, 60)}")` };
+      return { reply: `${agent.name} here, ${agent.title}. ${agent.mandate} ${memory?.length ? `I remember ${memory.length} lesson(s) and I am on playbook v${agent.version || 1}.` : ''} For new work, ask Ishu so it gets planned and checked. (Demo reply to: "${short(message, 60)}")` };
     },
-    async plan({ request }) {
-      const desks = pickDesks(request);
-      const tasks = desks.map((dept, i) => ({
-        key: `k${i + 1}`,
-        title: TITLES[dept],
-        dept,
-        brief: `For the request "${short(request, 120)}": ${agentById(dept).does}`,
-        acceptance: ACCEPT[dept],
-        deps: i === 0 ? [] : ['k1'],
-        external_action: EXTERNAL[dept] || null,
-      }));
-      return { summary: `Here is the plan for "${short(request, 70)}": research first, then ${desks.length - 1} desk(s) in parallel.`, tasks };
+    async designOrg({ office, request, roles, min, max }) {
+      const text = [office.businessName, office.about, office.audience, office.rules, request].filter(Boolean).join(' ');
+      const picked = scoreRoles(roles, text).slice(0, max);
+      for (const id of DEFAULT_TEAM) {
+        if (picked.length >= Math.max(min, 4)) break;
+        const r = roles.find((x) => x.id === id);
+        if (r && !picked.includes(r)) picked.push(r);
+      }
+      return {
+        summary: `I read ${office.businessName || 'your business'} and built a starting team of ${picked.length} from the IV-AI library: the roles your work needs most often.`,
+        hires: picked.map((r) => ({ roleId: r.id, title: r.title, why: (r.hireWhen || []).slice(0, 3).join(', ') })),
+      };
+    },
+    async plan({ request, staff, roles, playbooks }) {
+      const matched = scoreRoles(roles, request).slice(0, 4);
+      const pb = playbooks.find((p) => (p.when || '').split(',').some((w) => w.trim() && request.toLowerCase().includes(w.trim().toLowerCase())));
+      const tasks = [];
+      const owners = matched.length ? matched : staff.slice(0, 3).map((s) => roles.find((r) => r.id === s.roleId) || { id: s.roleId, title: s.title });
+      owners.forEach((role, i) => {
+        const member = staff.find((s) => s.roleId === role.id);
+        tasks.push({
+          key: `k${i + 1}`, title: `${role.title}: ${short(request, 60)}`, owner: member?.id || 'hire',
+          hire: member ? null : { roleId: role.id, title: role.title },
+          brief: `For the request "${short(request, 120)}": ${role.owns || role.title}`,
+          acceptance: ACCEPT(role.title), deps: i === 0 ? [] : ['k1'], external_action: EXTERNAL[role.id] || null,
+        });
+      });
+      const hires = tasks.filter((t) => t.hire).length;
+      return {
+        summary: `Here is the plan for "${short(request, 70)}": ${tasks.length} task(s)${hires ? `, and ${hires} contractor(s) for skills the team does not have yet` : ''}.`,
+        tasks, playbookId: pb?.id || null,
+      };
     },
     async make({ agent, task, fix }) {
       const request = (task.brief.match(/^For the request "(.*)": /) || [])[1] || task.title;
-      const body = (BODY[task.owner] || BODY.research)(request);
-      const drop = task.key === 'k2' && !fix; // scripted miss on the first try, to show the loop
-      const lines = drop ? body.split('\n').slice(0, -4).join('\n') : body;
+      const body = BODY[agent.roleId] ? BODY[agent.roleId](request) : GENERIC(request, agent);
+      const drop = task.key === 'k2' && !fix;
+      const lines = drop ? body.split('\n').slice(0, -3).join('\n') : body;
       const check = task.acceptance.map((c) => `- ${c}: see the sections above`).join('\n');
-      const deliverable = `# ${task.title}\n\n> Demo sample from ${agent.name}. Connect Claude to get work written for your business.\n\n${lines}\n\n## Acceptance check\n${check}`;
       return {
-        deliverable,
+        deliverable: `# ${task.title}\n\n> Demo sample from ${agent.name} (playbook v${agent.version || 1}). Connect Claude to get work written for your business.\n\n${lines}\n\n## Acceptance check\n${check}`,
         handoff: `${agent.name}: ${task.title} is ready. Open questions are marked [NEED: ...].`,
-        lessons: [`${task.title}: ask the owner for real numbers before drafting; mark gaps with [NEED].`],
+        lessons: [drop || fix ? 'Check every acceptance criterion has its own section before handing in.' : 'Ask the owner for real numbers early; mark gaps with [NEED].'],
       };
     },
-    async check({ task, deliverable }) {
+    async check({ task }) {
       const missing = task.key === 'k2' && task.attempts === 1;
+      const last = task.acceptance.length - 1;
       return {
         pass: !missing,
-        criteria: task.acceptance.map((c, i) => ({ criterion: c, pass: !(missing && i === task.acceptance.length - 1), note: missing && i === task.acceptance.length - 1 ? 'Not visible in the deliverable' : 'Met' })),
+        criteria: task.acceptance.map((c, i) => ({ criterion: c, pass: !(missing && i === last), note: missing && i === last ? 'Not visible in the deliverable' : 'Met' })),
         fix: missing ? `The last criterion ("${task.acceptance.at(-1)}") is not met; add that section.` : '',
-        words: deliverable.split(/\s+/).length,
       };
     },
     async deliver({ request, tasks }) {
       const blocked = tasks.filter((t) => t.status === 'blocked');
       return {
         summary: `Your package for "${short(request, 70)}" is ready.${blocked.length ? ` ${blocked.length} piece(s) are blocked and need you.` : ''}`,
-        nextSteps: ['Fill the [NEED: ...] markers with your real numbers', 'Approve or reject the actions waiting in Approvals', 'Connect Claude to have the desks write for your business'],
+        nextSteps: ['Fill the [NEED: ...] markers with your real numbers', 'Approve or reject what waits in Approvals'],
       };
+    },
+    async retro({ request, tasks, team, playbooks }) {
+      const retrain = team.filter((a) => a.lessons.length).map((a) => {
+        const old = a.manual ? `${a.manual.replace(/\n*Lessons:[\s\S]*$/, '')}` : '';
+        const lessons = [...new Set([...(a.manual.match(/^- .*/gm) || []).map((l) => l.slice(2)), ...a.lessons])].slice(-6);
+        return { agentId: a.id, manual: `${old}\n\nLessons:\n${lessons.map((l) => `- ${l}`).join('\n')}`.trim(), reason: `${a.lessons.length} lesson(s) from this job` };
+      });
+      // Save a routine only from a bigger job that went cleanly and is likely to repeat.
+      const allDone = tasks.length >= 3 && tasks.every((t) => t.status === 'done');
+      const when = [...new Set(String(request || '').toLowerCase().match(/\b(launch|campaign|proposal|faq|pricing|menu|reel|instagram)\b/g) || [])].join(', ');
+      const playbook = request && allDone && when && !playbooks.some((p) => p.title.toLowerCase().includes(when.split(',')[0])) ? {
+        title: `${when.split(',')[0].replace(/^./, (c) => c.toUpperCase())} playbook`,
+        when,
+        steps: tasks.map((t) => t.title.split(':')[0]),
+      } : null;
+      const changes = [];
+      const staffCount = team.filter((x) => x.status === 'staff').length;
+      for (const a of team) {
+        if (a.status === 'contractor' && a.done >= 1 && a.blocked === 0) changes.push({ type: 'convert', agentId: a.id, reason: `${a.name} delivered and passed QA` });
+        else if (a.status === 'staff' && !a.lead && a.done >= 3 && a.firstPass / Math.max(1, a.tasks) >= 0.75) changes.push({ type: 'promote', agentId: a.id, reason: `${a.done} jobs done, ${Math.round((a.firstPass / a.tasks) * 100)}% passed QA first time` });
+      }
+      // At most one departure per review, and only after a long quiet spell.
+      const idle = team.filter((a) => a.status === 'staff' && !a.lead && a.idleFor >= 4).sort((x, y) => y.idleFor - x.idleFor)[0];
+      if (idle && staffCount > 3) changes.push({ type: 'retire', agentId: idle.id, reason: `no work for the last ${idle.idleFor} requests` });
+      const n = retrain.length + changes.length + (playbook ? 1 : 0);
+      return { summary: n ? `${n} improvement(s) from this job.` : 'The team worked well; no changes this time.', retrain, playbook, changes };
     },
   };
 }
