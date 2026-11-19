@@ -1,0 +1,188 @@
+{
+  "project": "IV-AI Office (the IV-AI platform)",
+  "updated": "2026-11-19",
+  "statuses": [
+    "not-started",
+    "in-progress",
+    "blocked",
+    "done"
+  ],
+  "features": [
+    {
+      "id": "f-001",
+      "name": "Harness engine",
+      "description": "Event-sourced office: plan, parallel desks, hooks, separate checker, rework, approvals, budget breaker, memory, resume after a crash",
+      "dependencies": [],
+      "status": "done",
+      "verification": "npm test (engine.test.mjs)",
+      "evidence": "2026-11-19: npm test 27/27 pass"
+    },
+    {
+      "id": "f-002",
+      "name": "Ishu onboarding and blueprint approval",
+      "description": "20-question interview for Indian businesses; blueprint drafted by Ishu; nothing hired until the founder approves; reject and redraw",
+      "dependencies": [
+        "f-001"
+      ],
+      "status": "done",
+      "verification": "npm test (onboarding tests) and test/smoke.mjs interview steps",
+      "evidence": "2026-11-19: unit tests pass; browser smoke answered 20 questions and approved the blueprint"
+    },
+    {
+      "id": "f-003",
+      "name": "Chain of command and IV-Kaizen",
+      "description": "Ishu -> IV-Manager -> desks; questions back up the chain; IV-Kaizen retrospectives with org policy",
+      "dependencies": [
+        "f-002"
+      ],
+      "status": "done",
+      "verification": "npm test (chain of command, routing tests)",
+      "evidence": "2026-11-19: unit tests pass; smoke saw a desk question and a retrospective"
+    },
+    {
+      "id": "f-004",
+      "name": "Model routing by tier",
+      "description": "Each agent routed to Claude families, free/open models or media models by tier and connected accounts; CEO and checker floors",
+      "dependencies": [
+        "f-001"
+      ],
+      "status": "done",
+      "verification": "npm test (platform.test.mjs routing tests)",
+      "evidence": "2026-11-19: unit tests pass; Team tab shows each agent's model in the smoke"
+    },
+    {
+      "id": "f-005",
+      "name": "Multi-founder platform and wallet ledger",
+      "description": "One process, many offices; hashed tokens; AES-GCM API keys; server share + 5% fee + GST setting; closed-loop wallet; admin routes; operator CLI",
+      "dependencies": [
+        "f-001"
+      ],
+      "status": "done",
+      "verification": "npm test (billing) and test/smoke.mjs wallet step",
+      "evidence": "2026-11-19: billing tests pass; smoke recorded a dev wallet recharge of Rs 500"
+    },
+    {
+      "id": "f-006",
+      "name": "Model-visible means logged",
+      "description": "Every prompt a model sees (system and user text, model family, effort) is appended to the office's calls.jsonl, with a model.call event (id, size, hash) in the log",
+      "dependencies": [
+        "f-001"
+      ],
+      "status": "done",
+      "verification": "npm test (audit test): a live-provider call writes one audit record and one model.call event",
+      "evidence": "2026-11-19: npm test 28/28 pass, incl. \"model-visible means logged\" (one audit record per model.call event, prompt text kept out of the streamed log, Claude provider reports the exact prompt)"
+    },
+    {
+      "id": "f-007",
+      "name": "M0: iv-ai server live with IV-AI's own office",
+      "description": "docs/SETUP-STUDENT.md steps 1-6: HTTPS, systemd, seed-ishu, Ishan approves the blueprint, connects his Claude key, one real job delivered and costed",
+      "dependencies": [
+        "f-005"
+      ],
+      "status": "not-started",
+      "verification": "curl https://<domain>/api/health returns ok; the Log tab of ishu-ai shows a delivered request with token and dollar usage",
+      "evidence": ""
+    },
+    {
+      "id": "f-008",
+      "name": "Live Claude run verified",
+      "description": "Ishu (Opus, high), manager, desks and checker run on a real Claude API key; structured outputs parse; refusals and cut-offs handled",
+      "dependencies": [
+        "f-007"
+      ],
+      "status": "not-started",
+      "verification": "One onboarding blueprint and one job complete on a real key; cost per request recorded in progress.md",
+      "evidence": ""
+    },
+    {
+      "id": "f-009",
+      "name": "Docker image builds and runs",
+      "description": "docker compose up -d --build serves the platform with data on a volume",
+      "dependencies": [
+        "f-005"
+      ],
+      "status": "not-started",
+      "verification": "docker compose up -d --build; curl localhost:8787/api/health",
+      "evidence": ""
+    },
+    {
+      "id": "f-010",
+      "name": "M1: Razorpay wallet top-ups",
+      "description": "Orders API + webhook signature verification credit the wallet; receipts; test mode end to end; live after KYC",
+      "dependencies": [
+        "f-007"
+      ],
+      "status": "not-started",
+      "verification": "Unit test of webhook signature check; a test-mode payment credits the wallet in the smoke",
+      "evidence": ""
+    },
+    {
+      "id": "f-011",
+      "name": "M2: founder sign-up",
+      "description": "A sign-up page creates an office and shows the token once; phone or email verification",
+      "dependencies": [
+        "f-007"
+      ],
+      "status": "not-started",
+      "verification": "Smoke: sign up, receive token, land in Ishu's interview",
+      "evidence": ""
+    },
+    {
+      "id": "f-012",
+      "name": "M3: web search and connectors behind approvals",
+      "description": "Sourcing desk with web search (paid per search, behind the budget); Gmail drafts, Google Drive, WhatsApp Business behind approvals",
+      "dependencies": [
+        "f-008"
+      ],
+      "status": "not-started",
+      "verification": "A sourcing job returns a shortlist whose every entry has a source URL; an approved draft lands in Gmail drafts",
+      "evidence": ""
+    },
+    {
+      "id": "f-013",
+      "name": "M4: media models run",
+      "description": "Kokoro voice and IndicTrans2 on the server; image and video through connected accounts, each behind approval",
+      "dependencies": [
+        "f-008"
+      ],
+      "status": "not-started",
+      "verification": "A Hindi voice line and a translation are produced on the server; paid media asks for approval first",
+      "evidence": ""
+    },
+    {
+      "id": "f-014",
+      "name": "Staged memory compaction",
+      "description": "Pluggable compaction for desk memory (Pi, Claude Code): lossless first (dedupe, merge into playbook), lossy last (summarise old lessons)",
+      "dependencies": [
+        "f-003"
+      ],
+      "status": "not-started",
+      "verification": "Unit test: 200 lessons compact to under the cap without losing any lesson already merged into the playbook",
+      "evidence": ""
+    },
+    {
+      "id": "f-015",
+      "name": "M6: Kaizen ratchet",
+      "description": "Score playbook versions on first-time QA passes; roll back a retraining that made a desk worse",
+      "dependencies": [
+        "f-003",
+        "f-008"
+      ],
+      "status": "not-started",
+      "verification": "Unit test: a retrain followed by lower first-pass rate is reverted at the next retrospective",
+      "evidence": ""
+    },
+    {
+      "id": "f-016",
+      "name": "M5: first 10 paying founders",
+      "description": "10 offices on the wallet; cost per request and first-time QA pass rate measured; prices set from data",
+      "dependencies": [
+        "f-010",
+        "f-011"
+      ],
+      "status": "not-started",
+      "verification": "GET /api/admin/tenants shows 10 offices with wallet charges",
+      "evidence": ""
+    }
+  ]
+}

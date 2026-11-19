@@ -54,24 +54,26 @@ export function createClaudeProvider({ apiKey, models, prices, model, client } =
     const spec = SPECS[op](args);
     const m = pick(args.route);
     const effort = args.route?.effort || spec.effort;
+    // Model-visible means logged: the harness records exactly what this call shows the model.
+    const seen = { system: spec.system, user: spec.user, model: m.family, effort };
     const base = { model: m.id, max_tokens: spec.maxTokens || 16000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', system: spec.system, messages: [{ role: 'user', content: spec.user }] };
     if (!spec.schema) {
       const res = await anthropic.beta.messages.create({ ...base, output_config: { effort } });
       const usage = { ...meter(res.usage, m.price), model: m.family };
-      if (res.stop_reason === 'refusal') return { reply: 'I cannot help with that one.', usage };
-      return { reply: res.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim() || '…', usage };
+      if (res.stop_reason === 'refusal') return { reply: 'I cannot help with that one.', usage, seen };
+      return { reply: res.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim() || '…', usage, seen };
     }
     const res = await anthropic.beta.messages.parse({ ...base, output_config: { effort, format: betaZodOutputFormat(spec.schema) } });
     const usage = { ...meter(res.usage, m.price), model: m.family };
     if (res.stop_reason === 'refusal') throw new Error('the model declined this step');
     if (res.stop_reason === 'max_tokens') throw new Error('the answer was cut off (max_tokens)');
     if (!res.parsed_output) throw new Error('the answer did not match the expected format');
-    return { ...res.parsed_output, usage };
+    return { ...res.parsed_output, usage, seen };
   }
 
   const provider = { name: 'claude', model: models.opus, models };
   for (const op of Object.keys(SPECS)) provider[op] = (args) => run(op, args);
   const deliver = provider.deliver;
-  provider.deliver = async (args) => { const o = await deliver(args); return { summary: o.summary, nextSteps: o.next_steps, usage: o.usage }; };
+  provider.deliver = async (args) => { const o = await deliver(args); return { summary: o.summary, nextSteps: o.next_steps, usage: o.usage, seen: o.seen }; };
   return provider;
 }

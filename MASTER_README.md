@@ -498,8 +498,8 @@ Reach for it when you are planning, building, debugging, reviewing or auditing c
 - What it is: Free project-based course (14 lectures, 8 projects, 15 languages) on the environment around a coding agent: five subsystems (instructions, state, verification, scope, session lifecycle), loop engineering (maker/checker split, six loop primitives, four silent costs) and graph engineering, plus breakdowns of how Claude Code, Codex, Pi and DeepSeek build their harnesses.
 - Use when: Designing or reviewing any agent system that must finish real work reliably: an agent team, a scheduled loop, a product like IV-AI Office, or a repo you want agents to work in across sessions.
 - How to use: Load dev-kit:harness-creator to create or audit a harness (AGENTS.md or CLAUDE.md, feature list, progress, init.sh, handoff); read references/multi-agent-pattern.md for coordinator teams. The course: README framework, lectures 13 (loops) and 14 (graphs), docs/en/harness-designs/claude-code. IV-Manager and IV-Kaizen in IV-AI Office carry the skill.
-- Compared with alternatives: Installed 19 Nov 2026 (skill only; translations and the Codex agent file left out). The theory behind /team and IV-AI Office; harness-creator gives the five-subsystem checklist and scaffolding scripts (review before running them in a project).
-- In this repo: kit `dev-kit`, `plugins/dev-kit/skills/harness-creator/SKILL.md`, `apps/office/docs/HARNESS.md`
+- Compared with alternatives: Installed 19 Nov 2026 (skill only; translations and the Codex agent file left out). The theory behind /team and IV-AI Office. Applied the same day: IV-AI Office checked against all 18 frontier-breakdown designs (apps/office/docs/HARNESS.md) and its codebase harness scored 20/100 -> 100/100 with the skill validator. Review its scripts before running them in a project; validate-harness only reads unless --html is passed.
+- In this repo: kit `dev-kit`, `plugins/dev-kit/skills/harness-creator/SKILL.md`, `apps/office/docs/HARNESS.md`, `apps/office/AGENTS.md`
 - Repo health: 25564 stars, last commit 2026-11-15, MIT, pinned f7aa3b0
 - Tags: harness, agents, verification, loops, reference
 

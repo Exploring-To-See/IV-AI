@@ -60,6 +60,33 @@ The model proposes; code decides what is allowed (`validChange` in `harness.mjs`
 
 Where this goes next: score playbook versions against each other (did v3 raise first-time passes over v2?) and roll back a retraining that made a desk worse, the same keep-or-revert ratchet as Karpathy's autoresearch loop in lecture 13.
 
+## Checked against the course's frontier breakdowns (v0.3)
+
+The course's August 2026 section "Frontier Harness Design Breakdowns" (Pi, Claude Code, Codex, DeepSeek Harness; read at f7aa3b0) ends each product with "Designs worth adopting". IV-AI Office against all 18:
+
+| Source | Design | IV-AI Office |
+|---|---|---|
+| Claude Code | Layer instructions by scope | Yes: company policy (code) → house rules → desk playbook → skill cards |
+| Claude Code | Staged compaction, lossless before lossy | **Gap**: desks get their last 8 lessons. Planned as f-014 |
+| Claude Code | Hooks for deterministic checks | Yes: `hooks.mjs` before every QA call |
+| Claude Code | Isolate sub-agent context | Yes: every desk call starts fresh with only its inputs |
+| Claude Code | Append-oriented, replayable sessions | Yes: the event log |
+| Pi | Pluggable compaction strategy | **Gap**, with f-014: compaction will be a strategy the office config picks |
+| Pi | Session tree instead of forced summaries | Yes: state is a replay of the log, not a summary |
+| Pi | Prompt-cache friendly, skills on demand | Partly: each desk gets only its own skill cards; prompt caching not tuned yet (prompts are short; measure on live runs) |
+| Pi | Let the agent modify its own harness | Yes, within limits: IV-Kaizen rewrites playbooks and proposes team changes; policy, hooks and seat caps stay in code |
+| Codex | AGENTS.md as a ~100-line directory page | **Done in v0.3**: `apps/office/AGENTS.md` (58 lines) for the people and coding agents building the platform |
+| Codex | Specify invariants, not implementation | Yes: AGENTS.md "Invariants" and `BASE_RULES`; tests guard them |
+| Codex | Worktree isolation | For the builders: one feature at a time on a branch; offices are isolated by tenant folders |
+| Codex | Send only context deltas | Not needed yet: each step is one structured call, not a long chat |
+| Codex | Sub-agents for context isolation | Yes: manager → desks, checker separate, Kaizen separate |
+| DeepSeek | Every loop step is an event | Yes: plan, brief, start, submit, hooks, check, rework, done, mail, retro, approvals |
+| DeepSeek | Capability seams, not concrete tools | Yes: `models.mjs` capabilities and the provider interface (Claude, open models, demo) |
+| DeepSeek | Model-visible means logged | **Done in v0.3**: every prompt a model sees goes to the office's `calls.jsonl`, linked from a `model.call` event (size, hash) |
+| DeepSeek | Append-only session logs | Yes |
+
+The same skill also audits the platform's own codebase for the people and coding agents who build it: `harness-creator`'s validator scored `apps/office` at 20/100 before, and 100/100 after AGENTS.md, `init.sh`, `feature_list.json`, `progress.md` and `session-handoff.md` were added.
+
 ## Observability is the floor
 
 The office floor is the trace viewer. Each animation is an event: a desk walking to the QA lab is `task.submitted`, a red bubble is `task.blocked`, a flying envelope is `mail.sent`, a glowing monitor is a task in progress. The Log tab shows the same events in words with harness counters (events, tasks with criteria, hook runs, QA passes and send-backs, lessons filed, model calls, tokens, cost).

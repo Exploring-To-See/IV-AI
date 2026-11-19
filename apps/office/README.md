@@ -13,7 +13,7 @@ History: v0.1 (fixed desks) and v0.2 (Ishu builds and grows the team) on 19 Nov 
 ```powershell
 cd apps/office
 npm install
-npm test                                  # 27 tests
+npm test                                  # 28 tests (or ./init.sh: static check + tests)
 $env:OFFICE_WALLET_DEV = "1"; npm start  # demo engine for every office until its founder connects Claude
 # in another terminal: create an office and get its owner token
 Invoke-RestMethod -Method Post -Uri http://localhost:8787/api/admin/tenants -Headers @{ Authorization = "Bearer $(Get-Content data/admin-token)" } -ContentType 'application/json' -Body '{"name":"My test business"}'
@@ -40,7 +40,8 @@ Open http://localhost:8787, paste the token and answer Ishu. For live Claude, se
 | `server.mjs` | HTTP server: founder routes, admin routes, SSE, connections, billing, wallet |
 | `scripts/tenant.mjs` | Operator CLI: create, list, `seed-ishu`, credit |
 | `public/` | The dashboard: floor, chat with question cards, board, inbox, approvals, org chart with models, plan and wallet, connections |
-| `test/engine.test.mjs`, `test/platform.test.mjs` | 27 tests (`npm test`) |
+| `test/engine.test.mjs`, `test/platform.test.mjs` | 28 tests (`npm test`) |
+| `AGENTS.md`, `CLAUDE.md`, `init.sh`, `feature_list.json`, `progress.md`, `session-handoff.md` | The coding-agent harness for this app (harness-creator, 100/100): start here |
 | `test/smoke.mjs` | Browser run of the whole platform flow against a live server |
 
 ## API
@@ -65,7 +66,7 @@ Founder routes take `Authorization: Bearer <owner token>`; admin routes take the
 
 ## Tested (19 Nov 2026, v0.3)
 
-- `npm test`: 27 of 27 pass, covering:
+- `npm test`: 28 of 28 pass (incl. model-visible logging), covering:
   - onboarding: the interview, answer validation, rejecting and redrawing the blueprint
   - the chain of command, and per-agent routing (Ishu on Opus, desks on the free model when free-first, the checker on Claude, IV-Kaizen on the free model)
   - billing maths, and the open-model client against a fake HTTP server

@@ -26,7 +26,7 @@ The IV-AI repo is private. Ishan adds you as a collaborator on GitHub (or create
 sudo -u ivai git clone https://github.com/Exploring-To-See/IV-AI.git /srv/ivai/IV-AI
 cd /srv/ivai/IV-AI/apps/office
 sudo -u ivai npm ci --omit=dev --ignore-scripts
-sudo -u ivai npm test        # 27 tests should pass (dev dependencies not needed: tests use node:test)
+sudo -u ivai ./init.sh       # must end with INIT OK (static check + 28 tests) (dev dependencies not needed: tests use node:test)
 ```
 
 ## 3. Settings

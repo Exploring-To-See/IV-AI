@@ -35,7 +35,7 @@ export function createOpenAICompatProvider({ name, baseUrl, apiKey, model, price
     const spec = SPECS[op](args);
     if (!spec.schema) {
       const { text, usage } = await complete([{ role: 'system', content: spec.system }, { role: 'user', content: spec.user }], false);
-      return { reply: text.trim() || '…', usage };
+      return { reply: text.trim() || '…', usage, seen: { system: spec.system, user: spec.user, model: name } };
     }
     const shape = JSON.stringify(z.toJSONSchema(spec.schema));
     const messages = [
@@ -47,7 +47,7 @@ export function createOpenAICompatProvider({ name, baseUrl, apiKey, model, price
       const { text, usage } = await complete(messages, true);
       let parsed = null;
       try { parsed = spec.schema.safeParse(JSON.parse(text.replace(/^```(json)?|```$/g, '').trim())); } catch { parsed = null; }
-      if (parsed?.success) return { ...parsed.data, usage };
+      if (parsed?.success) return { ...parsed.data, usage, seen: { system: messages[0].content, user: messages.slice(1).map((x) => `${x.role}: ${x.content}`).join('\n\n'), model: name } };
       last = parsed?.error?.message || 'not valid JSON';
       messages.push({ role: 'assistant', content: text }, { role: 'user', content: `That did not match the schema (${last.slice(0, 300)}). Reply again with the JSON object only.` });
     }
@@ -56,6 +56,6 @@ export function createOpenAICompatProvider({ name, baseUrl, apiKey, model, price
   const provider = { name, model };
   for (const op of Object.keys(SPECS)) provider[op] = (args) => run(op, args);
   const deliver = provider.deliver;
-  provider.deliver = async (args) => { const o = await deliver(args); return { summary: o.summary, nextSteps: o.next_steps, usage: o.usage }; };
+  provider.deliver = async (args) => { const o = await deliver(args); return { summary: o.summary, nextSteps: o.next_steps, usage: o.usage, seen: o.seen }; };
   return provider;
 }

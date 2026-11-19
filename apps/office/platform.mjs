@@ -130,7 +130,10 @@ export class Platform {
     const t = this.tenants.get(tenantId);
     if (!t) throw new Error('No such office');
     const store = new FileStore(join(this.dataDir, 'tenants', tenantId, 'events.jsonl'));
-    const office = new Office({ store, provider: createDemoProvider(), catalog: this.catalog,
+    // Model-visible means logged: every prompt a model saw, append-only, next to the office's log.
+    const callsFile = join(this.dataDir, 'tenants', tenantId, 'calls.jsonl');
+    const audit = (rec) => appendFile(callsFile, `${JSON.stringify(rec)}\n`, { mode: 0o600 });
+    const office = new Office({ store, audit, provider: createDemoProvider(), catalog: this.catalog,
       config: { paceMs: Number(this.env.OFFICE_PACE_MS || 900), budgetUsd: Number(this.env.OFFICE_BUDGET_USD || 5), usdInr: Number(this.env.OFFICE_USD_INR) || undefined } });
     office.store$ = store;
     this.offices.set(tenantId, office);

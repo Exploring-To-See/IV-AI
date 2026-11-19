@@ -297,3 +297,31 @@ test('routing: each step runs on its agent\'s model and provider, falling back w
   assert.ok(by('check').every((c) => c[0] === 'anthropic'), 'the checker stays on Claude');
   assert.ok(by('retro').every((c) => c[0] === 'gemini'), 'IV-Kaizen improves the team on the free model');
 });
+
+test('model-visible means logged: every prompt shown to a model is audited and linked from the log', async () => {
+  const audit = [];
+  const seenFor = (op) => ({ system: `SYSTEM for ${op}`, user: `USER for ${op} ${'x'.repeat(50)}`, model: 'sonnet', effort: 'medium' });
+  const demo = createDemoProvider();
+  const live = new Proxy(demo, { get: (t, op) => (typeof t[op] === 'function' ? async (args) => ({ ...(await t[op](args)), seen: seenFor(op) }) : t[op]) });
+  const office = await new Office({ store: new MemoryStore(), provider: live, catalog, audit: async (r) => { audit.push(r); } }).init();
+  await office.onboardWith(BAKERY);
+  const { requestId } = await office.say('Write a proposal for corporate catering clients');
+  await finished(office, requestId);
+  const events = await office.store.load();
+  const calls = events.filter((e) => e.type === 'model.call');
+  assert.ok(calls.length >= 5);
+  assert.equal(calls.length, audit.length, 'one audit record per model call');
+  for (const c of calls) {
+    const rec = audit.find((r) => r.callId === c.data.callId);
+    assert.ok(rec, 'every event links to its audit record');
+    assert.equal(c.data.chars, `${rec.system}\n\n${rec.user}`.length);
+  }
+  assert.equal(JSON.stringify(events).includes('USER for make'), false, 'the full prompt stays out of the streamed log');
+  assert.ok(audit.some((r) => r.op === 'blueprint' && r.agentId === 'boss'));
+  // The real Claude provider reports exactly what it sent.
+  const fake = { beta: { messages: { parse: async () => ({ stop_reason: 'end_turn', usage: {}, parsed_output: { summary: 's', direction: [], departments: [], hires: [], vendors: [] } }) } } };
+  const p = createClaudeProvider({ client: fake, model: 'test-model', prices: [4, 20] });
+  const out = await p.blueprint({ office: {}, answers: BAKERY, digest: 'roles', workflows: [], min: 3, max: 6, route: { text: 'claude:opus', effort: 'high' } });
+  assert.match(out.seen.user, /Design the team/);
+  assert.equal(out.seen.effort, 'high');
+});

@@ -41,13 +41,17 @@ export const DEFAULT_CONFIG = {
 };
 
 const rid = (p) => `${p}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+// Small isomorphic hash (FNV-1a, 32-bit) to tie a model.call event to its audit record.
+const fnv1a = (s) => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); };
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'agent';
 
 export class Office {
   // provider: one provider for every call (demo mode, tests). providers: { anthropic, 'google-ai-studio',
   // openrouter, ollama } for live mode; each call goes to the provider of the model its agent is assigned.
-  constructor({ store, provider, providers = {}, catalog = { roles: [], skills: [], workflows: [] }, config = {}, now = () => Date.now(), sleep } = {}) {
+  // audit: optional async (record) => void that stores every prompt a model saw (platform: calls.jsonl).
+  constructor({ store, provider, providers = {}, catalog = { roles: [], skills: [], workflows: [] }, config = {}, now = () => Date.now(), sleep, audit } = {}) {
     this.store = store;
+    this.audit = audit || null;
     this.provider = provider;
     this.providers = providers;
     this.catalog = catalog;
@@ -633,6 +637,15 @@ export class Office {
     const agentId = args.agentId || OP_AGENT[op] || BOSS_ID;
     const { provider, route } = this.providerFor(this.routeFor(agentId));
     const out = await provider[op]({ ...args, route, office: this.state.profile || {} });
+    // Model-visible means logged (DeepSeek Harness): the full text the model saw goes to the
+    // audit sink (calls.jsonl per office); the log gets a small model.call event to link it.
+    if (out?.seen) {
+      const text = `${out.seen.system}\n\n${out.seen.user}`;
+      const callId = rid('call');
+      if (this.audit) await this.audit({ callId, at: this.now(), op, agentId, route: route.text, ...out.seen });
+      await this.emit('model.call', { callId, op, agentId, model: out.seen.model, effort: out.seen.effort || null, chars: text.length, hash: fnv1a(text), audited: !!this.audit });
+      delete out.seen;
+    }
     if (out?.usage) await this.emit('usage', { op, agentId, ...out.usage });
     return out;
   }

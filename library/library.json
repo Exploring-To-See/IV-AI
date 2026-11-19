@@ -9217,7 +9217,7 @@
       "useWhen": "Designing or reviewing any agent system that must finish real work reliably: an agent team, a scheduled loop, a product like IV-AI Office, or a repo you want agents to work in across sessions.",
       "howToUse": "Load dev-kit:harness-creator to create or audit a harness (AGENTS.md or CLAUDE.md, feature list, progress, init.sh, handoff); read references/multi-agent-pattern.md for coordinator teams. The course: README framework, lectures 13 (loops) and 14 (graphs), docs/en/harness-designs/claude-code. IV-Manager and IV-Kaizen in IV-AI Office carry the skill.",
       "install": "node scripts/skills-sync.mjs --only learn-harness-engineering   (pinned f7aa3b0; vetted 19 Nov 2026)",
-      "compare": "Installed 19 Nov 2026 (skill only; translations and the Codex agent file left out). The theory behind /team and IV-AI Office; harness-creator gives the five-subsystem checklist and scaffolding scripts (review before running them in a project).",
+      "compare": "Installed 19 Nov 2026 (skill only; translations and the Codex agent file left out). The theory behind /team and IV-AI Office. Applied the same day: IV-AI Office checked against all 18 frontier-breakdown designs (apps/office/docs/HARNESS.md) and its codebase harness scored 20/100 -> 100/100 with the skill validator. Review its scripts before running them in a project; validate-harness only reads unless --html is passed.",
       "tags": [
         "harness",
         "agents",
@@ -9229,7 +9229,8 @@
       "kit": "dev-kit",
       "repoPaths": [
         "plugins/dev-kit/skills/harness-creator/SKILL.md",
-        "apps/office/docs/HARNESS.md"
+        "apps/office/docs/HARNESS.md",
+        "apps/office/AGENTS.md"
       ],
       "basis": "read",
       "confidence": "high",
@@ -9245,7 +9246,7 @@
       "origin": "ishan",
       "addedBy": "ishan",
       "addedAt": 1795122987576,
-      "updatedAt": 1795127849940,
+      "updatedAt": 1795128134668,
       "prevStatus": null,
       "archivedAt": null,
       "archivedReason": null,
