@@ -213,11 +213,12 @@ export function richText(g, text, x, y, { size, font = "Mukta", weight = 800, fi
   });
   return lines.length * lh;
 }
+// pill text is drawn from the pill's left edge, so it sets textAlign itself (a caller's "center" cut "ONE SIMPLE RULE" to "MPLE RULE", 19 Nov 2026).
 export function pill(g, text, x, y, { size, bg = C.marigold, fg = C.night, align = "center", font = "Mukta", weight = 800, alpha = 1, pad = 0.55 } = {}) {
   g.save(); g.globalAlpha = alpha; g.font = `${weight} ${size}px ${font}`;
   const tw = g.measureText(text).width, ph = size * 1.55, pw = tw + size * pad * 2 * 1.4;
   const x0 = align === "center" ? x - pw / 2 : align === "right" ? x - pw : x;
   g.fillStyle = bg; g.beginPath(); g.roundRect(x0, y - ph / 2, pw, ph, ph / 2); g.fill();
-  g.fillStyle = fg; g.textBaseline = "middle"; g.fillText(text, x0 + size * pad * 1.4, y + size * 0.06); g.restore();
+  g.fillStyle = fg; g.textBaseline = "middle"; g.textAlign = "left"; g.fillText(text, x0 + size * pad * 1.4, y + size * 0.06); g.restore();
   return pw;
 }

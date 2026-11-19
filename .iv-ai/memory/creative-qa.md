@@ -34,3 +34,7 @@
 - 2026-11-18: prove a determinism checker on the old code in a scratch copy (exit 1) and compare whole sequential runs old against new, not only spot frames.
 - 2026-11-18: match still md5s to sequential frame md5s (t x fps) to prove a still equals the preview frame.
 - 2026-11-18: flag `new URL(import.meta.url).pathname` in Node tools Ishan runs on Windows; use fileURLToPath.
+- 2026-11-19: view every chip across its whole on-screen time, not one tile per 4 s; "ONE SIMPLE RULE" showed "MPLE RULE" for 3 s (a caller's textAlign leaked into pill()).
+- 2026-11-19: when a mux flag changes, compare decoded frame md5s old against new; only the last ~10 frames should differ (encoder lookahead).
+- 2026-11-19: test range renders with a fractional --from; frame rounding puts audio up to half a frame off at the range start.
+- 2026-11-19: measure a decoded frame before trusting a report's caption y values (reported 760 to 790 U, measured 545 to 600 U).

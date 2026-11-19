@@ -24,3 +24,8 @@
 - 2026-11-12: keep cuts as data (work/cuts.json + *.uncut.json), never rewrite the paid mp3; tighten.py --check catches timings that drift from uncut+cuts.
 - 2026-11-12: key overlay fades to word ends (wordEnd), not fixed seconds.
 - 2026-11-12: a stale local wav must be moved aside before re-mastering, or master.mjs takes the old output as new voices and cuts it twice.
+- 2026-11-19: ffmpeg -shortest drops the last video frame when the picture ends even 1 ms after the audio; bound with -frames:v and -t instead.
+- 2026-11-19: AAC packets of a mux are byte-identical at any picture size for the same wav and flags; a preview's --check holds for the final unless the audio changes.
+- 2026-11-19: Sarvam TTS needs no noise reduction, gate, low-pass or de-esser (digital-silence pauses, sibilance 8+ dB under the full band); measure per-speaker loudness instead (Part 1: Ishu 2.9 LU over IV-AI).
+- 2026-11-19: judge lip sync only where the speaker is on screen; most late-opening mouths sit in wide shots or under cards.
+- 2026-11-19: render.mjs reuses cached frames blindly; after a code change render stills every 0.5 s, md5 against the cache, re-render only the ranges that differ.

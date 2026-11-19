@@ -1,7 +1,7 @@
 // IV-AI Brahmand kit: render one part to video. Run from the repo root (PowerShell):
 //   node templates/brahmand-kit/kit/render.mjs productions/brahmand/parts/ep01-part1 --w 540 --h 960 --fps 24 [--from 0 --to 10] [--still 12.5]
 // Reads <part>/part1.js-style module (<part>/part.js or the first *.js), <part>/work/voices.json, mouth.json, voice-mix.wav (mastered dual-mono stereo by tools/master.mjs; run automatically when missing).
-// Writes <part>/work/frames-<w>x<h>/ (JPEG, gitignored) and <part>/renders/<id>-<w>x<h>.mp4 (H.264 + AAC stereo). Check the final: node templates/brahmand-kit/tools/master.mjs <part> --check <mp4>
+// Writes <part>/work/frames-<w>x<h>/ (JPEG, gitignored) and <part>/renders/<id>-<w>x<h>.mp4 (H.264 + AAC stereo; exactly the range's frames, no -shortest, which dropped Part 1's last frame). Check the final: node templates/brahmand-kit/tools/master.mjs <part> --check <mp4>
 import fs from 'fs';
 import path from 'path';
 import http from 'http';
@@ -70,7 +70,7 @@ if (still !== null) {
   const outDir = path.join(partDir, 'renders'); fs.mkdirSync(outDir, { recursive: true });
   const mp4 = path.join(outDir, `${id}-${W}x${H}${from || to < total ? `-${from}-${to}` : ''}.mp4`);
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(FPS), '-start_number', String(n0), '-i', path.join(frames, 'f%05d.jpg'), '-ss', String(from), '-t', String(to - from), '-i', voiceWav,
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ac', '2', '-shortest', '-movflags', '+faststart', mp4]);
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ac', '2', '-frames:v', String(n1 - n0), '-movflags', '+faststart', mp4]);
   console.log(JSON.stringify({ mp4, frames: n1 - n0, secPerFrame: +secPerFrame.toFixed(2), total }));
 }
 await browser.close(); server.close();

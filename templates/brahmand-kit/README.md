@@ -14,7 +14,7 @@ The daily-part pipeline for IV-AI Brahmand (Ishan, 27 Oct 2026: "let's start"). 
 | 5. Final (after Ishan's go) | `node templates/brahmand-kit/kit/render.mjs <part> --w 1080 --h 1920 --fps 30` | `<part>/renders/<id>-1080x1920.mp4` |
 | 6. Loudness check on the final file | `node templates/brahmand-kit/tools/master.mjs <part> --check <part>/renders/<id>-1080x1920.mp4` | PASS or FAIL (judge the full-length file; a short `--from/--to` range reads its own loudness) |
 
-Frames are cached in `<part>/work/frames-<w>x<h>/` (gitignored): delete the frames of a range to re-render only that range (`--from`, `--to`).
+Frames are cached in `<part>/work/frames-<w>x<h>/` (gitignored): delete the frames of a range to re-render only that range (`--from`, `--to`). render.mjs reuses any cached frame without checking which code made it: after a change to the kit or the part, find the frames it touches (render stills every 0.5 s and compare their md5 with the cached frames, as on 19 Nov) or clear the cache before a final. The mux writes exactly the range's frames (`-frames:v`; `-shortest` dropped Part 1's last frame).
 
 | File | What |
 |---|---|
