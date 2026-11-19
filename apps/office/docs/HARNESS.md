@@ -1,0 +1,47 @@
+# How IV-AI Office applies harness engineering
+
+"The model decides what code to write. The harness governs when, where, and how it writes it. The harness doesn't make the model smarter. It makes the model's output reliable." (Learn Harness Engineering, walkinglabs/learn-harness-engineering, MIT, read at commit f7aa3b0 on 19 Nov 2026.)
+
+IV-AI Office is a harness first and an office second. Every rule below is enforced in code (`engine/`), not asked for in a prompt.
+
+## The course's five subsystems
+
+| Subsystem | The course says | In IV-AI Office | Where |
+|---|---|---|---|
+| **Instructions** | Progressive disclosure, not one giant file | The business profile and house rules (they outrank everything), plus one short desk manual per agent. A desk sees its manual, its brief, the inputs it depends on and its own memory, nothing else | `roster.mjs` `deskManual`, `claude.mjs` `officeRules` |
+| **State** | Progress persisted to disk so the next session picks up | An append-only event log; board, inbox, approvals, memory and the floor are all `reduce(events)`. A restart replays the log and puts interrupted tasks back on the board with their attempt returned | `state.mjs`, `harness.mjs` `init` and `runRequest({resume})`, `server.mjs` `FileStore` |
+| **Verification** | Only runnable proof counts; the agent cannot declare victory | Two layers. Hooks in code (length, title, placeholders, unsourced numbers, claimed real-world actions) send work straight back with no model call. Then IV-Check, a separate call with its own manual, grades every acceptance criterion and fails invented facts. The maker never grades itself | `hooks.mjs`, `harness.mjs` `runTask`, `claude.mjs` `check` |
+| **Scope** | One feature at a time, a definition of done | A request becomes at most 6 tasks; each task must carry acceptance criteria (the planner is forced to write them, `sanitizePlan` adds a default if missing); one task per desk at a time; dependencies only on earlier tasks, so no cycles | `harness.mjs` `sanitizePlan`, `work` |
+| **Session lifecycle** | Init at start, clean state and a handoff at the end | A task starts with a brief mailed from the boss and ends with a handoff note for the next desk and lessons for the librarian; a task that fails twice is blocked, and everything that needed it is blocked too, so nothing is half-finished in silence | `harness.mjs` `runTask`, `fileLessons` |
+
+## From loops to graphs (lectures 13 and 14)
+
+- **Maker and checker are separate** (lecture 13, "Generator/Evaluator separation: why you can't let the model grade its own work"): the desk and IV-Check are different calls with different instructions.
+- **The run is a graph, not a loop** (lecture 14): nodes are plan, each desk, the hooks, the checker and delivery; edges are the task dependencies; there is fan-out (desks in parallel, up to 4), fan-in (delivery waits for all), a conditional rollback edge (QA fail → rework) and human-approval nodes (approvals, the budget). State lives outside the model, in the log.
+- **Anchors against Goodhart:** acceptance criteria are written before the work, by the planner, and checked by a different agent; the hooks are deterministic and cannot be argued with.
+- **The four silent costs** (lecture 13): verification debt is paid by IV-Check on every piece; token blowout is capped by the call cap per request (40), the attempt cap (2) and the budget breaker; cognitive surrender is limited by approvals and the visible QA trail on every deliverable.
+
+## Designs adopted from the Claude Code breakdown
+
+The course's "Designs worth adopting" from its Claude Code harness breakdown, and what we took:
+
+1. **Layer instructions by scope:** office rules, then desk manual, then the task brief.
+2. **Staged compaction, lossless before lossy:** a desk gets its dependencies' handoff notes and full deliverables, and only its last 8 lessons; nothing is summarised away silently. (Long-running offices will need compaction of memory; that is roadmap.)
+3. **Hooks for deterministic checks:** `hooks.mjs`, which runs before every QA call.
+4. **Isolate subagent context:** every desk call starts fresh with only its own inputs; results come back through the boss.
+5. **Append-oriented, replayable session storage:** the event log.
+
+## Control plane (from Munder Difflin's hive)
+
+Munder Difflin (HarnessMD/munder-difflin, MIT, commit fa9403c) puts a clone ("Michael") in charge of an office of agents with mailboxes, a blackboard and an approvals queue for critical items only. IV-AI Office keeps that shape for business work: Ishu is the only agent the owner briefs; every message between desks is a `mail.sent` event (the envelopes on the floor); desks never talk to each other directly; only spend, outbound actions and scope changes reach the owner.
+
+## Observability is the floor
+
+The office floor is the trace viewer. Each animation is an event: a desk walking to the QA lab is `task.submitted`, a red bubble is `task.blocked`, a flying envelope is `mail.sent`, a glowing monitor is a task in progress. The Log tab shows the same events in words with harness counters (events, tasks with criteria, hook runs, QA passes and send-backs, lessons filed, model calls, tokens, cost).
+
+## What is not done yet
+
+- No eval set yet. Next: run 10 real requests, keep the briefs and the QA verdicts, and build a `skill-creator`-style eval (with and without the harness) plus a Benchmarker run against one plain chat on the same brief.
+- Desks have no tools in v0.1 (no web search, no code execution), so research desks must mark facts `[NEED: …]` rather than look them up. Adding Claude's server-side web search and fetch tools to the research desk is the first tool to add.
+- Memory grows without compaction; fine for weeks, not for years.
+- Anthropic's Managed Agents could host each desk's loop and sandbox instead of this server; the provider interface (`plan`, `make`, `check`, `deliver`, `triage`, `chat`) is where that swap would go.

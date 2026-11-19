@@ -21,6 +21,12 @@ Ishan's live work, so IV-AI knows what it is producing for. One row per producti
 | **Flexon Sports Hub**: pickleball tournament platform (one web app, three views) | Artifacts: proposal, public view, admin and referee view, team owner view | Proposal sent: ₹80k core + ₹20k additions, 45 days, 4 × 25%, no DUPR integration (30 Sep to 1 Oct) | Build plan once approved, starting from `champions-league-repo` and `pickleball-tournament-repo` |
 | **Travel and MICE portal** (Sojourn) | Artifacts: proposal, PRD and discovery, mobile design concept, clickable prototype, walkthrough | Mobile design approval stage (22 to 23 Sep) | Build once the mobile design is approved |
 
+## IV-AI products
+
+| Production | Lives in | Last known stage | Next deliverable for IV-AI |
+|---|---|---|---|
+| **IV-AI Office**: an AI-native office of agents for any business (Ishu runs the floor, 12 IV-AI bot desks, IV-Check QA, approvals), to sell as self-host and a hosted Office Cloud | This repo, `apps/office/` (engine, server, Docker, docs: PRODUCT, HARNESS, DEPLOY). Demo artifact https://claude.ai/artifact/6AiV69skttkGw4PsBGxdoK (private) | v0.1 built 19 Nov: demo engine and Claude engine, event-sourced harness, pixel floor, Docker files; 10 tests and a browser smoke pass. Claude engine not yet run live; Docker image not yet built | First live office with Ishan's API key on one of his own productions (10 requests: cost per request, QA pass rate), then prices and the Office Cloud |
+
 ## Events and sports
 
 | Production | Lives in | Last known stage | Next deliverable for IV-AI |

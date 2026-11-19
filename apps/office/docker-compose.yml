@@ -1,0 +1,13 @@
+# Self-host IV-AI Office:  cp .env.example .env  (add your key)  then  docker compose up -d --build
+services:
+  office:
+    build: .
+    image: ivai-office:local
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    env_file: .env
+    volumes:
+      - office-data:/data
+volumes:
+  office-data:

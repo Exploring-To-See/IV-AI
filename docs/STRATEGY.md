@@ -51,3 +51,13 @@ What follows from it:
 
 - BCC Research, AI agents market $8.0B (2025) to $48.3B (2030), 43.3% CAGR: https://www.bccresearch.com/pressroom/ait/ai-agents-market-to-grow-433-annually
 - MCP registries compared (mcpmarket.com about 38,000 server pages and 250,000 skill pages; the author runs a competing directory): https://dev.to/skillselion/mcp-registries-in-2026-compared-one-is-canonical-one-is-huge-and-almost-none-can-tell-you-what-147l
+
+## 19 Nov: IV-AI Office, a product for businesses
+
+Ishan, in his words: "Can we make a team of IV-AI agents with my icon? These agents behave like a team of agents that guide any business in their work. It can be as broad as capabilities of AI agents. Idea is to give business an AI native agentic office setup so they can see them work like in a office, chat, give and collect work … leverage harness engineering in it to make it best in the world … host this on a server and sell them as service. Or something like Mailflare system for them."
+
+What follows from it (built as v0.1 in `apps/office/`, details in its `docs/PRODUCT.md`):
+- **IV-AI Office** joins the forms in "The product (13 Oct)": a hosted web app and a self-hosted container, aimed at business owners rather than developers.
+- **Ishu is the face:** the owner's clone runs the floor; the desks are IV-AI satellite bots (or Ishu clones). A customer's office can use the customer's own avatar.
+- **Harness first:** quality comes from the harness in code (separate checker, hooks, scope limits, event log, approvals, budget), not from prompts.
+- **Distribution like Mailflare:** one office per container, self-host or our hosted Office Cloud. Prices and the licence model are open decisions for Ishan, to be set after measuring cost per request on live runs.

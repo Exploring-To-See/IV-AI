@@ -1,0 +1,411 @@
+// IV-AI Office UI. Two ways to run, one page:
+//  - Server mode: the Node server runs the office; this page streams its event log (SSE).
+//  - Local demo: no server found (e.g. the published artifact), so the same engine runs
+//    in this browser with the demo provider. No AI calls, no spend.
+// Either way the page reduces the same events with the same reducer (engine/state.mjs).
+
+import { AGENTS, agentById, BOSS_ID, QA_ID, WORK_DESKS } from './engine/roster.mjs';
+import { emptyState, apply, MemoryStore } from './engine/state.mjs';
+import { Office } from './engine/harness.mjs';
+import { createDemoProvider } from './engine/providers/demo.mjs';
+import { Floor } from './floor.mjs';
+import { portrait } from './sprites.mjs';
+import { md, esc } from './md.mjs';
+
+const $ = (s) => document.querySelector(s);
+const SAVE_KEY = 'ivai-office-demo-v1';
+const TOKEN_KEY = 'ivai-office-token';
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage off */ } }, del: (k) => { try { localStorage.removeItem(k); } catch { /* storage off */ } } };
+
+let state = emptyState();
+const events = [];
+let api = null;          // { mode, say, chat, decide, configure, reset?, download? }
+const ui = { tab: 'chat', agent: BOSS_ID, sheet: null, resetArmed: false };
+let floor;
+
+const SUGGEST = [
+  'Plan the launch of our new monsoon menu on Instagram with a reel',
+  'Write a proposal and outreach sequence for corporate catering clients',
+  'Hire our first store manager',
+  'Set up a customer FAQ and reply macros for our inbox',
+  'Build a simple pricing sheet for our three cake sizes',
+];
+
+// ---------- words for events (ticker and log) ----------
+const nameOf = (id) => (id === 'owner' ? 'You' : agentById(id)?.name || id);
+function words(e) {
+  const d = e.data || {};
+  const t = state.tasks[d.taskId];
+  const title = t ? `"${t.title}"` : '';
+  switch (e.type) {
+    case 'request.received': return `You asked: ${d.text}`;
+    case 'plan.made': return `Ishu planned ${d.taskIds.length} task(s) and briefed the desks`;
+    case 'task.started': return `${nameOf(d.agentId)} started ${title}${d.attempt > 1 ? ` (attempt ${d.attempt})` : ''}`;
+    case 'task.submitted': return `${nameOf(d.agentId)} handed ${title} to IV-Check`;
+    case 'hooks.ran': { const ok = d.checks.filter((c) => c.ok).length; return `Automatic checks on ${title}: ${ok} of ${d.checks.length} passed`; }
+    case 'task.checked': return d.pass ? `IV-Check passed ${title}` : `IV-Check sent ${title} back: ${d.fix}`;
+    case 'task.done': return `${nameOf(d.agentId)} finished ${title}`;
+    case 'task.blocked': return `${nameOf(d.agentId)} is blocked on ${title}: ${d.reason}`;
+    case 'memory.added': return `IV-Libra filed a lesson for ${nameOf(d.agentId)}`;
+    case 'approval.requested': return `Waiting for your approval: ${d.action}`;
+    case 'approval.decided': return `You ${d.decision} an action`;
+    case 'request.delivered': return `Ishu delivered: ${d.summary}`;
+    case 'request.failed': return `A request stopped: ${d.reason}`;
+    case 'mail.sent': return `${nameOf(d.from)} → ${nameOf(d.to)}: ${d.subject}`;
+    case 'budget.halted': return `Budget breaker: ${d.reason}`;
+    case 'office.configured': return 'Office settings updated';
+    case 'chat.message': return `${nameOf(d.from)}: ${String(d.text).split('\n')[0].slice(0, 120)}`;
+    default: return null;
+  }
+}
+const clock = (ms) => new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const skin = () => state.profile?.skin || 'bots';
+const pic = (id, size = 48) => portrait(agentById(id) || agentById(BOSS_ID), skin(), size);
+
+// ---------- event intake ----------
+let scheduled = false;
+function onEvent(e) {
+  events.push(e);
+  apply(state, e);
+  if (e.type === 'mail.sent' && floor) floor.mail(e.data.from, e.data.to);
+  if (!scheduled) { scheduled = true; requestAnimationFrame(() => { scheduled = false; refresh(); }); }
+}
+
+function refresh() {
+  if (floor) floor.update(state, skin());
+  $('#bizName').textContent = state.profile?.businessName || 'Your AI office';
+  const budget = Number(state.profile?.budgetUsd ?? 5);
+  $('#spendChip').textContent = api?.mode === 'claude' ? `$${state.usage.costUsd.toFixed(2)} of $${budget.toFixed(2)}` : '$0.00 spent';
+  const pending = Object.values(state.approvals).filter((a) => a.status === 'pending').length;
+  const ap = $('#apChip');
+  ap.textContent = `Approvals ${pending}`;
+  ap.classList.toggle('warn', pending > 0);
+  const lines = events.map(words).filter(Boolean).filter((w) => !w.includes(' → ')).slice(-4).reverse();
+  $('#ticker').innerHTML = lines.map((l) => `<div>${esc(l)}</div>`).join('') || '<div>The office is quiet. Give Ishu some work.</div>';
+  renderTabs();
+  renderBody();
+  if (ui.sheet) renderSheet();
+}
+
+// ---------- tabs ----------
+const TABS = [['chat', 'Chat'], ['board', 'Board'], ['inbox', 'Inbox'], ['approvals', 'Approvals'], ['team', 'Team'], ['log', 'Log'], ['office', 'Office']];
+function renderTabs() {
+  const counts = {
+    board: Object.values(state.tasks).filter((t) => !['done', 'blocked'].includes(t.status)).length,
+    approvals: Object.values(state.approvals).filter((a) => a.status === 'pending').length,
+    inbox: Object.values(state.requests).filter((r) => r.status === 'delivered').length,
+  };
+  $('#tabs').innerHTML = TABS.map(([id, label]) => `<button role="tab" type="button" data-tab="${id}" aria-selected="${ui.tab === id}">${label}${counts[id] ? `<span class="n">${counts[id]}</span>` : ''}</button>`).join('');
+}
+function go(tab) {
+  ui.tab = tab;
+  store.set('ivai-office-tab', tab);
+  renderTabs();
+  renderFoot();
+  renderBody(true);
+}
+
+// ---------- views ----------
+function renderBody(force) {
+  const body = $('#viewBody');
+  const nearBottom = body.scrollHeight - body.scrollTop - body.clientHeight < 60;
+  const html = VIEWS[ui.tab]();
+  if (!force && body.dataset.html === html) return;
+  body.dataset.html = html;
+  body.innerHTML = html;
+  if (['chat', 'team'].includes(ui.tab) && (nearBottom || force)) body.scrollTop = body.scrollHeight;
+}
+
+function thread(id) {
+  const msgs = state.chats[id] || [];
+  if (!msgs.length) return '';
+  return msgs.map((m) => {
+    const me = m.from === 'owner';
+    const who = me ? (state.profile?.ownerName || 'You') : nameOf(m.from);
+    const img = me ? '' : `<img src="${pic(m.from, 32)}" alt="">`;
+    const initial = esc((who.trim()[0] || 'Y').toUpperCase());
+    return `<div class="msg ${me ? 'me' : ''}">${img || `<span class="av owner" aria-hidden="true">${initial}</span>`}<div><div class="who">${esc(who)}<time>${clock(m.at)}</time></div><div class="bubble">${md(m.text)}</div></div></div>`;
+  }).join('');
+}
+
+const VIEWS = {
+  chat() {
+    const intro = `<div class="msg"><img src="${pic(BOSS_ID, 32)}" alt=""><div><div class="who">Ishu</div><div class="bubble"><p>I run this office for you. Tell me what you need; I plan it, hand it to the right desks, have IV-Check verify every piece, and bring you the finished package. Anything that spends money, contacts people or goes public waits for your approval.</p></div></div></div>`;
+    const sug = `<div class="chips">${SUGGEST.map((s) => `<button class="suggest" type="button" data-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+    return `${intro}${thread(BOSS_ID)}${sug}`;
+  },
+  board() {
+    const order = [['doing', 'Working'], ['rework', 'Fixing QA notes'], ['checking', 'With IV-Check'], ['todo', 'Up next'], ['blocked', 'Blocked'], ['done', 'Done']];
+    const tasks = Object.values(state.tasks).reverse();
+    if (!tasks.length) return '<div class="empty">No tasks yet. Ask Ishu for something in Chat and the plan appears here.</div>';
+    return order.map(([st, label]) => {
+      const list = tasks.filter((t) => t.status === st);
+      if (!list.length) return '';
+      return `<h3>${label} · ${list.length}</h3><div class="stack">${list.map(taskCard).join('')}</div>`;
+    }).join('');
+  },
+  inbox() {
+    const reqs = Object.values(state.requests).reverse();
+    if (!reqs.length) return '<div class="empty">Finished work lands here, checked and ready to use.</div>';
+    return reqs.map((r) => {
+      const tasks = (r.taskIds || []).map((id) => state.tasks[id]).filter(Boolean);
+      const done = tasks.filter((t) => t.status === 'done');
+      return `<div class="stack" style="margin-bottom:18px"><div class="row"><h2 style="margin:0;flex:1;min-width:0">${esc(r.text)}</h2><span class="pill ${r.status}">${r.status}</span></div>
+        ${r.delivery ? `<div class="bubble">${md(r.delivery.summary)}</div>` : r.planSummary ? `<div class="muted">${esc(r.planSummary)}</div>` : ''}
+        ${done.map(taskCard).join('')}
+        ${tasks.length && !done.length ? '<div class="muted">Deliverables appear as each one passes QA.</div>' : ''}</div>`;
+    }).join('');
+  },
+  approvals() {
+    const list = Object.values(state.approvals).reverse();
+    if (!list.length) return '<div class="empty">Nothing needs you. When a desk prepares something that would spend money, contact people or go public, it waits here for your yes.</div>';
+    const pending = list.filter((a) => a.status === 'pending');
+    const past = list.filter((a) => a.status !== 'pending');
+    const card = (a) => {
+      const t = state.tasks[a.taskId];
+      return `<div class="card" style="grid-template-columns:32px minmax(0,1fr)"><img class="av" src="${pic(t?.owner || BOSS_ID, 32)}" alt=""><div class="stack" style="gap:4px"><div class="t">${esc(a.action)}</div><div class="s">${esc(a.reason || '')}${t ? ` · from "${esc(t.title)}"` : ''}</div>
+      ${a.status === 'pending' ? `<div class="row">${t ? `<button class="btn" type="button" data-open="${t.id}">Review draft</button>` : ''}<button class="btn ok" type="button" data-decide="${a.id}" data-d="approved">Approve</button><button class="btn bad" type="button" data-decide="${a.id}" data-d="rejected">Reject</button></div>` : `<span class="pill ${a.status}">${a.status}</span>`}</div></div>`;
+    };
+    return `${pending.length ? `<h3>Waiting for you · ${pending.length}</h3><div class="stack">${pending.map(card).join('')}</div>` : ''}${past.length ? `<h3>Decided</h3><div class="stack">${past.map(card).join('')}</div>` : ''}`;
+  },
+  team() {
+    const a = agentById(ui.agent) || agentById(BOSS_ID);
+    const st = state.agents[a.id] || { status: 'idle' };
+    const mem = state.memory[a.id] || [];
+    const grid = `<div class="team">${AGENTS.map((m) => {
+      const s = state.agents[m.id]?.status || 'idle';
+      return `<button class="mate" type="button" data-agent="${m.id}" aria-pressed="${m.id === a.id}"><img src="${pic(m.id, 44)}" alt=""><b>${esc(m.name)}</b><small>${esc(m.dept)}</small><span class="pill ${s}">${s}</span></button>`;
+    }).join('')}</div>`;
+    const detail = `<h3>${esc(a.name)} · ${esc(a.title)}</h3><div class="stack"><div>${esc(a.does)}</div>
+      ${st.note ? `<div class="muted">Now: ${esc(st.note)}</div>` : ''}
+      <div class="tags">${a.skills.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
+      <div><b style="font-size:12px">Memory</b>${mem.length ? `<ul style="margin:4px 0;padding-left:18px">${mem.slice(-6).reverse().map((m) => `<li>${esc(m.lesson)}</li>`).join('')}</ul>` : '<div class="muted" style="font-size:12px">No lessons filed yet. IV-Libra adds them after each finished task.</div>'}</div></div>
+      <h3>Chat with ${esc(a.name)}</h3>${thread(a.id) || `<div class="muted" style="font-size:12px">Ask ${esc(a.name)} anything about their desk. New work goes through Ishu.</div>`}`;
+    return grid + detail;
+  },
+  log() {
+    const s = state;
+    const tasks = Object.values(s.tasks);
+    const checked = events.filter((e) => e.type === 'task.checked');
+    const stat = (n, l) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`;
+    const stats = `<div class="stats">${stat(events.length, 'events in the log')}${stat(tasks.filter((t) => t.acceptance?.length).length, 'tasks with criteria')}${stat(events.filter((e) => e.type === 'hooks.ran').length, 'hook runs')}${stat(checked.filter((e) => e.data.pass).length, 'QA passes')}${stat(checked.filter((e) => !e.data.pass).length, 'sent back')}${stat(Object.values(s.memory).reduce((n, l) => n + l.length, 0), 'lessons filed')}</div>`;
+    const usage = `<div class="muted" style="font-size:12px;margin-bottom:10px">${s.usage.calls} model call(s) · ${s.usage.inputTokens.toLocaleString()} in / ${s.usage.outputTokens.toLocaleString()} out tokens · $${s.usage.costUsd.toFixed(4)}</div>`;
+    const rows = events.slice(-200).reverse().map((e) => { const w = words(e); return w ? `<div><time>${clock(e.at)}</time><span>${esc(w)}</span></div>` : ''; }).join('');
+    return `${stats}${usage}<div class="log">${rows || '<div class="muted">Empty.</div>'}</div>`;
+  },
+  office() {
+    const p = state.profile || {};
+    const demo = api?.mode === 'demo';
+    const sub = (t, d) => `<div class="subsys"><b>${t}</b><span class="muted">${d}</span></div>`;
+    return `<h2>Your business</h2><p class="muted" style="margin-top:0">Every desk reads this before it works. House rules outrank everything else.</p>
+      <form id="profileForm" class="stack">
+        <label for="f-businessName">Business name<input type="text" id="f-businessName" name="businessName" value="${esc(p.businessName || '')}"></label>
+        <label for="f-ownerName">Your name<input type="text" id="f-ownerName" name="ownerName" value="${esc(p.ownerName || '')}"></label>
+        <label for="f-about">What you sell<textarea class="field" id="f-about" name="about">${esc(p.about || '')}</textarea></label>
+        <label for="f-audience">Your customers<textarea class="field" id="f-audience" name="audience">${esc(p.audience || '')}</textarea></label>
+        <label for="f-voice">How you sound<input type="text" id="f-voice" name="voice" value="${esc(p.voice || '')}"></label>
+        <label for="f-rules">House rules<textarea class="field" id="f-rules" name="rules" placeholder="e.g. Never promise delivery times. Prices only from our menu.">${esc(p.rules || '')}</textarea></label>
+        <div class="row"><button class="btn primary" type="submit">Save</button><span class="muted" id="saved"></span></div>
+      </form>
+      <h3>Who works here</h3><div class="row"><span class="seg"><button type="button" data-skin="bots" aria-pressed="${skin() === 'bots'}">IV-AI bots</button><button type="button" data-skin="clones" aria-pressed="${skin() === 'clones'}">Ishu clones</button></span></div>
+      <h3>How the harness keeps it reliable</h3>
+      ${sub('Instructions', 'Your house rules plus one short manual per desk. Each agent reads only what its job needs.')}
+      ${sub('State', 'Every action is an event in an append-only log. The board, inbox and this floor are replays of it; a restart picks up where it stopped.')}
+      ${sub('Verification', 'Automatic checks run first, then IV-Check grades each piece against its acceptance criteria. The maker never grades its own work.')}
+      ${sub('Scope', `One task per desk at a time, at most 6 tasks a request, 2 attempts a task before it is blocked and brought to you.`)}
+      ${sub('Lifecycle and memory', 'Briefs go in, handoff notes and lessons come out; IV-Libra files the lessons so the next task starts smarter.')}
+      ${sub('Control', 'A spend budget with a breaker, and an approvals queue for anything paid, outbound, public or destructive.')}
+      <h3>Engine</h3><p class="muted" style="margin-top:0">${demo
+        ? 'Demo mode: this office runs in your browser with sample outputs, no AI calls and no spend. Self-host the server with a Claude API key (or use the hosted Office Cloud) to have the desks write real work for your business.'
+        : `Connected to the office server (${esc(api?.model || 'Claude')}).`}</p>
+      ${demo ? `<button class="btn bad" type="button" id="resetBtn">${ui.resetArmed ? 'Tap again to clear this demo office' : 'Reset the demo office'}</button>` : ''}`;
+  },
+};
+
+function taskCard(t) {
+  const owner = agentById(t.owner);
+  const tries = t.attempts > 1 ? ` · attempt ${t.attempts}` : '';
+  return `<button class="card" type="button" data-open="${t.id}"><img class="av" src="${pic(t.owner, 32)}" alt=""><span style="min-width:0"><span class="t">${esc(t.title)}</span><br><span class="s">${esc(owner?.name || t.owner)}${tries}</span></span><span class="pill ${t.status}">${t.status}</span></button>`;
+}
+
+// ---------- the deliverable sheet ----------
+function renderSheet() {
+  const t = state.tasks[ui.sheet];
+  if (!t) return closeSheet();
+  const owner = agentById(t.owner);
+  const v = t.verdict;
+  const crit = v?.criteria?.length ? v.criteria : (t.acceptance || []).map((c) => ({ criterion: c, pass: null }));
+  const verdict = `<div class="verdict">${crit.map((c) => `<div><span class="pill ${c.pass === true ? 'done' : c.pass === false ? 'blocked' : ''}">${c.pass === true ? 'pass' : c.pass === false ? 'fix' : 'open'}</span><span>${esc(c.criterion)}${c.note && c.pass === false ? ` · ${esc(c.note)}` : ''}</span></div>`).join('')}</div>`;
+  const hooks = t.hooks ? `<div class="tags">${t.hooks.map((h) => `<span class="tag" title="${esc(h.note)}">${h.ok ? '✓' : '✗'} ${esc(h.id)}</span>`).join('')}</div>` : '';
+  const history = t.history?.length > 1 ? `<div class="muted" style="font-size:12px;margin-top:6px">QA history: ${t.history.map((h) => `attempt ${h.attempt} ${h.pass ? 'passed' : 'sent back'}`).join(', ')}</div>` : '';
+  $('#sheetBody').innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="row"><img class="av" src="${pic(t.owner, 32)}" alt=""><div><b>${esc(owner?.name || '')}</b><div class="muted" style="font-size:12px">${esc(owner?.title || '')}</div></div></div>
+    <div class="row">${t.deliverable ? '<button class="btn" type="button" id="copyBtn">Copy</button>' : ''}${t.deliverable && api?.download ? `<a class="btn" href="${api.download(t.id)}">Download .md</a>` : ''}<button class="btn" type="button" id="closeSheet">Close</button></div></div>
+    <div class="row" style="margin-bottom:6px"><span class="pill ${t.status}">${t.status}</span>${t.externalAction ? `<span class="pill pending">needs approval to: ${esc(t.externalAction)}</span>` : ''}</div>
+    <h3>Brief</h3><div>${esc(t.brief)}</div>
+    <h3>Acceptance criteria · IV-Check</h3>${verdict}${v?.fix && !v.pass ? `<div class="muted">QA note: ${esc(v.fix)}</div>` : ''}${hooks}${history}
+    ${t.handoff ? `<h3>Handoff note</h3><div>${esc(t.handoff)}</div>` : ''}
+    <h3>Deliverable</h3>${t.deliverable ? `<div class="doc">${md(t.deliverable)}</div>` : '<div class="muted">Not written yet.</div>'}`;
+}
+function openSheet(id) { ui.sheet = id; $('#sheet').hidden = false; renderSheet(); }
+function closeSheet() { ui.sheet = null; $('#sheet').hidden = true; }
+
+// ---------- footers (composers) ----------
+function renderFoot() {
+  const foot = $('#viewFoot');
+  if (ui.tab === 'chat' || ui.tab === 'team') {
+    const to = ui.tab === 'chat' ? BOSS_ID : ui.agent;
+    const who = agentById(to).name;
+    foot.innerHTML = `<form class="compose" id="composer"><textarea id="msg-${to}" aria-label="Message ${esc(who)}" placeholder="${ui.tab === 'chat' ? 'Give Ishu work, or ask anything…' : `Ask ${esc(who)}…`}"></textarea><button class="btn primary" type="submit">Send</button></form>`;
+    const draft = store.get(`ivai-draft-${to}`);
+    if (draft) foot.querySelector('textarea').value = draft;
+  } else foot.innerHTML = '';
+}
+
+async function send(text) {
+  const to = ui.tab === 'chat' ? BOSS_ID : ui.agent;
+  const t = text.trim();
+  if (!t) return;
+  store.del(`ivai-draft-${to}`);
+  try {
+    if (to === BOSS_ID) await api.say(t); else await api.chat(to, t);
+  } catch (err) { toast(`Could not send: ${err.message}`); }
+}
+
+function toast(msg) { $('#ticker').insertAdjacentHTML('afterbegin', `<div style="color:var(--bad)">${esc(msg)}</div>`); }
+
+// ---------- events from the page ----------
+function wire() {
+  $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
+  $('#apChip').addEventListener('click', () => go('approvals'));
+  $('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet' || e.target.id === 'closeSheet') closeSheet(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.sheet) closeSheet(); });
+  $('#sheetBody').addEventListener('click', async (e) => {
+    if (e.target.id !== 'copyBtn') return;
+    const t = state.tasks[ui.sheet];
+    try { await navigator.clipboard.writeText(t.deliverable); e.target.textContent = 'Copied'; } catch {
+      const doc = $('#sheetBody .doc'); const r = document.createRange(); r.selectNodeContents(doc); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      e.target.textContent = 'Selected: press copy';
+    }
+  });
+  $('#viewFoot').addEventListener('submit', (e) => { e.preventDefault(); const ta = e.target.querySelector('textarea'); const v = ta.value; ta.value = ''; send(v); });
+  $('#viewFoot').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && e.target.tagName === 'TEXTAREA') { e.preventDefault(); e.target.form.requestSubmit(); } });
+  $('#viewFoot').addEventListener('input', (e) => { if (e.target.tagName === 'TEXTAREA') store.set(`ivai-draft-${e.target.id.slice(4)}`, e.target.value); });
+  $('#viewBody').addEventListener('click', async (e) => {
+    const el = e.target.closest('[data-suggest],[data-open],[data-decide],[data-agent],[data-skin],#resetBtn');
+    if (!el) return;
+    if (el.dataset.suggest) return send(el.dataset.suggest);
+    if (el.dataset.open) return openSheet(el.dataset.open);
+    if (el.dataset.agent) { ui.agent = el.dataset.agent; floor.select(ui.agent); renderFoot(); return renderBody(true); }
+    if (el.dataset.skin) return api.configure({ skin: el.dataset.skin });
+    if (el.dataset.decide) {
+      el.disabled = true;
+      try { await api.decide(el.dataset.decide, el.dataset.d); } catch (err) { toast(err.message); }
+      return;
+    }
+    if (el.id === 'resetBtn') {
+      if (!ui.resetArmed) { ui.resetArmed = true; renderBody(true); setTimeout(() => { ui.resetArmed = false; if (ui.tab === 'office') renderBody(true); }, 4000); return; }
+      return api.reset();
+    }
+  });
+  $('#viewBody').addEventListener('submit', async (e) => {
+    if (e.target.id !== 'profileForm') return;
+    e.preventDefault();
+    const p = Object.fromEntries(new FormData(e.target).entries());
+    await api.configure(p);
+    const s = $('#saved'); if (s) s.textContent = 'Saved. Every desk uses it from the next task.';
+  });
+}
+
+// ---------- modes ----------
+async function serverMode(health) {
+  let token = store.get(TOKEN_KEY);
+  const authed = async (path, opts = {}) => {
+    const res = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...(opts.headers || {}) } });
+    if (res.status === 401) { store.del(TOKEN_KEY); location.reload(); }
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
+    return res.json().catch(() => ({}));
+  };
+  if (!token || !(await fetch('./api/state', { headers: { Authorization: `Bearer ${token}` } })).ok) {
+    token = await askToken(health);
+  }
+  api = {
+    mode: health.mode, model: health.model,
+    say: (text) => authed('./api/say', { method: 'POST', body: JSON.stringify({ text }) }),
+    chat: (id, text) => authed(`./api/chat/${id}`, { method: 'POST', body: JSON.stringify({ text }) }),
+    decide: (id, decision) => authed(`./api/approvals/${id}`, { method: 'POST', body: JSON.stringify({ decision }) }),
+    configure: (p) => authed('./api/office', { method: 'POST', body: JSON.stringify(p) }),
+    download: (id) => `./api/tasks/${id}.md?token=${encodeURIComponent(token)}`,
+  };
+  $('#modeChip').textContent = health.mode === 'claude' ? `Live · ${health.model}` : 'Server · demo engine';
+  $('#modeChip').classList.add('live');
+  const es = new EventSource(`./api/events?token=${encodeURIComponent(token)}&since=${state.seq}`);
+  es.onmessage = (m) => { const e = JSON.parse(m.data); if (e.seq > state.seq) onEvent(e); };
+}
+
+function askToken(health) {
+  return new Promise((resolve) => {
+    $('#app').hidden = true;
+    const w = $('#loginWrap');
+    w.hidden = false;
+    w.innerHTML = `<form class="login" id="loginForm"><h2>Open ${esc(health.office || 'your office')}</h2><p class="muted" style="margin:0">Paste the owner token. The server printed it when it first started, and saved it in the data folder as <code>owner-token</code>.</p><label for="tok">Owner token<input type="password" id="tok" autocomplete="current-password"></label><button class="btn primary" type="submit">Open the office</button></form>`;
+    $('#loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const t = $('#tok').value.trim();
+      const ok = (await fetch('./api/state', { headers: { Authorization: `Bearer ${t}` } })).ok;
+      if (!ok) { $('#tok').setCustomValidity('That token was not accepted'); $('#tok').reportValidity(); return; }
+      store.set(TOKEN_KEY, t);
+      w.hidden = true; $('#app').hidden = false;
+      resolve(t);
+    });
+  });
+}
+
+async function demoMode() {
+  let saved = [];
+  try { saved = JSON.parse(store.get(SAVE_KEY) || '[]'); } catch { saved = []; }
+  const mem = new MemoryStore();
+  let pending = null;
+  mem.subscribe((e) => {
+    onEvent(e);
+    clearTimeout(pending);
+    pending = setTimeout(() => store.set(SAVE_KEY, JSON.stringify(mem.events.slice(-3000))), 300);
+  });
+  for (const e of saved) { mem.events.push(e); onEvent(e); }
+  const office = new Office({ store: mem, provider: createDemoProvider(), config: { paceMs: 900 } });
+  api = {
+    mode: 'demo',
+    say: (t) => office.say(t),
+    chat: (id, t) => office.chatWith(id, t),
+    decide: (id, d) => office.decide(id, d),
+    configure: (p) => office.configure(p),
+    reset: () => { store.del(SAVE_KEY); location.reload(); },
+  };
+  $('#modeChip').textContent = 'Demo · in your browser';
+  await office.init();
+  if (!saved.length) {
+    await office.configure({ businessName: 'Sunrise Bakery (example)', ownerName: 'Owner', about: 'Example business: a neighbourhood bakery with cakes, breads and a small cafe.', audience: 'Families and office teams nearby', voice: 'Warm, short, a little playful' });
+    setTimeout(() => office.say(SUGGEST[0]), 1500);
+  }
+}
+
+// ---------- boot ----------
+async function boot() {
+  $('#brandFace').src = portrait(agentById(BOSS_ID), 'bots', 36);
+  const saved = store.get('ivai-office-tab');
+  if (saved && TABS.some(([id]) => id === saved)) ui.tab = saved;
+  try { await document.fonts.load('16px "Silkscreen"'); } catch { /* fallback font */ }
+  floor = new Floor($('#floor'), { onSelect: (id) => { ui.agent = id; floor.select(id); if (id === BOSS_ID) go('chat'); else go('team'); } });
+  wire();
+  renderTabs();
+  renderFoot();
+  let health = null;
+  try {
+    const r = await fetch('./api/health', { cache: 'no-store' });
+    const j = r.ok && (r.headers.get('content-type') || '').includes('json') ? await r.json() : null;
+    if (j?.ok) health = j;
+  } catch { /* no server: demo */ }
+  if (health) await serverMode(health); else await demoMode();
+  refresh();
+}
+
+boot();
