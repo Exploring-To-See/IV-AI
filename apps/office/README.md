@@ -1,79 +1,75 @@
-# IV-AI Office
+# IV-AI Office (the IV-AI platform)
 
-An AI-native company for any business. You talk to **Ishu**, your clone who runs it. He reads your business and **designs the team from the IV-AI library** (the repo's roles, agent personas, skills and workflows, compiled into `engine/catalog.json`), plans each request onto that team, brings in a **contractor** when nobody has the skills, has **IV-Check** verify every piece against its acceptance criteria, and brings you the finished package. After every job he runs a **retrospective**, as a real company does: desks are retrained with their lessons (their playbook gets a new version), good routines become **company playbooks**, and he proposes hires, keeping contractors, promotions and departures from each person's scorecard. You watch it all on a pixel-art office floor: new hires walk in, agents walk to the QA lab and back, envelopes fly between desks, leavers walk out. Team changes and anything that would spend money, contact people or go public wait in **Approvals** for your yes.
+AI agent teams for any Indian business, run from Ishan's own server (`iv-ai`). A founder chats with **Ishu, the AI CEO** (Claude Opus at high effort), who **onboards them with a questionnaire** instead of assuming: what they sell and how, registrations and GST, which departments they want help with (management to finance, tax, marketing, sales, operations, sourcing, support, people, legal, tech, data), which real people or suppliers to find, their way of doing business, and their budget. Ishu drafts a **blueprint**; once the founder approves, he hires the team from the **IV-AI library** (the repo's roles, agent personas, skills and workflows, compiled into `engine/catalog.json`). **IV-Manager**, a harness engineer running on the `harness-creator` skill, runs the desks day to day. **IV-Check** verifies every piece, **IV-Libra** keeps the memory, and **IV-Kaizen** reviews the team after every job on the best free model, forever. Every agent runs on a model picked for its job and the founder's tier: Claude Opus, Sonnet or Haiku, free and open models, and open media models. You watch it all on a pixel office floor.
 
-Only three seats are fixed, because the harness needs them: Ishu, IV-Check (no unchecked work) and IV-Libra (memory).
+Founders pay their AI providers directly, from their own accounts. The IV-AI wallet (closed-loop credits) pays the server share at cost plus IV-AI's 5% fee. The first office on the platform is IV-AI's own: the **ISHU AI Agentic Team** (`productions/ishu-ai/`).
 
-Built 19 Nov 2026 from Ishan's brief (three @githubprojects reels: Munder Difflin, Learn Harness Engineering, Mailflare); v0.2 the same day, after Ishan asked for the team to be prepared per business from the IV-AI repo and to keep evolving. Product, harness and hosting decisions: [`docs/PRODUCT.md`](docs/PRODUCT.md), [`docs/HARNESS.md`](docs/HARNESS.md), [`docs/DEPLOY.md`](docs/DEPLOY.md). v0.1 event logs do not replay on v0.2 (desks were fixed then); start a fresh data folder.
+**Read first:** [`docs/PLATFORM.md`](docs/PLATFORM.md) (the plan, the money, the rules, milestones, decisions) and [`docs/SETUP-STUDENT.md`](docs/SETUP-STUDENT.md) (server setup, step by step). Background: [`docs/HARNESS.md`](docs/HARNESS.md), [`docs/PRODUCT.md`](docs/PRODUCT.md), [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
-| | |
-|---|---|
-| **Try it** | Private demo artifact (runs in your browser, sample outputs, no AI calls): see `docs/STATUS.md` for the link |
-| **Run it** | `npm install` then `npm start` (demo engine), or with `ANTHROPIC_API_KEY` set for real work |
-| **Host it** | One Docker container per business: `docker compose up -d --build` |
+History: v0.1 (fixed desks) and v0.2 (Ishu builds and grows the team) on 19 Nov 2026, then v0.3 the same day: onboarding, the manager, IV-Kaizen, model routing, the multi-founder platform and the wallet. Older event logs do not replay; start a fresh data folder.
 
-## Run it (PowerShell)
+## Run it locally (PowerShell)
 
 ```powershell
 cd apps/office
 npm install
-npm start                                   # demo engine: no key, no spend
-# real work with Claude (each request costs API credits; the budget breaker caps it).
-# Prices are $ per million tokens for your model, from Anthropic's pricing page.
-$env:ANTHROPIC_API_KEY = "<your key>"; $env:OFFICE_PRICE_IN = "<input price>"; $env:OFFICE_PRICE_OUT = "<output price>"; $env:OFFICE_BUDGET_USD = "5"; npm start
+npm test                                  # 27 tests
+$env:OFFICE_WALLET_DEV = "1"; npm start  # demo engine for every office until its founder connects Claude
+# in another terminal: create an office and get its owner token
+Invoke-RestMethod -Method Post -Uri http://localhost:8787/api/admin/tenants -Headers @{ Authorization = "Bearer $(Get-Content data/admin-token)" } -ContentType 'application/json' -Body '{"name":"My test business"}'
 ```
 
-Open http://localhost:8787 and paste the owner token the server prints (also saved in `data/owner-token`).
-
-| Variable | Default | What it does |
-|---|---|---|
-| `PORT` | 8787 | HTTP port |
-| `DATA_DIR` | `./data` | Where the event log and owner token live |
-| `OFFICE_TOKEN` | generated | Owner token for the API and UI |
-| `ANTHROPIC_API_KEY` | empty | Set it to run the Claude engine; empty runs the demo engine |
-| `OFFICE_MODEL` | newest Opus | Model id for every step; empty asks the Models API for the newest Opus model your key can use |
-| `OFFICE_PRICE_IN`, `OFFICE_PRICE_OUT` | none | $ per million input and output tokens for that model; required with a key, so the spend meter and budget breaker are right |
-| `OFFICE_BUDGET_USD` | 5 | Spend cap before the office pauses and asks you |
-| `OFFICE_PROVIDER` | auto | Force `demo` or `claude` |
-| `OFFICE_PACE_MS` | 900 demo, 0 Claude | Pause between visible steps so you can watch |
+Open http://localhost:8787, paste the token and answer Ishu. For live Claude, set the `OFFICE_PRICE_*` settings (see `.env.example`) and connect a Claude API key in **Office → Connections**.
 
 ## What is where
 
 | Path | What |
 |---|---|
-| `engine/catalog.json` | The talent pool, built from the IV-AI repo by `scripts/build-catalog.mjs`: 28 roles (21 from the `/team` roster with their agent personas, 7 business roles from `engine/business-roles.mjs`), 109 skills with descriptions, 17 library workflows. Rebuild after the kits change; use `--public` for any build that leaves the private repo |
-| `engine/roster.mjs` | The three fixed seats (Ishu, IV-Check, IV-Libra), the 15 hireable seats on the floor, company policy (base rules prepended to every desk, never retrainable), skill cards |
-| `engine/harness.mjs` | The company: design the team, hire (rehiring alumni first), plan onto staff or contractors, parallel desks (one task each), hooks, separate checker, rework (2 attempts), blocked propagation, approvals, budget breaker, memory, the retrospective with its org policy, resume after a crash |
-| `engine/state.mjs` | Event types and the reducer; the office, its org chart, scorecards and history are `reduce(events)` |
-| `engine/hooks.mjs` | Deterministic checks before QA: length, title, placeholders, unsourced numbers, claimed real-world actions |
-| `engine/providers/claude.mjs` | Claude engine: structured outputs per step, fallbacks on, effort per step, cost meter |
-| `engine/providers/demo.mjs` | Demo engine: templates from your request, never invents numbers, scripts one rework |
-| `server.mjs` | Node `http` server: event log on disk (JSONL), SSE stream, token auth, rate limit, static UI |
-| `public/office.html` | The page (a body fragment; the server wraps it, the artifact publishes it as is) |
-| `public/app.mjs`, `floor.mjs`, `sprites.mjs`, `md.mjs` | UI, the pixel floor, sprites drawn in code, safe Markdown |
-| `test/engine.test.mjs` | 17 engine tests (`npm test`) |
-| `test/smoke.mjs` | Browser run against a live server (`npm run smoke`) |
+| `engine/onboarding.mjs` | Ishu's questionnaire (20 questions, 5 sections, Indian businesses), answer validation (₹2,500 minimum AI budget), the founder's profile and house rules, the demo blueprint rules |
+| `engine/models.mjs` | Model routing: capabilities × free-first, balanced and premium tiers, connected accounts, the CEO and checker floors; no model version ids (house rule) |
+| `engine/billing.mjs` | Money: server share, the 5% fee and its base, GST setting, wallet ledger, period charges, break-even helper |
+| `engine/catalog.json` | The talent pool built by `scripts/build-catalog.mjs` from the repo: 31 roles (21 `/team` roster + 10 business roles in `engine/business-roles.mjs`), 110 skills, 17 workflows. `--public` for customer builds |
+| `engine/roster.mjs` | The five core seats (Ishu, IV-Manager, IV-Check, IV-Libra, IV-Kaizen), 15 hireable seats, company policy (not retrainable), default IV-AI names |
+| `engine/harness.mjs` | The company: onboarding, blueprint approval, hiring, Ishu → manager → desks, contractors, hooks, the separate checker, rework, approvals, budget breaker, questions up the chain, IV-Kaizen's retrospective with org policy, per-agent model routing, resume after a crash |
+| `engine/state.mjs` | Events and the reducer: everything on screen is `reduce(events)` |
+| `engine/providers/prompts.mjs` | One set of prompts and output schemas for every model |
+| `engine/providers/claude.mjs` | Claude: structured outputs, fallbacks, family and effort per call, cost meter |
+| `engine/providers/openai-compatible.mjs` | Free and open models (Gemini AI Studio, OpenRouter, Ollama): same prompts, schema-checked JSON, one retry |
+| `engine/providers/demo.mjs` | Demo engine: no key, no spend, never invents numbers |
+| `platform.mjs` | Many offices in one process: tenants, hashed tokens, encrypted API keys, wallet accrual |
+| `server.mjs` | HTTP server: founder routes, admin routes, SSE, connections, billing, wallet |
+| `scripts/tenant.mjs` | Operator CLI: create, list, `seed-ishu`, credit |
+| `public/` | The dashboard: floor, chat with question cards, board, inbox, approvals, org chart with models, plan and wallet, connections |
+| `test/engine.test.mjs`, `test/platform.test.mjs` | 27 tests (`npm test`) |
+| `test/smoke.mjs` | Browser run of the whole platform flow against a live server |
 
 ## API
 
-All routes except `/api/health` need `Authorization: Bearer <owner token>` (the SSE route also takes `?token=`).
+Founder routes take `Authorization: Bearer <owner token>`; admin routes take the admin token.
 
 | Route | Does |
 |---|---|
-| `GET /api/health` | Mode, model, business name |
-| `GET /api/events?since=N` | Server-sent events: the log from `N`, then live |
-| `GET /api/state` | The reduced state |
-| `POST /api/say {text}` | Talk to Ishu; work becomes a request |
-| `POST /api/chat/:agentId {text}` | Ask one desk a question |
-| `POST /api/approvals/:id {decision}` | `approved` or `rejected` |
-| `POST /api/office {...}` | Business profile, house rules, `autoOrg` (let Ishu make team changes without asking); a first profile starts the company design |
-| `POST /api/review` | Ask Ishu to review the team now |
-| `GET /api/tasks/:id.md` | Download a deliverable |
+| `GET /api/health` | Platform up, office count |
+| `GET /api/me` | This office: live or demo engine, connected accounts |
+| `GET /api/events?since=N` | Server-sent events (the office's log) |
+| `POST /api/say {text}` | Talk to Ishu (answers onboarding until the team exists; work after) |
+| `POST /api/answer {qid, value}` | Answer an onboarding question (options or text) |
+| `POST /api/chat/:agentId {text}` | Ask one desk |
+| `POST /api/approvals/:id {decision}` | Approve or reject (the blueprint, team changes, outbound actions, budget) |
+| `POST /api/office {...}` | House rules, `tier`, `aiBudgetInr`, `autoOrg`, `skin` |
+| `POST /api/connect {connection, key}` / `POST /api/disconnect` | The founder's own accounts (key stored encrypted, never returned) |
+| `GET /api/billing` | Plan estimate, wallet balance and ledger, connections needed |
+| `POST /api/wallet/topup {inr}` | Dev only today (`OFFICE_WALLET_DEV=1`); Razorpay is milestone M1 |
+| `POST /api/review` | Ask IV-Kaizen to review the team now |
+| `GET/POST /api/admin/tenants`, `POST /api/admin/accrue` | Operator: list or create offices, run wallet accrual |
 
-## Tested (19 Nov 2026, v0.2)
+## Tested (19 Nov 2026, v0.3)
 
-- `npm test`: 17 of 17 pass: the catalog, the `--public` catalog leaking no names, company design from a profile, a full job (contractor in, QA rework, delivery, retrospective, keep approved), contracts ending, org policy (core fixed, minimum staff, seat cap), rehiring with memory, policy not retrainable, auto-org, approvals, blocked propagation, hooks, budget breaker, replay and resume, plan sanitising, Claude request shapes and model lookup.
-- A six-job simulation (demo engine): contractors kept on merit, one departure per review after a long quiet spell, a former copywriter rehired with her memory, playbooks adopted and reused.
-- Browser smoke against the server (demo engine): company designed, delivered, rework seen, retrospective held, approval logged, team on the org chart, no console errors, no horizontal scroll at 390 px.
-- Production install (`npm ci --omit=dev`) of exactly what the Dockerfile copies: health, a request over the HTTP API, delivered with one rework.
-- **Not yet tested:** the Docker image build (no Docker daemon in the build session) and the Claude engine against the live API (needs Ishan's key and his yes to spend).
+- `npm test`: 27 of 27 pass, covering:
+  - onboarding: the interview, answer validation, rejecting and redrawing the blueprint
+  - the chain of command, and per-agent routing (Ishu on Opus, desks on the free model when free-first, the checker on Claude, IV-Kaizen on the free model)
+  - billing maths, and the open-model client against a fake HTTP server
+  - the earlier org, harness and Claude provider tests
+- Browser smoke against the platform server (demo engine): the operator creates an office; the founder answers 20 questions through the cards, approves the blueprint and gives a job. A desk raises a question through the chain, QA sends work back, IV-Kaizen runs the retrospective, models show on the org chart and the wallet recharge is recorded. No console errors, no horizontal scroll at 390 px.
+- `scripts/tenant.mjs seed-ishu`: IV-AI's own office drafts a 12-desk blueprint across 11 departments, with a CA and freelancers to find.
+- **Not yet tested:** live Claude and live free-model calls (they need Ishan's keys and his yes to spend), the Docker image build, and Razorpay (not built yet).

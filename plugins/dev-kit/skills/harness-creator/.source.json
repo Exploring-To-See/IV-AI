@@ -1,0 +1,13 @@
+{
+  "repo": "walkinglabs/learn-harness-engineering",
+  "commit": "f7aa3b0c7aec0a682535b37586281394e07476b7",
+  "path": "skills/harness-creator",
+  "license": "MIT",
+  "excluded": [
+    "SKILL.md.uk",
+    "SKILL.md.en",
+    "README-UK.md",
+    "agents"
+  ],
+  "installedBy": "scripts/skills-sync.mjs"
+}

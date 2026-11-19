@@ -9,7 +9,7 @@ import { createDemoProvider } from '../engine/providers/demo.mjs';
 import { createClaudeProvider, resolveModel } from '../engine/providers/claude.mjs';
 
 const catalog = JSON.parse(readFileSync(new URL('../engine/catalog.json', import.meta.url), 'utf8'));
-const BAKERY = { businessName: 'Sunrise Bakery', about: 'Neighbourhood bakery with cakes and a cafe; corporate orders; we post on Instagram', audience: 'Families and offices' };
+const BAKERY = { businessName: 'Sunrise Bakery', what: 'Cakes, breads and a small cafe for families; corporate orders for offices', kind: ['goods', 'food'], where: 'Kolkata, West Bengal', stage: 'running', teamSize: '2-5', entity: 'proprietor', gst: 'yes', books: ['vyapar'], channels: ['instagram', 'whatsapp', 'store', 'b2b'], goals: 'More corporate orders; a steady Instagram; clean monthly accounts', departments: ['marketing', 'sales', 'support', 'finance'], people: ['none'], language: ['english', 'hinglish'], way: 'Warm, honest, fresh every morning', never: 'Never promise same-day delivery', approvals: 'everything', aiBudget: 3000, tier: 'balanced', extras: 0 };
 const make = (opts = {}) => new Office({ store: new MemoryStore(), provider: createDemoProvider(), catalog, ...opts }).init();
 const finished = (office, id) => office.waitFor((s) => s.retros.some((r) => r.requestId === id) || s.requests[id]?.status === 'failed');
 
@@ -37,7 +37,7 @@ test('a --public catalog keeps the methods and drops names of people, clients an
 test('Ishu designs the company from the profile, hiring from the catalog', async () => {
   const office = await make();
   assert.equal(hiredAgents(office.state).length, 0, 'only the core three at the start');
-  await office.configure(BAKERY);
+  await office.onboardWith(BAKERY);
   const team = hiredAgents(office.state);
   assert.ok(team.length >= 3 && team.length <= 6);
   assert.ok(office.state.org?.summary);
@@ -54,7 +54,7 @@ test('Ishu designs the company from the profile, hiring from the catalog', async
 
 test('a request runs end to end: contractor, QA rework, delivery, retro, approvals', async () => {
   const office = await make();
-  await office.configure(BAKERY);
+  await office.onboardWith(BAKERY);
   const { requestId } = await office.say('Hire our first cafe manager and write the onboarding plan');
   await finished(office, requestId);
   const s = office.state;
@@ -78,7 +78,7 @@ test('a contractor not kept leaves when the job ends; rejecting a keep releases 
   const p = createDemoProvider();
   const retro = p.retro; p.retro = async (a) => ({ ...(await retro(a)), changes: [] });
   const office = await make({ provider: p });
-  await office.configure(BAKERY);
+  await office.onboardWith(BAKERY);
   const { requestId } = await office.say('Write the privacy policy and terms for our website');
   await finished(office, requestId);
   const lex = Object.values(office.state.staff).find((a) => a.roleId === 'legal');
@@ -88,7 +88,7 @@ test('a contractor not kept leaves when the job ends; rejecting a keep releases 
 
 test('policy: the core cannot be changed, the company cannot shrink below the minimum or outgrow the floor', async () => {
   const office = await make();
-  await office.configure(BAKERY);
+  await office.onboardWith(BAKERY);
   assert.equal(office.validChange({ type: 'retire', agentId: 'qa' }), false);
   assert.equal(office.validChange({ type: 'promote', agentId: 'boss' }), false);
   const staff = hiredAgents(office.state);
@@ -103,7 +103,7 @@ test('policy: the core cannot be changed, the company cannot shrink below the mi
 
 test('a former colleague is rehired with their memory and playbook', async () => {
   const office = await make();
-  await office.configure(BAKERY);
+  await office.onboardWith(BAKERY);
   const a = hiredAgents(office.state)[0];
   await office.emit('agent.retrained', { agentId: a.id, manual: 'v2 rules', version: 2, reason: 't' });
   await office.emit('memory.added', { agentId: a.id, lesson: 'keep it short' });
@@ -124,16 +124,16 @@ test('retraining changes the playbook, never the company policy', async () => {
 
 test('owner can let Ishu run the org: changes apply without approval', async () => {
   const office = await make();
-  await office.configure({ ...BAKERY, autoOrg: true });
+  await office.onboardWith({ ...BAKERY, approvals: 'minimal' });
   const { requestId } = await office.say('Write the privacy policy and terms for our website');
   await finished(office, requestId);
-  assert.equal(Object.values(office.state.approvals).filter((a) => a.kind === 'org').length, 0);
+  assert.equal(Object.values(office.state.approvals).filter((a) => a.kind === 'org' && a.id !== 'blueprint').length, 0, 'founding needs a yes; later changes do not');
   assert.equal(Object.values(office.state.staff).find((a) => a.roleId === 'legal').status, 'staff');
 });
 
 test('chat with the boss stays chat; outbound actions wait for approval', async () => {
   const office = await make();
-  await office.configure(BAKERY);
+  await office.onboardWith(BAKERY);
   assert.equal((await office.say('hi there')).kind, 'chat');
   const { requestId } = await office.say('Plan the launch of our monsoon menu on Instagram with a reel');
   await finished(office, requestId);
@@ -147,7 +147,7 @@ test('a task that keeps failing QA is blocked, and work that needs it too', asyn
   const p = createDemoProvider();
   p.check = async ({ task }) => ({ pass: task.key !== 'k1', criteria: [], fix: 'not good enough' });
   const office = await make({ provider: p });
-  await office.configure(BAKERY);
+  await office.onboardWith(BAKERY);
   const { requestId } = await office.say('Plan the launch of our monsoon menu on Instagram with a reel');
   await finished(office, requestId);
   const tasks = office.state.requests[requestId].taskIds.map((t) => office.state.tasks[t]);
@@ -161,7 +161,7 @@ test('hook failures go back to the maker without a checker call', async () => {
   const check = p.check; p.check = async (a) => { checks++; return check(a); };
   p.make = async () => ({ deliverable: 'too short', handoff: '', lessons: [] });
   const office = await make({ provider: p });
-  await office.configure(BAKERY);
+  await office.onboardWith(BAKERY);
   const { requestId } = await office.say('Write captions for our new cake range');
   await finished(office, requestId);
   assert.equal(checks, 0);
@@ -171,7 +171,7 @@ test('the budget breaker pauses the office until the owner raises it', async () 
   const p = createDemoProvider();
   const mk = p.make; p.make = async (a) => ({ ...(await mk(a)), usage: { inputTokens: 1000, outputTokens: 1000, costUsd: 0.6 } });
   const office = await make({ provider: p, config: { budgetUsd: 1 } });
-  await office.configure(BAKERY);
+  await office.onboardWith(BAKERY);
   const { requestId } = await office.say('Plan the launch of our monsoon menu on Instagram with a reel and a proposal for offices');
   for (let i = 0; i < 8 && !office.state.retros.some((r) => r.requestId === requestId); i++) {
     await Promise.race([finished(office, requestId), office.waitFor((s) => s.halted)]);
@@ -189,7 +189,7 @@ test('the whole company history replays, and an interrupted office resumes', asy
   const mk = p.make;
   p.make = async (a) => { calls++; if (calls === 2) return new Promise(() => {}); return mk(a); };
   const office = await new Office({ store, provider: p, catalog }).init();
-  await office.configure(BAKERY);
+  await office.onboardWith(BAKERY);
   const { requestId } = await office.say('Plan the launch of our monsoon menu on Instagram with a reel');
   await office.waitFor((s) => Object.values(s.tasks).some((t) => t.status === 'doing' && t.key !== 'k1'));
   const replayed = reduce(await store.load());
@@ -231,7 +231,7 @@ test('Claude provider: request shape, fallbacks, cost meter, model lookup (fake 
   } } };
   assert.throws(() => createClaudeProvider({ client: fake, model: 'm' }), /prices/);
   const p = createClaudeProvider({ client: fake, model: 'test-model', prices: [4, 20] });
-  const out = await p.designOrg({ office: BAKERY, digest: 'roles', workflows: [], min: 3, max: 6 });
+  const out = await p.blueprint({ office: {}, answers: BAKERY, digest: 'roles', workflows: [], min: 3, max: 6 });
   assert.equal(sent[0].model, 'test-model');
   assert.equal(sent[0].fallbacks, 'default');
   assert.ok(sent[0].output_config.format);
@@ -240,4 +240,60 @@ test('Claude provider: request shape, fallbacks, cost meter, model lookup (fake 
   await assert.rejects(refused.retro({ office: {}, tasks: [], team: [], playbooks: [], digest: '', seatsLeft: 1 }), /declined/);
   const list = [{ id: 'x-opus-old', created_at: '2026-01-01T00:00:00Z' }, { id: 'x-opus-new', created_at: '2026-09-01T00:00:00Z' }, { id: 'x-sonnet', created_at: '2026-10-01T00:00:00Z' }];
   assert.equal(await resolveModel({ models: { list: async function* () { yield* list; } } }), 'x-opus-new');
+});
+
+test('Ishu onboards by interview: nothing is built until the founder approves the blueprint', async () => {
+  const office = await make();
+  await office.start();
+  const first = office.state.chats.boss.at(-1);
+  assert.equal(first.question.id, 'businessName');
+  assert.equal((await office.say('Plan our Diwali campaign'))?.kind, undefined, 'work before onboarding is treated as an answer');
+  assert.equal(office.state.onboarding.answers.businessName, 'Plan our Diwali campaign');
+  assert.equal(hiredAgents(office.state).length, 0);
+  await office.answer('what', 'Handmade soaps for gifting');
+  await office.answer('kind', ['goods']);
+  assert.equal(office.state.chats.boss.at(-1).question.id, 'where');
+  await office.answer('aiBudget', '500');   // out of order is fine; invalid is refused
+  assert.equal(office.state.onboarding.answers.aiBudget, undefined);
+  assert.match(office.state.chats.boss.at(-2).text, /minimum is ₹2,500/);
+  const { aiBudget, tier, ...rest } = BAKERY;
+  for (const [k, v] of Object.entries({ ...rest, aiBudget, tier })) if (!(k in office.state.onboarding.answers)) await office.answer(k, v);
+  assert.ok(office.state.onboarding.blueprint, 'blueprint drafted when the last answer came in');
+  assert.equal(office.state.approvals.blueprint.status, 'pending');
+  assert.equal(hiredAgents(office.state).length, 0, 'still nobody hired');
+  await office.decide('blueprint', 'rejected');
+  assert.equal(office.state.onboarding.reopened, true);
+  await office.say('Add a legal desk please');
+  assert.equal(office.state.approvals.blueprint.status, 'pending', 'redrawn and waiting again');
+  await office.decide('blueprint', 'approved');
+  assert.ok(hiredAgents(office.state).length >= 3);
+});
+
+test('chain of command: Ishu briefs the manager, the manager briefs desks, questions go back up', async () => {
+  const office = await make();
+  await office.onboardWith(BAKERY);
+  const { requestId } = await office.say('Write a proposal for corporate catering clients');
+  await finished(office, requestId);
+  const mail = office.state.mail.map((m) => `${m.from}>${m.to}`);
+  assert.ok(mail.includes('boss>manager'));
+  assert.ok(mail.some((m) => m.startsWith('manager>a_')), 'briefs come from the manager');
+  assert.ok(mail.includes('kaizen>manager'), 'IV-Kaizen reports improvements to the manager');
+  assert.ok(office.state.questions.length >= 1, 'a desk asked the founder something');
+  assert.ok(office.state.chats.boss.some((m) => /needs your input/.test(m.text)));
+});
+
+test('routing: each step runs on its agent\'s model and provider, falling back when not connected', async () => {
+  const calls = [];
+  const spy = (name) => new Proxy(createDemoProvider(), { get: (t, op) => (typeof t[op] === 'function' ? (args) => { calls.push([name, op, args.route?.text]); return t[op](args); } : t[op]) });
+  const office = await new Office({ store: new MemoryStore(), provider: spy('demo'), providers: { anthropic: spy('anthropic'), 'google-ai-studio': spy('gemini') }, catalog }).init();
+  await office.onboardWith({ ...BAKERY, tier: 'free-first' });
+  await office.configure({ connected: ['anthropic', 'google-ai-studio'] });
+  const { requestId } = await office.say('Write captions for our new cake range');
+  await finished(office, requestId);
+  const by = (op) => calls.filter((c) => c[1] === op);
+  assert.ok(by('blueprint').every((c) => c[0] === 'anthropic' && c[2] === 'claude:opus'), 'Ishu designs on Opus');
+  assert.ok(by('plan').every((c) => c[0] === 'anthropic'), 'the manager plans on Claude');
+  assert.ok(by('make').some((c) => c[0] === 'gemini'), 'free-first desks write on the free model');
+  assert.ok(by('check').every((c) => c[0] === 'anthropic'), 'the checker stays on Claude');
+  assert.ok(by('retro').every((c) => c[0] === 'gemini'), 'IV-Kaizen improves the team on the free model');
 });

@@ -7,7 +7,9 @@
 export function emptyState() {
   return {
     profile: null,          // business profile (house rules)
-    org: null,              // { summary, at } once Ishu has designed the company
+    onboarding: { answers: {}, blueprint: null, reopened: false },  // Ishu's interview with the founder
+    org: null,              // { summary, direction, vendors, at } once the founder approved the blueprint
+    questions: [],          // questions the desks sent up for the founder
     staff: {},              // agentId -> hired agent (staff, contractor or retired)
     perf: {},               // agentId -> scorecard
     playbooks: {},          // id -> adopted company playbook (an SOP the planner reuses)
@@ -41,8 +43,23 @@ export function apply(s, e) {
       break;
 
     // ---------- the living org ----------
+    case 'onboarding.answered':
+      s.onboarding.answers[d.qid] = d.value;
+      break;
+    case 'onboarding.blueprint':
+      s.onboarding.blueprint = d.blueprint;
+      s.onboarding.reopened = false;
+      break;
+    case 'onboarding.reopened':
+      s.onboarding.reopened = true;
+      s.onboarding.blueprint = null;
+      break;
+    case 'question.raised':
+      s.questions.push({ ...d, at: e.at });
+      if (s.questions.length > 50) s.questions.shift();
+      break;
     case 'org.designed':
-      s.org = { summary: d.summary, at: e.at };
+      s.org = { summary: d.summary, direction: d.direction || [], vendors: d.vendors || [], at: e.at };
       break;
     case 'agent.hired': {
       const a = d.agent;
@@ -199,7 +216,7 @@ export function apply(s, e) {
       break;
     }
     case 'chat.message':
-      (s.chats[d.thread] ||= []).push({ from: d.from, text: d.text, at: e.at, requestId: d.requestId });
+      (s.chats[d.thread] ||= []).push({ from: d.from, text: d.text, at: e.at, requestId: d.requestId, question: d.question || null });
       break;
     case 'usage':
       s.usage.inputTokens += d.inputTokens || 0;

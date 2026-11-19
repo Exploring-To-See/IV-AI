@@ -1,4 +1,4 @@
-# IV-AI Office (AI-native office product)
+# IV-AI Office (the IV-AI platform)
 
 | Field | Value |
 |---|---|
@@ -7,13 +7,13 @@
 | kind | template |
 | bucket | Client delivery playbooks (`client-delivery`) |
 | status | active |
-| summary | IV-AI product built 19 Nov 2026: an AI company for any business. Ishu (Ishan clone) designs the team from the IV-AI library (a catalog of the repo roles, skills and workflows) to fit the business, brings in contractors when nobody has the skills, and after every job runs a retrospective: desks retrained (versioned playbooks), playbooks adopted, hires, promotions and departures proposed from scorecards. IV-Check verifies every piece; approvals gate team changes and anything outbound; all live on a pixel office floor. Event-sourced harness, self-hosted in Docker, demo mode with no key. |
+| summary | IV-AI product (19 Nov 2026): AI agent teams for any Indian business on Ishan server iv-ai. Ishu, the AI CEO, onboards founders by questionnaire and drafts a blueprint they approve; IV-Manager (harness engineer) runs desks hired from the IV-AI library; IV-Check verifies, IV-Libra remembers, IV-Kaizen improves the team on the best free model. Each agent is routed to a model by tier (Claude families, free and open models, open media models). Multi-founder server with encrypted keys; founders pay providers directly, IV-AI charges server share at cost plus 5% through a closed-loop wallet. First office: ISHU AI Agentic Team. |
 | useWhen | Giving a business (or one of Ishan productions) an agent team it can brief, watch and collect work from; demoing IV-AI to buyers; or as the base for the hosted Office Cloud. |
 | compare | /team builds a specialist team inside Claude Code for one task; IV-AI Office builds and grows a standing company for a business, hiring from the same roster and kits, with a harness, approvals and hosting. Inspired by munder-difflin (office and clone), learn-harness-engineering (harness, loops) and mailflare (hosting model); no code copied. |
-| tags | agents, product, harness, office, org-design, business |
+| tags | agents, product, harness, platform, business, india |
 | priority | 0 |
 | kit | — |
-| repoPaths | `apps/office/README.md`, `apps/office/engine/harness.mjs`, `apps/office/scripts/build-catalog.mjs`, `apps/office/docs/PRODUCT.md` |
+| repoPaths | `apps/office/README.md`, `apps/office/docs/PLATFORM.md`, `apps/office/engine/harness.mjs`, `apps/office/platform.mjs`, `productions/ishu-ai/CHARTER.md` |
 | basis | read |
 | confidence | high |
 | health | — |
@@ -31,7 +31,7 @@
 
 ## How to use
 
-Try the demo artifact. Run it: cd apps/office; npm install; npm start (demo) or set ANTHROPIC_API_KEY, OFFICE_PRICE_IN and OFFICE_PRICE_OUT for real work. Rebuild the talent pool after kits change: node apps/office/scripts/build-catalog.mjs (add --public for any build that leaves the private repo). Host: docker compose up -d --build. Read apps/office/README.md and docs/PRODUCT.md, HARNESS.md, DEPLOY.md.
+Plan: apps/office/docs/PLATFORM.md. Server setup: apps/office/docs/SETUP-STUDENT.md. Local: cd apps/office; npm install; npm test; npm start; create an office with the admin token (README). Seed IV-AI own office: node scripts/tenant.mjs seed-ishu. Demo: the artifact link.
 
 ## Install and setup
 

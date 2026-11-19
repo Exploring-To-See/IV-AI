@@ -62,3 +62,12 @@ What follows from it (built as v0.1 in `apps/office/`, details in its `docs/PROD
 - **Harness first:** quality comes from the harness in code (separate checker, hooks, scope limits, event log, approvals, budget), not from prompts.
 - **Distribution like Mailflare:** one office per container, self-host or our hosted Office Cloud. Prices and the licence model are open decisions for Ishan, to be set after measuring cost per request on live runs.
 - **The team is built, not fixed (same day, Ishan):** "Rather than creating agents upfront, how about Ishu the boss using the IV-AI repo and stored data/skill/agents/workflows prepares the team and agents for the business as per their need? And it keeps evolving and getting better like a real company does." So the IV-AI library becomes the product's talent pool: Ishu designs each business's team from it and improves the company after every job (v0.2). Customer builds use a `--public` catalog that keeps the methods and drops the names of Ishan's clients and productions.
+
+## 19 Nov (later): the IV-AI platform and its money
+
+Ishan: Ishu acts as AI CEO, onboards any Indian business (digital or physical, goods or services) by questionnaire rather than assumption, plans the team on Opus at high effort, puts a manager with harness-engineering skills over sub-agents built from the repo, assigns each agent the right model from free to premium, and keeps a self-improving team on the best free model. It runs on his own server, `iv-ai`. Founders pay for their own AI; IV-AI charges the server at cost plus a 5% hosting fee through a top-up wallet. The first office is his own ISHU AI Agentic Team, at ₹10k a month.
+
+Decided from the facts (19 Nov):
+- Founders' AI runs on **their own Claude API accounts**, not Claude Pro: consumer subscriptions are not allowed in third-party products (2026). The ₹2,500 minimum is an API budget.
+- The **wallet is closed-loop** (pays only IV-AI's server share and fee), which keeps it outside RBI's PPI authorisation; confirm with a CA.
+- At 5% alone, covering ₹10,000 a month needs roughly 40 to 80 founders depending on their spend; a monthly minimum fee or a setup fee are the levers (Ishan decides; see `apps/office/docs/PLATFORM.md`).

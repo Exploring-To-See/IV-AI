@@ -18,11 +18,16 @@
 // a spend budget and an approvals queue. Isomorphic: no Node imports.
 
 import {
-  CORE, BOSS_ID, QA_ID, LIBRARIAN_ID, NOT_HIREABLE, MAX_STAFF, ACCENTS, ROLE_NAMES,
-  findAgent, hiredAgents, freeSeat, roomFor, skillCards, catalogDigest,
+  CORE, BOSS_ID, MANAGER_ID, KAIZEN_ID, QA_ID, LIBRARIAN_ID, NOT_HIREABLE, MAX_STAFF, ACCENTS, ROLE_NAMES,
+  findAgent, hiredAgents, activeAgents, freeSeat, roomFor, skillCards, catalogDigest,
 } from './roster.mjs';
 import { emptyState, apply } from './state.mjs';
 import { runHooks } from './hooks.mjs';
+import { assignModel, assignTeam, optionById, connectionsNeeded } from './models.mjs';
+import { QUESTIONS, nextQuestion, validateAnswer, profileFrom, progress } from './onboarding.mjs';
+
+// Which agent does each model call (the router picks that agent's model).
+const OP_AGENT = { triage: BOSS_ID, blueprint: BOSS_ID, deliver: BOSS_ID, plan: MANAGER_ID, check: QA_ID, retro: KAIZEN_ID };
 
 export const DEFAULT_CONFIG = {
   maxTasks: 6,              // scope: a request becomes at most this many tasks
@@ -39,9 +44,12 @@ const rid = (p) => `${p}_${Date.now().toString(36)}${Math.random().toString(36).
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'agent';
 
 export class Office {
-  constructor({ store, provider, catalog = { roles: [], skills: [], workflows: [] }, config = {}, now = () => Date.now(), sleep } = {}) {
+  // provider: one provider for every call (demo mode, tests). providers: { anthropic, 'google-ai-studio',
+  // openrouter, ollama } for live mode; each call goes to the provider of the model its agent is assigned.
+  constructor({ store, provider, providers = {}, catalog = { roles: [], skills: [], workflows: [] }, config = {}, now = () => Date.now(), sleep } = {}) {
     this.store = store;
     this.provider = provider;
+    this.providers = providers;
     this.catalog = catalog;
     this.config = { ...DEFAULT_CONFIG, ...config };
     this.now = now;
@@ -78,20 +86,120 @@ export class Office {
   }
 
   async pace(mult = 1) { if (this.config.paceMs) await this.sleep(this.config.paceMs * mult); }
-  budget() { return Number(this.state.profile?.budgetUsd ?? this.config.budgetUsd); }
+  // The AI budget in USD (usage is metered in USD): the founder's monthly rupee budget
+  // converted at the operator's rate when both are known, else the configured cap.
+  budget() {
+    const p = this.state.profile || {};
+    if (p.budgetUsd != null) return Number(p.budgetUsd);
+    if (p.aiBudgetInr && this.config.usdInr) return p.aiBudgetInr / this.config.usdInr;
+    return Number(this.config.budgetUsd);
+  }
+
+  // ---------- model routing ----------
+  routeFor(agentId) {
+    const p = this.state.profile || {};
+    const agent = findAgent(this.state, agentId) || CORE[0];
+    return assignModel(agent, { tier: p.tier || 'balanced', connected: new Set(p.connected || ['anthropic']) });
+  }
+  teamModels() {
+    const p = this.state.profile || {};
+    return assignTeam(activeAgents(this.state), { tier: p.tier || 'balanced', connected: new Set(p.connected || ['anthropic']) });
+  }
+  providerFor(route) {
+    const opt = optionById(route.text);
+    const key = opt?.provider === 'anthropic' ? 'anthropic' : opt?.needs;
+    if (this.providers[key]) return { provider: this.providers[key], route };
+    // The chosen account is not connected on this server: fall back to cheap Claude, then the default.
+    if (this.providers.anthropic) return { provider: this.providers.anthropic, route: { ...route, text: key === 'anthropic' ? route.text : 'claude:haiku' } };
+    return { provider: this.provider, route };
+  }
+
+  // ---------- onboarding: Ishu interviews the founder before anything is built ----------
+  async start() {
+    if (this.state.org || (this.state.chats[BOSS_ID] || []).length) return;
+    await this.askNext();
+  }
+
+  async askNext() {
+    const q = nextQuestion(this.state.onboarding.answers);
+    if (!q) return this.finishOnboarding();
+    const { done, total } = progress(this.state.onboarding.answers);
+    await this.emit('chat.message', { thread: BOSS_ID, from: BOSS_ID, text: q.ask,
+      question: { id: q.id, type: q.type, options: q.options || null, min: q.min ?? null, section: q.section, step: done + 1, of: total } });
+  }
+
+  async answer(qid, raw, from = 'owner') {
+    const q = QUESTIONS.find((x) => x.id === qid);
+    if (!q) throw new Error(`No question ${qid}`);
+    const shown = Array.isArray(raw) ? raw.map((v) => q.options?.find((o) => o.value === v)?.label || v).join(', ') : String(raw);
+    await this.emit('chat.message', { thread: BOSS_ID, from, text: shown });
+    const v = validateAnswer(q, raw);
+    if (!v.ok) { await this.bossSays(v.error); return this.askNext(); }
+    await this.emit('onboarding.answered', { qid, value: v.value });
+    return this.askNext();
+  }
+
+  // Free text during onboarding: it answers the current question (or, after a rejected blueprint, says what to change).
+  async onboard(text, from = 'owner') {
+    if (this.state.onboarding.reopened) {
+      await this.emit('chat.message', { thread: BOSS_ID, from, text });
+      await this.emit('onboarding.answered', { qid: 'changes', value: [this.state.onboarding.answers.changes, text].filter(Boolean).join('\n') });
+      return this.finishOnboarding();
+    }
+    if (this.state.onboarding.blueprint && !this.state.org) {
+      await this.emit('chat.message', { thread: BOSS_ID, from, text });
+      return this.bossSays('Your team blueprint is waiting in Approvals. Approve it and I will hire the team, or reject it and tell me what to change.');
+    }
+    const q = nextQuestion(this.state.onboarding.answers);
+    if (!q) return this.finishOnboarding();
+    return this.answer(q.id, text, from);
+  }
+
+  // Seeding a tenant from a file of answers (and tests): answer everything, then draft the blueprint.
+  async onboardWith(answers, { approve = true } = {}) {
+    for (const q of QUESTIONS) {
+      if (!(q.id in answers) || (q.when && !q.when(answers))) continue;
+      const v = validateAnswer(q, answers[q.id]);
+      if (!v.ok) throw new Error(`${q.id}: ${v.error}`);
+      await this.emit('onboarding.answered', { qid: q.id, value: v.value });
+    }
+    if (nextQuestion(this.state.onboarding.answers)) throw new Error(`onboarding incomplete: ${nextQuestion(this.state.onboarding.answers).id}`);
+    await this.finishOnboarding();
+    if (approve) await this.decide('blueprint', 'approved', 'seed');
+  }
+
+  async finishOnboarding() {
+    const answers = this.state.onboarding.answers;
+    const profile = profileFrom(answers);
+    await this.emit('office.configured', profile);
+    await this.emit('agent.status', { agentId: BOSS_ID, status: 'meeting', note: 'Designing your team' });
+    await this.bossSays('Thank you. I have what I need. Give me a moment to design your team from the IV-AI library.');
+    await this.pace(1.5);
+    const [min, max] = this.config.foundingTeam;
+    const out = await this.call(null, 'blueprint', { answers, roles: this.hireableRoles(), digest: catalogDigest(this.catalog), workflows: this.catalog.workflows || [], min, max });
+    const roles = new Set(this.hireableRoles().map((r) => r.id));
+    const hires = (out.hires || []).filter((h) => h && (roles.has(h.roleId) || h.title)).slice(0, 12);
+    const blueprint = { summary: out.summary, direction: out.direction || [], departments: out.departments || [], hires, vendors: out.vendors || [] };
+    await this.emit('onboarding.blueprint', { blueprint });
+    const models = hires.map((h) => assignModel({ id: 'x', roleId: h.roleId, title: h.title, skills: h.skills }, { tier: profile.tier, connected: new Set(profile.connected || ['anthropic']) }));
+    await this.emit('approval.requested', { id: 'blueprint', kind: 'org', change: { type: 'blueprint' }, action: `Approve the team blueprint: ${hires.length} people under a manager`, reason: blueprint.summary });
+    const roleTitle = (h) => h.title || this.hireableRoles().find((r) => r.id === h.roleId)?.title || h.roleId;
+    await this.bossSays(`Here is the team I propose.\n\n${blueprint.summary}\n\n**90-day direction**\n${blueprint.direction.map((d) => `- ${d}`).join('\n') || '- (from your goals)'}\n\n**Team** (plus me, IV-Manager, IV-Check, IV-Libra and IV-Kaizen)\n${hires.map((h, i) => `- ${ROLE_NAMES[h.roleId] || h.name || roleTitle(h)}, ${roleTitle(h)}: ${h.why || ''} · ${optionById(models[i].text)?.label}`).join('\n')}\n\n${blueprint.vendors.length ? `**Real people and businesses to find**\n${blueprint.vendors.map((v) => `- ${v}`).join('\n')}\n\n` : ''}**Monthly AI budget:** ₹${profile.aiBudgetInr.toLocaleString('en-IN')} on your own Claude account (${profile.tier} tier).\n\nApprove it in Approvals and I will hire the team, or reject it and tell me what to change.`);
+    await this.emit('agent.idle', { agentId: BOSS_ID, note: 'Waiting for your approval' });
+  }
   recentChat(thread, n = 10) { return (this.state.chats[thread] || []).slice(-n).map((m) => ({ from: m.from, text: m.text })); }
   hireableRoles() { return (this.catalog.roles || []).filter((r) => !NOT_HIREABLE.includes(r.id)); }
   bossSays(text, requestId) { return this.emit('chat.message', { thread: BOSS_ID, from: BOSS_ID, text, requestId }); }
 
   // ---------- owner-facing actions ----------
+  // Settings changes after onboarding (house rules, tier, connected accounts, autoOrg...).
   async configure(profile) {
     await this.emit('office.configured', profile);
-    const p = this.state.profile || {};
-    if (!this.state.org && p.businessName && (p.about || p.audience)) await this.designOrg('the business profile was set');
     return this.state.profile;
   }
 
   async say(text, from = 'owner') {
+    if (!this.state.org) return this.onboard(text, from);   // nothing is built before onboarding
     await this.emit('chat.message', { thread: BOSS_ID, from, text });
     const triage = await this.call(null, 'triage', { message: text, history: this.recentChat(BOSS_ID) });
     if (triage.kind === 'work') {
@@ -116,6 +224,7 @@ export class Office {
     if (agentId === BOSS_ID) return this.say(text, from);
     await this.emit('chat.message', { thread: agentId, from, text });
     const out = await this.call(null, 'chat', { agent, cards: skillCards(this.catalog, agent.skills), message: text, history: this.recentChat(agentId),
+      agentId,
       memory: (this.state.memory[agentId] || []).slice(-8).map((m) => m.lesson) });
     await this.emit('chat.message', { thread: agentId, from: agentId, text: out.reply });
     return { kind: 'chat' };
@@ -129,6 +238,11 @@ export class Office {
       await this.emit('office.configured', { budgetUsd: a.newBudgetUsd || this.budget() * 2 });
     }
     await this.emit('approval.decided', { id: approvalId, decision, by });
+    if (approvalId === 'blueprint') {
+      if (decision === 'approved') return this.designOrg(this.state.onboarding.blueprint);
+      await this.emit('onboarding.reopened', {});
+      return this.bossSays('No problem. Tell me what to change (a department, a hire, the budget, the tier) and I will redraw it.');
+    }
     if (a.kind === 'org') {
       if (decision === 'approved') await this.applyChange(a.change, 'approved by the owner');
       else if (a.change.type === 'convert') await this.release(a.change.agentId, 'the owner chose not to keep this contractor');
@@ -146,33 +260,24 @@ export class Office {
   async reviewTeam() { return this.retro(null); }
 
   // ---------- the company: design, hire, change ----------
-  async designOrg(reason, request) {
-    if (this.state.org) return;
+  // Builds the company from the blueprint the founder approved.
+  async designOrg(blueprint) {
+    if (this.state.org || !blueprint) return;
     if (this.designing) return this.designing;
     this.designing = (async () => {
-      await this.emit('agent.status', { agentId: BOSS_ID, status: 'meeting', note: 'Designing the company' });
-      await this.pace(1.5);
-      const [min, max] = this.config.foundingTeam;
-      const out = await this.call(null, 'designOrg', { request, roles: this.hireableRoles(), digest: catalogDigest(this.catalog),
-        skillIds: (this.catalog.skills || []).map((s) => s.id), workflows: this.catalog.workflows || [], min, max });
+      await this.emit('agent.status', { agentId: BOSS_ID, status: 'meeting', note: 'Hiring your team' });
+      await this.pace(1);
       const hires = [];
-      for (const spec of (out.hires || []).slice(0, max)) {
+      for (const spec of blueprint.hires || []) {
         const a = await this.hire(spec, 'staff', `founding team: ${spec.why || 'needed for this business'}`);
         if (a) hires.push(a);
       }
-      if (hires.length < min) {
-        // Never start a company with fewer than `min` people: fill from the best-matching roles.
-        for (const r of this.hireableRoles()) {
-          if (hires.length >= min) break;
-          if (hires.some((h) => h.roleId === r.id)) continue;
-          const a = await this.hire({ roleId: r.id }, 'staff', 'founding team (filled to the minimum)');
-          if (a) hires.push(a);
-        }
-      }
-      await this.emit('org.designed', { summary: out.summary, hires: hires.map((h) => h.id), reason });
-      await this.bossSays(`${out.summary}\n\n${hires.map((h) => `- **${h.name}**, ${h.title}: ${h.mandate}`).join('\n')}\n\nI will add people when the work needs them and review the team after every delivery.`);
+      await this.emit('org.designed', { summary: blueprint.summary, hires: hires.map((h) => h.id), direction: blueprint.direction, vendors: blueprint.vendors });
+      const conns = connectionsNeeded(this.teamModels()).filter((c) => c.url);
+      await this.bossSays(`Your team is hired: ${hires.map((h) => `**${h.name}** (${h.title})`).join(', ')}. IV-Manager runs them day to day and reports to me; I report to you.\n\n${conns.length ? `**Connect these accounts** in Office (you sign in yourself; keys are stored encrypted):\n${conns.map((c) => `- ${c.label}${c.required ? ' (required)' : ''}`).join('\n')}\n\n` : ''}Give me the first job, or start with one of the suggestions.`);
       await this.pace(2);
       for (const h of hires) await this.emit('agent.idle', { agentId: h.id, note: 'Settled in' });
+      await this.emit('agent.idle', { agentId: BOSS_ID, note: 'Ready' });
     })();
     try { await this.designing; } finally { this.designing = null; }
   }
@@ -257,7 +362,9 @@ export class Office {
   // The retrospective: how a real company gets better.
   async retro(requestId) {
     if (!this.state.org) return;
-    await this.emit('agent.status', { agentId: BOSS_ID, status: 'meeting', note: 'Team retrospective' });
+    // IV-Kaizen studies the job; the manager applies what is safe; people changes go up to Ishu and the founder.
+    await this.emit('agent.status', { agentId: KAIZEN_ID, status: 'meeting', note: 'Retrospective' });
+    await this.emit('agent.status', { agentId: MANAGER_ID, status: 'meeting', note: 'Retrospective' });
     await this.pace(1.5);
     const s = this.state;
     const req = requestId ? s.requests[requestId] : null;
@@ -275,6 +382,7 @@ export class Office {
       team, playbooks: Object.values(s.playbooks).map((p) => ({ id: p.id, title: p.title })), roles: this.hireableRoles(), digest: catalogDigest(this.catalog),
       seatsLeft: MAX_STAFF - hiredAgents(s).length,
     });
+    await this.emit('mail.sent', { from: KAIZEN_ID, to: MANAGER_ID, subject: 'Improvement proposals' });
     const applied = []; const proposed = [];
     // Automatic and logged: retraining (playbook-level only; company policy stays in code) and playbooks.
     for (const r of out.retrain || []) {
@@ -310,8 +418,10 @@ export class Office {
       }
     }
     await this.emit('retro.held', { requestId, summary: out.summary, applied, proposed });
+    if (proposed.length) await this.emit('mail.sent', { from: MANAGER_ID, to: BOSS_ID, subject: `${proposed.length} team change(s) for the founder` });
     const lines = [...applied.map((x) => `- Done: ${x}`), ...proposed.map((x) => `- Needs your yes: ${x}`)];
-    await this.bossSays(`Retrospective${req ? ` on "${req.text.slice(0, 60)}"` : ''}: ${out.summary}${lines.length ? `\n\n${lines.join('\n')}` : ''}`, requestId);
+    await this.bossSays(`Retrospective by IV-Kaizen${req ? ` on "${req.text.slice(0, 60)}"` : ''}: ${out.summary}${lines.length ? `\n\n${lines.join('\n')}` : ''}`, requestId);
+    for (const id of [KAIZEN_ID, MANAGER_ID]) await this.emit('agent.idle', { agentId: id, note: 'Back at the desk' });
     await this.emit('agent.idle', { agentId: BOSS_ID, note: 'Back at the desk' });
   }
 
@@ -322,7 +432,7 @@ export class Office {
     try {
       const req = this.state.requests[requestId];
       if (!req) return;
-      if (!this.state.org) await this.designOrg('the first request arrived', req.text);
+      if (!this.state.org) throw new Error('the team is not set up yet; finish onboarding with Ishu first');
       if (!resume || req.status === 'planning' || !req.taskIds?.length) await this.plan(req);
       else {
         for (const id of req.taskIds) {
@@ -342,7 +452,9 @@ export class Office {
   }
 
   async plan(req) {
-    await this.emit('agent.status', { agentId: BOSS_ID, status: 'meeting', note: 'Planning in the war room' });
+    await this.emit('mail.sent', { from: BOSS_ID, to: MANAGER_ID, subject: `Request: ${req.text.slice(0, 60)}` });
+    await this.emit('agent.status', { agentId: BOSS_ID, status: 'meeting', note: 'Briefing the manager' });
+    await this.emit('agent.status', { agentId: MANAGER_ID, status: 'meeting', note: 'Planning in the war room' });
     await this.pace(1.5);
     const staff = hiredAgents(this.state).map((a) => ({ id: a.id, name: a.name, title: a.title, roleId: a.roleId, mandate: a.mandate, skills: a.skills, lead: !!a.lead }));
     const out = await this.call(req.id, 'plan', {
@@ -379,6 +491,8 @@ export class Office {
     if (pb) await this.emit('playbook.used', { id: pb, requestId: req.id });
     await this.emit('plan.made', { requestId: req.id, summary: out.summary, taskIds: tasks.map((t) => t.id), playbookId: pb });
     for (const a of Object.values(hiredNow)) await this.emit('agent.idle', { agentId: a, note: 'Ready' });
+    await this.emit('agent.idle', { agentId: MANAGER_ID, note: 'Plan out; watching the floor' });
+    await this.emit('agent.idle', { agentId: BOSS_ID, note: 'Waiting for the team' });
     const lines = tasks.map((t, i) => { const a = this.state.staff[t.owner]; return `${i + 1}. **${a.name}**${a.status === 'contractor' ? ' (contractor)' : ''}: ${t.title}`; }).join('\n');
     await this.bossSays(`${out.summary}${pb ? ` Using our playbook "${this.state.playbooks[pb].title}".` : ''}\n\n${lines}\n\nEvery piece goes through IV-Check before it reaches you.`, req.id);
   }
@@ -417,7 +531,7 @@ export class Office {
     let fix = null;
     for (let attempt = t.attempts + 1; attempt <= this.config.maxAttempts; attempt++) {
       await this.budgetGate(t.requestId);
-      await this.emit('mail.sent', { from: BOSS_ID, to: agent.id, subject: attempt === 1 ? `Brief: ${t.title}` : `Rework: ${t.title}` });
+      await this.emit('mail.sent', { from: MANAGER_ID, to: agent.id, subject: attempt === 1 ? `Brief: ${t.title}` : `Rework: ${t.title}` });
       await this.emit('task.started', { taskId, agentId: agent.id, attempt });
       await this.pace(2);
       const inputs = t.deps.map((d) => this.state.tasks[d]).map((d) => ({
@@ -425,9 +539,17 @@ export class Office {
       }));
       const made = await this.call(t.requestId, 'make', {
         agent: findAgent(this.state, agent.id), cards: skillCards(this.catalog, agent.skills), task: t, inputs, fix,
-        memory: (this.state.memory[agent.id] || []).slice(-8).map((m) => m.lesson),
+        memory: (this.state.memory[agent.id] || []).slice(-8).map((m) => m.lesson), agentId: agent.id,
       });
       await this.emit('task.submitted', { taskId, agentId: agent.id, deliverable: made.deliverable, handoff: made.handoff });
+      // Questions only the founder can answer go up the chain: desk -> manager -> Ishu -> founder.
+      const qs = (made.questions || []).map((q) => String(q).trim()).filter(Boolean).slice(0, 3);
+      if (qs.length && attempt === 1) {
+        await this.emit('question.raised', { taskId, agentId: agent.id, requestId: t.requestId, questions: qs });
+        await this.emit('mail.sent', { from: agent.id, to: MANAGER_ID, subject: 'Question for the founder' });
+        await this.emit('mail.sent', { from: MANAGER_ID, to: BOSS_ID, subject: 'Question for the founder' });
+        await this.bossSays(`${agent.name} needs your input on "${t.title}" (the draft marks these as [NEED: ...] meanwhile):\n${qs.map((q) => `- ${q}`).join('\n')}`, t.requestId);
+      }
       await this.emit('mail.sent', { from: agent.id, to: QA_ID, subject: `For QA: ${t.title}` });
       t = this.state.tasks[taskId];
       const hooks = runHooks(made.deliverable, t);
@@ -437,12 +559,12 @@ export class Office {
       if (!hooks.pass) verdict = { pass: false, criteria: [], fix: `Hook checks failed: ${hooks.fix}` };
       else {
         const warnings = hooks.checks.filter((c) => !c.ok).map((c) => c.note);
-        verdict = await this.call(t.requestId, 'check', { task: t, deliverable: made.deliverable, warnings });
+        verdict = await this.call(t.requestId, 'check', { task: t, deliverable: made.deliverable, warnings, agentId: QA_ID });
       }
       await this.emit('task.checked', { taskId, pass: verdict.pass, criteria: verdict.criteria, fix: verdict.fix });
       if (verdict.pass) {
         await this.emit('task.done', { taskId, agentId: agent.id });
-        await this.emit('mail.sent', { from: agent.id, to: BOSS_ID, subject: `Done: ${t.title}` });
+        await this.emit('mail.sent', { from: agent.id, to: MANAGER_ID, subject: `Done: ${t.title}` });
         await this.fileLessons(agent, taskId, made.lessons);
         if (t.externalAction) await this.emit('approval.requested', { id: rid('ap'), kind: 'action', taskId: t.id, requestId: t.requestId,
           action: t.externalAction, reason: `${agent.name} prepared it; it leaves the office, so it needs you.` });
@@ -458,7 +580,7 @@ export class Office {
       }
     }
     await this.emit('task.blocked', { taskId, agentId: agent.id, reason: `failed QA ${this.config.maxAttempts} times: ${fix}` });
-    await this.emit('mail.sent', { from: agent.id, to: BOSS_ID, subject: `Blocked: ${t.title}` });
+    await this.emit('mail.sent', { from: agent.id, to: MANAGER_ID, subject: `Blocked: ${t.title}` });
     await this.pace(1);
     await this.emit('agent.idle', { agentId: agent.id, note: 'Blocked, waiting for the boss' });
   }
@@ -507,8 +629,11 @@ export class Office {
       this.calls[requestId] = (this.calls[requestId] || 0) + 1;
       if (this.calls[requestId] > this.config.maxCallsPerRequest) throw new Error(`call cap of ${this.config.maxCallsPerRequest} reached for this request`);
     }
-    const out = await this.provider[op]({ ...args, office: this.state.profile || {} });
-    if (out?.usage) await this.emit('usage', { op, ...out.usage });
+    // Route: the agent doing this step decides the model (models.mjs); its provider runs it.
+    const agentId = args.agentId || OP_AGENT[op] || BOSS_ID;
+    const { provider, route } = this.providerFor(this.routeFor(agentId));
+    const out = await provider[op]({ ...args, route, office: this.state.profile || {} });
+    if (out?.usage) await this.emit('usage', { op, agentId, ...out.usage });
     return out;
   }
 }

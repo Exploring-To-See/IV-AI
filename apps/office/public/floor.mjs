@@ -2,7 +2,7 @@
 // where an agent stands, what its monitor shows and every flying envelope comes from
 // a real event (task started, handed to QA, reworked, mailed, filed).
 
-import { ROOMS, CORE, SEATS, STATIONS, BOSS_ID, QA_ID, LIBRARIAN_ID, activeAgents, findAgent } from './engine/roster.mjs';
+import { ROOMS, CORE, SEATS, STATIONS, BOSS_ID, MANAGER_ID, KAIZEN_ID, QA_ID, LIBRARIAN_ID, activeAgents, findAgent } from './engine/roster.mjs';
 import { drawBot, drawPerson, BASE } from './sprites.mjs';
 
 const T = 16;            // art pixels per tile
@@ -93,6 +93,8 @@ export class Floor {
     if (status === 'handing-in') return spread(STATIONS.qaDrop, i);
     if (status === 'reporting') return spread(STATIONS.bossDoor, i);
     if (agent.id === BOSS_ID && (status === 'meeting' || status === 'planning')) return STATIONS.meeting;
+    if (agent.id === MANAGER_ID && status === 'meeting') return [STATIONS.meeting[0] + 2, STATIONS.meeting[1]];
+    if (agent.id === KAIZEN_ID && status === 'meeting') return [STATIONS.meeting[0] - 2, STATIONS.meeting[1] + 1];
     if (agent.id === LIBRARIAN_ID && status === 'filing') return [32, 20];
     return agent.desk;
   }
@@ -192,8 +194,7 @@ export class Floor {
     };
     // Every seat on the plan has a desk; a vacant desk is a seat the company can still fill.
     for (const s of SEATS) desk(s.at[0], s.at[1]);
-    desk(CORE[1].desk[0], CORE[1].desk[1], 30);
-    desk(CORE[2].desk[0], CORE[2].desk[1]);
+    for (const c of CORE) if (c.id !== BOSS_ID) desk(c.desk[0], c.desk[1], c.id === QA_ID ? 30 : 22);
     // Boss's cabin: big desk, rug, frame with the IV-AI satellite, plant
     R(1 * T, 4 * T, 7 * T, 3 * T, '#7A2E3A'); R(1 * T + 3, 4 * T + 3, 7 * T - 6, 3 * T - 6, '#94404D');
     R(2 * T, 1.6 * T, 5 * T, 12, '#5B3B24'); R(2 * T, 1.6 * T - 2, 5 * T, 10, '#8B5E3C');

@@ -4,7 +4,10 @@
 //    in this browser with the demo provider. No AI calls, no spend.
 // Either way the page reduces the same events with the same reducer (engine/state.mjs).
 
-import { CORE, BOSS_ID, MAX_STAFF, findAgent, hiredAgents } from './engine/roster.mjs';
+import { CORE, BOSS_ID, MAX_STAFF, findAgent, hiredAgents, activeAgents } from './engine/roster.mjs';
+import { assignTeam, optionById, connectionsNeeded, CONNECTIONS } from './engine/models.mjs';
+import { monthlyBill } from './engine/billing.mjs';
+import { nextQuestion, progress } from './engine/onboarding.mjs';
 import { emptyState, apply, MemoryStore } from './engine/state.mjs';
 import { Office } from './engine/harness.mjs';
 import { createDemoProvider } from './engine/providers/demo.mjs';
@@ -13,7 +16,8 @@ import { portrait } from './sprites.mjs';
 import { md, esc } from './md.mjs';
 
 const $ = (s) => document.querySelector(s);
-const SAVE_KEY = 'ivai-office-demo-v2'; // v2: the living org (v1 saves had fixed desks)
+const SAVE_KEY = 'ivai-office-demo-v3'; // v3: onboarding, manager and IV-Kaizen (older saves had no onboarding)
+const FRESH_KEY = 'ivai-office-fresh';  // set when the viewer wants to onboard a new business in the demo
 const TOKEN_KEY = 'ivai-office-token';
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage off */ } }, del: (k) => { try { localStorage.removeItem(k); } catch { /* storage off */ } } };
 
@@ -23,12 +27,12 @@ let api = null;          // { mode, say, chat, decide, configure, reset?, downlo
 const ui = { tab: 'chat', agent: BOSS_ID, sheet: null, resetArmed: false };
 let floor;
 
-const SUGGEST = [
-  'Plan the launch of our new monsoon menu on Instagram with a reel',
-  'Write a proposal and outreach sequence for corporate catering clients',
-  'Hire our first store manager',
-  'Set up a customer FAQ and reply macros for our inbox',
-  'Build a simple pricing sheet for our three cake sizes',
+const GENERIC = [
+  'Write a 90-day plan for the business with weekly goals',
+  'Prepare a GST and compliance checklist for my CA',
+  'Plan this month of Instagram posts',
+  'Find three suppliers or freelancers we need, with sources',
+  'Write a sales proposal and outreach sequence',
 ];
 
 // ---------- words for events (ticker and log) ----------
@@ -64,6 +68,10 @@ function words(e) {
     case 'agent.retired': return `${nameOf(d.agentId)} left the company: ${d.reason}`;
     case 'playbook.adopted': return `The company adopted a playbook: ${d.title}`;
     case 'retro.held': return `Retrospective: ${d.summary}`;
+    case 'onboarding.blueprint': return `Ishu drafted the team blueprint: ${d.blueprint.hires.length} people`;
+    case 'question.raised': return `${nameOf(d.agentId)} asked the founder ${d.questions.length} question(s)`;
+    case 'wallet.topup': return `Wallet recharged: ₹${d.inr}`;
+    case 'wallet.charge': return `Wallet charge: ${d.kind} ₹${d.inr}`;
     case 'chat.message': return `${nameOf(d.from)}: ${String(d.text).split('\n')[0].slice(0, 120)}`;
     default: return null;
   }
@@ -80,6 +88,7 @@ function onEvent(e) {
   events.push(e);
   apply(state, e);
   if (e.type === 'mail.sent' && floor) floor.mail(e.data.from, e.data.to);
+  if (e.type === 'org.designed') setTimeout(renderFoot, 0);
   if (!scheduled) { scheduled = true; requestAnimationFrame(() => { scheduled = false; refresh(); }); }
 }
 
@@ -142,9 +151,8 @@ function thread(id) {
 
 const VIEWS = {
   chat() {
-    const intro = `<div class="msg"><img src="${pic(BOSS_ID, 32)}" alt=""><div><div class="who">Ishu</div><div class="bubble"><p>I run this office for you. Tell me what you need; I plan it, hand it to the right desks, have IV-Check verify every piece, and bring you the finished package. Anything that spends money, contacts people or goes public waits for your approval.</p></div></div></div>`;
-    const sug = `<div class="chips">${SUGGEST.map((s) => `<button class="suggest" type="button" data-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
-    return `${intro}${thread(BOSS_ID)}${sug}`;
+    const intro = `<div class="msg"><img src="${pic(BOSS_ID, 32)}" alt=""><div><div class="who">Ishu · AI CEO</div><div class="bubble"><p>I run your AI team as its CEO. First I get to know your business with a few questions; then I design the team from the IV-AI library, a manager runs it day to day, IV-Check verifies every piece and IV-Kaizen keeps improving it. Anything that spends money, contacts people or goes public waits for your yes.</p></div></div></div>`;
+    return `${intro}${thread(BOSS_ID)}${questionCard()}${suggestions()}`;
   },
   board() {
     const order = [['doing', 'Working'], ['rework', 'Fixing QA notes'], ['checking', 'With IV-Check'], ['todo', 'Up next'], ['blocked', 'Blocked'], ['done', 'Done']];
@@ -207,6 +215,7 @@ const VIEWS = {
     const detail = `<h3>${a.lead ? '★ ' : ''}${esc(a.name)} · ${esc(a.title)}</h3><div class="stack">
       <div>${esc(a.mandate)}</div>
       ${a.source ? `<div class="muted" style="font-size:12px">Hired from: ${esc(a.source)}${a.status === 'contractor' ? ' · contractor for one job' : ''}</div>` : ''}
+      ${(() => { const m = teamModels()[a.id]; if (!m) return ""; const media = Object.entries(m.media || {}).map(([k, id]) => `${k}: ${optionById(id)?.label}`).join(" · "); return `<div class="muted" style="font-size:12px">Runs on: <b>${esc(optionById(m.text)?.label || m.text)}</b>, ${esc(m.effort)} effort${media ? ` · ${esc(media)}` : ""}</div>`; })()}
       ${st.note && a.status !== 'retired' ? `<div class="muted">Now: ${esc(st.note)}</div>` : ''}
       ${score}
       <div><b style="font-size:12px">Skills from the IV-AI library</b><div class="tags" style="margin-top:4px">${a.skills.map(card).join('')}</div></div>
@@ -242,6 +251,7 @@ const VIEWS = {
         <label for="f-rules">House rules<textarea class="field" id="f-rules" name="rules" placeholder="e.g. Never promise delivery times. Prices only from our menu.">${esc(p.rules || '')}</textarea></label>
         <div class="row"><button class="btn primary" type="submit">Save</button><span class="muted" id="saved"></span></div>
       </form>
+      ${planPanel()}
       <h3>Who works here</h3><div class="row"><span class="seg"><button type="button" data-skin="bots" aria-pressed="${skin() === 'bots'}">IV-AI bots</button><button type="button" data-skin="clones" aria-pressed="${skin() === 'clones'}">Ishu clones</button></span></div>
       <h3>Team changes</h3><p class="muted" style="margin-top:0">After every job Ishu retrains desks and saves good routines on his own. Hiring, keeping a contractor, promoting and letting someone go:</p><div class="row"><span class="seg"><button type="button" data-auto="no" aria-pressed="${!state.profile?.autoOrg}">Ask me first</button><button type="button" data-auto="yes" aria-pressed="${!!state.profile?.autoOrg}">Let Ishu decide</button></span></div>
       <h3>How the harness keeps it reliable</h3>
@@ -253,11 +263,59 @@ const VIEWS = {
       ${sub('A company that grows', 'Ishu builds the team from the IV-AI library for your business, brings in contractors for new kinds of work, and after every job retrains desks, adopts playbooks and proposes hires, promotions and departures on the evidence of each scorecard. Company policy stays in code: no retraining can remove it.')}
       ${sub('Control', 'A spend budget with a breaker, and an approvals queue for anything paid, outbound, public or destructive.')}
       <h3>Engine</h3><p class="muted" style="margin-top:0">${demo
-        ? 'Demo mode: this office runs in your browser with sample outputs, no AI calls and no spend. Self-host the server with a Claude API key (or use the hosted Office Cloud) to have the desks write real work for your business.'
-        : `Connected to the office server (${esc(api?.model || 'Claude')}).`}</p>
-      ${demo ? `<button class="btn bad" type="button" id="resetBtn">${ui.resetArmed ? 'Tap again to clear this demo office' : 'Reset the demo office'}</button>` : ''}`;
+        ? 'Demo mode: this office runs in your browser with sample outputs, no AI calls and no spend. It starts as IV-AI\'s own team (Ishu AI Agentic Team); you can also onboard a new business with Ishu.'
+        : api?.live ? 'Live: your Claude account is connected; each agent runs on the model shown on the Team tab.' : 'Demo engine until you connect your Claude account below: Ishu needs it to run your team for real.'}</p>
+      ${demo ? `<div class="row"><button class="btn primary" type="button" id="freshBtn">Onboard a new business with Ishu</button><button class="btn bad" type="button" id="resetBtn">${ui.resetArmed ? 'Tap again to clear this demo office' : 'Reset the demo office'}</button></div>` : ''}`;
   },
 };
+
+// Plan, wallet and connections: where the founder's money goes, in the open.
+let billingInfo = null;   // from the server (/api/billing); null in the demo
+const inr = (n) => `₹${Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+function planPanel() {
+  const p = state.profile || {};
+  if (!p.aiBudgetInr) return '';
+  const demo = api?.mode === 'demo';
+  const share = billingInfo?.serverShareMonthlyInr ?? 200;
+  const bill = monthlyBill({ aiInr: p.aiBudgetInr, extrasInr: p.extrasBudgetInr || 0, serverShareInr: share, settings: billingInfo?.settings || {} });
+  const conns = billingInfo?.connections || connectionsNeeded(teamModels()).map((c) => ({ ...c, connected: (p.connected || []).includes(c.id) }));
+  const row = (l, v, note = '') => `<div class="row" style="justify-content:space-between"><span>${l}${note ? ` <span class="muted" style="font-size:12px">${note}</span>` : ''}</span><b style="font-variant-numeric:tabular-nums">${v}</b></div>`;
+  return `<h3>Your plan · every rupee in the open</h3><div class="stack" style="gap:4px">
+    ${row('AI (your own Claude account)', inr(bill.lines.aiInr), 'paid by you to Anthropic')}
+    ${bill.lines.extrasInr ? row('Paid tools (your own accounts)', inr(bill.lines.extrasInr)) : ''}
+    ${row('Server share', inr(bill.lines.serverShareInr), demo ? 'example figure' : 'at cost')}
+    ${row(`IV-AI fee (${Math.round((billingInfo?.settings?.feeRate ?? 0.05) * 100)}%)`, inr(bill.lines.feeInr))}
+    ${bill.lines.gstInr ? row('GST on IV-AI charges', inr(bill.lines.gstInr)) : ''}
+    ${row('<b>Monthly total</b>', inr(bill.total))}
+    ${row('From your IV-AI wallet', inr(bill.wallet), 'server share + fee')}
+    ${billingInfo ? row('Wallet balance', inr(billingInfo.balanceInr)) : ''}
+  </div>
+  ${billingInfo ? '<form id="topupForm" class="row" style="margin-top:8px"><label for="f-topup" style="flex:1">Recharge wallet (₹)<input type="text" id="f-topup" inputmode="numeric" value="500"></label><button class="btn primary" type="submit">Recharge</button></form>' : ''}
+  <h3>How to spend the AI budget</h3><div class="row"><span class="seg">${['free-first', 'balanced', 'premium'].map((t) => `<button type="button" data-tier="${t}" aria-pressed="${(p.tier || 'balanced') === t}">${t}</button>`).join('')}</span></div>
+  <h3>Connections · your accounts, your keys</h3><div class="stack">${conns.map((c) => `<div class="card" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="t">${esc(c.label)}${c.required ? ' <span class="pill pending">required</span>' : ''}</div><div class="s">${esc(c.how || '')}${c.url ? ` <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Open sign-up</a>` : ''}</div>
+    ${!demo && billingInfo && c.url ? `<form class="row" data-connect="${esc(c.id)}" style="margin-top:6px"><input type="password" id="key-${esc(c.id)}" aria-label="API key for ${esc(c.label)}" placeholder="${c.connected ? 'Connected · paste to replace' : 'Paste API key'}" style="flex:1;min-width:0"><button class="btn" type="submit">Save</button></form>` : ''}</div><span class="pill ${c.connected ? 'done' : ''}">${c.connected ? 'connected' : demo ? 'demo' : 'not yet'}</span></div>`).join('')}</div>`;
+}
+
+// The question Ishu is waiting on during onboarding, as tappable options.
+const picks = new Set();
+function questionCard() {
+  if (state.org) return '';
+  const q = nextQuestion(state.onboarding.answers);
+  const asked = (state.chats[BOSS_ID] || []).filter((m) => m.question).at(-1)?.question;
+  if (!q || !asked || asked.id !== q.id) return '';
+  const { done, total } = progress(state.onboarding.answers);
+  const head = `<div class="muted" style="font-size:12px;margin:0 0 6px 40px">${esc(asked.section || '')} · question ${done + 1} of ${total}</div>`;
+  if (q.type === 'one') return `${head}<div class="chips" style="margin-left:40px">${q.options.map((o) => `<button class="suggest" type="button" data-answer="${esc(o.value)}" data-q="${q.id}">${esc(o.label)}</button>`).join('')}</div>`;
+  if (q.type === 'many') return `${head}<div class="chips" style="margin-left:40px">${q.options.map((o) => `<button class="suggest" type="button" data-pick="${esc(o.value)}" aria-pressed="${picks.has(o.value)}" style="${picks.has(o.value) ? 'border-style:solid;border-color:var(--accent);color:var(--ink)' : ''}">${esc(o.label)}</button>`).join('')}<button class="btn primary" type="button" data-answer-many="${q.id}" ${picks.size ? '' : 'disabled'}>Done</button></div>`;
+  return `${head}<div class="muted" style="font-size:12px;margin-left:40px">Type your answer below.</div>`;
+}
+function suggestions() {
+  if (!state.org) return '';
+  const own = [...(state.org.direction || []).map((d) => `Plan the work for: ${d}`), ...(state.org.vendors || []).slice(0, 2).map((v) => `Find: ${v}`)];
+  const list = [...new Set([...own, ...GENERIC])].slice(0, 6);
+  return `<div class="chips">${list.map((s) => `<button class="suggest" type="button" data-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+}
+const teamModels = () => assignTeam(activeAgents(state), { tier: state.profile?.tier || 'balanced', connected: new Set(state.profile?.connected || ['anthropic']) });
 
 function taskCard(t) {
   const owner = agentById(t.owner);
@@ -294,7 +352,7 @@ function renderFoot() {
     const target = agentById(to);
     if (!target || target.status === 'retired') { foot.innerHTML = ''; return; }
     const who = target.name;
-    foot.innerHTML = `<form class="compose" id="composer"><textarea id="msg-${to}" aria-label="Message ${esc(who)}" placeholder="${ui.tab === 'chat' ? 'Give Ishu work, or ask anything…' : `Ask ${esc(who)}…`}"></textarea><button class="btn primary" type="submit">Send</button></form>`;
+    foot.innerHTML = `<form class="compose" id="composer"><textarea id="msg-${to}" aria-label="Message ${esc(who)}" placeholder="${ui.tab === 'chat' ? (state.org ? 'Give Ishu work, or ask anything…' : 'Answer Ishu…') : `Ask ${esc(who)}…`}"></textarea><button class="btn primary" type="submit">Send</button></form>`;
     const draft = store.get(`ivai-draft-${to}`);
     if (draft) foot.querySelector('textarea').value = draft;
   } else foot.innerHTML = '';
@@ -330,8 +388,13 @@ function wire() {
   $('#viewFoot').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && e.target.tagName === 'TEXTAREA') { e.preventDefault(); e.target.form.requestSubmit(); } });
   $('#viewFoot').addEventListener('input', (e) => { if (e.target.tagName === 'TEXTAREA') store.set(`ivai-draft-${e.target.id.slice(4)}`, e.target.value); });
   $('#viewBody').addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-suggest],[data-open],[data-decide],[data-agent],[data-skin],[data-auto],#resetBtn,#reviewBtn');
+    const el = e.target.closest('[data-suggest],[data-open],[data-decide],[data-agent],[data-skin],[data-auto],[data-answer],[data-pick],[data-answer-many],[data-tier],#resetBtn,#reviewBtn,#freshBtn');
     if (!el) return;
+    if (el.dataset.answer) return api.answer(el.dataset.q, el.dataset.answer);
+    if (el.dataset.pick) { picks.has(el.dataset.pick) ? picks.delete(el.dataset.pick) : picks.add(el.dataset.pick); return renderBody(true); }
+    if (el.dataset.answerMany) { const v = [...picks]; picks.clear(); return api.answer(el.dataset.answerMany, v); }
+    if (el.dataset.tier) return api.configure({ tier: el.dataset.tier });
+    if (el.id === 'freshBtn') { store.set(FRESH_KEY, '1'); return api.reset(); }
     if (el.dataset.suggest) return send(el.dataset.suggest);
     if (el.dataset.open) return openSheet(el.dataset.open);
     if (el.dataset.agent) { ui.agent = el.dataset.agent; floor.select(ui.agent); renderFoot(); return renderBody(true); }
@@ -349,6 +412,17 @@ function wire() {
     }
   });
   $('#viewBody').addEventListener('submit', async (e) => {
+    if (e.target.dataset.connect) {
+      e.preventDefault();
+      const id = e.target.dataset.connect; const input = e.target.querySelector('input');
+      try { await api.connect(id, input.value); input.value = ''; input.placeholder = 'Connected · paste to replace'; await loadBilling(); renderBody(true); } catch (err) { toast(err.message); }
+      return;
+    }
+    if (e.target.id === 'topupForm') {
+      e.preventDefault();
+      try { await api.topup(Number($('#f-topup').value.replace(/[₹,\s]/g, ''))); await loadBilling(); renderBody(true); } catch (err) { toast(err.message); }
+      return;
+    }
     if (e.target.id !== 'profileForm') return;
     e.preventDefault();
     const p = Object.fromEntries(new FormData(e.target).entries());
@@ -366,22 +440,36 @@ async function serverMode(health) {
     if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
     return res.json().catch(() => ({}));
   };
-  if (!token || !(await fetch('./api/state', { headers: { Authorization: `Bearer ${token}` } })).ok) {
+  if (!token || !(await fetch('./api/me', { headers: { Authorization: `Bearer ${token}` } })).ok) {
     token = await askToken(health);
   }
+  const me = await authed('./api/me');
   api = {
-    mode: health.mode, model: health.model,
+    mode: 'server', live: me.live,
     say: (text) => authed('./api/say', { method: 'POST', body: JSON.stringify({ text }) }),
+    answer: (qid, value) => authed('./api/answer', { method: 'POST', body: JSON.stringify({ qid, value }) }),
+    connect: async (connection, key) => { const r = await authed('./api/connect', { method: 'POST', body: JSON.stringify({ connection, key }) }); api.live = r.live; setModeChip(); return r; },
+    topup: (amount) => authed('./api/wallet/topup', { method: 'POST', body: JSON.stringify({ inr: amount }) }),
+    billing: () => authed('./api/billing'),
     chat: (id, text) => authed(`./api/chat/${id}`, { method: 'POST', body: JSON.stringify({ text }) }),
     decide: (id, decision) => authed(`./api/approvals/${id}`, { method: 'POST', body: JSON.stringify({ decision }) }),
     configure: (p) => authed('./api/office', { method: 'POST', body: JSON.stringify(p) }),
     review: () => authed('./api/review', { method: 'POST', body: '{}' }),
     download: (id) => `./api/tasks/${id}.md?token=${encodeURIComponent(token)}`,
   };
-  $('#modeChip').textContent = health.mode === 'claude' ? `Live · ${health.model}` : 'Server · demo engine';
-  $('#modeChip').classList.add('live');
+  setModeChip();
   const es = new EventSource(`./api/events?token=${encodeURIComponent(token)}&since=${state.seq}`);
   es.onmessage = (m) => { const e = JSON.parse(m.data); if (e.seq > state.seq) onEvent(e); };
+  await loadBilling();
+  setInterval(() => { if (ui.tab === 'office') loadBilling().then(() => renderBody(true)); }, 60000);
+}
+function setModeChip() {
+  $('#modeChip').textContent = api.mode === 'demo' ? 'Demo · in your browser' : api.live ? 'Live · Claude connected' : 'Connect Claude to go live';
+  $('#modeChip').classList.toggle('live', !!api.live);
+}
+async function loadBilling() {
+  if (!api?.billing) return;
+  try { billingInfo = await api.billing(); } catch { /* the panel falls back to estimates */ }
 }
 
 function askToken(health) {
@@ -389,11 +477,11 @@ function askToken(health) {
     $('#app').hidden = true;
     const w = $('#loginWrap');
     w.hidden = false;
-    w.innerHTML = `<form class="login" id="loginForm"><h2>Open ${esc(health.office || 'your office')}</h2><p class="muted" style="margin:0">Paste the owner token. The server printed it when it first started, and saved it in the data folder as <code>owner-token</code>.</p><label for="tok">Owner token<input type="password" id="tok" autocomplete="current-password"></label><button class="btn primary" type="submit">Open the office</button></form>`;
+    w.innerHTML = `<form class="login" id="loginForm"><h2>Open your IV-AI office</h2><p class="muted" style="margin:0">Paste the owner token IV-AI gave you when your office was created.</p><label for="tok">Owner token<input type="password" id="tok" autocomplete="current-password"></label><button class="btn primary" type="submit">Open the office</button></form>`;
     $('#loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const t = $('#tok').value.trim();
-      const ok = (await fetch('./api/state', { headers: { Authorization: `Bearer ${t}` } })).ok;
+      const ok = (await fetch('./api/me', { headers: { Authorization: `Bearer ${t}` } })).ok;
       if (!ok) { $('#tok').setCustomValidity('That token was not accepted'); $('#tok').reportValidity(); return; }
       store.set(TOKEN_KEY, t);
       w.hidden = true; $('#app').hidden = false;
@@ -417,18 +505,28 @@ async function demoMode() {
   api = {
     mode: 'demo',
     say: (t) => office.say(t),
+    answer: (qid, v) => office.answer(qid, v),
     chat: (id, t) => office.chatWith(id, t),
     decide: (id, d) => office.decide(id, d),
     configure: (p) => office.configure(p),
     review: () => office.reviewTeam(),
     reset: () => { store.del(SAVE_KEY); location.reload(); },
   };
-  $('#modeChip').textContent = 'Demo · in your browser';
+  setModeChip();
   await office.init();
-  if (!saved.length) {
-    await office.configure({ businessName: 'Sunrise Bakery (example)', ownerName: 'Owner', about: 'Example business: a neighbourhood bakery with cakes, breads and a small cafe. We take corporate orders and post on Instagram.', audience: 'Families and office teams nearby', voice: 'Warm, short, a little playful' });
-    setTimeout(() => office.say(SUGGEST[0]), 1500);
-  }
+  if (saved.length) return;
+  if (store.get(FRESH_KEY)) { store.del(FRESH_KEY); return office.start(); }   // a new business: Ishu's interview
+  // First visit: IV-AI's own office, onboarded from Ishan's answers. Ishu drafts the blueprint,
+  // the demo approves it after a moment (in the real dashboard Ishan does), and the first job starts.
+  let answers = null;
+  try { answers = await (await fetch('./engine/ishu-ai-answers.json')).json(); } catch { /* fall back to a fresh interview */ }
+  if (!answers) return office.start();
+  delete answers._note; delete answers._confirm;
+  await office.onboardWith(answers, { approve: false });
+  setTimeout(async () => {
+    await office.decide('blueprint', 'approved', 'demo');
+    setTimeout(() => office.say('Write the founder onboarding page and open pricing (cost plus 5%) for IV-AI'), 1200);
+  }, 3500);
 }
 
 // ---------- boot ----------

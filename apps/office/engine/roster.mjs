@@ -8,7 +8,9 @@
 export const BOSS_ID = 'boss';
 export const QA_ID = 'qa';
 export const LIBRARIAN_ID = 'librarian';
-export const CORE_IDS = [BOSS_ID, QA_ID, LIBRARIAN_ID];
+export const MANAGER_ID = 'manager';
+export const KAIZEN_ID = 'kaizen';
+export const CORE_IDS = [BOSS_ID, MANAGER_ID, QA_ID, LIBRARIAN_ID, KAIZEN_ID];
 // Catalog roles the core already covers; Ishu does not hire them again.
 export const NOT_HIREABLE = ['librarian', 'creative-qa'];
 
@@ -48,6 +50,7 @@ export const ROLE_NAMES = {
   'print-designer': 'IV-Print', 'product-pm': 'IV-Plan', 'growth-pm': 'IV-Grow', 'frontend-lead': 'IV-Front', 'backend-lead': 'IV-Back',
   'ai-algo-lead': 'IV-Algo', 'qa-release': 'IV-Ship', 'brand-studio': 'IV-Brand', 'code-simplifier': 'IV-Lean',
   'front-desk': 'IV-Desk', sales: 'IV-Pitch', finance: 'IV-Ledger', people: 'IV-People', legal: 'IV-Lex', support: 'IV-Care', data: 'IV-Data',
+  'tax-compliance': 'IV-Tax', operations: 'IV-Ops', sourcing: 'IV-Source',
 };
 
 export const ACCENTS = ['#7AA2F7', '#F7768E', '#FF9E64', '#BB9AF7', '#E0AF68', '#9ECE6A', '#73DACA', '#C0CAF5', '#A9B1D6', '#2AC3DE', '#7DCFFF', '#4FD1C5', '#F4A6C4', '#B4E06B', '#FFC777'];
@@ -60,6 +63,13 @@ export const CORE = [
     skills: ['team-orchestrator', 'interview-me', 'writing-plans', 'gated-production'],
   },
   {
+    id: MANAGER_ID, name: 'IV-Manager', title: 'Team manager · harness engineer', dept: 'Leadership', kind: 'bot', core: true,
+    room: 'meet', desk: [17, 6], accent: '#E8C468', status: 'staff',
+    mandate: 'Runs the team for Ishu: turns each request into tasks with acceptance criteria, gives each to the right desk, keeps the harness (instructions, state, verification, scope, lifecycle) in order, and sends up only what Ishu or the founder must decide.',
+    skills: ['harness-creator', 'team-orchestrator', 'writing-plans', 'verification-before-completion'],
+    manual: 'Coordinator pattern: synthesise before delegating; every task gets a precise brief and testable criteria; one active task per desk; no task is done without evidence; questions go up to Ishu in one batch, never one by one.',
+  },
+  {
     id: QA_ID, name: 'IV-Check', title: 'QA lab · the checker', dept: 'Quality', kind: 'bot', core: true,
     room: 'qa', desk: [17, 21], accent: '#FF5F5F', status: 'staff',
     mandate: 'Checks every deliverable against its acceptance criteria before you see it. Never grades its own work. Cannot be retired: no checker, no company.',
@@ -70,6 +80,12 @@ export const CORE = [
     room: 'library', desk: [28, 21], accent: '#D6B36A', status: 'staff',
     mandate: 'Files lessons from every task, keeps each desk\'s playbook and the company\'s adopted playbooks, so the office gets better every week.',
     skills: ['master-repo-librarian', 'iv-ai-library'],
+  },
+  {
+    id: KAIZEN_ID, name: 'IV-Kaizen', title: 'Self-improvement team', dept: 'Improvement', kind: 'bot', core: true,
+    room: 'library', desk: [24, 21], accent: '#9ECE6A', status: 'staff',
+    mandate: 'Studies the team after every job, forever: scorecards, QA send-backs, lessons and costs. Proposes retraining, playbooks and people changes to the manager. Runs on the best free model available, so improving the team costs the founder almost nothing.',
+    skills: ['harness-creator', 'skill-creator', 'context-engineering', 'systematic-debugging'],
   },
 ];
 

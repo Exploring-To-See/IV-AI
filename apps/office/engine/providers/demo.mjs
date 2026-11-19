@@ -6,6 +6,8 @@
 // performers, let idle people go. Outputs are labelled samples and never invent numbers.
 // One task per request is scripted to fail its first QA check, to show the rework loop.
 
+import { draftBlueprint } from '../onboarding.mjs';
+
 const WORK_VERBS = /^(please\s+)?(make|write|create|plan|draft|build|prepare|research|design|find|analy[sz]e|launch|set up|setup|run|produce|organi[sz]e|fix|improve|review|audit|hire|price|grow|get|start|help me|can you|could you|i need|we need)\b/i;
 const DEFAULT_TEAM = ['copywriter', 'social-strategist', 'front-desk', 'finance', 'researcher'];
 
@@ -63,6 +65,10 @@ export function createDemoProvider() {
     async chat({ agent, message, memory }) {
       return { reply: `${agent.name} here, ${agent.title}. ${agent.mandate} ${memory?.length ? `I remember ${memory.length} lesson(s) and I am on playbook v${agent.version || 1}.` : ''} For new work, ask Ishu so it gets planned and checked. (Demo reply to: "${short(message, 60)}")` };
     },
+    async blueprint({ answers, roles }) {
+      const bp = draftBlueprint(answers, { roles });
+      return { ...bp, hires: bp.hires.map((h) => ({ roleId: h.roleId, title: roles.find((r) => r.id === h.roleId)?.title || h.roleId, dept: h.dept, why: h.why })) };
+    },
     async designOrg({ office, request, roles, min, max }) {
       const text = [office.businessName, office.about, office.audience, office.rules, request].filter(Boolean).join(' ');
       const picked = scoreRoles(roles, text).slice(0, max);
@@ -96,7 +102,7 @@ export function createDemoProvider() {
         tasks, playbookId: pb?.id || null,
       };
     },
-    async make({ agent, task, fix }) {
+    async make({ agent, task, fix, memory }) {
       const request = (task.brief.match(/^For the request "(.*)": /) || [])[1] || task.title;
       const body = BODY[agent.roleId] ? BODY[agent.roleId](request) : GENERIC(request, agent);
       const drop = task.key === 'k2' && !fix;
@@ -106,6 +112,8 @@ export function createDemoProvider() {
         deliverable: `# ${task.title}\n\n> Demo sample from ${agent.name} (playbook v${agent.version || 1}). Connect Claude to get work written for your business.\n\n${lines}\n\n## Acceptance check\n${check}`,
         handoff: `${agent.name}: ${task.title} is ready. Open questions are marked [NEED: ...].`,
         lessons: [drop || fix ? 'Check every acceptance criterion has its own section before handing in.' : 'Ask the owner for real numbers early; mark gaps with [NEED].'],
+        // A desk's very first job raises one question for the founder, to show the chain of command.
+        questions: !memory?.length && !fix && task.key === 'k1' ? ['Which numbers can you share (prices, monthly orders, margins) so we stop using [NEED] markers?'] : [],
       };
     },
     async check({ task }) {

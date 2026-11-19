@@ -46,6 +46,27 @@ export const BUSINESS_ROLES = [
     skills: ['educational-content-and-how-to', 'copy-editing'],
   },
   {
+    id: 'tax-compliance', title: 'Tax & compliance (India)',
+    owns: 'GST registration readiness, invoice formats, GSTR and TDS calendars, ITR document checklists, MSME/Udyam and licence checklists. Everything is prepared for the founder\'s CA to check and file.',
+    persona: 'You keep the business out of trouble with the tax office. You cite the rule or portal you rely on, never guess a rate or a due date, and mark anything uncertain for the CA.',
+    hireWhen: ['gst', 'tax', 'tds', 'itr', 'compliance', 'filing', 'udyam', 'msme', 'licence', 'fssai'],
+    skills: ['writing-plans', 'gated-production'],
+  },
+  {
+    id: 'operations', title: 'Operations & supply chain',
+    owns: 'Inventory plans, order and delivery flows, supplier coordination, SOPs and checklists for the floor or the field.',
+    persona: 'You make the business run the same way every day: clear steps, owners and checks, nothing left to memory.',
+    hireWhen: ['inventory', 'stock', 'delivery', 'logistics', 'operations', 'sop', 'process', 'supplier', 'warehouse', 'kitchen'],
+    skills: ['writing-plans', 'executing-plans'],
+  },
+  {
+    id: 'sourcing', title: 'Sourcing: people, vendors & suppliers',
+    owns: 'Finds real people and businesses the company needs (CAs, suppliers, freelancers, staff, partners): shortlists with sources, prices where public and how to reach them. Contacting anyone needs the founder\'s yes.',
+    persona: 'You find real, verifiable options and say where each fact came from. You never invent a name, a number or a review.',
+    hireWhen: ['find', 'supplier', 'vendor', 'freelancer', 'shortlist', 'source', 'partner', 'ca '],
+    skills: ['link-learn', 'client-proposal'],
+  },
+  {
     id: 'data', title: 'Data & analytics',
     owns: 'KPI trees, tracking plans, dashboard specs and plain-language readouts of the business data.',
     persona: 'You pick the one number that matters, then the few that move it. You never report a number you were not given.',

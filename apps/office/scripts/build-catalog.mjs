@@ -95,3 +95,10 @@ const outAt = process.argv.indexOf('--out');
 const out = outAt > 0 ? resolve(process.argv[outAt + 1]) : join(HERE, '../engine/catalog.json');
 writeFileSync(out, `${JSON.stringify(catalog)}\n`);
 console.log(`catalog: ${outRoles.length} roles, ${outSkills.length} skills, ${workflows.length} workflows -> ${out} (${(JSON.stringify(catalog).length / 1024).toFixed(0)} KB)`);
+
+// The demo and `tenant.mjs seed-ishu` start IV-AI's own office from Ishan's onboarding answers.
+const answersSrc = join(REPO, 'productions', 'ishu-ai', 'onboarding-answers.json');
+if (existsSync(answersSrc) && outAt < 0) {
+  writeFileSync(join(HERE, '../engine/ishu-ai-answers.json'), readFileSync(answersSrc, 'utf8'));
+  console.log('copied productions/ishu-ai/onboarding-answers.json -> engine/ishu-ai-answers.json');
+}

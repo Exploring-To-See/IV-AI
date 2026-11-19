@@ -4,7 +4,8 @@ ENV NODE_ENV=production PORT=8787 DATA_DIR=/data
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
-COPY server.mjs ./
+COPY server.mjs platform.mjs ./
+COPY scripts ./scripts
 COPY engine ./engine
 COPY public ./public
 RUN mkdir -p /data && chown node:node /data

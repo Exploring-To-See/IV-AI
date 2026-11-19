@@ -1,6 +1,6 @@
 # IV-AI Skills Registry
 
-The one file for every skill IV-AI ships: what is installed, in which kit, what each is good at, and which one wins when two disagree. Format from the BitSense registry. 99 skills in 6 kits (plus genjutsu's `_jutsu` sub-skill library and the dev-kit checklists).
+The one file for every skill IV-AI ships: what is installed, in which kit, what each is good at, and which one wins when two disagree. Format from the BitSense registry. 100 skills in 6 kits (plus genjutsu's `_jutsu` sub-skill library and the dev-kit checklists).
 
 - **Install or refresh every third-party skill:** `node scripts/skills-sync.mjs` (PowerShell or bash, from the repo root). Then `claude plugin marketplace update iv-ai` and reinstall the kits.
 - **Check for upstream updates:** `node scripts/skills-sync.mjs --check`. **Check installed pins:** `node scripts/skills-sync.mjs --verify`.
@@ -160,6 +160,7 @@ Agents: 13 creative specialists (`researcher`, `scriptwriter`, `hook-writer`, `d
 | `documentation-and-adrs` | P2 | addyosmani/agent-skills@1be8e34 | MIT | Records decisions and documentation |
 | `executing-plans` | P1 | obra/superpowers@bb92a77 | MIT | Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available |
 | `finishing-a-development-branch` | P1 | obra/superpowers@bb92a77 | MIT | Use when implementation is complete, all tests pass, and you need to decide how to integrate the work |
+| `harness-creator` | P1 | walkinglabs/learn-harness-engineering@f7aa3b0 | MIT | Builds and audits agent harnesses: the five subsystems (instructions, state, verification, scope, lifecycle), multi-agent coordination, memory and context patterns. The IV-AI Office manager runs on it |
 | `interview-me` | P2 | addyosmani/agent-skills@1be8e34 | MIT | Extracts what the user actually wants instead of what they think they should want |
 | `observability-and-instrumentation` | P2 | addyosmani/agent-skills@1be8e34 | MIT | Instruments code so production behavior is visible and diagnosable |
 | `performance-optimization` | P2 | addyosmani/agent-skills@1be8e34 | MIT | Optimizes application performance across frontend, backend, queries, and databases |
@@ -214,6 +215,7 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
 
 | Date | Change |
 |---|---|
+| 2026-11-19 | Vetted and pinned `harness-creator` (walkinglabs/learn-harness-engineering@f7aa3b0, MIT) into dev-kit for the IV-AI Office manager; translations and the Codex agent file left out. |
 | 2026-10-18 | From Ishan's links: pinned `diagram-design` (cathrynlavery/diagram-design@550fd66) into design-kit. Hallmark and Humanizer kept as references, last30days and Scrapling dropped, Onyx not installed (section 8). |
 | 2026-10-13 | IV-AI: the Master Repo moved into Exploring-To-See/IV-AI (marketplace `iv-ai`). Added **team-kit** (`/team`, `team-orchestrator`, roster of 21 roles, 13 specialists) modelled on Munder Difflin's hive and agent-skills' orchestration patterns. Council-lead moved from an agent into the orchestrator (subagents can't spawn subagents). |
 | 2026-10-13 | Vetted and pinned Ponytail (skill only) and 9 agent-skills; dropped OmniRoute; Graphify on demand. New house skills: `system-design-ladder`, `reel-breakdown`, `hook-library`, `style-library`; new agent `code-simplifier`; new template `newsroom-kinetic`. |
@@ -970,6 +972,32 @@ Agents: `product-pm`, `growth-pm`, `frontend-lead`, `backend-lead`, `ai-algo-lea
         {
           "from": "skills/hypit",
           "to": "hypit"
+        }
+      ]
+    },
+    {
+      "id": "learn-harness-engineering",
+      "repo": "walkinglabs/learn-harness-engineering",
+      "commit": "f7aa3b0c7aec0a682535b37586281394e07476b7",
+      "kit": "dev-kit",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "vetted": {
+        "by": "IV-AI Office session, 2026-11-19: scripts read, no network calls; run-benchmark only runs its own create-harness in a temp dir; create-harness never overwrites without --force",
+        "stars": 25564,
+        "lastCommit": "2026-11-15",
+        "note": "Translations and the Codex agents/openai.yaml left out. templates/init.sh runs npm install in a target project: review before using it there."
+      },
+      "skills": [
+        {
+          "from": "skills/harness-creator",
+          "to": "harness-creator",
+          "exclude": [
+            "SKILL.md.uk",
+            "SKILL.md.en",
+            "README-UK.md",
+            "agents"
+          ]
         }
       ]
     }
