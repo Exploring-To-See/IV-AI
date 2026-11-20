@@ -712,6 +712,176 @@ Our arithmetic (with formulas):
 Spot a mistake? Tell us and we'll fix it.
 ```
 
+## Carousels and community posts
+
+> From `carousels.json` (2026-11-21 IST, social strategist desk (nightly run): Ep 01's first carousels, replacing the 26 Oct template example (Hinglish, retired cast, Devanagari wordmark, a Venus fact not in Ep 01's FACT-CHECK)). The designer renders each slide from that file (its `_schema` names every field); quiz answers below are for the DM only and never go on a slide. YouTube Posts: up to 10 images, 16 MB each, 1:1 suggested; text polls up to 4 answers of 65 characters; quizzes up to 4 answers of 80 characters (30 with an image), one correct answer, explanation up to 500 characters; posts can be scheduled (YouTube Help 7124474, 'Create a post', read 21 Nov 2026). Instagram 20 slides per carousel: platform-fluency reference dated 2026-03-17, check in app. Who can create Posts: see YouTube's 'Posts tab benefits and eligibility' page, not read: check in app.
+
+| Deck | Day | Slot | Slides | Keyword | Hashtags |
+|---|---|---|---|---|---|
+| c1: Time is not the same everywhere (fact sheet) | Thursday | Afternoon, 13:00 IST (proposed) | 8 | SAMAY | 5 of 5 |
+| c2: Guess the time (quiz) | Sunday | Afternoon, 13:00 IST (proposed) | 6 | JAWAB | 5 of 5 |
+
+### c1: Time is not the same everywhere (fact sheet) (Thursday, Afternoon, 13:00 IST (proposed))
+
+| Field | Value |
+|---|---|
+| Format | fact_sheet, 1080x1350 (4:5), one PNG per slide; top-bar pill "TIME TRAVEL · SAVE THIS" |
+| Why this slot | Same day as Part 5 (GPS), whose Reel and Short keep 19:00. Six hours apart, the two posts do not stack in followers' feeds, and anyone who comments SAMAY at lunch is answered before the evening Reel's first-hour routine (ENGAGEMENT 2.1). A starting choice, not data: reset after week 2 from Instagram insights. |
+| Handle | @ivai.brahmand: Unchecked (CHANNEL.md section 2): Ishan checks it in the app before the designer prints it in the footer. |
+| Footer | IV-AI BRAHMAND · @ivai.brahmand · "Swipe →" (last slide: "Save this ⟲") |
+| Comment keyword | SAMAY (cta slide, caption and DM; never on YouTube, which has no DMs) |
+| Instagram AI info | AI info: Off: Stills with no audio. Meta's label is for photorealistic video or realistic-sounding audio and does not apply to images (SETUP 1.6; researcher 4a/4b, secondary, 7 Nov 2026). The Reels are labelled On only for their realistic-sounding TTS voices, which a still does not carry. Ishu (3D toy) and IV-AI (cartoon probe) are our own code-rendered cartoon stills (cast-v3), not photoreal. Turn it On if a slide ever uses a photorealistic AI image; if Meta applies the label itself from file metadata, leave it. |
+| YouTube Post disclosure | No altered-content setting for image Posts (check in app): YouTube's altered or synthetic content setting is asked on video uploads (YouTube Help 14328491, read 25 Oct); animated content needs no disclosure there either. Nothing here seems realistic. |
+| India SGI | No: IT Rules 2026: SGI means content indistinguishable from a real person or event. Cartoon stills of fictional characters are not (pack.json, researcher 7). |
+
+| # | Kind | On the slide | Facts | Source box | Cast | Alt text |
+|---|---|---|---|---|---|---|
+| 1 | cover | **Is time the same everywhere? No.**<br>Four measured proofs, plus old light. |  |  | ishu, surprised | Cover. Ishu, a 3D toy man, looks surprised under the big words: Is time the same everywhere? No. Small line: Four measured proofs, plus old light. |
+| 2 | fact | ABOUT **38** microseconds a day fast<br>GPS clocks lose about 7 µs a day to speed but gain about 45 to weaker gravity. Left uncorrected, maps would drift <b>about 10 km a day</b>. | F28, F29 | Source: R. Pogge, Ohio State University, Real-World Relativity: The GPS Navigation System | ivai, present | Fact 1. The IV-AI satellite presents a big number: about 38 microseconds a day fast. GPS clocks lose about 7 microseconds a day to speed but gain about 45 to weaker gravity. Left uncorrected, maps would drift about 10 km a day. Source: Ohio State University. |
+| 3 | fact | **273** nanoseconds gained, flying west<br>October 1971: four atomic clocks flew round the world on airliners. Westward they gained 273 ns, eastward they lost 59. Theory said <b>+275 and −40</b>. | F12, F13 | Source: Hafele & Keating, Science (1972), via HyperPhysics, Georgia State University | ishu, surprised | Fact 2. Ishu looks surprised beside the number 273: nanoseconds gained, flying west. In October 1971 four atomic clocks flew round the world on airliners. Westward they gained 273 nanoseconds, eastward they lost 59. Theory said plus 275 and minus 40. Source: Hafele and Keating, via HyperPhysics. |
+| 4 | fact | ABOUT **660** metres, without relativity<br>Muons, made by cosmic rays high in the air, live about 2.2 µs. Without time dilation they would go only about 660 m. <b>Their slow clocks carry them much farther.</b> | F16, F17, F18 | Sources: Particle Data Group (muon lifetime); Rossi & Hall, Phys. Rev. 59 (1941), via NASA ADS | ivai, talk | Fact 3. The IV-AI satellite talks beside the number: about 660 metres, without relativity. Muons, made by cosmic rays high in the air, live about 2.2 microseconds. Without time dilation they would go only about 660 metres. Their slow clocks carry them much farther. Sources: Particle Data Group; Rossi and Hall, 1941. |
+| 5 | fact | ABOUT **90** billionths of a second<br>NIST, 2010: clocks 33 cm apart in height tick differently. Live a couple of steps higher for 79 years and you age <b>about 90 billionths of a second</b> more. | F20, F21 | Source: NIST (2010), aluminium atomic clocks reveal Einstein's relativity on a personal scale | ishu, think | Fact 4. Ishu thinks beside the number: about 90 billionths of a second. In 2010 NIST showed clocks 33 centimetres apart in height tick differently. Live a couple of steps higher for 79 years and you age about 90 billionths of a second more. Source: NIST. |
+| 6 | fact | ABOUT **2.5 million** light-years away<br>Andromeda's light left about 2.5 million years ago. From a dark site you can see it with bare eyes: <b>you are looking at the past</b>. | F48, F49 | Sources: NASA Space Place; NASA Night Sky Network | ivai, point | Fact 5. The IV-AI satellite points at the number: about 2.5 million light-years away. Andromeda's light left about 2.5 million years ago. From a dark site you can see it with bare eyes: you are looking at the past. Sources: NASA Space Place and NASA Night Sky Network. |
+| 7 | summary | Speed slows clocks: muons, GPS.<br>Height speeds them up: NIST, GPS.<br>Flying clocks showed both, in 1971.<br>Andromeda's light left about 2.5 million years ago. | F12, F14, F17, F20, F28, F48 |  | ivai, present | Summary. The IV-AI satellite presents four lines: Speed slows clocks: muons, GPS. Height speeds them up: NIST, GPS. Flying clocks showed both, in 1971. Andromeda's light left about 2.5 million years ago. |
+| 8 | cta | **Save this. Comment SAMAY for all the sources.**<br>Full story on YouTube: @IVAIBrahmand |  |  | ishu, smile | Last slide. Ishu smiles. Big words: Save this. Comment SAMAY for all the sources. Small line: Full story on YouTube, at IVAIBrahmand. |
+
+Instagram caption (508 chars):
+```
+Is time the same everywhere? No: GPS clocks run about 38 microseconds a day fast.
+Time dilation, measured four ways: GPS satellites, flying atomic clocks, muons and two NIST clocks a foot apart in height. Plus Andromeda's old light, a look at the past. Samay sab jagah ek jaisa nahi chalta, from Brahmand's first story on time travel.
+Comment SAMAY and we will DM you every source.
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
+#TimeTravel #Einstein #SpaceInHindi #ScienceInHindi #IVAIBrahmand
+```
+
+YouTube Post (image, 8 images):
+```
+Is time the same everywhere? No, and it has been measured. Four proofs from Brahmand's first story, one per image: GPS clocks, the flying clocks of 1971, muons and NIST's clocks 33 cm apart. Plus Andromeda's old light, a look at the past.
+
+Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
+
+Sources:
+- GPS (R. Pogge, Ohio State University): https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html
+- Hafele and Keating (HyperPhysics, Georgia State University): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html
+- Muon lifetime (Particle Data Group): https://pdglive.lbl.gov/view/S004T
+- Rossi and Hall, 1941 (NASA ADS): https://ui.adsabs.harvard.edu/abs/1941PhRv...59..223R/abstract
+- NIST clocks, 2010: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale
+- Andromeda (NASA Space Place): https://spaceplace.nasa.gov/light-year/en/
+```
+
+Note: Same 8 PNGs as Instagram, in order (YouTube allows 10). YouTube suggests 1:1 for Posts: check in app how a 4:5 slide shows in the feed and ask the designer for a 1080x1080 crop set if words are cut. Post the same Thursday, 13:00 IST; Posts can be scheduled. On the Saturday switch, edit the bridge line to the reply line if the app allows editing (check in app).
+
+DM for SAMAY (save in the phone's notes under SAMAY):
+```
+Namaste! Aapne SAMAY likha tha, yeh lo 🌌
+
+Samay sab jagah ek jaisa nahi chalta. Four measured proofs, plus old light:
+1. About 38 microseconds a day fast: GPS clocks lose about 7 µs a day to speed but gain about 45 to weaker gravity. Left uncorrected, maps would drift about 10 km a day.
+2. 273 nanoseconds gained, flying west: October 1971: four atomic clocks flew round the world on airliners. Westward they gained 273 ns, eastward they lost 59. Theory said +275 and −40.
+3. About 660 metres, without relativity: Muons, made by cosmic rays high in the air, live about 2.2 µs. Without time dilation they would go only about 660 m. Their slow clocks carry them much farther.
+4. About 90 billionths of a second: NIST, 2010: clocks 33 cm apart in height tick differently. Live a couple of steps higher for 79 years and you age about 90 billionths of a second more.
+5. About 2.5 million light-years away: Andromeda's light left about 2.5 million years ago. From a dark site you can see it with bare eyes: you are looking at the past.
+
+Sources:
+- GPS (R. Pogge, Ohio State University): https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html
+- Hafele and Keating, Science 1972 (HyperPhysics, Georgia State University): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html
+- Muon lifetime (Particle Data Group): https://pdglive.lbl.gov/view/S004T
+- Rossi and Hall, Phys. Rev. 59, 223, 1941 (NASA ADS): https://ui.adsabs.harvard.edu/abs/1941PhRv...59..223R/abstract
+- NIST clocks 33 cm apart, 2010: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale
+- Andromeda, 2.5 million light-years (NASA Space Place): https://spaceplace.nasa.gov/light-year/en/
+- Andromeda with bare eyes (NASA Night Sky Network): https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/
+Poori kahani: [long video link]
+
+Kaam ka laga? Jise space pasand hai, usse bhej do.
+(Brahmand kabhi OTP, password, paise ya photo nahi maangta.)
+- Team Brahmand
+```
+
+DM note: Before the long video is public (Saturday 19:00 IST), send the line as 'Poori kahani: Saturday, 7 pm IST, on YouTube.' From then on, paste the long video's URL in place of [long video link], copied from YouTube. Never write a URL before the video exists. Save the DM in the phone's notes under SAMAY (ENGAGEMENT 1.2).
+
+### c2: Guess the time (quiz) (Sunday, Afternoon, 13:00 IST (proposed))
+
+| Field | Value |
+|---|---|
+| Format | quiz, 1080x1350 (4:5), one PNG per slide; top-bar pill "TIME TRAVEL · GUESS" |
+| Why this slot | The Sunday after the long video (Saturday 19:00), so the quiz can point to it as up. 13:00 keeps 19:00 free for the next week's Part 1, as the week-1 days are fixed (pack.json). Answers go by DM; the first-hour routine (ENGAGEMENT 2.1) fits the afternoon. A starting choice, not data. |
+| Handle | @ivai.brahmand: Unchecked (CHANNEL.md section 2): Ishan checks it in the app before the designer prints it in the footer. |
+| Footer | IV-AI BRAHMAND · @ivai.brahmand · "Swipe →" (last slide: "Answers by DM") |
+| Comment keyword | JAWAB (cta slide, caption and DM; never on YouTube, which has no DMs) |
+| Instagram AI info | AI info: Off: Same as c1: stills with no audio; Meta's label does not apply to images, and the cartoon stills are not photoreal (SETUP 1.6). |
+| YouTube Post disclosure | No altered-content setting for image or quiz Posts (check in app): Same as c1: the setting is asked on video uploads; nothing here seems realistic. |
+| India SGI | No: Same as c1: cartoon stills of fictional characters are not indistinguishable from a real person or event. |
+
+| # | Kind | On the slide | Facts | Source box | Cast | Alt text |
+|---|---|---|---|---|---|---|
+| 1 | cover | **Four time questions. Can you guess?**<br>No googling. Answers by DM. |  |  | ishu, think | Cover. Ishu, a 3D toy man, thinks under the big words: Four time questions. Can you guess? Small line: No googling. Answers by DM. |
+| 2 | question | **Who ages faster: your head or your feet?**<br>A) Your head<br>B) Your feet<br>C) Neither, they age the same | F20, F21 |  | ishu, talk | Question 1. Ishu asks: Who ages faster: your head or your feet? Options: A, your head. B, your feet. C, neither, they age the same. |
+| 3 | question | **How long does sunlight take to reach us?**<br>A) About 8 seconds<br>B) About 8.3 minutes<br>C) About 8 hours | F47 |  | ivai, talk | Question 2. The IV-AI satellite asks: How long does sunlight take to reach us? Options: A, about 8 seconds. B, about 8.3 minutes. C, about 8 hours. |
+| 4 | question | **1971: atomic clocks flew west round the world. What happened to them?**<br>A) They lost time<br>B) No change at all<br>C) They gained time | F12, F13 |  | ishu, surprised | Question 3. Ishu looks surprised. 1971: atomic clocks flew west round the world. What happened to them? Options: A, they lost time. B, no change at all. C, they gained time. |
+| 5 | question | **If GPS ignored Einstein, how far would your map drift each day?**<br>A) About 10 m<br>B) About 10 km<br>C) About 1,000 km | F28, F29 |  | ivai, point | Question 4. The IV-AI satellite points at a map. If GPS ignored Einstein, how far would your map drift each day? Options: A, about 10 metres. B, about 10 kilometres. C, about 1,000 kilometres. |
+| 6 | cta | **Comment JAWAB for the answers.**<br>Full story on YouTube: @IVAIBrahmand |  |  | ishu, smile | Last slide. Ishu smiles. Big words: Comment JAWAB for the answers. Small line: Full story on YouTube, at IVAIBrahmand. |
+
+Answers (DM only, never on a slide):
+
+- Slide 2: A) Your head. Clocks run faster higher up: NIST (2010) measured it with two atomic clocks 33 cm apart in height. A couple of steps higher for 79 years means about 90 billionths of a second more ageing. (F20, F21; NIST (2010))
+- Slide 3: B) About 8.3 minutes. So the Sun you see is the Sun of about 8.3 minutes ago. (F47; NASA Space Place)
+- Slide 4: C) They gained time: 273 nanoseconds westward (theory said +275). Eastward they lost 59 (theory said −40). Hafele and Keating, Science, 1972. (F12, F13; Hafele & Keating, via HyperPhysics, Georgia State University)
+- Slide 5: B) About 10 km a day. GPS clocks run about 38 microseconds a day fast (about 7 lost to speed, about 45 gained from weaker gravity), so engineers correct for it. (F28, F29; R. Pogge, Ohio State University)
+
+Instagram caption (464 chars):
+```
+Four questions about time dilation and light. Guess each one before you look anything up.
+Sir ya pair, kaun jaldi boodha hota hai? Suraj ki roshni humtak kitni der mein aati hai? All four come from Brahmand's time travel story. Answers sirf DM mein, taaki kisi ka game kharab na ho.
+Comment JAWAB for the answers.
+Poori kahani ab ek video mein hai, YouTube par: IV-AI Brahmand channel par dekho.
+#ScienceQuiz #TimeTravel #SpaceInHindi #ScienceInHindi #IVAIBrahmand
+```
+
+YouTube Post (image, 6 images):
+```
+Four questions about time, one per image. Write your guesses in the comments, like 1B 2A 3A 4C. We post the answers with sources as a comment on Monday.
+
+Poori kahani ab ek video mein hai, YouTube par: IV-AI Brahmand channel par dekho.
+```
+
+Note: Default for Sunday: the same 6 PNGs as Instagram (YouTube allows 10; 1:1 suggested, check in app how 4:5 shows). YouTube has no DMs, so the answers go in our Monday comment under the Post (pin it if the app allows; check in app), never in the Post text.
+
+YouTube quiz Post (optional):
+
+- Question: Who ages faster: your head or your feet?
+- Answer: Your head (correct)
+- Answer: Your feet
+- Answer: Neither, they age the same
+- Explanation (286 of 500 chars): Your head. Clocks run faster higher up: NIST measured it in 2010 with two atomic clocks 33 cm apart in height. A couple of steps higher for 79 years means about 90 billionths of a second more ageing. Source: NIST, 2010. Poori kahani: the Time Travel video on the IV-AI Brahmand channel.
+- Note: Optional, instead of nothing on a later day (say Tuesday), not instead of the image Post: YouTube's quiz Post takes one question, up to 4 answers of 80 characters, one correct answer and a 500-character explanation that shows after a vote (YouTube Help 7124474, read 21 Nov 2026). It reveals the answer on YouTube only, where there are no DMs. Post eligibility: check in app.
+
+DM for JAWAB (save in the phone's notes under JAWAB):
+```
+Namaste! Aapne JAWAB likha tha, yeh lo 🌌
+
+1. Who ages faster: your head or your feet?
+A) Your head. Clocks run faster higher up: NIST (2010) measured it with two atomic clocks 33 cm apart in height. A couple of steps higher for 79 years means about 90 billionths of a second more ageing.
+2. How long does sunlight take to reach us?
+B) About 8.3 minutes. So the Sun you see is the Sun of about 8.3 minutes ago.
+3. 1971: atomic clocks flew west round the world. What happened to them?
+C) They gained time: 273 nanoseconds westward (theory said +275). Eastward they lost 59 (theory said −40). Hafele and Keating, Science, 1972.
+4. If GPS ignored Einstein, how far would your map drift each day?
+B) About 10 km a day. GPS clocks run about 38 microseconds a day fast (about 7 lost to speed, about 45 gained from weaker gravity), so engineers correct for it.
+
+Sources:
+- Head and feet (NIST, 2010): https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale
+- Sunlight, about 8.3 minutes (NASA Space Place): https://spaceplace.nasa.gov/light-year/en/
+- Flying clocks, 1971 (HyperPhysics, Georgia State University): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html
+- GPS (R. Pogge, Ohio State University): https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html
+Poori kahani: [long video link]
+
+Kaam ka laga? Jise space pasand hai, usse bhej do.
+(Brahmand kabhi OTP, password, paise ya photo nahi maangta.)
+- Team Brahmand
+```
+
+DM note: The long video is public by Sunday: paste its URL in place of [long video link], copied from YouTube. Save the DM in the phone's notes under JAWAB. ENGAGEMENT 3 also allows the answers in a Story the next day (Monday); the Post itself never shows them.
+
 ## Checker
 
-`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, a Part whose YouTube description, Instagram caption or Facebook caption has no bridge to the long video (a line naming the full story or poori kahani and its 7 pm hour, plus the day for Parts posted before Saturday and "tonight" for Part 7), any Part 7 copy that says the long video is already up before its 19:00 slot, a Saturday-switch reply that holds a link or placeholder, and a stale PACK.md. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.
+`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, a Part whose YouTube description, Instagram caption or Facebook caption has no bridge to the long video (a line naming the full story or poori kahani and its 7 pm hour, plus the day for Parts posted before Saturday and "tonight" for Part 7), any Part 7 copy that says the long video is already up before its 19:00 slot, a Saturday-switch reply that holds a link or placeholder, and a stale PACK.md. For the carousels (`carousels.json`) it fails on: any Devanagari or income words anywhere in a deck (slides, alt text, caption, YouTube Post, DM); a slide count outside 5-10, a cover that is not first or a cta that is not last; a fact id not in `facts.json`; a number on a slide (or in a quiz's right option and answer line) that is not in the claims of its fact rows (commas normalised), or a big number stated as exact where the row says about; a fact slide with no source, a unit over 5 words, a body over 30 words or not exactly one bold phrase; a hook over 8 words; a speaker or pose outside the cast's list; a quiz slide without exactly 3 options or whose answer is not one of them, or that gives the answer away; more than one comment keyword in a deck, or the keyword missing from the cta slide, the caption or the DM, or asked for on YouTube (no DMs there); Instagram hashtags over 5 or a link in the caption; a DM without the safety line from ENGAGEMENT.md 1.2, the \"Poori kahani:\" line, the Team Brahmand sign-off, a source URL for every fact used, or the slide text word for word; a deck posted before the long video without the dated bridge, or saying it is already up; a deck posted after it without the Saturday switch line; a YouTube quiz Post outside the limits read on YouTube Help. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.

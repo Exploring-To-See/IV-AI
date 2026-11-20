@@ -2,7 +2,8 @@
 // IV-AI Brahmand, week-1 platform pack checker (no dependencies).
 // From the repo root (PowerShell or bash):
 //   node productions/brahmand/launch/week-01/check-pack.mjs          check pack.json, and that PACK.md is current
-//   node productions/brahmand/launch/week-01/check-pack.mjs --write  check, then rebuild PACK.md from pack.json
+//   node productions/brahmand/launch/week-01/check-pack.mjs --write  check, then rebuild PACK.md from pack.json and carousels.json
+//   --pack <file> / --carousels <file>: check other copies (tests; PACK.md is then neither checked nor written)
 // Exits 1 on any failure. Warnings are printed but do not fail.
 import fs from "node:fs";
 import path from "node:path";
@@ -12,7 +13,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, "../../../..");
 const ai = process.argv.indexOf("--pack");
 const PACK = ai > 0 ? path.resolve(process.argv[ai + 1]) : path.join(HERE, "pack.json"); // --pack <file>: check another pack (tests)
-const ALT = ai > 0;
+const ci = process.argv.indexOf("--carousels"); // --carousels <file>: check another carousels file (tests)
+const ALT = ai > 0 || ci > 0;
 const OUTMD = path.join(HERE, "PACK.md");
 const WRITE = process.argv.includes("--write");
 
@@ -191,8 +193,181 @@ if (overIg.length) warn(`Parts ${overIg.join(", ")}: over ${L.ig_in_app_warn_s} 
   if (need(g, "made_for_kids", w) && g.made_for_kids.value !== "No") fail(`${w}: made_for_kids must be No`);
 }
 
+// ---- Carousels and community posts (carousels.json) ----
+const CAROUSELS = ci > 0 ? path.resolve(process.argv[ci + 1]) : pack.sources.carousels ? path.join(REPO, pack.sources.carousels) : path.join(path.dirname(PACK), "carousels.json");
+const car = JSON.parse(fs.readFileSync(CAROUSELS, "utf8"));
+const facts = JSON.parse(fs.readFileSync(path.join(REPO, pack.sources.facts || "productions/brahmand/scripts/ep01-parts/src/facts.json"), "utf8"));
+const engagement = fs.readFileSync(path.join(REPO, pack.sources.engagement || "productions/brahmand/launch/ENGAGEMENT.md"), "utf8");
+const FACT = new Map(facts.map((r) => [r.id, r]));
+// the comment keywords in ENGAGEMENT.md 1.1 ("| `SAMAY` | ..."), and the DM safety line from its 1.2 template
+const KEYWORDS = [...engagement.matchAll(/^\| `([A-Z0-9]+)` \|/gm)].map((m) => m[1]);
+const SAFETY = (engagement.match(/^\(Brahmand kabhi[^\n]*\)$/m) || [])[0];
+if (!SAFETY) fail("ENGAGEMENT.md: DM safety line '(Brahmand kabhi ...)' not found in section 1.2");
+const CL = car.limits || {};
+const strip = (s) => String(s || "").replace(/<\/?b>/g, "");
+const words = (s) => strip(s).trim().split(/\s+/).filter(Boolean).length;
+// numbers as tokens: "20,200" -> 20200, "2.2" stays, signs and units dropped
+const nums = (s) => (strip(s).replace(/(\d)[,   ](?=\d{3}(?!\d))/g, "$1").match(/\d+(?:\.\d+)?/g) || []);
+const claimText = (ids) => ids.map((id) => FACT.get(id)?.claim || "").join(" \n ");
+// a row's URLs; rows that say "same as F12" or "inputs F8 and F16" take those rows' URLs
+function urlsOf(id, seen = new Set()) {
+  if (seen.has(id) || !FACT.has(id)) return [];
+  seen.add(id);
+  const src = FACT.get(id).source || "";
+  const u = src.match(/https?:\/\/[^\s;)]+/g);
+  if (u) return u;
+  return [...src.matchAll(/\bF\d+\b/g)].flatMap((m) => urlsOf(m[0], seen));
+}
+const kwIn = (kw, s) => new RegExp(`(?<![A-Za-z0-9-])${kw}(?![A-Za-z0-9-])`).test(s || "");
+const POSES = { ivai: ["point", "present", "surprised", "talk"], ishu: ["smile", "surprised", "talk", "think", "gesture"] };
+function strings(o, out = []) {
+  if (typeof o === "string") out.push(o);
+  else if (o && typeof o === "object") for (const v of Object.values(o)) strings(v, out);
+  return out;
+}
+function checkNumbers(texts, ids, where) {
+  const got = texts.flatMap(nums);
+  if (!got.length) return;
+  if (!ids || !ids.length) { fail(`${where}: has numbers (${got.join(", ")}) but no fact_ids`); return; }
+  const have = new Set(nums(claimText(ids)));
+  const miss = got.filter((n) => !have.has(n));
+  if (miss.length) fail(`${where}: number(s) ${[...new Set(miss)].join(", ")} not in the claims of ${ids.join(", ")} (facts.json)`);
+}
+const carRows = [];
+if (!Array.isArray(car.decks) || !car.decks.length) fail("carousels.json: no decks");
+if (typeof car._schema !== "string" || car._schema.length < 200) fail("carousels.json: _schema string missing (the designer renders from it)");
+for (const d of car.decks || []) {
+  const w = `Carousel ${d.id}`;
+  for (const k of ["title", "format", "series", "keyword", "day", "slot", "handle", "handle_note", "ig_caption", "dm"]) need(d, k, w);
+  need(d.footer, "wordmark", `${w} footer`);
+  // Devanagari and income words anywhere in the deck: slides, alt text, caption, YouTube Post, quiz, DM, footer
+  const all = strings(d);
+  for (const s of all) noDeva(s, `${w} (text "${s.slice(0, 50)}")`);
+  const inc = all.find((s) => INCOME.test(s));
+  if (inc) fail(`${w}: income or monetisation words ("${inc.match(INCOME)[0]}")`);
+  // day and the long video
+  if (!Number.isInteger(d.day_n) || DAYS[(d.day_n - 1) % 7] !== d.day) fail(`${w}: day_n ${d.day_n} does not match day ${d.day} (1 = Sunday of Part 1, 7 = Saturday, 8 = the Sunday after)`);
+  const LD = DAYS.indexOf(pack.long.day) + 1;
+  const before = d.day_n < LD || (d.day_n === LD && hourOf(d.slot) < hourOf(pack.long.slot));
+  // slides
+  const S = d.slides || [];
+  if (S.length < (CL.slides_min || 5) || S.length > (CL.slides_max || 10)) fail(`${w}: ${S.length} slides, outside ${CL.slides_min || 5}-${CL.slides_max || 10}`);
+  if (S[0]?.kind !== "cover") fail(`${w}: slide 1 must be the cover (found ${S[0]?.kind})`);
+  if (S[S.length - 1]?.kind !== "cta") fail(`${w}: the last slide must be the cta (found ${S[S.length - 1]?.kind})`);
+  if (S.filter((s) => s.kind === "cover").length !== 1 || S.filter((s) => s.kind === "cta").length !== 1) fail(`${w}: exactly one cover and one cta`);
+  const used = new Set();
+  S.forEach((s, i) => {
+    const ws = `${w} slide ${i + 1} (${s.kind})`;
+    if (s.n !== i + 1) fail(`${ws}: n is ${s.n}`);
+    need(s, "alt_text", ws);
+    if (!POSES[s.speaker]) fail(`${ws}: speaker "${s.speaker}" is not ivai or ishu`);
+    else if (!POSES[s.speaker].includes(s.pose)) fail(`${ws}: pose "${s.pose}" is not one of ${s.speaker}'s (${POSES[s.speaker].join(", ")})`);
+    const ids = s.kind === "question" ? s.answer?.fact_ids : s.fact_ids;
+    for (const id of ids || []) { if (!FACT.has(id)) fail(`${ws}: fact id ${id} is not in facts.json`); used.add(id); }
+    if (s.kind === "cover") {
+      if (need(s, "hook", ws) && words(s.hook) > (CL.hook_words_max || 8)) fail(`${ws}: hook has ${words(s.hook)} words > ${CL.hook_words_max || 8}`);
+      checkNumbers([s.hook, s.kicker], s.fact_ids, ws);
+    } else if (s.kind === "fact") {
+      for (const k of ["big", "unit", "body", "source"]) need(s, k, ws);
+      if (!s.fact_ids?.length) fail(`${ws}: no fact_ids`);
+      if (words(s.unit) > (CL.unit_words_max || 5)) fail(`${ws}: unit has ${words(s.unit)} words > ${CL.unit_words_max || 5}`);
+      if (words(s.body) > (CL.body_words_max || 30)) fail(`${ws}: body has ${words(s.body)} words > ${CL.body_words_max || 30}`);
+      if ((String(s.body || "").match(/<b>[^<]+<\/b>/g) || []).length !== 1) fail(`${ws}: body needs exactly one <b>key phrase</b>`);
+      checkNumbers([s.big, s.unit, s.body], s.fact_ids, ws);
+      // "about" where the row says about: the big number needs approx true
+      const ct = claimText(s.fact_ids || []).replace(/(\d)[,   ](?=\d{3}(?!\d))/g, "$1");
+      for (const n of nums(s.big)) {
+        const rough = new RegExp(`(about|≈|~|roughly|nearly|lagbhag)\\s*[+−-]?${n.replace(".", "\\.")}(?![\\d.])`, "i").test(ct);
+        if (rough && s.approx !== true) fail(`${ws}: the row says "about ${n}" but approx is not true (the slide would state it as exact)`);
+      }
+    } else if (s.kind === "summary") {
+      if (!Array.isArray(s.lines) || s.lines.length < 3 || s.lines.length > 4) fail(`${ws}: needs 3 to 4 lines`);
+      checkNumbers(s.lines || [], s.fact_ids, ws);
+    } else if (s.kind === "question") {
+      need(s, "question", ws);
+      const ids2 = (s.options || []).map((o) => o.id);
+      if (ids2.length !== 3 || new Set(ids2).size !== 3) fail(`${ws}: needs exactly 3 options with distinct ids`);
+      const a = s.answer || {};
+      const right = (s.options || []).find((o) => o.id === a.option);
+      if (!right) fail(`${ws}: answer.option "${a.option}" is not one of the options`);
+      if (!a.fact_ids?.length) fail(`${ws}: answer has no fact_ids`);
+      need(a, "line", `${ws} answer`);
+      if (/\b(correct|answer is|answer:)\b|✓|✔/i.test([s.question, s.alt_text, ...(s.options || []).map((o) => o.text)].join(" "))) fail(`${ws}: the slide or its alt text gives the answer away`);
+      checkNumbers([s.question, right?.text, a.line], a.fact_ids, `${ws} (question, right option, answer line)`);
+    } else if (s.kind === "cta") {
+      need(s, "text", ws);
+      checkNumbers([s.text, s.sub], s.fact_ids, ws); // no dated or numbered lines on a slide that stays on the grid
+    } else fail(`${ws}: unknown kind`);
+  });
+  // one keyword per deck, shown on the cta slide, the caption and the DM
+  const kw = d.keyword;
+  const found = new Set();
+  // an ask ("Comment SAMAY", "Aapne SAMAY likha") anywhere, and any ENGAGEMENT keyword in what viewers read;
+  // "AI" and "2027" are ordinary words there, so they count only inside an ask
+  const reader = [...strings(S), d.ig_caption, d.yt_community_post?.text, ...strings(d.yt_quiz_post || {}), d.dm];
+  for (const s of all) for (const m of s.matchAll(/\b(?:[Cc]omment|likho)\s+["“]?([A-Z][A-Z0-9]{1,})\b|\bAapne\s+([A-Z][A-Z0-9]+)\s+likha/g)) found.add(m[1] || m[2]);
+  for (const s of reader) for (const k of KEYWORDS) if (k.length > 2 && !/^\d+$/.test(k) && kwIn(k, s)) found.add(k);
+  const others = [...found].filter((k) => k !== kw);
+  if (others.length) fail(`${w}: more than one comment keyword (${[kw, ...others].join(", ")}); one per post`);
+  if (!KEYWORDS.includes(kw)) warn(`${w}: keyword ${kw} is not in ENGAGEMENT.md 1.1`);
+  if (!kwIn(kw, S[S.length - 1]?.text)) fail(`${w}: keyword ${kw} missing from the cta slide`);
+  if (!kwIn(kw, d.ig_caption)) fail(`${w}: keyword ${kw} missing from the Instagram caption`);
+  if (!kwIn(kw, d.dm)) fail(`${w}: keyword ${kw} missing from the DM`);
+  if (kwIn(kw, d.yt_community_post?.text) || kwIn(kw, strings(d.yt_quiz_post || {}).join(" "))) fail(`${w}: the YouTube Post asks for ${kw}, but YouTube has no DMs`);
+  // Instagram caption
+  if (d.ig_caption) {
+    const h = hashtags(d.ig_caption);
+    if (len(d.ig_caption) > L.ig_caption_max) fail(`${w}: caption ${len(d.ig_caption)} chars > ${L.ig_caption_max}`);
+    if (h.length > L.ig_hashtags_max) fail(`${w}: caption has ${h.length} hashtags > ${L.ig_hashtags_max} (Instagram cap)`);
+    if (JSON.stringify(h) !== JSON.stringify(d.ig_hashtags)) fail(`${w}: ig_hashtags ${JSON.stringify(d.ig_hashtags)} != caption ${JSON.stringify(h)}`);
+    if (/https?:|www\./i.test(d.ig_caption)) fail(`${w}: caption holds a link (not clickable on Instagram; the DM carries them)`);
+  }
+  // bridge to the long video: before it, name the day and the hour; after it, the Saturday switch line word for word
+  const yt = d.yt_community_post || {};
+  if (need(yt, "text", `${w} YouTube Post`)) {
+    if (yt.type === "image" && (yt.images !== S.length || S.length > (CL.yt_post_images_max || 10))) fail(`${w} YouTube Post: images ${yt.images} must equal the ${S.length} slides and be at most ${CL.yt_post_images_max || 10}`);
+  }
+  if (before) {
+    bridge(d, d.ig_caption, `${w} Instagram caption`);
+    bridge(d, yt.text, `${w} YouTube Post`);
+    for (const [t, n] of [[d.ig_caption, "Instagram caption"], [yt.text, "YouTube Post"], [strings(S).join("\n"), "slides"]]) notYetUp(d, t, `${w} ${n}`);
+  } else {
+    if (!String(d.ig_caption).includes(pack.saturday_switch.reply)) fail(`${w}: posts after the long video: the caption needs the switch line "${pack.saturday_switch.reply}"`);
+    if (!String(yt.text).includes(pack.saturday_switch.reply)) fail(`${w} YouTube Post: posts after the long video: needs the switch line`);
+  }
+  // optional YouTube quiz Post, inside the limits read on YouTube Help
+  if (d.yt_quiz_post) {
+    const q = d.yt_quiz_post, wq = `${w} YouTube quiz Post`;
+    const A = q.answers || [];
+    if (A.length < 2 || A.length > (CL.yt_quiz_answers_max || 4)) fail(`${wq}: ${A.length} answers (2 to ${CL.yt_quiz_answers_max || 4})`);
+    if (A.filter((x) => x.correct).length !== 1) fail(`${wq}: exactly one correct answer`);
+    for (const x of A) if (len(x.text) > (CL.yt_quiz_answer_chars_max || 80)) fail(`${wq}: answer "${x.text}" > ${CL.yt_quiz_answer_chars_max || 80} chars`);
+    if (len(q.explanation || "") > (CL.yt_quiz_explanation_max || 500)) fail(`${wq}: explanation ${len(q.explanation)} chars > ${CL.yt_quiz_explanation_max || 500}`);
+    for (const id of q.fact_ids || []) { if (!FACT.has(id)) fail(`${wq}: fact id ${id} not in facts.json`); used.add(id); }
+    checkNumbers([q.question, q.explanation, ...A.filter((x) => x.correct).map((x) => x.text)], q.fact_ids, wq);
+  }
+  // DM: the 1.2 shape, the slide text word for word, a URL for every fact used
+  if (d.dm) {
+    if (SAFETY && !d.dm.includes(SAFETY)) fail(`${w} DM: safety line missing ("${SAFETY}")`);
+    if (!/^Poori kahani: /m.test(d.dm)) fail(`${w} DM: no "Poori kahani:" line`);
+    if (!/^- Team Brahmand$/m.test(d.dm)) fail(`${w} DM: not signed "- Team Brahmand"`);
+    for (const id of used) {
+      const u = urlsOf(id);
+      if (!u.length) fail(`${w} DM: ${id} has no URL in facts.json; use a row with a source link`);
+      else if (!u.some((x) => d.dm.includes(x))) fail(`${w} DM: no source URL for ${id} (one of: ${u.join(" ; ")})`);
+    }
+    for (const s of S) {
+      const parts = s.kind === "fact" ? [strip(s.body)] : s.kind === "question" ? [s.question, s.answer?.line] : [];
+      for (const t of parts) if (t && !d.dm.includes(t)) fail(`${w} DM: "${t.slice(0, 60)}..." from slide ${s.n} is not word for word in the DM`);
+    }
+  }
+  if (!d.ai_disclosure) fail(`${w}: missing ai_disclosure`);
+  else for (const k of ["instagram", "youtube_post", "india_sgi"]) { need(d.ai_disclosure, k, `${w} ai_disclosure`); need(d.ai_disclosure[k], "reason", `${w} ai_disclosure.${k}`); }
+  carRows.push(`  Carousel ${d.id}: ${d.day} ${S.length} slides, keyword ${kw}, facts ${[...used].join(" ")} | IG caption ${len(d.ig_caption || "")}/${L.ig_caption_max}, tags ${hashtags(d.ig_caption || "").length}/${L.ig_hashtags_max}`);
+}
+
 // ---- PACK.md ----
-const esc = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, "<br>");
+const esc =(s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, "<br>");
 const code = (s) => "```\n" + s + "\n```";
 function render() {
   const o = [];
@@ -269,7 +444,44 @@ function render() {
   o.push(`| Made for kids | ${g.made_for_kids.value} |`);
   o.push(`| Comment keyword | ${esc(g.comment_keyword)} |`, "");
   o.push(`Description (${len(g.description)} chars):`, code(g.description), "", "Pinned comment:", code(g.pinned_comment), "");
-  o.push("## Checker", "", "`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, a Part whose YouTube description, Instagram caption or Facebook caption has no bridge to the long video (a line naming the full story or poori kahani and its 7 pm hour, plus the day for Parts posted before Saturday and \"tonight\" for Part 7), any Part 7 copy that says the long video is already up before its 19:00 slot, a Saturday-switch reply that holds a link or placeholder, and a stale PACK.md. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.", "");
+  o.push("## Carousels and community posts", "");
+  o.push(`> From \`carousels.json\` (${esc(car.written)}). The designer renders each slide from that file (its \`_schema\` names every field); quiz answers below are for the DM only and never go on a slide. ${esc(car.limits?._source || "")}`, "");
+  o.push("| Deck | Day | Slot | Slides | Keyword | Hashtags |", "|---|---|---|---|---|---|");
+  for (const d of car.decks) o.push(`| ${d.id}: ${esc(d.title)} | ${d.day} | ${esc(d.slot)} | ${d.slides.length} | ${d.keyword} | ${d.ig_hashtags.length} of ${L.ig_hashtags_max} |`);
+  o.push("");
+  for (const d of car.decks) {
+    o.push(`### ${d.id}: ${d.title} (${d.day}, ${d.slot})`, "", "| Field | Value |", "|---|---|");
+    o.push(`| Format | ${esc(d.format)}, ${esc(d.size)}; top-bar pill "${esc(d.series)}" |`);
+    o.push(`| Why this slot | ${esc(d.slot_why)} |`);
+    o.push(`| Handle | ${esc(d.handle)}: ${esc(d.handle_note)} |`);
+    o.push(`| Footer | ${esc(d.footer.wordmark)} · ${esc(d.handle)} · "${esc(d.footer.swipe_hint)}" (last slide: "${esc(d.footer.last_hint)}") |`);
+    o.push(`| Comment keyword | ${d.keyword} (cta slide, caption and DM; never on YouTube, which has no DMs) |`);
+    o.push(`| Instagram AI info | ${esc(d.ai_disclosure.instagram.value)}: ${esc(d.ai_disclosure.instagram.reason)} |`);
+    o.push(`| YouTube Post disclosure | ${esc(d.ai_disclosure.youtube_post.value)}: ${esc(d.ai_disclosure.youtube_post.reason)} |`);
+    o.push(`| India SGI | ${esc(d.ai_disclosure.india_sgi.value)}: ${esc(d.ai_disclosure.india_sgi.reason)} |`, "");
+    o.push("| # | Kind | On the slide | Facts | Source box | Cast | Alt text |", "|---|---|---|---|---|---|---|");
+    for (const s of d.slides) {
+      let t = "";
+      if (s.kind === "cover") t = `**${s.hook}**<br>${s.kicker || ""}`;
+      else if (s.kind === "fact") t = `${s.approx ? "ABOUT " : ""}**${s.big}** ${s.unit}<br>${s.body}`;
+      else if (s.kind === "summary") t = s.lines.join("<br>");
+      else if (s.kind === "question") t = `**${s.question}**<br>${s.options.map((x) => `${x.id}) ${x.text}`).join("<br>")}`;
+      else if (s.kind === "cta") t = `**${s.text}**<br>${s.sub || ""}`;
+      const ids = s.kind === "question" ? s.answer.fact_ids : s.fact_ids || [];
+      o.push(`| ${s.n} | ${s.kind} | ${esc(t)} | ${ids.join(", ")} | ${esc(s.source || "")} | ${s.speaker}, ${s.pose} | ${esc(s.alt_text)} |`);
+    }
+    o.push("");
+    const qs = d.slides.filter((s) => s.kind === "question");
+    if (qs.length) { o.push("Answers (DM only, never on a slide):", ""); for (const s of qs) o.push(`- Slide ${s.n}: ${s.answer.line} (${s.answer.fact_ids.join(", ")}; ${s.answer.source})`); o.push(""); }
+    o.push(`Instagram caption (${len(d.ig_caption)} chars):`, code(d.ig_caption), "");
+    o.push(`YouTube Post (${d.yt_community_post.type}, ${d.yt_community_post.images} images):`, code(d.yt_community_post.text), "", `Note: ${d.yt_community_post.note}`, "");
+    if (d.yt_quiz_post) {
+      const q = d.yt_quiz_post;
+      o.push("YouTube quiz Post (optional):", "", `- Question: ${q.question}`, ...q.answers.map((x) => `- Answer: ${x.text}${x.correct ? " (correct)" : ""}`), `- Explanation (${len(q.explanation)} of ${car.limits.yt_quiz_explanation_max} chars): ${q.explanation}`, `- Note: ${q.note}`, "");
+    }
+    o.push(`DM for ${d.keyword} (save in the phone's notes under ${d.keyword}):`, code(d.dm), "", `DM note: ${d.dm_note}`, "");
+  }
+  o.push("## Checker", "", "`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, a Part whose YouTube description, Instagram caption or Facebook caption has no bridge to the long video (a line naming the full story or poori kahani and its 7 pm hour, plus the day for Parts posted before Saturday and \"tonight\" for Part 7), any Part 7 copy that says the long video is already up before its 19:00 slot, a Saturday-switch reply that holds a link or placeholder, and a stale PACK.md. For the carousels (`carousels.json`) it fails on: any Devanagari or income words anywhere in a deck (slides, alt text, caption, YouTube Post, DM); a slide count outside 5-10, a cover that is not first or a cta that is not last; a fact id not in `facts.json`; a number on a slide (or in a quiz's right option and answer line) that is not in the claims of its fact rows (commas normalised), or a big number stated as exact where the row says about; a fact slide with no source, a unit over 5 words, a body over 30 words or not exactly one bold phrase; a hook over 8 words; a speaker or pose outside the cast's list; a quiz slide without exactly 3 options or whose answer is not one of them, or that gives the answer away; more than one comment keyword in a deck, or the keyword missing from the cta slide, the caption or the DM, or asked for on YouTube (no DMs there); Instagram hashtags over 5 or a link in the caption; a DM without the safety line from ENGAGEMENT.md 1.2, the \\\"Poori kahani:\\\" line, the Team Brahmand sign-off, a source URL for every fact used, or the slide text word for word; a deck posted before the long video without the dated bridge, or saying it is already up; a deck posted after it without the Saturday switch line; a YouTube quiz Post outside the limits read on YouTube Help. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.", "");
   return o.join("\n");
 }
 let md = null;
@@ -289,6 +501,7 @@ if (!md) {
 const rows = pack.parts.map((p) => `  Part ${p.part}: ${p.length_s} s | YT title ${len(p.youtube_short.title)}/100, desc ${len(p.youtube_short.description)}/5000, tags ${p.youtube_short.hashtags.length}/3 | IG caption ${len(p.instagram_reel.caption)}/2200, tags ${p.instagram_reel.hashtags.length}/5 | FB caption ${len(p.facebook_reel.caption)}/2200, tags ${p.facebook_reel.hashtags.length}/5`);
 console.log("Brahmand week-1 pack check");
 console.log(rows.join("\n"));
+if (carRows.length) console.log(carRows.join("\n"));
 console.log(`  Long: ${pack.long.length_s} s | title ${len(pack.long.title)}/100, desc ${len(pack.long.description)}/5000, tags ${pack.long.hashtags.length} (3 shown, 60 cap)`);
 for (const m of passes) console.log("OK   " + m);
 for (const m of warns) console.log("WARN " + m);

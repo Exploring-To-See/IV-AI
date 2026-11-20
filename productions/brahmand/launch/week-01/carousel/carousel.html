@@ -1,0 +1,337 @@
+<!doctype html>
+<!-- IV-AI Brahmand carousel template v3 (21 Nov 2026), 1080 x 1350 (4:5). Replaces brand/templates/carousel.html (26 Oct, kept as the record).
+     Data: ../carousels.json (read its "_schema"). Render one slide by URL:  carousel.html?deck=c1&slide=2   (slide = n, 1-based).
+     Needs http (fetch of the json): `node productions/brahmand/launch/week-01/carousel/build.mjs` serves productions/brahmand/ and renders every slide.
+     Rules: all on-screen text ENGLISH in Roman script (CHANNEL.md, 27 Oct), never Devanagari; the logo is the IV-AI satellite (cast-v3/page/logo/mark.png);
+     no Date or Math.random (seeded stars), fonts and images awaited before fitting; body.dataset.ready = '1' when done, window.slideCheck = the self-checks.
+     Safe area: everything that must be read sits inside x 72-1008 and y 64-1290 (the outer 60 px stay clear; the Instagram 3:4 grid crop cuts 34 px a side). -->
+<html><head><meta charset="utf-8"><title>IV-AI Brahmand carousel</title>
+<link rel="stylesheet" href="../../../brand/templates/brand.css">
+<script src="../../../brand/templates/stars.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  .slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--night); color: var(--starlight); font-family: var(--body); }
+  .bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; object-fit: cover; }
+  .shade { position: absolute; inset: 0; }
+  .stars { position: absolute; inset: 0; }
+  .disp { font-family: var(--display); font-weight: 800; font-stretch: 112%; letter-spacing: .01em; }
+  .out { -webkit-text-stroke: var(--st, 14px) var(--abyss); paint-order: stroke fill; }
+  .key { color: var(--marigold); }
+  .tx { position: absolute; overflow: hidden; }          /* every text box the build checks for overflow */
+
+  /* top bar */
+  .top { position: absolute; left: 72px; right: 72px; top: 64px; height: 56px; display: flex; justify-content: space-between; align-items: center; }
+  .pill { font: 800 28px/1 var(--body); letter-spacing: .08em; color: var(--night); background: var(--marigold); padding: 13px 24px 9px; border-radius: 999px; white-space: nowrap; }
+  .count { font: 800 30px/1 var(--body); letter-spacing: .06em; color: var(--starlight); background: rgba(11,16,38,.82); border: 2px solid var(--line); padding: 11px 20px 7px; border-radius: 999px; }
+
+  /* footer band: the IV-AI satellite mark + IV-AI BRAHMAND, the handle, the swipe hint */
+  .foot { position: absolute; left: 0; right: 0; top: 1206px; bottom: 0; background: linear-gradient(180deg, #0E1433 0, var(--abyss) 100%); border-top: 3px solid var(--line); }
+  .foot .row { position: absolute; left: 72px; right: 72px; top: 12px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .brandmark { display: flex; align-items: center; gap: 16px; }
+  .brandmark img { width: 64px; height: 64px; display: block; }
+  .wm { font: 800 30px/1 var(--display); font-stretch: 118%; letter-spacing: .1em; color: var(--starlight); white-space: nowrap; padding-top: 4px; }
+  .wm i { font-style: normal; color: var(--marigold); }
+  .handle { font: 600 30px/1 var(--body); color: var(--mist); white-space: nowrap; padding-top: 4px; }
+  .hint { font: 800 30px/1 var(--body); color: var(--starlight); white-space: nowrap; display: flex; align-items: center; gap: 12px; padding-top: 4px; }
+  .hint svg { width: 34px; height: 34px; display: block; margin-top: -4px; }
+
+  /* character stage: a lit panel; Ishu's cut-off bust is clipped at its bottom edge, the head and IV-AI may break out */
+  .stage { position: absolute; top: 150px; width: 400px; height: 470px; border-radius: 36px;
+    background: radial-gradient(ellipse 300px 260px at 50% 62%, rgba(255,181,71,.20), rgba(255,181,71,0) 70%), linear-gradient(180deg, rgba(22,29,68,.55), rgba(22,29,68,.95));
+    border: 3px solid var(--line); }
+  .stage .clip { position: absolute; inset: 0; clip-path: inset(-400px -400px 0 -400px round 0 0 33px 33px); }
+  .stage img { position: absolute; filter: drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
+  .stage img.ivai { filter: drop-shadow(0 0 26px rgba(127,227,255,.22)); }
+  .L .stage { left: 72px; }  .R .stage { right: 72px; }
+  .col { position: absolute; top: 150px; width: 500px; }
+  .L .col { left: 508px; }   .R .col { left: 72px; }
+
+  /* fact */
+  .kick { font: 800 38px/1 var(--body); letter-spacing: .22em; color: var(--marigold); height: 52px; }
+  .big { top: 196px; height: 290px; }
+  .big .n { width: max-content; white-space: nowrap; font: 800 300px/0.9 var(--display); font-stretch: 100%; color: var(--marigold); letter-spacing: -0.02em; padding-top: 18px; }
+  .big .n small { font-size: .42em; letter-spacing: 0; margin-left: .12em; color: var(--marigold); }
+  .unit { top: 490px; height: 130px; font: 800 60px/1.04 var(--display); font-stretch: 100%; color: var(--starlight); }
+  .body { left: 72px; width: 936px; top: 668px; height: 300px; font: 500 46px/1.32 var(--body); color: var(--starlight); }
+  .body b { color: var(--marigold); font-weight: 800; }
+  .body, .unit, .q, .sub, .rowi .t, .source { text-wrap: pretty; }
+  .source { left: 72px; width: 936px; top: 1000px; height: 172px; display: flex; align-items: center; padding: 20px 28px; border: 3px solid var(--line); border-radius: 24px; background: rgba(22,29,68,.92); font: 500 30px/1.3 var(--body); color: var(--mist); }
+  .source b { color: var(--starlight); font-weight: 800; }
+
+  /* cover */
+  .hook { left: 72px; width: 936px; top: 156px; height: 380px; line-height: .94; color: var(--starlight); text-transform: uppercase; --st: 18px; }
+  .hook div { width: max-content; white-space: nowrap; }
+  .kicker { left: 72px; width: 936px; top: 560px; height: 72px; font: 800 40px/1.4 var(--body); color: var(--starlight); }
+  .kicker span { background: rgba(6,9,21,.78); border: 2px solid var(--line); border-radius: 999px; padding: 6px 24px 2px; }
+  .hero { position: absolute; filter: drop-shadow(0 10px 30px rgba(0,0,0,.6)); }
+  .hero.ivai { filter: drop-shadow(0 0 30px rgba(127,227,255,.22)); }
+
+  /* question */
+  .qnum { top: 150px; }
+  .q { top: 206px; height: 414px; font: 800 70px/1.04 var(--display); font-stretch: 100%; color: var(--starlight); }
+  .opts { position: absolute; left: 72px; width: 936px; top: 664px; height: 512px; display: flex; flex-direction: column; gap: 22px; }
+  .opt { position: relative; flex: 1; display: flex; align-items: center; gap: 30px; padding: 0 32px 0 24px; border-radius: 28px; background: rgba(22,29,68,.92); border: 3px solid var(--line); }
+  .opt .id { flex: none; width: 104px; height: 104px; border-radius: 50%; background: var(--marigold); color: var(--night); display: flex; align-items: center; justify-content: center; font: 800 64px/1 var(--display); font-stretch: 100%; padding-top: 10px; }
+  .opt .t { position: relative; flex: 1; height: 120px; display: flex; align-items: center; font: 600 50px/1.1 var(--body); color: var(--starlight); }
+
+  /* summary */
+  .shead { left: 508px; width: 500px; top: 150px; height: 470px; display: flex; flex-direction: column; justify-content: center; }
+  .shead .h { font: 800 112px/0.95 var(--display); font-stretch: 112%; color: var(--starlight); }
+  .shead .h { text-transform: uppercase; hyphens: manual; }
+  .rows { position: absolute; left: 72px; width: 936px; top: 648px; height: 532px; display: flex; flex-direction: column; gap: 18px; }
+  .rowi { flex: 1; display: flex; align-items: center; gap: 28px; padding: 0 28px 0 22px; border-radius: 24px; background: rgba(22,29,68,.92); border: 3px solid var(--line); }
+  .rowi .k { flex: none; width: 72px; height: 72px; border-radius: 50%; border: 4px solid var(--marigold); color: var(--marigold); display: flex; align-items: center; justify-content: center; font: 800 40px/1 var(--display); font-stretch: 100%; padding-top: 6px; }
+  .rowi .t { position: relative; flex: 1; height: 108px; display: flex; align-items: center; font: 600 44px/1.1 var(--body); color: var(--starlight); }
+
+  /* cta */
+  .ctext { left: 72px; width: 936px; top: 156px; height: 260px; line-height: 1.0; color: var(--starlight); text-transform: uppercase; --st: 16px; }
+  .tile { position: absolute; left: 72px; width: 560px; top: 450px; height: 330px; border-radius: 36px; background: rgba(22,29,68,.95); border: 6px solid var(--marigold); box-shadow: 0 0 60px rgba(255,181,71,.18); }
+  .tile .lab { position: absolute; left: 36px; top: 32px; font: 800 34px/1 var(--body); letter-spacing: .2em; color: var(--mist); }
+  .tile .kw { left: 36px; width: 488px; top: 84px; height: 216px; display: flex; align-items: center; }
+  .tile .kw div { width: max-content; white-space: nowrap; font: 800 190px/.9 var(--display); font-stretch: 100%; color: var(--marigold); padding-top: 18px; }
+  .tile .tail { position: absolute; left: 70px; bottom: -40px; width: 70px; height: 40px; }
+  .sub { left: 72px; width: 560px; top: 840px; height: 150px; font: 600 40px/1.3 var(--body); color: var(--mist); }
+  .sub b { color: var(--starlight); font-weight: 800; }
+</style></head>
+<body>
+<script>
+// ---------- cast map: speaker + pose -> v3 still (approved look, cast-v3). Never mirror (kada/watch swap; IV-AI lettering reverses). ----------
+// box = the opaque pixels inside the PNG [x0, y0, x1, y1] (measured 21 Nov with PIL), used to place them and to check they cover no text.
+// Ishu stills are busts cut at the PNG's bottom edge: they always stand on an edge (the stage panel's bottom or the footer band).
+// IV-AI's arms all reach to its right (image right), so IV-AI stands on the LEFT and gestures into the slide; Ishu stands on the right.
+const C3 = '../../../cast-v3/';
+const CAST = {
+  //  speaker.pose        file                                       size      box (opaque pixels)
+  'ishu.smile':     { src: C3 + 'page/assets/ishu-smile.png',     w: 900, h: 900, box: [240, 34, 660, 900], cut: true },
+  'ishu.surprised': { src: C3 + 'page/assets/ishu-surprised.png', w: 900, h: 900, box: [30, 36, 815, 900],  cut: true },
+  'ishu.talk':      { src: C3 + 'page/assets/ishu-talk.png',      w: 900, h: 900, box: [230, 33, 777, 900], cut: true },
+  'ishu.think':     { src: C3 + 'page/assets/ishu-think.png',     w: 900, h: 900, box: [214, 34, 650, 900], cut: true },
+  'ishu.gesture':   { src: C3 + 'page/assets/ishu-gesture.png',   w: 900, h: 900, box: [243, 35, 812, 900], cut: true },
+  // head-and-shoulders fallbacks for expressions with no bust still (cast-v3/ishu/expressions/*.png, 520 x 520)
+  'ishu.neutral':   { src: C3 + 'ishu/expressions/neutral.png',   w: 520, h: 520, box: [62, 0, 450, 520],   cut: true },
+  'ishu.wink':      { src: C3 + 'ishu/expressions/wink.png',      w: 520, h: 520, box: [62, 0, 450, 520],   cut: true },
+  'ivai.point':     { src: C3 + 'page/assets/ivai-point.png',     w: 900, h: 900, box: [0, 105, 900, 715] },
+  'ivai.present':   { src: C3 + 'page/assets/ivai-present.png',   w: 900, h: 900, box: [0, 105, 900, 714] },
+  'ivai.surprised': { src: C3 + 'page/assets/ivai-surprised.png', w: 900, h: 900, box: [0, 129, 748, 697] },
+  'ivai.talk':      { src: C3 + 'page/assets/ivai-talk.png',      w: 900, h: 900, box: [0, 105, 863, 709] },
+};
+const MARK = C3 + 'page/logo/mark.png';
+const BG = { cover: C3 + 'page/assets/bg-portrait-saturn.png', inner: C3 + 'page/assets/bg-portrait-milkyway.png' };
+
+const ARROW = '<svg viewBox="0 0 34 34"><path d="M5 17h22M18 8l9 9-9 9" fill="none" stroke="#FFB547" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SAVE = '<svg viewBox="0 0 34 34"><path d="M9 5h16v25l-8-6-8 6z" fill="none" stroke="#FFB547" stroke-width="4" stroke-linejoin="round"/></svg>';
+const CHAT = '<svg viewBox="0 0 34 34"><path d="M6 7h22v15H15l-7 6v-6H6z" fill="none" stroke="#FFB547" stroke-width="4" stroke-linejoin="round"/></svg>';
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// only <b> survives from the data; everything else is escaped
+const rich = (s) => esc(s).replace(/&lt;b&gt;/g, '<b>').replace(/&lt;\/b&gt;/g, '</b>');
+// hint: the glyphs the brand fonts lack (→ ⟲) become drawn icons
+function hintHTML(t) {
+  const s = String(t).trim();
+  if (s.endsWith('→')) return esc(s.slice(0, -1).trim()) + ARROW;
+  if (s.endsWith('⟲')) return esc(s.slice(0, -1).trim()) + SAVE;
+  if (/comment/i.test(s)) return esc(s) + CHAT;
+  return esc(s);
+}
+
+// place a still: fit its opaque box into a target rect (x, y, w, h), anchored bottom for cut busts, centred otherwise
+function place(img, c, r, mode) {
+  const bw = c.box[2] - c.box[0], bh = c.box[3] - c.box[1];
+  const k = Math.min(r.w / bw, r.h / bh);
+  const W = c.w * k;
+  img.style.width = W + 'px';
+  const cx = r.x + r.w / 2 - ((c.box[0] + c.box[2]) / 2) * k;
+  img.style.left = cx + 'px';
+  img.style.top = (mode === 'bottom' ? r.y + r.h - c.box[3] * k : r.y + r.h / 2 - ((c.box[1] + c.box[3]) / 2) * k) + 'px';
+  img.dataset.k = k;
+}
+
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const deckId = q.get('deck') || 'c1';
+  const n = Number(q.get('slide') || 1);
+  const data = window.CAROUSELS || await (await fetch('../carousels.json', { cache: 'no-store' })).json();
+  const deck = data.decks.find((d) => d.id === deckId);
+  if (!deck) throw new Error('no deck ' + deckId);
+  const s = deck.slides.find((x) => x.n === n) || deck.slides[n - 1];
+  const total = deck.slides.length;
+  const last = n === total;
+  const who = CAST[s.speaker + '.' + s.pose] || CAST[s.speaker + '.talk'];
+  const isIvai = s.speaker === 'ivai';
+  const side = isIvai ? 'L' : 'R';
+
+  // seeded per deck + slide: same input, same pixels
+  const seed = [...(deckId + ':' + n)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+  const topBar = `<div class="top"><span class="pill tx" style="position:relative">${esc(deck.series)}</span><span class="count">${n}/${total}</span></div>`;
+  const wm = String(deck.footer.wordmark || 'IV-AI BRAHMAND').replace(/^IV-AI/, '<i>IV-AI</i>');
+  const foot = `<div class="foot"><div class="row"><div class="brandmark"><img src="${MARK}" alt=""><span class="wm">${wm}</span></div><span class="handle">${esc(deck.handle)}</span><span class="hint">${hintHTML(last ? deck.footer.last_hint : deck.footer.swipe_hint)}</span></div></div>`;
+  const stage = `<div class="stage"><div class="clip"><img id="who" class="${s.speaker}" src="${who.src}" alt=""></div></div>`;
+
+  let inner = '', bg = BG.inner, shade = 'linear-gradient(180deg, rgba(6,9,21,.55), rgba(6,9,21,.35) 45%, rgba(6,9,21,.70))';
+  if (s.kind === 'cover') {
+    bg = BG.cover;
+    shade = 'linear-gradient(180deg, rgba(6,9,21,.82) 0, rgba(6,9,21,.70) 600px, rgba(6,9,21,.25) 820px, rgba(6,9,21,.55) 1200px), radial-gradient(ellipse 420px 300px at 50% 1000px, rgba(255,181,71,.18), rgba(255,181,71,0) 70%)';
+    // second sentence of the hook in marigold ("... everywhere? No.")
+    const parts = String(s.hook).match(/[^.?!]+[.?!]*/g).map((x) => x.trim()).filter(Boolean);
+    const lines = parts.map((p, i) => `<span class="${i === parts.length - 1 && parts.length > 1 ? 'key' : ''}">${esc(p)}</span>`);
+    inner = `<div class="tx hook disp out" id="hook">${lines.join(' ')}</div>
+      <div class="tx kicker"><span>${esc(s.kicker)}</span></div>
+      <img id="who" class="hero ${s.speaker}" src="${who.src}" alt="">`;
+  }
+  if (s.kind === 'fact') {
+    const m = String(s.big).match(/^(\S+)\s+(.+)$/);
+    const big = m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(s.big);
+    const src = esc(s.source).replace(/^(Sources?:)/, '<b>$1</b>');
+    inner = `<div class="${side}">${stage}
+      <div class="col"><div class="kick tx" style="position:relative">${s.approx ? 'ABOUT' : '&nbsp;'}</div></div>
+      <div class="col tx big" data-check="rect"><div class="n" id="big">${big}</div></div>
+      <div class="col tx unit" id="unit">${esc(s.unit)}</div></div>
+      <div class="tx body" id="body">${rich(s.body)}</div>
+      <div class="tx source" id="source"><div>${src}</div></div>`;
+  }
+  if (s.kind === 'question') {
+    const qn = deck.slides.filter((x) => x.kind === 'question');
+    const idx = qn.indexOf(s) + 1;
+    // the answer is data only: never read here
+    inner = `<div class="${side}">${stage}
+      <div class="col tx qnum kick">QUESTION ${idx} OF ${qn.length}</div>
+      <div class="col tx q" id="q">${esc(s.question)}</div></div>
+      <div class="opts">${s.options.map((o) => `<div class="opt"><span class="id">${esc(o.id)}</span><span class="t tx" style="position:relative">${esc(o.text)}</span></div>`).join('')}</div>`;
+  }
+  if (s.kind === 'summary') {
+    inner = `<div class="${side}">${stage}
+      <div class="tx shead" style="${side === 'R' ? 'left:72px' : ''}"><div class="kick">SO, IN SHORT</div><div class="h">${esc(String(deck.title).replace(/\s*\(.*\)\s*$/, ''))}</div></div></div>
+      <div class="rows">${s.lines.map((l, i) => `<div class="rowi"><span class="k">${i + 1}</span><span class="t tx" style="position:relative">${esc(l)}</span></div>`).join('')}</div>`;
+  }
+  if (s.kind === 'cta') {
+    const kw = deck.keyword;
+    const words = esc(s.text).split(/(?<=\.)\s+/).map((ln) => `<div>${ln.replace(new RegExp('\\b' + kw + '\\b'), `<span class="key">${kw}</span>`)}</div>`).join('');
+    const sub = esc(s.sub).replace(/(@\S+)$/, '<b>$1</b>');
+    inner = `<div class="tx ctext disp out" id="ctext">${words}</div>
+      <div class="tile"><div class="lab">COMMENT</div><div class="tx kw" id="kwbox" data-check="rect"><div id="kw">${esc(kw)}</div></div>
+        <svg class="tail" viewBox="0 0 70 40"><path d="M0 -6 L0 40 L52 -6 Z" fill="#FFB547"/><path d="M8 -10 L8 22 L38 -10 Z" fill="#161D44"/></svg></div>
+      <div class="tx sub" id="sub">${sub}</div>
+      <img id="who" class="hero ${s.speaker}" src="${who.src}" alt="">`;
+  }
+  document.body.innerHTML = `<div class="slide" id="slide" data-kind="${s.kind}"><img class="bg" src="${bg}" alt=""><div class="shade" style="background:${shade}"></div><div class="stars">${stars(1080, 1350, 90, seed)}</div>${inner}${topBar}${foot}</div>`;
+
+  // fonts and images first, then fit (lesson 6 Nov: fitting before Anek loads measures the fallback face)
+  await Promise.all(['800 100px Anek', '500 40px Mukta', '600 40px Mukta', '800 40px Mukta'].map((f) => document.fonts.load(f)));
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+
+  const $ = (id) => document.getElementById(id);
+  const over = (el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1;
+  // shrink a box's font until it fits (box keeps its size); measure max-content children for nowrap lines
+  function fit(el, max, min, step = 2, inner) {
+    let px = max; el.style.fontSize = px + 'px';
+    const tooBig = () => inner ? (inner.getBoundingClientRect().width > el.clientWidth || inner.getBoundingClientRect().height > el.clientHeight) : over(el);
+    while (px > min && tooBig()) { px -= step; el.style.fontSize = px + 'px'; }
+    return px;
+  }
+  const sizes = {};
+  const img = $('who');
+  // footer: shrink the three items together until at least 28 px apart (a long last hint like 'Comment your guess')
+  const fitems = [...document.querySelectorAll('.foot .row > *')];
+  const fgap = () => Math.min(...fitems.slice(1).map((el, i) => el.getBoundingClientRect().left - fitems[i].getBoundingClientRect().right));
+  let fp = 30; const ftext = document.querySelectorAll('.wm, .handle, .hint');
+  while (fp > 22 && fgap() < 28) { fp -= 1; ftext.forEach((el) => (el.style.fontSize = fp + 'px')); }
+  sizes.footer = fp;
+  if (s.kind === 'cover') {
+    // hook: as large as fits 936 x 380, one sentence part per line
+    const h = $('hook'); h.innerHTML = h.innerHTML.replace(/<\/span> <span/g, '</span><br><span');
+    let px = 150; h.style.fontSize = px + 'px';
+    while (px > 70 && (h.scrollHeight > h.clientHeight || h.scrollWidth > h.clientWidth)) { px -= 2; h.style.fontSize = px + 'px'; }
+    sizes.hook = px;
+    // kicker right under the last line of the hook; the speaker stands on the footer band, head under the kicker
+    const lines = [...h.querySelectorAll('span')].map((x) => x.getBoundingClientRect());
+    const hookBottom = Math.max(...lines.map((r) => r.top + r.height * 0.86));
+    const kk = document.querySelector('.kicker'); kk.style.top = Math.round(hookBottom + 28) + 'px';
+    const heroTop = Math.round(hookBottom + 28 + 72 + 26);
+    place(img, who, { x: 90, y: heroTop, w: 900, h: 1206 - heroTop }, 'bottom');
+  }
+  if (s.kind === 'cta') {
+    const t = $('ctext');
+    let px = 104; t.style.fontSize = px + 'px';
+    while (px > 60 && over(t)) { px -= 2; t.style.fontSize = px + 'px'; }
+    sizes.ctext = px;
+    const kw = $('kw'), box = $('kwbox'); let k = 190; kw.style.fontSize = k + 'px';
+    while (k > 80 && (kw.getBoundingClientRect().width > box.clientWidth || kw.getBoundingClientRect().height > box.clientHeight)) { k -= 2; kw.style.fontSize = k + 'px'; }
+    sizes.keyword = k;
+    sizes.sub = fit($('sub'), 40, 30);
+    place(img, who, { x: 650, y: 560, w: 380, h: 646 }, 'bottom');
+  }
+  if (s.kind === 'fact' || s.kind === 'question' || s.kind === 'summary') {
+    const st = document.querySelector('.stage');
+    const r = { x: st.offsetLeft, y: st.offsetTop, w: st.offsetWidth, h: st.offsetHeight };
+    const rel = (x) => ({ x: x.x - r.x, y: x.y - r.y, w: x.w, h: x.h });
+    if (who.cut) place(img, who, rel({ x: r.x + 20, y: r.y - 26, w: r.w - 40, h: r.h + 26 }), 'bottom');
+    else place(img, who, rel({ x: r.x - 10, y: r.y + 40, w: r.w + 20, h: r.h - 80 }), 'centre');
+  }
+  if (s.kind === 'fact') {
+    const b = $('big'), box = b.parentElement;
+    let px = 300; b.style.fontSize = px + 'px';
+    while (px > 120 && (b.getBoundingClientRect().width > box.clientWidth || b.getBoundingClientRect().height > box.clientHeight)) { px -= 4; b.style.fontSize = px + 'px'; }
+    sizes.big = px;
+    sizes.unit = fit($('unit'), 60, 44);
+    sizes.body = fit($('body'), 48, 40);
+    sizes.source = fit($('source'), 32, 24);
+  }
+  if (s.kind === 'question') {
+    sizes.q = fit($('q'), 76, 50);
+    const ts = [...document.querySelectorAll('.opt .t')];
+    let px = 52; const ok = () => ts.every((t) => !over(t));
+    ts.forEach((t) => (t.style.fontSize = px + 'px'));
+    while (px > 36 && !ok()) { px -= 2; ts.forEach((t) => (t.style.fontSize = px + 'px')); }
+    sizes.options = px;
+  }
+  if (s.kind === 'summary') {
+    const ts = [...document.querySelectorAll('.rowi .t')];
+    let px = 44; const ok = () => ts.every((t) => !over(t));
+    ts.forEach((t) => (t.style.fontSize = px + 'px'));
+    while (px > 40 && !ok()) { px -= 2; ts.forEach((t) => (t.style.fontSize = px + 'px')); }
+    sizes.lines = px;
+    const h = document.querySelector('.shead .h'); const hb = h.parentElement;
+    let hp = 112; h.style.fontSize = hp + 'px';
+    while (hp > 60 && (hb.scrollHeight > hb.clientHeight || h.scrollWidth > h.clientWidth)) { hp -= 2; h.style.fontSize = hp + 'px'; }
+    sizes.head = hp;
+  }
+
+  // ---------- self-checks (the build fails on any of these) ----------
+  const R = (el) => { const b = el.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; };
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const FOOT = { x: 0, y: 1206, w: 1080, h: 144 };
+  const SAFE = { x: 60, y: 60, w: 960, h: 1230 };
+  const inside = (a, b) => a.x >= b.x - 0.5 && a.y >= b.y - 0.5 && a.x + a.w <= b.x + b.w + 0.5 && a.y + a.h <= b.y + b.h + 0.5;
+  const boxes = [...document.querySelectorAll('.tx')];
+  const problems = [];
+  for (const el of boxes) {
+    const name = el.id || el.className;
+    const ov = el.dataset.check === 'rect' ? !inside(R(el.firstElementChild), R(el)) : over(el);
+    if (ov) problems.push(`overflow: ${name} (${el.scrollWidth}x${el.scrollHeight} in ${el.clientWidth}x${el.clientHeight})`);
+    const r = R(el);
+    if (!inside(r, SAFE)) problems.push(`outside safe area: ${name} ${JSON.stringify(r)}`);
+    if (hit(r, FOOT)) problems.push(`in footer: ${name}`);
+  }
+  // footer items inside the margins and the slide
+  if (fgap() < 24) problems.push('footer items closer than 24 px');
+  for (const el of document.querySelectorAll('.foot .row > *')) { const r = R(el); if (!inside(r, { x: 60, y: 1206, w: 960, h: 84 })) problems.push(`footer item outside: ${el.className}`); }
+  // the character's opaque box must not cover any text box (only the ink of the letters matters, so use the text's own line boxes)
+  let charBox = null;
+  if (img) {
+    const k = Number(img.dataset.k), ir = R(img);
+    charBox = { x: ir.x + who.box[0] * k, y: ir.y + who.box[1] * k, w: (who.box[2] - who.box[0]) * k, h: (who.box[3] - who.box[1]) * k };
+    if (who.cut) { const st = img.closest('.stage'); const lim = st ? R(st).y + R(st).h : 1206; charBox.h = Math.min(charBox.h, lim - charBox.y); }
+    for (const el of boxes) {
+      const rg = document.createRange(); rg.selectNodeContents(el);
+      for (const lr of rg.getClientRects()) { const l = { x: lr.left, y: lr.top, w: lr.width, h: lr.height }; if (l.w > 1 && hit(l, charBox)) { problems.push(`character covers text: ${el.id || el.className}`); break; } }
+    }
+  }
+  const DEVA = /[ऀ-ॿ꣠-ꣿ]/;
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let tn, deva = [];
+  while ((tn = tw.nextNode())) if (tn.parentElement.tagName !== 'SCRIPT' && DEVA.test(tn.nodeValue)) deva.push(tn.nodeValue);
+  if (deva.length) problems.push('devanagari: ' + deva.join(' | '));
+  window.slideCheck = { deck: deckId, n, kind: s.kind, speaker: s.speaker, pose: s.pose, sizes, charBox, problems };
+  document.body.dataset.ready = '1';
+})().catch((e) => { window.slideCheck = { problems: ['error: ' + e.message] }; document.body.dataset.ready = 'error'; });
+</script></body></html>

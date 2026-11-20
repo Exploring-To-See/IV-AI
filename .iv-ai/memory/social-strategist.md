@@ -13,3 +13,8 @@
 - 2026-11-07: a Related video target must be public or unlisted and needs advanced features: plan the Saturday switch-over (Parts 2 to 7 point to Part 1 until the long video is up).
 - 2026-11-07: make a pack checker test drift from the copy source word for word, and allow cross-post copy to change only the CTA line, with income words banned.
 - 2026-11-07: YouTube Shorts series (seasons and episodes, 23 Sep 2026, YPP creators first) fits the Bhaag format: plan each episode as a season once in YPP.
+- 2026-11-21: give carousels a day_n (1 = Sunday to 8 = the Sunday after); weekday names alone wrap round and make a Sunday-after post look like it comes before the long video.
+- 2026-11-21: check slide numbers as tokens against fact claims, commas normalised, "about" flagged separately; substring matching lets "2" pass inside "20,200".
+- 2026-11-21: keep dates off carousel slides (they stay on the grid); the dated bridge goes in the caption and the Post.
+- 2026-11-21: a quiz Post's example guesses must not match the real answers; never ask for a DM keyword on YouTube.
+- 2026-11-21: YouTube Posts (Help 7124474): 10 images, 1:1 suggested; quiz answers up to 80 characters (30 with an image), explanation up to 500.

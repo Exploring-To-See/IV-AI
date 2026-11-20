@@ -26,3 +26,7 @@
 - 2026-11-06: judge covers on a surfaces sheet at phone size (shelf 200 px, grid 128 px, player 390 px); the old cover passed the grid but failed the shelf.
 - 2026-11-06: a tag pill needs about 50 px Mukta at 1080 to read as a word on the 200 px shelf; at 36 px it is a dot.
 - 2026-11-06: ivai-point aims off-frame when IV-AI stands on the right; don't mirror it (its IV-AI lettering reverses). Don't mirror Ishu either: the kada (right) and watch (left) swap.
+- 2026-11-21: Anek Devanagari at line-height under 1 makes scrollHeight report false overflow; measure tight display boxes by the child's box, wrapped body text by scrollHeight.
+- 2026-11-21: every IV-AI v3 still reaches to its right, so IV-AI stands on a slide's left; Ishu's stills stop at the chest, so stand him on an edge.
+- 2026-11-21: deck slides as Playwright JPG q90 (~160 KB each, deterministic) instead of PNG (~750 KB).
+- 2026-11-21: Mukta and Anek have no arrow or save glyphs; draw hint icons as SVG.

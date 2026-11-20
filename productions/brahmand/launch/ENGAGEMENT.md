@@ -19,7 +19,7 @@ Rules over everything here:
 
 | Keyword | Post | The DM sends |
 |---|---|---|
-| `SAMAY` | Wk 1 Thu "Samay ke sach" | The two facts with sources (Ohio State GPS page; NASA Venus facts) + the Ep 01 link |
+| `SAMAY` | Wk 1 Thu fact sheet "Is time the same everywhere? No." (`week-01/carousels.json` c1) | The five facts as on the slides (GPS, 1971 flying clocks, muons, NIST clocks, Andromeda) with their `facts.json` source links + the Ep 01 link |
 | `JAWAB` | Every quiz carousel (Wk 1, 3, 7, 11) | The answers with one source line each |
 | `SURAJ` | Wk 2 Thu timeline | The minute-by-minute timeline as text + sources + Ep 02 link |
 | `SACH` | Myth vs Sach carousels (Wk 2, 6) | The myth, the fact, the source |
@@ -115,7 +115,7 @@ Built from `../brand/templates/carousel.html`: a source box on every fact slide,
 | Format | Use for | Slides | Keyword |
 |---|---|---|---|
 | **Fact sheet, SAVE karo** | Thursday, from that week's episode | Hook number → 4 to 6 facts (one each, big number, source box) → summary → sources + keyword | the episode keyword |
-| **Andaza lagao quiz** | Sunday games | Question per slide with 3 options → last slide "Jawab chahiye? Comment JAWAB" (answers only by DM and in a story the next day) | `JAWAB` |
+| **Andaza lagao quiz** | Sunday games | Question per slide with 3 options → last slide "Comment JAWAB for the answers." (English on screen, 27 Oct rule; answers only by DM and in a story the next day; Wk 1 deck: `week-01/carousels.json` c2) | `JAWAB` |
 | **Myth vs Sach** | Common wrong ideas | "Myth" slide → "Sach" slide with source, x 3 → summary | `SACH` |
 | **Scale ladder** | Size and distance | One step per slide, light-travel time on each → the whole ladder | `SCALE` |
 | **Brahmand shabdkosh** | Words people hear and don't know | One word per slide: Devanagari, Roman, one-line meaning | `SHABD` |

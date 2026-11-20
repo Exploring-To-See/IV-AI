@@ -6,7 +6,10 @@
     "posting": "productions/brahmand/scripts/ep01-parts/POSTING.md",
     "timings": "productions/brahmand/scripts/ep01-parts/timings.json",
     "rules": ".iv-ai/teams/2026-10-26-brahmand/agents/researcher/out/platform-rules-2026-11-07.md",
-    "cover": "productions/brahmand/parts/ep01-part1/cover/README.md"
+    "cover": "productions/brahmand/parts/ep01-part1/cover/README.md",
+    "carousels": "productions/brahmand/launch/week-01/carousels.json",
+    "facts": "productions/brahmand/scripts/ep01-parts/src/facts.json",
+    "engagement": "productions/brahmand/launch/ENGAGEMENT.md"
   },
   "limits": {
     "ig_hashtags_max": 5,

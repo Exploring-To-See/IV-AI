@@ -38,3 +38,8 @@
 - 2026-11-19: when a mux flag changes, compare decoded frame md5s old against new; only the last ~10 frames should differ (encoder lookahead).
 - 2026-11-19: test range renders with a fractional --from; frame rounding puts audio up to half a frame off at the range start.
 - 2026-11-19: measure a decoded frame before trusting a report's caption y values (reported 760 to 790 U, measured 545 to 600 U).
+- 2026-11-21: in an "N proofs" deck check each item proves the hook (Andromeda's light travel time is not time dilation).
+- 2026-11-21: a big-number headline needs its direction ("fast", "ahead").
+- 2026-11-21: run number mutations on captions, Post text and DM headers too; the carousel checker only covers slides and answers.
+- 2026-11-21: when an output folder is untracked, "no git diff" proves nothing; compare hashes.
+- 2026-11-21: the footer hint and the CTA must make one ask.
