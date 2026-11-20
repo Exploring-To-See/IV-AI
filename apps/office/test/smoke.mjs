@@ -17,9 +17,9 @@ const created = await (await fetch(`${url}/api/admin/tenants`, { method: 'POST',
 const token = created.token;
 const answers = {
   businessName: 'Kolkata Kurtis', what: 'Handloom kurtis for women in metros', where: 'Kolkata, West Bengal; customers across India',
-  goals: 'Launch on Meesho; sort out GST; double Instagram sales', way: 'Honest, warm, handmade first', never: 'Never call machine-made fabric handloom', aiBudget: '3000', extras: '0',
+  goals: 'Launch on Meesho; sort out GST; double Instagram sales', way: 'Honest, warm, handmade first', never: 'Never call machine-made fabric handloom', aiBudget: '500', extras: '0',
 };
-const one = { stage: 'Running with steady customers', teamSize: '2 to 5', entity: 'Sole proprietorship', gst: 'Not sure if I need to', approvals: 'Ask me about money and anything public; run the team yourself', tier: 'Balanced: Claude for most work, free models for routine work' };
+const one = { stage: 'Running with steady customers', teamSize: '2 to 5', entity: 'Sole proprietorship', gst: 'Not sure if I need to', approvals: 'Ask me about money and anything public; run the team yourself', tier: 'Free models; ask me before any paid job (recommended)' };
 const many = { kind: ['Physical goods'], books: ['Excel or Google Sheets'], channels: ['Instagram', 'WhatsApp'], departments: ['Marketing & social media', 'Finance & accounts', 'Operations, inventory & delivery'], people: ['Suppliers or manufacturers'], language: ['English', 'Hinglish'] };
 
 const browser = await chromium.launch();
@@ -48,7 +48,7 @@ for (; steps < 30; steps++) {
     await page.click('#viewBody [data-answer-many]');
   } else {
     const ask = last;
-    const key = Object.keys(answers).find((k) => ({ businessName: /called/, what: /what do you sell/, where: /city and state/, goals: /three things/, way: /How do you want/, never: /never do/, aiBudget: /spend on AI/, extras: /paid tools/ })[k]?.test(ask));
+    const key = Object.keys(answers).find((k) => ({ businessName: /called/, what: /what do you sell/, where: /city and state/, goals: /three things/, way: /How do you want/, never: /never do/, aiBudget: /keep for paid models/, extras: /paid tools/ })[k]?.test(ask));
     if (!key) throw new Error(`Unexpected question: ${ask.slice(0, 80)}`);
     await page.fill('#composer textarea', answers[key]);
     await page.click('#composer button');
@@ -66,6 +66,20 @@ await page.click('#composer button');
 await page.waitForFunction(() => document.querySelector('#ticker').textContent.includes('handed'), null, { timeout: 60000 });
 await page.screenshot({ path: `${out}/platform-working.png` });
 await page.waitForFunction(() => /Retrospective/.test(document.querySelector('#ticker').textContent), null, { timeout: 180000 });
+// The living brief: Ishu and the founder agree targets; the founder adds one and marks it.
+await page.click('[data-tab="chat"]');
+await page.fill('#composer textarea', 'Our target is to reach 300 orders a month by March.');
+await page.click('#composer button');
+await page.click('[data-tab="brief"]');
+await page.waitForFunction(() => /300 orders/.test(document.querySelector('#viewBody').textContent), null, { timeout: 30000 });
+await page.fill('#f-target', 'Get GST registration done');
+await page.fill('#f-target-by', 'December');
+await page.click('#targetForm button');
+await page.waitForFunction(() => /Get GST registration done/.test(document.querySelector('#viewBody').textContent), null, { timeout: 10000 });
+await page.click('#viewBody [data-status="met"]');
+await page.waitForFunction(() => /Met or dropped/.test(document.querySelector('#viewBody').textContent), null, { timeout: 10000 });
+const briefText = await page.textContent('#viewBody');
+await page.screenshot({ path: `${out}/platform-brief.png` });
 await page.click('[data-tab="team"]');
 const runsOn = await page.textContent('#viewBody');
 await page.screenshot({ path: `${out}/platform-team.png` });
@@ -74,6 +88,7 @@ await page.waitForSelector('#topupForm');
 await page.fill('#f-topup', '500');
 await page.click('#topupForm button');
 await page.waitForFunction(() => /Wallet balance[\s\S]*₹500/.test(document.querySelector('#viewBody').textContent), null, { timeout: 10000 });
+const officeText = await page.textContent('#viewBody');
 await page.screenshot({ path: `${out}/platform-office.png`, fullPage: false });
 await page.click('[data-tab="log"]');
 const log = await page.textContent('#viewBody');
@@ -97,9 +112,11 @@ const result = {
   retroHeld: log.includes('Retrospective'),
   modelsShown: /Runs on: .*Claude Opus/.test(runsOn) || runsOn.includes('Runs on:'),
   walletRecharged: log.includes('Wallet recharged'),
+  briefTargets: /300 orders/.test(briefText) && /Get GST registration done/.test(briefText),
+  basePlanShown: /₹499/.test(officeText),
   phoneHorizontalOverflow: overflow,
   consoleErrors: errors.filter((e) => !/402|Payment Required/.test(e)),
 };
 console.log(JSON.stringify(result, null, 2));
-const ok = result.blueprintApproved && result.retroHeld && result.reworkSeen && result.modelsShown && result.walletRecharged && !overflow && !result.consoleErrors.length;
+const ok = result.blueprintApproved && result.retroHeld && result.reworkSeen && result.modelsShown && result.walletRecharged && result.briefTargets && result.basePlanShown && !overflow && !result.consoleErrors.length;
 process.exit(ok ? 0 : 1);

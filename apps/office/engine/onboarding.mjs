@@ -5,7 +5,10 @@
 // demo mode) and the founder approves it before anyone is hired.
 // Isomorphic, pure data + functions.
 
-export const MIN_AI_BUDGET_INR = 2500;
+// The Base plan (₹499 a month) runs the whole team on free models; this is only the optional
+// monthly budget for paid models, spent from the IV-AI wallet on jobs the founder approves.
+export const MIN_AI_BUDGET_INR = 0;
+export const BASE_PLAN_INR = 499;
 
 // Departments a founder can ask for, mapped to catalog roles (first = lead hire).
 export const DEPARTMENTS = {
@@ -61,9 +64,9 @@ export const QUESTIONS = [
   { id: 'approvals', section: 'Your way of working', type: 'one', ask: 'How much should I decide on my own?',
     options: opt([['everything', 'Ask me before anything leaves the office or changes the team'], ['money', 'Ask me about money and anything public; run the team yourself'], ['minimal', 'Run it; ask only about money']]) },
   // 5. Budget
-  { id: 'aiBudget', section: 'Budget', type: 'number', ask: `How much can you spend on AI each month, in rupees? The minimum is ₹${MIN_AI_BUDGET_INR.toLocaleString('en-IN')}; it goes straight to your own Claude account and runs me and the team.`, min: MIN_AI_BUDGET_INR },
-  { id: 'tier', section: 'Budget', type: 'one', ask: 'How should I spend it?',
-    options: opt([['free-first', 'Free models first, Claude only where it matters'], ['balanced', 'Balanced: Claude for most work, free models for routine work'], ['premium', 'Best quality: the strongest models, paid media tools when useful']]) },
+  { id: 'aiBudget', section: 'Budget', type: 'number', ask: `Your team runs on free AI models in the Base plan (₹${BASE_PLAN_INR} a month). How much would you like to keep for paid models (Claude, GPT, Kimi...) each month, in rupees? ₹0 is fine; you approve every paid job first and pay only actual usage plus a 5% fee.`, min: MIN_AI_BUDGET_INR },
+  { id: 'tier', section: 'Budget', type: 'one', ask: 'How should your team choose models?',
+    options: opt([['free-first', 'Free models; ask me before any paid job (recommended)'], ['balanced', 'I will connect my own paid keys; use them for most work'], ['premium', 'Best quality: the strongest models whenever I approve the cost']]) },
   { id: 'extras', section: 'Budget', type: 'number', ask: 'Any monthly budget for paid tools beyond Claude (image, video, voice)? Say 0 if none.', min: 0, when: (a) => a.tier !== 'free-first' },
 ];
 
@@ -120,7 +123,8 @@ export function profileFrom(answers) {
     rules,
     autoOrg: answers.approvals === 'minimal',
     tier: answers.tier || 'balanced',
-    aiBudgetInr: answers.aiBudget || MIN_AI_BUDGET_INR,
+    aiBudgetInr: answers.aiBudget ?? MIN_AI_BUDGET_INR,
+    plan: 'base',
     extrasBudgetInr: answers.extras || 0,
     goals: answers.goals || '',
   };

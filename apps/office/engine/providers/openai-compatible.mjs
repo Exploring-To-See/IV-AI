@@ -7,9 +7,17 @@
 import { z } from 'zod';
 import { SPECS } from './prompts.mjs';
 
+// OpenAI-compatible base URLs (each provider's docs; the operator can override any with
+// OFFICE_<ID>_URL, e.g. OFFICE_ZAI_URL, if a provider moves its endpoint).
 export const ENDPOINTS = {
   'google-ai-studio': 'https://generativelanguage.googleapis.com/v1beta/openai',
+  'google-ai-paid': 'https://generativelanguage.googleapis.com/v1beta/openai',
   openrouter: 'https://openrouter.ai/api/v1',
+  zai: 'https://api.z.ai/api/paas/v4',
+  groq: 'https://api.groq.com/openai/v1',
+  moonshot: 'https://api.moonshot.ai/v1',
+  deepseek: 'https://api.deepseek.com/v1',
+  openai: 'https://api.openai.com/v1',
   ollama: 'http://127.0.0.1:11434/v1',
 };
 

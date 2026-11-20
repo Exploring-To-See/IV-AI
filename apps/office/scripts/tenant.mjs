@@ -32,7 +32,7 @@ if (cmd === 'create') {
   const answers = JSON.parse(await readFile(join(ROOT, '..', '..', 'productions', 'ishu-ai', 'onboarding-answers.json'), 'utf8'));
   delete answers._note; delete answers._confirm;
   if (platform.tenants.has('ishu-ai')) throw new Error('ishu-ai already exists');
-  const { token } = await platform.createTenant(answers.businessName, { id: 'ishu-ai' });
+  const { token } = await platform.createTenant(answers.businessName, { id: 'ishu-ai', internal: true });
   const office = await platform.office('ishu-ai');
   await office.onboardWith(answers, { approve: false });
   console.log(`IV-AI's own office (ishu-ai) is onboarded; Ishu's blueprint waits for your approval in the dashboard.\nOwner token (shown once): ${token}`);

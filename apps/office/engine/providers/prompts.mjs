@@ -55,6 +55,15 @@ export const Triage = z.object({
   kind: z.enum(['work', 'chat']).describe('work = the founder wants something made or done; chat = a question or small talk'),
   reply: z.string(),
 });
+export const Converse = z.object({
+  kind: z.enum(['work', 'chat', 'discuss']).describe('work = make or do something now; discuss = an idea, decision or worry to think through together; chat = anything else'),
+  reply: z.string().describe('Your answer, as an equal partner: plain, warm, honest. For discuss: give 2 or 3 options with trade-offs, your recommendation, and ask what the founder thinks. For work: a one-line acknowledgement.'),
+  learned: z.array(z.object({ topic: z.enum(['customers', 'pricing', 'channels', 'capacity', 'cash', 'team', 'product', 'compliance', 'suppliers', 'competition', 'founder', 'other']), text: z.string() })).describe('New facts the founder just told you; empty if none'),
+  targets: z.array(z.object({ text: z.string(), metric: z.string().nullable(), by: z.string().nullable() })).describe('Any need, goal or target the founder expressed, even softly; empty if none'),
+  decisions: z.array(z.string()).describe('Decisions the founder made or you agreed together just now; empty if none'),
+  answered: z.boolean().describe('true if this message answers your open question'),
+  ask: z.string().nullable().describe('At most one question, only if the gap offered matters now and the founder is not in the middle of something; else null'),
+});
 export const Retro = z.object({
   summary: z.string().describe('One or two sentences: what the company learned.'),
   retrain: z.array(z.object({ agentId: z.string(), manual: z.string().describe('The full new desk playbook (under 250 words)'), reason: z.string() })),
@@ -74,6 +83,7 @@ export function officeRules(office) {
     p.audience ? `Customers: ${p.audience}` : '',
     p.goals ? `Founder's 90-day goals: ${p.goals}` : '',
     p.rules ? `House rules (these outrank everything else):\n${p.rules}` : '',
+    p.brief ? `The living brief (agreed with the founder; plan towards it):\n${p.brief}` : '',
     'This is an Indian business: amounts in rupees, Indian laws and platforms, Indian English unless the house rules say otherwise.',
   ].filter(Boolean).join('\n');
 }
@@ -87,6 +97,11 @@ export const SPECS = {
   triage: ({ office, message, history }) => ({
     system: ceo(office), schema: Triage, effort: 'low', maxTokens: 4000,
     user: `Recent chat:\n${history.map((m) => `${m.from}: ${m.text}`).join('\n')}\n\nNew message from the founder:\n${message}\n\nIs this work for the team (make, write, plan, research, find, fix something) or conversation? If work, reply with a one-line acknowledgement. If chat, answer it.`,
+  }),
+  converse: ({ office, message, history, gap, openAsk: open }) => ({
+    system: `${ceo(office)}\nYou and the founder lead this business as equals. Listen first. Discuss honestly: agree when they are right, push back with reasons when the evidence says otherwise, and offer options with a recommendation instead of only taking orders. Capture every need, goal or target they express so the team can plan towards it. Ask at most one question, and only when it matters now.`,
+    schema: Converse, effort: 'medium', maxTokens: 4000,
+    user: `Recent chat:\n${history.map((m) => `${m.from}: ${m.text}`).join('\n')}\n\nYour open question to the founder: ${open ? open.q : '(none)'}\nGap you may ask about if it fits: ${gap ? gap.q : '(none)'}\n\nThe founder says:\n${message}`,
   }),
   chat: ({ office, agent, cards = [], message, history, memory }) => ({
     system: `${deskManual(agent, cards)}\n${officeRules(office)}\nYou are chatting with the founder. Answer briefly. New work goes through Ishu and the manager so it is planned and checked; say so if asked to start something big.${memory?.length ? `\nWhat you have learned before:\n- ${memory.join('\n- ')}` : ''}`,

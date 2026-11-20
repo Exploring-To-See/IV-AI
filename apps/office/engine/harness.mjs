@@ -23,11 +23,13 @@ import {
 } from './roster.mjs';
 import { emptyState, apply } from './state.mjs';
 import { runHooks } from './hooks.mjs';
-import { assignModel, assignTeam, optionById, connectionsNeeded } from './models.mjs';
+import { assignModel, assignTeam, optionById, connectionsNeeded, paidChoices } from './models.mjs';
+import { estimateJob, chargeForCall } from './billing.mjs';
+import { nextGap, openAsk, briefDigest } from './brief.mjs';
 import { QUESTIONS, nextQuestion, validateAnswer, profileFrom, progress } from './onboarding.mjs';
 
 // Which agent does each model call (the router picks that agent's model).
-const OP_AGENT = { triage: BOSS_ID, blueprint: BOSS_ID, deliver: BOSS_ID, plan: MANAGER_ID, check: QA_ID, retro: KAIZEN_ID };
+const OP_AGENT = { converse: BOSS_ID, triage: BOSS_ID, blueprint: BOSS_ID, deliver: BOSS_ID, plan: MANAGER_ID, check: QA_ID, retro: KAIZEN_ID };
 
 export const DEFAULT_CONFIG = {
   maxTasks: 6,              // scope: a request becomes at most this many tasks
@@ -36,6 +38,11 @@ export const DEFAULT_CONFIG = {
   maxCallsPerRequest: 40,   // circuit breaker per request
   budgetUsd: 5,             // spend cap until the owner raises it
   paceMs: 0,                // pause between visible steps (demo mode uses it so you can watch)
+  platformConnections: ['ivai-pool'],   // free capacity the platform gives every office
+  creditAccounts: [],       // paid accounts IV-AI runs for wallet-billed jobs (e.g. 'anthropic', 'openai', 'moonshot')
+  prices: {},               // { OPUS: [in, out], ... } $ per million tokens, from the operator's settings
+  usdInr: 0,                // rupees per dollar for wallet charges, from the operator's settings
+  feeRate: 0.05,            // the agentic fee on wallet-billed model usage
   foundingTeam: [3, 6],     // how many people Ishu hires to start the company
   minStaff: 2,              // Ishu never shrinks the company below this
 };
@@ -49,11 +56,12 @@ export class Office {
   // provider: one provider for every call (demo mode, tests). providers: { anthropic, 'google-ai-studio',
   // openrouter, ollama } for live mode; each call goes to the provider of the model its agent is assigned.
   // audit: optional async (record) => void that stores every prompt a model saw (platform: calls.jsonl).
-  constructor({ store, provider, providers = {}, catalog = { roles: [], skills: [], workflows: [] }, config = {}, now = () => Date.now(), sleep, audit } = {}) {
+  constructor({ store, provider, providers = {}, creditProviders = {}, catalog = { roles: [], skills: [], workflows: [] }, config = {}, now = () => Date.now(), sleep, audit } = {}) {
     this.store = store;
     this.audit = audit || null;
     this.provider = provider;
     this.providers = providers;
+    this.creditProviders = creditProviders;
     this.catalog = catalog;
     this.config = { ...DEFAULT_CONFIG, ...config };
     this.now = now;
@@ -100,22 +108,101 @@ export class Office {
   }
 
   // ---------- model routing ----------
-  routeFor(agentId) {
-    const p = this.state.profile || {};
-    const agent = findAgent(this.state, agentId) || CORE[0];
-    return assignModel(agent, { tier: p.tier || 'balanced', connected: new Set(p.connected || ['anthropic']) });
+  // Who can run what: the founder's own accounts, the platform's free pool, and (only for a
+  // job whose spend the founder approved) IV-AI's paid accounts billed to the wallet.
+  spendFor(requestId) {
+    const s = requestId ? this.state.requests[requestId]?.spend : null;
+    return s && s.choice && s.choice !== 'free' && !s.exhausted ? s : null;
   }
-  teamModels() {
+  routeOpts(requestId) {
     const p = this.state.profile || {};
-    return assignTeam(activeAgents(this.state), { tier: p.tier || 'balanced', connected: new Set(p.connected || ['anthropic']) });
+    const spend = this.spendFor(requestId);
+    const connected = new Set([...(p.connected || []), ...this.config.platformConnections, ...(spend ? this.config.creditAccounts : [])]);
+    return { tier: p.tier || 'free-first', connected, allowPaid: true, prefer: spend ? spend.choice : null };
   }
-  providerFor(route) {
+  routeFor(agentId, requestId) {
+    return assignModel(findAgent(this.state, agentId) || CORE[0], this.routeOpts(requestId));
+  }
+  teamModels(requestId) {
+    return assignTeam(activeAgents(this.state), this.routeOpts(requestId));
+  }
+  // billed: 'own' (the founder's own account pays the provider), 'credits' (IV-AI's account,
+  // deducted from the wallet with the agentic fee) or 'free'.
+  providerFor(route, requestId) {
     const opt = optionById(route.text);
     const key = opt?.provider === 'anthropic' ? 'anthropic' : opt?.needs;
-    if (this.providers[key]) return { provider: this.providers[key], route };
-    // The chosen account is not connected on this server: fall back to cheap Claude, then the default.
-    if (this.providers.anthropic) return { provider: this.providers.anthropic, route: { ...route, text: key === 'anthropic' ? route.text : 'claude:haiku' } };
-    return { provider: this.provider, route };
+    const own = (this.state.profile?.connected || []).includes(key);
+    if (own && this.providers[key]) return { provider: this.providers[key], route, billed: opt.free ? 'free' : 'own' };
+    if (opt && !opt.free && this.spendFor(requestId)) return { provider: this.creditProviders[key] || this.provider, route, billed: 'credits' };
+    if (opt && !opt.free) return this.providerFor({ ...route, text: 'open:ivai-pool' }, requestId);   // never spend without approval
+    return { provider: this.providers[key] || this.providers['ivai-pool'] || this.provider, route, billed: 'free' };
+  }
+  billingSettings() { return { feeRate: this.config.feeRate ?? 0.05, gstRate: this.config.gstRate ?? 0 }; }
+
+  // ---------- spend approval: paid models only on jobs the founder agrees to pay for ----------
+  async spendGate(req) {
+    const id = `spend_${req.id}`;
+    if (this.state.requests[req.id]?.spend) return;
+    if (!this.state.approvals[id]) {
+      const p = this.state.profile || {};
+      const avail = this.state.wallet.availableInr;
+      if (p.spendMode === 'free-only' || !(avail > 0) || !(this.config.usdInr > 0)) return;
+      const tasks = req.taskIds.length;
+      const choices = paidChoices({ cap: 'write', available: new Set(this.config.creditAccounts) })
+        .filter((o) => this.config.prices[o.priceKey])
+        .map((o) => ({ id: o.id, label: o.label, tier: o.tier, benefits: o.benefits, ...estimateJob({ tasks, prices: this.config.prices[o.priceKey], usdInr: this.config.usdInr, settings: this.billingSettings() }) }))
+        .map((c) => ({ ...c, affordable: c.maxInr <= avail }));
+      if (!choices.length) return;
+      const options = [{ id: 'free', label: 'Free models', tier: 'free', likelyInr: 0, maxInr: 0, affordable: true, benefits: '₹0. Fine for drafts and routine work; slower, and may need more of your edits.' }, ...choices];
+      const fee = Math.round(this.billingSettings().feeRate * 100);
+      await this.emit('approval.requested', { id, kind: 'spend', requestId: req.id, action: `How should the team run "${req.text.slice(0, 60)}"?`,
+        reason: `Wallet: ₹${avail.toLocaleString('en-IN')} available. Paid models are charged at actual usage plus the ${fee}% agentic fee; the maximum is held and the rest returned.`, options });
+      const auto = p.autoApproveInr && choices.find((c) => c.id === (p.defaultPaid || 'claude:sonnet') && c.affordable && c.maxInr <= p.autoApproveInr);
+      if (auto) await this.decide(id, 'approved', 'auto-approve limit', auto.id);
+      else await this.bossSays(`Before the team starts: this job can run free, or on a paid model from your wallet.\n${options.map((o) => `- **${o.label}**: ${o.maxInr ? `about ₹${o.likelyInr}, at most ₹${o.maxInr}` : '₹0'}. ${o.benefits}`).join('\n')}\n\nChoose in Approvals.`, req.id);
+    }
+    await this.waitFor((s) => !!s.requests[req.id]?.spend);
+  }
+
+  async decideSpend(a, decision, by, choice) {
+    const opt = decision === 'approved' ? (a.options || []).find((o) => o.id === choice) : null;
+    if (!opt || opt.id === 'free') {
+      await this.emit('spend.decided', { requestId: a.requestId, choice: 'free', by });
+      return this.bossSays('Running this job on free models.', a.requestId);
+    }
+    if (opt.maxInr > this.state.wallet.availableInr) {
+      await this.emit('spend.decided', { requestId: a.requestId, choice: 'free', by, reason: 'wallet too low' });
+      return this.bossSays(`Your wallet has ₹${this.state.wallet.availableInr}, less than the ₹${opt.maxInr} this needs at most, so the team runs on free models. Recharge to use ${opt.label}.`, a.requestId);
+    }
+    await this.emit('wallet.hold', { requestId: a.requestId, inr: opt.maxInr, choice: opt.id });
+    await this.emit('spend.decided', { requestId: a.requestId, choice: opt.id, holdInr: opt.maxInr, by });
+    return this.bossSays(`Approved: ${opt.label}, at most ₹${opt.maxInr} held. You pay only what the team actually uses, plus the fee.`, a.requestId);
+  }
+
+  // Meters a credits-billed call against the job's hold.
+  async chargeCall(requestId, route, usage) {
+    const opt = optionById(route.text);
+    let costUsd = usage.costUsd || 0;
+    const prices = this.config.prices[opt?.priceKey];
+    if (!costUsd && prices) costUsd = ((usage.inputTokens || 0) * prices[0] + (usage.outputTokens || 0) * prices[1]) / 1e6;
+    if (!(costUsd > 0) || !(this.config.usdInr > 0)) return;
+    const c = chargeForCall({ costUsd, usdInr: this.config.usdInr, settings: this.billingSettings() });
+    await this.emit('wallet.charge', { kind: 'llm', requestId, inr: c.llmInr, model: route.text });
+    await this.emit('wallet.charge', { kind: 'fee', requestId, inr: c.feeInr });
+    if (c.gstInr) await this.emit('wallet.charge', { kind: 'gst', requestId, inr: c.gstInr });
+    const hold = this.state.wallet.holds[requestId];
+    if (hold && hold.charged >= hold.inr && !this.state.requests[requestId]?.spend?.exhausted) {
+      await this.emit('spend.exhausted', { requestId });
+      await this.bossSays('This job used its approved maximum; the rest of it runs on free models.', requestId);
+    }
+  }
+
+  async settleSpend(requestId) {
+    const hold = this.state.wallet.holds[requestId];
+    if (!hold || !hold.open) return;
+    const back = Math.max(0, Math.round((hold.inr - hold.charged) * 100) / 100);
+    await this.emit('wallet.release', { requestId, inr: back });
+    await this.bossSays(`This job cost ₹${hold.charged.toFixed(2)} from your wallet (actual model usage plus the fee); ₹${back.toFixed(2)} of the hold is back in your balance.`, requestId);
   }
 
   // ---------- onboarding: Ishu interviews the founder before anything is built ----------
@@ -176,6 +263,7 @@ export class Office {
     const answers = this.state.onboarding.answers;
     const profile = profileFrom(answers);
     await this.emit('office.configured', profile);
+    await this.seedBrief(answers);
     await this.emit('agent.status', { agentId: BOSS_ID, status: 'meeting', note: 'Designing your team' });
     await this.bossSays('Thank you. I have what I need. Give me a moment to design your team from the IV-AI library.');
     await this.pace(1.5);
@@ -188,7 +276,7 @@ export class Office {
     const models = hires.map((h) => assignModel({ id: 'x', roleId: h.roleId, title: h.title, skills: h.skills }, { tier: profile.tier, connected: new Set(profile.connected || ['anthropic']) }));
     await this.emit('approval.requested', { id: 'blueprint', kind: 'org', change: { type: 'blueprint' }, action: `Approve the team blueprint: ${hires.length} people under a manager`, reason: blueprint.summary });
     const roleTitle = (h) => h.title || this.hireableRoles().find((r) => r.id === h.roleId)?.title || h.roleId;
-    await this.bossSays(`Here is the team I propose.\n\n${blueprint.summary}\n\n**90-day direction**\n${blueprint.direction.map((d) => `- ${d}`).join('\n') || '- (from your goals)'}\n\n**Team** (plus me, IV-Manager, IV-Check, IV-Libra and IV-Kaizen)\n${hires.map((h, i) => `- ${ROLE_NAMES[h.roleId] || h.name || roleTitle(h)}, ${roleTitle(h)}: ${h.why || ''} · ${optionById(models[i].text)?.label}`).join('\n')}\n\n${blueprint.vendors.length ? `**Real people and businesses to find**\n${blueprint.vendors.map((v) => `- ${v}`).join('\n')}\n\n` : ''}**Monthly AI budget:** ₹${profile.aiBudgetInr.toLocaleString('en-IN')} on your own Claude account (${profile.tier} tier).\n\nApprove it in Approvals and I will hire the team, or reject it and tell me what to change.`);
+    await this.bossSays(`Here is the team I propose.\n\n${blueprint.summary}\n\n**90-day direction**\n${blueprint.direction.map((d) => `- ${d}`).join('\n') || '- (from your goals)'}\n\n**Team** (plus me, IV-Manager, IV-Check, IV-Libra and IV-Kaizen)\n${hires.map((h, i) => `- ${ROLE_NAMES[h.roleId] || h.name || roleTitle(h)}, ${roleTitle(h)}: ${h.why || ''} · ${optionById(models[i].text)?.label}`).join('\n')}\n\n${blueprint.vendors.length ? `**Real people and businesses to find**\n${blueprint.vendors.map((v) => `- ${v}`).join('\n')}\n\n` : ''}**Plan:** Base, ₹499 a month: the team runs on free models. **Paid models:** up to ₹${(profile.aiBudgetInr || 0).toLocaleString('en-IN')} a month from your wallet, only on jobs you approve (actual usage plus a 5% fee).\n\nApprove it in Approvals and I will hire the team, or reject it and tell me what to change.`);
     await this.emit('agent.idle', { agentId: BOSS_ID, note: 'Waiting for your approval' });
   }
   recentChat(thread, n = 10) { return (this.state.chats[thread] || []).slice(-n).map((m) => ({ from: m.from, text: m.text })); }
@@ -204,14 +292,62 @@ export class Office {
 
   async say(text, from = 'owner') {
     if (!this.state.org) return this.onboard(text, from);   // nothing is built before onboarding
+    // Ishu and the founder as equals: every message can update the living brief, and Ishu
+    // asks at most one question when the brief has a gap that matters (brief.mjs).
+    const history = (this.state.chats[BOSS_ID] || []).slice(-10);
     await this.emit('chat.message', { thread: BOSS_ID, from, text });
-    const triage = await this.call(null, 'triage', { message: text, history: this.recentChat(BOSS_ID) });
-    if (triage.kind === 'work') {
-      const id = await this.submitRequest(text, from, triage.reply);
+    const b = this.state.brief;
+    const open = openAsk(b);
+    const gap = nextGap(b, history);
+    const out = await this.call(null, 'converse', { message: text, history: history.map((m) => ({ from: m.from, text: m.text })), gap, openAsk: open });
+    await this.recordBrief(out, open);
+    const ask = out.ask && gap ? out.ask : null;
+    if (out.kind === 'work') {
+      const id = await this.submitRequest(text, from, out.reply + (ask ? `\n\nWhile they work: ${ask}` : ''));
+      if (ask) await this.emit('brief.ask', { id: rid('ask'), q: ask, topic: gap.topic, gap: gap.id });
       return { kind: 'work', requestId: id };
     }
-    await this.bossSays(triage.reply);
-    return { kind: 'chat' };
+    await this.emit('chat.message', { thread: BOSS_ID, from: BOSS_ID, text: out.reply + (ask ? `\n\n${ask}` : ''), ask: !!ask, kind: out.kind });
+    if (ask) await this.emit('brief.ask', { id: rid('ask'), q: ask, topic: gap.topic, gap: gap.id });
+    return { kind: out.kind };
+  }
+
+  async recordBrief(out, open) {
+    for (const t of out.targets || []) {
+      if (!t?.text || this.state.brief.targets.some((x) => x.text === t.text)) continue;
+      await this.emit('brief.target', { id: rid('tg'), text: String(t.text).slice(0, 200), metric: t.metric || null, by: t.by || null, source: 'chat' });
+    }
+    for (const f of out.learned || []) if (f?.text) await this.emit('brief.fact', { id: rid('fact'), topic: f.topic || 'other', text: String(f.text).slice(0, 300) });
+    for (const d of out.decisions || []) if (d) await this.emit('brief.decision', { id: rid('dec'), text: String(d).slice(0, 200), by: 'together' });
+    if (open && out.answered) await this.emit('brief.answered', { id: open.id });
+  }
+
+  // Onboarding starts the living brief: the founder's goals become targets, answers become facts.
+  async seedBrief(a) {
+    if (this.state.brief.targets.some((t) => t.source === 'onboarding')) return;
+    for (const g of String(a.goals || '').split(/\n|;|\.\s+/).map((x) => x.trim()).filter(Boolean).slice(0, 5)) {
+      const metric = (g.match(/(₹\s?[\d,.]+\s?(k|l|lakh|crore)?|\b\d[\d,.]*\s?(%|orders|customers|sales|clients|founders)?)/i) || [])[0] || null;
+      await this.emit('brief.target', { id: rid('tg'), text: g.slice(0, 200), metric, by: '90 days', source: 'onboarding' });
+    }
+    const facts = [
+      ['customers', a.what && `${a.what}${a.where ? ` (${a.where})` : ''}`],
+      ['channels', a.channels?.length && `Sells through: ${a.channels.join(', ')}`],
+      ['compliance', a.entity && `Registered as ${a.entity}; GST: ${a.gst}`],
+      ['founder', a.way && `Way of working: ${a.way}`],
+    ];
+    for (const [topic, text] of facts) if (text) await this.emit('brief.fact', { id: rid('fact'), topic, text: String(text).slice(0, 300), source: 'onboarding' });
+  }
+
+  // The founder edits the brief directly (Brief tab): add a target, or mark one met or dropped.
+  async addTarget({ text, metric = null, by = null }) {
+    const t = String(text || '').trim();
+    if (!t) throw new Error('A target needs a description');
+    await this.emit('brief.target', { id: rid('tg'), text: t.slice(0, 200), metric, by, source: 'founder' });
+  }
+  async setTarget(id, status) {
+    if (!['open', 'met', 'dropped'].includes(status)) throw new Error('status must be open, met or dropped');
+    if (!this.state.brief.targets.some((t) => t.id === id)) throw new Error('No such target');
+    await this.emit('brief.target.status', { id, status });
   }
 
   async submitRequest(text, from = 'owner', ack) {
@@ -234,10 +370,15 @@ export class Office {
     return { kind: 'chat' };
   }
 
-  async decide(approvalId, decision, by = 'owner') {
+  // choice: for a spend approval, the option the founder picked ('free' or a model id).
+  async decide(approvalId, decision, by = 'owner', choice = null) {
     const a = this.state.approvals[approvalId];
     if (!a || a.status !== 'pending') throw new Error('No pending approval with that id');
     if (!['approved', 'rejected'].includes(decision)) throw new Error('decision must be approved or rejected');
+    if (a.kind === 'spend') {
+      await this.emit('approval.decided', { id: approvalId, decision, by, choice });
+      return this.decideSpend(a, decision, by, choice);
+    }
     if (approvalId === 'budget' && decision === 'approved') {
       await this.emit('office.configured', { budgetUsd: a.newBudgetUsd || this.budget() * 2 });
     }
@@ -444,8 +585,10 @@ export class Office {
           if (t && ['doing', 'checking', 'rework'].includes(t.status)) { t.status = 'todo'; t.attempts = Math.max(0, t.attempts - 1); }
         }
       }
+      await this.spendGate(this.state.requests[requestId]);
       await this.work(requestId);
       await this.deliver(requestId);
+      await this.settleSpend(requestId);
       await this.retro(requestId);
     } catch (err) {
       await this.emit('request.failed', { requestId, reason: String(err?.message || err) });
@@ -635,8 +778,8 @@ export class Office {
     }
     // Route: the agent doing this step decides the model (models.mjs); its provider runs it.
     const agentId = args.agentId || OP_AGENT[op] || BOSS_ID;
-    const { provider, route } = this.providerFor(this.routeFor(agentId));
-    const out = await provider[op]({ ...args, route, office: this.state.profile || {} });
+    const { provider, route, billed } = this.providerFor(this.routeFor(agentId, requestId), requestId);
+    const out = await provider[op]({ ...args, route, office: { ...(this.state.profile || {}), brief: briefDigest(this.state.brief) } });
     // Model-visible means logged (DeepSeek Harness): the full text the model saw goes to the
     // audit sink (calls.jsonl per office); the log gets a small model.call event to link it.
     if (out?.seen) {
@@ -646,7 +789,8 @@ export class Office {
       await this.emit('model.call', { callId, op, agentId, model: out.seen.model, effort: out.seen.effort || null, chars: text.length, hash: fnv1a(text), audited: !!this.audit });
       delete out.seen;
     }
-    if (out?.usage) await this.emit('usage', { op, agentId, ...out.usage });
+    if (out?.usage) await this.emit('usage', { op, agentId, requestId: requestId || null, route: route.text, billed, ...out.usage });
+    if (billed === 'credits' && out?.usage) await this.chargeCall(requestId, route, out.usage);
     return out;
   }
 }

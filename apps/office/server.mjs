@@ -27,34 +27,50 @@ const MAX_BODY = 64 * 1024;
 const env = process.env;
 
 // ---------- live providers for a founder, from their own keys ----------
-const modelCache = new Map();   // anthropic key hash -> resolved family ids
-async function makeProviders(tenant, keys) {
-  const providers = {};
-  if (keys.anthropic) {
-    const prices = {};
-    for (const f of ['opus', 'sonnet', 'haiku']) {
-      const p = [Number(env[`OFFICE_PRICE_${f.toUpperCase()}_IN`]), Number(env[`OFFICE_PRICE_${f.toUpperCase()}_OUT`])];
-      if (p.every((x) => Number.isFinite(x) && x > 0)) prices[f] = p;
-    }
-    if (Object.keys(prices).length === 3) {
-      const { createClaudeProvider, resolveModel } = await import('./engine/providers/claude.mjs');
-      const { default: Anthropic } = await import('@anthropic-ai/sdk');
-      const client = new Anthropic({ apiKey: keys.anthropic });
-      const ck = (await import('node:crypto')).createHash('sha256').update(keys.anthropic).digest('hex');
-      if (!modelCache.has(ck)) {
-        const models = {};
-        for (const f of ['opus', 'sonnet', 'haiku']) models[f] = env[`OFFICE_MODEL_${f.toUpperCase()}`] || await resolveModel(client, f).catch(() => null);
-        modelCache.set(ck, models);
-      }
-      const models = modelCache.get(ck);
-      if (models.opus && models.sonnet && models.haiku) providers.anthropic = createClaudeProvider({ client, models, prices });
-      else console.error(`[${tenant.id}] could not resolve every Claude family for this key`);
-    } else console.error('Claude prices are not set (OFFICE_PRICE_*); founders stay on the demo engine until they are');
+// Model names per account come from settings (house rule: no model ids in files):
+//   OFFICE_MODEL_<ID>        e.g. OFFICE_MODEL_GOOGLE_AI_STUDIO, OFFICE_MODEL_ZAI, OFFICE_MODEL_OPENROUTER, OFFICE_MODEL_GROQ,
+//                            OFFICE_MODEL_MOONSHOT, OFFICE_MODEL_DEEPSEEK, OFFICE_MODEL_OPENAI, OFFICE_MODEL_GOOGLE_AI_PAID, OFFICE_MODEL_OLLAMA
+//   Claude families resolve to the newest model of each family (or OFFICE_MODEL_OPUS/SONNET/HAIKU/FABLE).
+// Keys: founders' own keys (encrypted per office); IV-AI's shared free pool OFFICE_POOL_URL/KEY/MODEL;
+// IV-AI's paid accounts for wallet-billed jobs OFFICE_CREDIT_<ID>_KEY (e.g. OFFICE_CREDIT_ANTHROPIC_KEY).
+const envId = (id) => id.toUpperCase().replace(/-/g, '_');
+const OPEN_IDS = ['google-ai-studio', 'google-ai-paid', 'zai', 'openrouter', 'groq', 'moonshot', 'deepseek', 'openai'];
+const modelCache = new Map();
+async function claudeProvider(apiKey) {
+  const prices = platform.prices();
+  if (!(prices.OPUS && prices.SONNET && prices.HAIKU)) { console.error('Claude prices are not set (OFFICE_PRICE_OPUS/SONNET/HAIKU_IN/OUT); Claude stays off'); return null; }
+  const { createClaudeProvider, resolveModel } = await import('./engine/providers/claude.mjs');
+  const { default: Anthropic } = await import('@anthropic-ai/sdk');
+  const client = new Anthropic({ apiKey });
+  const ck = (await import('node:crypto')).createHash('sha256').update(apiKey).digest('hex');
+  if (!modelCache.has(ck)) {
+    const models = {};
+    for (const f of ['opus', 'sonnet', 'haiku', 'fable']) models[f] = env[`OFFICE_MODEL_${f.toUpperCase()}`] || await resolveModel(client, f).catch(() => null);
+    modelCache.set(ck, models);
   }
-  const open = [['google-ai-studio', env.OFFICE_GEMINI_MODEL], ['openrouter', env.OFFICE_OPENROUTER_MODEL]];
-  for (const [id, model] of open) if (keys[id] && model) providers[id] = createOpenAICompatProvider({ name: id, baseUrl: ENDPOINTS[id], apiKey: keys[id], model });
-  if (env.OFFICE_OLLAMA_MODEL) providers.ollama = createOpenAICompatProvider({ name: 'ollama', baseUrl: env.OFFICE_OLLAMA_URL || ENDPOINTS.ollama, model: env.OFFICE_OLLAMA_MODEL });
-  return { providers };
+  const all = modelCache.get(ck);
+  const models = Object.fromEntries(Object.entries(all).filter(([f, id]) => id && prices[f.toUpperCase()]));
+  if (!models.opus) return null;
+  return createClaudeProvider({ client, models, prices: Object.fromEntries(Object.keys(models).map((f) => [f, prices[f.toUpperCase()]])) });
+}
+function openProvider(id, apiKey, baseUrl) {
+  const model = env[`OFFICE_MODEL_${envId(id)}`];
+  if (!model) return null;
+  const price = platform.prices()[{ moonshot: 'KIMI', zai: 'GLM', deepseek: 'DEEPSEEK', openai: 'GPT', 'google-ai-paid': 'GEMINI_PRO' }[id]] || [0, 0];
+  return createOpenAICompatProvider({ name: id, baseUrl: baseUrl || env[`OFFICE_${envId(id)}_URL`] || ENDPOINTS[id], apiKey, model, prices: price });
+}
+async function makeProviders(tenant, keys) {
+  const providers = {}; const creditProviders = {};
+  // The founder's own accounts (free or paid; paid ones bill the founder directly).
+  if (keys.anthropic) { const p = await claudeProvider(keys.anthropic); if (p) providers.anthropic = p; }
+  for (const id of OPEN_IDS) if (keys[id]) { const p = openProvider(id, keys[id]); if (p) providers[id] = p; }
+  // IV-AI's shared free pool and the server's small model (the Base plan's fallback).
+  if (env.OFFICE_POOL_URL && env.OFFICE_POOL_MODEL) providers['ivai-pool'] = createOpenAICompatProvider({ name: 'ivai-pool', baseUrl: env.OFFICE_POOL_URL, apiKey: env.OFFICE_POOL_KEY, model: env.OFFICE_POOL_MODEL });
+  if (env.OFFICE_MODEL_OLLAMA) providers.ollama = createOpenAICompatProvider({ name: 'ollama', baseUrl: env.OFFICE_OLLAMA_URL || ENDPOINTS.ollama, model: env.OFFICE_MODEL_OLLAMA });
+  // IV-AI's paid accounts, used only for jobs the founder approves and billed to the wallet.
+  if (env.OFFICE_CREDIT_ANTHROPIC_KEY) { const p = await claudeProvider(env.OFFICE_CREDIT_ANTHROPIC_KEY); if (p) creditProviders.anthropic = p; }
+  for (const id of OPEN_IDS) if (env[`OFFICE_CREDIT_${envId(id)}_KEY`]) { const p = openProvider(id, env[`OFFICE_CREDIT_${envId(id)}_KEY`]); if (p) creditProviders[id] = p; }
+  return { providers, creditProviders };
 }
 
 await mkdir(DATA_DIR, { recursive: true });
@@ -138,7 +154,7 @@ const server = http.createServer(async (req, res) => {
     const office = await platform.office(tenant.id);
 
     if (req.method === 'GET' && path === '/api/me') {
-      return send(res, 200, { tenant: tenant.id, name: tenant.name, live: !!office.providers.anthropic, connected: Object.keys(tenant.secrets || {}), agents: activeAgents(office.state).length });
+      return send(res, 200, { tenant: tenant.id, name: tenant.name, live: Object.keys(office.providers).length > 0 || office.config.creditAccounts.length > 0, connected: Object.keys(tenant.secrets || {}), agents: activeAgents(office.state).length });
     }
     if (req.method === 'GET' && path === '/api/events') {
       res.writeHead(200, { ...SECURITY, 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
@@ -152,9 +168,9 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && path === '/api/state') return send(res, 200, office.state);
     if (req.method === 'GET' && path === '/api/billing') {
       const b = await platform.billing(tenant.id);
-      const aiInr = office.state.profile?.aiBudgetInr || 0;
-      const estimate = monthlyBill({ aiInr, extrasInr: office.state.profile?.extrasBudgetInr || 0, serverShareInr: b.serverShareMonthlyInr, settings: b.settings });
-      return send(res, 200, { ...b, estimate, connections: connectionsNeeded(office.teamModels()).map((c) => ({ ...c, connected: !!tenant.secrets?.[c.id] })) });
+      const estimate = monthlyBill({ creditsInr: office.state.profile?.aiBudgetInr || 0, settings: b.settings });
+      const connected = new Set(Object.keys(tenant.secrets || {}));
+      return send(res, 200, { ...b, estimate, creditModels: office.config.creditAccounts, connections: connectionsNeeded(office.teamModels(), connected) });
     }
     const md = path.match(/^\/api\/tasks\/([\w-]+)\.md$/);
     if (req.method === 'GET' && md) {
@@ -183,16 +199,25 @@ const server = http.createServer(async (req, res) => {
       return send(res, 202, { ok: true });
     }
     const ap = path.match(/^\/api\/approvals\/([\w-]+)$/);
-    if (ap) { bg(office.decide(ap[1], b.decision), 'decide'); return send(res, 202, { ok: true }); }
+    if (ap) { bg(office.decide(ap[1], b.decision, 'owner', b.choice ? text(b.choice, 40) : null), 'decide'); return send(res, 202, { ok: true }); }
     if (path === '/api/office') {
       const p = {};
       for (const k of ['businessName', 'ownerName', 'about', 'audience', 'voice', 'rules', 'skin']) if (k in b) p[k] = text(b[k], 3000);
       if ('autoOrg' in b) p.autoOrg = b.autoOrg === true;
       if ('tier' in b && ['free-first', 'balanced', 'premium'].includes(b.tier)) p.tier = b.tier;
-      if ('aiBudgetInr' in b && Number(b.aiBudgetInr) >= 2500) p.aiBudgetInr = Math.round(Number(b.aiBudgetInr));
+      if ('aiBudgetInr' in b && Number(b.aiBudgetInr) >= 0) p.aiBudgetInr = Math.round(Number(b.aiBudgetInr));
+      if ('autoApproveInr' in b && Number(b.autoApproveInr) >= 0) p.autoApproveInr = Math.round(Number(b.autoApproveInr));
+      if ('spendMode' in b && ['ask', 'free-only'].includes(b.spendMode)) p.spendMode = b.spendMode;
+      if ('defaultPaid' in b) p.defaultPaid = text(b.defaultPaid, 40);
       await office.configure(p);
       return send(res, 200, { ok: true });
     }
+    if (path === '/api/brief/target') {
+      await office.addTarget({ text: text(b.text, 200), metric: b.metric ? text(b.metric, 60) : null, by: b.by ? text(b.by, 40) : null });
+      return send(res, 200, { ok: true });
+    }
+    const tg = path.match(/^\/api\/brief\/target\/([\w-]+)$/);
+    if (tg) { await office.setTarget(tg[1], text(b.status, 12)); return send(res, 200, { ok: true }); }
     if (path === '/api/review') { bg(office.reviewTeam(), 'review'); return send(res, 202, { ok: true }); }
     if (path === '/api/connect') {
       if (!CONNECTIONS[b.connection]) return send(res, 400, { error: 'unknown connection' });

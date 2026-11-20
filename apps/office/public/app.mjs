@@ -5,8 +5,8 @@
 // Either way the page reduces the same events with the same reducer (engine/state.mjs).
 
 import { CORE, BOSS_ID, MAX_STAFF, findAgent, hiredAgents, activeAgents } from './engine/roster.mjs';
-import { assignTeam, optionById, connectionsNeeded, CONNECTIONS } from './engine/models.mjs';
-import { monthlyBill } from './engine/billing.mjs';
+import { assignTeam, optionById, connectionsNeeded, paidChoices, OPTIONS } from './engine/models.mjs';
+import { monthlyBill, PLANS } from './engine/billing.mjs';
 import { nextQuestion, progress } from './engine/onboarding.mjs';
 import { emptyState, apply, MemoryStore } from './engine/state.mjs';
 import { Office } from './engine/harness.mjs';
@@ -16,7 +16,7 @@ import { portrait } from './sprites.mjs';
 import { md, esc } from './md.mjs';
 
 const $ = (s) => document.querySelector(s);
-const SAVE_KEY = 'ivai-office-demo-v3'; // v3: onboarding, manager and IV-Kaizen (older saves had no onboarding)
+const SAVE_KEY = 'ivai-office-demo-v4'; // v4: living brief, wallet credits and spend approvals (older saves had neither)
 const FRESH_KEY = 'ivai-office-fresh';  // set when the viewer wants to onboard a new business in the demo
 const TOKEN_KEY = 'ivai-office-token';
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage off */ } }, del: (k) => { try { localStorage.removeItem(k); } catch { /* storage off */ } } };
@@ -71,7 +71,16 @@ function words(e) {
     case 'onboarding.blueprint': return `Ishu drafted the team blueprint: ${d.blueprint.hires.length} people`;
     case 'question.raised': return `${nameOf(d.agentId)} asked the founder ${d.questions.length} question(s)`;
     case 'wallet.topup': return `Wallet recharged: ₹${d.inr}`;
-    case 'wallet.charge': return `Wallet charge: ${d.kind} ₹${d.inr}`;
+    case 'wallet.charge': return `Wallet charge: ${d.kind === 'plan' ? 'Base plan' : d.kind === 'llm' ? `AI usage (${optionById(d.model)?.label || 'paid model'})` : d.kind === 'fee' ? 'agentic fee' : d.kind} ₹${d.inr}`;
+    case 'wallet.hold': return `₹${d.inr} held for a job on ${optionById(d.choice)?.label || d.choice}`;
+    case 'wallet.release': return `Job settled: ₹${d.inr ?? 0} returned to the wallet`;
+    case 'spend.decided': return d.choice === 'free' ? `Job runs on free models${d.reason ? ` (${d.reason})` : ''}` : `${d.by === 'owner' ? 'You' : d.by} approved ${optionById(d.choice)?.label || d.choice} for a job`;
+    case 'spend.exhausted': return 'A job used its approved maximum; the rest runs free';
+    case 'brief.target': return `New target: ${d.text}`;
+    case 'brief.target.status': return `Target marked ${d.status}`;
+    case 'brief.fact': return `Ishu learned (${d.topic}): ${d.text}`;
+    case 'brief.decision': return `Decided together: ${d.text}`;
+    case 'brief.ask': return `Ishu asked: ${d.q}`;
     case 'chat.message': return `${nameOf(d.from)}: ${String(d.text).split('\n')[0].slice(0, 120)}`;
     default: return null;
   }
@@ -95,8 +104,7 @@ function onEvent(e) {
 function refresh() {
   if (floor) floor.update(state, skin());
   $('#bizName').textContent = state.profile?.businessName || 'Your AI office';
-  const budget = Number(state.profile?.budgetUsd ?? 5);
-  $('#spendChip').textContent = api?.mode === 'claude' ? `$${state.usage.costUsd.toFixed(2)} of $${budget.toFixed(2)}` : '$0.00 spent';
+  $('#spendChip').textContent = `Wallet ${inr(state.wallet.availableInr)}`;
   const pending = Object.values(state.approvals).filter((a) => a.status === 'pending').length;
   const ap = $('#apChip');
   ap.textContent = `Approvals ${pending}`;
@@ -109,12 +117,13 @@ function refresh() {
 }
 
 // ---------- tabs ----------
-const TABS = [['chat', 'Chat'], ['board', 'Board'], ['inbox', 'Inbox'], ['approvals', 'Approvals'], ['team', 'Team'], ['log', 'Log'], ['office', 'Office']];
+const TABS = [['chat', 'Chat'], ['brief', 'Brief'], ['board', 'Board'], ['inbox', 'Inbox'], ['approvals', 'Approvals'], ['team', 'Team'], ['log', 'Log'], ['office', 'Office']];
 function renderTabs() {
   const counts = {
     board: Object.values(state.tasks).filter((t) => !['done', 'blocked'].includes(t.status)).length,
     approvals: Object.values(state.approvals).filter((a) => a.status === 'pending').length,
     inbox: Object.values(state.requests).filter((r) => r.status === 'delivered').length,
+    brief: state.brief.targets.filter((t) => t.status === 'open').length,
   };
   $('#tabs').innerHTML = TABS.map(([id, label]) => `<button role="tab" type="button" data-tab="${id}" aria-selected="${ui.tab === id}">${label}${counts[id] ? `<span class="n">${counts[id]}</span>` : ''}</button>`).join('');
 }
@@ -154,6 +163,24 @@ const VIEWS = {
     const intro = `<div class="msg"><img src="${pic(BOSS_ID, 32)}" alt=""><div><div class="who">Ishu · AI CEO</div><div class="bubble"><p>I run your AI team as its CEO. First I get to know your business with a few questions; then I design the team from the IV-AI library, a manager runs it day to day, IV-Check verifies every piece and IV-Kaizen keeps improving it. Anything that spends money, contacts people or goes public waits for your yes.</p></div></div></div>`;
     return `${intro}${thread(BOSS_ID)}${questionCard()}${suggestions()}`;
   },
+  brief() {
+    const b = state.brief;
+    const fmt = (at) => new Date(at).toLocaleDateString([], { day: 'numeric', month: 'short' });
+    const open = b.targets.filter((t) => t.status === 'open').reverse();
+    const closed = b.targets.filter((t) => t.status !== 'open').reverse();
+    const target = (t) => `<div class="card" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="t">${esc(t.text)}</div><div class="s">${[t.metric && `metric: ${esc(t.metric)}`, t.by && `by ${esc(t.by)}`, `${t.source === 'founder' ? 'you added' : t.source === 'onboarding' ? 'from onboarding' : 'from a chat'} · ${fmt(t.at)}`].filter(Boolean).join(' · ')}</div></div>
+      ${t.status === 'open' ? `<div class="row" style="gap:4px"><button class="btn ok" type="button" data-target="${t.id}" data-status="met">Met</button><button class="btn" type="button" data-target="${t.id}" data-status="dropped">Drop</button></div>` : `<span class="pill ${t.status === 'met' ? 'done' : 'blocked'}">${t.status}</span>`}</div>`;
+    const asks = b.asks.filter((a) => !a.answered).reverse();
+    const topics = [...new Set(b.facts.map((f) => f.topic))];
+    const facts = topics.map((tp) => `<div class="subsys"><b>${esc(tp)}</b><span class="muted">${b.facts.filter((f) => f.topic === tp).slice(-3).map((f) => esc(f.text)).join(' · ')}</span></div>`).join('');
+    return `<h2>Our brief</h2><p class="muted" style="margin-top:0">You and Ishu run the business as equals. Every chat can add a target, a fact or a decision here, and every plan the team makes reads it. Ishu asks one question at a time, only when the answer changes the plan.</p>
+      <h3>Targets · ${open.length} open</h3>${open.length ? `<div class="stack">${open.map(target).join('')}</div>` : '<div class="empty">No targets yet. Tell Ishu what you want to reach, with a number and a date ("reach ₹3 lakh a month by March"), or add one here.</div>'}
+      <form id="targetForm" class="stack" style="margin-top:8px"><label for="f-target">Add a target<input type="text" id="f-target" placeholder="e.g. 200 paying customers"></label><div class="row"><label for="f-target-by" style="flex:1">By when (optional)<input type="text" id="f-target-by" placeholder="e.g. March"></label><button class="btn primary" type="submit">Add</button></div></form>
+      ${closed.length ? `<h3>Met or dropped · ${closed.length}</h3><div class="stack">${closed.map(target).join('')}</div>` : ''}
+      ${asks.length ? `<h3>Ishu wants to know</h3><div class="stack">${asks.map((a) => `<div class="bubble">${esc(a.q)} <span class="muted" style="font-size:12px">· answer in Chat</span></div>`).join('')}</div>` : ''}
+      <h3>Decisions we took · ${b.decisions.length}</h3>${b.decisions.length ? `<div class="log">${b.decisions.slice().reverse().map((d) => `<div><time>${fmt(d.at)}</time><span>${esc(d.text)}</span></div>`).join('')}</div>` : '<div class="muted" style="font-size:12px">None yet. When you and Ishu settle something ("let\'s go with the ₹299 pack"), it is written here.</div>'}
+      <h3>What Ishu knows</h3>${facts || '<div class="muted" style="font-size:12px">Ishu fills this in as you talk: customers, pricing, channels, your time and cash.</div>'}`;
+  },
   board() {
     const order = [['doing', 'Working'], ['rework', 'Fixing QA notes'], ['checking', 'With IV-Check'], ['todo', 'Up next'], ['blocked', 'Blocked'], ['done', 'Done']];
     const tasks = Object.values(state.tasks).reverse();
@@ -181,13 +208,14 @@ const VIEWS = {
     if (!list.length) return '<div class="empty">Nothing needs you. When a desk prepares something that would spend money, contact people or go public, it waits here for your yes.</div>';
     const pending = list.filter((a) => a.status === 'pending');
     const past = list.filter((a) => a.status !== 'pending');
-    const KIND = { org: 'Team change', action: 'Leaves the office', budget: 'Budget' };
+    const KIND = { org: 'Team change', action: 'Leaves the office', budget: 'Budget', spend: 'Spend from wallet' };
     const card = (a) => {
       const t = state.tasks[a.taskId];
       const face = a.kind === 'org' ? (a.change?.agentId || BOSS_ID) : (t?.owner || BOSS_ID);
       return `<div class="card" style="grid-template-columns:32px minmax(0,1fr)"><img class="av" src="${pic(face, 32)}" alt=""><div class="stack" style="gap:4px"><div class="row" style="gap:6px"><span class="pill ${a.kind === 'org' ? 'planning' : 'pending'}">${KIND[a.kind] || 'Approval'}</span></div><div class="t">${esc(a.action)}</div><div class="s">${esc(a.reason || '')}${t ? ` · from "${esc(t.title)}"` : ''}</div>
-      ${a.status === 'pending' ? `<div class="row">${t ? `<button class="btn" type="button" data-open="${t.id}">Review draft</button>` : ''}<button class="btn ok" type="button" data-decide="${a.id}" data-d="approved">Approve</button><button class="btn bad" type="button" data-decide="${a.id}" data-d="rejected">Reject</button></div>` : `<span class="pill ${a.status}">${a.status}</span>`}</div></div>`;
+      ${a.kind === 'spend' && a.status === 'pending' ? spendChoices(a) : a.kind === 'spend' ? `<span class="pill ${a.status}">${a.choice && a.choice !== 'free' ? esc(optionById(a.choice)?.label || a.choice) : 'free models'}</span>` : a.status === 'pending' ? `<div class="row">${t ? `<button class="btn" type="button" data-open="${t.id}">Review draft</button>` : ''}<button class="btn ok" type="button" data-decide="${a.id}" data-d="approved">Approve</button><button class="btn bad" type="button" data-decide="${a.id}" data-d="rejected">Reject</button></div>` : `<span class="pill ${a.status}">${a.status}</span>`}</div></div>`;
     };
+    const spendChoices = (a) => `<div class="stack" style="gap:6px;margin-top:4px">${(a.options || []).map((o) => `<button class="card" type="button" data-decide="${a.id}" data-d="approved" data-choice="${esc(o.id)}" ${o.affordable === false ? 'disabled' : ''} style="grid-template-columns:minmax(0,1fr) auto;text-align:left"><span style="min-width:0"><span class="t">${esc(o.label)}</span><br><span class="s">${esc(o.benefits || '')}</span></span><b style="font-variant-numeric:tabular-nums">${o.maxInr ? `~${inr(o.likelyInr)}<br><span class="muted" style="font-size:11px;font-weight:400">max ${inr(o.maxInr)}</span>` : '₹0'}</b></button>`).join('')}<div class="muted" style="font-size:12px">The maximum is held from your wallet; you pay actual usage plus the ${Math.round((billingInfo?.settings?.feeRate ?? 0.05) * 100)}% agentic fee, and the rest comes back.</div></div>`;
     return `${pending.length ? `<h3>Waiting for you · ${pending.length}</h3><div class="stack">${pending.map(card).join('')}</div>` : ''}${past.length ? `<h3>Decided</h3><div class="stack">${past.map(card).join('')}</div>` : ''}`;
   },
   team() {
@@ -274,26 +302,33 @@ let billingInfo = null;   // from the server (/api/billing); null in the demo
 const inr = (n) => `₹${Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 function planPanel() {
   const p = state.profile || {};
-  if (!p.aiBudgetInr) return '';
+  if (!state.org && !p.plan) return '';
   const demo = api?.mode === 'demo';
-  const share = billingInfo?.serverShareMonthlyInr ?? 200;
-  const bill = monthlyBill({ aiInr: p.aiBudgetInr, extrasInr: p.extrasBudgetInr || 0, serverShareInr: share, settings: billingInfo?.settings || {} });
-  const conns = billingInfo?.connections || connectionsNeeded(teamModels()).map((c) => ({ ...c, connected: (p.connected || []).includes(c.id) }));
+  const w = billingInfo ? { balanceInr: billingInfo.balanceInr, reservedInr: billingInfo.reservedInr, availableInr: billingInfo.availableInr } : state.wallet;
+  const planInr = billingInfo?.plan?.inr ?? PLANS.base.inr;
+  const feePct = Math.round((billingInfo?.settings?.feeRate ?? 0.05) * 100);
+  const spentThisMonth = state.wallet.charges.filter((c) => c.kind !== 'plan' && c.at > Date.now() - 30 * 86400000).reduce((n, c) => n + c.inr, 0);
+  const bill = monthlyBill({ creditsInr: spentThisMonth, settings: billingInfo?.settings || {} });
+  const conns = (billingInfo?.connections || connectionsNeeded(teamModels(), new Set(p.connected || [])).map((c) => ({ ...c, connected: (p.connected || []).includes(c.id) }))).filter((c) => c.id !== 'ivai-pool');
   const row = (l, v, note = '') => `<div class="row" style="justify-content:space-between"><span>${l}${note ? ` <span class="muted" style="font-size:12px">${note}</span>` : ''}</span><b style="font-variant-numeric:tabular-nums">${v}</b></div>`;
+  const mode = p.spendMode || 'ask';
   return `<h3>Your plan · every rupee in the open</h3><div class="stack" style="gap:4px">
-    ${row('AI (your own Claude account)', inr(bill.lines.aiInr), 'paid by you to Anthropic')}
-    ${bill.lines.extrasInr ? row('Paid tools (your own accounts)', inr(bill.lines.extrasInr)) : ''}
-    ${row('Server share', inr(bill.lines.serverShareInr), demo ? 'example figure' : 'at cost')}
-    ${row(`IV-AI fee (${Math.round((billingInfo?.settings?.feeRate ?? 0.05) * 100)}%)`, inr(bill.lines.feeInr))}
-    ${bill.lines.gstInr ? row('GST on IV-AI charges', inr(bill.lines.gstInr)) : ''}
-    ${row('<b>Monthly total</b>', inr(bill.total))}
-    ${row('From your IV-AI wallet', inr(bill.wallet), 'server share + fee')}
-    ${billingInfo ? row('Wallet balance', inr(billingInfo.balanceInr)) : ''}
+    ${row(`<b>${esc(PLANS.base.label)}</b>`, `${inr(planInr)} / month`, state.profile?.internal ? 'IV-AI\'s own office: not charged' : 'prepaid from your wallet')}
+    <div class="muted" style="font-size:12px">${PLANS.base.includes.map(esc).join(' · ')}</div>
+    ${row('Paid AI used, last 30 days', inr(bill.lines.llmInr), `+ ${feePct}% agentic fee ${inr(bill.lines.feeInr)}`)}
+    ${row('Wallet balance', inr(w.balanceInr), demo ? 'demo credits' : '')}
+    ${w.reservedInr ? row('Held for running jobs', inr(w.reservedInr), 'the unused part comes back') : ''}
+    ${row('<b>Available for paid jobs</b>', inr(w.availableInr))}
   </div>
-  ${billingInfo ? '<form id="topupForm" class="row" style="margin-top:8px"><label for="f-topup" style="flex:1">Recharge wallet (₹)<input type="text" id="f-topup" inputmode="numeric" value="500"></label><button class="btn primary" type="submit">Recharge</button></form>' : ''}
-  <h3>How to spend the AI budget</h3><div class="row"><span class="seg">${['free-first', 'balanced', 'premium'].map((t) => `<button type="button" data-tier="${t}" aria-pressed="${(p.tier || 'balanced') === t}">${t}</button>`).join('')}</span></div>
-  <h3>Connections · your accounts, your keys</h3><div class="stack">${conns.map((c) => `<div class="card" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="t">${esc(c.label)}${c.required ? ' <span class="pill pending">required</span>' : ''}</div><div class="s">${esc(c.how || '')}${c.url ? ` <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Open sign-up</a>` : ''}</div>
-    ${!demo && billingInfo && c.url ? `<form class="row" data-connect="${esc(c.id)}" style="margin-top:6px"><input type="password" id="key-${esc(c.id)}" aria-label="API key for ${esc(c.label)}" placeholder="${c.connected ? 'Connected · paste to replace' : 'Paste API key'}" style="flex:1;min-width:0"><button class="btn" type="submit">Save</button></form>` : ''}</div><span class="pill ${c.connected ? 'done' : ''}">${c.connected ? 'connected' : demo ? 'demo' : 'not yet'}</span></div>`).join('')}</div>`;
+  ${billingInfo || demo ? `<form id="topupForm" class="row" style="margin-top:8px"><label for="f-topup" style="flex:1">Recharge wallet (₹)<input type="text" id="f-topup" inputmode="numeric" value="500"></label><button class="btn primary" type="submit">Recharge</button></form>` : ''}
+  <h3>Paid models · only on jobs you approve</h3><p class="muted" style="margin-top:0">Every job runs on free models unless you choose a paid one for it. Ishu shows the likely and maximum cost first; you pay what is used plus ${feePct}%.</p>
+  <div class="row"><span class="seg"><button type="button" data-spend="ask" aria-pressed="${mode === 'ask'}">Ask me per job</button><button type="button" data-spend="free-only" aria-pressed="${mode === 'free-only'}">Free models only</button></span></div>
+  <form id="autoForm" class="row" style="margin-top:8px"><label for="f-auto" style="flex:1">Auto-approve jobs up to (₹, 0 = always ask)<input type="text" id="f-auto" inputmode="numeric" value="${Number(p.autoApproveInr || 0)}"></label><label for="f-defpaid" style="flex:1">on<select id="f-defpaid">${paidChoices({ cap: 'write' }).map((o) => `<option value="${esc(o.id)}" ${(p.defaultPaid || 'claude:sonnet') === o.id ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label><button class="btn" type="submit">Save</button></form>
+  <details style="margin-top:8px"><summary style="font-size:13px;font-weight:600;cursor:pointer">What each model is good for</summary><div class="stack" style="margin-top:6px">${OPTIONS.filter((o) => o.kind === 'text').map((o) => `<div class="subsys"><b>${esc(o.label)} <span class="pill ${o.free ? 'done' : 'pending'}">${o.free ? 'free' : o.tier || 'paid'}</span></b><span class="muted">${esc(o.benefits || '')}${o.dataNote ? ` <i>${esc(o.dataNote)}</i>` : ''}</span></div>`).join('')}</div></details>
+  <h3>How the team picks models</h3><div class="row"><span class="seg">${['free-first', 'balanced', 'premium'].map((t) => `<button type="button" data-tier="${t}" aria-pressed="${(p.tier || 'free-first') === t}">${t}</button>`).join('')}</span></div>
+  <p class="muted" style="margin-top:6px;font-size:12px">Free-first uses free models everywhere. Balanced and premium use paid models from your own keys, or from the wallet on jobs you approve.</p>
+  <h3>Your free accounts · more free capacity, your keys</h3><div class="stack">${conns.map((c) => `<div class="card" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="t">${esc(c.label)}${c.required ? ' <span class="pill pending">required</span>' : ''}</div><div class="s">${esc(c.how || '')}${c.url ? ` <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Open sign-up</a>` : ''}</div>
+    ${!demo && billingInfo && c.url ? `<form class="row" data-connect="${esc(c.id)}" style="margin-top:6px"><input type="password" id="key-${esc(c.id)}" aria-label="API key for ${esc(c.label)}" placeholder="${c.connected ? 'Connected · paste to replace' : 'Paste API key'}" style="flex:1;min-width:0"><button class="btn" type="submit">Save</button></form>` : ''}</div><span class="pill ${c.connected ? 'done' : ''}">${c.connected ? 'connected' : demo ? 'demo' : 'not yet'}</span></div>`).join('') || '<div class="muted" style="font-size:12px">The team runs on IV-AI\'s shared free pool. Connect your own free accounts for more capacity.</div>'}</div>`;
 }
 
 // The question Ishu is waiting on during onboarding, as tappable options.
@@ -315,7 +350,7 @@ function suggestions() {
   const list = [...new Set([...own, ...GENERIC])].slice(0, 6);
   return `<div class="chips">${list.map((s) => `<button class="suggest" type="button" data-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
 }
-const teamModels = () => assignTeam(activeAgents(state), { tier: state.profile?.tier || 'balanced', connected: new Set(state.profile?.connected || ['anthropic']) });
+const teamModels = () => assignTeam(activeAgents(state), { tier: state.profile?.tier || 'free-first', connected: new Set([...(state.profile?.connected || []), 'ivai-pool']), allowPaid: true });
 
 function taskCard(t) {
   const owner = agentById(t.owner);
@@ -388,12 +423,14 @@ function wire() {
   $('#viewFoot').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && e.target.tagName === 'TEXTAREA') { e.preventDefault(); e.target.form.requestSubmit(); } });
   $('#viewFoot').addEventListener('input', (e) => { if (e.target.tagName === 'TEXTAREA') store.set(`ivai-draft-${e.target.id.slice(4)}`, e.target.value); });
   $('#viewBody').addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-suggest],[data-open],[data-decide],[data-agent],[data-skin],[data-auto],[data-answer],[data-pick],[data-answer-many],[data-tier],#resetBtn,#reviewBtn,#freshBtn');
+    const el = e.target.closest('[data-suggest],[data-open],[data-decide],[data-agent],[data-skin],[data-auto],[data-answer],[data-pick],[data-answer-many],[data-tier],[data-spend],[data-target],#resetBtn,#reviewBtn,#freshBtn');
     if (!el) return;
     if (el.dataset.answer) return api.answer(el.dataset.q, el.dataset.answer);
     if (el.dataset.pick) { picks.has(el.dataset.pick) ? picks.delete(el.dataset.pick) : picks.add(el.dataset.pick); return renderBody(true); }
     if (el.dataset.answerMany) { const v = [...picks]; picks.clear(); return api.answer(el.dataset.answerMany, v); }
     if (el.dataset.tier) return api.configure({ tier: el.dataset.tier });
+    if (el.dataset.spend) return api.configure({ spendMode: el.dataset.spend });
+    if (el.dataset.target) { el.disabled = true; try { await api.setTarget(el.dataset.target, el.dataset.status); } catch (err) { toast(err.message); } return; }
     if (el.id === 'freshBtn') { store.set(FRESH_KEY, '1'); return api.reset(); }
     if (el.dataset.suggest) return send(el.dataset.suggest);
     if (el.dataset.open) return openSheet(el.dataset.open);
@@ -403,7 +440,7 @@ function wire() {
     if (el.id === 'reviewBtn') { el.disabled = true; el.textContent = 'Ishu is reviewing the team…'; return api.review(); }
     if (el.dataset.decide) {
       el.disabled = true;
-      try { await api.decide(el.dataset.decide, el.dataset.d); } catch (err) { toast(err.message); }
+      try { await api.decide(el.dataset.decide, el.dataset.d, el.dataset.choice || null); } catch (err) { toast(err.message); }
       return;
     }
     if (el.id === 'resetBtn') {
@@ -421,6 +458,17 @@ function wire() {
     if (e.target.id === 'topupForm') {
       e.preventDefault();
       try { await api.topup(Number($('#f-topup').value.replace(/[₹,\s]/g, ''))); await loadBilling(); renderBody(true); } catch (err) { toast(err.message); }
+      return;
+    }
+    if (e.target.id === 'targetForm') {
+      e.preventDefault();
+      const tx = $('#f-target').value.trim(); if (!tx) return;
+      try { await api.addTarget({ text: tx, by: $('#f-target-by').value.trim() || null }); } catch (err) { toast(err.message); }
+      return;
+    }
+    if (e.target.id === 'autoForm') {
+      e.preventDefault();
+      await api.configure({ autoApproveInr: Math.max(0, Number($('#f-auto').value.replace(/[₹,\s]/g, '')) || 0), defaultPaid: $('#f-defpaid').value });
       return;
     }
     if (e.target.id !== 'profileForm') return;
@@ -452,7 +500,9 @@ async function serverMode(health) {
     topup: (amount) => authed('./api/wallet/topup', { method: 'POST', body: JSON.stringify({ inr: amount }) }),
     billing: () => authed('./api/billing'),
     chat: (id, text) => authed(`./api/chat/${id}`, { method: 'POST', body: JSON.stringify({ text }) }),
-    decide: (id, decision) => authed(`./api/approvals/${id}`, { method: 'POST', body: JSON.stringify({ decision }) }),
+    decide: (id, decision, choice = null) => authed(`./api/approvals/${id}`, { method: 'POST', body: JSON.stringify({ decision, choice }) }),
+    addTarget: (t) => authed('./api/brief/target', { method: 'POST', body: JSON.stringify(t) }),
+    setTarget: (id, status) => authed(`./api/brief/target/${id}`, { method: 'POST', body: JSON.stringify({ status }) }),
     configure: (p) => authed('./api/office', { method: 'POST', body: JSON.stringify(p) }),
     review: () => authed('./api/review', { method: 'POST', body: '{}' }),
     download: (id) => `./api/tasks/${id}.md?token=${encodeURIComponent(token)}`,
@@ -501,13 +551,20 @@ async function demoMode() {
     pending = setTimeout(() => store.set(SAVE_KEY, JSON.stringify(mem.events.slice(-3000))), 300);
   });
   for (const e of saved) { mem.events.push(e); onEvent(e); }
-  const office = new Office({ store: mem, provider: createDemoProvider(), catalog, config: { paceMs: 900 } });
+  // Demo only: illustrative per-million-token prices and exchange rate so the spend flow can be
+  // shown. Not real prices: the server reads them from the operator's settings (OFFICE_PRICE_*).
+  const DEMO_PRICES = { HAIKU: [1, 5], SONNET: [3, 15], OPUS: [5, 25], FABLE: [10, 50], GPT: [3, 15], KIMI: [0.6, 2.5], GLM: [0.6, 2.2], DEEPSEEK: [0.3, 1.2], GEMINI_PRO: [2, 12] };
+  const office = new Office({ store: mem, provider: createDemoProvider(), catalog,
+    config: { paceMs: 900, usdInr: 85, prices: DEMO_PRICES, creditAccounts: ['anthropic', 'openai', 'moonshot', 'zai', 'deepseek', 'google-ai-paid'] } });
   api = {
     mode: 'demo',
     say: (t) => office.say(t),
     answer: (qid, v) => office.answer(qid, v),
     chat: (id, t) => office.chatWith(id, t),
-    decide: (id, d) => office.decide(id, d),
+    decide: (id, d, choice = null) => office.decide(id, d, 'owner', choice),
+    addTarget: (t) => office.addTarget(t),
+    setTarget: (id, st) => office.setTarget(id, st),
+    topup: (inr) => { if (!(inr > 0)) throw new Error('Enter an amount'); return office.emit('wallet.topup', { inr, note: 'demo credits (not real money)' }); },
     configure: (p) => office.configure(p),
     review: () => office.reviewTeam(),
     reset: () => { store.del(SAVE_KEY); location.reload(); },
@@ -523,9 +580,22 @@ async function demoMode() {
   if (!answers) return office.start();
   delete answers._note; delete answers._confirm;
   await office.onboardWith(answers, { approve: false });
+  await office.emit('wallet.topup', { inr: 500, note: 'demo credits (not real money)' });
   setTimeout(async () => {
     await office.decide('blueprint', 'approved', 'demo');
-    setTimeout(() => office.say('Write the founder onboarding page and open pricing (cost plus 5%) for IV-AI'), 1200);
+    // The first job asks how to run (free or paid from the wallet); the demo founder picks a
+    // paid model after a moment so the hold, the actual charges and the refund all show.
+    setTimeout(async () => {
+      await office.say('Write the founder onboarding page for the ₹499 Base plan, with credits and the 5% agentic fee explained');
+      const pick = setInterval(async () => {
+        const a = Object.values(office.state.approvals).find((x) => x.kind === 'spend' && x.status === 'pending');
+        if (!a) return;
+        clearInterval(pick);
+        const c = a.options.find((o) => o.id === 'claude:sonnet' && o.affordable) || a.options[0];
+        setTimeout(() => office.decide(a.id, 'approved', 'demo', c.id), 2500);
+      }, 500);
+      setTimeout(() => clearInterval(pick), 60000);
+    }, 1200);
   }, 3500);
 }
 

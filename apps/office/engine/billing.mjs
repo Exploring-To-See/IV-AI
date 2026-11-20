@@ -1,83 +1,94 @@
-// Billing: how money moves on the IV-AI platform. Pure functions, all amounts in rupees.
+// Billing v2 (Ishan, 20 Nov 2026): a ₹499 Base plan on free models, and an IV-AI wallet
+// whose credits pay for paid models only on jobs the founder approves. Pure functions; rupees.
 //
-//  1. AI and paid tools: the founder pays providers directly, from their own accounts
-//     (Anthropic, Google, Sarvam...), topped up by them. IV-AI never holds that money.
-//     The platform only meters the spend, to show it and to compute the fee.
-//  2. The IV-AI wallet: closed-loop credits the founder recharges (Razorpay in live mode).
-//     They pay only for IV-AI's own services: the server share at cost ("open charge")
-//     and the IV-AI fee. They cannot be withdrawn or spent anywhere else (that keeps the
-//     wallet a closed-system prepaid instrument; confirm with your CA).
-//  3. The IV-AI fee: `feeRate` (5%) of the fee base. Default base 'total' = metered AI
-//     and tools spend + the server share, which is how Ishan described it. 'server' is
-//     the alternative (5% of the server share only). The operator picks.
-//  4. GST on IV-AI's own charges once IV-AI is GST-registered: gstRate from settings
-//     (0 until registered; your CA confirms the rate).
-// Nothing here is a tax opinion; the platform's finance agent and Ishan's CA own that.
+//  Base plan, ₹499 a month: the founder's AI team on free models (their own free accounts
+//    first, IV-AI's shared pool as fallback). IV-AI's only running cost is the server.
+//  Credits: the founder tops up the wallet (e.g. ₹500). Before a job that would use a paid
+//    model, Ishu shows the estimate and the choices (free, value, premium). If the founder
+//    approves, IV-AI holds the maximum, deducts the actual usage at provider list prices
+//    plus the 5% agentic fee, and releases the rest when the job is delivered.
+//  Own keys: a founder can also connect their own paid accounts and pay providers directly.
+//  The wallet is closed-loop: it only buys IV-AI's services (the plan and AI work done by
+//  IV-AI). No cash-out, no payments to third parties on the founder's behalf. Confirm with a CA.
+//  GST on IV-AI's charges once IV-AI is registered (gstRate setting; the CA decides).
 
-export const DEFAULTS = { feeRate: 0.05, feeBase: 'total', gstRate: 0, minFeeInr: 0, minBalanceInr: 0 };
+export const PLANS = {
+  base: {
+    id: 'base', inr: 499, label: 'IV-AI Agentic Team · Base',
+    includes: ['Ishu (AI CEO), IV-Manager, IV-Check, IV-Libra, IV-Kaizen and up to 15 desks', 'Free AI models: your own free accounts plus IV-AI\'s shared pool (fair use)', 'Onboarding, the living brief, approvals, the office dashboard'],
+  },
+};
+export const DEFAULTS = { feeRate: 0.05, gstRate: 0, holdMultiplier: 2 };
 
 const r2 = (n) => Math.round(n * 100) / 100;
 
-// The server's monthly cost split across the founders on it, never below a floor.
+// ---------- estimates ----------
+// Rough token budget per step (measured numbers replace these after live runs; see PLATFORM.md).
+export const STEP_TOKENS = { make: [7000, 2500], check: [5000, 900], plan: [6000, 1800], deliver: [2500, 400] };
+
+// prices: [$ per M input, $ per M output] for the chosen model; usdInr: the day's rate.
+export function estimateJob({ tasks, prices, usdInr, settings = {} }) {
+  const s = { ...DEFAULTS, ...settings };
+  if (!prices || !(usdInr > 0)) return null;
+  const steps = tasks * 2 * (STEP_TOKENS.make[0] * prices[0] + STEP_TOKENS.make[1] * prices[1]) / 1e6   // make, with one rework allowed
+    + tasks * 2 * (STEP_TOKENS.check[0] * prices[0] + STEP_TOKENS.check[1] * prices[1]) / 1e6;
+  const usdLikely = steps / 2;                       // most jobs need no rework
+  const likely = usdLikely * usdInr * (1 + s.feeRate);
+  const max = Math.max(likely * s.holdMultiplier, steps * usdInr * (1 + s.feeRate));
+  return { likelyInr: r2(likely), maxInr: r2(max) };
+}
+
+// One model call billed to the wallet: actual cost at list price, plus the agentic fee.
+export function chargeForCall({ costUsd, usdInr, settings = {} }) {
+  const s = { ...DEFAULTS, ...settings };
+  const llm = r2(costUsd * usdInr);
+  const fee = r2(llm * s.feeRate);
+  return { llmInr: llm, feeInr: fee, gstInr: r2((fee) * s.gstRate), totalInr: r2(llm + fee + fee * s.gstRate) };
+}
+
+// ---------- the wallet ledger (events: wallet.topup, wallet.hold, wallet.charge, wallet.release, wallet.refund) ----------
+export function walletBalance(events) {
+  let bal = 0; const charges = []; const topups = []; const holds = {};
+  for (const e of events) {
+    const d = e.data || {};
+    if (e.type === 'wallet.topup') { bal += d.inr; topups.push(d); }
+    if (e.type === 'wallet.charge') {
+      bal -= d.inr; charges.push(d);
+      if (d.requestId && holds[d.requestId]) holds[d.requestId].charged += d.inr;
+    }
+    if (e.type === 'wallet.refund') bal -= d.inr;
+    if (e.type === 'wallet.hold') holds[d.requestId] = { inr: d.inr, charged: 0, open: true, choice: d.choice };
+    if (e.type === 'wallet.release' && holds[d.requestId]) holds[d.requestId].open = false;
+  }
+  const reservedInr = Object.values(holds).filter((h) => h.open).reduce((n, h) => n + Math.max(0, h.inr - h.charged), 0);
+  return { balanceInr: r2(bal), reservedInr: r2(reservedInr), availableInr: r2(bal - reservedInr), charges, topups, holds };
+}
+
+export function walletOk(balanceInr) { return balanceInr > 0; }
+
+// ---------- the founder's month, and IV-AI's side ----------
+export function monthlyBill({ plan = 'base', creditsInr = 0, settings = {} }) {
+  const s = { ...DEFAULTS, ...settings };
+  const planInr = PLANS[plan]?.inr ?? PLANS.base.inr;
+  const llm = r2(creditsInr / (1 + s.feeRate));     // credits spent include the fee
+  const fee = r2(creditsInr - llm);
+  const gst = r2((planInr + fee) * s.gstRate);
+  return { planInr, creditsInr: r2(creditsInr), lines: { llmInr: llm, feeInr: fee, gstInr: gst }, total: r2(planInr + creditsInr + gst), ivaiRevenue: r2(planInr + fee) };
+}
+
+// The server's monthly cost split across founders (IV-AI's cost per Base plan).
 export function serverShare({ serverCostInr, tenants, floorInr = 0 }) {
   if (!(serverCostInr >= 0) || !(tenants >= 1)) throw new Error('serverCostInr and tenants (>= 1) are required');
   return r2(Math.max(floorInr, serverCostInr / tenants));
 }
 
-// What a founder pays in a month, and to whom.
-export function monthlyBill({ aiInr, extrasInr = 0, serverShareInr, settings = {} }) {
-  const s = { ...DEFAULTS, ...settings };
-  const base = s.feeBase === 'server' ? serverShareInr : aiInr + extrasInr + serverShareInr;
-  const fee = r2(Math.max(s.minFeeInr, base * s.feeRate));
-  const gst = r2((serverShareInr + fee) * s.gstRate);
-  const wallet = r2(serverShareInr + fee + gst);
-  return {
-    paidToProviders: r2(aiInr + extrasInr),   // the founder's own Claude and tools accounts
-    wallet,                                     // IV-AI wallet: server share + fee + GST
-    lines: { aiInr: r2(aiInr), extrasInr: r2(extrasInr), serverShareInr: r2(serverShareInr), feeBaseInr: r2(base), feeInr: fee, gstInr: gst },
-    total: r2(aiInr + extrasInr + wallet),
-    ivaiRevenue: fee,                           // the only part IV-AI keeps
-  };
-}
-
-// Usage from model calls is metered in USD; convert with the operator's exchange rate.
 export function usdToInr(usd, usdInr) {
   if (!(usdInr > 0)) throw new Error('Set the USD to INR rate (OFFICE_USD_INR) to meter spend in rupees');
   return r2(usd * usdInr);
 }
 
-// The wallet ledger is events too: wallet.topup, wallet.charge, wallet.refund.
-export function walletBalance(events) {
-  let bal = 0; const charges = []; const topups = [];
-  for (const e of events) {
-    if (e.type === 'wallet.topup') { bal += e.data.inr; topups.push(e.data); }
-    if (e.type === 'wallet.charge') { bal -= e.data.inr; charges.push(e.data); }
-    if (e.type === 'wallet.refund') bal -= e.data.inr;
-  }
-  return { balanceInr: r2(bal), charges, topups };
-}
-
-// Charges for a period (pro rata by days): server share and the fee on metered spend.
-export function periodCharges({ days, serverShareMonthlyInr, meteredInr, settings = {} }) {
-  const s = { ...DEFAULTS, ...settings };
-  const server = r2((serverShareMonthlyInr * days) / 30);
-  const base = s.feeBase === 'server' ? server : meteredInr + server;
-  const fee = r2(base * s.feeRate);
-  const gst = r2((server + fee) * s.gstRate);
-  return [
-    { kind: 'server', inr: server, note: `${days} day(s) of the server share` },
-    { kind: 'fee', inr: fee, note: `${Math.round(s.feeRate * 100)}% of ₹${r2(base).toLocaleString('en-IN')}` },
-    ...(gst ? [{ kind: 'gst', inr: gst, note: `GST at ${Math.round(s.gstRate * 100)}% on IV-AI charges` }] : []),
-  ].filter((c) => c.inr > 0);
-}
-
-// The office keeps working only while the wallet covers IV-AI's own charges.
-export function walletOk(balanceInr, settings = {}) {
-  return balanceInr > ({ ...DEFAULTS, ...settings }).minBalanceInr;
-}
-
-// How many founders IV-AI needs for the fee to cover a monthly cost (planning helper).
-export function foundersToCover({ monthlyCostInr, avgFounderSpendInr, settings = {} }) {
-  const fee = monthlyBill({ aiInr: avgFounderSpendInr, serverShareInr: 0, settings }).lines.feeInr;
-  return fee > 0 ? Math.ceil(monthlyCostInr / fee) : Infinity;
+// How many Base founders cover IV-AI's monthly costs (server + Ishan's own spend).
+export function foundersToCover({ monthlyCostInr, avgCreditsInr = 0, settings = {} }) {
+  const perFounder = monthlyBill({ creditsInr: avgCreditsInr, settings }).ivaiRevenue;
+  return perFounder > 0 ? Math.ceil(monthlyCostInr / perFounder) : Infinity;
 }

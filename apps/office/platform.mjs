@@ -13,7 +13,7 @@ import { randomBytes, createHash, createCipheriv, createDecipheriv, timingSafeEq
 import { Office } from './engine/harness.mjs';
 import { createDemoProvider } from './engine/providers/demo.mjs';
 import { CONNECTIONS } from './engine/models.mjs';
-import { walletBalance, periodCharges, serverShare, usdToInr } from './engine/billing.mjs';
+import { walletBalance, serverShare, usdToInr, PLANS } from './engine/billing.mjs';
 
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32) || 'office';
@@ -73,11 +73,11 @@ export class Platform {
 
   async save(t) { await writeFile(join(this.dataDir, 'tenants', t.id, 'tenant.json'), JSON.stringify(t, null, 2), { mode: 0o600 }); }
 
-  async createTenant(name, { id } = {}) {
+  async createTenant(name, { id, internal = false } = {}) {
     let tid = id || slug(name);
     while (this.tenants.has(tid)) tid = `${tid}-${randomBytes(2).toString('hex')}`;
     const token = randomBytes(24).toString('base64url');
-    const t = { id: tid, name, tokenHash: sha(token), createdAt: Date.now(), secrets: {}, billedTo: Date.now() };
+    const t = { id: tid, name, tokenHash: sha(token), createdAt: Date.now(), secrets: {}, internal: !!internal };
     await mkdir(join(this.dataDir, 'tenants', tid), { recursive: true });
     await this.save(t);
     this.tenants.set(tid, t); this.byHash.set(t.tokenHash, tid);
@@ -116,9 +116,13 @@ export class Platform {
   async refreshProviders(tenantId) {
     const office = await this.office(tenantId);
     const t = this.tenants.get(tenantId);
-    const live = this.makeProviders ? await this.makeProviders(t, this.keysOf(t)) : { providers: {} };
+    const live = this.makeProviders ? await this.makeProviders(t, this.keysOf(t)) : { providers: {}, creditProviders: {} };
     office.providers = live.providers || {};
-    office.config.paceMs = office.providers.anthropic ? 0 : Number(this.env.OFFICE_PACE_MS || 900);
+    office.creditProviders = live.creditProviders || {};
+    office.config.platformConnections = Object.keys(office.providers).filter((k) => ['ivai-pool', 'ollama'].includes(k));
+    office.config.creditAccounts = Object.keys(office.creditProviders);
+    const anyLive = Object.keys(office.providers).length || office.config.creditAccounts.length;
+    office.config.paceMs = anyLive ? 0 : Number(this.env.OFFICE_PACE_MS || 900);
     // The profile records which accounts are connected (names only, never keys) for model routing.
     const connected = Object.keys(t.secrets || {});
     if (JSON.stringify(office.state.profile?.connected || []) !== JSON.stringify(connected)) await office.configure({ connected });
@@ -134,7 +138,8 @@ export class Platform {
     const callsFile = join(this.dataDir, 'tenants', tenantId, 'calls.jsonl');
     const audit = (rec) => appendFile(callsFile, `${JSON.stringify(rec)}\n`, { mode: 0o600 });
     const office = new Office({ store, audit, provider: createDemoProvider(), catalog: this.catalog,
-      config: { paceMs: Number(this.env.OFFICE_PACE_MS || 900), budgetUsd: Number(this.env.OFFICE_BUDGET_USD || 5), usdInr: Number(this.env.OFFICE_USD_INR) || undefined } });
+      config: { paceMs: Number(this.env.OFFICE_PACE_MS || 900), budgetUsd: Number(this.env.OFFICE_BUDGET_USD || 5), usdInr: Number(this.env.OFFICE_USD_INR) || 0,
+        prices: this.prices(), feeRate: this.settings().feeRate, gstRate: this.settings().gstRate } });
     office.store$ = store;
     this.offices.set(tenantId, office);
     await office.init();
@@ -146,33 +151,42 @@ export class Platform {
   // ---------- the wallet ----------
   settings() {
     const e = this.env;
-    return { feeRate: Number(e.OFFICE_FEE_RATE ?? 0.05), feeBase: e.OFFICE_FEE_BASE || 'total', gstRate: Number(e.OFFICE_GST_RATE ?? 0), minBalanceInr: 0 };
+    return { feeRate: Number(e.OFFICE_FEE_RATE ?? 0.05), gstRate: Number(e.OFFICE_GST_RATE ?? 0), planInr: Number(e.OFFICE_PLAN_INR || PLANS.base.inr) };
   }
+  // The operator's price list ($ per million tokens) for wallet-billed models: OFFICE_PRICE_<KEY>_IN/OUT.
+  prices() {
+    const out = {};
+    for (const k of ['HAIKU', 'SONNET', 'OPUS', 'FABLE', 'GPT', 'GEMINI_PRO', 'KIMI', 'GLM', 'DEEPSEEK']) {
+      const p = [Number(this.env[`OFFICE_PRICE_${k}_IN`]), Number(this.env[`OFFICE_PRICE_${k}_OUT`])];
+      if (p.every((x) => Number.isFinite(x) && x > 0)) out[k] = p;
+    }
+    return out;
+  }
+  // IV-AI's own cost per office (for the operator's margin; not charged to founders).
   serverShareInr() {
     return serverShare({ serverCostInr: Number(this.env.OFFICE_SERVER_COST_INR || 0), tenants: Math.max(1, this.tenants.size), floorInr: Number(this.env.OFFICE_SERVER_FLOOR_INR || 0) });
   }
   async billing(tenantId) {
     const office = await this.office(tenantId);
-    const events = await office.store$.load();
-    const w = walletBalance(events);
-    const usdInr = Number(this.env.OFFICE_USD_INR) || null;
-    const spentUsd = events.filter((e) => e.type === 'usage').reduce((n, e) => n + (e.data.costUsd || 0), 0);
-    return { ...w, serverShareMonthlyInr: this.serverShareInr(), settings: this.settings(), meteredUsd: spentUsd, meteredInr: usdInr ? usdToInr(spentUsd, usdInr) : null, usdInr };
+    const w = walletBalance(await office.store$.load());
+    return { ...w, plan: { ...PLANS.base, inr: this.settings().planInr }, settings: this.settings(), serverShareMonthlyInr: this.serverShareInr(), usdInr: Number(this.env.OFFICE_USD_INR) || null };
   }
-  // Charges the server share and the fee for the days since the last accrual (run daily).
+  // Charges the Base plan at the start of each 30-day period (prepaid; run daily; idempotent).
+  // IV-AI's own office (internal) is never charged.
   async accrue(tenantId, now = Date.now()) {
     const t = this.tenants.get(tenantId);
-    const days = Math.floor((now - (t.billedTo || now)) / 86400000);
-    if (days < 1) return [];
-    const office = await this.office(tenantId);
-    const events = await office.store$.load();
-    const since = t.billedTo;
-    const usdInr = Number(this.env.OFFICE_USD_INR) || 0;
-    const usd = events.filter((e) => e.type === 'usage' && e.at > since).reduce((n, e) => n + (e.data.costUsd || 0), 0);
-    const charges = periodCharges({ days, serverShareMonthlyInr: this.serverShareInr(), meteredInr: usdInr ? usd * usdInr : 0, settings: this.settings() });
-    for (const c of charges) await office.emit('wallet.charge', { ...c, from: since, to: since + days * 86400000 });
-    t.billedTo = since + days * 86400000;
-    await this.save(t);
+    if (t.internal) return [];
+    const period = 30 * 86400000;
+    const charges = [];
+    let paid = t.paidThrough ?? t.createdAt;
+    while (paid <= now) {
+      const office = await this.office(tenantId);
+      const c = { kind: 'plan', inr: this.settings().planInr, from: paid, to: paid + period, note: 'IV-AI Agentic Team · Base, 30 days' };
+      await office.emit('wallet.charge', c);
+      charges.push(c);
+      paid += period;
+    }
+    if (charges.length) { t.paidThrough = paid; await this.save(t); }
     return charges;
   }
   async topup(tenantId, inr, ref) {

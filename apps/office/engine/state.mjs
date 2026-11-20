@@ -10,6 +10,8 @@ export function emptyState() {
     onboarding: { answers: {}, blueprint: null, reopened: false },  // Ishu's interview with the founder
     org: null,              // { summary, direction, vendors, at } once the founder approved the blueprint
     questions: [],          // questions the desks sent up for the founder
+    brief: { targets: [], facts: [], decisions: [], asks: [] },  // the living brief (brief.mjs)
+    wallet: { balanceInr: 0, reservedInr: 0, availableInr: 0, holds: {}, charges: [], topups: [] },  // closed-loop IV-AI credits
     staff: {},              // agentId -> hired agent (staff, contractor or retired)
     perf: {},               // agentId -> scorecard
     playbooks: {},          // id -> adopted company playbook (an SOP the planner reuses)
@@ -54,6 +56,58 @@ export function apply(s, e) {
       s.onboarding.reopened = true;
       s.onboarding.blueprint = null;
       break;
+    case 'wallet.topup':
+      s.wallet.balanceInr += d.inr; s.wallet.topups.push({ ...d, at: e.at }); walletTotals(s);
+      break;
+    case 'wallet.charge':
+      s.wallet.balanceInr -= d.inr; s.wallet.charges.push({ ...d, at: e.at });
+      if (s.wallet.charges.length > 500) s.wallet.charges.shift();
+      if (d.requestId && s.wallet.holds[d.requestId]) s.wallet.holds[d.requestId].charged += d.inr;
+      walletTotals(s);
+      break;
+    case 'wallet.refund':
+      s.wallet.balanceInr -= d.inr; walletTotals(s);
+      break;
+    case 'wallet.hold':
+      s.wallet.holds[d.requestId] = { inr: d.inr, charged: 0, open: true, choice: d.choice }; walletTotals(s);
+      break;
+    case 'wallet.release':
+      if (s.wallet.holds[d.requestId]) s.wallet.holds[d.requestId].open = false;
+      walletTotals(s);
+      break;
+    case 'spend.decided': {
+      const r = s.requests[d.requestId];
+      if (r) r.spend = { choice: d.choice, holdInr: d.holdInr || 0, by: d.by, exhausted: false };
+      break;
+    }
+    case 'spend.exhausted': {
+      const r = s.requests[d.requestId];
+      if (r?.spend) r.spend.exhausted = true;
+      break;
+    }
+    case 'brief.target':
+      s.brief.targets.push({ id: d.id, text: d.text, metric: d.metric || null, by: d.by || null, source: d.source || 'chat', status: 'open', at: e.at });
+      break;
+    case 'brief.target.status': {
+      const t = s.brief.targets.find((x) => x.id === d.id);
+      if (t) { t.status = d.status; t.statusAt = e.at; }
+      break;
+    }
+    case 'brief.fact':
+      s.brief.facts.push({ id: d.id, topic: d.topic, text: d.text, source: d.source || 'chat', at: e.at });
+      if (s.brief.facts.length > 300) s.brief.facts.shift();
+      break;
+    case 'brief.decision':
+      s.brief.decisions.push({ id: d.id, text: d.text, by: d.by || 'together', at: e.at });
+      break;
+    case 'brief.ask':
+      s.brief.asks.push({ id: d.id, q: d.q, topic: d.topic, gap: d.gap, answered: false, at: e.at });
+      break;
+    case 'brief.answered': {
+      const a = s.brief.asks.find((x) => x.id === d.id);
+      if (a) { a.answered = true; a.answeredAt = e.at; }
+      break;
+    }
     case 'question.raised':
       s.questions.push({ ...d, at: e.at });
       if (s.questions.length > 50) s.questions.shift();
@@ -198,7 +252,7 @@ export function apply(s, e) {
       break;
     case 'approval.decided': {
       const a = s.approvals[d.id];
-      if (a) { a.status = d.decision; a.decidedBy = d.by; a.decidedAt = e.at; }
+      if (a) { a.status = d.decision; a.decidedBy = d.by; a.decidedAt = e.at; if (d.choice) a.choice = d.choice; }
       if (d.id === 'budget' && d.decision === 'approved') s.halted = null;
       break;
     }
@@ -216,7 +270,7 @@ export function apply(s, e) {
       break;
     }
     case 'chat.message':
-      (s.chats[d.thread] ||= []).push({ from: d.from, text: d.text, at: e.at, requestId: d.requestId, question: d.question || null });
+      (s.chats[d.thread] ||= []).push({ from: d.from, text: d.text, at: e.at, requestId: d.requestId, question: d.question || null, ask: d.ask ?? null, kind: d.kind || null });
       break;
     case 'usage':
       s.usage.inputTokens += d.inputTokens || 0;
@@ -249,4 +303,11 @@ export class MemoryStore {
     return e;
   }
   subscribe(fn) { this.subs.add(fn); return () => this.subs.delete(fn); }
+}
+
+function walletTotals(s) {
+  const w = s.wallet;
+  w.balanceInr = Math.round(w.balanceInr * 100) / 100;
+  w.reservedInr = Math.round(Object.values(w.holds).filter((h) => h.open).reduce((n, h) => n + Math.max(0, h.inr - h.charged), 0) * 100) / 100;
+  w.availableInr = Math.round((w.balanceInr - w.reservedInr) * 100) / 100;
 }

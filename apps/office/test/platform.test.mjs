@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { assignModel, assignTeam, connectionsNeeded, OPTIONS } from '../engine/models.mjs';
+import { assignModel, assignTeam, connectionsNeeded, paidChoices, OPTIONS } from '../engine/models.mjs';
 import { QUESTIONS, nextQuestion, validateAnswer, draftBlueprint, profileFrom, progress, MIN_AI_BUDGET_INR } from '../engine/onboarding.mjs';
-import { monthlyBill, serverShare, periodCharges, walletBalance, walletOk, usdToInr, foundersToCover } from '../engine/billing.mjs';
+import { PLANS, estimateJob, chargeForCall, monthlyBill, serverShare, walletBalance, walletOk, usdToInr, foundersToCover } from '../engine/billing.mjs';
 
 const catalog = JSON.parse(readFileSync(new URL('../engine/catalog.json', import.meta.url), 'utf8'));
 
@@ -13,40 +13,40 @@ test('no model version ids in the routing table (house rule)', () => {
   assert.ok(OPTIONS.every((o) => !/\d-\d/.test(o.id)));
 });
 
-test('Ishu is always Opus at high effort; the checker is never weaker than the makers', () => {
-  for (const tier of ['free-first', 'balanced', 'premium']) {
-    const a = assignModel({ id: 'boss' }, { tier });
-    assert.equal(a.text, 'claude:opus');
-    assert.equal(a.effort, 'high');
-  }
-  const team = assignTeam([{ id: 'qa' }, { id: 'a1', roleId: 'copywriter' }, { id: 'a2', roleId: 'frontend-lead' }], { tier: 'premium' });
-  assert.equal(team.a1.text, 'claude:opus');
-  assert.equal(team.qa.text, 'claude:opus');
-});
-
-test('free-first uses free models only when connected, else falls back to Claude', () => {
-  const none = assignModel({ id: 'a', roleId: 'copywriter' }, { tier: 'free-first', connected: new Set(['anthropic']) });
-  assert.equal(none.text, 'claude:haiku');
-  const gem = assignModel({ id: 'a', roleId: 'copywriter' }, { tier: 'free-first', connected: new Set(['anthropic', 'google-ai-studio']) });
-  assert.equal(gem.text, 'open:gemini-free');
-  const kaizen = assignModel({ id: 'kaizen' }, { tier: 'balanced', connected: new Set(['anthropic', 'openrouter']) });
-  assert.equal(kaizen.text, 'open:openrouter-free', 'the self-improvement team uses the best free model available');
-  const design = assignModel({ id: 'd', roleId: 'designer', title: 'Designer' }, { tier: 'balanced' });
-  assert.ok(design.media.image, 'designers get an image model');
-  const needed = connectionsNeeded({ x: gem });
-  assert.ok(needed.some((c) => c.id === 'google-ai-studio') && needed.some((c) => c.id === 'anthropic' && c.required));
+test('Base plan: every agent on free models, own free accounts first; the checker never weaker; paid only when allowed', () => {
+  const none = assignModel({ id: 'boss' }, { tier: 'free-first', connected: new Set(['ivai-pool']) });
+  assert.equal(none.text, 'open:ivai-pool', 'nothing connected: the IV-AI shared pool');
+  const gem = assignModel({ id: 'a', roleId: 'copywriter' }, { tier: 'free-first', connected: new Set(['ivai-pool', 'google-ai-studio', 'anthropic']), allowPaid: true });
+  assert.equal(gem.text, 'open:gemini-free', 'free-first never picks a paid model by itself, even with a key');
+  const kaizen = assignModel({ id: 'kaizen' }, { tier: 'premium', connected: new Set(['openrouter', 'anthropic']), allowPaid: true });
+  assert.equal(kaizen.text, 'open:openrouter-free', 'IV-Kaizen runs on the best free model on every plan');
+  const ceo = assignModel({ id: 'boss' }, { tier: 'balanced', connected: new Set(['anthropic']), allowPaid: true });
+  assert.equal(ceo.text, 'claude:opus');
+  assert.equal(ceo.effort, 'high');
+  const noPaid = assignModel({ id: 'boss' }, { tier: 'balanced', connected: new Set(['anthropic', 'ivai-pool']), allowPaid: false });
+  assert.equal(noPaid.text, 'open:ivai-pool', 'paid models need permission');
+  const job = assignTeam([{ id: 'qa' }, { id: 'a1', roleId: 'copywriter' }], { tier: 'free-first', connected: new Set(['ivai-pool', 'anthropic']), allowPaid: true, prefer: 'claude:fable' });
+  assert.equal(job.a1.text, 'claude:fable', 'the model the founder picked for this job');
+  assert.equal(job.qa.text, 'claude:fable', 'the checker is raised to match');
+  const design = assignModel({ id: 'd', roleId: 'designer', title: 'Designer' }, { tier: 'free-first' });
+  assert.equal(design.media.image, 'img:craft', 'free image tools on the Base plan');
+  const needed = connectionsNeeded({ x: gem }, new Set(['google-ai-studio']));
+  assert.ok(['google-ai-studio', 'zai', 'openrouter', 'groq'].every((id) => needed.some((c) => c.id === id)), 'the free accounts are always suggested');
+  assert.equal(needed.find((c) => c.id === 'google-ai-studio').connected, true);
+  const choices = paidChoices({ cap: 'write' }).map((o) => o.id);
+  assert.ok(choices.indexOf('value:kimi') < choices.indexOf('claude:opus') && choices.at(-1) === 'claude:fable', 'cheapest first, Fable last');
 });
 
 test('onboarding asks before assuming, validates answers and enforces the AI budget minimum', () => {
   const a = {};
   assert.equal(nextQuestion(a).id, 'businessName');
   const budget = QUESTIONS.find((q) => q.id === 'aiBudget');
-  assert.equal(validateAnswer(budget, '1,000').ok, false);
+  assert.equal(validateAnswer(budget, '-5').ok, false);
   assert.equal(validateAnswer(budget, '₹3,000').value, 3000);
   assert.deepEqual(validateAnswer(QUESTIONS.find((q) => q.id === 'departments'), ['finance', 'tax', 'bogus']).value, ['finance', 'tax']);
   assert.equal(validateAnswer(QUESTIONS.find((q) => q.id === 'gst'), 'Not sure if I need to').value, 'unsure');
   assert.equal(progress({ tier: 'free-first' }).total, QUESTIONS.length - 1, 'extras budget is skipped on free-first');
-  assert.equal(MIN_AI_BUDGET_INR, 2500);
+  assert.equal(MIN_AI_BUDGET_INR, 0, 'paid AI is optional on the Base plan');
 });
 
 test('a blueprint comes from the answers: departments, roles from the catalog, real people to find', () => {
@@ -64,24 +64,28 @@ test('a blueprint comes from the answers: departments, roles from the catalog, r
   assert.equal(p.aiBudgetInr, 4000);
 });
 
-test('billing: founders pay providers directly; the wallet covers server share, 5% fee and GST', () => {
-  const share = serverShare({ serverCostInr: 4000, tenants: 20, floorInr: 150 });
-  assert.equal(share, 200);
-  const bill = monthlyBill({ aiInr: 2500, extrasInr: 500, serverShareInr: share });
-  assert.equal(bill.paidToProviders, 3000);
-  assert.equal(bill.lines.feeInr, 160);           // 5% of 3,200
-  assert.equal(bill.wallet, 360);
-  assert.equal(bill.ivaiRevenue, 160);
-  const gst = monthlyBill({ aiInr: 2500, serverShareInr: 200, settings: { gstRate: 0.18 } });
-  assert.equal(gst.lines.gstInr, 0.18 * (200 + 135));
-  assert.equal(monthlyBill({ aiInr: 2500, serverShareInr: 200, settings: { feeBase: 'server' } }).lines.feeInr, 10);
-  const charges = periodCharges({ days: 15, serverShareMonthlyInr: 200, meteredInr: 1000 });
-  assert.deepEqual(charges.map((c) => [c.kind, c.inr]), [['server', 100], ['fee', 55]]);
-  const w = walletBalance([{ type: 'wallet.topup', data: { inr: 500 } }, { type: 'wallet.charge', data: { inr: 155 } }]);
-  assert.equal(w.balanceInr, 345);
-  assert.equal(walletOk(0), false);
+test('billing: ₹499 Base plan; credits charged at actuals + 5% against a hold; break-even maths', () => {
+  assert.equal(PLANS.base.inr, 499);
+  const est = estimateJob({ tasks: 3, prices: [2, 10], usdInr: 85 });
+  assert.ok(est.likelyInr > 0 && est.maxInr >= est.likelyInr * 2);
+  assert.equal(estimateJob({ tasks: 3, prices: null, usdInr: 85 }), null, 'no price, no estimate');
+  const c = chargeForCall({ costUsd: 0.1, usdInr: 85 });
+  assert.deepEqual([c.llmInr, c.feeInr, c.totalInr], [8.5, 0.43, 8.93]);
+  const w = walletBalance([
+    { type: 'wallet.topup', data: { inr: 500 } },
+    { type: 'wallet.hold', data: { requestId: 'r1', inr: 100 } },
+    { type: 'wallet.charge', data: { requestId: 'r1', inr: 30 } },
+  ]);
+  assert.deepEqual([w.balanceInr, w.reservedInr, w.availableInr], [470, 70, 400]);
+  const done = walletBalance([{ type: 'wallet.topup', data: { inr: 500 } }, { type: 'wallet.hold', data: { requestId: 'r1', inr: 100 } }, { type: 'wallet.charge', data: { requestId: 'r1', inr: 30 } }, { type: 'wallet.release', data: { requestId: 'r1', inr: 70 } }]);
+  assert.equal(done.availableInr, 470);
+  const bill = monthlyBill({ creditsInr: 525 });
+  assert.equal(bill.lines.feeInr, 25);
+  assert.equal(bill.ivaiRevenue, 524);
+  assert.equal(serverShare({ serverCostInr: 4000, tenants: 20 }), 200);
+  assert.equal(foundersToCover({ monthlyCostInr: 10000 }), 21, '₹10,000 a month is covered by 21 Base plans');
   assert.throws(() => usdToInr(1));
-  assert.equal(foundersToCover({ monthlyCostInr: 10000, avgFounderSpendInr: 3000 }), 67);
+  assert.equal(walletOk(0), false);
 });
 
 test('open-model provider: OpenAI-style request, schema-checked JSON, one retry (fake fetch, no network)', async () => {

@@ -253,9 +253,9 @@ test('Ishu onboards by interview: nothing is built until the founder approves th
   await office.answer('what', 'Handmade soaps for gifting');
   await office.answer('kind', ['goods']);
   assert.equal(office.state.chats.boss.at(-1).question.id, 'where');
-  await office.answer('aiBudget', '500');   // out of order is fine; invalid is refused
+  await office.answer('aiBudget', '-500');   // out of order is fine; invalid is refused
   assert.equal(office.state.onboarding.answers.aiBudget, undefined);
-  assert.match(office.state.chats.boss.at(-2).text, /minimum is ₹2,500/);
+  assert.match(office.state.chats.boss.at(-2).text, /minimum is ₹0/);
   const { aiBudget, tier, ...rest } = BAKERY;
   for (const [k, v] of Object.entries({ ...rest, aiBudget, tier })) if (!(k in office.state.onboarding.answers)) await office.answer(k, v);
   assert.ok(office.state.onboarding.blueprint, 'blueprint drafted when the last answer came in');
@@ -282,20 +282,96 @@ test('chain of command: Ishu briefs the manager, the manager briefs desks, quest
   assert.ok(office.state.chats.boss.some((m) => /needs your input/.test(m.text)));
 });
 
-test('routing: each step runs on its agent\'s model and provider, falling back when not connected', async () => {
-  const calls = [];
-  const spy = (name) => new Proxy(createDemoProvider(), { get: (t, op) => (typeof t[op] === 'function' ? (args) => { calls.push([name, op, args.route?.text]); return t[op](args); } : t[op]) });
-  const office = await new Office({ store: new MemoryStore(), provider: spy('demo'), providers: { anthropic: spy('anthropic'), 'google-ai-studio': spy('gemini') }, catalog }).init();
+const spyOn = (calls) => (name) => new Proxy(createDemoProvider(), { get: (t, op) => (typeof t[op] === 'function' ? (args) => { calls.push([name, op, args.route?.text]); return t[op](args); } : t[op]) });
+
+test('routing on the Base plan: every agent on free models, the founder\'s own free account first', async () => {
+  const calls = []; const spy = spyOn(calls);
+  const office = await new Office({ store: new MemoryStore(), provider: spy('demo'), providers: { 'google-ai-studio': spy('gemini'), 'ivai-pool': spy('pool') }, catalog }).init();
   await office.onboardWith({ ...BAKERY, tier: 'free-first' });
-  await office.configure({ connected: ['anthropic', 'google-ai-studio'] });
+  await office.configure({ connected: ['google-ai-studio'] });
   const { requestId } = await office.say('Write captions for our new cake range');
   await finished(office, requestId);
   const by = (op) => calls.filter((c) => c[1] === op);
-  assert.ok(by('blueprint').every((c) => c[0] === 'anthropic' && c[2] === 'claude:opus'), 'Ishu designs on Opus');
-  assert.ok(by('plan').every((c) => c[0] === 'anthropic'), 'the manager plans on Claude');
-  assert.ok(by('make').some((c) => c[0] === 'gemini'), 'free-first desks write on the free model');
-  assert.ok(by('check').every((c) => c[0] === 'anthropic'), 'the checker stays on Claude');
-  assert.ok(by('retro').every((c) => c[0] === 'gemini'), 'IV-Kaizen improves the team on the free model');
+  assert.ok(by('plan').every((c) => c[0] === 'gemini' && c[2] === 'open:gemini-free'), 'the manager plans on the founder\'s free Gemini');
+  assert.ok(by('make').every((c) => c[0] === 'gemini'), 'desks write on the free model');
+  assert.ok(by('check').every((c) => c[0] === 'gemini'), 'the checker is as strong as the makers (same free model)');
+  assert.ok(by('retro').every((c) => c[0] === 'gemini'), 'IV-Kaizen improves the team on the best free model');
+  assert.equal(office.state.wallet.charges.length, 0, 'nothing charged');
+});
+
+test('routing with the founder\'s own paid key: Ishu on Opus, desks on Sonnet, paid directly by the founder', async () => {
+  const calls = []; const spy = spyOn(calls);
+  const office = await new Office({ store: new MemoryStore(), provider: spy('demo'), providers: { anthropic: spy('anthropic'), 'ivai-pool': spy('pool') }, catalog }).init();
+  await office.onboardWith({ ...BAKERY, tier: 'balanced' });
+  await office.configure({ connected: ['anthropic'] });
+  const { requestId } = await office.say('Write captions for our new cake range');
+  await finished(office, requestId);
+  const by = (op) => calls.filter((c) => c[1] === op);
+  assert.ok(by('deliver').every((c) => c[0] === 'anthropic' && c[2] === 'claude:opus'), 'Ishu on Opus');
+  assert.ok(by('make').every((c) => c[2] === 'claude:sonnet'));
+  assert.ok(by('retro').every((c) => c[0] === 'pool'), 'Kaizen stays free even on paid plans');
+  assert.equal(office.state.wallet.charges.length, 0, 'own key: no wallet charges');
+});
+
+// A founder on the Base plan with ₹500 in the wallet; IV-AI runs Claude for approved jobs (demo stands in).
+async function creditsOffice(extra = {}) {
+  const calls = []; const spy = spyOn(calls);
+  const office = await new Office({ store: new MemoryStore(), provider: spy('demo'), providers: { 'ivai-pool': spy('pool') }, creditProviders: { anthropic: spy('ivai-claude') }, catalog,
+    config: { creditAccounts: ['anthropic'], prices: { HAIKU: [0.1, 0.5], SONNET: [2, 10], OPUS: [4, 20], FABLE: [8, 40] }, usdInr: 85 } }).init();
+  await office.onboardWith({ ...BAKERY, tier: 'free-first' });
+  await office.emit('wallet.topup', { inr: 500, ref: 'test' });
+  if (Object.keys(extra).length) await office.configure(extra);
+  return { office, calls };
+}
+
+test('credits: a paid model runs only after the founder approves; actuals + 5% are deducted and the rest released', async () => {
+  const { office, calls } = await creditsOffice();
+  const { requestId } = await office.say('Write a proposal for corporate catering clients');
+  const id = `spend_${requestId}`;
+  await office.waitFor((s) => s.approvals[id]?.status === 'pending');
+  assert.equal(calls.filter((c) => c[1] === 'make').length, 0, 'no work before the decision');
+  const a = office.state.approvals[id];
+  assert.equal(a.options[0].id, 'free');
+  const sonnet = a.options.find((o) => o.id === 'claude:sonnet');
+  assert.ok(sonnet.maxInr > sonnet.likelyInr && sonnet.likelyInr > 0);
+  await office.decide(id, 'approved', 'owner', 'claude:sonnet');
+  await finished(office, requestId);
+  assert.ok(calls.filter((c) => c[1] === 'make').every((c) => c[0] === 'ivai-claude' && c[2] === 'claude:sonnet'), 'desks ran on IV-AI\'s Claude for this job');
+  const w = office.state.wallet;
+  const llm = w.charges.filter((c) => c.kind === 'llm').reduce((n, c) => n + c.inr, 0);
+  const fee = w.charges.filter((c) => c.kind === 'fee').reduce((n, c) => n + c.inr, 0);
+  assert.ok(llm > 0);
+  assert.ok(Math.abs(fee - llm * 0.05) < 0.05, 'the agentic fee is 5% of actual usage');
+  assert.ok(Math.abs(w.balanceInr - (500 - llm - fee)) < 0.01);
+  assert.equal(w.reservedInr, 0, 'the unused hold is released');
+  assert.equal(w.holds[requestId].open, false);
+  assert.ok(llm + fee <= sonnet.maxInr, 'never more than the approved maximum');
+});
+
+test('credits: choosing free (or rejecting) spends nothing; an auto-approve limit skips the question; a low wallet falls back to free', async () => {
+  const { office } = await creditsOffice();
+  const { requestId } = await office.say('Write captions for our new cake range');
+  await office.waitFor((s) => s.approvals[`spend_${requestId}`]?.status === 'pending');
+  await office.decide(`spend_${requestId}`, 'rejected');
+  await finished(office, requestId);
+  assert.equal(office.state.wallet.charges.length, 0);
+  assert.equal(office.state.wallet.balanceInr, 500);
+
+  const auto = await creditsOffice({ autoApproveInr: 400, defaultPaid: 'claude:haiku' });
+  const r2 = (await auto.office.say('Write captions for our new cake range')).requestId;
+  await finished(auto.office, r2);
+  assert.equal(auto.office.state.requests[r2].spend.choice, 'claude:haiku');
+  assert.equal(auto.office.state.approvals[`spend_${r2}`].decidedBy, 'auto-approve limit');
+
+  const low = await creditsOffice();
+  await low.office.emit('wallet.charge', { kind: 'plan', inr: 499 });   // ₹1 left
+  const r3 = (await low.office.say('Write a proposal for corporate catering clients')).requestId;
+  await low.office.waitFor((s) => s.approvals[`spend_${r3}`]?.status === 'pending');
+  const opt = low.office.state.approvals[`spend_${r3}`].options.find((o) => o.id === 'claude:opus');
+  assert.equal(opt.affordable, false);
+  await low.office.decide(`spend_${r3}`, 'approved', 'owner', 'claude:opus');
+  await finished(low.office, r3);
+  assert.equal(low.office.state.requests[r3].spend.choice, 'free');
 });
 
 test('model-visible means logged: every prompt shown to a model is audited and linked from the log', async () => {
@@ -324,4 +400,45 @@ test('model-visible means logged: every prompt shown to a model is audited and l
   const out = await p.blueprint({ office: {}, answers: BAKERY, digest: 'roles', workflows: [], min: 3, max: 6, route: { text: 'claude:opus', effort: 'high' } });
   assert.match(out.seen.user, /Design the team/);
   assert.equal(out.seen.effort, 'high');
+});
+
+test('living brief: onboarding seeds it; every chat adds targets, decisions and answers; Ishu asks one gap question at a time', async () => {
+  const seen = [];
+  const demo = createDemoProvider();
+  const spy = new Proxy(demo, { get: (t, op) => (typeof t[op] === 'function' ? (args) => { seen.push([op, args.office?.brief || '']); return t[op](args); } : t[op]) });
+  const office = await new Office({ store: new MemoryStore(), provider: spy, catalog }).init();
+  await office.onboardWith(BAKERY);
+  const b = office.state.brief;
+  assert.equal(b.targets.filter((t) => t.source === 'onboarding').length, 3, 'three 90-day goals became targets');
+  assert.ok(b.facts.some((f) => f.topic === 'customers') && b.facts.some((f) => f.topic === 'compliance'));
+
+  const r1 = await office.say('Our goal is to reach ₹3 lakh monthly sales by March');
+  assert.equal(r1.kind, 'chat');
+  const t = b.targets.find((x) => x.source === 'chat');
+  assert.ok(t && t.metric && t.by === 'March', 'a target with its metric and date');
+  const ishu1 = office.state.chats.boss.at(-1);
+  assert.equal(ishu1.ask, true, 'Ishu asked about a gap');
+  const asked = b.asks.at(-1);
+  assert.ok(asked && !asked.answered);
+
+  await office.say('Mostly office managers who order cakes for team birthdays');
+  assert.equal(b.asks.at(-1).answered, true, 'the reply answered the question');
+  assert.ok(b.facts.some((f) => f.topic === asked.topic && /office managers/.test(f.text)));
+  assert.equal(office.state.chats.boss.at(-1).ask, false, 'no question right after an answer: listen first');
+
+  const r3 = await office.say('Should we start a Diwali hamper line or focus on birthdays?');
+  assert.equal(r3.kind, 'discuss');
+  assert.match(office.state.chats.boss.at(-1).text, /recommendation/i);
+  await office.say("Let's go with a small Diwali hamper test this month");
+  assert.ok(b.decisions.some((d) => /Diwali hamper test/.test(d.text)));
+
+  const { requestId } = await office.say('Write a proposal for corporate catering clients');
+  await finished(office, requestId);
+  assert.ok(seen.filter(([op]) => op === 'plan').every(([, brief]) => /Targets we agreed/.test(brief) && /3 lakh/.test(brief)), 'every plan reads the brief');
+
+  await office.addTarget({ text: 'Open a second outlet', metric: '1 outlet', by: 'June' });
+  const outlet = b.targets.find((x) => x.text === 'Open a second outlet');
+  await office.setTarget(outlet.id, 'met');
+  assert.equal(outlet.status, 'met');
+  await assert.rejects(office.setTarget(outlet.id, 'maybe'));
 });

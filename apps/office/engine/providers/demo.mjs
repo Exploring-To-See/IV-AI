@@ -7,6 +7,12 @@
 // One task per request is scripted to fail its first QA check, to show the rework loop.
 
 import { draftBlueprint } from '../onboarding.mjs';
+import { isPaid } from '../models.mjs';
+import { classify, detectTargets, detectDecisions } from '../brief.mjs';
+
+// When the demo stands in for a paid model, it reports token usage like a real call would
+// (no money moves in the demo; the harness prices it with the example rates).
+const usageFor = (route, out) => (route && isPaid(route.text) ? { inputTokens: 6000, outputTokens: Math.max(400, Math.round(String(out).length / 4)) } : undefined);
 
 const WORK_VERBS = /^(please\s+)?(make|write|create|plan|draft|build|prepare|research|design|find|analy[sz]e|launch|set up|setup|run|produce|organi[sz]e|fix|improve|review|audit|hire|price|grow|get|start|help me|can you|could you|i need|we need)\b/i;
 const DEFAULT_TEAM = ['copywriter', 'social-strategist', 'front-desk', 'finance', 'researcher'];
@@ -56,6 +62,23 @@ const EXTERNAL = {
 export function createDemoProvider() {
   return {
     name: 'demo',
+    // Ishu as an equal partner: classify, capture targets and decisions, take the answer to
+    // an open question as a fact, discuss ideas with options, ask one gap question when it fits.
+    async converse({ message, gap, openAsk: open }) {
+      const kind = classify(message);
+      const targets = detectTargets(message);
+      const decisions = detectDecisions(message);
+      const answered = !!open && kind !== 'work';
+      const learned = answered ? [{ topic: open.topic, text: short(message, 200) }] : [];
+      let reply;
+      if (kind === 'work') reply = 'Got it. I am briefing IV-Manager now; watch the floor.';
+      else if (kind === 'discuss') reply = `Let us think it through together. I see three ways: (1) test it small for two weeks and measure, (2) go all in now, (3) park it and focus on our current targets. My recommendation is (1): it costs little and gives us evidence. What do you think? (Demo reply: connect a model for a real discussion.)`;
+      else if (answered) reply = 'Thank you, noted in our brief. That helps me plan.';
+      else reply = 'Noted. Tell me what you want to get done, or what is on your mind, and we will work out the best way together. (Demo mode: sample replies.)';
+      if (targets.length) reply += `\n\nI added ${targets.length === 1 ? 'a target' : `${targets.length} targets`} to our brief: ${targets.map((t) => `"${t.text}"`).join('; ')}.`;
+      if (decisions.length) reply += `\n\nRecorded as our decision: ${decisions.map((d) => `"${d}"`).join('; ')}.`;
+      return { kind, reply, learned, targets, decisions, answered, ask: gap && kind !== 'work' ? gap.q : null };
+    },
     async triage({ message }) {
       const work = WORK_VERBS.test(message.trim()) || message.trim().split(/\s+/).length > 12;
       return work
@@ -102,27 +125,29 @@ export function createDemoProvider() {
         tasks, playbookId: pb?.id || null,
       };
     },
-    async make({ agent, task, fix, memory }) {
+    async make({ agent, task, fix, memory, route }) {
       const request = (task.brief.match(/^For the request "(.*)": /) || [])[1] || task.title;
       const body = BODY[agent.roleId] ? BODY[agent.roleId](request) : GENERIC(request, agent);
       const drop = task.key === 'k2' && !fix;
       const lines = drop ? body.split('\n').slice(0, -3).join('\n') : body;
       const check = task.acceptance.map((c) => `- ${c}: see the sections above`).join('\n');
       return {
-        deliverable: `# ${task.title}\n\n> Demo sample from ${agent.name} (playbook v${agent.version || 1}). Connect Claude to get work written for your business.\n\n${lines}\n\n## Acceptance check\n${check}`,
+        deliverable: `# ${task.title}\n\n> Demo sample from ${agent.name} (playbook v${agent.version || 1}${route && isPaid(route.text) ? `, standing in for ${route.text}` : ''}). Connect Claude to get work written for your business.\n\n${lines}\n\n## Acceptance check\n${check}`,
         handoff: `${agent.name}: ${task.title} is ready. Open questions are marked [NEED: ...].`,
         lessons: [drop || fix ? 'Check every acceptance criterion has its own section before handing in.' : 'Ask the owner for real numbers early; mark gaps with [NEED].'],
         // A desk's very first job raises one question for the founder, to show the chain of command.
         questions: !memory?.length && !fix && task.key === 'k1' ? ['Which numbers can you share (prices, monthly orders, margins) so we stop using [NEED] markers?'] : [],
+        usage: usageFor(route, body),
       };
     },
-    async check({ task }) {
+    async check({ task, route }) {
       const missing = task.key === 'k2' && task.attempts === 1;
       const last = task.acceptance.length - 1;
       return {
         pass: !missing,
         criteria: task.acceptance.map((c, i) => ({ criterion: c, pass: !(missing && i === last), note: missing && i === last ? 'Not visible in the deliverable' : 'Met' })),
         fix: missing ? `The last criterion ("${task.acceptance.at(-1)}") is not met; add that section.` : '',
+        usage: usageFor(route, task.acceptance.join(' ')),
       };
     },
     async deliver({ request, tasks }) {
