@@ -2,13 +2,15 @@
 // No framework: Node's http module. Each founder's owner token opens their own office;
 // the operator's admin token manages tenants. See docs/SETUP-STUDENT.md.
 //
-// Settings (all optional except where noted; see .env.example):
-//   PORT, DATA_DIR, OFFICE_PACE_MS, OFFICE_BUDGET_USD
-//   Claude (per founder key):  OFFICE_PRICE_OPUS_IN/OUT, OFFICE_PRICE_SONNET_IN/OUT, OFFICE_PRICE_HAIKU_IN/OUT ($ per M tokens; required for live Claude)
-//                              OFFICE_MODEL_OPUS/SONNET/HAIKU (optional; else the newest of each family)
-//   Free models:               OFFICE_GEMINI_MODEL, OFFICE_OPENROUTER_MODEL, OFFICE_OLLAMA_MODEL (+ OFFICE_OLLAMA_URL)
-//   Billing:                   OFFICE_USD_INR, OFFICE_SERVER_COST_INR, OFFICE_SERVER_FLOOR_INR, OFFICE_FEE_RATE, OFFICE_FEE_BASE, OFFICE_GST_RATE
-//   Wallet top-ups:            OFFICE_WALLET_DEV=1 credits directly (testing only); Razorpay live is the next milestone
+// Settings (all optional except where noted; see .env.example and docs/MODELS.md):
+//   PORT, DATA_DIR, OFFICE_PACE_MS, OFFICE_BUDGET_USD, OFFICE_PLAN_INR (Base plan, default 499)
+//   Free models:   OFFICE_POOL_URL/KEY/MODEL (IV-AI's shared pool), OFFICE_MODEL_OLLAMA (+ OFFICE_OLLAMA_URL),
+//                  OFFICE_MODEL_<PROVIDER> for founders' own accounts (GOOGLE_AI_STUDIO, ZAI, OPENROUTER, GROQ, ...)
+//   Claude:        OFFICE_MODEL_OPUS/SONNET/HAIKU/FABLE (optional pins; else the newest of each family)
+//   Paid credits:  OFFICE_CREDIT_<PROVIDER>_KEY (IV-AI's paid accounts, used only for approved jobs),
+//                  OFFICE_PRICE_<KEY>_IN/OUT ($ per M tokens: HAIKU, SONNET, OPUS, FABLE, GPT, GEMINI_PRO, KIMI, GLM, DEEPSEEK)
+//   Billing:       OFFICE_USD_INR, OFFICE_FEE_RATE, OFFICE_GST_RATE, OFFICE_SERVER_COST_INR, OFFICE_SERVER_FLOOR_INR
+//   Wallet top-ups: OFFICE_WALLET_DEV=1 credits directly (testing only); Razorpay live is the next milestone
 
 import http from 'node:http';
 import { readFile, stat, mkdir } from 'node:fs/promises';

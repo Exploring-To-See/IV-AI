@@ -26,7 +26,7 @@ The IV-AI repo is private. Ishan adds you as a collaborator on GitHub (or create
 sudo -u ivai git clone https://github.com/Exploring-To-See/IV-AI.git /srv/ivai/IV-AI
 cd /srv/ivai/IV-AI/apps/office
 sudo -u ivai npm ci --omit=dev --ignore-scripts
-sudo -u ivai ./init.sh       # must end with INIT OK (static check + 28 tests) (dev dependencies not needed: tests use node:test)
+sudo -u ivai ./init.sh       # must end with INIT OK (static check + 31 tests) (dev dependencies not needed: tests use node:test)
 ```
 
 ## 3. Settings
@@ -37,22 +37,25 @@ Create `/srv/ivai/office.env` (owner `ivai`, mode 600). Never commit it.
 PORT=8787
 DATA_DIR=/srv/ivai/data
 # Claude prices, $ per million tokens, from Anthropic's pricing page (the server refuses live Claude without them)
-OFFICE_PRICE_OPUS_IN=
-OFFICE_PRICE_OPUS_OUT=
+OFFICE_PLAN_INR=499        # the Base plan
+OFFICE_USD_INR=            # today's rate, for rupee metering of paid jobs
+# IV-AI's shared free pool (Base plan): any OpenAI-compatible endpoint with free capacity
+OFFICE_POOL_URL=
+OFFICE_POOL_KEY=
+OFFICE_POOL_MODEL=
+# Model names for founders' own free accounts (see docs/MODELS.md)
+OFFICE_MODEL_GOOGLE_AI_STUDIO=
+OFFICE_MODEL_ZAI=
+OFFICE_MODEL_OPENROUTER=
+# Paid models on wallet credits: IV-AI's account key plus its price ($ per M tokens), e.g.
+OFFICE_CREDIT_ANTHROPIC_KEY=
 OFFICE_PRICE_SONNET_IN=
 OFFICE_PRICE_SONNET_OUT=
-OFFICE_PRICE_HAIKU_IN=
-OFFICE_PRICE_HAIKU_OUT=
-OFFICE_USD_INR=            # today's rate, for rupee metering
+# (all the keys and prices are listed in .env.example)
 # Billing
-OFFICE_SERVER_COST_INR=    # what the server costs per month
-OFFICE_SERVER_FLOOR_INR=0
+OFFICE_SERVER_COST_INR=    # what the server costs per month (operator view)
 OFFICE_FEE_RATE=0.05
-OFFICE_FEE_BASE=total      # or server (Ishan decides)
 OFFICE_GST_RATE=0          # set only after IV-AI is GST-registered (CA)
-# Free models (optional): the model name each founder's free account uses
-OFFICE_GEMINI_MODEL=
-OFFICE_OPENROUTER_MODEL=
 ```
 
 `DATA_DIR` will hold `master-key` (encrypts founders' API keys) and `admin-token`. **Back up `master-key` somewhere safe and private**: without it, stored keys cannot be read.

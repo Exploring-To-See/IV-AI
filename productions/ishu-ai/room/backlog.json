@@ -1,0 +1,160 @@
+{
+ "rows": [
+  {
+   "id": "f-001",
+   "feature": "Harness engine",
+   "status": "done",
+   "dependsOn": "",
+   "evidence": "2026-11-19: npm test 27/27 pass"
+  },
+  {
+   "id": "f-002",
+   "feature": "Ishu onboarding and blueprint approval",
+   "status": "done",
+   "dependsOn": "f-001",
+   "evidence": "2026-11-19: unit tests pass; browser smoke answered 20 questions and approved the blueprint"
+  },
+  {
+   "id": "f-003",
+   "feature": "Chain of command and IV-Kaizen",
+   "status": "done",
+   "dependsOn": "f-002",
+   "evidence": "2026-11-19: unit tests pass; smoke saw a desk question and a retrospective"
+  },
+  {
+   "id": "f-004",
+   "feature": "Model routing by tier",
+   "status": "done",
+   "dependsOn": "f-001",
+   "evidence": "2026-11-19: unit tests pass; Team tab shows each agent's model in the smoke"
+  },
+  {
+   "id": "f-005",
+   "feature": "Multi-founder platform and wallet ledger",
+   "status": "done",
+   "dependsOn": "f-001",
+   "evidence": "2026-11-19: billing tests pass; smoke recorded a dev wallet recharge of Rs 500"
+  },
+  {
+   "id": "f-006",
+   "feature": "Model-visible means logged",
+   "status": "done",
+   "dependsOn": "f-001",
+   "evidence": "2026-11-19: npm test 28/28 pass, incl. \"model-visible means logged\" (one audit record per model.call event, prompt text kept out of the streamed log, Claude provider reports the exact prompt)"
+  },
+  {
+   "id": "f-007",
+   "feature": "M0: iv-ai server live with IV-AI's own office",
+   "status": "not-started",
+   "dependsOn": "f-005",
+   "evidence": ""
+  },
+  {
+   "id": "f-008",
+   "feature": "Live Claude run verified",
+   "status": "not-started",
+   "dependsOn": "f-007",
+   "evidence": ""
+  },
+  {
+   "id": "f-009",
+   "feature": "Docker image builds and runs",
+   "status": "not-started",
+   "dependsOn": "f-005",
+   "evidence": ""
+  },
+  {
+   "id": "f-010",
+   "feature": "M1: Razorpay wallet top-ups",
+   "status": "not-started",
+   "dependsOn": "f-007",
+   "evidence": ""
+  },
+  {
+   "id": "f-011",
+   "feature": "M2: founder sign-up",
+   "status": "not-started",
+   "dependsOn": "f-007",
+   "evidence": ""
+  },
+  {
+   "id": "f-012",
+   "feature": "M3: web search and connectors behind approvals",
+   "status": "not-started",
+   "dependsOn": "f-008",
+   "evidence": ""
+  },
+  {
+   "id": "f-013",
+   "feature": "M4: media models run",
+   "status": "not-started",
+   "dependsOn": "f-008",
+   "evidence": ""
+  },
+  {
+   "id": "f-014",
+   "feature": "Staged memory compaction",
+   "status": "not-started",
+   "dependsOn": "f-003",
+   "evidence": ""
+  },
+  {
+   "id": "f-015",
+   "feature": "M6: Kaizen ratchet",
+   "status": "not-started",
+   "dependsOn": "f-003 f-008",
+   "evidence": ""
+  },
+  {
+   "id": "f-016",
+   "feature": "M5: first 10 paying founders",
+   "status": "not-started",
+   "dependsOn": "f-010 f-011",
+   "evidence": ""
+  },
+  {
+   "id": "f-017",
+   "feature": "Models v2: free-first routing with paid options",
+   "status": "done",
+   "dependsOn": "f-003",
+   "evidence": "2026-11-20: npm test 31/31; SMOKE=1 ./init.sh INIT OK (smoke: briefTargets, basePlanShown, walletRecharged true; no console errors)"
+  },
+  {
+   "id": "f-018",
+   "feature": "Rs 499 Base plan, wallet credits and per-job spend approval",
+   "status": "done",
+   "dependsOn": "f-017 f-005",
+   "evidence": "2026-11-20: npm test 31/31; SMOKE=1 ./init.sh INIT OK (smoke: briefTargets, basePlanShown, walletRecharged true; no console errors); browser demo: Sonnet chosen, Rs 62.12 held, Rs 10.70 charged, rest released"
+  },
+  {
+   "id": "f-019",
+   "feature": "Living brief: Ishu and the founder as equals",
+   "status": "done",
+   "dependsOn": "f-002",
+   "evidence": "2026-11-20: npm test 31/31; SMOKE=1 ./init.sh INIT OK (smoke: briefTargets, basePlanShown, walletRecharged true; no console errors)"
+  },
+  {
+   "id": "f-020",
+   "feature": "IV-AI's own team in nightly Claude Code shifts",
+   "status": "in-progress",
+   "dependsOn": "f-019",
+   "evidence": "2026-11-20: team-room.mjs builds 17 team rows, 3 targets, 20 features; dashboard published; scheduled task created; first shift not run yet"
+  }
+ ],
+ "meta": [
+  {
+   "label": "team-room.mjs",
+   "value": "// Builds the data for Ishan's \"Ishu AI Team Room\" dashboard from the repo, offline (demo\n// engine, no AI calls, no spend). Run from anywhere:\n//   node apps/office/scripts/team-room.mjs [outDir]     (default productions/ishu-ai/room)\n// Writes team.json, targets.json, backlog.json and shifts.json, each { rows, meta }.\n//   team     Ishu's blueprint for IV-AI's own office, from productions/ishu-ai/onboarding-answers.json\n//   targets  the living brief's targets: onboarding goals plus productions/ishu-ai/targets.json\n//   backlog  apps/office/feature_list.json\n//   shifts   productions/ishu-ai/shifts.jsonl (one line per shift, written by ops/ishu-ai-shift.md)\nimport { readFile, writeFile, mkdir } from 'node:fs/promises';\nimport { existsSync } from 'node:fs';\nimport { join, dirname, resolve } from 'node:path';\nimport { fileURLToPath } from 'node:url';\nimport { Office } from '../engine/harness.mjs';\nimport { MemoryStore } from '../engine/state.mjs';\nimport { createDemoProvider } from '../engine/providers/demo.mjs';\nimport { CORE } from '../engine/roster.mjs';\nimport { optionById } from '../engine/models.mjs';\n\nconst APP = resolve(dirname(fileURLToPath(import.meta.url)), '..');\nconst REPO = resolve(APP, '..', '..');\nconst HOME = join(REPO, 'productions', 'ishu-ai');\nconst out = resolve(process.argv[2] || join(HOME, 'room'));\nconst readJson = async (p, fallback) => (existsSync(p) ? JSON.parse(await readFile(p, 'utf8')) : fallback);\nconst today = new Date().toISOString().slice(0, 10);\nconst code = [{ label: 'team-room.mjs', value: await readFile(fileURLToPath(import.meta.url), 'utf8'), type: 'code', lang: 'javascript' }];\n\n// ---- the team: replay Ishu's onboarding of IV-AI's own office with the demo engine ----\nconst answers = await readJson(join(HOME, 'onboarding-answers.json'), null);\nif (!answers) throw new Error('productions/ishu-ai/onboarding-answers.json is missing');\ndelete answers._note; delete answers._confirm;\nconst catalog = await readJson(join(APP, 'engine', 'catalog.json'), { roles: [], skills: [], workflows: [] });\nconst office = new Office({ store: new MemoryStore(), provider: createDemoProvider(), catalog, config: { paceMs: 0, platformConnections: ['ivai-pool'] } });\nawait office.init();\nawait office.onboardWith(answers, { approve: true });\nconst s = office.state;\nconst routes = office.teamModels();\nconst seat = (a) => (a.core ? (a.id === 'boss' ? 'CEO' : 'Leadership') : a.status === 'contractor' ? 'Contractor' : 'Desk');\nconst team = [...CORE, ...Object.values(s.staff).filter((a) => a.status !== 'retired')].map((a) => ({\n  name: a.name,\n  title: a.title,\n  seat: seat(a),\n  skills: (a.skills || []).length,\n  shiftModel: 'Claude Code (Ishan\\'s plan)',\n  serverModel: optionById(routes[a.id]?.text)?.label || routes[a.id]?.text || '',\n  effort: routes[a.id]?.effort || '',\n  source: a.source || 'IV-AI core',\n}));\n\n// ---- targets: the brief seeded at onboarding, plus targets Ishan added ----\nconst extra = await readJson(join(HOME, 'targets.json'), []);\nconst targets = [\n  ...s.brief.targets.map((t) => ({ target: t.text, metric: t.metric || '', by: t.by || '', status: t.status, source: 'onboarding' })),\n  ...extra.map((t) => ({ target: t.target, metric: t.metric || '', by: t.by || '', status: t.status || 'open', source: t.source || 'Ishan' })),\n];\n\n// ---- backlog: the platform's features ----\nconst fl = await readJson(join(APP, 'feature_list.json'), { features: [] });\nconst backlog = fl.features.map((f) => ({ id: f.id, feature: f.name, status: f.status, dependsOn: (f.dependencies || []).join(' '), evidence: f.evidence || '' }));\n\n// ---- shifts ----\nconst shiftsFile = join(HOME, 'shifts.jsonl');\nconst shifts = existsSync(shiftsFile)\n  ? (await readFile(shiftsFile, 'utf8')).split('\\n').filter((l) => l.trim()).map((l) => JSON.parse(l))\n    .map((x) => ({ date: x.date, workedOn: x.workedOn, outcome: x.outcome, desks: (x.desks || []).join(', '), commits: x.commits ?? 0, note: x.note || '' }))\n  : [];\n\nawait mkdir(out, { recursive: true });\nconst write = (name, rows, input) => writeFile(join(out, `${name}.json`), `${JSON.stringify({ rows, meta: [...code, { label: 'Input', value: input }, { label: 'Built', value: today }] }, null, 1)}\\n`);\nawait write('team', team, 'productions/ishu-ai/onboarding-answers.json, replayed with the demo engine (no AI calls)');\nawait write('targets', targets, 'onboarding goals and productions/ishu-ai/targets.json');\nawait write('backlog', backlog, 'apps/office/feature_list.json');\nawait write('shifts', shifts, 'productions/ishu-ai/shifts.jsonl');\nconsole.log(`team ${team.length} · targets ${targets.length} · backlog ${backlog.length} · shifts ${shifts.length} -> ${out}`);\n",
+   "type": "code",
+   "lang": "javascript"
+  },
+  {
+   "label": "Input",
+   "value": "apps/office/feature_list.json"
+  },
+  {
+   "label": "Built",
+   "value": "2026-11-20"
+  }
+ ]
+}

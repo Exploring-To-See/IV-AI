@@ -326,7 +326,7 @@ export class Office {
   async seedBrief(a) {
     if (this.state.brief.targets.some((t) => t.source === 'onboarding')) return;
     for (const g of String(a.goals || '').split(/\n|;|\.\s+/).map((x) => x.trim()).filter(Boolean).slice(0, 5)) {
-      const metric = (g.match(/(₹\s?[\d,.]+\s?(k|l|lakh|crore)?|\b\d[\d,.]*\s?(%|orders|customers|sales|clients|founders)?)/i) || [])[0] || null;
+      const metric = ((g.match(/(₹\s?[\d,.]+\s?(k|l|lakh|crore)?|\b\d[\d,.]*\s?(%|orders|customers|sales|clients|founders)?)/i) || [])[0] || '').trim() || null;
       await this.emit('brief.target', { id: rid('tg'), text: g.slice(0, 200), metric, by: '90 days', source: 'onboarding' });
     }
     const facts = [

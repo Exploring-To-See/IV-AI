@@ -1,26 +1,56 @@
 {
-  "_note": "Ishu's onboarding answers for IV-AI's own office (tenant ishu-ai), from Ishan's brief of 19 Nov 2026. Edit, then run: node apps/office/scripts/tenant.mjs seed-ishu (server stopped).",
+  "_note": "Ishu's onboarding answers for IV-AI's own office (tenant ishu-ai), from Ishan's briefs of 19 and 20 Nov 2026. Edit, then run: node apps/office/scripts/build-catalog.mjs (copies them into the demo) and node apps/office/scripts/tenant.mjs seed-ishu (server stopped).",
   "_confirm": [
     "where: city and state of the business",
     "entity and gst: how IV-AI is registered (left as 'unsure' so Ishu adds a tax desk and a CA to find)",
     "books: where accounts are kept today",
-    "aiBudget: Rs 2,500 of the Rs 10,000 monthly plan goes to AI; tier free-first keeps 12 desks inside it"
+    "aiBudget: Rs 2,500 a month kept for paid models on jobs Ishan approves; the team itself runs free-first"
   ],
   "businessName": "IV-AI (Ishu AI Agentic Team)",
-  "what": "IV-AI: a platform where Indian founders onboard with Ishu, an AI CEO, and get a managed AI agent team on the iv-ai server. Founders pay their own AI accounts directly; IV-AI charges the server share at cost plus a 5% hosting fee through a prepaid wallet.",
-  "kind": ["digital", "services"],
+  "what": "IV-AI: a platform where Indian founders onboard with Ishu, an AI CEO who leads with them as an equal partner, and get a managed AI agent team on the iv-ai server. The Base plan is Rs 499 a month on the best free AI models; founders top up credits for paid models (Claude, GPT, Kimi and others), approve each paid job first, and pay actual usage plus a 5% agentic fee.",
+  "kind": [
+    "digital",
+    "services"
+  ],
   "where": "India; founders across India (business location to confirm)",
   "stage": "idea",
   "teamSize": "2-5",
   "entity": "unsure",
   "gst": "unsure",
-  "books": ["sheets"],
-  "channels": ["instagram", "whatsapp", "website", "b2b", "referrals"],
-  "goals": "Launch the IV-AI platform on our own server with IV-AI's own team as the first office; onboard the first paying founders with open cost-plus-5% pricing; keep monthly spend within Rs 10,000 and grow the marketing budget only from fee income",
-  "departments": ["management", "tech", "marketing", "sales", "finance", "tax", "legal", "support", "operations", "sourcing", "data"],
-  "people": ["ca", "freelancers"],
-  "language": ["english", "hindi", "hinglish"],
-  "way": "Open and honest: show founders every rupee (provider costs at cost, our 5% fee on top). Founders own their accounts, keys and data. Simple enough for a non-technical founder on a phone. Follow the best practice of every discipline, prove claims before making them, and improve the team every week.",
+  "books": [
+    "sheets"
+  ],
+  "channels": [
+    "instagram",
+    "whatsapp",
+    "website",
+    "b2b",
+    "referrals"
+  ],
+  "goals": "Launch the IV-AI platform on our own server with IV-AI's own team as the first office; get 21 founders on the Rs 499 Base plan so plan income covers Rs 10,000 a month; keep monthly spend within Rs 10,000 and grow the marketing budget only from fee income",
+  "departments": [
+    "management",
+    "tech",
+    "marketing",
+    "sales",
+    "finance",
+    "tax",
+    "legal",
+    "support",
+    "operations",
+    "sourcing",
+    "data"
+  ],
+  "people": [
+    "ca",
+    "freelancers"
+  ],
+  "language": [
+    "english",
+    "hindi",
+    "hinglish"
+  ],
+  "way": "Open and honest: show founders every rupee (the Rs 499 plan, paid model usage at actual cost, our 5% agentic fee on top, nothing charged without their approval). Founders own their accounts, keys and data. Simple enough for a non-technical founder on a phone. Follow the best practice of every discipline, prove claims before making them, and improve the team every week.",
   "never": "Never hold founders' money for anyone else; never run founders' consumer AI subscriptions on our server; never publish, spend money or contact anyone without Ishan's yes; never invent numbers, laws or testimonials; never promise results we cannot prove.",
   "approvals": "everything",
   "aiBudget": 2500,

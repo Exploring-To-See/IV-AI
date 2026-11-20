@@ -55,7 +55,7 @@ export function classify(text) {
 }
 export function detectTargets(text) {
   return text.split(/(?<=[.!?])\s+|\n/).filter((s) => TARGET.test(s) && NUMBER.test(s)).map((s) => ({
-    text: s.trim().slice(0, 200), metric: (s.match(NUMBER) || [])[0] || null, by: (s.match(BY) || [])[1] || null,
+    text: s.trim().slice(0, 200), metric: ((s.match(NUMBER) || [])[0] || '').trim() || null, by: (s.match(BY) || [])[1] || null,
   }));
 }
 export function detectDecisions(text) {

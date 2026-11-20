@@ -1,6 +1,6 @@
 {
   "project": "IV-AI Office (the IV-AI platform)",
-  "updated": "2026-11-19",
+  "updated": "2026-11-20",
   "statuses": [
     "not-started",
     "in-progress",
@@ -183,6 +183,51 @@
       "status": "not-started",
       "verification": "GET /api/admin/tenants shows 10 offices with wallet charges",
       "evidence": ""
+    },
+    {
+      "id": "f-017",
+      "name": "Models v2: free-first routing with paid options",
+      "description": "Free options (founder's free accounts, IV-AI pool, Ollama) by default; value and premium paid options (Kimi, GLM, DeepSeek, Claude Haiku/Sonnet/Opus/Fable, GPT, Gemini Pro) with benefits and data notes; the checker floor; docs/MODELS.md with sources",
+      "dependencies": [
+        "f-003"
+      ],
+      "status": "done",
+      "verification": "npm test (routing tests)",
+      "evidence": "2026-11-20: npm test 31/31; SMOKE=1 ./init.sh INIT OK (smoke: briefTargets, basePlanShown, walletRecharged true; no console errors)"
+    },
+    {
+      "id": "f-018",
+      "name": "Rs 499 Base plan, wallet credits and per-job spend approval",
+      "description": "Base plan prepaid every 30 days (internal offices free); paid models only on jobs the founder approves: likely and maximum cost, hold, per-call charge plus the 5% agentic fee, switch to free at the maximum, release the rest; auto-approve limit and free-only mode",
+      "dependencies": [
+        "f-017",
+        "f-005"
+      ],
+      "status": "done",
+      "verification": "npm test (credits tests) and the browser demo spend flow",
+      "evidence": "2026-11-20: npm test 31/31; SMOKE=1 ./init.sh INIT OK (smoke: briefTargets, basePlanShown, walletRecharged true; no console errors); browser demo: Sonnet chosen, Rs 62.12 held, Rs 10.70 charged, rest released"
+    },
+    {
+      "id": "f-019",
+      "name": "Living brief: Ishu and the founder as equals",
+      "description": "Every chat is a converse step (work, chat or discuss) that files targets, facts and decisions; one gap question at a time; Brief tab with targets met or dropped",
+      "dependencies": [
+        "f-002"
+      ],
+      "status": "done",
+      "verification": "npm test (brief tests) and test/smoke.mjs brief steps",
+      "evidence": "2026-11-20: npm test 31/31; SMOKE=1 ./init.sh INIT OK (smoke: briefTargets, basePlanShown, walletRecharged true; no console errors)"
+    },
+    {
+      "id": "f-020",
+      "name": "IV-AI's own team in nightly Claude Code shifts",
+      "description": "ops/ishu-ai-shift.md scheduled task (22:43 IST), productions/ishu-ai/INBOX.md for Ishan's instructions, shifts.jsonl, scripts/team-room.mjs and the Ishu AI Team Room dashboard",
+      "dependencies": [
+        "f-019"
+      ],
+      "status": "in-progress",
+      "verification": "The first scheduled shift logs a line in productions/ishu-ai/shifts.jsonl, pushes ishu-ai/shifts and updates the dashboard",
+      "evidence": "2026-11-20: team-room.mjs builds 17 team rows, 3 targets, 20 features; dashboard published; scheduled task created; first shift not run yet"
     }
   ]
 }

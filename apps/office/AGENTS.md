@@ -13,8 +13,8 @@ AI agent teams for Indian businesses on Ishan's server `iv-ai`: Ishu (AI CEO) on
 
 ## Invariants (never break these; tests guard most of them)
 - No model version ids or prices in files: Claude families resolve at runtime; prices come from settings.
-- Founders' AI runs on their own API keys. Never wire consumer Claude subscriptions (Pro, Max) into the server.
-- The wallet is closed-loop: it pays only IV-AI's server share, fee and GST. Never route money to third parties through it.
+- The Base plan runs on free models. Paid models run only on the founder's own API key or on wallet credits for a job the founder approved (spend gate). Never wire consumer Claude subscriptions (Pro, Max) into the server.
+- The wallet is closed-loop: it pays only IV-AI's own services (the plan, paid model usage IV-AI runs for approved jobs, the agentic fee, GST). Never route money to third parties through it.
 - Nothing leaves an office without approval: posting, sending, paying, filing, contacting people, paid media.
 - Company policy (`BASE_RULES` in `engine/roster.mjs`) is code; agents can retrain playbooks, never policy.
 - No invented facts: unknowns are `[NEED: …]`; hooks and IV-Check enforce it.
@@ -26,7 +26,7 @@ AI agent teams for Indian businesses on Ishan's server `iv-ai`: Ishu (AI CEO) on
 | Command | What it proves |
 |---|---|
 | `./init.sh` | Install check, syntax check of every module (static check), all unit tests |
-| `npm test` | 27+ engine and platform tests (`test/*.test.mjs`) |
+| `npm test` | 31 engine and platform tests (`test/*.test.mjs`) |
 | `SMOKE=1 ./init.sh` | Also starts a throwaway server and runs the full browser flow (`test/smoke.mjs`; needs Playwright) |
 | `node scripts/build-catalog.mjs --public --out /tmp/c.json` | The customer catalog leaks no private names (also a unit test) |
 

@@ -1,0 +1,212 @@
+<meta name="dash-one-writer">
+<style>
+.room { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.room h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+.room h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); text-wrap: balance; }
+.room .lede { color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; max-width: 68ch; }
+.room .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.room .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+.room .tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-xs); min-width: 0; }
+.room .tile .num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.room .tile .lab { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.room .scroll { overflow-x: auto; }
+.room table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+.room th, .room td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.room th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); white-space: nowrap; }
+.room td.n { font-variant-numeric: tabular-nums; text-align: right; }
+.room .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); white-space: nowrap; }
+.room .pill.done, .room .pill.met { color: var(--color-ok); border-color: currentColor; }
+.room .pill.in-progress, .room .pill.open { color: var(--color-warn); border-color: currentColor; }
+.room .pill.blocked, .room .pill.dropped { color: var(--color-bad); border-color: currentColor; }
+.room .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-xl); }
+.room .cols > section { min-width: 0; }
+.room .targets { display: grid; gap: var(--cds-gap-sm); list-style: none; margin: 0; padding: 0; }
+.room .targets li { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: var(--cds-gap-xs); }
+.room .chart { position: relative; min-height: 120px; }
+.room .chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.room .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 4px 8px; font-size: var(--cds-font-size-caption); white-space: nowrap; }
+.room .how { display: grid; gap: var(--cds-gap-xs); max-width: 72ch; }
+.room .how p { margin: 0; }
+.room .empty { color: var(--color-fg-muted); padding: var(--cds-pad-md); border: 1px dashed var(--color-border-line); border-radius: var(--cds-radius); }
+</style>
+
+<div class="room">
+  <header id="top">
+    <h1>Ishu AI Team Room</h1>
+    <p class="lede">IV-AI's own team. It works here in Claude Code shifts on Ishan's plan, while founders' teams run on the iv-ai server. <span data-draw="takeaway">—</span></p>
+  </header>
+
+  <section id="tiles" class="tiles" aria-label="Summary">
+    <div class="tile"><span class="num" data-draw="teamSize" data-source="summary" data-field="teamSize" data-row="0">—</span><span class="lab">people on the team (Ishu, leadership and desks)</span></div>
+    <div class="tile"><span class="num"><span data-draw="featuresDone" data-source="summary" data-field="featuresDone" data-row="0">—</span> / <span data-draw="features" data-source="summary" data-field="features" data-row="0">—</span></span><span class="lab">platform features done</span></div>
+    <div class="tile"><span class="num" data-draw="openTargets" data-source="summary" data-field="openTargets" data-row="0">—</span><span class="lab">open targets (90 days)</span></div>
+    <div class="tile"><span class="num" data-draw="shiftCount" data-source="summary" data-field="shifts" data-row="0">—</span><span class="lab">shifts logged</span></div>
+  </section>
+
+  <div class="cols">
+    <section id="targets-sec">
+      <h2>Targets Ishan and Ishu agreed</h2>
+      <ul class="targets" data-draw="targets" data-source="targets"></ul>
+      <p class="muted">Add a target by writing it in productions/ishu-ai/INBOX.md or telling Ishu in a chat; the next shift files it.</p>
+    </section>
+    <section id="backlog-chart-sec">
+      <h2>Platform backlog by status</h2>
+      <div class="chart" data-draw="statusChart" data-source="byStatus"></div>
+      <p class="muted">Features in apps/office/feature_list.json. A shift takes the first one whose dependencies are done.</p>
+    </section>
+  </div>
+
+  <section id="shifts-sec">
+    <h2>Shift log</h2>
+    <div class="empty" id="shiftsEmpty" hidden>No shifts yet. The first one runs tonight at 22:43 IST and logs here: what it worked on, the outcome, which desks worked and how many commits it pushed.</div>
+    <div class="scroll" id="shiftsWrap">
+      <table data-source="shifts" data-row-key="date,workedOn">
+        <thead><tr><th data-field="date">Date</th><th data-field="workedOn">Worked on</th><th data-field="outcome">Outcome</th><th data-field="desks">Desks</th><th data-field="commits">Commits</th><th data-field="note">Note</th></tr></thead>
+        <tbody data-draw="shiftRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="team-sec">
+    <h2>The team</h2>
+    <div class="scroll">
+      <table data-source="team" data-row-key="name">
+        <thead><tr><th data-field="name">Name</th><th data-field="title">Role</th><th data-field="seat">Seat</th><th data-field="skills">Skills</th><th data-field="shiftModel">In shifts here</th><th data-field="serverModel">On the server</th><th data-field="effort">Effort</th><th data-field="source">Hired from</th></tr></thead>
+        <tbody data-draw="teamRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="backlog-sec">
+    <h2>Platform features</h2>
+    <div class="scroll">
+      <table data-source="backlog" data-row-key="id">
+        <thead><tr><th data-field="id">ID</th><th data-field="feature">Feature</th><th data-field="status">Status</th><th data-field="dependsOn">Needs</th><th data-field="evidence">Evidence</th></tr></thead>
+        <tbody data-draw="backlogRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How the team works here</h2>
+    <p>Each night a scheduled Claude Code session runs one shift as the Ishu AI team: Ishu and IV-Manager read Ishan's instructions in productions/ishu-ai/INBOX.md first, then take one item (an instruction, else the next platform feature, else the next charter task as a draft), do it with at most two specialist desks, and IV-Check verifies it before anything is committed.</p>
+    <p>Shifts never spend money, deploy, post, message anyone or delete anything. Work lands on the ishu-ai/shifts branch for Ishan to merge.</p>
+  </section>
+</div>
+
+<script>
+dash.calc('summary', {
+  title: 'Team room summary',
+  description: 'Counts of team members, platform features, open targets and logged shifts.',
+  inputs: ['team', 'backlog', 'targets', 'shifts'],
+  fn: (team, backlog, targets, shifts) => [{
+    teamSize: team.length,
+    featuresDone: backlog.filter((f) => f.status === 'done').length,
+    features: backlog.length,
+    openTargets: targets.filter((t) => t.status === 'open').length,
+    shifts: shifts.length,
+  }],
+});
+dash.calc('byStatus', {
+  title: 'Features by status',
+  description: 'Number of platform features in each status.',
+  inputs: ['backlog'],
+  fn: (backlog) => ['done', 'in-progress', 'not-started', 'blocked'].map((status) => ({ status, features: backlog.filter((f) => f.status === status).length })),
+});
+</script>
+
+<script>
+(() => {
+  const sum = () => { const d = dash.data('summary'); return d.status === 'ok' && d.data && d.data[0] ? d.data[0] : null; };
+  for (const [name, field] of [['teamSize', 'teamSize'], ['featuresDone', 'featuresDone'], ['features', 'features'], ['openTargets', 'openTargets'], ['shiftCount', 'shifts']]) {
+    dash.draw(name, (el) => { const s = sum(); el.textContent = s ? String(s[field]) : '—'; });
+  }
+  dash.draw('takeaway', (el) => {
+    const s = sum();
+    if (!s) { el.textContent = '—'; return; }
+    const left = s.features - s.featuresDone;
+    el.textContent = `${s.featuresDone} of ${s.features} platform features are done and ${left} remain; ${s.shifts === 0 ? 'no shift has run yet' : s.shifts === 1 ? 'one shift has run' : `${s.shifts} shifts have run`}.`;
+  });
+
+  const pill = (text, cls) => { const p = document.createElement('span'); p.className = `pill ${cls || ''}`; p.textContent = text; return p; };
+  const cell = (tr, v, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; if (v instanceof Node) td.append(v); else td.textContent = v == null ? '' : String(v); tr.append(td); };
+  const failed = (tbody, cols, msg) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols; td.className = 'muted'; td.textContent = msg; tr.append(td); tbody.replaceChildren(tr); };
+
+  dash.draw('teamRows', (tbody) => {
+    const d = dash.data('team');
+    if (d.status === 'error') return failed(tbody, 8, 'The team list did not load.');
+    if (d.status !== 'ok') return tbody.replaceChildren();
+    tbody.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.name);
+      cell(tr, r.name); cell(tr, r.title); cell(tr, pill(r.seat)); cell(tr, r.skills, 'n'); cell(tr, r.shiftModel); cell(tr, r.serverModel); cell(tr, r.effort); cell(tr, r.source); return tr; }));
+  });
+
+  dash.draw('backlogRows', (tbody) => {
+    const d = dash.data('backlog');
+    if (d.status === 'error') return failed(tbody, 5, 'The backlog did not load.');
+    if (d.status !== 'ok') return tbody.replaceChildren();
+    tbody.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.id);
+      cell(tr, r.id); cell(tr, r.feature); cell(tr, pill(r.status, r.status)); cell(tr, r.dependsOn); cell(tr, r.evidence); return tr; }));
+  });
+
+  dash.draw('shiftRows', (tbody) => {
+    const d = dash.data('shifts');
+    if (d.status === 'error') return failed(tbody, 6, 'The shift log did not load.');
+    if (d.status !== 'ok') return tbody.replaceChildren();
+    tbody.replaceChildren(...d.data.slice().reverse().map((r) => { const tr = document.createElement('tr'); tr.dataset.key = `${encodeURIComponent(r.date)},${encodeURIComponent(r.workedOn)}`;
+      cell(tr, r.date); cell(tr, r.workedOn); cell(tr, pill(r.outcome, r.outcome === 'done' ? 'done' : r.outcome === 'blocked' ? 'blocked' : 'in-progress')); cell(tr, r.desks); cell(tr, r.commits, 'n'); cell(tr, r.note); return tr; }));
+  });
+  dash.onData(() => {
+    const d = dash.data('shifts');
+    const none = d.status === 'ok' && d.data.length === 0;
+    document.querySelectorAll('#shiftsEmpty').forEach((el) => { el.hidden = !none; });
+    document.querySelectorAll('#shiftsWrap').forEach((el) => { el.hidden = none; });
+  });
+
+  dash.draw('targets', (ul) => {
+    const d = dash.data('targets');
+    if (d.status === 'error') { const li = document.createElement('li'); li.textContent = 'The targets did not load.'; ul.replaceChildren(li); return; }
+    if (d.status !== 'ok') return ul.replaceChildren();
+    ul.replaceChildren(...d.data.map((t, i) => {
+      const li = document.createElement('li');
+      const head = document.createElement('div'); head.style.display = 'flex'; head.style.gap = 'var(--cds-gap-sm)'; head.style.justifyContent = 'space-between'; head.style.alignItems = 'start';
+      const txt = document.createElement('span'); txt.textContent = t.target; txt.dataset.source = 'targets'; txt.dataset.field = 'target'; txt.dataset.row = String(i);
+      head.append(txt, pill(t.status, t.status));
+      const meta = document.createElement('span'); meta.className = 'muted';
+      meta.textContent = [t.metric && `metric: ${t.metric}`, t.by && `by ${t.by}`, `from ${t.source}`].filter(Boolean).join(' · ');
+      li.append(head, meta); return li;
+    }));
+  });
+
+  dash.draw('statusChart', {
+    mount(el) {
+      const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true;
+      const svg = d3.create('svg').attr('role', 'img').attr('aria-label', 'Number of platform features in each status');
+      el.replaceChildren(svg.node(), tip);
+      return { svg, tip };
+    },
+    update(el, { svg, tip }) {
+      const d = dash.data('byStatus');
+      if (d.status !== 'ok' || !d.data) { svg.selectAll('*').remove(); return; }
+      const rows = d.data;
+      const w = Math.max(240, el.clientWidth), rowH = 30, h = rows.length * rowH + 8;
+      svg.attr('width', '100%').attr('viewBox', `0 0 ${w} ${h}`);
+      svg.selectAll('*').remove();
+      const labels = svg.append('g');
+      const lab = labels.selectAll('text').data(rows).join('text').attr('x', 0).attr('y', (r, i) => i * rowH + rowH / 2 + 4).text((r) => r.status);
+      const left = Math.ceil(d3.max(lab.nodes(), (n) => n.getComputedTextLength()) || 70) + 10;
+      const max = d3.max(rows, (r) => r.features) || 1;
+      const x = d3.scaleLinear().domain([0, max]).range([0, Math.max(40, w - left - 36)]);
+      const color = { done: 'var(--color-ok)', 'in-progress': 'var(--color-warn)', 'not-started': 'var(--cds-chart-muted)', blocked: 'var(--cds-chart-status-critical)' };
+      svg.append('g').selectAll('rect').data(rows).join('rect')
+        .attr('x', left).attr('y', (r, i) => i * rowH + 6).attr('height', rowH - 12).attr('rx', 3)
+        .attr('width', (r) => Math.max(r.features ? 2 : 0, x(r.features)))
+        .style('fill', (r) => color[r.status] || dash.colors[0])
+        .on('pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el); tip.hidden = false; tip.textContent = `${r.status}: ${r.features} feature${r.features === 1 ? '' : 's'}`; tip.style.left = `${Math.min(px + 10, el.clientWidth - 140)}px`; tip.style.top = `${py - 30}px`; })
+        .on('pointerleave', () => { tip.hidden = true; });
+      svg.append('g').selectAll('text').data(rows).join('text')
+        .attr('x', (r) => left + x(r.features) + 6).attr('y', (r, i) => i * rowH + rowH / 2 + 4)
+        .style('font-variant-numeric', 'tabular-nums').text((r) => r.features);
+    },
+  });
+})();
+</script>
