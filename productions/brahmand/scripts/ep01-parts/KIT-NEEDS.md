@@ -54,7 +54,7 @@ Rules for every asset (from the decision log and the style frame):
 | 41 | Lit Sun (`sun`) | 7.05 | 3 shots (7.05, 7.08, O.01) | Shader Sun (or NASA/SDO image, credit NASA/SDO) with a photon leaving it and an 8.3 min timer; blink-out variant for the Episode 2 tease. | new (planet module variant) | own shader or NASA/SDO |
 | 42 | Andromeda (`andromeda`) | 7.06 | 1 shots (7.06) | Hubble M31 mosaic (credit to check) or a shader galaxy; naked-eye smudge view. | new | if the photo is used: NASA, ESA, J. Dalcanton (University of Washington, USA), B. F. Williams (University of Washington, USA), L. C. Johnson (University of Washington, USA), the PHAT team, and R. Gendler (esahubble.org/images/heic1502a, CC BY 4.0, full credit on screen) |
 | 43 | Timeline rewind (`timeline-card`) | 7.06 | 1 shots (7.06) | Vertical timeline rewinding 2.5 million years to a stone-tool icon. | new | own work |
-| 44 | End screen (long cut) (`end-screen`) | O.01 | 1 shots (O.01) | Next-episode card + YouTube end-screen layout (subscribe + 1 video), drifting party balloons. | new | brand |
+| 44 | End screen (long cut) (`end-screen`) | O.01 | 1 shots (O.01) | Next-episode card in the left half + the YouTube end-screen layout over the last 20 s (playlist Shuru yahan se, one video element, Subscribe) in a right-half zone, x 1000 to 1860, y 90 to 990 of 1920x1080, that no outro text, face, caption or card enters; drifting party balloons in the left half. | new | brand |
 | 45 | Episode title card (long cut) (`title-card`) | C.03 | 1 shots (C.03) | TIME TRAVEL: IS IT REAL? with a Roman BRAHMAND lockup. | new (needs a Roman-only wordmark lockup) | brand |
 
 Kit ids defined but not used by the 7 parts: speed-bar (kept for bonus Short B5, Parker Solar Probe).

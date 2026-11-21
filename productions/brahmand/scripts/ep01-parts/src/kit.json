@@ -45,5 +45,5 @@
  "timeline-card": {"name": "Timeline rewind", "what": "Vertical timeline rewinding 2.5 million years to a stone-tool icon.", "status": "new", "credit": "own work"},
  "title-card":    {"name": "Episode title card (long cut)", "what": "TIME TRAVEL: IS IT REAL? with a Roman BRAHMAND lockup.", "status": "new (needs a Roman-only wordmark lockup)", "credit": "brand"},
  "subscribe-pill": {"name": "Subscribe pill (long cut)", "what": "Small animated 'Subscribe' pill, no bell spam, no arrows.", "status": "new", "credit": "brand"},
- "end-screen":    {"name": "End screen (long cut)", "what": "Next-episode card + YouTube end-screen layout (subscribe + 1 video), drifting party balloons.", "status": "new", "credit": "brand"}
+ "end-screen":    {"name": "End screen (long cut)", "what": "Next-episode card in the left half + the YouTube end-screen layout over the last 20 s (playlist Shuru yahan se, one video element, Subscribe) in a right-half zone, x 1000 to 1860, y 90 to 990 of 1920x1080, that no outro text, face, caption or card enters; drifting party balloons in the left half.", "status": "new", "credit": "brand"}
 }

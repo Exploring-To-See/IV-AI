@@ -9,7 +9,8 @@
     "cover": "productions/brahmand/parts/ep01-part1/cover/README.md",
     "carousels": "productions/brahmand/launch/week-01/carousels.json",
     "facts": "productions/brahmand/scripts/ep01-parts/src/facts.json",
-    "engagement": "productions/brahmand/launch/ENGAGEMENT.md"
+    "engagement": "productions/brahmand/launch/ENGAGEMENT.md",
+    "setup": "productions/brahmand/launch/SETUP.md"
   },
   "limits": {
     "ig_hashtags_max": 5,
@@ -22,7 +23,15 @@
     "short_min_s": 90,
     "short_max_s": 180,
     "ig_in_app_warn_s": 90,
-    "cover_frame_s": 1
+    "cover_frame_s": 1,
+    "_end_screen_source": "YouTube Help 6388789 (end screens) and 6140493 (cards), both read 22 Nov 2026, pages undated: end screen in the last 5 to 20 s of a video at least 25 s long, up to 4 elements on 16:9, link element only in YPP; up to 5 cards, card types video, playlist, channel, link (link only in YPP); card teasers are suppressed during the end screen. Neither page states a teaser character limit or a minimum element duration: card_teaser_max and end_screen_element_min_s are house caps.",
+    "yt_end_screen_min_s": 5,
+    "yt_end_screen_max_s": 20,
+    "yt_end_screen_elements_max": 4,
+    "yt_cards_max": 5,
+    "end_screen_element_min_s": 5,
+    "card_teaser_max": 30,
+    "ypp": false
   },
   "specs": {
     "youtube_short": {
@@ -663,7 +672,138 @@
       "#IVAIBrahmand"
     ],
     "pinned_comment": "Ek sawaal: ticket mile, rocket mein 1 saal, dharti par 10 saal beet jaayenge. Jaoge? Haan ya na, aur kyun? 👇\n\nOur arithmetic (with formulas):\n- ISS, 6 months: v²/2c² minus gh/c² ≈ 2.85 × 10⁻¹⁰ × 6 months ≈ 4.5 ms\n- Head vs feet (1.75 m), 79 years: g·h/c² × time ≈ 476 ns (NIST's 33 cm = 90 ns, same formula)\n- Muon without time dilation: 299,792 km/s × 2.2 µs ≈ 660 m\n- 99.5% of light speed: 1/√(1 − 0.995²) ≈ 10×\nSpot a mistake? Tell us and we'll fix it.",
-    "end_screen": "Subscribe + one video element (Ep 02 Part 1 once it is public; until then the Part 1 Short) (check in app)",
+    "link_targets": [
+      {
+        "id": "pl-shuru",
+        "kind": "playlist",
+        "name": "Shuru yahan se: Brahmand ki pehli 5 kahaniyan",
+        "live_at_launch": true,
+        "needs": "Created and set Public before Saturday 19:00 (SETUP 1.4 and the launch checklist), with this video in it. Holds only Ep 01 until Ep 02 joins."
+      },
+      {
+        "id": "pl-shorts",
+        "kind": "playlist",
+        "name": "Brahmand Shorts: 1 Minute Mein",
+        "live_at_launch": true,
+        "needs": "Created and set Public before Part 1 (SETUP 1.4); add each Part as it goes up, so Parts 1 to 7 are in it by Saturday 09:00."
+      },
+      {
+        "id": "best-for-viewer",
+        "kind": "auto",
+        "name": "Best for viewer (YouTube picks a video from this channel for each viewer)",
+        "live_at_launch": true,
+        "needs": "Nothing: a Studio option on the video element (Help 6388789)."
+      },
+      {
+        "id": "ep02",
+        "kind": "video",
+        "name": "Ep 02: What if the Sun vanished for 1 second?",
+        "live_at_launch": false,
+        "needs": "Not written yet (teased in the outro only)."
+      },
+      {
+        "id": "b1",
+        "kind": "short",
+        "name": "Bonus Short B1: Interstellar's 23 Years: The Drama Is Hollywood's, the Idea Is Einstein's",
+        "live_at_launch": false,
+        "needs": "Planned in PARTS.md section 4 (F41, F42); not made."
+      }
+    ],
+    "end_screen": {
+      "window_s": [
+        801.22,
+        821.22
+      ],
+      "why": "SETUP 1.5 asks for the last 20 s. The outro is 20.6 s (13:20.6 to 13:41.2), so a 20 s end screen covers only the outro, never a chapter. Elements build in three steps so each lands on its own line.",
+      "layout": "16:9, 1920x1080. Right half x 1000 to 1860, y 90 to 990 is the end-screen zone for the whole outro: no text, face, caption or the next-episode card enters it. Left half x 60 to 960: the two-shot, the comment bubble, the next-episode card and any burned-in captions (SETUP 1.5 keeps them on Shorts only) (parts.src O.01, kit.json end-screen). The uploaded subtitle track is drawn by the player near the bottom and is not ours to place: check that it does not sit on the lower element. Snap the elements to Studio's grid inside the zone; element sizes are not on the Help page (check in app).",
+      "elements": [
+        {
+          "type": "playlist",
+          "target": "pl-shuru",
+          "start_s": 801.22,
+          "cue": "during IV-AI's comment ask (13:20.6 to 13:28.0): the start-here path appears first",
+          "place": "right zone, top"
+        },
+        {
+          "type": "video",
+          "target": "best-for-viewer",
+          "start_s": 808.22,
+          "cue": "Ishu's line 'agli baar ka sawaal' (13:28.3), with the next-episode card in the left half",
+          "place": "right zone, bottom",
+          "switch_to": "ep02",
+          "switch_when": "Ep 02 is public: change this element to Choose specific video, Ep 02 (one edit, then never again)"
+        },
+        {
+          "type": "subscribe",
+          "start_s": 814.22,
+          "cue": "the closing line 'Milte hain, Brahmand mein' (13:34.3)",
+          "place": "right zone, middle, between the two boxes"
+        }
+      ],
+      "note": "Not on made-for-kids videos (this video is not made for kids). Hidden on mobile web (not iPad), YouTube Music, Kids and 360 videos; viewers can hide it; it may show differently than designed (Help 6388789). No link element: that needs YPP (limits.ypp is false). (check in app)"
+    },
+    "cards": [
+      {
+        "id": "K1",
+        "t_s": 129.9,
+        "shot": "2.02",
+        "type": "playlist",
+        "target": "pl-shorts",
+        "teaser": "This story in 7 Shorts",
+        "status": "live",
+        "why": "Part 2 starts after its chapter card: tells a long-video viewer each chapter is also a Short they can send on."
+      },
+      {
+        "id": "K2",
+        "t_s": 575.1,
+        "shot": "5.07",
+        "type": "video",
+        "target": "part-5",
+        "teaser": "Share it: the GPS part",
+        "status": "live",
+        "why": "End of 'Your phone runs on Einstein', the most shareable fact (10 km a day); the Short is under 2 min. If Studio will not take a Short as a card target, point K2 at pl-shorts (the cards page does not mention Shorts; check in app)."
+      },
+      {
+        "id": "K3",
+        "t_s": 381,
+        "shot": "4.03",
+        "type": "video",
+        "target": "b1",
+        "teaser": "Interstellar's 23 years",
+        "status": "planned",
+        "activate_when": "Bonus Short B1 is public",
+        "why": "The 2 s black-hole flash on 'bhaari cheez ke paas': B1 holds the cut Interstellar section (F42)."
+      },
+      {
+        "id": "K4",
+        "t_s": 745.7,
+        "shot": "7.05",
+        "type": "video",
+        "target": "ep02",
+        "teaser": "Next: if the Sun vanished",
+        "status": "planned",
+        "activate_when": "Ep 02 is public (same day as the end-screen switch)",
+        "why": "IV-AI's line on the Sun's light taking time to reach us: Ep 02 asks what happens if the Sun vanished."
+      },
+      {
+        "id": "K5",
+        "t_s": 787.5,
+        "shot": "7.09",
+        "type": "playlist",
+        "target": "pl-shuru",
+        "teaser": "Start here: more stories",
+        "status": "planned",
+        "activate_when": "Shuru yahan se holds a second episode (Ep 02)",
+        "waits_for": "ep02",
+        "why": "Back to the party, the loop before the outro: the start-here path, once it holds more than this video."
+      }
+    ],
+    "end_screen_upkeep": [
+      "At upload (Saturday): end screen from the template above (3 elements, from 13:21.2); cards K1 and K2 only.",
+      "Before upload: re-time every card and element from the voiced long timeline; the times here come from timings.json, which is computed (2.45 words per second), not measured. Keep each card inside its named shot and outside the last 20 s.",
+      "When Bonus Short B1 is public: add card K3.",
+      "When Ep 02 is public: switch the video element to Ep 02, add card K4, add Ep 02 to Shuru yahan se, add card K5. That uses all 5 cards."
+    ],
     "after_publish": "Set every Part's Related video to this video (Shorts: Studio, Content, the Short, Related video). Needs YouTube advanced features on (SETUP section 4) and a public or unlisted target (YouTube Help 14075157). Then do the Saturday 19:00 switch (pinned-comment replies and bridge-line edits, its own section in this pack)",
     "ai_disclosure": {
       "value": "No",

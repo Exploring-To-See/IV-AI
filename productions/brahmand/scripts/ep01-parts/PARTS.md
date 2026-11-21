@@ -47,7 +47,7 @@ Each Short stands alone: frame 0 is already moving, the hook text (English) and 
 | Card + Part 5: Your phone runs on Einstein | 7:46 | 110.0 s | 1.5 s chapter card; Short-only hook/tease lines swapped for long-cut bridges |
 | Card + Part 6: A ticket to the future | 9:36 | 116.3 s | 1.5 s chapter card; Short-only hook/tease lines swapped for long-cut bridges |
 | Card + Part 7: Back to the past? And you see the past every night | 11:32 | 108.2 s | 1.5 s chapter card; Short-only hook/tease lines swapped for long-cut bridges |
-| Outro (long only) | 13:21 | 20.6 s | comment ask, next question, 5 s end-screen hold |
+| Outro (long only) | 13:21 | 20.6 s | comment ask, next question, 5 s closing hold; YouTube end screen over the last 20 s |
 | **Total** | | **13:41 (821 s)** | target 12 to 14 min |
 
 Chapters for the YouTube description:

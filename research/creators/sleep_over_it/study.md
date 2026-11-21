@@ -37,7 +37,7 @@ The two channels disagree on authority words and on title language, so neither i
 
 ## The same topic as Brahmand's episode 1
 - Sleep Over It: "समय यात्रा का रहस्य! क्या Time Travel सच में संभव है? The Mystery of Time Travel" (xqF0iPfiNvA, 38.8 min, early era, view count hidden).
-- Cosmion: "समय यात्रा का सच! Mystery Of Time Travel" (14dT6Zz4DBE, 33 min, early era, view count hidden).
+- Cosmion: "समय यात्रा का सच! Mystery Of Time Travel" (14dT6Zz4DBE, 33 min, early era, view count hidden in the listing; 302,261 views by exact-title search on 22 Nov 2026, see `../cosmionspace/study.md`).
 - Later, as statements, the time topics did better: "According To Physics, Your Past Still Exists" 97K (3.5×), "Why Time Only Moves In One Direction" 47K (1.7×), "Time Is Not Permanent And One Day It Will Simply Stop" 46K.
 
 ## Thumbnails (from `thumbnails.jpg`)

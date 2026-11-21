@@ -193,6 +193,92 @@ if (overIg.length) warn(`Parts ${overIg.join(", ")}: over ${L.ig_in_app_warn_s} 
   if (need(g, "made_for_kids", w) && g.made_for_kids.value !== "No") fail(`${w}: made_for_kids must be No`);
 }
 
+// ---- Long video: end screen and cards (YouTube Help 6388789 and 6140493; limits in pack.limits) ----
+// Targets: the long video's link_targets plus every Part's Short ("part-N"). Card times must sit inside their named
+// shot's long-cut window in timings.json, so a re-timed cut fails stale cards instead of moving them silently.
+const TARGETS = new Map();
+{
+  const g = pack.long;
+  const w = "Long video end screen";
+  const setup = pack.sources.setup ? fs.readFileSync(path.join(REPO, pack.sources.setup), "utf8") : "";
+  for (const t of g.link_targets || []) {
+    if (TARGETS.has(t.id)) fail(`${w}: target id ${t.id} listed twice`);
+    TARGETS.set(t.id, t);
+    noDeva(t.name, `${w}: target ${t.id} name`);
+    if (t.kind === "playlist" && !setup.includes("`" + t.name + "`")) fail(`${w}: playlist "${t.name}" is not word for word in SETUP.md 1.4`);
+  }
+  for (const p of pack.parts) TARGETS.set(`part-${p.part}`, { id: `part-${p.part}`, kind: "short", name: `Part ${p.part}: ${p.youtube_short?.title}`, live_at_launch: true });
+  const KINDS = { video: ["video", "short", "auto"], playlist: ["playlist"], subscribe: [], channel: ["channel"] };
+  const lim = (k, d) => (typeof L[k] === "number" ? L[k] : d);
+  const len_s = g.length_s;
+  const outroStart = timings.long_total_s - timings.outro_s;
+  const es = g.end_screen;
+  let win = null;
+  if (!es || typeof es !== "object" || !Array.isArray(es.window_s) || es.window_s.length !== 2) fail(`${w}: missing end_screen.window_s [start, end]`);
+  else {
+    const [a, b] = es.window_s;
+    win = [a, b];
+    const d = b - a;
+    if (Math.abs(b - len_s) > 0.05) fail(`${w}: window ends at ${b} s, not at the video's end (${len_s} s)`);
+    if (d < lim("yt_end_screen_min_s", 5) - 0.005) fail(`${w}: window ${d.toFixed(2)} s is shorter than ${lim("yt_end_screen_min_s", 5)} s`);
+    if (d > lim("yt_end_screen_max_s", 20) + 0.005) fail(`${w}: window ${d.toFixed(2)} s is longer than ${lim("yt_end_screen_max_s", 20)} s (end screens sit in the last 5 to 20 s)`);
+    if (a < outroStart - 0.05) fail(`${w}: window starts at ${a} s, before the outro (${outroStart.toFixed(2)} s): it would cover a chapter`);
+    const E = es.elements || [];
+    if (!E.length) fail(`${w}: no elements`);
+    if (E.length > lim("yt_end_screen_elements_max", 4)) fail(`${w}: ${E.length} elements > ${lim("yt_end_screen_elements_max", 4)} (16:9 cap)`);
+    E.forEach((e, i) => {
+      const we = `${w} element ${i + 1} (${e.type})`;
+      for (const s of strings(e)) noDeva(s, we);
+      if (e.type === "link") { if (L.ypp !== true) fail(`${we}: link elements need YPP (limits.ypp is not true)`); return; }
+      if (!(e.type in KINDS)) { fail(`${we}: unknown type (video, playlist, subscribe, channel)`); return; }
+      if (typeof e.start_s !== "number" || e.start_s < a - 0.005 || e.start_s > b) fail(`${we}: start_s ${e.start_s} outside the window ${a} to ${b}`);
+      else if (b - e.start_s < lim("end_screen_element_min_s", 5) - 0.005) fail(`${we}: on screen ${(b - e.start_s).toFixed(2)} s < ${lim("end_screen_element_min_s", 5)} s (house cap)`);
+      if (e.type === "subscribe") { if (e.target) fail(`${we}: subscribe takes no target`); return; }
+      const t = TARGETS.get(e.target);
+      if (!t) { fail(`${we}: target "${e.target}" is not a known playlist or video (link_targets or part-N)`); return; }
+      if (!KINDS[e.type].includes(t.kind)) fail(`${we}: a ${e.type} element cannot show ${t.id} (a ${t.kind})`);
+      if (!t.live_at_launch) fail(`${we}: target ${t.id} is not live at launch; put it in switch_to with switch_when instead`);
+      if (e.switch_to) {
+        const s = TARGETS.get(e.switch_to);
+        if (!s) fail(`${we}: switch_to "${e.switch_to}" is not a known target`);
+        else if (!KINDS[e.type].includes(s.kind)) fail(`${we}: switch_to ${s.id} is a ${s.kind}, not for a ${e.type} element`);
+        if (!e.switch_when) fail(`${we}: switch_to without switch_when`);
+      }
+    });
+    if (E.length && Math.abs(Math.min(...E.map((e) => e.start_s ?? Infinity)) - a) > 0.05) fail(`${w}: no element starts at the window start (${a} s); move the window or an element`);
+  }
+  // cards
+  const wc = "Long video cards";
+  const C = g.cards || [];
+  if (!Array.isArray(g.cards)) fail(`${wc}: missing cards array`);
+  if (C.length > lim("yt_cards_max", 5)) fail(`${wc}: ${C.length} cards (live and planned) > ${lim("yt_cards_max", 5)} per video`);
+  const shotL = new Map(timings.parts.flatMap((p) => p.shots.filter((s) => s.L).map((s) => [s.id, s.L])));
+  const ids = new Set();
+  for (const c of C) {
+    const w2 = `${wc} ${c.id}`;
+    if (ids.has(c.id)) fail(`${w2}: id used twice`);
+    ids.add(c.id);
+    for (const s of strings(c)) noDeva(s, w2);
+    if (typeof c.t_s !== "number" || c.t_s < 0 || c.t_s > len_s) fail(`${w2}: t_s ${c.t_s} outside 0 to ${len_s} s`);
+    else if (win && c.t_s >= win[0]) fail(`${w2}: at ${c.t_s} s, inside the end screen (${win[0]} to ${win[1]} s), where card teasers are suppressed`);
+    const sw = shotL.get(c.shot);
+    if (!sw) fail(`${w2}: shot "${c.shot}" has no long-cut window in timings.json`);
+    else if (c.t_s < sw[0] || c.t_s > sw[1]) fail(`${w2}: t_s ${c.t_s} is outside shot ${c.shot} (${sw[0]} to ${sw[1]} s in the long cut): re-time the card`);
+    if (c.type === "link") { if (L.ypp !== true) fail(`${w2}: link cards need YPP (limits.ypp is not true)`); continue; }
+    if (!["video", "playlist", "channel"].includes(c.type)) { fail(`${w2}: unknown card type ${c.type}`); continue; }
+    const t = TARGETS.get(c.target);
+    if (!t) { fail(`${w2}: target "${c.target}" is not a known playlist or video (link_targets or part-N)`); continue; }
+    if (t.kind === "auto" || !KINDS[c.type].includes(t.kind)) fail(`${w2}: a ${c.type} card cannot point to ${t.id} (a ${t.kind})`);
+    if (need(c, "teaser", w2) && len(c.teaser) > lim("card_teaser_max", 30)) fail(`${w2}: teaser ${len(c.teaser)} chars > ${lim("card_teaser_max", 30)} (house cap)`);
+    if (c.teaser && /[\u2014\u2013]/.test(c.teaser)) fail(`${w2}: teaser has an em or en dash (house style: use a colon or comma)`);
+    if (c.status === "live") { if (!t.live_at_launch) fail(`${w2}: status live, but ${t.id} does not exist at launch (make it planned with activate_when)`); }
+    else if (c.status === "planned") { if (!c.activate_when) fail(`${w2}: planned card without activate_when`); const wt = c.waits_for ? TARGETS.get(c.waits_for) : t;
+      if (!wt) fail(`${w2}: waits_for "${c.waits_for}" is not a known target`);
+      else if (wt.live_at_launch) warn(`${w2}: planned, but ${wt.id} is live at launch: make it live`); }
+    else fail(`${w2}: status must be live or planned`);
+  }
+}
+
 // ---- Carousels and community posts (carousels.json) ----
 const CAROUSELS = ci > 0 ? path.resolve(process.argv[ci + 1]) : pack.sources.carousels ? path.join(REPO, pack.sources.carousels) : path.join(path.dirname(PACK), "carousels.json");
 const car = JSON.parse(fs.readFileSync(CAROUSELS, "utf8"));
@@ -438,12 +524,31 @@ function render() {
   o.push(`| Title (${len(g.title)} chars; Test & Compare titles 1-3 in POSTING.md) | ${esc(g.title)} |`);
   o.push(`| Thumbnail | ${esc(g.thumbnail)} |`);
   o.push(`| Hashtags (${g.hashtags.length}; YouTube shows up to 3) | ${g.hashtags.join(" ")} |`);
-  o.push(`| End screen | ${esc(g.end_screen)} |`);
+  o.push(`| End screen | ${g.end_screen.elements.length} elements over the last ${(g.end_screen.window_s[1] - g.end_screen.window_s[0]).toFixed(0)} s; see "End screen and cards" below |`);
   o.push(`| After publishing | ${esc(g.after_publish)} |`);
   o.push(`| AI disclosure | ${esc(g.ai_disclosure.value)} (see section 3) |`);
   o.push(`| Made for kids | ${g.made_for_kids.value} |`);
   o.push(`| Comment keyword | ${esc(g.comment_keyword)} |`, "");
   o.push(`Description (${len(g.description)} chars):`, code(g.description), "", "Pinned comment:", code(g.pinned_comment), "");
+  {
+    const es = g.end_screen;
+    const mmss = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
+    const tname = (id) => esc(TARGETS.get(id)?.name || id);
+    o.push("### End screen and cards", "");
+    o.push(`> ${esc(L._end_screen_source)}`, "");
+    o.push(`End screen: ${mmss(es.window_s[0])} to ${mmss(es.window_s[1])} (${(es.window_s[1] - es.window_s[0]).toFixed(1)} s). ${esc(es.why)}`, "", `Layout: ${esc(es.layout)}`, "");
+    o.push("| # | Element | Shows | From | On screen | Cue | Place | Later |", "|---|---|---|---|---|---|---|---|");
+    es.elements.forEach((e, i) => o.push(`| E${i + 1} | ${e.type} | ${e.target ? tname(e.target) : "Subscribe button"} | ${mmss(e.start_s)} | ${(es.window_s[1] - e.start_s).toFixed(1)} s | ${esc(e.cue || "")} | ${esc(e.place || "")} | ${e.switch_to ? `${esc(e.switch_when)}` : ""} |`));
+    o.push("", `Note: ${esc(es.note)}`, "");
+    o.push(`Cards (${g.cards.length} of ${L.yt_cards_max}; ${g.cards.filter((c) => c.status === "live").length} at upload, the rest when their target is public):`, "");
+    o.push("| Card | At | Shot | Type | Points to | Teaser (chars) | Status | Why |", "|---|---|---|---|---|---|---|---|");
+    for (const c of [...g.cards].sort((a, b) => a.t_s - b.t_s)) o.push(`| ${c.id} | ${mmss(c.t_s)} | ${c.shot} | ${c.type} | ${tname(c.target)} | ${esc(c.teaser)} (${len(c.teaser)}/${L.card_teaser_max}) | ${c.status === "live" ? "at upload" : `planned: ${esc(c.activate_when)}`} | ${esc(c.why)} |`);
+    o.push("", "Targets:", "");
+    for (const t of g.link_targets) o.push(`- \`${t.id}\` (${t.kind}${t.live_at_launch ? ", live at launch" : ", not yet"}): ${esc(t.name)}${/[.?!]$/.test(t.name) ? "" : "."} ${esc(t.needs)}`);
+    o.push("- `part-1` to `part-7` (Shorts): the week's Parts, all public by Saturday 09:00.", "", "Upkeep:", "");
+    g.end_screen_upkeep.forEach((x, i) => o.push(`${i + 1}. ${x}`));
+    o.push("");
+  }
   o.push("## Carousels and community posts", "");
   o.push(`> From \`carousels.json\` (${esc(car.written)}). The designer renders each slide from that file (its \`_schema\` names every field); quiz answers below are for the DM only and never go on a slide. ${esc(car.limits?._source || "")}`, "");
   o.push("| Deck | Day | Slot | Slides | Keyword | Hashtags |", "|---|---|---|---|---|---|");
@@ -481,7 +586,7 @@ function render() {
     }
     o.push(`DM for ${d.keyword} (save in the phone's notes under ${d.keyword}):`, code(d.dm), "", `DM note: ${d.dm_note}`, "");
   }
-  o.push("## Checker", "", "`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, a Part whose YouTube description, Instagram caption or Facebook caption has no bridge to the long video (a line naming the full story or poori kahani and its 7 pm hour, plus the day for Parts posted before Saturday and \"tonight\" for Part 7), any Part 7 copy that says the long video is already up before its 19:00 slot, a Saturday-switch reply that holds a link or placeholder, and a stale PACK.md. For the carousels (`carousels.json`) it fails on: any Devanagari or income words anywhere in a deck (slides, alt text, caption, YouTube Post, DM); a slide count outside 5-10, a cover that is not first or a cta that is not last; a fact id not in `facts.json`; a number on a slide (or in a quiz's right option and answer line) that is not in the claims of its fact rows (commas normalised), or a big number stated as exact where the row says about; a fact slide with no source, a unit over 5 words, a body over 30 words or not exactly one bold phrase; a hook over 8 words; a speaker or pose outside the cast's list; a quiz slide without exactly 3 options or whose answer is not one of them, or that gives the answer away; more than one comment keyword in a deck, or the keyword missing from the cta slide, the caption or the DM, or asked for on YouTube (no DMs there); Instagram hashtags over 5 or a link in the caption; a DM without the safety line from ENGAGEMENT.md 1.2, the \\\"Poori kahani:\\\" line, the Team Brahmand sign-off, a source URL for every fact used, or the slide text word for word; a deck posted before the long video without the dated bridge, or saying it is already up; a deck posted after it without the Saturday switch line; a YouTube quiz Post outside the limits read on YouTube Help. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.", "");
+  o.push("## Checker", "", "`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, a Part whose YouTube description, Instagram caption or Facebook caption has no bridge to the long video (a line naming the full story or poori kahani and its 7 pm hour, plus the day for Parts posted before Saturday and \"tonight\" for Part 7), any Part 7 copy that says the long video is already up before its 19:00 slot, a Saturday-switch reply that holds a link or placeholder, and a stale PACK.md. For the long video's end screen and cards it fails on: an end screen shorter than 5 s, longer than 20 s, not ending at the video's end or starting before the outro; more than 4 elements, or no element at the window start; a link element or link card (needs YPP); an element on screen under 5 s (house cap); more than 5 cards (live and planned together); a card time outside the video, inside the end screen, or outside its named shot in `timings.json`; a target that is not a known playlist or video (`link_targets` or a Part), a card or element type that cannot show it, or a target that does not exist at launch on a live card or element; a playlist name that is not word for word in SETUP.md 1.4; a teaser over 30 characters (house cap), an em or en dash, or any Devanagari. For the carousels (`carousels.json`) it fails on: any Devanagari or income words anywhere in a deck (slides, alt text, caption, YouTube Post, DM); a slide count outside 5-10, a cover that is not first or a cta that is not last; a fact id not in `facts.json`; a number on a slide (or in a quiz's right option and answer line) that is not in the claims of its fact rows (commas normalised), or a big number stated as exact where the row says about; a fact slide with no source, a unit over 5 words, a body over 30 words or not exactly one bold phrase; a hook over 8 words; a speaker or pose outside the cast's list; a quiz slide without exactly 3 options or whose answer is not one of them, or that gives the answer away; more than one comment keyword in a deck, or the keyword missing from the cta slide, the caption or the DM, or asked for on YouTube (no DMs there); Instagram hashtags over 5 or a link in the caption; a DM without the safety line from ENGAGEMENT.md 1.2, the \\\"Poori kahani:\\\" line, the Team Brahmand sign-off, a source URL for every fact used, or the slide text word for word; a deck posted before the long video without the dated bridge, or saying it is already up; a deck posted after it without the Saturday switch line; a YouTube quiz Post outside the limits read on YouTube Help. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.", "");
   return o.join("\n");
 }
 let md = null;

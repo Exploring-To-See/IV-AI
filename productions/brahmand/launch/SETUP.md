@@ -118,7 +118,7 @@ Names put the searchable phrase first (claude-youtube `seo`: mobile cuts titles 
   ```
   (3 hashtags. YouTube shows "up to three hashtags that are considered most engaging" by the title, and if a video has more than 60 hashtags it ignores every one of them: YouTube Help 6390658, read 7 Nov 2026. The earlier "more than 15" here was wrong.)
 - **Subtitles:** upload the Hindi (Devanagari) track made from the TTS text, so search can read every word. Burned-in Roman Hinglish captions stay on Shorts only.
-- **End screen** (last 20 s): next episode in the same playlist + "Shuru yahan se" playlist + subscribe. **Cards** where another episode's topic comes up (each script names its card moments).
+- **End screen** (last 20 s): next episode in the same playlist + "Shuru yahan se" playlist + subscribe. Until the next episode is public, the video element is "Best for viewer" (switch it to the next episode the day it goes up). No link element before YPP. Keep the outro's own text, faces and captions out of the right half, where the elements sit. **Cards** where another episode's topic comes up (each script names its card moments): at most 5, none in the last 20 s (card teasers are hidden during the end screen), only to public videos or playlists; a card whose target is not public yet waits in the pack as planned. Ep 01's are in `week-01/pack.json` (`long.end_screen`, `long.cards`), checked by `check-pack.mjs` (YouTube Help 6388789 and 6140493, read 22 Nov 2026).
 - **Pinned comment** from the script (a question plus "galti dikhe toh batao").
 - **Made for kids:** No.
 - **Altered or synthetic content** and AI: see 1.6.

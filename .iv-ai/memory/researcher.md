@@ -27,3 +27,7 @@
 - 2026-11-16: in unattended runs bbc.co.uk, arstechnica.com and sciencealert.com stop on a permission prompt when the URL came from a fetched page; RNZ republishes BBC stories and loads. ui.adsabs.harvard.edu abstracts load where journals.aps.org gives 403; pdglive.lbl.gov, arxiv.org PDFs, plato.stanford.edu, varsity.co.uk, euronews.com, livescience.com, nbcnews.com, geneseo.edu load.
 - 2026-11-16: for an old paper's full text, search its title plus a quoted phrase: it found a university-hosted PDF (lweb.cfa.harvard.edu).
 - 2026-11-16: yt-dlp 2026.10.26 per-video page: bot check on the first try (seventh run, LkC0rkA0sxo); results-URL listings still work.
+- 2026-11-22: a channel /videos listing hides some view counts (36 of 115 on Cosmion); exact-title results-URL searches (match by id, 9 s apart) returned exact counts for 29. Never call a hidden-count video "low view" without checking (Cosmion's time-travel video had 302K).
+- 2026-11-22: yt-dlp 2026.10.26 per-video page gave a 429 then the bot check on the first try (6AmE_Hq6uQ0); the 19 and 21 Nov caption reads were the exception.
+- 2026-11-22: havoptic.com/r/claude-code-<version> was ahead of Releasebot (2.1.330 on 22 Nov); hyperframes.heygen.com/changelog is the official HyperFrames changelog, over 1.3M characters, newest first.
+- 2026-11-22: searchenginejournal.com stops on an unanswered permission prompt in unattended runs (use ppc.land or YouTube Help); skool.com search hits can be unrelated landing pages.

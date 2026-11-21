@@ -646,7 +646,7 @@ Poori kahani ab ek video mein hai, YouTube par: IV-AI Brahmand channel par dekho
 | Title (62 chars; Test & Compare titles 1-3 in POSTING.md) | Time Travel to the Future Is Already Proven. The Past? \| Hindi |
 | Thumbnail | A (thumb-ep01-a-time-travel-real.png). Test & Compare: titles 1-3 with thumbnail A first (TITLES.md section 3) |
 | Hashtags (5; YouTube shows up to 3) | #TimeTravel #Einstein #Hindi #Science #IVAIBrahmand |
-| End screen | Subscribe + one video element (Ep 02 Part 1 once it is public; until then the Part 1 Short) (check in app) |
+| End screen | 3 elements over the last 20 s; see "End screen and cards" below |
 | After publishing | Set every Part's Related video to this video (Shorts: Studio, Content, the Short, Related video). Needs YouTube advanced features on (SETUP section 4) and a public or unlisted target (YouTube Help 14075157). Then do the Saturday 19:00 switch (pinned-comment replies and bridge-line edits, its own section in this pack) |
 | AI disclosure | No (see section 3) |
 | Made for kids | No |
@@ -711,6 +711,48 @@ Our arithmetic (with formulas):
 - 99.5% of light speed: 1/√(1 − 0.995²) ≈ 10×
 Spot a mistake? Tell us and we'll fix it.
 ```
+
+### End screen and cards
+
+> YouTube Help 6388789 (end screens) and 6140493 (cards), both read 22 Nov 2026, pages undated: end screen in the last 5 to 20 s of a video at least 25 s long, up to 4 elements on 16:9, link element only in YPP; up to 5 cards, card types video, playlist, channel, link (link only in YPP); card teasers are suppressed during the end screen. Neither page states a teaser character limit or a minimum element duration: card_teaser_max and end_screen_element_min_s are house caps.
+
+End screen: 13:21.2 to 13:41.2 (20.0 s). SETUP 1.5 asks for the last 20 s. The outro is 20.6 s (13:20.6 to 13:41.2), so a 20 s end screen covers only the outro, never a chapter. Elements build in three steps so each lands on its own line.
+
+Layout: 16:9, 1920x1080. Right half x 1000 to 1860, y 90 to 990 is the end-screen zone for the whole outro: no text, face, caption or the next-episode card enters it. Left half x 60 to 960: the two-shot, the comment bubble, the next-episode card and any burned-in captions (SETUP 1.5 keeps them on Shorts only) (parts.src O.01, kit.json end-screen). The uploaded subtitle track is drawn by the player near the bottom and is not ours to place: check that it does not sit on the lower element. Snap the elements to Studio's grid inside the zone; element sizes are not on the Help page (check in app).
+
+| # | Element | Shows | From | On screen | Cue | Place | Later |
+|---|---|---|---|---|---|---|---|
+| E1 | playlist | Shuru yahan se: Brahmand ki pehli 5 kahaniyan | 13:21.2 | 20.0 s | during IV-AI's comment ask (13:20.6 to 13:28.0): the start-here path appears first | right zone, top |  |
+| E2 | video | Best for viewer (YouTube picks a video from this channel for each viewer) | 13:28.2 | 13.0 s | Ishu's line 'agli baar ka sawaal' (13:28.3), with the next-episode card in the left half | right zone, bottom | Ep 02 is public: change this element to Choose specific video, Ep 02 (one edit, then never again) |
+| E3 | subscribe | Subscribe button | 13:34.2 | 7.0 s | the closing line 'Milte hain, Brahmand mein' (13:34.3) | right zone, middle, between the two boxes |  |
+
+Note: Not on made-for-kids videos (this video is not made for kids). Hidden on mobile web (not iPad), YouTube Music, Kids and 360 videos; viewers can hide it; it may show differently than designed (Help 6388789). No link element: that needs YPP (limits.ypp is false). (check in app)
+
+Cards (5 of 5; 2 at upload, the rest when their target is public):
+
+| Card | At | Shot | Type | Points to | Teaser (chars) | Status | Why |
+|---|---|---|---|---|---|---|---|
+| K1 | 2:09.9 | 2.02 | playlist | Brahmand Shorts: 1 Minute Mein | This story in 7 Shorts (22/30) | at upload | Part 2 starts after its chapter card: tells a long-video viewer each chapter is also a Short they can send on. |
+| K3 | 6:21.0 | 4.03 | video | Bonus Short B1: Interstellar's 23 Years: The Drama Is Hollywood's, the Idea Is Einstein's | Interstellar's 23 years (23/30) | planned: Bonus Short B1 is public | The 2 s black-hole flash on 'bhaari cheez ke paas': B1 holds the cut Interstellar section (F42). |
+| K2 | 9:35.1 | 5.07 | video | Part 5: Without Einstein, Your Map Would Drift 10 km a Day \| Hindi | Share it: the GPS part (22/30) | at upload | End of 'Your phone runs on Einstein', the most shareable fact (10 km a day); the Short is under 2 min. If Studio will not take a Short as a card target, point K2 at pl-shorts (the cards page does not mention Shorts; check in app). |
+| K4 | 12:25.7 | 7.05 | video | Ep 02: What if the Sun vanished for 1 second? | Next: if the Sun vanished (25/30) | planned: Ep 02 is public (same day as the end-screen switch) | IV-AI's line on the Sun's light taking time to reach us: Ep 02 asks what happens if the Sun vanished. |
+| K5 | 13:07.5 | 7.09 | playlist | Shuru yahan se: Brahmand ki pehli 5 kahaniyan | Start here: more stories (24/30) | planned: Shuru yahan se holds a second episode (Ep 02) | Back to the party, the loop before the outro: the start-here path, once it holds more than this video. |
+
+Targets:
+
+- `pl-shuru` (playlist, live at launch): Shuru yahan se: Brahmand ki pehli 5 kahaniyan. Created and set Public before Saturday 19:00 (SETUP 1.4 and the launch checklist), with this video in it. Holds only Ep 01 until Ep 02 joins.
+- `pl-shorts` (playlist, live at launch): Brahmand Shorts: 1 Minute Mein. Created and set Public before Part 1 (SETUP 1.4); add each Part as it goes up, so Parts 1 to 7 are in it by Saturday 09:00.
+- `best-for-viewer` (auto, live at launch): Best for viewer (YouTube picks a video from this channel for each viewer). Nothing: a Studio option on the video element (Help 6388789).
+- `ep02` (video, not yet): Ep 02: What if the Sun vanished for 1 second? Not written yet (teased in the outro only).
+- `b1` (short, not yet): Bonus Short B1: Interstellar's 23 Years: The Drama Is Hollywood's, the Idea Is Einstein's. Planned in PARTS.md section 4 (F41, F42); not made.
+- `part-1` to `part-7` (Shorts): the week's Parts, all public by Saturday 09:00.
+
+Upkeep:
+
+1. At upload (Saturday): end screen from the template above (3 elements, from 13:21.2); cards K1 and K2 only.
+2. Before upload: re-time every card and element from the voiced long timeline; the times here come from timings.json, which is computed (2.45 words per second), not measured. Keep each card inside its named shot and outside the last 20 s.
+3. When Bonus Short B1 is public: add card K3.
+4. When Ep 02 is public: switch the video element to Ep 02, add card K4, add Ep 02 to Shuru yahan se, add card K5. That uses all 5 cards.
 
 ## Carousels and community posts
 
@@ -884,4 +926,4 @@ DM note: The long video is public by Sunday: paste its URL in place of [long vid
 
 ## Checker
 
-`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, a Part whose YouTube description, Instagram caption or Facebook caption has no bridge to the long video (a line naming the full story or poori kahani and its 7 pm hour, plus the day for Parts posted before Saturday and "tonight" for Part 7), any Part 7 copy that says the long video is already up before its 19:00 slot, a Saturday-switch reply that holds a link or placeholder, and a stale PACK.md. For the carousels (`carousels.json`) it fails on: any Devanagari or income words anywhere in a deck (slides, alt text, caption, YouTube Post, DM); a slide count outside 5-10, a cover that is not first or a cta that is not last; a fact id not in `facts.json`; a number on a slide (or in a quiz's right option and answer line) that is not in the claims of its fact rows (commas normalised), or a big number stated as exact where the row says about; a fact slide with no source, a unit over 5 words, a body over 30 words or not exactly one bold phrase; a hook over 8 words; a speaker or pose outside the cast's list; a quiz slide without exactly 3 options or whose answer is not one of them, or that gives the answer away; more than one comment keyword in a deck, or the keyword missing from the cta slide, the caption or the DM, or asked for on YouTube (no DMs there); Instagram hashtags over 5 or a link in the caption; a DM without the safety line from ENGAGEMENT.md 1.2, the \"Poori kahani:\" line, the Team Brahmand sign-off, a source URL for every fact used, or the slide text word for word; a deck posted before the long video without the dated bridge, or saying it is already up; a deck posted after it without the Saturday switch line; a YouTube quiz Post outside the limits read on YouTube Help. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.
+`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, a Part whose YouTube description, Instagram caption or Facebook caption has no bridge to the long video (a line naming the full story or poori kahani and its 7 pm hour, plus the day for Parts posted before Saturday and "tonight" for Part 7), any Part 7 copy that says the long video is already up before its 19:00 slot, a Saturday-switch reply that holds a link or placeholder, and a stale PACK.md. For the long video's end screen and cards it fails on: an end screen shorter than 5 s, longer than 20 s, not ending at the video's end or starting before the outro; more than 4 elements, or no element at the window start; a link element or link card (needs YPP); an element on screen under 5 s (house cap); more than 5 cards (live and planned together); a card time outside the video, inside the end screen, or outside its named shot in `timings.json`; a target that is not a known playlist or video (`link_targets` or a Part), a card or element type that cannot show it, or a target that does not exist at launch on a live card or element; a playlist name that is not word for word in SETUP.md 1.4; a teaser over 30 characters (house cap), an em or en dash, or any Devanagari. For the carousels (`carousels.json`) it fails on: any Devanagari or income words anywhere in a deck (slides, alt text, caption, YouTube Post, DM); a slide count outside 5-10, a cover that is not first or a cta that is not last; a fact id not in `facts.json`; a number on a slide (or in a quiz's right option and answer line) that is not in the claims of its fact rows (commas normalised), or a big number stated as exact where the row says about; a fact slide with no source, a unit over 5 words, a body over 30 words or not exactly one bold phrase; a hook over 8 words; a speaker or pose outside the cast's list; a quiz slide without exactly 3 options or whose answer is not one of them, or that gives the answer away; more than one comment keyword in a deck, or the keyword missing from the cta slide, the caption or the DM, or asked for on YouTube (no DMs there); Instagram hashtags over 5 or a link in the caption; a DM without the safety line from ENGAGEMENT.md 1.2, the \"Poori kahani:\" line, the Team Brahmand sign-off, a source URL for every fact used, or the slide text word for word; a deck posted before the long video without the dated bridge, or saying it is already up; a deck posted after it without the Saturday switch line; a YouTube quiz Post outside the limits read on YouTube Help. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.

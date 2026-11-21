@@ -525,7 +525,7 @@ ISHU[L]: या फिर, भविष्य वालों को इनव�
 
 # OUTRO | Outro (long video only) | Outro: a question for you
 ## O.01 | Ask, next episode, end screen | hold=5.0 | kit=rooftop,ishu,ivai,end-screen,sun | from=8.4
-V [CHAR] Both to camera, wide two-shot; IV-AI gestures to a comment-bubble graphic; on Ishu's line the next-episode card "What if the Sun vanished for 1 second?" with a Sun that blinks out. The YouTube end screen (subscribe + 1 video slot) builds over the last 5 s hold and the closing line, calm music; the party balloons drift across so the loop to the cold open feels natural.
+V [CHAR] Both to camera, wide two-shot framed in the left half (x 60 to 960 of 1920) for the whole outro; IV-AI gestures to a comment-bubble graphic; on Ishu's line the next-episode card "What if the Sun vanished for 1 second?" with a Sun that blinks out, also in the left half; if the long cut burns in captions (SETUP 1.5 keeps them on Shorts only), they stay in the left half too. The right half (x 1000 to 1860, y 90 to 990) stays clear of text, faces and the card: the YouTube end screen fills it over the last 20 s (13:21.2 to 13:41.2), building in three steps: the "Shuru yahan se" playlist at 13:21.2, a video element at 13:28.2 on Ishu's line, Subscribe at 13:34.2 on the closing line, then the 5 s hold (week-01 pack.json, long.end_screen). Calm music; the party balloons drift across the left half so the loop to the cold open feels natural.
 R Long video only.
 IVAI[L,E]: सवाल तुमसे। अगर तुम भविष्य से देख रहे हो, तो कमेंट में बताना, वहाँ क्या चल रहा है।
 ~ Sawaal tumse: agar tum *future se* dekh rahe ho, toh *comment* mein batana, wahan kya chal raha hai.

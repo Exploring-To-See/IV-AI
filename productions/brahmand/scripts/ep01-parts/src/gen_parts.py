@@ -456,7 +456,7 @@ def main():
     long_rows = ["| Segment | Starts | Length | Notes |", "|---|---|---|---|", f"| Cold open (long only) | 0:00 | {cold['len_L']:.1f} s | flash-forwards, the big question, title card |"]
     for p in parts:
         long_rows.append(f"| Card + Part {p['num']}: {p['chapter_en']} | {ts(p['start_L'])} | {p['len_L']:.1f} s | {CARD} s chapter card; Short-only hook/tease lines swapped for long-cut bridges |")
-    long_rows.append(f"| Outro (long only) | {ts(outro['start_L'])} | {outro['len_L']:.1f} s | comment ask, next question, 5 s end-screen hold |")
+    long_rows.append(f"| Outro (long only) | {ts(outro['start_L'])} | {outro['len_L']:.1f} s | comment ask, next question, 5 s closing hold; YouTube end screen over the last 20 s |")
     long_rows.append(f"| **Total** | | **{ts(total_L)} ({total_L:.0f} s)** | target 12 to 14 min |")
     allS = sum(p["len_S"] for p in parts)
     nlines = {k: 0 for k in "NESL"}

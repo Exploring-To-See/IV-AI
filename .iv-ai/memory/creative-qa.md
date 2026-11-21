@@ -43,3 +43,8 @@
 - 2026-11-21: run number mutations on captions, Post text and DM headers too; the carousel checker only covers slides and answers.
 - 2026-11-21: when an output folder is untracked, "no git diff" proves nothing; compare hashes.
 - 2026-11-21: the footer hint and the CTA must make one ask.
+- 2026-11-22: check a card's time against the line its "why" names, using the generator's line times; K4 sat in the right shot but 4.4 s early.
+- 2026-11-22: when a visual spec places captions, check SETUP's caption policy for that cut; the long cut burns in none, and the player's subtitle track is not ours to place.
+- 2026-11-22: read the Help page before accepting a "check in app" hedge; 6388789 says end-screen elements can start at different times.
+- 2026-11-22: probe what a rule set skips silently (a `continue` before the checks); a checker right for today's flag can go quiet when the flag flips. Teaser text needed an em-dash rule (added by the orchestrator).
+- 2026-11-22: score end screens and cards on what a week-1 viewer sees too.

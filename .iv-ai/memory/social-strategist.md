@@ -18,3 +18,8 @@
 - 2026-11-21: keep dates off carousel slides (they stay on the grid); the dated bridge goes in the caption and the Post.
 - 2026-11-21: a quiz Post's example guesses must not match the real answers; never ask for a DM keyword on YouTube.
 - 2026-11-21: YouTube Posts (Help 7124474): 10 images, 1:1 suggested; quiz answers up to 80 characters (30 with an image), explanation up to 500.
+- 2026-11-22: YouTube Help 6140493 (cards): up to 5 per video; video and playlist cards need public targets; a link card needs YPP; no teaser limit stated, nothing on Shorts as targets.
+- 2026-11-22: anchor every card to a shot id and test its time against that shot's long-cut window, so a re-timed cut fails stale cards instead of moving them silently.
+- 2026-11-22: a 20 s end screen fits a 20.6 s outro; check the window starts after the outro starts so it never covers a chapter.
+- 2026-11-22: keep cards whose target isn't public yet as "planned" with activate_when; the checker fails any marked live.
+- 2026-11-22: until a second episode exists, a "start here" playlist element sends viewers back into the same video; ask before relying on it in week 1.
