@@ -10,6 +10,8 @@ IV-AI is Ishan's Master Repo: every skill, agent, command, workflow, template an
 5. **File anything new** (a link, a prompt that worked, a lesson, a tool) with the `master-repo-librarian` skill: same fields, keep or drop reason, then `node scripts/library.mjs build`.
 
 ## Standing rules (Ishan)
+- Every question to Ishan goes through the selection tool (AskUserQuestion: tap-to-pick options, recommended first), never as a typed list for him to answer in text. Batch related questions, up to four per prompt.
+- Use the resources and limits available: run independent work in parallel (background agents, the gatekeeper loop) rather than doing the minimum.
 - Work end to end without stopping for approval. Stop and ask, as multiple choice with the recommended option first, only before: deleting or force-pushing anything, paid API calls (HeyGen, ElevenLabs, image or video models), using browser cookies, or making anything public.
 - Ishan is on Windows: give PowerShell-compatible commands; Node scripts use forward slashes.
 - Third-party skills come from pinned, vetted commits (`skill-vetting`, `scripts/skills-sync.mjs`), never `npx skills add`. Never run a third-party repo's scripts while vetting it.
