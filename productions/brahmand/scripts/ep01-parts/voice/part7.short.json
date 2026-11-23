@@ -31,28 +31,18 @@
    "hold_after": 0.0
   },
   {
-   "who": "ivai",
-   "tts": [
-    "पर पीछे जाने का पक्का रास्ता, अब तक किसी को नहीं मिला।"
-   ],
-   "caption": [
-    "Par peeche jaane ka *pakka raasta* ab tak kisi ko nahi mila."
-   ],
-   "hold_after": 0.3
-  },
-  {
    "who": "ishu",
    "tts": [
-    "पहले जाने की बात।",
-    "क्या मैं सच में पीछे जा सकता हूँ?",
+    "अतीत?",
+    "मतलब मैं सच में पीछे जा सकता हूँ?",
     "सौ साल पहले?"
    ],
    "caption": [
-    "Pehle *jaane* ki baat.",
-    "Kya main sach mein *peeche* ja sakta hoon?",
+    "Ateet?",
+    "Matlab main sach mein *peeche* ja sakta hoon?",
     "*Sau saal pehle*?"
    ],
-   "hold_after": 0.0
+   "hold_after": 0.3
   },
   {
    "who": "ivai",
@@ -107,38 +97,42 @@
    "tts": [
     "इसे ग्रैंडफ़ादर पैराडॉक्स कहते हैं।",
     "हॉकिंग का अंदाज़ा था, कि क़ुदरत ख़ुद ऐसी मशीन बनने नहीं देगी।",
-    "पर ये अंदाज़ा है, सबूत नहीं।",
-    "सच ये है, कि पीछे जाना मुमकिन है या नहीं, आज साइंस नहीं जानती।"
+    "पर ये अंदाज़ा है, सबूत नहीं।"
    ],
    "caption": [
     "Ise *grandfather paradox* kehte hain.",
     "Hawking ka andaaza tha ki *kudrat khud* aisi machine banne nahi degi.",
-    "Par ye andaaza hai, saboot nahi.",
-    "Sach ye hai: peeche jaana mumkin hai ya nahi, *aaj science nahi jaanti*."
+    "Par ye *andaaza* hai, saboot nahi."
    ],
    "hold_after": 0.6
   },
   {
    "who": "ishu",
    "tts": [
-    "तो कुल मिलाकर, पीछे जाने का कोई रास्ता नहीं?"
+    "तो पीछे जाने का कोई रास्ता नहीं?",
+    "फिर मैं हर रात अतीत कैसे देखता हूँ?"
    ],
    "caption": [
-    "Toh kul milaakar, peeche jaane ka *koi raasta nahi*?"
+    "Toh peeche jaane ka *koi raasta nahi*?",
+    "Phir main *har raat ateet* kaise dekhta hoon?"
    ],
    "hold_after": 0.0
   },
   {
    "who": "ivai",
    "tts": [
-    "जाने का, पता नहीं।",
-    "पर देखने का एक रास्ता है, इशू।",
+    "जाने का?",
+    "साइंस को अभी पता नहीं।",
+    "पर देखने का रास्ता पक्का है।",
+    "सूरज से शुरू करते हैं।",
     "लाइट को सफ़र में टाइम लगता है।",
     "जो सूरज तुम देखते हो, वो लगभग सवा आठ मिनट पुराना है।"
    ],
    "caption": [
-    "Jaane ka, *pata nahi*.",
-    "Par *dekhne* ka ek raasta hai, Ishu.",
+    "Jaane ka?",
+    "*Science ko abhi pata nahi*.",
+    "Par *dekhne* ka raasta pakka hai.",
+    "Suraj se shuru karte hain.",
     "Light ko safar mein time lagta hai.",
     "Jo Suraj tum dekhte ho, woh lagbhag *8.3 minute purana* hai."
    ],

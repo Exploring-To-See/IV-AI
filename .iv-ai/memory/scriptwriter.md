@@ -20,3 +20,6 @@
 - 2026-10-27: storyboard panels must keep the caption band (y 1060 to 1300 on a 1920 frame) clear; a per-part hook after a long-video bridge repeats it: mark such lines Short-only.
 - 2026-11-17 Brahmand: a Short-only [S,N] opener plus the old line marked [L] keeps the long cut byte-identical and Gate A checks passing; trim the next line so no fact repeats.
 - 2026-11-17: changing a Short's length drifts pack.json short_s/length_s; check-pack.mjs fails until they are updated, then --write.
+- 2026-11-24: to turn two payoffs into one, let the curious character misread the hook; his wrong guess is the setup, its answer the turn into the real payoff.
+- 2026-11-24: re-point to the hook before the setup's answer lands; foreshadow a bigger payoff with a no-number line so the number still surprises.
+- 2026-11-24: test a ready-to-paste block on a scratch copy of the repo and report its exact Short length, so the later pack update is one number.

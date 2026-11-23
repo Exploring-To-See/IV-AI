@@ -401,8 +401,8 @@
   "gate_a_beat": "7.3",
   "source": "https://plato.stanford.edu/entries/time-travel/",
   "status": "read",
-  "used": "7.03, 7.04",
-  "change": "Trimmed: \"philosopher aur physicist aaj bhi bahas karte hain\" is cut; 7.04 still says science does not know."
+  "used": "7.03, 7.04 (both cuts); 7.05 (Short)",
+  "change": "Trimmed: \"philosopher aur physicist aaj bhi bahas karte hain\" is cut; 7.04 still says science does not know in the long cut. 24 Nov 2026: the Short's 7.04 still names the paradox, and \"science does not know\" moves to 7.05 (\"Jaane ka? Science ko abhi pata nahi\"), the turn into the Part's one payoff; no claim changed."
  },
  {
   "id": "F46",
@@ -410,7 +410,7 @@
   "gate_a_beat": "7.4",
   "source": "https://ui.adsabs.harvard.edu/abs/1992PhRvD..46..603H/abstract ; https://lweb.cfa.harvard.edu/~loeb/Hawking_C.pdf ; https://arxiv.org/pdf/gr-qc/0204022 ; https://plato.stanford.edu/ENTRIES/time-travel-phys/ ; https://en.wikipedia.org/wiki/Chronology_protection_conjecture",
   "status": "read (Hawking, Phys. Rev. D 46, 603, 15 Jul 1992: abstract via NASA ADS and full text PDF hosted on a Harvard CfA faculty page; Visser, arXiv gr-qc/0204022, 2 Apr 2002, on status; SEP 'Time Travel and Modern Physics', Tim Maudlin, revised 6 Mar 2023). APS journals page not retried.",
-  "used": "7.04",
+  "used": "7.04 (both cuts; the Short's \"unresolved\" line is 7.05)",
   "change": "The name \"chronology protection conjecture\", the \"agency / historians\" joke and \"time ki police\" are cut (bonus Short B3); the year and name stay on the chip. 16 Nov 2026: sources upgraded (primary found)."
  },
  {

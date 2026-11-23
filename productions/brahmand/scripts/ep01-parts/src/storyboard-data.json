@@ -396,12 +396,12 @@
    "num": 7,
    "chapter": "Back to the past? And you see the past every night",
    "title": "You See the Past Every Night | Time Travel, Part 7 | Hindi",
-   "len": 115.6,
+   "len": 108.8,
    "hook": "You see the past every night",
    "panels": [
     {
      "id": "7.01",
-     "label": "Hook: two kinds of past",
+     "label": "Hook: you see the past",
      "t": 0.0,
      "draw": "milkyway",
      "chars": [
@@ -420,41 +420,41 @@
      "draw": "wormhole",
      "chars": [],
      "text": "IF",
-     "speaker": "Ishu",
-     "caption": "Pehle jaane ki baat. Kya main sach mein peeche ja sakta hoon? Sau saal pehle?",
+     "speaker": "IV-AI",
+     "caption": "Einstein ki theory kaagaz pe kuch ajeeb raaste deti hai, jaise wormhole waali time machine. Par woh ek bahut bade agar pe tiki hai.",
      "hook": "",
      "tease": false
     },
     {
      "id": "7.04",
      "label": "The honest answer",
-     "t": 42.0,
+     "t": 35.6,
      "draw": "stamp",
      "chars": [
       "ivai"
      ],
      "text": "CONJECTURE: NOT PROOF",
      "speaker": "IV-AI",
-     "caption": "Ise grandfather paradox kehte hain. Hawking ka andaaza tha ki kudrat khud aisi machine banne nahi degi. Par ye andaaza hai, saboot nahi. Sach ye hai: peeche jaana mumkin hai ya nahi, aaj science nahi jaanti.",
+     "caption": "Ise grandfather paradox kehte hain. Hawking ka andaaza tha ki kudrat khud aisi machine banne nahi degi. Par ye andaaza hai, saboot nahi.",
      "hook": "",
      "tease": false
     },
     {
      "id": "7.05",
      "label": "Seeing is time travel: the Sun",
-     "t": 58.0,
+     "t": 45.8,
      "draw": "sun",
      "chars": [],
      "text": "≈ 8.3 MIN OLD",
      "speaker": "Ishu",
-     "caption": "Toh kul milaakar, peeche jaane ka koi raasta nahi?",
+     "caption": "Toh peeche jaane ka koi raasta nahi? Phir main har raat ateet kaise dekhta hoon?",
      "hook": "",
      "tease": false
     },
     {
      "id": "7.06",
      "label": "Andromeda: 2.5 million years ago",
-     "t": 74.9,
+     "t": 68.1,
      "draw": "andromeda",
      "chars": [],
      "text": "LIGHT LEFT 2.5 MILLION YEARS AGO",
@@ -466,7 +466,7 @@
     {
      "id": "7.08",
      "label": "Tomorrow: next story",
-     "t": 108.2,
+     "t": 101.4,
      "draw": "sun-out",
      "chars": [
       "ishu",

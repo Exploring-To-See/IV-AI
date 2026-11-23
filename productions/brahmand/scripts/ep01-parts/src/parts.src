@@ -455,20 +455,18 @@ title: You See the Past Every Night | Time Travel, Part 7 | Hindi
 alt: Aap Har Raat Ateet Dekhte Ho | Bhaag 7 | Hindi
 hook: You see the past every night
 cover: Every star is old light
-payoff: Going back: wormholes rest on a huge "if", the grandfather paradox is still argued, Hawking's protection idea is a conjecture: science does not know. Seeing the past: the Sun is about 8.3 minutes old, Andromeda's light left about 2.5 million years ago.
+payoff: You see the past every night: the Sun you see is about 8.3 minutes old, and Andromeda's light left about 2.5 million years ago. (Setup and turn, not a second payoff: going back rests on a huge "if", the grandfather paradox and a Hawking conjecture, so science does not know; seeing the past is sure.)
 tease: Variant A (Ep 2 Part 1 ready): Kal, nayi kahani: agar Suraj 1 second ke liye gayab ho jaaye? Variant B: Poori kahani, ek saath, lambe video mein.
-## 7.01 | Hook: two kinds of past | hold=0.3 | kit=starfield,rooftop,ishu | only=S | from=new | key=1 | draw=milkyway | chars=ishu
-V [3D+2D] Frame 0: the Milky Way full of stars under the hook text; on "अतीत" one star glints, then the style-frame move reversed: from the Milky Way the camera tilts down to Ishu on the ledge, looking up.
+## 7.01 | Hook: you see the past | hold=0.3 | kit=starfield,rooftop,ishu | only=S | from=new | key=1 | draw=milkyway | chars=ishu
+V [3D+2D] Frame 0: the Milky Way full of stars under the hook text; on "अतीत" one star glints, then the style-frame move reversed: from the Milky Way the camera tilts down to Ishu on the ledge, looking up; on his line he turns from the sky, eager (he hears "past" and jumps to going back: the detour the Part takes before it pays the hook off).
 R The tilt is a natural vertical column: sky at the top, Ishu at the bottom; the hook text over the sky.
 IVAI[S,N]: तुम हर रात अतीत देखते हो।
 ~ Tum *har raat ateet* dekhte ho.
-IVAI[S,N]: पर पीछे जाने का पक्का रास्ता, अब तक किसी को नहीं मिला।
-~ Par peeche jaane ka *pakka raasta* ab tak kisi ko nahi mila.
+ISHU[S,N]: अतीत? मतलब मैं सच में पीछे जा सकता हूँ? सौ साल पहले?
+~ Ateet? Matlab main sach mein *peeche* ja sakta hoon? *Sau saal pehle*?
 ## 7.02 | Wormholes: a very big "if" | hold=0.4 | kit=rooftop,ishu,ivai,wormhole,info-card | from=7.1, 7.2 | key=1 | draw=wormhole | label=IF
 V [MG] Two funnel mouths joined by a tunnel through a folded sheet of space; a giant "IF" in Marigold leans on the tunnel. Chip "Morris, Thorne, Yurtsever · 1988". [CHAR] Ishu eager; IV-AI raises his gripper.
 R The folded sheet turns 90 degrees: one mouth at the top, one at the bottom, the tunnel down the centre column; "IF" across the middle.
-ISHU[S,N]: पहले जाने की बात। क्या मैं सच में पीछे जा सकता हूँ? सौ साल पहले?
-~ Pehle *jaane* ki baat. Kya main sach mein *peeche* ja sakta hoon? *Sau saal pehle*?
 IVAI[N]: आइंस्टीन की थ्योरी, काग़ज़ पर कुछ अजीब रास्ते देती है, जैसे वर्महोल वाली टाइम मशीन। पर वो एक बहुत बड़े अगर पर टिकी है।
 ~ Einstein ki theory *kaagaz pe* kuch ajeeb raaste deti hai, jaise *wormhole* waali time machine. Par woh ek bahut bade *agar* pe tiki hai.
 ## 7.03 | The grandfather paradox | hold=0.4 | kit=time-door,ishu | from=7.3
@@ -483,14 +481,20 @@ ISHU: मेरा दिमाग़, गोल-गोल घूम रहा �
 ## 7.04 | The honest answer | hold=0.6 | kit=stamp,rooftop,ivai,info-card | from=7.3, 7.4 | key=1 | draw=stamp | chars=ivai | label=CONJECTURE: NOT PROOF
 V [MG] The stamp "CONJECTURE" with its meaning "an educated guess, not proof" and the chip "Hawking, 1992 · chronology protection". [CHAR] IV-AI serious for the honest line.
 R Stamp in the centre of the upper half; IV-AI below the caption band.
-IVAI[E]: इसे ग्रैंडफ़ादर पैराडॉक्स कहते हैं। हॉकिंग का अंदाज़ा था, कि क़ुदरत ख़ुद ऐसी मशीन बनने नहीं देगी। पर ये अंदाज़ा है, सबूत नहीं। सच ये है, कि पीछे जाना मुमकिन है या नहीं, आज साइंस नहीं जानती।
+IVAI[S,E]: इसे ग्रैंडफ़ादर पैराडॉक्स कहते हैं। हॉकिंग का अंदाज़ा था, कि क़ुदरत ख़ुद ऐसी मशीन बनने नहीं देगी। पर ये अंदाज़ा है, सबूत नहीं।
+~ Ise *grandfather paradox* kehte hain. Hawking ka andaaza tha ki *kudrat khud* aisi machine banne nahi degi. Par ye *andaaza* hai, saboot nahi.
+IVAI[L,E]: इसे ग्रैंडफ़ादर पैराडॉक्स कहते हैं। हॉकिंग का अंदाज़ा था, कि क़ुदरत ख़ुद ऐसी मशीन बनने नहीं देगी। पर ये अंदाज़ा है, सबूत नहीं। सच ये है, कि पीछे जाना मुमकिन है या नहीं, आज साइंस नहीं जानती।
 ~ Ise *grandfather paradox* kehte hain. Hawking ka andaaza tha ki *kudrat khud* aisi machine banne nahi degi. Par ye andaaza hai, saboot nahi. Sach ye hai: peeche jaana mumkin hai ya nahi, *aaj science nahi jaanti*.
 ## 7.05 | Seeing is time travel: the Sun | hold=0.4 | kit=sun,light-ray,info-card,ishu,ivai | from=8.1 | key=1 | draw=sun | label=≈ 8.3 MIN OLD
-V [3D] A photon leaves the lit Sun module (or the NASA/SDO image, credit NASA/SDO), a timer runs "≈ 8.3 min" as it crosses to Earth. [CHAR] Ishu deflated (think); IV-AI gentle point.
+V [3D] A photon leaves the lit Sun module (or the NASA/SDO image, credit NASA/SDO), a timer runs "≈ 8.3 min" as it crosses to Earth. [CHAR] Ishu deflated (think), then curious in the Short (his line ends on the hook question); IV-AI gentle point.
 R Sun at the top of the centre column, Earth at the bottom, the photon travels down; the timer between them.
-ISHU: तो कुल मिलाकर, पीछे जाने का कोई रास्ता नहीं?
+ISHU[S,E]: तो पीछे जाने का कोई रास्ता नहीं? फिर मैं हर रात अतीत कैसे देखता हूँ?
+~ Toh peeche jaane ka *koi raasta nahi*? Phir main *har raat ateet* kaise dekhta hoon?
+ISHU[L]: तो कुल मिलाकर, पीछे जाने का कोई रास्ता नहीं?
 ~ Toh kul milaakar, peeche jaane ka *koi raasta nahi*?
-IVAI[E]: जाने का, पता नहीं। पर देखने का एक रास्ता है, इशू। लाइट को सफ़र में टाइम लगता है। जो सूरज तुम देखते हो, वो लगभग सवा आठ मिनट पुराना है।
+IVAI[S,E]: जाने का? साइंस को अभी पता नहीं। पर देखने का रास्ता पक्का है। सूरज से शुरू करते हैं। लाइट को सफ़र में टाइम लगता है। जो सूरज तुम देखते हो, वो लगभग सवा आठ मिनट पुराना है।
+~ Jaane ka? *Science ko abhi pata nahi*. Par *dekhne* ka raasta pakka hai. Suraj se shuru karte hain. Light ko safar mein time lagta hai. Jo Suraj tum dekhte ho, woh lagbhag *8.3 minute purana* hai.
+IVAI[L,E]: जाने का, पता नहीं। पर देखने का एक रास्ता है, इशू। लाइट को सफ़र में टाइम लगता है। जो सूरज तुम देखते हो, वो लगभग सवा आठ मिनट पुराना है।
 ~ Jaane ka, *pata nahi*. Par *dekhne* ka ek raasta hai, Ishu. Light ko safar mein time lagta hai. Jo Suraj tum dekhte ho, woh lagbhag *8.3 minute purana* hai.
 ## 7.06 | Andromeda: 2.5 million years ago | hold=1.0 | kit=andromeda,starfield,timeline-card,info-card,ishu | from=8.2 | key=1 | draw=andromeda | label=LIGHT LEFT 2.5 MILLION YEARS AGO
 V [IMG/3D] Andromeda (M31): the Hubble PHAT mosaic esahubble.org/images/heic1502a (CC BY 4.0; if used, the full credit "NASA, ESA, J. Dalcanton (University of Washington, USA), B. F. Williams (University of Washington, USA), L. C. Johnson (University of Washington, USA), the PHAT team, and R. Gendler" stays on screen with the image, 18 U minimum, outside the IG bands) or a shader galaxy in the kit (no credit needed); then a naked-eye view: a faint smudge in a dark sky. A timeline rewinds 2,500,000 years to a stone-tool icon; chip "NASA: light left when our earliest ancestors figured out stone tools". [CHAR] Ishu surprised, then a slow smile.

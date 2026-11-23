@@ -48,3 +48,6 @@
 - 2026-11-22: read the Help page before accepting a "check in app" hedge; 6388789 says end-screen elements can start at different times.
 - 2026-11-22: probe what a rule set skips silently (a `continue` before the checks); a checker right for today's flag can go quiet when the flag flips. Teaser text needed an em-dash rule (added by the orchestrator).
 - 2026-11-22: score end screens and cards on what a week-1 viewer sees too.
+- 2026-11-24: when a Short-only line splits from a shared one, check each fact row's "used in" for both cuts (F45 dropped the Short's 7.04).
+- 2026-11-24: a Hindi line without a verb ("channel par", "wahin") is heard as present tense; test bridges for an implied "already up".
+- 2026-11-24: when a desk says a line "pays back" an earlier word, check the word is still in the cut.

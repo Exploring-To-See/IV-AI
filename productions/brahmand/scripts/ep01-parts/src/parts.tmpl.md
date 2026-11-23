@@ -59,7 +59,8 @@ What changes between a part and its chapter (re-timed, not concatenated):
 | 4.01 | (Ruko.) Mera sir, mere pairon se zyada boodha hai? / ...wajah hai gravity. | Part 4 hook, from Gate A's Shorts table #2 |
 | 4.07 | 1 mm! Toh mere sir aur pairon mein kitna farq? | sets up the head-vs-feet payoff now that the hook asked it first |
 | 6.01 | Rocket mein 1 saal, aur dharti pe 10 saal. Ye kahani nahi, Einstein ka hisaab hai. | Part 6 hook |
-| 7.01, 7.02 | Tum har raat ateet dekhte ho. / Par peeche jaane ka pakka raasta ab tak kisi ko nahi mila. / Pehle jaane ki baat... / Einstein ki theory kaagaz pe kuch ajeeb raaste deti hai... ek bahut bade agar pe tiki hai. | Part 7 hook and the compressed Godel + wormhole beat |
+| 7.01, 7.02 | Tum har raat ateet dekhte ho. / (Ishu, Short) Ateet? Matlab main sach mein peeche ja sakta hoon? Sau saal pehle? / Einstein ki theory kaagaz pe kuch ajeeb raaste deti hai... ek bahut bade agar pe tiki hai. | Part 7 hook and the compressed Godel + wormhole beat; Ishu mishears the hook as going back, so the going-back section is the detour into the one payoff (24 Nov) |
+| 7.04, 7.05 (Short) | Ise grandfather paradox kehte hain... Par ye andaaza hai, saboot nahi. / Toh peeche jaane ka koi raasta nahi? Phir main har raat ateet kaise dekhta hoon? / Jaane ka? Science ko abhi pata nahi. Par dekhne ka raasta pakka hai. Suraj se shuru karte hain... | Part 7's one payoff (24 Nov): the Short drops the repeated "science nahi jaanti", Ishu returns to the hook's open loop mid-Part, and "Suraj se shuru" promises more past before the Sun lands; the Gate A lines stay in the long cut (`L`) |
 
 Edits that change meaning are flagged in `FACT-CHECK.md` (none changes a claim; three need care on screen: F10, F18, F37).
 
@@ -73,7 +74,7 @@ Edits that change meaning are flagged in `FACT-CHECK.md` (none changes a claim; 
 | 3.4 Rossi and Hall counting muons on Echo Lake and in Denver (spoken line) | about 10 s of 48.3 | on-screen chip in 3.08; **Bonus Short B4** "Particles That Should Never Reach the Ground Do" (~45 s, from 3.06 to 3.08 + the count). F16 to F18 |
 | 6.3 Parker Solar Probe, ~7 lakh km/h (cut to bring Part 6 under 120 s) | 24.3 s | **Bonus Short B5** "The Fastest Machine Ever Is Still Over 1,500 Times Slower Than Light" (~30 s). F35, F36: re-check "fastest" first |
 | 8.3 Hawking's 2012 quote in the Shorts (kept in the long cut) | 19.6 s | **Bonus Short B6** "Hawking's Party for Time Travellers: What He Said Later" (~40 s, Gate A Shorts table #3) |
-| 1.2's last line (the honest "science abhi nahi jaanti" promise) | 10 s | moved: Ishu's question in the cold open; the answer lands in 7.04 |
+| 1.2's last line (the honest "science abhi nahi jaanti" promise) | 10 s | moved: Ishu's question in the cold open; the answer lands in 7.04 (long cut) and 7.05 (Short) |
 | 2.6 soft CTA in the Shorts | 13.4 s | long cut only (the tease line is the Short's CTA) |
 | Smaller: "Theek hai. Upar, neeche, tick." (2.4); "Nanosecond matlab kitna?" exchange (3.2, now a chip); the US Naval Observatory line (3.1, now a label); "16 chakkar" (6.2, now a chip); "philosopher aur physicist aaj bhi bahas karte hain" (7.3); "Kaise?" and "Toh uski roshni..." (8.1, 8.2); "25 lakh prakash-varsh door" (8.2); "Ho sakta hai!" (8.4) | | cut |
 
