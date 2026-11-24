@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { bridgeLine } from "../../../../templates/brahmand-kit/kit/bridge.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, "../../../..");
@@ -153,6 +154,32 @@ for (const p of pack.parts) {
   bridge(p, g?.caption, `${wg} caption`);
   bridge(p, f?.caption, `${wf} caption`);
   for (const [t, n] of [[y?.description, "YouTube description"], [y?.pinned_comment, "YouTube pinned comment"], [g?.caption, "Instagram caption"], [g?.pinned_comment, "Instagram pinned comment"], [f?.caption, "Facebook caption"], [f?.pinned_comment, "Facebook pinned comment"]]) notYetUp(p, t, `${w} ${n}`);
+}
+
+// ---- on-screen bridge (end card, Parts 1 to 6; 15 Nov answer (a)) ----
+// A built Part (productions/brahmand/parts/ep01-part<N>/) must draw the kit's bridgeCard() with the line worded by
+// kit/bridge.js bridgeLine(pack.long, ...) from this pack, and must not type a day or an hour into any string: the
+// card then follows pack.long.slot. Parts not built yet are skipped.
+const PACK_URL = "/" + path.relative(REPO, path.join(HERE, "pack.json")).split(path.sep).join("/");
+const DAY_OR_HOUR = new RegExp(`\\b(${DAYS.join("|")}|tonight)\\b|\\b\\d{1,2}(:\\d{2})? ?(am|pm|baje)\\b|\\b\\d{1,2}:\\d{2}\\b`, "i");
+for (const p of pack.parts.filter((x) => x.part <= 6)) {
+  const dir = path.join(REPO, "productions/brahmand/parts", `ep01-part${p.part}`);
+  if (!fs.existsSync(dir)) continue;
+  const mod = fs.readdirSync(dir).find((f) => f.endsWith(".js"));
+  const w = `Part ${p.part} end card (parts/ep01-part${p.part}/${mod || "?"})`;
+  if (!mod) { fail(`${w}: no part module`); continue; }
+  // comments stripped, so a commented-out call does not count (creative QA, 25 Nov); the card's text must be the
+  // variable that holds bridgeLine(pack.long, ...), so a hand-typed line without a day or hour cannot slip past
+  const src = fs.readFileSync(path.join(dir, mod), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/.*$/gm, "$1"), f0 = fails.length;
+  const held = /([\w.$]+)\s*=\s*bridgeLine\(\s*pack\.long\b/.exec(src), card = /\bbridgeCard\([^;]*?\btext:\s*([\w.$]+)\s*[,}]/.exec(src);
+  if (!held || !card) fail(`${w}: no on-screen bridge: draw bridgeCard() with bridgeLine(pack.long, ...) in the last seconds`);
+  else if (card[1] !== held[1]) fail(`${w}: bridgeCard() text is ${card[1]}, not ${held[1]} (the bridgeLine(pack.long) line)`);
+  if (!ALT && !src.includes(PACK_URL)) fail(`${w}: does not read this week's pack (${PACK_URL})`);
+  for (const m of src.matchAll(/(["'`])((?:\\.|(?!\1)[^\\\n])*)\1/g)) if (DAY_OR_HOUR.test(m[2])) fail(`${w}: string "${m[2]}" types a day or an hour: word the card with bridgeLine(pack.long) so a moved slot rewrites it`);
+  let line = null;
+  try { line = bridgeLine(pack.long, p.day); } catch (e) { fail(`${w}: ${e.message}`); continue; }
+  noDeva(line, w); bridge(p, line, w); notYetUp(p, line, w);
+  if (fails.length === f0) ok(`Part ${p.part} end card reads "${line}" (from pack.long)`);
 }
 
 // ---- Saturday switch (once the long video is public) ----
@@ -586,7 +613,7 @@ function render() {
     }
     o.push(`DM for ${d.keyword} (save in the phone's notes under ${d.keyword}):`, code(d.dm), "", `DM note: ${d.dm_note}`, "");
   }
-  o.push("## Checker", "", "`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, a Part whose YouTube description, Instagram caption or Facebook caption has no bridge to the long video (a line naming the full story or poori kahani and its 7 pm hour, plus the day for Parts posted before Saturday and \"tonight\" for Part 7), any Part 7 copy that says the long video is already up before its 19:00 slot, a Saturday-switch reply that holds a link or placeholder, and a stale PACK.md. For the long video's end screen and cards it fails on: an end screen shorter than 5 s, longer than 20 s, not ending at the video's end or starting before the outro; more than 4 elements, or no element at the window start; a link element or link card (needs YPP); an element on screen under 5 s (house cap); more than 5 cards (live and planned together); a card time outside the video, inside the end screen, or outside its named shot in `timings.json`; a target that is not a known playlist or video (`link_targets` or a Part), a card or element type that cannot show it, or a target that does not exist at launch on a live card or element; a playlist name that is not word for word in SETUP.md 1.4; a teaser over 30 characters (house cap), an em or en dash, or any Devanagari. For the carousels (`carousels.json`) it fails on: any Devanagari or income words anywhere in a deck (slides, alt text, caption, YouTube Post, DM); a slide count outside 5-10, a cover that is not first or a cta that is not last; a fact id not in `facts.json`; a number on a slide (or in a quiz's right option and answer line) that is not in the claims of its fact rows (commas normalised), or a big number stated as exact where the row says about; a fact slide with no source, a unit over 5 words, a body over 30 words or not exactly one bold phrase; a hook over 8 words; a speaker or pose outside the cast's list; a quiz slide without exactly 3 options or whose answer is not one of them, or that gives the answer away; more than one comment keyword in a deck, or the keyword missing from the cta slide, the caption or the DM, or asked for on YouTube (no DMs there); Instagram hashtags over 5 or a link in the caption; a DM without the safety line from ENGAGEMENT.md 1.2, the \\\"Poori kahani:\\\" line, the Team Brahmand sign-off, a source URL for every fact used, or the slide text word for word; a deck posted before the long video without the dated bridge, or saying it is already up; a deck posted after it without the Saturday switch line; a YouTube quiz Post outside the limits read on YouTube Help. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.", "");
+  o.push("## Checker", "", "`check-pack.mjs` fails on: Instagram or Facebook hashtags over 5, YouTube Short hashtags over 3, any YouTube hashtags over 60, a YouTube title over 100 characters, a description over 5,000, an Instagram or Facebook caption over 2,200, any Devanagari in titles, captions, cover or thumbnail text and pinned comments, a missing AI-disclosure or made-for-kids field, a Short outside 90-180 s or not matching `timings.json`, copy that is not word for word in POSTING.md, a Facebook caption that changes more than one line of the Instagram caption or claims income, a Part whose YouTube description, Instagram caption or Facebook caption has no bridge to the long video (a line naming the full story or poori kahani and its 7 pm hour, plus the day for Parts posted before Saturday and \"tonight\" for Part 7), any Part 7 copy that says the long video is already up before its 19:00 slot, a built Part 1 to 6 whose module does not draw the on-screen end card (`bridgeCard()` worded by `bridgeLine(pack.long)` from this pack) or types a day or an hour into a string, or whose card line fails the bridge rules above, a Saturday-switch reply that holds a link or placeholder, and a stale PACK.md. For the long video's end screen and cards it fails on: an end screen shorter than 5 s, longer than 20 s, not ending at the video's end or starting before the outro; more than 4 elements, or no element at the window start; a link element or link card (needs YPP); an element on screen under 5 s (house cap); more than 5 cards (live and planned together); a card time outside the video, inside the end screen, or outside its named shot in `timings.json`; a target that is not a known playlist or video (`link_targets` or a Part), a card or element type that cannot show it, or a target that does not exist at launch on a live card or element; a playlist name that is not word for word in SETUP.md 1.4; a teaser over 30 characters (house cap), an em or en dash, or any Devanagari. For the carousels (`carousels.json`) it fails on: any Devanagari or income words anywhere in a deck (slides, alt text, caption, YouTube Post, DM); a slide count outside 5-10, a cover that is not first or a cta that is not last; a fact id not in `facts.json`; a number on a slide (or in a quiz's right option and answer line) that is not in the claims of its fact rows (commas normalised), or a big number stated as exact where the row says about; a fact slide with no source, a unit over 5 words, a body over 30 words or not exactly one bold phrase; a hook over 8 words; a speaker or pose outside the cast's list; a quiz slide without exactly 3 options or whose answer is not one of them, or that gives the answer away; more than one comment keyword in a deck, or the keyword missing from the cta slide, the caption or the DM, or asked for on YouTube (no DMs there); Instagram hashtags over 5 or a link in the caption; a DM without the safety line from ENGAGEMENT.md 1.2, the \\\"Poori kahani:\\\" line, the Team Brahmand sign-off, a source URL for every fact used, or the slide text word for word; a deck posted before the long video without the dated bridge, or saying it is already up; a deck posted after it without the Saturday switch line; a YouTube quiz Post outside the limits read on YouTube Help. Lengths count the larger of code points and UTF-16 units, so an emoji counts as 2.", "");
   return o.join("\n");
 }
 let md = null;

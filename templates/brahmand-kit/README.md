@@ -18,7 +18,8 @@ Frames are cached in `<part>/work/frames-<w>x<h>/` (gitignored): delete the fram
 
 | File | What |
 |---|---|
-| `kit/core.js` | the stage: renderer, bloom, the cosmos sky and stars, Saturn, light rigs (roof, space, party), the rooftop plate as a cropped background that follows the camera's zoom and pan, character caches (Ishu built once per pose and expression, lip sync swaps the face texture; poses blend over 0.3 s), IV-AI face and arm, overlay helpers (`richText` with *key* words in marigold, `pill`) |
+| `kit/core.js` | the stage: renderer, bloom, the cosmos sky and stars, Saturn, light rigs (roof, space, party), the rooftop plate as a cropped background that follows the camera's zoom and pan, character caches (Ishu built once per pose and expression, lip sync swaps the face texture; poses blend over 0.3 s), IV-AI face and arm, overlay helpers (`richText` with *key* words in marigold, `pill`, `bridgeCard`) |
+| `kit/bridge.js` | `bridgeLine(pack.long, partDay)` words the on-screen "Poori kahani" bridge from the week's `pack.json` (`long.day`, `long.slot`: "Full story: Saturday, 7 pm IST"; "tonight" on the long video's day). No imports, so the stage and `check-pack.mjs` share it |
 | `kit/props.js` | the empty party room (an illustration), brass clocks that tick, the lit Earth with a light ray |
 | `kit/stage.html`, `kit/render.mjs` | the page and the Node driver (Playwright, pinned in `productions/brahmand/brand/src`; falls back to a global install when that folder has no `node_modules`) |
 | `tools/master.mjs` | voice mastering (applies `work/cuts.json`, dual-mono stereo, two-pass linear loudnorm, AAC test encode, `loudness.json`) and `--check` for any final file |
@@ -27,5 +28,7 @@ Frames are cached in `<part>/work/frames-<w>x<h>/` (gitignored): delete the fram
 | `tools/captions.py`, `tools/rechunk.py` | caption chunking shared by both voice tools (balanced `*key*` spans, 0.33 s minimum) and the free rebuild/check of a part's chunks |
 | `assets/plates/roof-tall-1920x2160.png` | the style-frame rooftop (cast-v2 `scenes.mjs`) with extra sky above, for 9:16 framing |
 | `assets/photos/` | real photos with verified free licences only; `CREDITS.md` |
+
+End card ("Poori kahani" bridge, Parts 1 to 6; 15 Nov answer (a)): in a part's last shot call `bridgeCard(kit, t, { text: S.bridge, at: <a word time>, y })` with `S.bridge = bridgeLine(pack.long, part.day)` fetched in `setup()` from `/productions/brahmand/launch/<week>/pack.json`. It is a quiet English pill ("Full story:" in marigold), ease-out quart over 0.6 s with an 8 U rise, no overshoot, a pure function of t, held to the last frame; it shrinks to fit x 30 to 480 U (never under 18 U) and throws on a y inside Instagram's top or bottom band. Key `at` to a word of the last line so it holds at least 2 s, and place it clear of the caption's speaker pill (y 498 U) and the part's own tease. Part 1: `y` 372 U above the PART 2 pills, on "ghadi" (100.8 s), 3.4 s on screen. Never type the day or hour into a part: `check-pack.mjs` fails a built Part 1 to 6 that does, or that has no `bridgeCard()`.
 
 A part is a folder with a timeline module (`productions/brahmand/parts/ep01-part1/part1.js`): `setup(kit, data)` builds its props, `frame(kit, S, t)` sets the shot, characters and overlay for time t.

@@ -1,10 +1,13 @@
 // IV-AI Brahmand, Episode 1 Part 1 (Short, 9:16): "Hawking's party that nobody came to".
 // Shots follow scripts/ep01-parts/STORYBOARD.md (1.01 to 1.11); timing comes from work/voices.json (Sarvam voices),
 // lip sync from work/mouth.json. Everything on screen is English (Roman letters).
-import { C, ease, clamp01, richText, pill, POSES } from "/templates/brahmand-kit/kit/core.js";
+import { C, ease, clamp01, richText, pill, bridgeCard, bridgeLine, POSES } from "/templates/brahmand-kit/kit/core.js";
 import { partyRoom, clock, earth } from "/templates/brahmand-kit/kit/props.js";
 
 const FPS_MOUTH = 30;
+// the end card's day and hour come from the week's pack (long.day, long.slot), never typed here: check-pack.mjs fails a
+// Part module that hard-codes them, and a moved slot rewrites the card on the next render
+const PACK = "/productions/brahmand/launch/week-01/pack.json", PART_N = 1;
 // an extra pose: Ishu lifts his left wrist to look at his watch
 POSES.watch = { R: { u: [0.18, -1, 0.05], f: [0.1, -1, 0.2], hand: "relaxed" }, L: { u: [0.42, -0.72, 0.55], f: [-0.62, 0.62, 0.48], hand: "relaxed" }, head: [0.12, 0.25, 0], lean: 0 };
 
@@ -21,6 +24,8 @@ export async function setup(kit, { voices, mouth }) {
   S.small = [];
   for (let i = 0; i < 6; i++) { const c = clock(kit.envs.space, { r: 0.32 }); c.position.set(-0.8 + (i % 3) * 0.8, -0.05 - Math.floor(i / 3) * 0.82, 0.2); kit.scene.add(c); kit.props[`small${i}`] = c; S.small.push(c); }
   S.earth = await earth(kit.envs.space, "/templates/brahmand-kit/assets/textures"); kit.scene.add(S.earth); kit.props.earth = S.earth;
+  const pack = await fetch(PACK).then((r) => { if (!r.ok) throw new Error(`part1: ${PACK} ${r.status}`); return r.json(); });
+  S.bridge = bridgeLine(pack.long, (pack.parts.find((p) => p.part === PART_N) || {}).day);
   S.hawking = await loadImg("/templates/brahmand-kit/assets/photos/hawking-card.jpg");
   // shot boundaries: each shot starts a beat before its first line
   S.shots = SHOTS.map(([a, b, name], i) => ({ a, b, name, t0: i ? Math.max(0, voices.lines[a].start - 0.18) : 0 }));
@@ -218,6 +223,10 @@ function tease(kit, S, t, shot) {
   g.restore();
   const a = ease(clamp01((t - wordT(S, 16, "Kal")) / 0.4));
   if (a > 0) { pill(g, "PART 2 · TOMORROW", W / 2, 428 * U, { size: 20 * U, alpha: a }); pill(g, "A train, a torch and a clock that slows down", W / 2, 470 * U, { size: 18 * U, bg: "rgba(11,16,38,0.85)", fg: C.star, alpha: a }); }
+  // "Poori kahani" bridge: a quieter line above the tease, in the sky the ghost train has left (it fades out by
+  // ~100.7 s), entering on "ghadi" (~100.8 s) so it holds 3.4 s to the last frame; clear of the caption's speaker pill
+  // (y 498 U) and the PART 2 pills (y 428 and 470 U). The Part 2 tease stays the cliffhanger.
+  bridgeCard(kit, t, { text: S.bridge, at: wordT(S, 16, "ghadi"), y: 372 });
 }
 function einsteinCard(kit, S, t, shot) {
   const g = kit.g, U = kit.U, W = kit.w; const a = ease(clamp01((t - shot.t0) / 0.4));

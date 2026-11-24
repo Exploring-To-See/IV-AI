@@ -11,6 +11,7 @@ import { makeIVAI, IVAI_EXPR } from "/productions/brahmand/cast-v2/src/three/iva
 import { makeIshu, POSES } from "/productions/brahmand/cast-v3/src/ishu.js";
 
 export { THREE, POSES, IVAI_EXPR };
+export { bridgeLine } from "./bridge.js";
 export const C = { night: "#0B1026", abyss: "#060915", panel: "#161D44", star: "#F5F0E6", mist: "#A9B1D6", marigold: "#FFB547", teal: "#2F8F8A", cyan: "#7FE3FF" };
 export const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 export const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -212,6 +213,34 @@ export function richText(g, text, x, y, { size, font = "Mukta", weight = 800, fi
     let xx = cx; for (const wd of ln) { g.fillStyle = wd.key ? key : fill; g.fillText(wd.s, xx, cy); xx += g.measureText(wd.s).width; }
   });
   return lines.length * lh;
+}
+/** "Poori kahani" end card: a quiet English line ("Full story: Saturday, 7 pm IST", worded by kit/bridge.js
+ * bridgeLine() from pack.json, never typed into a part) that eases in at `at` and holds to the last frame.
+ * Calm ease-out quart over `dur` s with a small rise, no overshoot; a pure function of t. The text before the first
+ * ": " is marigold, the rest star. Centred at x, inside Instagram's safe box at the 540x960 overlay scale (top band
+ * ends ~125 U, bottom band starts ~785 U, right rail past ~480 U): it shrinks to fit 30 to 480 U and never below
+ * 18 U, and throws if it still cannot, so a render never ships a card under the rail. Sets its own textAlign and
+ * textBaseline. Returns the card's box in overlay pixels (or null before `at`). */
+export function bridgeCard(kit, t, { text, at, x = null, y = 372, size = 19, dur = 0.6, rise = 8 } = {}) {
+  if (!text) throw new Error("bridgeCard: no text (word it with bridgeLine(pack.long))");
+  const g = kit.g, U = kit.U, cx = x === null ? kit.w / 2 : x;
+  if (y < 125 + size || y > 785 - size) throw new Error(`bridgeCard: y ${y} U is inside Instagram's top or bottom band`);
+  const k = clamp01((t - at) / dur); if (k <= 0) return null;
+  const e = 1 - Math.pow(1 - k, 4); // ease-out quart: settles, never overshoots (no bounce on text)
+  const i = text.indexOf(": "), head = i >= 0 ? text.slice(0, i + 1) : "", tail = i >= 0 ? text.slice(i + 1) : text;
+  g.save(); let s = size;
+  const widthAt = (sz) => { g.font = `800 ${sz * U}px Mukta`; return g.measureText(head + tail).width + sz * U * 1.6; };
+  while (s > 18 && (widthAt(s) > 2 * Math.min(cx - 30 * U, 480 * U - cx))) s -= 0.5;
+  const pw = widthAt(s), ph = s * U * 1.7;
+  if (pw > 2 * Math.min(cx - 30 * U, 480 * U - cx) + 0.5) { g.restore(); throw new Error(`bridgeCard: "${text}" does not fit inside x 30 to 480 U at 18 U`); }
+  const yy = y * U + (1 - e) * rise * U, x0 = cx - pw / 2;
+  g.globalAlpha = e; g.textAlign = "left"; g.textBaseline = "middle";
+  g.fillStyle = "rgba(11,16,38,0.82)"; g.strokeStyle = "rgba(255,181,71,0.55)"; g.lineWidth = 1.5 * U;
+  g.beginPath(); g.roundRect(x0, yy - ph / 2, pw, ph, ph / 2); g.fill(); g.stroke();
+  g.font = `800 ${s * U}px Mukta`; let tx = x0 + s * U * 0.8; const ty = yy + s * U * 0.06;
+  if (head) { g.fillStyle = C.marigold; g.fillText(head, tx, ty); tx += g.measureText(head).width; }
+  g.fillStyle = C.star; g.fillText(tail, tx, ty); g.restore();
+  return { x0, y0: yy - ph / 2, x1: x0 + pw, y1: yy + ph / 2, size: s };
 }
 // pill text is drawn from the pill's left edge, so it sets textAlign itself (a caller's "center" cut "ONE SIMPLE RULE" to "MPLE RULE", 19 Nov 2026).
 export function pill(g, text, x, y, { size, bg = C.marigold, fg = C.night, align = "center", font = "Mukta", weight = 800, alpha = 1, pad = 0.55 } = {}) {

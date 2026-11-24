@@ -136,6 +136,12 @@ New techniques arrive through `link-learn` and `creator-study`. Add them in the 
 - **Rebuild:** render the product PNG as an RGBA sequence with its own push-in, overlay it on the plate, and grade both together.
 - **Use when:** any brand reel with a readable label (house rule).
 
+### Calm text entries (Ben Marriott's type set)
+- **Looks like:** English text that arrives fast and settles, never bounces: short-travel position plus fade on the steepest ease-out; a 104 to 100 % scale with blur 20 to 0 ("focus-in"); text rising out of a 2 px line that draws from its centre (trim 50/50 to 0/100, text masked above the line, a mirrored copy below); a slow tracking creep (+30 on 600, about +5 %, over about 5 s) for a title card; a thin 2 pt stroke with a 35 % fill revealed by a feathered mask moving up.
+- **Seen in:** Ben Marriott, "5 Essential Type Animations in After Effects" (YouTube jS1YMWkm4DQ, 31 Oct 2020; captions read 25 Nov 2026). Method only.
+- **Rebuild:** canvas in `templates/brahmand-kit/kit/core.js` as pure functions of t: opacity and position on the same ease-out quart, `g.filter = "blur(Npx)"` for focus-in, a `clip()` rect for the line mask, `g.letterSpacing` for tracking. Keep caption outlines as they are (legibility, not the decorative stroke).
+- **Use when:** end and bridge cards (Brahmand `bridgeCard()`), a single key-fact chip, the long video's episode-title card and end plate. Text out of a line at most once per video.
+
 ## Learning queue
 Creators to study next with `creator-study` (on Ishan's computer):
 - @willrvail (Will Vail), from instagram.com/reel/Deb-VcJRpxp: breaks down how other creators' effects and edits are made. Ishan asked (14 Oct 2026) to study the whole page and add his techniques here. Instagram refuses automated readers, so this waits on Ishan uploading 10 to 20 of his breakdowns (or a YouTube channel if he has one).

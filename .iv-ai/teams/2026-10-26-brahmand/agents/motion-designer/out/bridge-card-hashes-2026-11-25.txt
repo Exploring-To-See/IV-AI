@@ -1,0 +1,19 @@
+Ep 01 Part 1 bridge end card, 25 Nov 2026. 540x960 stills from templates/brahmand-kit/tools/determinism.mjs (4 orders each: forward, reverse, alone, twice).
+Card enters on 'ghadi' (100.816 s, line 16), ease-out quart 0.6 s, holds to the last frame (104.167 s).
+
+t (s)    before md5                        after md5                         same
+4.000    46657496308d0982edbfedeed5d13429 46657496308d0982edbfedeed5d13429 yes
+50.000   b97d2b019bc0cd9a3a9a5749389e51ea b97d2b019bc0cd9a3a9a5749389e51ea yes
+95.000   1732c3cbb576837b000f078472f8f606 1732c3cbb576837b000f078472f8f606 yes
+99.000   d948064f75df853e6ca0bde656b447a3 d948064f75df853e6ca0bde656b447a3 yes
+100.000  c9dcf464800d2ca39e970d2c27c83456 c9dcf464800d2ca39e970d2c27c83456 yes
+100.800  0aaa2392931cc1ac143bc8b19b0b4af8 0aaa2392931cc1ac143bc8b19b0b4af8 yes
+101.000  632ab70275bef8a3f946904e549b219c d7b5dcd5b811a0c854a29b8ce5b259a0 no (card)
+102.000  6fbd3e7a1f9c95536839a76de5305352 1a292c9f81058fc0c45302ae6a5bc603 no (card)
+103.500  3ca142f8b412e0e7ec5144881154d843 3bfe286909e26e7c772b11526455369d no (card)
+104.100  09b93b5592c4d935dfdfcc61d751d9dc 4341d641c1398b53d327da5fbe6e5083 no (card)
+
+determinism.mjs before: 10/10 identical in 4 orders, exit 0; after: 10/10 identical in 4 orders, exit 0.
+render.mjs --still 104.1 in a separate process (scratch copy): 4341d641c1398b53d327da5fbe6e5083 = determinism forward/reverse/alone/twice.
+Range render 98 to 104.207 s (scratch copy, 149 frames): f02400 (t 100.0) = c9dcf464800d2ca39e970d2c27c83456 = before still t100; f02448 (t 102.0) = 1a292c9f81058fc0c45302ae6a5bc603 = after still t102.
+Scratch master.mjs run wrote loudness.json byte-identical to the committed one (cmp).

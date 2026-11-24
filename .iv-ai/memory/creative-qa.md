@@ -51,3 +51,6 @@
 - 2026-11-24: when a Short-only line splits from a shared one, check each fact row's "used in" for both cuts (F45 dropped the Short's 7.04).
 - 2026-11-24: a Hindi line without a verb ("channel par", "wahin") is heard as present tense; test bridges for an implied "already up".
 - 2026-11-24: when a desk says a line "pays back" an earlier word, check the word is still in the cut.
+- 2026-11-25: strip comments before a source-text check, and check the drawn text is the derived value, not just that the helper is called.
+- 2026-11-25: a weekday-only bridge burned into a Short drifts after launch week; ask for a date.
+- 2026-11-25: test the stage with its data file missing: render and determinism tools wait out 600 s.

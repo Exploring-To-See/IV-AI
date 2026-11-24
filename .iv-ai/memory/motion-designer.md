@@ -28,3 +28,6 @@
 - 2026-11-18: to keep old frames byte-identical while making motion pure, use the closed form of the old per-frame sum at the preview fps, not the continuous integral.
 - 2026-11-18: `node templates/brahmand-kit/tools/determinism.mjs <part>` checks stills in 4 orders (~75 s for 5), never runs master.mjs; run it before any gate that compares hashes. Bisect order bugs by shot.
 - 2026-11-18: in Node tools Ishan runs on Windows, use fileURLToPath(import.meta.url), not new URL(...).pathname.
+- 2026-11-25: day and hour wording lives in kit/bridge.js (no imports) so stage and checkers share it; never type a day or hour in part code.
+- 2026-11-25: a secondary end card goes in space the shot has vacated, keyed to a word time, never over a face; range renders run master.mjs, so do them in a tar copy without .git and cmp loudness.json after.
+- 2026-11-25: a 24 fps preview frame f<n> has the same md5 as --still n/24, so caches and determinism stills cross-check directly.

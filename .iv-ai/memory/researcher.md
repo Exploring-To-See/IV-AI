@@ -31,3 +31,4 @@
 - 2026-11-22: yt-dlp 2026.10.26 per-video page gave a 429 then the bot check on the first try (6AmE_Hq6uQ0); the 19 and 21 Nov caption reads were the exception.
 - 2026-11-22: havoptic.com/r/claude-code-<version> was ahead of Releasebot (2.1.330 on 22 Nov); hyperframes.heygen.com/changelog is the official HyperFrames changelog, over 1.3M characters, newest first.
 - 2026-11-22: searchenginejournal.com stops on an unanswered permission prompt in unattended runs (use ppc.land or YouTube Help); skool.com search hits can be unrelated landing pages.
+- 2026-11-25: yt-dlp 2026.11.23 (pip -U) read captions and -J metadata of two videos with no 429 or bot check; the bare support.google.com URL hit a permission prompt while the ?hl=en URL from WebSearch loaded.
