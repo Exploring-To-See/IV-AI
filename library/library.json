@@ -9977,26 +9977,12 @@
       "storedFiles": []
     },
     {
-      "status": "active",
-      "priority": 2,
-      "repoPaths": [],
-      "confidence": "high",
-      "health": null,
-      "overlap": null,
-      "content": "",
-      "origin": "claude",
-      "addedBy": "claude",
-      "addedAt": 1795542390289,
-      "updatedAt": 1795542390289,
-      "prevStatus": null,
-      "archivedAt": null,
-      "archivedReason": null,
-      "storedFiles": [],
       "id": "scroll-craft",
       "title": "scrollcraft (nateherkai/scroll-craft): a Claude Code skill for premium scroll-driven landing pages",
       "url": "https://github.com/nateherkai/scroll-craft",
       "kind": "skill",
       "bucket": "design-ui-taste",
+      "status": "active",
       "summary": "MIT plugin (v0.3.1, commit 75d81f74) with a design floor for scroll-driven marketing pages: an eight-question brief, a feeling curve with one peak, at least four device families with no device twice in a row, a layered hero (background, subject, foreground and atmosphere planes moving at different rates), separate mobile art direction, a taste floor (two families, 45-75ch measure, one accent, no pure black, one label per intent, no invented stats) and screenshot verification. Ships a JS/CSS engine and scripts (kie.ai image generation, a server, a shooter) that were not run.",
       "useWhen": "A premium landing page or campaign page should feel like an experience; or to borrow its hero-depth and taste rules for a normal site.",
       "howToUse": "Read SKILL.md, references/hero-depth.md and references/taste.md. For shops and audiences that need simple sites, take only the layered hero (planes at different rates, no pinning), one signature move and the no-repeated-sections rule. Its kie.ai script is a paid image API: ask first. Not installed: vet a pinned commit with skill-vetting before adding it to SKILLS.md.",
@@ -10009,13 +9995,10 @@
         "landing-page",
         "unravel"
       ],
-      "kit": "design-kit",
-      "basis": "used"
-    },
-    {
-      "status": "active",
       "priority": 2,
+      "kit": "design-kit",
       "repoPaths": [],
+      "basis": "used",
       "confidence": "high",
       "health": null,
       "overlap": null,
@@ -10027,12 +10010,15 @@
       "prevStatus": null,
       "archivedAt": null,
       "archivedReason": null,
-      "storedFiles": [],
+      "storedFiles": []
+    },
+    {
       "id": "lesson-simple-storefront-tier2",
       "title": "Lesson: a familiar storefront beats scroll-driven views for tier-2 and tier-3 shoppers",
       "url": "https://claude.ai/artifact/SQ3SDeursJ6MmmyBCodf5s",
-      "kind": "lesson",
+      "kind": "learning",
       "bucket": "design-ui-taste",
+      "status": "active",
       "summary": "Unravel's founders found the experimental home (pinned scroll views, a concern dial) too complicated for first-time online shoppers in smaller Indian cities. The rebuilt store uses a normal header, a 4-item bottom bar, categories under one still hero, short honest cards, a bag drawer, Hindi, and an optional AI guide that offers instant product suggestions before any questions. Research with 42 sources: unravel website/plan/research/storefront-research.md.",
       "useWhen": "Any D2C shop whose buyers are new to online shopping, on mid-range Android, or reading in Hindi.",
       "howToUse": "Spend craft on photography, type and one signature move; keep navigation boringly familiar. Show only facts the founders confirmed (COD, WhatsApp, reviews).",
@@ -10046,8 +10032,22 @@
         "lesson",
         "unravel"
       ],
+      "priority": 2,
       "kit": "ishan-kit",
-      "basis": "used"
+      "repoPaths": [],
+      "basis": "used",
+      "confidence": "high",
+      "health": null,
+      "overlap": null,
+      "content": "",
+      "origin": "claude",
+      "addedBy": "claude",
+      "addedAt": 1795542390289,
+      "updatedAt": 1795542390289,
+      "prevStatus": null,
+      "archivedAt": null,
+      "archivedReason": null,
+      "storedFiles": []
     }
   ]
 }
