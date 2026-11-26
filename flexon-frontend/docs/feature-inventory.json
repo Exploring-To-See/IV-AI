@@ -1,0 +1,2291 @@
+[
+  {
+    "id": "SYS-001",
+    "view": "system",
+    "route": "*",
+    "title": "Project scaffold: Expo Router, TypeScript strict, NativeWind, Reanimated, react-native-svg",
+    "source": [
+      "decision L-02",
+      "decision C-01",
+      "proposal §13",
+      "proposal §15"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "One codebase for the web app now and iOS and Android later. Route files for all 38 routes of the route map. Replaces the prototype's two vanilla JS scripts and hash router."
+  },
+  {
+    "id": "SYS-002",
+    "view": "system",
+    "route": "*",
+    "title": "Design tokens and fonts: colours light and dark, type scale, spacing, radii, layers, motion; Big Shoulders and Instrument Sans",
+    "source": [
+      "decision L-02",
+      "decision L-04",
+      "decision C-12",
+      "decision C-35",
+      "prototype hub/styles.css",
+      "prototype organiser/styles.css",
+      "proposal §20"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Audit section 7 has every value. Square surfaces, pill controls (C-12). Pillar accents: Play blue, Builds green, Events amber, Venues violet. Only weights 400 and 700 are embedded in the prototype, so 600 renders as Bold."
+  },
+  {
+    "id": "SYS-003",
+    "view": "system",
+    "route": "*",
+    "title": "Theme: follow the device, with a remembered toggle in Me and Setup",
+    "source": [
+      "decision L-04",
+      "questions-log 3",
+      "prototype hub/styles.css"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "The CSS already supports data-theme light or dark and prefers-color-scheme; the prototype has no toggle and stores nothing."
+  },
+  {
+    "id": "SYS-004",
+    "view": "system",
+    "route": "*",
+    "title": "Shell and responsive layout: top bar, bottom tab bar, side rail and multi-column or two-pane layouts on wide screens",
+    "source": [
+      "proposal §14",
+      "questions-log 2",
+      "walkthrough p.5",
+      "walkthrough p.12",
+      "prototype hub/index.html",
+      "prototype organiser/index.html"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Prototype: sticky top bar, fixed bottom tabs that move under the top bar from 900px, content capped at 760px. Q-2 asks for a side rail, multi-column lists and a two-pane match centre and organiser Today. Check at four sizes (proposal §14)."
+  },
+  {
+    "id": "SYS-005",
+    "view": "system",
+    "route": "*",
+    "title": "Base components: buttons, segments, tabs, chips, tags, rows, facts, notes, inputs, option cards, switch, step bar, tables",
+    "source": [
+      "decision L-04",
+      "prototype hub/styles.css"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Classes .btn .seg .tabs .chip .tag .row .facts .note .inp .opt .sw .steps .tbl and friends, rebuilt as React Native components. Prototype actions: hub ch; organiser noop."
+  },
+  {
+    "id": "SYS-006",
+    "view": "system",
+    "route": "*",
+    "title": "Bottom sheet and toast",
+    "source": [
+      "prototype hub/app.js sheet(), toast()"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Sheet: scrim, grab handle, closes on outside tap and Escape, slides up in 0.28s. Toast: pill, 2.6 seconds, polite live region. Prototype actions: hub close, toast; organiser close, toast."
+  },
+  {
+    "id": "SYS-007",
+    "view": "system",
+    "route": "*",
+    "title": "Code input: six-digit code and four-digit PIN boxes",
+    "source": [
+      "proposal §1",
+      "proposal §9",
+      "decision L-11",
+      "walkthrough p.9",
+      "walkthrough p.21",
+      "prototype hub/app.js otpBoxes()"
+    ],
+    "prototypeStatus": "built",
+    "notes": "One digit a box, auto-advance, Backspace goes back, paste a whole code. The prototype's 'Paste code from message' demo fill (482913) stays in the mock adapter only. Prototype actions: hub fill-otp; organiser fill-otp."
+  },
+  {
+    "id": "SYS-008",
+    "view": "system",
+    "route": "*",
+    "title": "Court art, scorer half court, ball and the 26 icons as SVG components",
+    "source": [
+      "decision L-02",
+      "decision L-04",
+      "prototype hub/app.js courtArt(), ballSVG(), I"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Geometry and path strings are in audit section 7.11 and reference/prototype-data/hub.json (icons). Flat and perspective court, grey variant, ball with 34 holes on a golden-angle spiral."
+  },
+  {
+    "id": "SYS-009",
+    "view": "system",
+    "route": "*",
+    "title": "Contract: Zod schemas for every entity in src/contract",
+    "source": [
+      "decision L-05",
+      "proposal §13"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Single source of truth for types. Entities and enums are listed in audit section 3."
+  },
+  {
+    "id": "SYS-010",
+    "view": "system",
+    "route": "*",
+    "title": "Typed API client interface with an adapter switch",
+    "source": [
+      "decision L-05",
+      "decision L-07"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Every screen reads and writes through src/api. Two adapters: mock and supabase. Single organiser (Flexon), so no organisation picker anywhere (L-07)."
+  },
+  {
+    "id": "SYS-011",
+    "view": "system",
+    "route": "*",
+    "title": "Mock adapter: in-memory store seeded with the Kolkata dataset on a rolling matchday clock",
+    "source": [
+      "decision L-05",
+      "decision C-13",
+      "decision C-14",
+      "decision C-15",
+      "decision C-16",
+      "decision C-29",
+      "decision C-30",
+      "questions-log 4",
+      "prototype hub/app.js P, T, M",
+      "prototype organiser/app.js CFG, OWNERS, PAIRS"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Seed from reference/prototype-data/*.json, rebuilt as a consistent relational set (entries, one pair per player per category, computed standings and counts). Today is always day 3 of the Kolkata Open; Diwali Doubles Bash is always open for entry; the league is in season."
+  },
+  {
+    "id": "SYS-012",
+    "view": "system",
+    "route": "*",
+    "title": "Realtime subscribe() with a live-score ticker in the mock",
+    "source": [
+      "decision L-05",
+      "proposal §1",
+      "proposal §10",
+      "proposal §13",
+      "prototype hub/app.js setInterval ticker"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype: every 5.2 seconds a random rally on m102 and m103, never finishing them, with a yellow flash on changed cards. Rebuild: subscribe() pushes match, schedule and standings changes to every open view."
+  },
+  {
+    "id": "SYS-013",
+    "view": "system",
+    "route": "*",
+    "title": "Supabase adapter stub with every method signed and documented",
+    "source": [
+      "decision L-05",
+      "decision L-06",
+      "decision L-07",
+      "proposal §13"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Postgres with RLS, phone and email codes, Realtime, Edge Functions for Razorpay webhooks. Stub only in this build."
+  },
+  {
+    "id": "SYS-014",
+    "view": "system",
+    "route": "*",
+    "title": "Storage interface: IndexedDB on web, AsyncStorage on native",
+    "source": [
+      "decision L-05"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Holds the session, theme choice, follows before login and the referee's offline rally queue."
+  },
+  {
+    "id": "SYS-015",
+    "view": "system",
+    "route": "*",
+    "title": "Scoring engine: pure replay of a rally log, score call string, golden tests",
+    "source": [
+      "proposal §9",
+      "proposal §10",
+      "proposal §21",
+      "decision L-10",
+      "decision L-12",
+      "walkthrough p.22",
+      "prototype hub/app.js replay(), callOf(), serveLine()"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Port exactly; reference/prototype-data/scoring-golden.json (22 vectors, 377 states, browser-verified) is the test fixture. Side-out and rally scoring, 0-0-2 start, win by 2, best of N."
+  },
+  {
+    "id": "SYS-016",
+    "view": "system",
+    "route": "*",
+    "title": "Standings calculator: points per win, head to head, game difference, point difference",
+    "source": [
+      "proposal §11",
+      "proposal §21",
+      "decision L-10",
+      "walkthrough p.7",
+      "decision C-15"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "The prototype prints a static table. Compute from confirmed results; mark qualifiers from the category's setting, not the first two rows."
+  },
+  {
+    "id": "SYS-017",
+    "view": "system",
+    "route": "*",
+    "title": "Draw generator: snake seeding into 1, 2 or 4 groups",
+    "source": [
+      "proposal §2",
+      "proposal §6",
+      "walkthrough p.19",
+      "prototype organiser/app.js makeDraw()"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Seed order is entry order. One draw per category (the prototype keeps one per tournament)."
+  },
+  {
+    "id": "SYS-018",
+    "view": "system",
+    "route": "*",
+    "title": "Knockout builder: group winners meet runners-up from another group; winners advance on confirm",
+    "source": [
+      "proposal §2",
+      "proposal §11",
+      "proposal §21",
+      "decision L-10",
+      "walkthrough p.7"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Only copy and static boxes in the prototype. Bracket shapes for each groups and qualifiers combination are open question 6."
+  },
+  {
+    "id": "SYS-019",
+    "view": "system",
+    "route": "*",
+    "title": "Schedule generator: first match, match length and courts, without clashes, across days",
+    "source": [
+      "proposal §6",
+      "proposal §11",
+      "walkthrough p.19",
+      "prototype organiser/app.js schedSlots()"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Prototype version double-books a pair on four courts at once, ignores days and covers one category's group stage. Keep the inputs, fix the defects (audit 6.4)."
+  },
+  {
+    "id": "SYS-020",
+    "view": "system",
+    "route": "*",
+    "title": "Lineup window maths: opens 30 minutes before the tie, closes at the start, moves with the tie",
+    "source": [
+      "proposal §8",
+      "decision L-10",
+      "walkthrough p.13",
+      "walkthrough p.24"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype only writes the new window into the Move match note. Needs a function used by the organiser move sheet, the owner countdown and the lineup lock."
+  },
+  {
+    "id": "SYS-021",
+    "view": "system",
+    "route": "*",
+    "title": "Sessions, roles and route guards",
+    "source": [
+      "proposal §1",
+      "proposal §12",
+      "proposal §14",
+      "decision L-11",
+      "walkthrough p.2",
+      "decision C-02",
+      "prototype organiser/app.js App.gate"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Viewer, player, organiser, referee (one court), owner (one team). The prototype accepts any code or PIN and keeps flags in variables. Rate-limited codes are the backend's job; the UI needs resend and expiry states."
+  },
+  {
+    "id": "SYS-022",
+    "view": "system",
+    "route": "*",
+    "title": "Message outbox notify(): receipts and invoices, entry confirmations, partner links, owner and player invites, court PINs",
+    "source": [
+      "proposal §4",
+      "proposal §18",
+      "decision L-13",
+      "decision C-22"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Every one of these is a toast in the prototype. One API method; the mock records messages so they can be shown in a demo; the backend sends by WhatsApp, SMS or email."
+  },
+  {
+    "id": "SYS-023",
+    "view": "system",
+    "route": "*",
+    "title": "Alerts engine: alerts for followers on moves, court changes, published schedules, game and match results, entry decisions and lineup windows",
+    "source": [
+      "proposal §2",
+      "proposal §4",
+      "proposal §11",
+      "walkthrough p.6",
+      "walkthrough p.8",
+      "walkthrough p.11",
+      "walkthrough p.13",
+      "walkthrough p.19",
+      "decision C-14"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype has three fixed alerts that ignore what you follow."
+  },
+  {
+    "id": "SYS-024",
+    "view": "system",
+    "route": "*",
+    "title": "Browser notifications for alerts, with a permission prompt",
+    "source": [
+      "proposal §2",
+      "proposal §4",
+      "proposal §13",
+      "proposal §15",
+      "walkthrough p.6"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Free browser alerts, also the path for the installed web app."
+  },
+  {
+    "id": "SYS-025",
+    "view": "system",
+    "route": "*",
+    "title": "Installable web app: manifest, icons and a service worker added after export, with an offline shell",
+    "source": [
+      "decision L-03",
+      "proposal §13",
+      "proposal §15"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Static export served by nginx. theme-color #111111 as in the prototype."
+  },
+  {
+    "id": "SYS-026",
+    "view": "system",
+    "route": "*",
+    "title": "Static export, nginx notes and the /admin redirect",
+    "source": [
+      "decision L-03",
+      "decision C-01",
+      "decision C-03",
+      "proposal §14"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "web.output static; /admin redirects to /organiser."
+  },
+  {
+    "id": "SYS-027",
+    "view": "system",
+    "route": "*",
+    "title": "Audit log: every score change, undo, timeout, move, walkover, correction, approval and refund recorded with who and when",
+    "source": [
+      "proposal §10",
+      "proposal §14",
+      "decision L-12",
+      "walkthrough p.13",
+      "walkthrough p.23"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Prototype logs nothing although its copy says 'Every change is logged'. Read from match control and the tournament overview."
+  },
+  {
+    "id": "SYS-028",
+    "view": "system",
+    "route": "*",
+    "title": "Razorpay checkout flow (mock): UPI, card, net banking; success, failure and cancel",
+    "source": [
+      "proposal §2",
+      "proposal §4",
+      "proposal §14",
+      "decision L-14",
+      "walkthrough p.10",
+      "prototype hub#/enter sheet"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Shared by player entry and the owner's team fee. Prototype: any tap succeeds."
+  },
+  {
+    "id": "SYS-029",
+    "view": "system",
+    "route": "*",
+    "title": "Flexon rating calculated from results",
+    "source": [
+      "decision L-08",
+      "proposal §3",
+      "decision C-07"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Replaces the prototype's fixed 'DUPR 4.21'. No DUPR integration. Scale and formula are open question 11."
+  },
+  {
+    "id": "SYS-030",
+    "view": "system",
+    "route": "*",
+    "title": "Loading, empty, error and not-found states; copy check for 'web app' and 'view'",
+    "source": [
+      "decision L-15",
+      "decision C-06",
+      "proposal §14"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype falls back silently to the first tournament, match or player on an unknown id and has only a few empty-list texts. Remove 'organiser app' and 'team owner app' from the copy."
+  },
+  {
+    "id": "SYS-031",
+    "view": "system",
+    "route": "*",
+    "title": "Accessibility and reduced motion",
+    "source": [
+      "proposal §14",
+      "prototype hub/styles.css"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Focus ring, screen-reader labels on icon buttons and code boxes, aria-current on tabs, dialog role on sheets, status role on toast, prefers-reduced-motion cuts every animation."
+  },
+  {
+    "id": "ECO-001",
+    "view": "home",
+    "route": "/",
+    "title": "Splash: FLEXON branding with a bouncing ball, 1.5 seconds, tap to skip",
+    "source": [
+      "proposal §4",
+      "walkthrough p.4",
+      "decision L-01",
+      "decision C-10",
+      "decision C-11",
+      "prototype hub/index.html #splash"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Prototype splash sits on the Sports Hub and says FLEXON, VENTURES, Sports Hub. It moves to / and needs an ecosystem caption (open question 29)."
+  },
+  {
+    "id": "ECO-002",
+    "view": "home",
+    "route": "/",
+    "title": "Four pillars: FLEXON PLAY, BUILDS, EVENTS, VENUES with accents, one line each and links",
+    "source": [
+      "decision L-01",
+      "decision L-04",
+      "decision L-15",
+      "decision C-06",
+      "decision C-35",
+      "decision C-39",
+      "ecosystem.jpg"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Copy from the image, with the Play line reworded to drop 'App'. Play opens /play; the others open their information views."
+  },
+  {
+    "id": "ECO-003",
+    "view": "home",
+    "route": "/",
+    "title": "Home links to the role logins and to live scores",
+    "source": [
+      "decision L-01",
+      "decision L-11",
+      "proposal §4",
+      "decision C-08",
+      "prototype index.html"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Replaces the prototype's demo landing page with its three role cards. Player, team owner, organiser or referee each reach their login."
+  },
+  {
+    "id": "ECO-004",
+    "view": "builds",
+    "route": "/builds",
+    "title": "FLEXON BUILDS information view with enquiry form",
+    "source": [
+      "decision L-01",
+      "decision L-04",
+      "ecosystem.jpg"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'Sports court construction, design, flooring, lighting and infrastructure.' Body copy does not exist yet (open question 28). Green accent."
+  },
+  {
+    "id": "ECO-005",
+    "view": "events",
+    "route": "/events",
+    "title": "FLEXON EVENTS information view with enquiry form",
+    "source": [
+      "decision L-01",
+      "decision L-04",
+      "decision C-32",
+      "ecosystem.jpg"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'Tournament planning, leagues, competitions and sports events.' Amber accent. Not the Events tab of Play."
+  },
+  {
+    "id": "ECO-006",
+    "view": "venues",
+    "route": "/venues",
+    "title": "FLEXON VENUES information view with enquiry form",
+    "source": [
+      "decision L-01",
+      "decision L-04",
+      "ecosystem.jpg"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'Venue listings, court discovery, bookings and venue partnerships.' Violet accent. Information and enquiry only in v1."
+  },
+  {
+    "id": "ECO-007",
+    "view": "system",
+    "route": "*",
+    "title": "Enquiry form component: name, mobile, email, message, pillar; validation, submit through the API, confirmation",
+    "source": [
+      "decision L-01",
+      "decision L-05"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Used on /builds, /events and /venues with the pillar preset. Where enquiries are read is open question 28."
+  },
+  {
+    "id": "PLAY-001",
+    "view": "play",
+    "route": "/play",
+    "title": "Home: live-event banner with links to live matches and the tournament view",
+    "source": [
+      "proposal §4",
+      "walkthrough p.5",
+      "prototype hub#/home"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype hard-codes the Kolkata Open. Needs the current live event, or the next one, or none. Perspective court and a ball that flies in."
+  },
+  {
+    "id": "PLAY-002",
+    "view": "play",
+    "route": "/play",
+    "title": "Home: 'On court now' rail of live and next match cards that update live",
+    "source": [
+      "proposal §4",
+      "walkthrough p.5",
+      "prototype hub#/home"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Three live cards then the next two upcoming; score chip in ball yellow; flash on change. Link 'All matches'."
+  },
+  {
+    "id": "PLAY-003",
+    "view": "play",
+    "route": "/play",
+    "title": "Home: Tournaments rail with dates and a places-left bar",
+    "source": [
+      "proposal §4",
+      "walkthrough p.5",
+      "prototype hub#/home",
+      "decision C-13"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Entries-open tournaments first. '22 of 80 places left, closes 18 Oct' must be derived from entries."
+  },
+  {
+    "id": "PLAY-004",
+    "view": "play",
+    "route": "/play",
+    "title": "Home: Champions and Top players rails",
+    "source": [
+      "proposal §2",
+      "proposal §4",
+      "walkthrough p.5",
+      "prototype hub#/home"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Past winners by event (records never disappear) and the top eight players by win rate. Links 'Past events', 'All players'."
+  },
+  {
+    "id": "PLAY-005",
+    "view": "play",
+    "route": "/play",
+    "title": "Play navigation: tabs Home, Matches (live count), Events, Players, Log in or Me; alert bell with unread count; role login link in the footer",
+    "source": [
+      "proposal §4",
+      "walkthrough p.2",
+      "walkthrough p.5",
+      "decision C-32",
+      "decision C-39",
+      "prototype hub/index.html"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Badge counts are static in the HTML until the script runs. Footer: 'Organiser, referee or team owner? Log in here'."
+  },
+  {
+    "id": "PLAY-006",
+    "view": "play",
+    "route": "/play/sports",
+    "title": "Sports: Pickleball live, five sports 'Coming soon'",
+    "source": [
+      "proposal §4",
+      "proposal §21",
+      "walkthrough p.4",
+      "decision L-09",
+      "prototype hub#/sports"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Padel, Badminton, Tennis, Table tennis, Squash are disabled cards."
+  },
+  {
+    "id": "PLAY-007",
+    "view": "play",
+    "route": "/play/pickleball",
+    "title": "Pickleball: Tournaments, or Practice mode 'Coming soon'",
+    "source": [
+      "proposal §3",
+      "proposal §4",
+      "walkthrough p.4",
+      "decision L-09",
+      "prototype hub#/pickleball"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Counts line '3 coming up or live, 2 past'. Fix the oversized chevron on the Tournaments card."
+  },
+  {
+    "id": "PLAY-008",
+    "view": "play",
+    "route": "/play/formats",
+    "title": "Format picker: Singles, Doubles, League with tournament counts; 'See all tournaments'",
+    "source": [
+      "proposal §4",
+      "walkthrough p.4",
+      "decision C-17",
+      "prototype hub#/formats"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Counts derive from each tournament's categories, not a hand-written map."
+  },
+  {
+    "id": "PLAY-009",
+    "view": "play",
+    "route": "/play/tournaments",
+    "title": "Tournament listing: format chips, Upcoming, Live, Past; tiles; empty state",
+    "source": [
+      "proposal §4",
+      "walkthrough p.6",
+      "prototype hub#/tournaments"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Query parameters keep the filter. Back link 'Pickleball tournaments'."
+  },
+  {
+    "id": "PLAY-010",
+    "view": "play",
+    "route": "/play/t/[id]",
+    "title": "Tournament header and Overview: banner, Enter button with fee and places, facts, categories or champions",
+    "source": [
+      "proposal §4",
+      "walkthrough p.6",
+      "decision C-23",
+      "decision C-36",
+      "prototype hub#/t"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Tabs: Overview, Schedule, Rules when upcoming; five tabs once live. 'Enter, ₹1,400 per pair', '22 places left. Entries close 18 Oct.'"
+  },
+  {
+    "id": "PLAY-011",
+    "view": "play",
+    "route": "/play/t/[id]",
+    "title": "Tournament Schedule tab: matches by day with court and time; message before the schedule is published",
+    "source": [
+      "proposal §11",
+      "walkthrough p.7",
+      "prototype hub#/t"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype lists the Kolkata Open's matches and three static rows for tomorrow. Moves by the organiser must show at once."
+  },
+  {
+    "id": "PLAY-012",
+    "view": "play",
+    "route": "/play/t/[id]",
+    "title": "Tournament Standings tab: group table per category with qualifiers in green and the tie-break note",
+    "source": [
+      "proposal §11",
+      "walkthrough p.7",
+      "decision L-10",
+      "decision C-15",
+      "prototype hub#/t"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype shows one static table for every tournament. Needs a category and group picker; a league shows the league table."
+  },
+  {
+    "id": "PLAY-013",
+    "view": "play",
+    "route": "/play/t/[id]",
+    "title": "Tournament Bracket tab: rounds with live, result and time boxes; swipe for later rounds",
+    "source": [
+      "proposal §11",
+      "walkthrough p.7",
+      "decision L-10",
+      "prototype hub#/t"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Static in the prototype. Winners move on automatically."
+  },
+  {
+    "id": "PLAY-014",
+    "view": "play",
+    "route": "/play/t/[id]",
+    "title": "Tournament Rules tab: scoring, standings, walkover and paddle rules of this tournament",
+    "source": [
+      "proposal §20",
+      "proposal §21",
+      "walkthrough p.7",
+      "decision L-10",
+      "prototype hub#/t"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Static text in the prototype; must come from the tournament's rules."
+  },
+  {
+    "id": "PLAY-015",
+    "view": "play",
+    "route": "/play/t/[id]",
+    "title": "Follow tournament sheet: whole tournament or chosen categories, Save, Unfollow",
+    "source": [
+      "proposal §4",
+      "proposal §11",
+      "walkthrough p.6",
+      "prototype hub#/t"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Stored in memory only and never produces an alert. Prototype actions: hub followt, followt2, unfollowt."
+  },
+  {
+    "id": "PLAY-016",
+    "view": "play",
+    "route": "/play/matches",
+    "title": "Matches: Live (count), Upcoming, Results",
+    "source": [
+      "proposal §4",
+      "walkthrough p.8",
+      "prototype hub#/matches"
+    ],
+    "prototypeStatus": "built",
+    "notes": "One tournament only in the prototype; needs a way to pick the event when more than one is live."
+  },
+  {
+    "id": "PLAY-017",
+    "view": "play",
+    "route": "/play/match/[id]",
+    "title": "Match centre scoreboard: names, game chips, serve ball, points, serving line and score call",
+    "source": [
+      "proposal §4",
+      "proposal §10",
+      "walkthrough p.8",
+      "prototype hub#/match"
+    ],
+    "prototypeStatus": "built",
+    "notes": "'Game 2. Sen / Mehta serving, second server', call '6–6–2'. Updates within seconds of a referee tap."
+  },
+  {
+    "id": "PLAY-018",
+    "view": "play",
+    "route": "/play/match/[id]",
+    "title": "Match centre Live tab: momentum strip of the last 24 rallies and the rally feed",
+    "source": [
+      "proposal §4",
+      "proposal §10",
+      "walkthrough p.8",
+      "prototype hub#/match"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Completed matches have no feed in the prototype because logs are dropped; keep rallies so the feed and stats stay."
+  },
+  {
+    "id": "PLAY-019",
+    "view": "play",
+    "route": "/play/match/[id]",
+    "title": "Match centre Scorecard tab: game table, match stats, format, referee",
+    "source": [
+      "proposal §4",
+      "walkthrough p.8",
+      "prototype hub#/match"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Points won on serve, rallies won, longest run. Fix the serve stat so game-winning points count."
+  },
+  {
+    "id": "PLAY-020",
+    "view": "play",
+    "route": "/play/match/[id]",
+    "title": "Match centre Watch tab: the court's YouTube live stream with the score beside it",
+    "source": [
+      "proposal §2",
+      "proposal §3",
+      "proposal §4",
+      "proposal §18",
+      "walkthrough p.8",
+      "decision C-38",
+      "prototype hub#/match"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype draws a fake player with a bouncing dot. Embed the court's link from Setup; no overlay on the video. Prototype actions: hub play."
+  },
+  {
+    "id": "PLAY-021",
+    "view": "play",
+    "route": "/play/match/[id]",
+    "title": "Follow a match; upcoming-match state",
+    "source": [
+      "proposal §4",
+      "proposal §11",
+      "walkthrough p.8",
+      "prototype hub#/match"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Toast 'Following. You'll get an alert for each game and the result.' Upcoming: 'Starts at 12:30 PM on Court 4. Follow it to get an alert when it begins.' Prototype actions: hub follow."
+  },
+  {
+    "id": "PLAY-022",
+    "view": "play",
+    "route": "/play/players",
+    "title": "Players: list sorted by win rate with search by name or area",
+    "source": [
+      "proposal §4",
+      "walkthrough p.2",
+      "prototype hub#/players"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Row: avatar, name, area and titles, win percentage."
+  },
+  {
+    "id": "PLAY-023",
+    "view": "play",
+    "route": "/play/p/[id]",
+    "title": "Player profile: stats, Flexon rating, 'On court now' banner",
+    "source": [
+      "proposal §2",
+      "proposal §4",
+      "walkthrough p.11",
+      "decision L-08",
+      "decision C-07",
+      "prototype hub#/p"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Matches, Won, Win rate, Titles. Replace 'DUPR 4.21' with the Flexon rating. Updates after every match."
+  },
+  {
+    "id": "PLAY-024",
+    "view": "play",
+    "route": "/play/p/[id]",
+    "title": "Player profile: last five results and tournaments played with the round reached",
+    "source": [
+      "proposal §4",
+      "walkthrough p.11",
+      "prototype hub#/p"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype invents both from the characters of the player id."
+  },
+  {
+    "id": "PLAY-025",
+    "view": "play",
+    "route": "/play/alerts",
+    "title": "Alerts: list newest first, unread marker, mark read on open, links to the match or tournament",
+    "source": [
+      "proposal §4",
+      "walkthrough p.11",
+      "prototype hub#/alerts"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Three static alerts in the prototype. Bell badge shows the unread count."
+  },
+  {
+    "id": "PLAY-026",
+    "view": "play",
+    "route": "/play/enter/[tournamentId]",
+    "title": "Enter step 1, Category: fee and places taken for each",
+    "source": [
+      "proposal §4",
+      "walkthrough p.9",
+      "decision C-13",
+      "prototype hub#/enter"
+    ],
+    "prototypeStatus": "built",
+    "notes": "'18 of 20 places taken' is hard-coded in the prototype. Five-part step bar, 'Step 1 of 5, entering Diwali Doubles Bash'. Prototype actions: hub next."
+  },
+  {
+    "id": "PLAY-027",
+    "view": "play",
+    "route": "/play/enter/[tournamentId]",
+    "title": "Enter step 2, Your details: the fields and own questions the organiser switched on, pre-filled for returning players",
+    "source": [
+      "proposal §2",
+      "proposal §4",
+      "proposal §6",
+      "walkthrough p.9",
+      "decision L-08",
+      "decision C-07",
+      "decision C-34",
+      "prototype hub#/enter"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype shows a fixed form. Validation per field state (required, optional). Optional DUPR ID text field."
+  },
+  {
+    "id": "PLAY-028",
+    "view": "play",
+    "route": "/play/enter/[tournamentId]",
+    "title": "Enter step 3, Verify mobile: six-digit code that creates the player's profile",
+    "source": [
+      "proposal §4",
+      "walkthrough p.9",
+      "decision L-11",
+      "prototype hub#/enter"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Any six digits pass in the prototype. Resend and expiry; shown as already verified for a logged-in player (open question 20)."
+  },
+  {
+    "id": "PLAY-029",
+    "view": "play",
+    "route": "/play/enter/[tournamentId]",
+    "title": "Enter step 4, Partner: invite by name and mobile with a 48-hour hold, or 'Find me a partner instead'",
+    "source": [
+      "proposal §4",
+      "proposal §6",
+      "walkthrough p.9",
+      "prototype hub#/enter"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype drops the fields. Only shown when the tournament allows partner requests."
+  },
+  {
+    "id": "PLAY-030",
+    "view": "play",
+    "route": "/play/enter/[tournamentId]",
+    "title": "Enter step 4 for leagues, Team: team name and squad size; the entrant becomes the team owner",
+    "source": [
+      "proposal §6",
+      "proposal §7",
+      "walkthrough p.9",
+      "decision C-06",
+      "decision C-20",
+      "decision C-37",
+      "prototype hub#/enter"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Copy says 'team owner app': change to view. Hands off to /owner after payment and approval."
+  },
+  {
+    "id": "PLAY-031",
+    "view": "play",
+    "route": "/play/enter/[tournamentId]",
+    "title": "Enter step 5, Pay: summary, accept rules and refund policy, pay with Razorpay",
+    "source": [
+      "proposal §2",
+      "proposal §4",
+      "walkthrough p.10",
+      "decision L-14",
+      "prototype hub#/enter"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Paying is blocked until the box is ticked. Refund line must follow the tournament's policy. Skipped when the fee is switched off. Prototype actions: hub pay, paid."
+  },
+  {
+    "id": "PLAY-032",
+    "view": "play",
+    "route": "/play/enter/[tournamentId]",
+    "title": "Entry confirmed: ticket with entry number, category, dates, player and amount; receipt and GST invoice",
+    "source": [
+      "proposal §4",
+      "walkthrough p.10",
+      "decision L-14",
+      "decision C-22",
+      "prototype hub#/enter"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype prints '#FX-2471' and 'by UPI' for everyone. Button 'Go to my entries'."
+  },
+  {
+    "id": "PLAY-033",
+    "view": "play",
+    "route": "/play/enter/[tournamentId]",
+    "title": "Full category: join the waitlist, see position, get promoted",
+    "source": [
+      "proposal §2",
+      "proposal §6",
+      "walkthrough p.9"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'Full categories offer the waitlist.' Depends on the tournament's 'When a category is full' setting."
+  },
+  {
+    "id": "PLAY-034",
+    "view": "play",
+    "route": "/play/enter/[tournamentId]",
+    "title": "Partner confirmation from a link: verify mobile and confirm the pairing",
+    "source": [
+      "proposal §4",
+      "walkthrough p.9"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'They get a link to confirm. Your place is held for 48 hours.' Token link into this route (open question 18)."
+  },
+  {
+    "id": "PLAY-035",
+    "view": "play",
+    "route": "/play/login",
+    "title": "Log in role picker: Player, Team owner, Organiser or referee",
+    "source": [
+      "proposal §4",
+      "walkthrough p.2",
+      "walkthrough p.11",
+      "decision L-11",
+      "decision C-05",
+      "decision C-06",
+      "prototype hub#/me"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Prototype lacks the Team owner card and says 'Opens the organiser app'. Prototype actions: hub role, unrole."
+  },
+  {
+    "id": "PLAY-036",
+    "view": "play",
+    "route": "/play/login",
+    "title": "Player log in: mobile with a code by WhatsApp or SMS, or email; six-digit code",
+    "source": [
+      "proposal §1",
+      "proposal §4",
+      "walkthrough p.11",
+      "decision L-11",
+      "decision C-21",
+      "prototype hub#/me"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Only the channels the organiser enabled are offered. Nothing is sent or checked in the prototype. Prototype actions: hub lmode, send, login."
+  },
+  {
+    "id": "PLAY-037",
+    "view": "play",
+    "route": "/play/me",
+    "title": "Me: name, verified mobile, link to my player profile, Log out",
+    "source": [
+      "proposal §4",
+      "walkthrough p.10",
+      "prototype hub#/me"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Prototype always shows Aarav Sen. Prototype actions: hub logout."
+  },
+  {
+    "id": "PLAY-038",
+    "view": "play",
+    "route": "/play/me",
+    "title": "Me: my entries with status, entry number, receipt and invoice",
+    "source": [
+      "proposal §4",
+      "walkthrough p.10",
+      "decision L-14",
+      "prototype hub#/me"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Statuses: waiting for partner, to review, confirmed, waitlist, withdrawn, rejected."
+  },
+  {
+    "id": "PLAY-039",
+    "view": "play",
+    "route": "/play/me",
+    "title": "Me: following (matches, tournaments, categories) with unfollow",
+    "source": [
+      "proposal §11",
+      "walkthrough p.10",
+      "prototype hub#/me"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Prototype lists followed matches only."
+  },
+  {
+    "id": "PLAY-040",
+    "view": "play",
+    "route": "/play/me",
+    "title": "Me: withdraw an entry and see the refund under the tournament's refund policy",
+    "source": [
+      "proposal §2",
+      "proposal §6",
+      "decision L-14"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Policies: full refund until entries close, organiser decides each case, no refunds."
+  },
+  {
+    "id": "ORG-001",
+    "view": "organiser",
+    "route": "/organiser",
+    "title": "Organiser login: Organiser or Referee switch, work email and six-digit code, links to the owner view and the Sports Hub",
+    "source": [
+      "proposal §1",
+      "proposal §5",
+      "walkthrough p.12",
+      "decision L-11",
+      "decision C-02",
+      "decision C-08",
+      "prototype organiser gate"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Choosing Referee goes to /ref. Any six digits pass in the prototype. Prototype actions: organiser gmode, gsend, gin."
+  },
+  {
+    "id": "ORG-002",
+    "view": "organiser",
+    "route": "/organiser/today",
+    "title": "Organiser navigation: top bar with the organiser's name; tabs Today, Tournaments, Entries (review count), Setup",
+    "source": [
+      "proposal §5",
+      "walkthrough p.2",
+      "walkthrough p.12",
+      "prototype organiser/index.html"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Tab bar hidden on the login screen."
+  },
+  {
+    "id": "ORG-003",
+    "view": "organiser",
+    "route": "/organiser/today",
+    "title": "Today: day summary tiles (Played, On court, Next start, Schedule)",
+    "source": [
+      "proposal §5",
+      "walkthrough p.12",
+      "prototype organiser#/today"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype numbers are static: played is finished matches plus 15 of 42; '12:30 PM' and 'On time' are literals."
+  },
+  {
+    "id": "ORG-004",
+    "view": "organiser",
+    "route": "/organiser/today",
+    "title": "Today: court cards (live score or next match, referee, stream, Score or Start, Manage) and the Later today list",
+    "source": [
+      "proposal §5",
+      "walkthrough p.12",
+      "prototype organiser#/today"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Cards update live. 'stream on' must reflect the court's stream link."
+  },
+  {
+    "id": "ORG-005",
+    "view": "organiser",
+    "route": "/organiser/match/[id]",
+    "title": "Match control: scoreboard, status steps (Scheduled, Live scoring open, Completed locked) and actions by status",
+    "source": [
+      "proposal §5",
+      "proposal §10",
+      "walkthrough p.13",
+      "prototype organiser#/cm"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Actions: Score this match, Start match and score, Move match, Award walkover, Correct the result."
+  },
+  {
+    "id": "ORG-006",
+    "view": "organiser",
+    "route": "/organiser/match/[id]",
+    "title": "Start match and score: marks it live for viewers and opens scoring for that court's referee",
+    "source": [
+      "proposal §9",
+      "proposal §11",
+      "walkthrough p.13",
+      "prototype organiser#/cm"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Only live matches can be scored. Prototype actions: organiser start."
+  },
+  {
+    "id": "ORG-007",
+    "view": "organiser",
+    "route": "/organiser/match/[id]",
+    "title": "Move match sheet: new time and court, clash check, lineup window recalculated for league ties, alerts to players, owners and followers",
+    "source": [
+      "proposal §5",
+      "proposal §8",
+      "proposal §11",
+      "walkthrough p.13",
+      "decision L-10",
+      "decision C-14",
+      "decision C-26",
+      "prototype organiser#/cm"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype changes time and court only. 'Move and tell everyone'. Prototype actions: organiser move, moved."
+  },
+  {
+    "id": "ORG-008",
+    "view": "organiser",
+    "route": "/organiser/match/[id]",
+    "title": "Award walkover sheet: pick the side that gets the match",
+    "source": [
+      "proposal §5",
+      "walkthrough p.13",
+      "decision L-10",
+      "decision C-27",
+      "prototype organiser#/cm"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Prototype writes 11–0, 11–0 for any format. Show 'Walkover available' 10 minutes after the scheduled start. Prototype actions: organiser walkover, wo."
+  },
+  {
+    "id": "ORG-009",
+    "view": "organiser",
+    "route": "/organiser/match/[id]",
+    "title": "Correct the result of a completed match, with a reason, logged",
+    "source": [
+      "proposal §5",
+      "proposal §10",
+      "proposal §12",
+      "walkthrough p.13",
+      "walkthrough p.23",
+      "decision L-12",
+      "prototype organiser#/cm"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Toast only in the prototype. Only organisers can do it. Standings and bracket recompute."
+  },
+  {
+    "id": "ORG-010",
+    "view": "organiser",
+    "route": "/organiser/match/[id]",
+    "title": "Match history: score changes, moves, walkovers and corrections for this match",
+    "source": [
+      "proposal §14",
+      "decision L-12"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Reads the audit log."
+  },
+  {
+    "id": "ORG-011",
+    "view": "organiser",
+    "route": "/organiser/tournaments",
+    "title": "Tournaments: Live, Upcoming, Past; tiles that show the next step; New",
+    "source": [
+      "proposal §5",
+      "walkthrough p.16",
+      "prototype organiser#/tournaments"
+    ],
+    "prototypeStatus": "built",
+    "notes": "'Step 3 of 6: Close entries' or 'All steps done'."
+  },
+  {
+    "id": "ORG-012",
+    "view": "organiser",
+    "route": "/organiser/new",
+    "title": "New tournament wizard shell: six steps, step bar, Back and Continue, validation",
+    "source": [
+      "proposal §6",
+      "walkthrough p.14",
+      "prototype organiser#/new"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Type, Details, Categories, Format and scoring, Registration form, Review. Prototype actions: organiser nnext, nprev."
+  },
+  {
+    "id": "ORG-013",
+    "view": "organiser",
+    "route": "/organiser/new",
+    "title": "Wizard steps 1 and 2: Type (Singles, Doubles, League) and Details (name, dates, venue, courts)",
+    "source": [
+      "proposal §6",
+      "walkthrough p.14",
+      "decision C-17",
+      "prototype organiser#/new"
+    ],
+    "prototypeStatus": "built",
+    "notes": "'Only organisers can create leagues'. Add a check that the end is not before the start. Prototype actions: organiser change type, name, start, end, venue, courts."
+  },
+  {
+    "id": "ORG-014",
+    "view": "organiser",
+    "route": "/organiser/new",
+    "title": "Wizard step 3: categories with entry limit and fee; Add a category sheet",
+    "source": [
+      "proposal §6",
+      "walkthrough p.14",
+      "prototype organiser#/new"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Defaults by type. Needs remove and rename. Prototype actions: organiser addcat, addcat2; organiser change con, cmax, cfee."
+  },
+  {
+    "id": "ORG-015",
+    "view": "organiser",
+    "route": "/organiser/new",
+    "title": "Wizard step 3 for leagues: number of teams, fee per team, squad minimum and maximum, matches in each tie",
+    "source": [
+      "proposal §6",
+      "walkthrough p.14",
+      "decision C-20",
+      "prototype organiser#/new"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Tie matches: Men's doubles, Women's doubles, Mixed doubles, Men's singles, Women's singles. Prototype actions: organiser tie; organiser change teams, lfee, pmin, pmax."
+  },
+  {
+    "id": "ORG-016",
+    "view": "organiser",
+    "route": "/organiser/new",
+    "title": "Wizard step 4: stage, groups, qualifiers, side-out or rally, games to 11, 15 or 21, best of 1 or 3, match length, points per win",
+    "source": [
+      "proposal §6",
+      "proposal §21",
+      "walkthrough p.14",
+      "decision L-10",
+      "decision C-17",
+      "decision C-18",
+      "decision C-19",
+      "prototype organiser#/new"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Defaults by type (singles: 1 game to 15, rally). Per-category overrides. League stage 'Round robin, then playoffs'. Prototype actions: organiser nstage, ngroups, nadv, nscore, nto, nbo; organiser change nlen, nppw."
+  },
+  {
+    "id": "ORG-017",
+    "view": "organiser",
+    "route": "/organiser/new",
+    "title": "Form builder: each field Required, Optional or Not asked; name, mobile, partner or team, and rules always required",
+    "source": [
+      "proposal §6",
+      "walkthrough p.15",
+      "decision C-07",
+      "prototype organiser#/new",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Fields: email, date of birth, gender, DUPR ID, T-shirt size, club or academy, emergency contact, photo; leagues add player list. Prototype actions: organiser change field."
+  },
+  {
+    "id": "ORG-018",
+    "view": "organiser",
+    "route": "/organiser/new",
+    "title": "Form builder: your own questions as a short answer or a pick from a list",
+    "source": [
+      "proposal §6",
+      "walkthrough p.15",
+      "prototype organiser#/new",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Prototype stores only the question text; the answer type and list options are missing. Prototype actions: organiser addq, addq2, rmq."
+  },
+  {
+    "id": "ORG-019",
+    "view": "organiser",
+    "route": "/organiser/new",
+    "title": "Form builder: entry controls (open and close dates, automatic or manual approval, waitlist or close, Razorpay on or off, partner pairing, refund policy)",
+    "source": [
+      "proposal §6",
+      "walkthrough p.15",
+      "decision L-14",
+      "prototype organiser#/new",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "'Entries must close after they open.' None of these reach the player's entry flow in the prototype. Prototype actions: organiser appr, full; organiser change open, close, pay, findp, refunds."
+  },
+  {
+    "id": "ORG-020",
+    "view": "organiser",
+    "route": "/organiser/new",
+    "title": "Entry form preview sheet: exactly what a player will see",
+    "source": [
+      "proposal §6",
+      "walkthrough p.15",
+      "prototype organiser#/new",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Also opened from the Registration tab. Prototype actions: organiser preview."
+  },
+  {
+    "id": "ORG-021",
+    "view": "organiser",
+    "route": "/organiser/new",
+    "title": "Wizard step 6: review with Edit links, then Publish",
+    "source": [
+      "proposal §6",
+      "walkthrough p.16",
+      "prototype organiser#/new"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Publishing lists it on the Sports Hub and opens entries on the chosen date. In the prototype it never reaches the hub. Prototype actions: organiser goto, publish."
+  },
+  {
+    "id": "ORG-022",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Tournament view header and tabs: Overview, Registration, Players or Teams, Draw, Schedule",
+    "source": [
+      "proposal §5",
+      "walkthrough p.16",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Third tab is Teams for a league."
+  },
+  {
+    "id": "ORG-023",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Overview: six-step progress where only the next step has a button; Close entries",
+    "source": [
+      "proposal §5",
+      "walkthrough p.16",
+      "decision C-36",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Published, Entries open, Close entries, Make the draw, Publish the schedule, Results published. Prototype actions: organiser closeent."
+  },
+  {
+    "id": "ORG-024",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Overview: set-up summary, editable after publishing",
+    "source": [
+      "proposal §5",
+      "proposal §6",
+      "walkthrough p.16",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Type, Stage, Scoring, Standings, Courts. Editing after publishing is missing in the prototype."
+  },
+  {
+    "id": "ORG-025",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Overview: publish results, mark the tournament completed and record champions",
+    "source": [
+      "proposal §2",
+      "proposal §5",
+      "walkthrough p.3",
+      "walkthrough p.5"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Step 6 has no action in the prototype. Records are kept for good."
+  },
+  {
+    "id": "ORG-026",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Registration tab: open or closed tag, entries against places, dates, Preview form, Copy entry link",
+    "source": [
+      "proposal §6",
+      "walkthrough p.17",
+      "decision C-13",
+      "decision C-36",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Tag reads the wrong state in the prototype; copy link is a toast."
+  },
+  {
+    "id": "ORG-027",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Registration tab: change the form after publishing and save",
+    "source": [
+      "proposal §6",
+      "walkthrough p.17",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Same builder as the wizard. 'Save changes' is a toast because edits apply as typed. Prototype actions: organiser savereg."
+  },
+  {
+    "id": "ORG-028",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Players tab: entries by category with seed and status",
+    "source": [
+      "proposal §5",
+      "proposal §6",
+      "walkthrough p.17",
+      "decision C-16",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype shows the same 18 pairs for every category. Prototype actions: organiser pcat."
+  },
+  {
+    "id": "ORG-029",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Players tab: Add an entry for a desk sign-up, marked paid at the desk",
+    "source": [
+      "proposal §6",
+      "walkthrough p.17",
+      "decision C-22",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype ignores the category, mobiles and paid flag. Prototype actions: organiser addentry, addentry2."
+  },
+  {
+    "id": "ORG-030",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Players tab: Edit entry (change partner, move to waitlist, withdraw with a refund)",
+    "source": [
+      "proposal §6",
+      "walkthrough p.17",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Toast only in the prototype. Prototype actions: organiser pairing."
+  },
+  {
+    "id": "ORG-031",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Players tab: pair up players who asked for a partner, before the draw",
+    "source": [
+      "proposal §6",
+      "walkthrough p.9",
+      "walkthrough p.15"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'Let players ask for a partner. You pair them before the draw.'"
+  },
+  {
+    "id": "ORG-032",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Players tab: waitlist and promotion when a place frees",
+    "source": [
+      "proposal §2",
+      "proposal §6"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Only a setting in the prototype."
+  },
+  {
+    "id": "ORG-033",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Teams tab: league teams with owner, mobile and an access switch",
+    "source": [
+      "proposal §6",
+      "proposal §7",
+      "walkthrough p.18",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "'Owner access paused' or 'Owner can manage the team again'. Prototype actions: organiser change access."
+  },
+  {
+    "id": "ORG-034",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Teams tab: Add a team",
+    "source": [
+      "proposal §6",
+      "walkthrough p.18",
+      "decision C-37",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Team with no owner yet. Prototype actions: organiser addteam, addteam2."
+  },
+  {
+    "id": "ORG-035",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Teams tab: Assign owner by name and mobile, with a WhatsApp invite",
+    "source": [
+      "proposal §6",
+      "proposal §7",
+      "walkthrough p.18",
+      "decision L-11",
+      "decision L-13",
+      "decision C-06",
+      "decision C-22",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Copy says 'team owner app': change to view. The invite is a toast in the prototype. Prototype actions: organiser owner, owner2."
+  },
+  {
+    "id": "ORG-036",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Teams tab: edit any team, its squad and its players",
+    "source": [
+      "proposal §5",
+      "proposal §12",
+      "walkthrough p.18"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'The organiser can still edit any team or player.'"
+  },
+  {
+    "id": "ORG-037",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Draw tab: choose groups and qualifiers, Generate draw, Generate again",
+    "source": [
+      "proposal §2",
+      "proposal §6",
+      "walkthrough p.19",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Locked until entries close. One draw per category. Prototype actions: organiser groups, adv, gendraw."
+  },
+  {
+    "id": "ORG-038",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Draw tab: Edit matchups by tapping two entries to swap them",
+    "source": [
+      "proposal §2",
+      "proposal §6",
+      "walkthrough p.19",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Works across groups. Prototype actions: organiser swapmode, swap."
+  },
+  {
+    "id": "ORG-039",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Draw tab: Confirm draw and the confirmed view",
+    "source": [
+      "proposal §6",
+      "walkthrough p.19",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Prototype's confirmed view for a live tournament is static. Prototype actions: organiser confdraw."
+  },
+  {
+    "id": "ORG-040",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Draw tab: knockout bracket generated from the groups, editable by hand",
+    "source": [
+      "proposal §2",
+      "proposal §11",
+      "proposal §21",
+      "walkthrough p.19",
+      "decision L-10"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Group winners meet runners-up from another group; winners advance automatically."
+  },
+  {
+    "id": "ORG-041",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Schedule tab: build from first match time, match length and courts",
+    "source": [
+      "proposal §6",
+      "walkthrough p.19",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "built",
+    "notes": "'4 courts. 72 matches fit into 18 rounds.' Prototype actions: organiser change first, len."
+  },
+  {
+    "id": "ORG-042",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Schedule tab: move any slot before publishing, with clash warnings",
+    "source": [
+      "proposal §6",
+      "walkthrough p.19",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Toast only in the prototype ('Drag to another slot in the full schedule')."
+  },
+  {
+    "id": "ORG-043",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Schedule tab: Publish schedule, then the published list with Move, Live and Done",
+    "source": [
+      "proposal §6",
+      "proposal §11",
+      "walkthrough p.19",
+      "prototype organiser#/at"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Publishing must create the matches and alert players and followers; the prototype only flips a flag. Prototype actions: organiser pubsched."
+  },
+  {
+    "id": "ORG-044",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "League: generate ties and their matches, record tie results, league table and playoffs",
+    "source": [
+      "proposal §3",
+      "proposal §7",
+      "proposal §11",
+      "walkthrough p.3",
+      "walkthrough p.25",
+      "decision C-19",
+      "decision C-30"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Nothing league-specific exists after the Teams tab."
+  },
+  {
+    "id": "ORG-045",
+    "view": "organiser",
+    "route": "/organiser/entries",
+    "title": "Entries: money tiles (Collected, Razorpay fees, Refunded) and places taken per category, for a chosen tournament or all",
+    "source": [
+      "proposal §5",
+      "proposal §18",
+      "walkthrough p.20",
+      "decision C-13",
+      "decision C-28",
+      "prototype organiser#/entries"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Static numbers in the prototype. Fees are 2% plus GST per payment."
+  },
+  {
+    "id": "ORG-046",
+    "view": "organiser",
+    "route": "/organiser/entries",
+    "title": "Entries: To review and Confirmed lists; approve or reject entries and teams",
+    "source": [
+      "proposal §5",
+      "proposal §6",
+      "walkthrough p.20",
+      "prototype organiser#/entries"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Approve confirms and notifies; reject must create the refund the toast promises. Prototype actions: organiser approve, reject."
+  },
+  {
+    "id": "ORG-047",
+    "view": "organiser",
+    "route": "/organiser/entries",
+    "title": "Entries: review owners' lineups",
+    "source": [
+      "proposal §5",
+      "walkthrough p.20",
+      "decision C-25",
+      "prototype organiser#/entries"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "A row in the prototype with no effect. Oversight only; the lineup is valid when submitted."
+  },
+  {
+    "id": "ORG-048",
+    "view": "organiser",
+    "route": "/organiser/entries",
+    "title": "Entries: Refunds list with one-tap refund through Razorpay",
+    "source": [
+      "proposal §2",
+      "proposal §5",
+      "proposal §14",
+      "walkthrough p.20",
+      "decision L-14",
+      "prototype organiser#/entries"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype flips a flag and counts ₹1,400 per refund. Prototype actions: organiser refund."
+  },
+  {
+    "id": "ORG-049",
+    "view": "organiser",
+    "route": "/organiser/setup",
+    "title": "Setup menu: Courts and referees, Live streams, Login codes, Payments; Log out",
+    "source": [
+      "proposal §5",
+      "walkthrough p.20",
+      "prototype organiser#/setup"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Theme toggle also lives here. Prototype actions: organiser logout."
+  },
+  {
+    "id": "ORG-050",
+    "view": "organiser",
+    "route": "/organiser/setup/courts",
+    "title": "Courts and referees: a referee per court and New PIN",
+    "source": [
+      "proposal §5",
+      "proposal §9",
+      "walkthrough p.20",
+      "walkthrough p.21",
+      "decision L-11",
+      "decision C-22",
+      "prototype organiser#/courts"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Toast only. Needs add or rename court, set referee, set or reset the 4-digit PIN."
+  },
+  {
+    "id": "ORG-051",
+    "view": "organiser",
+    "route": "/organiser/setup/streams",
+    "title": "Live streams: a YouTube live link for each court",
+    "source": [
+      "proposal §2",
+      "proposal §5",
+      "proposal §18",
+      "walkthrough p.20",
+      "prototype organiser#/streams"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Save is a toast; the inputs are not read."
+  },
+  {
+    "id": "ORG-052",
+    "view": "organiser",
+    "route": "/organiser/setup/logins",
+    "title": "Login codes: Email, WhatsApp and SMS options with their cost",
+    "source": [
+      "proposal §5",
+      "proposal §18",
+      "walkthrough p.20",
+      "decision L-11",
+      "decision C-21",
+      "prototype organiser#/logins"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Save is a toast. Player channels only; at least one stays on."
+  },
+  {
+    "id": "ORG-053",
+    "view": "organiser",
+    "route": "/organiser/setup/payments",
+    "title": "Payments: Razorpay account, fee, invoices and refunds summary",
+    "source": [
+      "proposal §5",
+      "proposal §18",
+      "walkthrough p.20",
+      "decision L-14",
+      "prototype organiser#/payments"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Static text. Real keys come later."
+  },
+  {
+    "id": "REF-001",
+    "view": "referee",
+    "route": "/ref",
+    "title": "Referee login: pick the court, enter its 4-digit PIN",
+    "source": [
+      "proposal §1",
+      "proposal §9",
+      "walkthrough p.21",
+      "decision L-11",
+      "decision C-02",
+      "prototype organiser gate"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Any four digits pass in the prototype. No referee accounts. Prototype actions: organiser rcourt, rin."
+  },
+  {
+    "id": "REF-002",
+    "view": "referee",
+    "route": "/ref",
+    "title": "Locked and empty states: upcoming match not started, nothing scheduled on the court",
+    "source": [
+      "proposal §9",
+      "proposal §11",
+      "walkthrough p.21",
+      "prototype organiser gate"
+    ],
+    "prototypeStatus": "built",
+    "notes": "'Court 4 opens for scoring when the organiser starts the 12:30 PM match'; 'Nothing to score on this court'."
+  },
+  {
+    "id": "REF-003",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Scorer layout: court and category bar, big score call, two half-court tap areas with names, serving marker and game dots",
+    "source": [
+      "proposal §9",
+      "walkthrough p.22",
+      "prototype organiser#/score"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Full screen, black. Serving side has a yellow border and 'Serving, second server'."
+  },
+  {
+    "id": "REF-004",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Tap the side that won the rally: serve, server number and score call update automatically",
+    "source": [
+      "proposal §9",
+      "proposal §10",
+      "walkthrough p.22",
+      "decision L-12",
+      "prototype organiser#/score"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Each rally stored on its own; 12 ms haptic; reaches the public view within seconds. Prototype actions: organiser rally."
+  },
+  {
+    "id": "REF-005",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Undo the last rally",
+    "source": [
+      "proposal §9",
+      "proposal §10",
+      "walkthrough p.22",
+      "decision L-12",
+      "prototype organiser#/score"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Works across a game boundary and after the match-winning rally. Prototype actions: organiser undo."
+  },
+  {
+    "id": "REF-006",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Timeout: logged, with a 60-second countdown",
+    "source": [
+      "proposal §9",
+      "decision L-12",
+      "prototype organiser#/score"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Toast only in the prototype. Count and side are open question 12."
+  },
+  {
+    "id": "REF-007",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "No signal: the badge turns to Offline and each rally is saved on the phone and counted",
+    "source": [
+      "proposal §2",
+      "proposal §9",
+      "proposal §13",
+      "walkthrough p.23",
+      "decision L-12",
+      "prototype organiser#/score"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "Prototype's badge is a manual toggle with a counter. Prototype actions: organiser net."
+  },
+  {
+    "id": "REF-008",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Back online: saved rallies send in order and the screen shows Synced",
+    "source": [
+      "proposal §9",
+      "walkthrough p.23",
+      "decision L-12",
+      "prototype organiser#/score"
+    ],
+    "prototypeStatus": "fake",
+    "notes": "'Sent 2 saved rallies', 'Synced. Viewers see the latest score.'"
+  },
+  {
+    "id": "REF-009",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Confirm result: locks the match and updates standings and bracket",
+    "source": [
+      "proposal §9",
+      "proposal §10",
+      "walkthrough p.22",
+      "walkthrough p.23",
+      "decision L-12",
+      "prototype organiser#/score"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Button turns yellow when a side has won. Prototype does not update standings. Prototype actions: organiser lock."
+  },
+  {
+    "id": "REF-010",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "After confirming: the referee stays on their court and sees the next match",
+    "source": [
+      "proposal §12",
+      "walkthrough p.21",
+      "decision L-11",
+      "decision C-33"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Prototype returns the referee to the login. A referee can never open another court or any setting."
+  },
+  {
+    "id": "REF-011",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Organiser opens the scorer from Today or match control and returns there on close",
+    "source": [
+      "proposal §12",
+      "walkthrough p.12",
+      "walkthrough p.13",
+      "decision C-09",
+      "prototype organiser#/score",
+      "prototype organiser#/cm"
+    ],
+    "prototypeStatus": "built",
+    "notes": "Same route as the referee, any court."
+  },
+  {
+    "id": "REF-012",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Resume after a reload and stop two devices scoring one match",
+    "source": [
+      "proposal §10",
+      "proposal §14"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "State is rebuilt from stored rallies; a second device sees the match as being scored."
+  },
+  {
+    "id": "OWN-001",
+    "view": "owner",
+    "route": "/owner",
+    "title": "Owner login: registered mobile and a WhatsApp code; links to the organiser view and the Sports Hub",
+    "source": [
+      "proposal §1",
+      "proposal §7",
+      "walkthrough p.24",
+      "decision L-11",
+      "decision C-04",
+      "decision C-08"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'Log in with the mobile number the organiser registered for your team.' Button 'Send code on WhatsApp'."
+  },
+  {
+    "id": "OWN-002",
+    "view": "owner",
+    "route": "/owner/tie",
+    "title": "Owner navigation: top bar 'Team owner' with the owner's name; tabs Next tie, Squad, Fixtures, Payments; Log out",
+    "source": [
+      "walkthrough p.24",
+      "walkthrough p.25",
+      "decision L-13",
+      "decision C-24"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Walkthrough shows three tabs and Log out under Fixtures."
+  },
+  {
+    "id": "OWN-003",
+    "view": "owner",
+    "route": "/owner/tie",
+    "title": "Next tie card: both crests, time and court, and the notice when the organiser moved the tie",
+    "source": [
+      "proposal §7",
+      "proposal §8",
+      "walkthrough p.24",
+      "decision L-13"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'The organiser moved this tie from 4:00 PM to 3:00 PM. Your lineup window moved with it.'"
+  },
+  {
+    "id": "OWN-004",
+    "view": "owner",
+    "route": "/owner/tie",
+    "title": "Countdown ring and window states: before it opens, open with time left, closed, missed",
+    "source": [
+      "proposal §8",
+      "walkthrough p.24",
+      "decision L-10",
+      "decision L-13"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'18:42 left to submit', 'Opened 2:30 PM, 30 minutes before the tie. It closes when the tie starts.' A missed window is fixed by rescheduling."
+  },
+  {
+    "id": "OWN-005",
+    "view": "owner",
+    "route": "/owner/tie",
+    "title": "Your lineup summary with the submitted time, hidden from the other team until the start",
+    "source": [
+      "proposal §7",
+      "walkthrough p.24",
+      "decision L-13"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Tag 'Submitted 2:44 PM'; one row per tie match."
+  },
+  {
+    "id": "OWN-006",
+    "view": "owner",
+    "route": "/owner/tie",
+    "title": "After the start: both lineups shown and the tie's matches link to the match centre",
+    "source": [
+      "proposal §7",
+      "proposal §12",
+      "decision L-13"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Owners cannot see other lineups early."
+  },
+  {
+    "id": "OWN-007",
+    "view": "owner",
+    "route": "/owner/lineup",
+    "title": "Pick lineup: two players for each tie match from the squad, with a counter",
+    "source": [
+      "proposal §7",
+      "walkthrough p.24",
+      "decision L-13"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Blocks 'Men's doubles', 'Women's doubles', 'Mixed doubles', each '2 of 2'."
+  },
+  {
+    "id": "OWN-008",
+    "view": "owner",
+    "route": "/owner/lineup",
+    "title": "Eligibility: a player can play one doubles match plus the mixed doubles",
+    "source": [
+      "proposal §7",
+      "walkthrough p.24",
+      "decision L-13"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Men's lists 'Men's' players, women's lists 'Women's', mixed lists everyone. Mixed composition and singles are open question 4."
+  },
+  {
+    "id": "OWN-009",
+    "view": "owner",
+    "route": "/owner/lineup",
+    "title": "Submit lineup, change it until the start, locked at the start",
+    "source": [
+      "proposal §7",
+      "proposal §8",
+      "proposal §12",
+      "walkthrough p.24",
+      "decision L-10",
+      "decision L-13",
+      "decision C-25"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Valid when submitted; listed for the organiser."
+  },
+  {
+    "id": "OWN-010",
+    "view": "owner",
+    "route": "/owner/squad",
+    "title": "Squad: player cards with photo and category, 'In lineup' tags and the league's limits",
+    "source": [
+      "proposal §7",
+      "walkthrough p.25",
+      "decision L-13",
+      "decision C-20"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'8 players. The league allows 6 to 10.'"
+  },
+  {
+    "id": "OWN-011",
+    "view": "owner",
+    "route": "/owner/squad",
+    "title": "Edit player sheet: photo, name, plays in Men's or Women's, Remove, Save",
+    "source": [
+      "proposal §7",
+      "walkthrough p.25",
+      "decision L-13"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'Only the player can change their number.' Within the league's limits."
+  },
+  {
+    "id": "OWN-012",
+    "view": "owner",
+    "route": "/owner/squad",
+    "title": "Add player: photo, full name, mobile, plays in; the player is invited on WhatsApp",
+    "source": [
+      "proposal §7",
+      "walkthrough p.25",
+      "decision L-13",
+      "decision C-22"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'They get a WhatsApp message to confirm they're on your team.'"
+  },
+  {
+    "id": "OWN-013",
+    "view": "owner",
+    "route": "/owner/fixtures",
+    "title": "Fixtures: the season's ties as cards to swipe",
+    "source": [
+      "proposal §7",
+      "walkthrough p.25",
+      "decision L-13"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'7 NOV, v Howrah Heat, Won 2–1'; current tie on a black card with 'Next up'."
+  },
+  {
+    "id": "OWN-014",
+    "view": "owner",
+    "route": "/owner/fixtures",
+    "title": "League table: P, W, L, Pts with the playoff places marked",
+    "source": [
+      "proposal §7",
+      "proposal §11",
+      "walkthrough p.25",
+      "decision L-13",
+      "decision C-30"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "'Top 4 go to the playoffs. 2 points for a tie won.'"
+  },
+  {
+    "id": "OWN-015",
+    "view": "owner",
+    "route": "/owner/payments",
+    "title": "Team fee payment with the Razorpay flow",
+    "source": [
+      "decision L-13",
+      "decision L-14",
+      "decision C-24",
+      "decision C-37"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Fee per team (₹9,600 in the seed). Not in the walkthrough."
+  },
+  {
+    "id": "OWN-016",
+    "view": "owner",
+    "route": "/owner/payments",
+    "title": "Receipts and GST invoice for the team fee",
+    "source": [
+      "decision L-13",
+      "decision L-14"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Added by Ishan."
+  },
+  {
+    "id": "OWN-017",
+    "view": "owner",
+    "route": "/owner",
+    "title": "Own team only: access paused by the organiser, mobile not registered",
+    "source": [
+      "proposal §7",
+      "proposal §12",
+      "walkthrough p.2",
+      "walkthrough p.18",
+      "walkthrough p.24"
+    ],
+    "prototypeStatus": "missing",
+    "notes": "Owners cannot create leagues, change times or courts."
+  }
+]

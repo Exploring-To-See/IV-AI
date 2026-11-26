@@ -1,0 +1,1612 @@
+{
+ "_meta": {
+  "source": "reference/prototype/hub/app.js",
+  "captured": "2026-11-26",
+  "method": "Dumped from the running prototype in Chromium via Playwright page.evaluate. The data lives inside an IIFE closure, so app.js was served unchanged from disk and one export line (window.__FX={...}) was appended in transit with page.route; the prototype files were not edited and its JS was never run with node. Loaded with ?still=1 so the random live ticker (setInterval) is off and the logs are the deterministic seeded ones.",
+  "notes": [
+   "matches[].log is the rally log the prototype generates at load from rng(seed), g, x and bias; only live matches have one.",
+   "matchStates is what the prototype's own st()/callOf()/serveLine() return for each match at load.",
+   "icons are the inline SVG strings of the I object (shared by both scripts).",
+   "hardcoded holds literals that sit inside view templates rather than in data objects; that section was transcribed by reading the source."
+  ]
+ },
+ "players": {
+  "as": {
+   "n": "Aarav Sen",
+   "c": "Salt Lake",
+   "pl": 41,
+   "w": 31,
+   "ti": 2,
+   "r": "4.21",
+   "g": "M"
+  },
+  "km": {
+   "n": "Kabir Mehta",
+   "c": "New Town",
+   "pl": 37,
+   "w": 26,
+   "ti": 1,
+   "r": "4.08",
+   "g": "M"
+  },
+  "vr": {
+   "n": "Vikram Rao",
+   "c": "Ballygunge",
+   "pl": 44,
+   "w": 33,
+   "ti": 3,
+   "r": "4.35",
+   "g": "M"
+  },
+  "an": {
+   "n": "Arjun Nair",
+   "c": "Behala",
+   "pl": 39,
+   "w": 27,
+   "ti": 2,
+   "r": "4.16",
+   "g": "M"
+  },
+  "rk": {
+   "n": "Riya Kapoor",
+   "c": "Alipore",
+   "pl": 36,
+   "w": 28,
+   "ti": 2,
+   "r": "4.02",
+   "g": "F"
+  },
+  "ab": {
+   "n": "Ananya Bose",
+   "c": "Salt Lake",
+   "pl": 33,
+   "w": 23,
+   "ti": 2,
+   "r": "3.96",
+   "g": "F"
+  },
+  "ts": {
+   "n": "Tanvi Shah",
+   "c": "Park Street",
+   "pl": 30,
+   "w": 19,
+   "ti": 0,
+   "r": "3.88",
+   "g": "F"
+  },
+  "mi": {
+   "n": "Meera Iyer",
+   "c": "Rajarhat",
+   "pl": 28,
+   "w": 17,
+   "ti": 0,
+   "r": "3.81",
+   "g": "F"
+  },
+  "rd": {
+   "n": "Rohan Das",
+   "c": "Dum Dum",
+   "pl": 35,
+   "w": 24,
+   "ti": 1,
+   "r": "3.94",
+   "g": "M"
+  },
+  "dm": {
+   "n": "Dev Malhotra",
+   "c": "Howrah",
+   "pl": 31,
+   "w": 20,
+   "ti": 0,
+   "r": "3.90",
+   "g": "M"
+  },
+  "sq": {
+   "n": "Sana Qureshi",
+   "c": "Park Circus",
+   "pl": 26,
+   "w": 15,
+   "ti": 0,
+   "r": "3.62",
+   "g": "F"
+  },
+  "ir": {
+   "n": "Ishita Roy",
+   "c": "Tollygunge",
+   "pl": 32,
+   "w": 22,
+   "ti": 1,
+   "r": "3.74",
+   "g": "F"
+  },
+  "nb": {
+   "n": "Neel Banerjee",
+   "c": "Lake Town",
+   "pl": 40,
+   "w": 30,
+   "ti": 2,
+   "r": "4.11",
+   "g": "M"
+  },
+  "pg": {
+   "n": "Pooja Gupta",
+   "c": "Bhowanipore",
+   "pl": 24,
+   "w": 13,
+   "ti": 0,
+   "r": "3.55",
+   "g": "F"
+  },
+  "aj": {
+   "n": "Aditya Jain",
+   "c": "Salt Lake",
+   "pl": 29,
+   "w": 18,
+   "ti": 0,
+   "r": "3.70",
+   "g": "M"
+  },
+  "kp": {
+   "n": "Kavya Pillai",
+   "c": "New Town",
+   "pl": 27,
+   "w": 16,
+   "ti": 0,
+   "r": "3.66",
+   "g": "F"
+  }
+ },
+ "tournaments": [
+  {
+   "id": "kol26",
+   "name": "Kolkata Open",
+   "yr": 2026,
+   "status": "live",
+   "d": "30",
+   "mo": "SEP",
+   "dates": "28 Sep to 1 Oct",
+   "day": "Day 3 of 4",
+   "venue": "Flexon Arena, Salt Lake",
+   "courts": 4,
+   "entries": 96,
+   "cats": [
+    "Men's doubles open",
+    "Women's doubles",
+    "Mixed doubles 3.5",
+    "Men's singles"
+   ],
+   "fmt": "Groups, then knockout"
+  },
+  {
+   "id": "diwali",
+   "name": "Diwali Doubles Bash",
+   "yr": 2026,
+   "status": "upcoming",
+   "reg": true,
+   "d": "24",
+   "mo": "OCT",
+   "dates": "24 to 25 Oct",
+   "venue": "Flexon Arena, Salt Lake",
+   "courts": 4,
+   "entries": 58,
+   "cap": 80,
+   "closes": "18 Oct",
+   "cats": [
+    "Men's doubles 3.5",
+    "Women's doubles 3.5",
+    "Mixed doubles open",
+    "Mixed doubles 3.0"
+   ],
+   "fmt": "Groups, then knockout",
+   "fee": 1400,
+   "unit": "per pair"
+  },
+  {
+   "id": "league1",
+   "name": "Flexon Team League",
+   "yr": 2026,
+   "status": "upcoming",
+   "reg": true,
+   "d": "7",
+   "mo": "NOV",
+   "dates": "7 to 15 Nov",
+   "venue": "Flexon Arena, Salt Lake",
+   "courts": 4,
+   "entries": 5,
+   "cap": 8,
+   "closes": "25 Oct",
+   "cats": [
+    "Teams of 8 players"
+   ],
+   "fmt": "Round robin, then playoffs",
+   "fee": 9600,
+   "unit": "per team"
+  },
+  {
+   "id": "summer",
+   "name": "Summer Slam",
+   "yr": 2026,
+   "status": "done",
+   "d": "12",
+   "mo": "JUN",
+   "dates": "12 to 14 Jun",
+   "venue": "Flexon Arena, Salt Lake",
+   "courts": 4,
+   "entries": 84,
+   "cats": [
+    "Men's doubles open",
+    "Women's doubles",
+    "Mixed doubles open",
+    "Men's singles"
+   ],
+   "fmt": "Groups, then knockout",
+   "champs": [
+    [
+     "Men's doubles open",
+     "vr",
+     "an"
+    ],
+    [
+     "Women's doubles",
+     "rk",
+     "ab"
+    ],
+    [
+     "Mixed doubles open",
+     "rd",
+     "ir"
+    ],
+    [
+     "Men's singles",
+     "nb"
+    ]
+   ]
+  },
+  {
+   "id": "inv25",
+   "name": "Flexon Invitational",
+   "yr": 2025,
+   "status": "done",
+   "d": "5",
+   "mo": "DEC",
+   "dates": "5 to 7 Dec 2025",
+   "venue": "Flexon Arena, Salt Lake",
+   "courts": 3,
+   "entries": 64,
+   "cats": [
+    "Men's doubles open",
+    "Women's doubles",
+    "Mixed doubles open"
+   ],
+   "fmt": "Groups, then knockout",
+   "champs": [
+    [
+     "Men's doubles open",
+     "as",
+     "km"
+    ],
+    [
+     "Women's doubles",
+     "rk",
+     "ab"
+    ],
+    [
+     "Mixed doubles open",
+     "vr",
+     "ir"
+    ]
+   ]
+  }
+ ],
+ "formats": {
+  "SO": {
+   "type": "sideout",
+   "to": 11,
+   "bo": 3,
+   "dbl": true
+  },
+  "RS": {
+   "type": "rally",
+   "to": 15,
+   "bo": 1,
+   "dbl": false
+  }
+ },
+ "matches": [
+  {
+   "id": "m101",
+   "t": "kol26",
+   "cat": "Men's doubles open",
+   "stage": "Quarter-final 1",
+   "court": 1,
+   "time": "11:00 AM",
+   "status": "live",
+   "A": [
+    "as",
+    "km"
+   ],
+   "B": [
+    "vr",
+    "an"
+   ],
+   "fmt": {
+    "type": "sideout",
+    "to": 11,
+    "bo": 3,
+    "dbl": true
+   },
+   "seed": 11,
+   "g": 1,
+   "x": 22,
+   "bias": 0.47,
+   "ref": "S. Ghosh",
+   "log": [
+    {
+     "w": 0,
+     "t": 0.5381541626760736
+    },
+    {
+     "w": 0,
+     "t": 0.975677624065429
+    },
+    {
+     "w": 1,
+     "t": 1.7989911366486924
+    },
+    {
+     "w": 0,
+     "t": 2.55785023085773
+    },
+    {
+     "w": 0,
+     "t": 3.0647157185012475
+    },
+    {
+     "w": 1,
+     "t": 3.599965451378375
+    },
+    {
+     "w": 0,
+     "t": 4.177520394162275
+    },
+    {
+     "w": 1,
+     "t": 4.898419496417046
+    },
+    {
+     "w": 0,
+     "t": 5.537858805642464
+    },
+    {
+     "w": 1,
+     "t": 6.137492001522333
+    },
+    {
+     "w": 0,
+     "t": 6.903903301083484
+    },
+    {
+     "w": 1,
+     "t": 7.321890735253693
+    },
+    {
+     "w": 0,
+     "t": 7.784569379338065
+    },
+    {
+     "w": 1,
+     "t": 8.209601483214648
+    },
+    {
+     "w": 0,
+     "t": 9.071614841581324
+    },
+    {
+     "w": 1,
+     "t": 9.835863420367243
+    },
+    {
+     "w": 1,
+     "t": 10.259446462453345
+    },
+    {
+     "w": 0,
+     "t": 11.047215284127745
+    },
+    {
+     "w": 0,
+     "t": 11.554391993233006
+    },
+    {
+     "w": 1,
+     "t": 12.042682660743598
+    },
+    {
+     "w": 0,
+     "t": 12.878320309543055
+    },
+    {
+     "w": 1,
+     "t": 13.747301697451626
+    },
+    {
+     "w": 1,
+     "t": 14.224617516086441
+    },
+    {
+     "w": 0,
+     "t": 14.921299552917485
+    },
+    {
+     "w": 1,
+     "t": 15.527651820913894
+    },
+    {
+     "w": 0,
+     "t": 16.23637689845637
+    },
+    {
+     "w": 0,
+     "t": 16.659984991722744
+    },
+    {
+     "w": 1,
+     "t": 17.12866278253496
+    },
+    {
+     "w": 0,
+     "t": 17.874713206687012
+    },
+    {
+     "w": 0,
+     "t": 18.56603717105463
+    },
+    {
+     "w": 0,
+     "t": 19.46344511231873
+    },
+    {
+     "w": 0,
+     "t": 19.945641475915906
+    },
+    {
+     "w": 0,
+     "t": 20.60354990086052
+    },
+    {
+     "w": 0,
+     "t": 21.165522384364152
+    },
+    {
+     "w": 1,
+     "t": 21.821433219709427
+    },
+    {
+     "w": 0,
+     "t": 22.49247930161654
+    },
+    {
+     "w": 0,
+     "t": 23.201723725371984
+    },
+    {
+     "w": 0,
+     "t": 23.676310719270248
+    },
+    {
+     "w": 0,
+     "t": 24.425378094450558
+    },
+    {
+     "w": 1,
+     "t": 24.838779821991906
+    },
+    {
+     "w": 0,
+     "t": 25.422837304160915
+    },
+    {
+     "w": 1,
+     "t": 25.99374464498831
+    },
+    {
+     "w": 0,
+     "t": 26.881491994881053
+    },
+    {
+     "w": 1,
+     "t": 27.63302309475837
+    },
+    {
+     "w": 1,
+     "t": 28.04983972723128
+    },
+    {
+     "w": 1,
+     "t": 28.640688145626314
+    },
+    {
+     "w": 0,
+     "t": 29.233841946185542
+    },
+    {
+     "w": 1,
+     "t": 29.876613524556134
+    },
+    {
+     "w": 1,
+     "t": 30.584113464714
+    },
+    {
+     "w": 1,
+     "t": 31.098215196747304
+    },
+    {
+     "w": 1,
+     "t": 31.72570227945686
+    },
+    {
+     "w": 0,
+     "t": 32.46745896451172
+    },
+    {
+     "w": 0,
+     "t": 32.98534253092945
+    },
+    {
+     "w": 1,
+     "t": 33.71832949193191
+    }
+   ]
+  },
+  {
+   "id": "m102",
+   "t": "kol26",
+   "cat": "Women's doubles",
+   "stage": "Quarter-final 2",
+   "court": 2,
+   "time": "11:00 AM",
+   "status": "live",
+   "A": [
+    "rk",
+    "ab"
+   ],
+   "B": [
+    "ts",
+    "mi"
+   ],
+   "fmt": {
+    "type": "sideout",
+    "to": 11,
+    "bo": 3,
+    "dbl": true
+   },
+   "seed": 5,
+   "g": 0,
+   "x": 17,
+   "bias": 0.56,
+   "ref": "P. Dutta",
+   "log": [
+    {
+     "w": 0,
+     "t": 0.7660428671864793
+    },
+    {
+     "w": 0,
+     "t": 1.5925172308459878
+    },
+    {
+     "w": 1,
+     "t": 2.172698142169975
+    },
+    {
+     "w": 0,
+     "t": 2.6830983510240913
+    },
+    {
+     "w": 0,
+     "t": 3.517618358018808
+    },
+    {
+     "w": 0,
+     "t": 3.9984315816313027
+    },
+    {
+     "w": 0,
+     "t": 4.720533656491898
+    },
+    {
+     "w": 0,
+     "t": 5.543147085979581
+    },
+    {
+     "w": 0,
+     "t": 6.1369854605523875
+    },
+    {
+     "w": 1,
+     "t": 6.5762764727696785
+    },
+    {
+     "w": 1,
+     "t": 7.154201260744595
+    },
+    {
+     "w": 1,
+     "t": 7.857060443796219
+    },
+    {
+     "w": 1,
+     "t": 8.49430582735222
+    },
+    {
+     "w": 1,
+     "t": 9.118112398684026
+    },
+    {
+     "w": 0,
+     "t": 9.628189160837794
+    },
+    {
+     "w": 0,
+     "t": 10.427070809155705
+    },
+    {
+     "w": 0,
+     "t": 11.031476493063385
+    }
+   ]
+  },
+  {
+   "id": "m103",
+   "t": "kol26",
+   "cat": "Men's singles",
+   "stage": "Group B",
+   "court": 3,
+   "time": "11:20 AM",
+   "status": "live",
+   "A": [
+    "rd"
+   ],
+   "B": [
+    "dm"
+   ],
+   "fmt": {
+    "type": "rally",
+    "to": 15,
+    "bo": 1,
+    "dbl": false
+   },
+   "seed": 21,
+   "g": 0,
+   "x": 19,
+   "bias": 0.52,
+   "ref": "A. Paul",
+   "log": [
+    {
+     "w": 0,
+     "t": 0.4916729884920642
+    },
+    {
+     "w": 0,
+     "t": 1.1142782794311643
+    },
+    {
+     "w": 0,
+     "t": 1.6761461274465548
+    },
+    {
+     "w": 0,
+     "t": 2.515770030580461
+    },
+    {
+     "w": 0,
+     "t": 3.30987798597198
+    },
+    {
+     "w": 0,
+     "t": 3.769188567623496
+    },
+    {
+     "w": 0,
+     "t": 4.605831623612903
+    },
+    {
+     "w": 1,
+     "t": 5.157206847146154
+    },
+    {
+     "w": 1,
+     "t": 5.872647714125924
+    },
+    {
+     "w": 1,
+     "t": 6.406184549443425
+    },
+    {
+     "w": 0,
+     "t": 6.986740034981632
+    },
+    {
+     "w": 0,
+     "t": 7.763274554349484
+    },
+    {
+     "w": 0,
+     "t": 8.435008632647806
+    },
+    {
+     "w": 1,
+     "t": 9.195416624099018
+    },
+    {
+     "w": 0,
+     "t": 9.643990976153875
+    },
+    {
+     "w": 1,
+     "t": 10.183851105719807
+    },
+    {
+     "w": 1,
+     "t": 10.639396411436612
+    },
+    {
+     "w": 0,
+     "t": 11.040910465456548
+    },
+    {
+     "w": 1,
+     "t": 11.658094228967096
+    }
+   ]
+  },
+  {
+   "id": "m104",
+   "t": "kol26",
+   "cat": "Mixed doubles 3.5",
+   "stage": "Group A",
+   "court": 4,
+   "time": "12:30 PM",
+   "status": "upcoming",
+   "A": [
+    "aj",
+    "kp"
+   ],
+   "B": [
+    "sq",
+    "pg"
+   ],
+   "fmt": {
+    "type": "sideout",
+    "to": 11,
+    "bo": 3,
+    "dbl": true
+   },
+   "ref": "R. Sarkar"
+  },
+  {
+   "id": "m105",
+   "t": "kol26",
+   "cat": "Men's doubles open",
+   "stage": "Quarter-final 3",
+   "court": 1,
+   "time": "1:15 PM",
+   "status": "upcoming",
+   "A": [
+    "nb",
+    "dm"
+   ],
+   "B": [
+    "rd",
+    "aj"
+   ],
+   "fmt": {
+    "type": "sideout",
+    "to": 11,
+    "bo": 3,
+    "dbl": true
+   },
+   "ref": "S. Ghosh"
+  },
+  {
+   "id": "m106",
+   "t": "kol26",
+   "cat": "Women's doubles",
+   "stage": "Quarter-final 4",
+   "court": 2,
+   "time": "1:15 PM",
+   "status": "upcoming",
+   "A": [
+    "ir",
+    "sq"
+   ],
+   "B": [
+    "kp",
+    "pg"
+   ],
+   "fmt": {
+    "type": "sideout",
+    "to": 11,
+    "bo": 3,
+    "dbl": true
+   },
+   "ref": "P. Dutta"
+  },
+  {
+   "id": "m107",
+   "t": "kol26",
+   "cat": "Men's singles",
+   "stage": "Group B",
+   "court": 3,
+   "time": "2:00 PM",
+   "status": "upcoming",
+   "A": [
+    "nb"
+   ],
+   "B": [
+    "aj"
+   ],
+   "fmt": {
+    "type": "rally",
+    "to": 15,
+    "bo": 1,
+    "dbl": false
+   },
+   "ref": "A. Paul"
+  },
+  {
+   "id": "m090",
+   "t": "kol26",
+   "cat": "Mixed doubles 3.5",
+   "stage": "Group A",
+   "court": 4,
+   "time": "10:00 AM",
+   "status": "done",
+   "A": [
+    "rd",
+    "ir"
+   ],
+   "B": [
+    "aj",
+    "kp"
+   ],
+   "fmt": {
+    "type": "sideout",
+    "to": 11,
+    "bo": 3,
+    "dbl": true
+   },
+   "games": [
+    [
+     11,
+     7
+    ],
+    [
+     11,
+     9
+    ]
+   ],
+   "ref": "R. Sarkar"
+  },
+  {
+   "id": "m091",
+   "t": "kol26",
+   "cat": "Men's doubles open",
+   "stage": "Quarter-final 2",
+   "court": 1,
+   "time": "9:30 AM",
+   "status": "done",
+   "A": [
+    "vr",
+    "nb"
+   ],
+   "B": [
+    "dm",
+    "aj"
+   ],
+   "fmt": {
+    "type": "sideout",
+    "to": 11,
+    "bo": 3,
+    "dbl": true
+   },
+   "games": [
+    [
+     11,
+     4
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     11,
+     8
+    ]
+   ],
+   "ref": "S. Ghosh"
+  },
+  {
+   "id": "m092",
+   "t": "kol26",
+   "cat": "Women's doubles",
+   "stage": "Quarter-final 1",
+   "court": 2,
+   "time": "9:30 AM",
+   "status": "done",
+   "A": [
+    "ir",
+    "ab"
+   ],
+   "B": [
+    "sq",
+    "pg"
+   ],
+   "fmt": {
+    "type": "sideout",
+    "to": 11,
+    "bo": 3,
+    "dbl": true
+   },
+   "games": [
+    [
+     11,
+     6
+    ],
+    [
+     11,
+     3
+    ]
+   ],
+   "ref": "P. Dutta"
+  },
+  {
+   "id": "m093",
+   "t": "kol26",
+   "cat": "Men's singles",
+   "stage": "Group B",
+   "court": 3,
+   "time": "10:15 AM",
+   "status": "done",
+   "A": [
+    "nb"
+   ],
+   "B": [
+    "rd"
+   ],
+   "fmt": {
+    "type": "rally",
+    "to": 15,
+    "bo": 1,
+    "dbl": false
+   },
+   "games": [
+    [
+     15,
+     12
+    ]
+   ],
+   "ref": "A. Paul"
+  }
+ ],
+ "matchStates": {
+  "m101": {
+   "games": [
+    [
+     11,
+     5
+    ]
+   ],
+   "sc": [
+    6,
+    6
+   ],
+   "srv": 0,
+   "num": 2,
+   "gw": [
+    1,
+    0
+   ],
+   "done": false,
+   "winner": null,
+   "call": "6–6–2",
+   "serveLine": "Game 2. Sen / Mehta serving, second server",
+   "fmtText": "Best of 3 games to 11, side-out scoring",
+   "rallies": 54
+  },
+  "m102": {
+   "games": [],
+   "sc": [
+    7,
+    3
+   ],
+   "srv": 0,
+   "num": 1,
+   "gw": [
+    0,
+    0
+   ],
+   "done": false,
+   "winner": null,
+   "call": "7–3–1",
+   "serveLine": "Game 1. Kapoor / Bose serving, first server",
+   "fmtText": "Best of 3 games to 11, side-out scoring",
+   "rallies": 17
+  },
+  "m103": {
+   "games": [],
+   "sc": [
+    12,
+    7
+   ],
+   "srv": 1,
+   "num": 1,
+   "gw": [
+    0,
+    0
+   ],
+   "done": false,
+   "winner": null,
+   "call": "7–12",
+   "serveLine": "Game 1. Malhotra serving",
+   "fmtText": "1 game to 15, rally scoring",
+   "rallies": 19
+  },
+  "m104": {
+   "games": [],
+   "sc": [
+    0,
+    0
+   ],
+   "srv": 0,
+   "num": 2,
+   "gw": [
+    0,
+    0
+   ],
+   "done": false,
+   "winner": null,
+   "call": null,
+   "serveLine": null,
+   "fmtText": "Best of 3 games to 11, side-out scoring",
+   "rallies": 0
+  },
+  "m105": {
+   "games": [],
+   "sc": [
+    0,
+    0
+   ],
+   "srv": 0,
+   "num": 2,
+   "gw": [
+    0,
+    0
+   ],
+   "done": false,
+   "winner": null,
+   "call": null,
+   "serveLine": null,
+   "fmtText": "Best of 3 games to 11, side-out scoring",
+   "rallies": 0
+  },
+  "m106": {
+   "games": [],
+   "sc": [
+    0,
+    0
+   ],
+   "srv": 0,
+   "num": 2,
+   "gw": [
+    0,
+    0
+   ],
+   "done": false,
+   "winner": null,
+   "call": null,
+   "serveLine": null,
+   "fmtText": "Best of 3 games to 11, side-out scoring",
+   "rallies": 0
+  },
+  "m107": {
+   "games": [],
+   "sc": [
+    0,
+    0
+   ],
+   "srv": 0,
+   "num": 1,
+   "gw": [
+    0,
+    0
+   ],
+   "done": false,
+   "winner": null,
+   "call": null,
+   "serveLine": null,
+   "fmtText": "1 game to 15, rally scoring",
+   "rallies": 0
+  },
+  "m090": {
+   "games": [
+    [
+     11,
+     7
+    ],
+    [
+     11,
+     9
+    ]
+   ],
+   "sc": [
+    0,
+    0
+   ],
+   "srv": 0,
+   "num": 1,
+   "gw": [
+    2,
+    0
+   ],
+   "done": true,
+   "winner": 0,
+   "call": "Final",
+   "serveLine": "Das / Roy won 2–0",
+   "fmtText": "Best of 3 games to 11, side-out scoring",
+   "rallies": 0
+  },
+  "m091": {
+   "games": [
+    [
+     11,
+     4
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     11,
+     8
+    ]
+   ],
+   "sc": [
+    0,
+    0
+   ],
+   "srv": 0,
+   "num": 1,
+   "gw": [
+    2,
+    1
+   ],
+   "done": true,
+   "winner": 0,
+   "call": "Final",
+   "serveLine": "Rao / Banerjee won 2–1",
+   "fmtText": "Best of 3 games to 11, side-out scoring",
+   "rallies": 0
+  },
+  "m092": {
+   "games": [
+    [
+     11,
+     6
+    ],
+    [
+     11,
+     3
+    ]
+   ],
+   "sc": [
+    0,
+    0
+   ],
+   "srv": 0,
+   "num": 1,
+   "gw": [
+    2,
+    0
+   ],
+   "done": true,
+   "winner": 0,
+   "call": "Final",
+   "serveLine": "Roy / Bose won 2–0",
+   "fmtText": "Best of 3 games to 11, side-out scoring",
+   "rallies": 0
+  },
+  "m093": {
+   "games": [
+    [
+     15,
+     12
+    ]
+   ],
+   "sc": [
+    0,
+    0
+   ],
+   "srv": 0,
+   "num": 1,
+   "gw": [
+    1,
+    0
+   ],
+   "done": true,
+   "winner": 0,
+   "call": "Final",
+   "serveLine": "Banerjee won 1–0",
+   "fmtText": "1 game to 15, rally scoring",
+   "rallies": 0
+  }
+ },
+ "group": [
+  [
+   "Das / Roy",
+   2,
+   2,
+   0,
+   4,
+   11,
+   4
+  ],
+  [
+   "Jain / Pillai",
+   3,
+   1,
+   2,
+   -1,
+   -3,
+   2
+  ],
+  [
+   "Qureshi / Gupta",
+   2,
+   1,
+   1,
+   0,
+   2,
+   2
+  ],
+  [
+   "Malhotra / Bose",
+   3,
+   1,
+   2,
+   -3,
+   -10,
+   2
+  ]
+ ],
+ "formatMap": {
+  "kol26": [
+   "singles",
+   "doubles"
+  ],
+  "diwali": [
+   "doubles"
+  ],
+  "league1": [
+   "league"
+  ],
+  "summer": [
+   "singles",
+   "doubles"
+  ],
+  "inv25": [
+   "doubles"
+  ]
+ },
+ "alerts": [
+  {
+   "id": 1,
+   "unread": 1,
+   "k": "Schedule change",
+   "t": "Quarter-final 3 moved to 3:00 PM, Court 2",
+   "m": "Kolkata Open 2026, Men's doubles open",
+   "href": "#/match/m105",
+   "at": "12:05 PM"
+  },
+  {
+   "id": 2,
+   "unread": 1,
+   "k": "Court change",
+   "t": "Group B singles moved to Court 3",
+   "m": "Kolkata Open 2026, Men's singles",
+   "href": "#/match/m107",
+   "at": "11:40 AM"
+  },
+  {
+   "id": 3,
+   "unread": 0,
+   "k": "Entries closing",
+   "t": "Diwali Doubles Bash closes on 18 Oct",
+   "m": "22 places left",
+   "href": "#/t/diwali",
+   "at": "Yesterday"
+  }
+ ],
+ "sports": [
+  [
+   "Pickleball",
+   1
+  ],
+  [
+   "Padel",
+   0
+  ],
+  [
+   "Badminton",
+   0
+  ],
+  [
+   "Tennis",
+   0
+  ],
+  [
+   "Table tennis",
+   0
+  ],
+  [
+   "Squash",
+   0
+  ]
+ ],
+ "icons": {
+  "home": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z\"/></svg>",
+  "back": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 5-7 7 7 7\"/></svg>",
+  "chev": "<svg class=\"chev\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 5 7 7-7 7\"/></svg>",
+  "bell": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 16V11a6 6 0 1 1 12 0v5l2 2H4z\"/><path d=\"M10 20a2 2 0 0 0 4 0\"/></svg>",
+  "play": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 4.5v15l13-7.5z\"/></svg>",
+  "cup": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8\"/></svg>",
+  "grid": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\"/><path d=\"M12 5v14M3 12h18\"/></svg>",
+  "user": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/></svg>",
+  "users": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M16 14a5 5 0 0 1 5.5 5\"/></svg>",
+  "cal": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>",
+  "today": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\" stroke-linecap=\"round\"/></svg>",
+  "money": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/></svg>",
+  "gear": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1\"/></svg>",
+  "shield": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z\"/><path d=\"m9 12 2 2 4-4\"/></svg>",
+  "info": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6M12 7.5v.5\"/></svg>",
+  "tick": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 5 5 9-10\"/></svg>",
+  "plus": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>",
+  "undo": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10a6 6 0 0 1 0 12h-3\"/></svg>",
+  "time": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2 2M9 2h6\"/></svg>",
+  "court": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\"/><path d=\"M12 5v14M8 5v14M16 5v14\"/></svg>",
+  "video": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"3\"/><path d=\"m10 9 5 3-5 3z\" fill=\"currentColor\"/></svg>",
+  "key": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"m11 12 9-9M16 7l3 3\"/></svg>",
+  "whistle": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"14\" r=\"5\"/><path d=\"M13 11h8v4h-5M9 9V5\"/></svg>",
+  "move": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 9h14l-4-4M19 15H5l4 4\"/></svg>",
+  "flag": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M5 21V4h11l-2 4 2 4H5\"/></svg>",
+  "wifi": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0\"/><circle cx=\"12\" cy=\"19\" r=\"1\" fill=\"currentColor\"/></svg>"
+ },
+ "courtArtGrey": {
+  "sur": "#2A2D2E",
+  "play": "#3B3F40",
+  "kit": "#484C4D"
+ },
+ "regDefaults": {
+  "step": 1,
+  "cat": null,
+  "n": "",
+  "p": "",
+  "e": ""
+ },
+ "hardcoded": {
+  "appbar": {
+   "logo": "FLEXON",
+   "sub": "Sports Hub",
+   "alertBadgeStatic": 2,
+   "matchesTabBadgeStatic": 3
+  },
+  "tabbar": [
+   [
+    "#/home",
+    "Home"
+   ],
+   [
+    "#/matches",
+    "Matches"
+   ],
+   [
+    "#/sports",
+    "Events"
+   ],
+   [
+    "#/players",
+    "Players"
+   ],
+   [
+    "#/me",
+    "Log in (Me when logged in)"
+   ]
+  ],
+  "splash": {
+   "lines": [
+    "FLEXON",
+    "VENTURES",
+    "Sports Hub"
+   ],
+   "autoHideMs": 1700,
+   "fadeMs": 450,
+   "tapSkips": true
+  },
+  "hero": {
+   "kick": "Day 3 of 4, quarter-finals on 4 courts",
+   "title": "Kolkata Open",
+   "body": "Follow every rally from Flexon Arena, Salt Lake. Scores update the moment the referee taps.",
+   "cta": [
+    [
+     "Live matches",
+     "#/matches"
+    ],
+    [
+     "Tournament page",
+     "#/t/kol26"
+    ]
+   ]
+  },
+  "homeFooter": "Organiser, referee or team owner? Log in here",
+  "scheduleKol26": {
+   "todayHeading": "Today, 30 Sep",
+   "tomorrowHeading": "Tomorrow, 1 Oct",
+   "tomorrow": [
+    [
+     "10:00 AM",
+     "Semi-final 1",
+     "Court 1"
+    ],
+    [
+     "10:00 AM",
+     "Semi-final 2",
+     "Court 2"
+    ],
+    [
+     "4:00 PM",
+     "Final",
+     "Court 1"
+    ]
+   ],
+   "tomorrowCategory": "Men's doubles open",
+   "tomorrowSub": "players decided today"
+  },
+  "standingsCaption": "Mixed doubles 3.5, Group A",
+  "standingsColumns": [
+   "P",
+   "W",
+   "L",
+   "Games",
+   "Points",
+   "Pts"
+  ],
+  "standingsNote": "Top 2 go through. Ties split by head to head, then game difference, then point difference.",
+  "bracketKol26": {
+   "category": "Men's doubles open",
+   "quarterFinals": [
+    "m101",
+    "m091",
+    "m105",
+    {
+     "a": "Mehta / Jain",
+     "b": "Banerjee / Roy",
+     "cap": "2:45 PM"
+    }
+   ],
+   "semiFinals": [
+    {
+     "a": "Winner QF1",
+     "b": "Rao / Banerjee",
+     "cap": "Tomorrow, 10:00 AM"
+    },
+    {
+     "a": "Winner QF3",
+     "b": "Winner QF4",
+     "cap": "Tomorrow, 10:00 AM"
+    }
+   ],
+   "final": [
+    {
+     "a": "Winner SF1",
+     "b": "Winner SF2",
+     "cap": "Tomorrow, 4:00 PM"
+    }
+   ],
+   "note": "Men's doubles open. Swipe for later rounds."
+  },
+  "rules": [
+   [
+    "Doubles",
+    "Best of 3 games to 11, win by 2, side-out scoring"
+   ],
+   [
+    "Singles groups",
+    "1 game to 15, rally scoring, win by 2"
+   ],
+   [
+    "Standings",
+    "2 points a win. Ties: head to head, game difference, point difference"
+   ],
+   [
+    "Late arrival",
+    "Walkover 10 minutes after the call"
+   ],
+   [
+    "Paddles",
+    "Approved paddles only, checked before play"
+   ]
+  ],
+  "enter": {
+   "stepLabels": [
+    "Category",
+    "Your details",
+    "Verify mobile",
+    "Partner (Team for league1)",
+    "Pay"
+   ],
+   "placesTakenByCategoryIndex": [
+    18,
+    14,
+    11,
+    7
+   ],
+   "placesTakenFallback": 5,
+   "placesPerCategory": 20,
+   "dobDefault": "1994-05-12",
+   "tshirtOptions": [
+    "M",
+    "S",
+    "L",
+    "XL"
+   ],
+   "genderOptions": [
+    "Male",
+    "Female"
+   ],
+   "leaguePlayersOption": "6 to 10 players",
+   "partnerHoldHours": 48,
+   "entryNumber": "#FX-2471",
+   "paidBy": "UPI",
+   "fallbackPlayerName": "Aarav Sen",
+   "fallbackMobile": "98300 12345",
+   "mobilePlaceholder": "98300 00000",
+   "otpDemoCode": "482913",
+   "otpLength": 6
+  },
+  "razorpaySheet": {
+   "merchant": "Flexon Ventures",
+   "sub": "Razorpay secure checkout",
+   "methods": [
+    [
+     "UPI",
+     "Google Pay, PhonePe, Paytm or any UPI app"
+    ],
+    [
+     "Card",
+     "Visa, Mastercard, RuPay"
+    ],
+    [
+     "Net banking",
+     "All major banks"
+    ]
+   ]
+  },
+  "profileFormulas": {
+   "winRate": "round(w/pl*100)",
+   "last5": "i in 0..4: loss when (id.charCodeAt(0)+i)%4===0, else win",
+   "tournamentResult": "Champion if in champs; Playing if tournament live; else ['Semi-final','Quarter-final','Group stage'][(id.charCodeAt(0)+t.id.length)%3]",
+   "tournamentCategory": "champion category, else t.cats[id.charCodeAt(1)%t.cats.length]"
+  },
+  "liveTicker": {
+   "everyMs": 5200,
+   "matches": [
+    "m102",
+    "m103"
+   ],
+   "chancePerTick": 0.55,
+   "rallyWinner": "side A with probability m.bias",
+   "neverFinishesMatch": true
+  }
+ }
+}

@@ -1,0 +1,81 @@
+import '../global.css';
+
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useFonts } from 'expo-font';
+import { DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Platform, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { ThemeProvider, fontMap, fonts, useTheme } from '@/theme';
+
+// Native: hold the splash until the fonts are in. Web never waits (fonts swap in).
+void SplashScreen.preventAutoHideAsync().catch(() => {});
+
+function Navigation({ children }: { children: ReactNode }) {
+  const { scheme, colors } = useTheme();
+  const navigationTheme = useMemo(
+    () => ({
+      ...DefaultTheme,
+      dark: scheme === 'dark',
+      colors: {
+        ...DefaultTheme.colors,
+        primary: colors.accent,
+        // Transparent: the page background comes from the theme classes, so the
+        // static HTML carries no hard-coded light colour.
+        background: 'transparent',
+        card: colors.surface,
+        text: colors.text,
+        border: colors.line,
+        notification: colors.live,
+      },
+      fonts: {
+        regular: { fontFamily: fonts.text, fontWeight: '400' as const },
+        medium: { fontFamily: fonts.textMedium, fontWeight: '400' as const },
+        bold: { fontFamily: fonts.textBold, fontWeight: '400' as const },
+        heavy: { fontFamily: fonts.display, fontWeight: '400' as const },
+      },
+    }),
+    [scheme, colors],
+  );
+
+  return (
+    <NavigationThemeProvider value={navigationTheme}>
+      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      <View className="flex-1 bg-bg">{children}</View>
+    </NavigationThemeProvider>
+  );
+}
+
+export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts(fontMap);
+  const [queryClient] = useState(() => new QueryClient());
+  const ready = fontsLoaded || fontError !== null;
+
+  useEffect(() => {
+    if (ready) {
+      void SplashScreen.hideAsync().catch(() => {});
+    }
+  }, [ready]);
+
+  if (!ready && Platform.OS !== 'web') {
+    return null;
+  }
+
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <QueryClientProvider client={queryClient}>
+          <ThemeProvider>
+            <Navigation>
+              <Stack screenOptions={{ headerShown: false }} />
+            </Navigation>
+          </ThemeProvider>
+        </QueryClientProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}

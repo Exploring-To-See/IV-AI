@@ -1,0 +1,5 @@
+/* Tailwind entry for NativeWind. Theme variables are generated from
+   src/theme/tokens.ts by tailwind.config.js: do not hand-write colours here. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
