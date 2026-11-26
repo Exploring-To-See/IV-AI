@@ -1,6 +1,9 @@
 import { z } from 'zod';
 
-/** The closed set of error codes. Screens switch on `code`; `message` is a readable default in English. */
+/**
+ * The closed set of error codes. They are stable: views pick the sentence for a code from `src/copy`, so the
+ * web app can be translated. `message` is an English default for logs and tests, never shown as is.
+ */
 export const ApiErrorCodeSchema = z.enum([
   // input and identity
   'validation',
@@ -30,7 +33,6 @@ export const ApiErrorCodeSchema = z.enum([
   'invalid_state',
   'match_locked',
   'scorer_locked',
-  'sequence_gap',
   'idempotency_mismatch',
   // money
   'payment_failed',
@@ -43,11 +45,15 @@ export const ApiErrorCodeSchema = z.enum([
 ]);
 export type ApiErrorCode = z.infer<typeof ApiErrorCodeSchema>;
 
-/** Every failed call returns this. `field` names the input field at fault, as a dotted path. */
+/**
+ * Every failed call returns this. `field` names the input field at fault, as a dotted path. `params` are the
+ * values the sentence needs: `attemptsLeft` and `retryAt` for a wrong code, `reason` for a refused lineup.
+ */
 export const ApiErrorSchema = z.object({
   code: ApiErrorCodeSchema,
   message: z.string(),
   field: z.string().optional(),
+  params: z.record(z.string(), z.union([z.string(), z.number()])).optional(),
 });
 export type ApiError = z.infer<typeof ApiErrorSchema>;
 
@@ -61,9 +67,14 @@ export const resultOf = <T extends z.ZodType>(data: T) =>
   ]);
 
 export const ok = <T>(data: T): Result<T> => ({ ok: true, data });
-export const err = (code: ApiErrorCode, message: string, field?: string): Result<never> => ({
+export const err = (
+  code: ApiErrorCode,
+  message: string,
+  field?: string,
+  params?: ApiError['params'],
+): Result<never> => ({
   ok: false,
-  error: field === undefined ? { code, message } : { code, message, field },
+  error: { code, message, ...(field === undefined ? {} : { field }), ...(params === undefined ? {} : { params }) },
 });
 
 /** Turns a failed zod parse into the `validation` error of the first issue. */

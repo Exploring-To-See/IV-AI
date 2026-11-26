@@ -1,4 +1,4 @@
-import type { MatchResult, MatchState, Pair, ScoringRules, Side } from '@/contract/rules';
+import type { GamesCheck, MatchResult, MatchState, Pair, ScoringRules, Side } from '@/contract/rules';
 
 import { SCORE_DASH } from './call';
 import { gamesNeeded } from './replay';
@@ -50,4 +50,45 @@ export function summary(result: Summarised, names: readonly [string, string]): s
     (pair) => `${pair[winner]}${SCORE_DASH}${pair[loser]}`,
   );
   return `${names[winner]} won ${scores.join(', ')}`;
+}
+
+/** True when a game can end on this score: at the target, or exactly the winning lead past it. */
+function isFinalScore(score: Pair, rules: Pick<ScoringRules, 'target' | 'winBy'>): boolean {
+  const [high, low] = score[0] > score[1] ? score : [score[1], score[0]];
+  const lead = high - low;
+  if (high < rules.target || lead < rules.winBy) return false;
+  return high === rules.target || (lead === rules.winBy && rules.winBy > 1);
+}
+
+/**
+ * The result of a match from its game scores, for a correction by the
+ * organiser (audit question 5) or a result entered at the desk. Every game
+ * must be a score the rules allow a game to end on, and the list must end
+ * exactly when one side has won the match.
+ */
+export function resultFromGames(
+  games: readonly Pair[],
+  rules: Pick<ScoringRules, 'target' | 'winBy' | 'bestOf'>,
+): GamesCheck {
+  const needed = gamesNeeded(rules);
+  const gamesWon: Pair = [0, 0];
+  for (const [i, score] of games.entries()) {
+    if (Math.max(gamesWon[0], gamesWon[1]) === needed) {
+      return { ok: false, code: 'game_after_match_end', game: i + 1 };
+    }
+    if (!isFinalScore(score, rules)) return { ok: false, code: 'not_a_final_score', game: i + 1 };
+    gamesWon[score[0] > score[1] ? 0 : 1] += 1;
+  }
+  if (Math.max(gamesWon[0], gamesWon[1]) < needed) {
+    return { ok: false, code: 'match_not_finished', game: null };
+  }
+  return {
+    ok: true,
+    result: {
+      winner: gamesWon[0] > gamesWon[1] ? 0 : 1,
+      games: games.map((g): Pair => [g[0], g[1]]),
+      gamesWon,
+      walkover: false,
+    },
+  };
 }

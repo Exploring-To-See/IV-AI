@@ -12,22 +12,15 @@ import {
   UserIdSchema,
 } from './ids';
 import { PlayerRefSchema } from './player';
+import { EntryStatusSchema } from './rules';
 
 /**
- * pending_payment: created, fee not paid yet. seeking_partner: asked the organiser for a partner.
- * pending_partner: paid, place held until the partner confirms. pending_review: waiting for the organiser.
+ * The engine's six statuses plus `pending_payment`: the entry is made and its fee is not paid yet. Such an
+ * entry holds no place; an adapter leaves it out before it calls the places engine. A player who asked for a
+ * partner is `pending_partner` with `wantsPartner` set and no invite.
  */
-export const EntryStatusSchema = z.enum([
-  'pending_payment',
-  'seeking_partner',
-  'pending_partner',
-  'pending_review',
-  'confirmed',
-  'waitlist',
-  'withdrawn',
-  'rejected',
-]);
-export type EntryStatus = z.infer<typeof EntryStatusSchema>;
+export const EntryStateSchema = z.enum([...EntryStatusSchema.options, 'pending_payment']);
+export type EntryState = z.infer<typeof EntryStateSchema>;
 
 export const PartnerInviteSchema = z.object({
   name: z.string().min(1).max(80),
@@ -38,7 +31,7 @@ export const PartnerInviteSchema = z.object({
 
 /**
  * One entry of one category: a player (singles), a pair (doubles, mixed) or a league team (`teamId`, no players).
- * `answers` is keyed by form field key or own question id.
+ * A pair has one player until the partner confirms. `answers` is keyed by form field key or own question id.
  */
 export const EntrySchema = z
   .object({
@@ -50,12 +43,14 @@ export const EntrySchema = z
     playerIds: z.array(PlayerIdSchema).max(2),
     teamId: TeamIdSchema.nullable(),
     seed: z.number().int().min(1).nullable(),
-    status: EntryStatusSchema,
+    status: EntryStateSchema,
     partnerInvite: PartnerInviteSchema.nullable(),
     wantsPartner: z.boolean(),
     answers: z.record(z.string(), z.string().max(500)),
     acceptedRulesAt: InstantSchema.nullable(),
     paymentId: PaymentIdSchema.nullable(),
+    /** When the fee was paid, online or at the desk; orders the waitlist (audit question 19). */
+    paidAt: InstantSchema.nullable(),
     isPaidAtDesk: z.boolean(),
     createdBy: UserIdSchema,
     createdAt: InstantSchema,
@@ -80,9 +75,10 @@ export type EntryView = z.infer<typeof EntryViewSchema>;
 export const EntryFilterSchema = z.object({
   tournamentId: TournamentIdSchema.optional(),
   categoryId: CategoryIdSchema.optional(),
-  status: EntryStatusSchema.optional(),
+  status: EntryStateSchema.optional(),
   playerId: PlayerIdSchema.optional(),
 });
+export const EntryRefInputSchema = z.object({ entryId: EntryIdSchema });
 
 const PersonSchema = z.object({ name: z.string().min(1).max(80), mobile: PhoneSchema });
 
@@ -100,6 +96,8 @@ export const CreateEntryInputSchema = z.object({
   acceptsRules: z.literal(true),
 });
 export type CreateEntryInput = z.infer<typeof CreateEntryInputSchema>;
+
+export const WithdrawEntryInputSchema = z.object({ entryId: EntryIdSchema, reason: z.string().max(200).optional() });
 
 /** A desk sign-up by the organiser. */
 export const DeskEntryInputSchema = z.object({
@@ -119,8 +117,22 @@ export const EditEntryInputSchema = z.object({
   reason: z.string().max(200).optional(),
 });
 
+/** Approve or reject one entry or a selection of them (research 4.6: batch mode). All or nothing. */
+export const DecideEntriesInputSchema = z.object({
+  entryIds: z.array(EntryIdSchema).min(1).max(100),
+  decision: z.enum(['approve', 'reject']),
+  /** Needed for a rejection. */
+  reason: z.string().min(3).max(200).optional(),
+  /** With `reject`: also create the refund of a paid entry. */
+  refund: z.boolean().optional(),
+});
+
+/** Makes one pair out of two players who each asked for a partner; the second entry is withdrawn into the first. */
+export const PairEntriesInputSchema = z.object({ entryId: EntryIdSchema, partnerEntryId: EntryIdSchema });
+
 /** The link a partner opens (C-22). The token is the only secret and is never listed anywhere. */
 export const PartnerTokenSchema = z.string().min(16).max(200);
+export const PartnerTokenInputSchema = z.object({ token: PartnerTokenSchema });
 export const PartnerInviteViewSchema = z.object({
   entryId: EntryIdSchema,
   tournamentName: z.string(),
@@ -129,6 +141,21 @@ export const PartnerInviteViewSchema = z.object({
   partnerName: z.string(),
   holdUntil: InstantSchema,
   isConfirmed: z.boolean(),
+});
+
+/** One row of "Partners wanted" on the tournament page: a player who asked the organiser for a partner. */
+export const PartnerRequestSchema = z.object({
+  entryId: EntryIdSchema,
+  categoryId: CategoryIdSchema,
+  categoryName: z.string(),
+  player: PlayerRefSchema,
+  rating: z.number(),
+  area: z.string(),
+  askedAt: InstantSchema,
+});
+export const PartnerRequestFilterSchema = z.object({
+  tournamentId: TournamentIdSchema,
+  categoryId: CategoryIdSchema.optional(),
 });
 
 /** One row of the organiser's "To review" list: an entry, a league team or a submitted lineup (C-25). */

@@ -203,6 +203,13 @@ describe('standings: three entries level on table points (audit question 7)', ()
     const rows = standings(['A', 'B', 'C'], cycle, { manualOrder: ['C'] });
     expect(rows.map((r) => r.decidedBy)).toEqual([null, 'unresolved', 'unresolved']);
   });
+
+  it('lists an entry the organiser placed above those not placed yet, whatever the input order', () => {
+    for (const ids of [['A', 'B', 'C'], ['C', 'B', 'A'], ['B', 'C', 'A']]) {
+      expect(order(standings(ids, cycle, { manualOrder: ['C'] }))).toEqual(['C', 'A', 'B']);
+      expect(order(standings(ids, cycle))).toEqual(['A', 'B', 'C']);
+    }
+  });
 });
 
 describe('standings: order of the input does not matter', () => {

@@ -33,7 +33,10 @@ export const RequestCodeInputSchema = z.discriminatedUnion('channel', [
 ]);
 export type RequestCodeInput = z.infer<typeof RequestCodeInputSchema>;
 
-/** The answer to "send me a code". The code itself is never in any response. */
+/**
+ * The answer to "send me a code". The code itself is never in any response. A wrong code answers
+ * `code_invalid` with `params.attemptsLeft`; the resend timer and the limits come from this shape.
+ */
 export const CodeRequestSchema = z.object({
   id: CodeRequestIdSchema,
   channel: LoginChannelSchema,
@@ -50,7 +53,22 @@ export const VerifyCodeInputSchema = z.object({
   requestId: CodeRequestIdSchema,
   code: z.string().regex(/^\d{6}$/),
 });
+export const ResendCodeInputSchema = z.object({ requestId: CodeRequestIdSchema });
+/** Five wrong PINs lock the court's login for five minutes (`too_many_attempts` with `params.retryAt`). */
 export const RefereeLoginInputSchema = z.object({ court: CourtNumberSchema, pin: PinSchema });
+/** For one identity that holds two roles (a player who owns a team): pick the role to act in. */
+export const SwitchRoleInputSchema = z.object({ role: z.enum(['player', 'owner', 'organiser']) });
+
+/**
+ * Questions-log 9: on the mock backend a labelled demo helper fills in the right login code or court PIN.
+ * Only the mock adapter has `auth.demoCodeHint`; the Supabase adapter never offers it, so the helper is
+ * not drawn there. This is the one response that carries a code, and it never leaves the mock.
+ */
+export const DemoCodeHintInputSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('login_code'), requestId: CodeRequestIdSchema }),
+  z.object({ kind: z.literal('court_pin'), court: CourtNumberSchema }),
+]);
+export const DemoCodeHintSchema = z.object({ code: z.string().regex(/^\d{4,6}$/) });
 
 /**
  * Who is using the web app right now, in one role. A referee has no user: only a court.
@@ -58,6 +76,8 @@ export const RefereeLoginInputSchema = z.object({ court: CourtNumberSchema, pin:
  */
 export const SessionSchema = z.object({
   role: RoleSchema,
+  /** Every role this identity may act in; more than one shows the role switcher. */
+  availableRoles: z.array(RoleSchema).min(1),
   userId: UserIdSchema.nullable(),
   displayName: z.string(),
   playerId: PlayerIdSchema.nullable(),
@@ -89,3 +109,4 @@ export const OrganiserAccountSchema = z.object({
   addedAt: InstantSchema,
 });
 export const AddOrganiserInputSchema = OrganiserAccountSchema.pick({ name: true, email: true });
+export const RemoveOrganiserInputSchema = z.object({ userId: UserIdSchema });

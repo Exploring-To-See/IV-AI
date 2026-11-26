@@ -653,3 +653,170 @@ export const TournamentProgressSchema = z.object({
   next: ProgressStepKeySchema.nullable(),
 });
 export type TournamentProgress = z.infer<typeof TournamentProgressSchema>;
+
+// ---------- money ----------
+
+/** The part of a payment the money engine reads. Amounts are integer paise. */
+export const MoneyPaymentSchema = z.object({
+  tournamentId: z.string().min(1),
+  amountPaise: count,
+  /** What the gateway kept for this payment; 0 for a payment taken at the desk. */
+  gatewayFeePaise: count,
+  refundedPaise: count,
+});
+export type MoneyPayment = z.infer<typeof MoneyPaymentSchema>;
+
+/** The Entries tiles for a chosen scope (C-28). */
+export const MoneySummarySchema = z.object({
+  collectedPaise: count,
+  gatewayFeesPaise: count,
+  refundedPaise: count,
+});
+export type MoneySummary = z.infer<typeof MoneySummarySchema>;
+
+export const GatewayFeeOptionsSchema = z.object({
+  /** The gateway's fee in basis points of the amount (200 = 2%). */
+  feeBps: count.default(200),
+  /** GST charged on the fee, in basis points (1800 = 18%). */
+  gstBps: count.default(1800),
+});
+export type GatewayFeeOptions = z.input<typeof GatewayFeeOptionsSchema>;
+
+export const GatewayFeeSchema = z.object({
+  feePaise: count,
+  gstPaise: count,
+  /** Fee plus GST: what the gateway keeps. */
+  totalPaise: count,
+});
+export type GatewayFee = z.infer<typeof GatewayFeeSchema>;
+
+export const GstSplitOptionsSchema = z.object({
+  /** GST rate in basis points (1800 = 18%). */
+  gstBps: count.default(1800),
+  /** True when supplier and buyer are in different states: IGST instead of CGST plus SGST. */
+  interState: z.boolean().default(false),
+});
+export type GstSplitOptions = z.input<typeof GstSplitOptionsSchema>;
+
+/** A GST-inclusive price split for the invoice. Taxable value plus GST is always the price. */
+export const GstSplitSchema = z.object({
+  taxablePaise: count,
+  cgstPaise: count,
+  sgstPaise: count,
+  igstPaise: count,
+  /** CGST plus SGST, or IGST. */
+  gstPaise: count,
+});
+export type GstSplit = z.infer<typeof GstSplitSchema>;
+
+/** "Full refund until entries close", "Organiser decides each case", "No refunds". */
+export const RefundPolicySchema = z.enum(['until_close', 'organiser_decides', 'none']);
+export type RefundPolicy = z.infer<typeof RefundPolicySchema>;
+
+export const RefundDueSchema = z.object({
+  /**
+   * - `full`: the policy gives the whole amount back.
+   * - `organiser_decides`: nothing is owed by rule; the organiser may refund up to `maxPaise`.
+   * - `none`: the policy gives nothing back.
+   */
+  mode: z.enum(['full', 'organiser_decides', 'none']),
+  /** What the policy gives back without anyone deciding. */
+  duePaise: count,
+  /** The most that can still be refunded: paid less already refunded. */
+  maxPaise: count,
+});
+export type RefundDue = z.infer<typeof RefundDueSchema>;
+
+/** A team's league fee (audit question 17): due before the first tie; nothing is blocked. */
+export const FeeStateSchema = z.enum(['paid', 'due', 'overdue']);
+export type FeeState = z.infer<typeof FeeStateSchema>;
+
+export const InrFormatOptionsSchema = z.object({
+  /** Round to whole rupees ("₹3,172"). Default: paise are shown only when there are any. */
+  wholeRupees: z.boolean().default(false),
+});
+export type InrFormatOptions = z.input<typeof InrFormatOptionsSchema>;
+
+// ---------- rating ----------
+
+/**
+ * The Flexon rating (L-08, audit question 11): 2.00 to 6.00, Elo-style on the
+ * games of each match. Every number here is a setting so the formula can change.
+ */
+export const RatingOptionsSchema = z.object({
+  /** The most a rating can move in one match (the Elo K factor). */
+  k: z.number().min(0).default(0.1),
+  /** The rating gap at which the stronger side is expected to win 10 games to 1. */
+  spread: z.number().positive().default(1),
+  min: z.number().default(2),
+  max: z.number().default(6),
+});
+export type RatingOptions = z.input<typeof RatingOptionsSchema>;
+
+/** Ratings of the players on side A and side B: one each in singles, two each in doubles. */
+export const SideRatingsSchema = z.tuple([z.array(z.number()).min(1), z.array(z.number()).min(1)]);
+export type SideRatings = z.infer<typeof SideRatingsSchema>;
+
+// ---------- format ----------
+
+const timeZone = z.string().min(1);
+
+export const DateFormatOptionsSchema = z.object({
+  /** IANA zone of the venue. Default "Asia/Kolkata". Never the device's zone. */
+  timeZone: timeZone.optional(),
+  /** With `now`, the year is written only when it is not the current one. */
+  now: IsoDateTimeSchema.optional(),
+  /** Write the year (true) or leave it out (false), whatever `now` says. */
+  year: z.boolean().optional(),
+});
+export type DateFormatOptions = z.infer<typeof DateFormatOptionsSchema>;
+
+export const WhenFormatOptionsSchema = z.object({
+  timeZone: timeZone.optional(),
+  /** 1-based court number, written last: "Today, 3:00 PM, Court 2". */
+  court: z.number().int().min(1).optional(),
+});
+export type WhenFormatOptions = z.infer<typeof WhenFormatOptionsSchema>;
+
+// ---------- lineup standing and squad (audit questions 2, 3, 32) ----------
+
+/**
+ * Where a team's lineup stands.
+ * - `not_open`: the window has not opened. `to_submit`: open, nothing submitted.
+ * - `submitted`: valid at once, editable until the start (C-25).
+ * - `locked`: the tie started; the last submitted lineup stands.
+ * - `missing`: the tie started with no lineup. No automatic forfeit: the
+ *   organiser reschedules (a new window) or awards walkovers by hand.
+ */
+export const LineupStatusSchema = z.enum(['not_open', 'to_submit', 'submitted', 'locked', 'missing']);
+export type LineupStatus = z.infer<typeof LineupStatusSchema>;
+
+export const LineupRemovalSchema = z.object({
+  picks: LineupPicksSchema,
+  /** Tie matches the player was in: their picks are cleared, so they are incomplete again. */
+  clearedMatchIds: z.array(z.string()),
+});
+export type LineupRemoval = z.infer<typeof LineupRemovalSchema>;
+
+// ---------- correcting a result (audit question 5) ----------
+
+export const GamesErrorCodeSchema = z.enum([
+  /** A game score nobody can finish on under the rules: 11–10, 9–7, 15–9 in a game to 11. */
+  'not_a_final_score',
+  /** A game listed after the match was already won. */
+  'game_after_match_end',
+  /** No side has won the games the match needs. */
+  'match_not_finished',
+]);
+export type GamesErrorCode = z.infer<typeof GamesErrorCodeSchema>;
+
+export const GamesCheckSchema = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), result: MatchResultSchema }),
+  z.object({
+    ok: z.literal(false),
+    code: GamesErrorCodeSchema,
+    /** 1-based number of the game that is wrong, or null when the list as a whole is. */
+    game: z.number().int().min(1).nullable(),
+  }),
+]);
+export type GamesCheck = z.infer<typeof GamesCheckSchema>;

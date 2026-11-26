@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { InstantSchema } from './common';
 import { QuestionIdSchema } from './ids';
+import { FullPolicySchema, RefundPolicySchema } from './rules';
 
 /** Shown to organisers as "Required", "Optional", "Not asked". */
 export const FieldStateSchema = z.enum(['required', 'optional', 'off']);
@@ -51,9 +52,6 @@ export const OwnQuestionSchema = z
 export type OwnQuestion = z.infer<typeof OwnQuestionSchema>;
 
 export const ApprovalSchema = z.enum(['auto', 'manual']);
-export const WhenFullSchema = z.enum(['waitlist', 'close']);
-export const RefundPolicySchema = z.enum(['until_close', 'organiser_decides', 'none']);
-export type RefundPolicy = z.infer<typeof RefundPolicySchema>;
 
 /** C-36: entries are open between `opensAt` and `closesAt` unless the organiser closed them by hand. */
 export const EntryControlsSchema = z.object({
@@ -61,7 +59,7 @@ export const EntryControlsSchema = z.object({
   closesAt: InstantSchema,
   closedByOrganiserAt: InstantSchema.nullable(),
   approval: ApprovalSchema,
-  whenFull: WhenFullSchema,
+  whenFull: FullPolicySchema,
   collectsFee: z.boolean(),
   refundPolicy: RefundPolicySchema,
   allowsPartnerRequests: z.boolean(),

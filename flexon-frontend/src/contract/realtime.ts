@@ -1,13 +1,13 @@
 import { z } from 'zod';
 
 import { AlertSchema } from './alert';
+import { AuditEntrySchema } from './audit';
 import { InstantSchema } from './common';
-import { LineupWindowSchema, LiveScoreSchema, RallyEventSchema } from './engine-shapes';
 import {
   AlertIdSchema,
   CategoryIdSchema,
-  ClientIdSchema,
   CourtNumberSchema,
+  DeviceIdSchema,
   EnquiryIdSchema,
   MatchIdSchema,
   PaymentIdSchema,
@@ -16,39 +16,39 @@ import {
   TieIdSchema,
   TournamentIdSchema,
 } from './ids';
-import { MatchResultSchema, MatchStatusSchema, TimeoutSchema } from './match';
-import { LineupStatusSchema } from './team';
-import { PlacesSchema } from './tournament';
+import { ConfirmedResultSchema, MatchStatusSchema, RefereeConnectionSchema } from './match';
+import { CourtStateSchema } from './organiser';
+import { LineupStatusSchema, MatchEventSchema, MatchStateSchema, PlacesSchema, WindowStateSchema } from './rules';
 
 const SlotSchema = z.object({ scheduledAt: InstantSchema, court: CourtNumberSchema });
 
 /** `match:{matchId}`: everything the match centre and the scorer show. */
-export const MatchEventSchema = z.discriminatedUnion('type', [
-  /** A rally or an undo was accepted. `rally` is null for an undo. */
+export const MatchChannelEventSchema = z.discriminatedUnion('type', [
+  /** The log changed. `last` is the event that was added; null when a rally was undone. */
   z.object({
     type: z.literal('score'),
     matchId: MatchIdSchema,
-    lastSeq: z.number().int().min(0),
-    score: LiveScoreSchema,
-    rally: RallyEventSchema.nullable(),
+    score: MatchStateSchema,
+    eventCount: z.number().int().min(0),
+    last: MatchEventSchema.nullable(),
   }),
   z.object({ type: z.literal('status'), matchId: MatchIdSchema, status: MatchStatusSchema, at: InstantSchema }),
   /** Confirmed, awarded as a walkover, or corrected. */
-  z.object({ type: z.literal('result'), matchId: MatchIdSchema, result: MatchResultSchema, isCorrection: z.boolean() }),
+  z.object({ type: z.literal('result'), matchId: MatchIdSchema, result: ConfirmedResultSchema, isCorrection: z.boolean() }),
   z.object({ type: z.literal('moved'), matchId: MatchIdSchema, from: SlotSchema, to: SlotSchema }),
-  z.object({ type: z.literal('timeout'), matchId: MatchIdSchema, timeout: TimeoutSchema }),
   /** The scoring device changed (REF-012). */
-  z.object({ type: z.literal('scorer'), matchId: MatchIdSchema, lockedBy: ClientIdSchema.nullable() }),
+  z.object({ type: z.literal('scorer'), matchId: MatchIdSchema, lockedBy: DeviceIdSchema.nullable() }),
 ]);
-export type MatchEvent = z.infer<typeof MatchEventSchema>;
+export type MatchChannelEvent = z.infer<typeof MatchChannelEventSchema>;
 
 /** `court:{n}`: the match events of whatever is on the court, plus what is on it and what is next. */
 export const CourtEventSchema = z.discriminatedUnion('type', [
-  ...MatchEventSchema.options,
+  ...MatchChannelEventSchema.options,
   z.object({
     type: z.literal('assignment'),
     court: CourtNumberSchema,
-    liveMatchId: MatchIdSchema.nullable(),
+    state: CourtStateSchema,
+    matchId: MatchIdSchema.nullable(),
     nextMatchId: MatchIdSchema.nullable(),
   }),
 ]);
@@ -66,7 +66,7 @@ export const TournamentEventSchema = z.discriminatedUnion('type', [
     tournamentId: TournamentIdSchema,
     matchId: MatchIdSchema,
     status: MatchStatusSchema,
-    score: LiveScoreSchema,
+    score: MatchStateSchema,
   }),
 ]);
 export type TournamentEvent = z.infer<typeof TournamentEventSchema>;
@@ -80,8 +80,9 @@ export type AlertsEvent = z.infer<typeof AlertsEventSchema>;
 
 /** `team:{teamId}`: the team's owner and organisers. Never carries the other team's lineup before the start. */
 export const TeamEventSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('tie'), teamId: TeamIdSchema, tieId: TieIdSchema, window: LineupWindowSchema }),
-  z.object({ type: z.literal('lineup'), teamId: TeamIdSchema, tieId: TieIdSchema, status: LineupStatusSchema }),
+  /** The tie moved or its window changed state. */
+  z.object({ type: z.literal('tie'), teamId: TeamIdSchema, tieId: TieIdSchema, window: WindowStateSchema }),
+  z.object({ type: z.literal('lineup'), teamId: TeamIdSchema, tieId: TieIdSchema, standing: LineupStatusSchema }),
   z.object({ type: z.literal('squad'), teamId: TeamIdSchema }),
   z.object({ type: z.literal('access'), teamId: TeamIdSchema, isAccessOn: z.boolean() }),
   z.object({ type: z.literal('fee'), teamId: TeamIdSchema, paymentId: PaymentIdSchema }),
@@ -90,7 +91,13 @@ export type TeamEvent = z.infer<typeof TeamEventSchema>;
 
 /** `organiser:today` and `organiser:entries`: organisers only. */
 export const OrganiserEventSchema = z.discriminatedUnion('type', [
+  /** Something on the day board changed: refetch `organiser.getDayBoard`. */
   z.object({ type: z.literal('board') }),
+  /** A court's scoring device sent a heartbeat, or missed three. */
+  z.object({ type: z.literal('referee'), court: CourtNumberSchema, referee: RefereeConnectionSchema }),
+  z.object({ type: z.literal('needs_you'), count: z.number().int().min(0) }),
+  /** A new line of the activity log. */
+  z.object({ type: z.literal('activity'), entry: AuditEntrySchema }),
   z.object({ type: z.literal('review'), reviewCount: z.number().int().min(0) }),
   z.object({ type: z.literal('payment'), paymentId: PaymentIdSchema }),
   z.object({ type: z.literal('refund'), refundId: RefundIdSchema }),
@@ -100,7 +107,7 @@ export type OrganiserEvent = z.infer<typeof OrganiserEventSchema>;
 
 /** Event schema by channel prefix (the part before the colon). */
 export const channelEventSchemas = {
-  match: MatchEventSchema,
+  match: MatchChannelEventSchema,
   court: CourtEventSchema,
   tournament: TournamentEventSchema,
   alerts: AlertsEventSchema,
@@ -110,13 +117,25 @@ export const channelEventSchemas = {
 export type ChannelPrefix = keyof typeof channelEventSchemas;
 
 /** Who may subscribe, and what the name looks like. Printed in docs/api-contract.md. */
-export const channelCatalogue: { [P in ChannelPrefix]: { pattern: string; access: string } } = {
-  match: { pattern: 'match:{matchId}', access: 'Anyone.' },
-  court: { pattern: 'court:{courtNumber}', access: "Anyone. A referee's scorer listens to its own court." },
-  tournament: { pattern: 'tournament:{tournamentId}', access: 'Anyone.' },
-  alerts: { pattern: 'alerts:{userId}', access: 'That user only.' },
-  team: { pattern: 'team:{teamId}', access: "The team's owner, and organisers." },
-  organiser: { pattern: 'organiser:today | organiser:entries', access: 'Organisers only.' },
+export const channelCatalogue: { [P in ChannelPrefix]: { pattern: string; access: string; backend: string } } = {
+  match: { pattern: 'match:{matchId}', access: 'Anyone.', backend: 'Realtime broadcast from the `submit-score` Edge Function and triggers on `matches`.' },
+  court: {
+    pattern: 'court:{courtNumber}',
+    access: "Anyone. A referee's scorer listens to its own court.",
+    backend: 'Realtime broadcast; `assignment` from a trigger on `matches` (status, court, called_at).',
+  },
+  tournament: { pattern: 'tournament:{tournamentId}', access: 'Anyone.', backend: 'Realtime broadcast from triggers on `entries`, `draws`, `matches`.' },
+  alerts: { pattern: 'alerts:{userId}', access: 'That user only.', backend: 'Postgres changes on `alerts`, RLS `user_id = auth.uid()`.' },
+  team: {
+    pattern: 'team:{teamId}',
+    access: "The team's owner, and organisers.",
+    backend: 'Private Realtime channel; authorised by `teams.owner_user_id = auth.uid()` or the organiser role.',
+  },
+  organiser: {
+    pattern: 'organiser:today | organiser:entries',
+    access: 'Organisers only.',
+    backend: 'Private Realtime channel; authorised by the organiser role. `referee` comes from Realtime presence of the scorer.',
+  },
 };
 
 export type ChannelName =
@@ -146,3 +165,7 @@ export const channels = {
 } as const;
 
 export type Unsubscribe = () => void;
+
+/** The state of the realtime connection, for the referee's offline strip and the "reconnecting" hint. */
+export const RealtimeStatusSchema = z.enum(['connected', 'reconnecting', 'offline']);
+export type RealtimeStatus = z.infer<typeof RealtimeStatusSchema>;

@@ -2,10 +2,14 @@ import { z } from 'zod';
 
 import { InstantSchema } from './common';
 import { RoleSchema } from './auth';
-import { AuditIdSchema, CourtNumberSchema, EntryIdSchema, MatchIdSchema, PaymentIdSchema, TeamIdSchema, TournamentIdSchema, UserIdSchema } from './ids';
+import { AuditIdSchema, CourtNumberSchema, EntryIdSchema, MatchIdSchema, PaymentIdSchema, TeamIdSchema, TieIdSchema, TournamentIdSchema, UserIdSchema } from './ids';
 
-/** Rallies are their own log (`RallyLogEntry`); everything else that changes a result or money is here. */
+/**
+ * Rallies are their own log (the match's events); everything else that changes a result, a time or money
+ * is here. This is also the organiser's activity log (research 4.6): views write the sentence from `action`.
+ */
 export const AuditActionSchema = z.enum([
+  'match_call',
   'match_start',
   'undo',
   'timeout',
@@ -21,6 +25,7 @@ export const AuditActionSchema = z.enum([
   'refund_request',
   'refund',
   'pin_reset',
+  'court_change',
   'access_change',
   'owner_assign',
   'squad_change',
@@ -31,6 +36,7 @@ export const AuditActionSchema = z.enum([
   'entries_close',
   'entries_reopen',
   'draw_confirm',
+  'tie_move',
   'schedule_publish',
   'results_publish',
   'settings_change',
@@ -51,6 +57,7 @@ export const AuditEntrySchema = z.object({
   action: AuditActionSchema,
   tournamentId: TournamentIdSchema.nullable(),
   matchId: MatchIdSchema.nullable(),
+  tieId: TieIdSchema.nullable(),
   entryId: EntryIdSchema.nullable(),
   teamId: TeamIdSchema.nullable(),
   paymentId: PaymentIdSchema.nullable(),

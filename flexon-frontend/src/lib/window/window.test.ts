@@ -1,6 +1,14 @@
 import type { LineupPicks, SquadPlayer, TieMatchSpec } from '@/contract/rules';
 
-import { lineupWindow, validateLineup, walkoverState, windowState } from './index';
+import {
+  canRemoveFromSquad,
+  lineupStatus,
+  lineupWindow,
+  removeFromLineup,
+  validateLineup,
+  walkoverState,
+  windowState,
+} from './index';
 
 const at = (time: string) => `2026-11-08T${time}+05:30`;
 const TIE = at('15:00:00');
@@ -227,5 +235,70 @@ describe('validateLineup', () => {
       { code: 'wrong_player_count', matchId: 'wd', playerId: null },
       { code: 'not_in_squad', matchId: 'xd', playerId: 'stranger' },
     ]);
+  });
+});
+
+describe('lineupStatus (audit questions 2 and 3)', () => {
+  it('waits while the window has not opened', () => {
+    expect(lineupStatus('not_open', false)).toBe('not_open');
+  });
+
+  it('asks for a lineup while the window is open and none is in', () => {
+    expect(lineupStatus('open', false)).toBe('to_submit');
+  });
+
+  it('a submitted lineup is valid at once, with no approval step (C-25)', () => {
+    expect(lineupStatus('open', true)).toBe('submitted');
+  });
+
+  it('at the start the last submitted lineup stands', () => {
+    expect(lineupStatus('closed', true)).toBe('locked');
+  });
+
+  it('no lineup at the start is "missing", never a forfeit', () => {
+    expect(lineupStatus('closed', false)).toBe('missing');
+  });
+
+  it('a lineup entered before the window opened still shows as submitted', () => {
+    expect(lineupStatus('not_open', true)).toBe('submitted');
+  });
+});
+
+describe('removeFromLineup (audit question 32)', () => {
+  const picks: LineupPicks = { md: ['sen', 'mehta'], wd: ['bose', 'roy'], xd: ['sen', 'pillai'] };
+
+  it('clears every match the removed player was in and says which', () => {
+    expect(removeFromLineup(picks, 'sen')).toEqual({
+      picks: { md: [], wd: ['bose', 'roy'], xd: [] },
+      clearedMatchIds: ['md', 'xd'],
+    });
+  });
+
+  it('leaves the lineup as it is when the player is not in it', () => {
+    expect(removeFromLineup(picks, 'jain')).toEqual({ picks, clearedMatchIds: [] });
+  });
+
+  it('does not change the picks it was given', () => {
+    removeFromLineup(picks, 'sen');
+    expect(picks).toEqual({ md: ['sen', 'mehta'], wd: ['bose', 'roy'], xd: ['sen', 'pillai'] });
+  });
+
+  it('leaves the cleared match incomplete for validateLineup', () => {
+    const squad: SquadPlayer[] = ['mehta', 'jain'].map((id) => ({ id, playsIn: 'mens', eligible: true }));
+    const cleared = removeFromLineup({ md: ['sen', 'mehta'] }, 'sen').picks;
+    expect(validateLineup(cleared, squad, [{ id: 'md', category: 'mens', players: 2 }])).toEqual([
+      { code: 'wrong_player_count', matchId: 'md', playerId: null },
+    ]);
+  });
+});
+
+describe('canRemoveFromSquad (audit question 32)', () => {
+  it('lets a squad shrink freely before the season starts', () => {
+    expect(canRemoveFromSquad(6, 6, false)).toBe(true);
+  });
+
+  it('keeps the squad at its minimum once the season has started', () => {
+    expect(canRemoveFromSquad(6, 6, true)).toBe(false);
+    expect(canRemoveFromSquad(7, 6, true)).toBe(true);
   });
 });

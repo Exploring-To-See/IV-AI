@@ -31,6 +31,8 @@ export const UpsertCourtInputSchema = z.object({
 /** With `pin`: set it. Without: the backend makes one and sends it to the referee's mobile (C-22). */
 export const SetPinInputSchema = z.object({ court: CourtNumberSchema, pin: PinSchema.optional() });
 
+export const RemoveCourtInputSchema = z.object({ court: CourtNumberSchema });
+
 export const UpdateStreamsInputSchema = z.object({
   streams: z.array(z.object({ court: CourtNumberSchema, streamUrl: UrlSchema.nullable() })),
 });

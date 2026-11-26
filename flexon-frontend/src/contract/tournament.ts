@@ -1,9 +1,26 @@
 import { z } from 'zod';
 
 import { InstantSchema, LocalDateSchema, LocalTimeSchema, PaiseSchema, SportKeySchema, TimeZoneSchema } from './common';
-import { ScoringRulesSchema } from './engine-shapes';
+import { EntryStateSchema } from './entry';
 import { RegistrationFormSchema } from './form';
-import { CategoryIdSchema, EntryIdSchema, PlayerIdSchema, TeamIdSchema, TournamentIdSchema } from './ids';
+import {
+  CategoryIdSchema,
+  CourtNumberSchema,
+  EntryIdSchema,
+  MatchIdSchema,
+  PlayerIdSchema,
+  TeamIdSchema,
+  TournamentIdSchema,
+} from './ids';
+import { RoundSchema } from './round';
+import {
+  EntryOfferSchema,
+  EntryPhaseSchema,
+  PlacesSchema,
+  ScoringRulesSchema,
+  TieMatchSpecSchema,
+  TournamentProgressSchema,
+} from './rules';
 
 export const TournamentStatusSchema = z.enum(['upcoming', 'live', 'completed', 'cancelled']);
 export type TournamentStatus = z.infer<typeof TournamentStatusSchema>;
@@ -18,6 +35,7 @@ export type Discipline = z.infer<typeof DisciplineSchema>;
 export const EligibilitySchema = z.enum(['men', 'women', 'mixed', 'open']);
 export type Eligibility = z.infer<typeof EligibilitySchema>;
 export const FeeUnitSchema = z.enum(['player', 'pair', 'team']);
+export type FeeUnit = z.infer<typeof FeeUnitSchema>;
 
 /** C-17: every category carries its own scoring rules. Counts are never stored here (C-13). */
 export const CategorySchema = z.object({
@@ -34,17 +52,22 @@ export const CategorySchema = z.object({
 });
 export type Category = z.infer<typeof CategorySchema>;
 
-/** Derived from entries: taken places, people waiting, places left. */
-export const PlacesSchema = z.object({
-  taken: z.number().int().min(0),
-  total: z.number().int().min(0),
-  left: z.number().int().min(0),
-  waitlisted: z.number().int().min(0),
+/**
+ * A category as read methods return it. The one category picker of the tournament page (schedule,
+ * standings, bracket) is drawn from this list; `hasDraw` says whether standings and bracket exist yet.
+ */
+export const CategoryViewSchema = CategorySchema.extend({
+  /** Derived from entries by the places engine (C-13). */
+  places: PlacesSchema,
+  /** What a player is offered right now: enter, join the waitlist, full, not open or closed. */
+  offer: EntryOfferSchema,
+  hasDraw: z.boolean(),
 });
-export type Places = z.infer<typeof PlacesSchema>;
+export type CategoryView = z.infer<typeof CategoryViewSchema>;
 
 export const FormatSchema = z.object({
   stage: StageSchema,
+  /** Defaults for a new draw; each category's draw keeps its own numbers. */
   groupCount: z.union([z.literal(1), z.literal(2), z.literal(4)]),
   qualifiersPerGroup: z.union([z.literal(1), z.literal(2), z.literal(4)]),
   matchMinutes: z.number().int().min(10).max(120),
@@ -54,21 +77,16 @@ export const FormatSchema = z.object({
 });
 export type Format = z.infer<typeof FormatSchema>;
 
-/** One match of a league tie, for example men's doubles. `key` is stable and names the lineup pick. */
-export const TieMatchSpecSchema = z.object({
-  key: z.string().min(1).max(40),
-  name: z.string().min(1).max(60),
-  discipline: z.enum(['singles', 'doubles', 'mixed']),
-  eligibility: EligibilitySchema,
-});
-export type TieMatchSpec = z.infer<typeof TieMatchSpecSchema>;
+/** One match of a league tie: the engine's spec (`id`, `category`, `players`) plus the name people see. */
+export const LeagueTieMatchSchema = TieMatchSpecSchema.extend({ name: z.string().min(1).max(60) });
+export type LeagueTieMatch = z.infer<typeof LeagueTieMatchSchema>;
 
 /** C-20: the squad limits are the rule; "Teams of 6 to 10 players" is derived copy. */
 export const LeagueSettingsSchema = z.object({
   teamCount: z.number().int().min(2).max(32),
   squadMin: z.number().int().min(1).max(30),
   squadMax: z.number().int().min(1).max(30),
-  tieMatches: z.array(TieMatchSpecSchema).min(1).max(7),
+  tieMatches: z.array(LeagueTieMatchSchema).min(1).max(7),
   lineupWindowMinutes: z.number().int().min(5).max(240),
   playoffTeamCount: z.number().int().min(0).max(8),
 });
@@ -82,7 +100,10 @@ export const ChampionSchema = z.object({
 });
 export type Champion = z.infer<typeof ChampionSchema>;
 
-/** The stored tournament. Scoring and standings lines of the Rules tab are derived; `extraRules` is free text. */
+/**
+ * The stored tournament. Dates are calendar days at the venue; every instant elsewhere is UTC and is shown
+ * in `venue.timeZone`. The scoring and standings lines of the Rules tab are derived; `extraRules` is free text.
+ */
 export const TournamentSchema = z.object({
   id: TournamentIdSchema,
   name: z.string().min(1).max(80),
@@ -106,29 +127,60 @@ export const TournamentSchema = z.object({
 });
 export type Tournament = z.infer<typeof TournamentSchema>;
 
-/** C-36: one entry state for every view. */
-export const EntryStateSchema = z.enum(['not_open', 'open', 'closed']);
-
 /**
- * What read methods return: the stored tournament plus everything that is derived (C-13, C-17, C-36).
- * `progressStep` is the number of the six organiser steps that are done (0 to 6).
+ * The one thing the tournament page's action bar shows for the person looking (research 4.4): the way in
+ * (fee, places left, closing date) or, once they are in, their entry or their next match.
  */
+export const TournamentActionSchema = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('enter'),
+    /** `waitlist` when every offered category is full and the tournament runs a waitlist. */
+    offer: z.enum(['enter', 'waitlist']),
+    /** The lowest fee among the offered categories. */
+    feeFromPaise: PaiseSchema,
+    feeUnit: FeeUnitSchema,
+    placesLeft: z.number().int().min(0),
+    closesAt: InstantSchema,
+  }),
+  z.object({ kind: z.literal('not_open'), opensAt: InstantSchema }),
+  z.object({
+    kind: z.literal('your_next_match'),
+    matchId: MatchIdSchema,
+    round: RoundSchema,
+    scheduledAt: InstantSchema,
+    court: CourtNumberSchema,
+    opponentNames: z.array(z.string()),
+  }),
+  /** Entered, with no match to play yet (or none left). */
+  z.object({ kind: z.literal('your_entry'), entryId: EntryIdSchema, status: EntryStateSchema }),
+  z.object({ kind: z.literal('none') }),
+]);
+export type TournamentAction = z.infer<typeof TournamentActionSchema>;
+
+/** What read methods return: the stored tournament plus everything that is derived (C-13, C-17, C-36). */
 export const TournamentViewSchema = TournamentSchema.extend({
-  categories: z.array(CategorySchema.extend({ places: PlacesSchema })),
+  categories: z.array(CategoryViewSchema),
+  /** The whole tournament: the sum of its categories. */
   places: PlacesSchema,
-  entryState: EntryStateSchema,
+  /** C-36: one entry state for every view. */
+  entryPhase: EntryPhaseSchema,
+  entriesOpenAt: InstantSchema,
   entriesCloseAt: InstantSchema,
   disciplines: z.array(TournamentTypeSchema),
   day: z.object({ number: z.number().int().min(1), of: z.number().int().min(1) }).nullable(),
-  progressStep: z.number().int().min(0).max(6),
+  /** The six organiser steps, from the entries engine. */
+  progress: TournamentProgressSchema,
   liveMatchCount: z.number().int().min(0),
   isFollowed: z.boolean(),
+  action: TournamentActionSchema,
 });
 export type TournamentView = z.infer<typeof TournamentViewSchema>;
 
 export const TournamentFilterSchema = z.object({
   status: TournamentStatusSchema.optional(),
   type: TournamentTypeSchema.optional(),
+  /** Only tournaments whose entries are open now. */
+  isOpenForEntry: z.boolean().optional(),
 });
 
 /** A category as the wizard sends it; rules default from the discipline (C-18) when left out. */
@@ -160,5 +212,19 @@ export const TournamentPatchSchema = z.object({
     .extend({ extraRules: TournamentSchema.shape.extraRules })
     .partial(),
 });
+
+/** Replaces the category list: an item with `id` updates that category, one without adds a category. */
+export const SaveCategoriesInputSchema = z.object({
+  tournamentId: TournamentIdSchema,
+  categories: z.array(CategoryDraftSchema.extend({ id: CategoryIdSchema.optional() })).min(1),
+});
+export const UpdateFormInputSchema = z.object({ tournamentId: TournamentIdSchema, form: RegistrationFormSchema });
+export const SetEntriesClosedInputSchema = z.object({ tournamentId: TournamentIdSchema, isClosed: z.boolean() });
+export const CancelTournamentInputSchema = z.object({
+  tournamentId: TournamentIdSchema,
+  reason: z.string().min(3).max(200),
+});
+export const TournamentRefInputSchema = z.object({ tournamentId: TournamentIdSchema });
+export const CategoryRefInputSchema = z.object({ categoryId: CategoryIdSchema });
 
 export const FormatCountSchema = z.object({ type: TournamentTypeSchema, tournamentCount: z.number().int().min(0) });

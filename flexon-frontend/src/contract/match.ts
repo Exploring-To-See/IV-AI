@@ -1,11 +1,10 @@
 import { z } from 'zod';
 
 import { InstantSchema, LocalDateSchema, UrlSchema } from './common';
-import { GameScoreSchema, LiveScoreSchema, ScoringRulesSchema, SideSchema } from './engine-shapes';
 import {
   CategoryIdSchema,
-  ClientIdSchema,
   CourtNumberSchema,
+  DeviceIdSchema,
   EntryIdSchema,
   MatchIdSchema,
   PlayerIdSchema,
@@ -14,50 +13,48 @@ import {
   UserIdSchema,
 } from './ids';
 import { PlayerRefSchema } from './player';
+import { RoundSchema } from './round';
+import {
+  MatchEventSchema,
+  MatchResultSchema,
+  MatchStateSchema,
+  MatchStatsSchema,
+  PairSchema,
+  RallyEventSchema,
+  ScoringRulesSchema,
+  SideSchema,
+  SlotSourceSchema,
+  TimeoutEventSchema,
+  WalkoverStateSchema,
+} from './rules';
+import { TeamRefSchema } from './team-ref';
 
 /** Shown as "Scheduled", "Live, scoring open", "Completed, locked". */
 export const MatchStatusSchema = z.enum(['scheduled', 'live', 'completed']);
 export type MatchStatus = z.infer<typeof MatchStatusSchema>;
 
-export const RoundSchema = z.object({
-  kind: z.enum(['group', 'quarter_final', 'semi_final', 'final', 'tie']),
-  /** Group letter for group matches. */
-  group: z.string().max(2).nullable(),
-  /** 1-based number inside the round: quarter-final 3, semi-final 1. */
-  number: z.number().int().min(1).nullable(),
-});
-export type Round = z.infer<typeof RoundSchema>;
-
-/** Where a knockout side comes from before it is known. */
-export const SideSourceSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('group_rank'), group: z.string().max(2), rank: z.number().int().min(1) }),
-  z.object({ kind: z.literal('winner_of'), matchId: MatchIdSchema }),
-]);
-export type SideSource = z.infer<typeof SideSourceSchema>;
-
 /**
- * One side of a match. `entryId` is null until the side is decided (then `source` says how it will be).
+ * One side of a match. `entryId` is null until the side is decided; `source` then says where it will come
+ * from, in the draw engine's terms (a group position or the winner of a bracket match).
  * `playerIds` are the people on court: the entry's players, or the lineup pick of a league tie from its start.
  */
 export const MatchSideSchema = z.object({
   entryId: EntryIdSchema.nullable(),
   playerIds: z.array(PlayerIdSchema).max(2),
-  source: SideSourceSchema.nullable(),
+  source: SlotSourceSchema.nullable(),
 });
 export type MatchSide = z.infer<typeof MatchSideSchema>;
 
 const SlotSchema = z.object({ scheduledAt: InstantSchema, court: CourtNumberSchema });
 
-/** C-27: a walkover is a flag; games are straight games to the category's target at nil. */
-export const MatchResultSchema = z.object({
-  winner: SideSchema,
-  games: z.array(GameScoreSchema).min(1),
-  isWalkover: z.boolean(),
+/** The engine's result plus who locked it and when. C-27: a walkover is a flag with straight games at nil. */
+export const ConfirmedResultSchema = MatchResultSchema.extend({
   walkoverReason: z.string().max(200).nullable(),
   confirmedAt: InstantSchema,
+  /** The referee's or organiser's name. */
   confirmedBy: z.string().max(80),
 });
-export type MatchResult = z.infer<typeof MatchResultSchema>;
+export type ConfirmedResult = z.infer<typeof ConfirmedResultSchema>;
 
 /** L-12: only organisers correct a result; every correction is kept. */
 export const CorrectionSchema = z.object({
@@ -65,37 +62,37 @@ export const CorrectionSchema = z.object({
   by: UserIdSchema,
   byName: z.string(),
   reason: z.string().min(3).max(200),
-  before: MatchResultSchema.pick({ winner: true, games: true }),
-  after: MatchResultSchema.pick({ winner: true, games: true }),
+  before: MatchResultSchema,
+  after: MatchResultSchema,
 });
 
-export const TimeoutSchema = z.object({ side: SideSchema, at: InstantSchema, seconds: z.number().int().min(1) });
-
-/** The stored match. The score is not stored: it is the replay of the rally log (see `LiveScore`). */
+/**
+ * The stored match. The score is not stored: it is the replay of the match's event log by the scoring
+ * engine (`MatchState`). Timeouts are events of that log too.
+ */
 export const MatchSchema = z.object({
   id: MatchIdSchema,
   tournamentId: TournamentIdSchema,
   categoryId: CategoryIdSchema,
-  /** League tie matches only. */
+  /** League tie matches only: the tie, and which of the league's tie matches this is. */
   tieId: TieIdSchema.nullable(),
-  tieMatchKey: z.string().max(40).nullable(),
+  tieMatchId: z.string().max(40).nullable(),
   round: RoundSchema,
-  /** English label of `round`, for example "Quarter-final 3" or "Group B". */
-  roundLabel: z.string().min(1).max(60),
+  /** Knockout matches only: the id of this match in the draw engine's bracket, for example "r1m3". */
+  bracketMatchId: z.string().max(20).nullable(),
   court: CourtNumberSchema,
   scheduledAt: InstantSchema,
   status: MatchStatusSchema,
   sides: z.tuple([MatchSideSchema, MatchSideSchema]),
   rules: ScoringRulesSchema,
   firstServer: SideSchema,
+  /** When the organiser called the match to its court; the walkover clock runs from here (L-10). */
+  calledAt: InstantSchema.nullable(),
   startedAt: InstantSchema.nullable(),
   completedAt: InstantSchema.nullable(),
-  result: MatchResultSchema.nullable(),
+  result: ConfirmedResultSchema.nullable(),
   movedFrom: SlotSchema.extend({ movedAt: InstantSchema }).nullable(),
-  timeouts: z.array(TimeoutSchema),
   corrections: z.array(CorrectionSchema),
-  /** Sequence number of the last accepted score event; the next one must be `lastSeq + 1`. */
-  lastSeq: z.number().int().min(0),
 });
 export type Match = z.infer<typeof MatchSchema>;
 
@@ -103,17 +100,28 @@ export const MatchViewSchema = MatchSchema.extend({
   tournamentName: z.string(),
   categoryName: z.string(),
   players: z.tuple([z.array(PlayerRefSchema), z.array(PlayerRefSchema)]),
-  /** League tie matches: the two team names. */
-  teamNames: z.tuple([z.string(), z.string()]).nullable(),
-  score: LiveScoreSchema,
+  /** "Sen / Mehta", a team name, or null while the side is not decided. */
+  sideNames: z.tuple([z.string().nullable(), z.string().nullable()]),
+  /** League tie matches: the two teams. */
+  teams: z.tuple([TeamRefSchema, TeamRefSchema]).nullable(),
+  /** The replay of the log: points, games, server, call, timeouts left. */
+  score: MatchStateSchema,
+  /** Events in the log so far. */
+  eventCount: z.number().int().min(0),
+  /** The slot length of the tournament: the court board shows elapsed against this. */
+  plannedMinutes: z.number().int().min(1),
   refereeName: z.string().nullable(),
   streamUrl: UrlSchema.nullable(),
-  /** C-27: true once the scheduled start is `walkoverAfterMinutes` in the past and the match has not started. */
-  isWalkoverAvailable: z.boolean(),
+  /** C-27: whether the organiser may award a walkover, and from when. Null once the match has started. */
+  walkover: WalkoverStateSchema.nullable(),
   isFollowed: z.boolean(),
 });
 export type MatchView = z.infer<typeof MatchViewSchema>;
 
+/**
+ * The Matches list groups by tournament, then court, with "Following" pinned on top (research 4.5): rows
+ * carry `tournamentId`, `court` and `isFollowed`, and come back ordered by status (live first), then time.
+ */
 export const MatchFilterSchema = z.object({
   tournamentId: TournamentIdSchema.optional(),
   categoryId: CategoryIdSchema.optional(),
@@ -123,61 +131,95 @@ export const MatchFilterSchema = z.object({
   tieId: TieIdSchema.optional(),
   /** A day at the venue. */
   day: LocalDateSchema.optional(),
+  /** Only matches the caller follows, directly or through a tournament or category. */
+  isFollowed: z.boolean().optional(),
+});
+export const MatchRefInputSchema = z.object({ matchId: MatchIdSchema });
+
+/** One line of the match feed: an event of the log and the state after it. */
+export const FeedItemSchema = z.object({ event: MatchEventSchema, state: MatchStateSchema });
+export type FeedItem = z.infer<typeof FeedItemSchema>;
+
+/** The engine's stats plus what the log's clock adds. */
+export const MatchStatsViewSchema = MatchStatsSchema.extend({
+  timeoutsTaken: PairSchema,
+  durationSeconds: z.number().int().min(0).nullable(),
 });
 
-/** One stored rally (proposal §10: each rally is stored on its own). `seq` is the score event that made it. */
-export const RallyLogEntrySchema = z.object({
-  seq: z.number().int().min(1),
-  winner: SideSchema,
+/** Takes the last rally `undoes` out of the log. Sending it again changes nothing. */
+export const UndoEventSchema = z.object({
+  type: z.literal('undo'),
+  clientId: z.string().min(1),
+  seq: z.number().int().min(0),
   at: InstantSchema,
-  clientId: ClientIdSchema,
+  /** `clientId` of the rally to remove. */
+  undoes: z.string().min(1),
 });
-export type RallyLogEntry = z.infer<typeof RallyLogEntrySchema>;
 
 /**
- * One tap on the scorer. Events of a match are numbered 1, 2, 3 ... by the scoring device; an undo and a
- * timeout take a number too, so a replayed offline queue applies exactly once and in order.
+ * One tap on the scorer. Rallies and timeouts are the engine's log events. Every event has a `clientId`
+ * made once on the scoring device (the idempotency key: the same event sent twice is stored once) and a
+ * `seq` that orders the events of a match, so a replayed offline queue lands exactly once and in order.
  */
-export const ScoreEventSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('rally'), seq: z.number().int().min(1), at: InstantSchema, winner: SideSchema }),
-  z.object({ type: z.literal('undo'), seq: z.number().int().min(1), at: InstantSchema }),
-  z.object({ type: z.literal('timeout'), seq: z.number().int().min(1), at: InstantSchema, side: SideSchema }),
-]);
+export const ScoreEventSchema = z.discriminatedUnion('type', [RallyEventSchema, TimeoutEventSchema, UndoEventSchema]);
 export type ScoreEvent = z.infer<typeof ScoreEventSchema>;
 
 /**
- * Idempotency key of an event: (`matchId`, `clientId`, `seq`). Sending the same event again is a no-op;
- * the same key with a different body is `idempotency_mismatch`; a skipped number is `sequence_gap`.
+ * A batch from one scoring device. The same `clientId` with a different body is `idempotency_mismatch`;
+ * an undone `clientId` is never accepted again.
  */
 export const SubmitScoreInputSchema = z.object({
   matchId: MatchIdSchema,
-  clientId: ClientIdSchema,
+  deviceId: DeviceIdSchema,
   events: z.array(ScoreEventSchema).min(1).max(200),
 });
 export type SubmitScoreInput = z.infer<typeof SubmitScoreInputSchema>;
 
 export const ScorerStateSchema = z.object({
   matchId: MatchIdSchema,
+  court: CourtNumberSchema,
   status: MatchStatusSchema,
-  lastSeq: z.number().int().min(0),
-  /** The one device that may score this match; null when nobody holds it. */
-  lockedBy: ClientIdSchema.nullable(),
-  score: LiveScoreSchema,
-  timeouts: z.array(TimeoutSchema),
+  /** The one device that may score this match; null when nobody holds it (REF-012). */
+  lockedBy: DeviceIdSchema.nullable(),
+  score: MatchStateSchema,
+  eventCount: z.number().int().min(0),
+  /** `seq` of the last event in the log; the device numbers its next event after it. Null for an empty log. */
+  lastSeq: z.number().int().min(0).nullable(),
 });
 export type ScorerState = z.infer<typeof ScorerStateSchema>;
 
-const PairSchema = z.tuple([z.number().int().min(0), z.number().int().min(0)]);
-export const MatchStatsSchema = z.object({
-  ralliesWon: PairSchema,
-  pointsWonOnServe: PairSchema,
-  longestRun: PairSchema,
-  timeouts: PairSchema,
-  durationSeconds: z.number().int().min(0).nullable(),
+/** What a referee's screen shows for their court (C-33): the match on it, its scorer, and what is next. */
+export const CourtScorerSchema = z.object({
+  court: CourtNumberSchema,
+  refereeName: z.string(),
+  /** The live match, or the one just played that still waits for "Confirm result". */
+  current: MatchViewSchema.nullable(),
+  scorer: ScorerStateSchema.nullable(),
+  next: MatchViewSchema.nullable(),
 });
 
+export const CourtRefInputSchema = z.object({ court: CourtNumberSchema });
+export const ScorerInputSchema = z.object({ matchId: MatchIdSchema, deviceId: DeviceIdSchema });
+/** `force` lets an organiser take the scorer from another device. */
+export const ClaimScorerInputSchema = ScorerInputSchema.extend({ force: z.boolean().optional() });
+
+/** Sent by the scorer every few seconds while it is open, with the size of its offline queue. */
+export const HeartbeatInputSchema = z.object({
+  court: CourtNumberSchema,
+  deviceId: DeviceIdSchema,
+  queuedCount: z.number().int().min(0),
+});
+
+/** What the organiser sees of a court's scoring device. `offline` after three missed heartbeats. */
+export const RefereeConnectionSchema = z.object({
+  state: z.enum(['online', 'offline', 'never']),
+  lastSeenAt: InstantSchema.nullable(),
+  /** Rallies the device still holds, as of its last heartbeat. */
+  queuedCount: z.number().int().min(0),
+});
+export type RefereeConnection = z.infer<typeof RefereeConnectionSchema>;
+
 export const StartMatchInputSchema = z.object({ matchId: MatchIdSchema, firstServer: SideSchema });
-export const ScorerInputSchema = z.object({ matchId: MatchIdSchema, clientId: ClientIdSchema });
 export const MoveMatchInputSchema = z.object({
   matchId: MatchIdSchema,
   scheduledAt: InstantSchema,
@@ -189,8 +231,9 @@ export const WalkoverInputSchema = z.object({
   winner: SideSchema,
   reason: z.string().min(3).max(200),
 });
+/** Audit question 5: edit the game scores with a reason; the match stays completed. */
 export const CorrectResultInputSchema = z.object({
   matchId: MatchIdSchema,
-  games: z.array(GameScoreSchema).min(1).max(5),
+  games: z.array(PairSchema).min(1).max(5),
   reason: z.string().min(3).max(200),
 });

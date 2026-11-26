@@ -1,4 +1,12 @@
-import type { LineupError, LineupPicks, SquadPlayer, TieMatchSpec } from '@/contract/rules';
+import type {
+  LineupError,
+  LineupPicks,
+  LineupRemoval,
+  LineupStatus,
+  SquadPlayer,
+  TieMatchSpec,
+  WindowPhase,
+} from '@/contract/rules';
 
 /**
  * Checks a lineup against the squad and the tie's matches. An empty list
@@ -58,4 +66,36 @@ export function validateLineup(
     if (!ids.has(matchId)) errors.push({ code: 'unknown_match', matchId, playerId: null });
   }
   return errors;
+}
+
+/**
+ * Where a team's lineup stands (audit questions 2 and 3). A submitted lineup
+ * is valid at once and editable until the start; at the start the last one
+ * stands. No lineup at the start is "missing": nothing is forfeited, the
+ * organiser reschedules or awards walkovers by hand.
+ */
+export function lineupStatus(phase: WindowPhase, submitted: boolean): LineupStatus {
+  if (phase === 'closed') return submitted ? 'locked' : 'missing';
+  if (submitted) return 'submitted';
+  return phase === 'open' ? 'to_submit' : 'not_open';
+}
+
+/**
+ * A player leaves the squad (audit question 32): every tie match they were
+ * picked for is cleared, so the lineup is incomplete until the owner picks again.
+ */
+export function removeFromLineup(picks: LineupPicks, playerId: string): LineupRemoval {
+  const next: LineupPicks = {};
+  const clearedMatchIds: string[] = [];
+  for (const [matchId, players] of Object.entries(picks)) {
+    const affected = players.includes(playerId);
+    if (affected) clearedMatchIds.push(matchId);
+    next[matchId] = affected ? [] : [...players];
+  }
+  return { picks: next, clearedMatchIds };
+}
+
+/** A squad cannot go below its minimum once the season has started (audit question 32). */
+export function canRemoveFromSquad(squadSize: number, minSquad: number, seasonStarted: boolean): boolean {
+  return !seasonStarted || squadSize > minSquad;
 }

@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
 import { InstantSchema, PaiseSchema } from './common';
-import { MoneySummarySchema } from './engine-shapes';
+import { EntryViewSchema } from './entry';
 import { CategoryIdSchema, EntryIdSchema, OrderIdSchema, PaymentIdSchema, RefundIdSchema, TournamentIdSchema, UserIdSchema } from './ids';
-import { PlacesSchema } from './tournament';
+import { MoneySummarySchema, PlacesSchema } from './rules';
 
 /** The three rows of the Razorpay sheet (L-14). */
 export const CheckoutMethodSchema = z.enum(['upi', 'card', 'netbanking']);
@@ -103,7 +103,15 @@ export const RefundFilterSchema = z.object({
   status: RefundStatusSchema.optional(),
 });
 
-export const CheckoutInputSchema = z.object({ orderId: OrderIdSchema, method: CheckoutMethodSchema });
+export const OrderRefInputSchema = z.object({ orderId: OrderIdSchema });
+export const PaymentRefInputSchema = z.object({ paymentId: PaymentIdSchema });
+export const RefundRefInputSchema = z.object({ refundId: RefundIdSchema });
+export const DeclineRefundInputSchema = z.object({ refundId: RefundIdSchema, reason: z.string().min(3).max(200) });
+/** The answer of the pay sheet (L-14): the chosen method. Failure and cancel come back as error codes. */
+export const PayInputSchema = z.object({ orderId: OrderIdSchema, method: CheckoutMethodSchema });
+
+/** What `entries.create` answers: the entry, and the order to pay when the tournament collects the fee. */
+export const EntryCheckoutSchema = z.object({ entry: EntryViewSchema, order: OrderSchema.nullable() });
 export const CreateRefundInputSchema = z.object({
   paymentId: PaymentIdSchema,
   amountPaise: PaiseSchema,

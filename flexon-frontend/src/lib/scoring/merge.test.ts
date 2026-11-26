@@ -60,6 +60,7 @@ describe('mergeQueue', () => {
     const first = rally('a', 5);
     const second = rally('b', 5);
     expect(mergeQueue([second], [first])).toEqual([first, second]);
+    expect(mergeQueue([first], [second])).toEqual([first, second]);
   });
 
   it('does not change the lists it was given', () => {

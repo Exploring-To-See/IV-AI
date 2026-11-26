@@ -1,15 +1,21 @@
 import { z } from 'zod';
 
 import { InstantSchema, PhoneSchema, UrlSchema } from './common';
-import { LineupWindowSchema, StandingRowSchema } from './engine-shapes';
 import { CourtNumberSchema, EntryIdSchema, MatchIdSchema, PlayerIdSchema, TeamIdSchema, TieIdSchema, TournamentIdSchema, UserIdSchema } from './ids';
-
-/** Decides which tie matches a squad player may be picked for; everyone may play mixed. */
-export const PlaysInSchema = z.enum(['mens', 'womens']);
-export type PlaysIn = z.infer<typeof PlaysInSchema>;
+import {
+  FeeStateSchema,
+  LeagueRowSchema,
+  LineupPicksSchema,
+  LineupStatusSchema,
+  PlaysInSchema,
+  TieResultSchema,
+  WindowStateSchema,
+} from './rules';
+import { CrestSchema, TeamRefSchema } from './team-ref';
 
 export const SquadMemberSchema = z.object({
   playerId: PlayerIdSchema,
+  /** Decides which tie matches the player may be picked for; everyone may play mixed. */
   playsIn: PlaysInSchema,
   /** The player confirms on WhatsApp; only confirmed players are eligible for a lineup. */
   inviteStatus: z.enum(['sent', 'confirmed']),
@@ -17,12 +23,6 @@ export const SquadMemberSchema = z.object({
   confirmedAt: InstantSchema.nullable(),
 });
 export type SquadMember = z.infer<typeof SquadMemberSchema>;
-
-/** Colours come from theme tokens, never hex. */
-export const CrestSchema = z.object({
-  initials: z.string().min(1).max(3),
-  tone: z.enum(['ball', 'white', 'play', 'builds', 'events', 'venues']),
-});
 
 /** The owner logs in with this mobile (L-11). `userId` is null until their first login. */
 export const TeamOwnerSchema = z.object({
@@ -36,7 +36,7 @@ export const TeamSchema = z.object({
   tournamentId: TournamentIdSchema,
   /** The team's place in the league: fee, approval and waitlist live on this entry. */
   entryId: EntryIdSchema,
-  name: z.string().min(2).max(60),
+  name: TeamRefSchema.shape.name,
   crest: CrestSchema,
   owner: TeamOwnerSchema.nullable(),
   /** The organiser's access switch: off pauses the owner's login. */
@@ -46,9 +46,6 @@ export const TeamSchema = z.object({
   updatedAt: InstantSchema,
 });
 export type Team = z.infer<typeof TeamSchema>;
-
-export const TeamRefSchema = TeamSchema.pick({ id: true, name: true, crest: true });
-export type TeamRef = z.infer<typeof TeamRefSchema>;
 
 /** `owner.mobile` and squad mobiles are sent only to the team's owner and to organisers; others get null. */
 export const TeamViewSchema = TeamSchema.extend({
@@ -63,13 +60,14 @@ export const TeamViewSchema = TeamSchema.extend({
   ),
   squadMin: z.number().int(),
   squadMax: z.number().int(),
-  feeStatus: z.enum(['paid', 'due', 'not_required']),
+  /** Audit question 17: due before the first tie; nothing is blocked. Null when the league collects no fee. */
+  feeState: FeeStateSchema.nullable(),
 });
 export type TeamView = z.infer<typeof TeamViewSchema>;
 
 export const TieStatusSchema = z.enum(['scheduled', 'live', 'completed']);
 
-/** A league tie: one match per `league.tieMatches` entry, played in `matchIds` order. */
+/** A league tie: one match per `league.tieMatches` entry, played in `matchIds` order on one court. */
 export const TieSchema = z.object({
   id: TieIdSchema,
   tournamentId: TournamentIdSchema,
@@ -82,15 +80,19 @@ export const TieSchema = z.object({
   status: TieStatusSchema,
   movedFrom: z.object({ startsAt: InstantSchema, court: CourtNumberSchema, movedAt: InstantSchema }).nullable(),
   matchIds: z.array(MatchIdSchema),
-  /** Matches won by team A and team B; null until the tie is completed. */
-  result: z.object({ a: z.number().int().min(0), b: z.number().int().min(0) }).nullable(),
 });
 export type Tie = z.infer<typeof TieSchema>;
 
+/**
+ * A tie as the owner, the organiser and the public read it. `window` is the lineup window at the moment of
+ * the read, in three states (research 4.7): `not_open` (opens at), `open` (countdown), `closed` (what stands).
+ */
 export const TieViewSchema = TieSchema.extend({
   teamA: TeamRefSchema,
   teamB: TeamRefSchema,
-  window: LineupWindowSchema,
+  window: WindowStateSchema,
+  /** Matches, games and points won by each team, from the league engine; null until a match is confirmed. */
+  result: TieResultSchema.nullable(),
 });
 export type TieView = z.infer<typeof TieViewSchema>;
 
@@ -100,37 +102,50 @@ export const TieFilterSchema = z.object({
   status: TieStatusSchema.optional(),
 });
 
-/** C-25: a submitted lineup is valid at once; `rejected` asks the owner to resubmit; `locked` at the start. */
-export const LineupStatusSchema = z.enum(['submitted', 'rejected', 'locked']);
-export const LineupPickSchema = z.object({
-  matchKey: z.string().min(1).max(40),
-  playerIds: z.array(PlayerIdSchema).min(1).max(2),
-});
+/** The stored lineup: tie match id to the players picked for it. C-25: valid at once, editable until the start. */
 export const LineupSchema = z.object({
   tieId: TieIdSchema,
   teamId: TeamIdSchema,
-  picks: z.array(LineupPickSchema),
-  status: LineupStatusSchema,
+  picks: LineupPicksSchema,
   submittedAt: InstantSchema,
   submittedBy: UserIdSchema,
+  /** Set when the organiser sent it back while the window was open; cleared by the next submit. */
+  rejectedAt: InstantSchema.nullable(),
   rejectedReason: z.string().max(200).nullable(),
 });
 export type Lineup = z.infer<typeof LineupSchema>;
 
-/** The owner's "Next tie" view in one read. `opponentLineup` stays null until the tie starts (L-13). */
+/**
+ * The owner's "Next tie" view in one read. `standing` is where the team's lineup stands (not open, to
+ * submit, submitted, locked, missing). `opponentLineup` stays null until the tie starts (L-13).
+ */
 export const NextTieSchema = z.object({
   tie: TieViewSchema.nullable(),
+  standing: LineupStatusSchema.nullable(),
   lineup: LineupSchema.nullable(),
   opponentLineup: LineupSchema.nullable(),
 });
 
-export const SubmitLineupInputSchema = LineupSchema.pick({ tieId: true, teamId: true, picks: true });
+/** Moves the whole tie; its matches and its lineup window move with it (L-10, C-26). */
+export const MoveTieInputSchema = z.object({
+  tieId: TieIdSchema,
+  startsAt: InstantSchema,
+  court: CourtNumberSchema,
+  reason: z.string().max(200).optional(),
+});
 
+export const TeamRefInputSchema = z.object({ teamId: TeamIdSchema });
+export const TieTeamInputSchema = z.object({ tieId: TieIdSchema, teamId: TeamIdSchema });
+/** A refused lineup answers `lineup_invalid` with the tie match id in `field` and the engine's code in `params.reason`. */
+export const SubmitLineupInputSchema = LineupSchema.pick({ tieId: true, teamId: true, picks: true });
+export const RejectLineupInputSchema = TieTeamInputSchema.extend({ reason: z.string().min(3).max(200) });
+
+/** C-30: computed from tie results by the league engine. */
 export const LeagueTableSchema = z.object({
   tournamentId: TournamentIdSchema,
   playoffTeamCount: z.number().int().min(0),
   pointsPerWin: z.number().int(),
-  rows: z.array(StandingRowSchema.extend({ team: TeamRefSchema })),
+  rows: z.array(LeagueRowSchema.extend({ team: TeamRefSchema })),
 });
 
 const OwnerInputSchema = TeamOwnerSchema.pick({ name: true, mobile: true });
@@ -145,6 +160,7 @@ export const UpdateTeamInputSchema = z.object({
   crest: CrestSchema.optional(),
 });
 export const AssignOwnerInputSchema = z.object({ teamId: TeamIdSchema, owner: OwnerInputSchema });
+export const SetTeamAccessInputSchema = z.object({ teamId: TeamIdSchema, isAccessOn: z.boolean() });
 export const AddSquadPlayerInputSchema = z.object({
   teamId: TeamIdSchema,
   name: z.string().min(1).max(80),
@@ -160,3 +176,6 @@ export const UpdateSquadPlayerInputSchema = z.object({
   playsIn: PlaysInSchema.optional(),
   photoUrl: UrlSchema.nullable().optional(),
 });
+export const SquadPlayerRefInputSchema = z.object({ teamId: TeamIdSchema, playerId: PlayerIdSchema });
+/** The link in the WhatsApp invite; the token is the only secret. */
+export const SquadInviteTokenInputSchema = z.object({ token: z.string().min(16).max(200) });

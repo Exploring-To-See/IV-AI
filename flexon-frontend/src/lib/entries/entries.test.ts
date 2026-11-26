@@ -98,6 +98,7 @@ describe('waitlist', () => {
       entry('md', 'waitlist', '2026-10-05T09:00:00+05:30', 'paid'),
     ];
     expect(waitlist(entries, 'md').map((e) => e.id)).toEqual(['paid', 'u-a', 'u-b', 'u-late']);
+    expect(waitlist([...entries].reverse(), 'md').map((e) => e.id)).toEqual(['paid', 'u-a', 'u-b', 'u-late']);
   });
 
   it('orders two entries paid at the same moment by when they were made', () => {
@@ -133,6 +134,15 @@ describe('promotions: who is offered a place when one frees', () => {
 
   it('offers nobody when the waitlist is empty', () => {
     expect(promotions(many(1, 'md'), category)).toEqual([]);
+  });
+
+  it('counts places with the statuses the tournament says hold one', () => {
+    // One confirmed and one waiting for a partner: 0 places left by default, 1 when only confirmed entries hold one.
+    const entries = [entry('md', 'confirmed'), entry('md', 'pending_partner'), ...queue];
+    expect(promotions(entries, category)).toEqual([]);
+    expect(promotions(entries, category, { holding: ['confirmed'] })).toEqual(['w1']);
+    expect(isFull(entries, category)).toBe(true);
+    expect(isFull(entries, category, { holding: ['confirmed'] })).toBe(false);
   });
 });
 

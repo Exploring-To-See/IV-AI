@@ -37,9 +37,12 @@ export const MessageIdSchema = id('MessageId');
 export type MessageId = z.infer<typeof MessageIdSchema>;
 export const CodeRequestIdSchema = id('CodeRequestId');
 export type CodeRequestId = z.infer<typeof CodeRequestIdSchema>;
-/** One scoring device (an installation of the web app). Stable across reloads; part of every score event key. */
-export const ClientIdSchema = id('ClientId');
-export type ClientId = z.infer<typeof ClientIdSchema>;
+/**
+ * One scoring device (an installation of the web app), stable across reloads. It holds the scorer lock of a
+ * match. Not the `clientId` of a score event: that is the id of one event (see `rules.ts`).
+ */
+export const DeviceIdSchema = id('DeviceId');
+export type DeviceId = z.infer<typeof DeviceIdSchema>;
 
 /** Courts are numbered from 1 at the venue (L-07: one venue, one organiser). */
 export const CourtNumberSchema = z.number().int().min(1).max(99);

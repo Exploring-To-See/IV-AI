@@ -1,8 +1,9 @@
 import { z } from 'zod';
 
 import { EmailSchema, GenderSchema, InstantSchema, LocalDateSchema, PhoneSchema, UrlSchema } from './common';
-import { GameScoreSchema } from './engine-shapes';
 import { CategoryIdSchema, MatchIdSchema, PlayerIdSchema, TournamentIdSchema } from './ids';
+import { PairSchema, SideSchema } from './rules';
+import { RoundSchema } from './round';
 
 /** Career totals, kept by the backend as results are confirmed. */
 export const PlayerStatsSchema = z.object({
@@ -17,7 +18,7 @@ export const PlayerSchema = z.object({
   name: z.string().min(1).max(80),
   area: z.string().max(60),
   gender: GenderSchema,
-  /** L-08: Flexon rating, 2.00 to 6.00, calculated from results. */
+  /** L-08, questions-log 11: Flexon rating, 2.00 to 6.00, calculated from results by the rating engine. */
   rating: z.number().min(2).max(6),
   /** L-08: optional text, never fetched from or sent to DUPR. */
   duprId: z.string().max(40).nullable(),
@@ -60,16 +61,20 @@ export const PlayerFilterSchema = z.object({
   sort: z.enum(['win_rate', 'rating', 'name']).optional(),
 });
 
+export const PlayerRefInputSchema = z.object({ playerId: PlayerIdSchema });
+
 export const PlayerResultSchema = z.object({
   matchId: MatchIdSchema,
   tournamentId: TournamentIdSchema,
   tournamentName: z.string(),
   categoryName: z.string(),
-  roundLabel: z.string(),
+  round: RoundSchema,
   opponentNames: z.array(z.string()),
   isWin: z.boolean(),
   isWalkover: z.boolean(),
-  games: z.array(GameScoreSchema),
+  /** Points of side A then side B, as played: the player's side is `side`. */
+  side: SideSchema,
+  games: z.array(PairSchema),
   playedAt: InstantSchema,
 });
 

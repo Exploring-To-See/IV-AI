@@ -1,6 +1,6 @@
 import { DOUBLES, SINGLES, log, rules } from '../testing/events';
 
-import { replay, undo } from './index';
+import { applyEvent, firstServerOfGame, gamesNeeded, initialState, replay, undo } from './index';
 
 describe('replay: start of a match', () => {
   it('opens side-out doubles at 0–0–2 with side A serving from the right', () => {
@@ -273,5 +273,27 @@ describe('undo', () => {
     expect(final.points).toEqual([10, 0]);
     expect(final.gamesWon).toEqual([1, 0]);
     expect(final.call).toBe('10–0–1');
+  });
+});
+
+describe('the pieces of the fold, used on their own', () => {
+  it('firstServerOfGame gives side A game 1 and side B game 2 unless the referee chose otherwise', () => {
+    expect([0, 1, 2].map((game) => firstServerOfGame(game))).toEqual([0, 1, 0]);
+    expect([0, 1, 2].map((game) => firstServerOfGame(game, { firstServer: 1 }))).toEqual([1, 0, 1]);
+  });
+
+  it('initialState with no options has side A serving', () => {
+    expect(initialState(DOUBLES)).toEqual(replay([], DOUBLES).initial);
+    expect(initialState(DOUBLES).server).toBe(0);
+  });
+
+  it('applyEvent with no options opens game 2 with side B serving', () => {
+    const events = log('0'.repeat(11));
+    const state = events.reduce((s, e) => applyEvent(s, e, DOUBLES), initialState(DOUBLES));
+    expect(state).toMatchObject({ gameNumber: 2, server: 1, call: '0–0–2' });
+  });
+
+  it('gamesNeeded is 1, 2 and 3 for one game, best of 3 and best of 5', () => {
+    expect([1, 3, 5].map((bestOf) => gamesNeeded({ bestOf }))).toEqual([1, 2, 3]);
   });
 });

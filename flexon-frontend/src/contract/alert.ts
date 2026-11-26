@@ -1,8 +1,7 @@
 import { z } from 'zod';
 
 import { InstantSchema, PhoneSchema } from './common';
-import { GameScoreSchema, SideSchema } from './engine-shapes';
-import { EntryStatusSchema } from './entry';
+import { EntryStateSchema } from './entry';
 import {
   AlertIdSchema,
   CategoryIdSchema,
@@ -16,6 +15,8 @@ import {
   TournamentIdSchema,
   UserIdSchema,
 } from './ids';
+import { RoundSchema } from './round';
+import { PairSchema, SideSchema } from './rules';
 
 const SlotSchema = z.object({ startsAt: InstantSchema, court: CourtNumberSchema });
 
@@ -24,14 +25,14 @@ const SlotSchema = z.object({ startsAt: InstantSchema, court: CourtNumberSchema 
  * times are formatted once. Every alert is caused by a real event (C-14).
  */
 export const AlertBodySchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('schedule_change'), matchId: MatchIdSchema, roundLabel: z.string(), from: SlotSchema, to: SlotSchema }),
-  z.object({ kind: z.literal('court_change'), matchId: MatchIdSchema, roundLabel: z.string(), from: SlotSchema, to: SlotSchema }),
+  z.object({ kind: z.literal('schedule_change'), matchId: MatchIdSchema, round: RoundSchema, from: SlotSchema, to: SlotSchema }),
+  z.object({ kind: z.literal('court_change'), matchId: MatchIdSchema, round: RoundSchema, from: SlotSchema, to: SlotSchema }),
   z.object({ kind: z.literal('entries_closing'), closesAt: InstantSchema, placesLeft: z.number().int().min(0) }),
-  z.object({ kind: z.literal('match_starting'), matchId: MatchIdSchema, roundLabel: z.string(), at: SlotSchema }),
-  z.object({ kind: z.literal('game_won'), matchId: MatchIdSchema, winner: SideSchema, games: z.array(GameScoreSchema) }),
-  z.object({ kind: z.literal('result'), matchId: MatchIdSchema, winner: SideSchema, games: z.array(GameScoreSchema), isWalkover: z.boolean() }),
+  z.object({ kind: z.literal('match_starting'), matchId: MatchIdSchema, round: RoundSchema, at: SlotSchema }),
+  z.object({ kind: z.literal('game_won'), matchId: MatchIdSchema, winner: SideSchema, games: z.array(PairSchema) }),
+  z.object({ kind: z.literal('result'), matchId: MatchIdSchema, winner: SideSchema, games: z.array(PairSchema), isWalkover: z.boolean() }),
   z.object({ kind: z.literal('schedule_published') }),
-  z.object({ kind: z.literal('entry_update'), entryId: EntryIdSchema, status: EntryStatusSchema }),
+  z.object({ kind: z.literal('entry_update'), entryId: EntryIdSchema, status: EntryStateSchema }),
   z.object({ kind: z.literal('tie_moved'), tieId: TieIdSchema, from: SlotSchema, to: SlotSchema }),
   z.object({ kind: z.literal('lineup_window'), tieId: TieIdSchema, opensAt: InstantSchema, closesAt: InstantSchema }),
   z.object({ kind: z.literal('lineup_rejected'), tieId: TieIdSchema, reason: z.string() }),
@@ -72,6 +73,36 @@ export const FollowsSchema = z.object({
   tournaments: z.array(TournamentFollowSchema),
 });
 export type Follows = z.infer<typeof FollowsSchema>;
+
+export const FollowInputSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('match'), matchId: MatchIdSchema }),
+  z.object({
+    type: z.literal('tournament'),
+    tournamentId: TournamentIdSchema,
+    categories: TournamentFollowSchema.shape.categories,
+  }),
+]);
+export const UnfollowInputSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('match'), matchId: MatchIdSchema }),
+  z.object({ type: z.literal('tournament'), tournamentId: TournamentIdSchema }),
+]);
+/**
+ * Questions-log 12: `isFirstFollow` is true once per person, on the follow that took them from following
+ * nothing ever to following something. The view asks for notification permission at that moment.
+ */
+export const FollowResultSchema = z.object({ follows: FollowsSchema, isFirstFollow: z.boolean() });
+
+export const AlertFilterSchema = z.object({
+  audience: z.enum(['player', 'owner']).optional(),
+  isRead: z.boolean().optional(),
+});
+
+/** A browser push subscription (Push API); null switches push off for this device. */
+export const PushSubscriptionInputSchema = z.object({
+  subscription: z
+    .object({ endpoint: z.url().max(1000), p256dh: z.string().max(200), auth: z.string().max(100) })
+    .nullable(),
+});
 
 export const MarkReadInputSchema = z.object({ alertIds: z.union([z.literal('all'), z.array(AlertIdSchema).min(1)]) });
 export const UnreadCountSchema = z.object({ unread: z.number().int().min(0) });

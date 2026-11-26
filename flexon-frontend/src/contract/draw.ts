@@ -1,19 +1,23 @@
 import { z } from 'zod';
 
 import { InstantSchema } from './common';
-import { GameScoreSchema, SideSchema, StandingRowSchema } from './engine-shapes';
 import { CategoryIdSchema, CourtNumberSchema, EntryIdSchema, MatchIdSchema, TournamentIdSchema } from './ids';
-import { MatchStatusSchema, RoundSchema, SideSourceSchema } from './match';
+import { MatchStatusSchema } from './match';
+import { RoundSchema } from './round';
+import { BracketMatchSchema, PairSchema, SideSchema, StandingRowSchema } from './rules';
 
-export const DrawGroupSchema = z.object({ key: z.string().min(1).max(2), entryIds: z.array(EntryIdSchema) });
-
-/** One draw per category (the prototype had one per tournament). Editable while `draft`. */
+/**
+ * One draw per category (the prototype had one per tournament). `groups` are entry ids as the draw engine
+ * makes them: `groups[0]` is Group A. Editable while `draft`.
+ */
 export const DrawSchema = z.object({
   tournamentId: TournamentIdSchema,
   categoryId: CategoryIdSchema,
   groupCount: z.union([z.literal(1), z.literal(2), z.literal(4)]),
   qualifiersPerGroup: z.union([z.literal(1), z.literal(2), z.literal(4)]),
-  groups: z.array(DrawGroupSchema),
+  groups: z.array(z.array(EntryIdSchema)),
+  /** The organiser's order for entries that nothing else separates (audit question 7). */
+  manualOrder: z.array(EntryIdSchema),
   status: z.enum(['draft', 'confirmed']),
   generatedAt: InstantSchema,
   confirmedAt: InstantSchema.nullable(),
@@ -25,13 +29,21 @@ export const DrawViewSchema = DrawSchema.extend({
   names: z.record(EntryIdSchema, z.string()),
 });
 
-export const CategoryRefInputSchema = z.object({ categoryId: CategoryIdSchema });
 export const GenerateDrawInputSchema = DrawSchema.pick({ categoryId: true, groupCount: true, qualifiersPerGroup: true });
-const CellSchema = z.object({ group: z.string().max(2), index: z.number().int().min(0) });
+/** Seed 1 first. Entries left out are drawn at random. */
+export const SetSeedsInputSchema = z.object({ categoryId: CategoryIdSchema, entryIds: z.array(EntryIdSchema) });
+const CellSchema = z.object({ group: z.number().int().min(0), index: z.number().int().min(0) });
 export const SwapDrawInputSchema = z.object({ categoryId: CategoryIdSchema, a: CellSchema, b: CellSchema });
-export const SetKnockoutSideInputSchema = z.object({ matchId: MatchIdSchema, side: SideSchema, entryId: EntryIdSchema });
+export const SetManualOrderInputSchema = z.object({ categoryId: CategoryIdSchema, entryIds: z.array(EntryIdSchema) });
+export const SetKnockoutSideInputSchema = z.object({
+  categoryId: CategoryIdSchema,
+  /** The bracket match, in the draw engine's ids ("r1m3"). */
+  bracketMatchId: z.string().min(1).max(20),
+  side: SideSchema,
+  entryId: EntryIdSchema,
+});
 
-/** C-15: computed from confirmed results, never stored. */
+/** C-15: computed from confirmed results by the standings engine, never stored. */
 export const StandingsSchema = z.object({
   tournamentId: TournamentIdSchema,
   categoryId: CategoryIdSchema,
@@ -39,32 +51,30 @@ export const StandingsSchema = z.object({
   qualifiersPerGroup: z.number().int(),
   groups: z.array(
     z.object({
-      key: z.string(),
+      /** 0-based: 0 is Group A. */
+      group: z.number().int().min(0),
       isComplete: z.boolean(),
       rows: z.array(StandingRowSchema.extend({ name: z.string() })),
     }),
   ),
 });
 
-const BracketSideSchema = z.object({
-  entryId: EntryIdSchema.nullable(),
-  /** The pair's name once known, otherwise null and `source` says "Winner QF1" or "Runner-up Group A". */
-  name: z.string().nullable(),
-  source: SideSourceSchema.nullable(),
+/** A match of the draw engine's bracket plus what a bracket card shows. */
+export const BracketMatchViewSchema = BracketMatchSchema.extend({
+  /** The stored match, once the schedule is published. */
+  matchId: MatchIdSchema.nullable(),
+  matchRound: RoundSchema,
+  /** A pair's name once known; null while the slot waits (its `source` says for whom). */
+  names: z.tuple([z.string().nullable(), z.string().nullable()]),
+  status: MatchStatusSchema,
+  games: z.array(PairSchema),
+  scheduledAt: InstantSchema.nullable(),
+  court: CourtNumberSchema.nullable(),
 });
-export const BracketSchema = z.object({
+export const BracketViewSchema = z.object({
   tournamentId: TournamentIdSchema,
   categoryId: CategoryIdSchema,
-  matches: z.array(
-    z.object({
-      matchId: MatchIdSchema,
-      round: RoundSchema,
-      sides: z.tuple([BracketSideSchema, BracketSideSchema]),
-      status: MatchStatusSchema,
-      games: z.array(GameScoreSchema),
-      winner: SideSchema.nullable(),
-      scheduledAt: InstantSchema,
-      court: CourtNumberSchema,
-    }),
-  ),
+  /** `rounds[0]` is the first knockout round; the last one holds the final. */
+  rounds: z.array(z.array(BracketMatchViewSchema)),
+  thirdPlace: BracketMatchViewSchema.nullable(),
 });
