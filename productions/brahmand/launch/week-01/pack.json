@@ -160,11 +160,11 @@
       "length_s": 117.13,
       "day": "Monday",
       "slot": "Evening, 19:00 IST (proposed)",
-      "cover_text": "Why moving clocks run slow",
-      "cover_status": "To build (designer): same cover.html template, same safe box",
+      "cover_text": "A moving clock runs slow",
+      "cover_status": "Built: cover A and B (parts/ep01-part2/cover/), safe box: see build-report.json",
       "youtube_short": {
-        "title": "A Moving Clock Runs Slow: Einstein's Torch on a Train | Hindi",
-        "description": "Throw a ball forward on a moving train and the speeds add up. Switch on a torch and they don't: light's speed is the same for everyone. So something else has to give: time. A light clock shows why a moving clock ticks slower for anyone watching from outside, and that includes heartbeats and ageing. Part 2 of 7.\n\nPart 3 tomorrow: clocks that flew around the world.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n\nSources:\n- The Special Theory of Relativity, ch 15 (The Feynman Lectures on Physics, Caltech): https://www.feynmanlectures.caltech.edu/I_15.html\n- Constancy of the speed of light (Einstein Online, Max Planck Institute for Gravitational Physics): https://www.einstein-online.info/en/explandict/constancy-of-the-speed-of-light/\n- NIST (2010): everyday speeds need atomic clocks to see the effect: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale\n\nCharacters are fictional; voices are AI-generated.\n#Einstein #TimeDilation #Shorts",
+        "title": "Time Dilation: A Moving Clock Runs Slow. A Train and a Torch Show Why | Hindi",
+        "description": "Time dilation, explained with a train and a torch. Throw a ball forward on a moving train and the speeds add up. Switch on a torch and they don't: light's speed is the same for everyone. So something else has to give: time. A light clock shows why a moving clock ticks slower for anyone watching from outside, and that includes heartbeats and ageing. Part 2 of 7.\n\nPart 3 tomorrow: clocks that flew around the world.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n\nSources:\n- The Special Theory of Relativity, ch 15 (The Feynman Lectures on Physics, Caltech): https://www.feynmanlectures.caltech.edu/I_15.html\n- Constancy of the speed of light (Einstein Online, Max Planck Institute for Gravitational Physics): https://www.einstein-online.info/en/explandict/constancy-of-the-speed-of-light/\n- NIST (2010): everyday speeds need atomic clocks to see the effect: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale\n\nCharacters are fictional; voices are AI-generated.\n#Einstein #TimeDilation #Shorts",
         "hashtags": [
           "#Einstein",
           "#TimeDilation",
@@ -188,7 +188,7 @@
         "cover": "This Part's cover as the last frame"
       },
       "instagram_reel": {
-        "caption": "A moving clock runs slow. Einstein's proof needs just a train and a torch.\nSpeeds add up for a ball, never for light.\nSo time stretches instead: for the watcher outside, the moving clock ticks slower.\nPart 2 of 7. Follow so you don't miss Part 3.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#einstein #timedilation #physics #scienceinhindi #ivaibrahmand",
+        "caption": "A moving clock runs slow. You'll see why with just a train and a torch.\nSpeeds add up for a ball, never for light.\nSo time stretches instead: for the watcher outside, the moving clock ticks slower.\nPart 2 of 7. Follow so you don't miss Part 3.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#einstein #timedilation #physics #scienceinhindi #ivaibrahmand",
         "hashtags": [
           "#einstein",
           "#timedilation",
@@ -196,8 +196,11 @@
           "#scienceinhindi",
           "#ivaibrahmand"
         ],
-        "cover": "This Part's cover PNG, custom upload",
-        "trial_variant": null,
+        "cover": "Default pending Ishan's answer to the Trial Reels question (IMPROVE.md section 6): cover A with caption A (mechanism named, the Part 1 tie style). If he says yes, post A and B as two trials (parts/ep01-part2/cover/TITLES.md section 2); if Part 1's test has run, its winning style sets the default",
+        "trial_variant": {
+          "cover": "TIME IS NOT THE SAME FOR EVERYONE",
+          "caption_first_line": "Time isn't the same for everyone. You'll see why with just a train and a torch."
+        },
         "pinned_comment": "Train mein torch jalao: light ki speed badhti kyun nahi? Apne shabdon mein samjhaiye 👇 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
         "link": "No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set",
         "ai_disclosure": {
@@ -212,7 +215,7 @@
         "share_to_facebook_toggle": "Off (Facebook gets its own native upload)"
       },
       "facebook_reel": {
-        "caption": "A moving clock runs slow. Einstein's proof needs just a train and a torch.\nSpeeds add up for a ball, never for light.\nSo time stretches instead: for the watcher outside, the moving clock ticks slower.\nPart 2 of 7. Follow so you don't miss Part 3.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#einstein #timedilation #physics #scienceinhindi #ivaibrahmand",
+        "caption": "A moving clock runs slow. You'll see why with just a train and a torch.\nSpeeds add up for a ball, never for light.\nSo time stretches instead: for the watcher outside, the moving clock ticks slower.\nPart 2 of 7. Follow so you don't miss Part 3.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#einstein #timedilation #physics #scienceinhindi #ivaibrahmand",
         "hashtags": [
           "#einstein",
           "#timedilation",

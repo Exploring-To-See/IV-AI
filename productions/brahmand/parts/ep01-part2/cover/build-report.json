@@ -1,0 +1,210 @@
+{
+  "built": "2026-11-26T23:28:44.470Z",
+  "template": "productions/brahmand/parts/ep01-part1/cover/cover.html (shared with Part 1; Part 2 adds tagx/tagy only)",
+  "shared_params": {
+    "part": "PART 2 / 7",
+    "series": "TIME TRAVEL",
+    "tag": "HINDI",
+    "ishu": "../../../cast-v3/page/assets/ishu-think.png",
+    "ivai": "../../../cast-v3/page/assets/ivai-present.png",
+    "tagx": 365,
+    "tagy": 610
+  },
+  "safe_box": {
+    "x": 60,
+    "y": 600,
+    "w": 900,
+    "h": 720
+  },
+  "surfaces": {
+    "band_3x2": {
+      "x": 0,
+      "y": 600,
+      "w": 1080,
+      "h": 720
+    },
+    "shorts_ui_window": {
+      "x": 60,
+      "y": 380,
+      "w": 900,
+      "h": 1160
+    },
+    "ig_grid_3x4": {
+      "x": 0,
+      "y": 240,
+      "w": 1080,
+      "h": 1440
+    },
+    "shown_width_px": {
+      "shelf": 200,
+      "grid": 128,
+      "phone": 390
+    }
+  },
+  "title_px": 111,
+  "title_cap_height_px": 71,
+  "title_cap_height_on_surface_px": {
+    "shelf": 13.1,
+    "grid": 8.4,
+    "phone": 25.6
+  },
+  "covers": {
+    "a": {
+      "idea": "mechanism named",
+      "text": "A MOVING CLOCK RUNS SLOW",
+      "key": "SLOW",
+      "fitted_px": 130,
+      "title": {
+        "x": 72,
+        "y": 614,
+        "w": 674,
+        "h": 300
+      },
+      "title_lines": [
+        {
+          "x": 72,
+          "y": 614,
+          "w": 576,
+          "h": 100
+        },
+        {
+          "x": 72,
+          "y": 714,
+          "w": 368,
+          "h": 100
+        },
+        {
+          "x": 72,
+          "y": 814,
+          "w": 674,
+          "h": 100
+        }
+      ],
+      "key_box": {
+        "x": 417,
+        "y": 769,
+        "w": 329,
+        "h": 189
+      },
+      "tag": {
+        "x": 425,
+        "y": 1210,
+        "w": 226,
+        "h": 82
+      },
+      "ishu_face": {
+        "x": 72,
+        "y": 1034,
+        "w": 288,
+        "h": 272
+      },
+      "ivai_face": {
+        "x": 737,
+        "y": 1151,
+        "w": 150,
+        "h": 150
+      },
+      "all_inside_safe_box": true,
+      "tag_clear_of_title_and_faces": true,
+      "eye_line": {
+        "from_ishu_face_centre": {
+          "x": 216,
+          "y": 1170
+        },
+        "to_key_centre": {
+          "x": 582,
+          "y": 864
+        },
+        "key_is_up_and_right": true,
+        "note": "ishu-think looks up and to the viewer's right"
+      }
+    },
+    "b": {
+      "idea": "the time claim, time word first",
+      "text": "TIME IS NOT THE SAME FOR EVERYONE",
+      "key": "NOT THE SAME",
+      "fitted_px": 111,
+      "title": {
+        "x": 72,
+        "y": 614,
+        "w": 874,
+        "h": 300
+      },
+      "title_lines": [
+        {
+          "x": 72,
+          "y": 614,
+          "w": 418,
+          "h": 100
+        },
+        {
+          "x": 72,
+          "y": 714,
+          "w": 855,
+          "h": 100
+        },
+        {
+          "x": 72,
+          "y": 814,
+          "w": 874,
+          "h": 100
+        }
+      ],
+      "key_box": {
+        "x": 72,
+        "y": 669,
+        "w": 855,
+        "h": 189
+      },
+      "tag": {
+        "x": 425,
+        "y": 1210,
+        "w": 226,
+        "h": 82
+      },
+      "ishu_face": {
+        "x": 72,
+        "y": 1034,
+        "w": 288,
+        "h": 272
+      },
+      "ivai_face": {
+        "x": 737,
+        "y": 1151,
+        "w": 150,
+        "h": 150
+      },
+      "all_inside_safe_box": true,
+      "tag_clear_of_title_and_faces": true,
+      "eye_line": {
+        "from_ishu_face_centre": {
+          "x": 216,
+          "y": 1170
+        },
+        "to_key_centre": {
+          "x": 500,
+          "y": 764
+        },
+        "key_is_up_and_right": true,
+        "note": "ishu-think looks up and to the viewer's right"
+      }
+    }
+  },
+  "ab_pixel_diff": {
+    "x": 60,
+    "y": 599,
+    "w": 890,
+    "h": 294,
+    "pixels_changed": 154729,
+    "note": "every pixel that differs between cover A and cover B lies in this box"
+  },
+  "before": {
+    "part2": "no cover: pack.json said \"To build (designer)\"; on YouTube Studio would pick a frame from the video",
+    "reference": "productions/brahmand/parts/ep01-part1/cover/cover-a-1080x1920.png"
+  },
+  "determinism": {
+    "cover_a_render_1": "f1f04d5cc84939455cf4479219490eaf8ee6aafe4f121696fc3a8a3ebca31ed9",
+    "cover_a_render_2": "f1f04d5cc84939455cf4479219490eaf8ee6aafe4f121696fc3a8a3ebca31ed9",
+    "identical": true
+  }
+}

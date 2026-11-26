@@ -4,7 +4,7 @@
      the intersection of the YouTube Shorts 3:2 centre band (y 600-1320), the Shorts player UI window (x 60-960, y 380-1540)
      and the Instagram 3:4 grid crop (y 240-1680). Outside it: background and optional pills only.
      URL params: text (use | for line breaks), key (comma list of words in marigold), tag (default HINDI), series, part,
-     bg, ishu, ivai, size (lock the title px), guide=1 (draw the surface guides), noextras=1 (hide series and part pills). -->
+     bg, ishu, ivai, size (lock the title px), tagx + tagy (move the tag inside the safe box), guide=1 (draw the surface guides), noextras=1 (hide series and part pills). -->
 <style>
 @font-face { font-family: 'Anek'; src: url('/brand/fonts/AnekDevanagari-VF.ttf'); font-weight: 100 800; font-stretch: 75% 125%; }
 @font-face { font-family: 'Mukta'; src: url('/brand/fonts/Mukta-ExtraBold.ttf'); font-weight: 800; }
@@ -75,6 +75,8 @@ html,body{margin:0;background:#0B1026} *{box-sizing:border-box}
   $('bg').src = q.get('bg') || '../../../cast-v3/page/assets/bg-portrait-deep.png';
   $('ishu').src = q.get('ishu') || '../../../cast-v3/page/assets/ishu-surprised.png';
   $('ivai').src = q.get('ivai') || '../../../cast-v3/page/assets/ivai-surprised.png';
+  // optional tag position inside the safe box (Part 2+): tagx, tagy in px from the box's top-left; unset keeps Part 1's spot
+  if (q.get('tagx') && q.get('tagy')) Object.assign($('tag').style, { left: q.get('tagx') + 'px', top: q.get('tagy') + 'px', right: 'auto' });
   if (!q.get('guide')) $('guide').remove();
   if (q.get('noextras')) $('extras').remove();
   await Promise.all([document.fonts.load("800 100px Anek"), document.fonts.load("800 30px Mukta")]);

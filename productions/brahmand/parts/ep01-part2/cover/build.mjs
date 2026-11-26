@@ -1,0 +1,189 @@
+// Ep 01 Part 2 cover A/B ("A moving clock runs slow"). One command, from the repo root:
+//   node productions/brahmand/parts/ep01-part2/cover/build.mjs
+// Reuses Part 1's template (parts/ep01-part1/cover/cover.html) through URL params; no fork.
+// Renders the 540x960 previews first, then cover-a/b at 1080x1920, a guide overlay, a surfaces sheet
+// (before = no Part 2 cover, Part 1 as the style reference, after = A and B at phone sizes) and build-report.json
+// (title px, boxes, safe-box and collision checks, eye-line check, A/B pixel-diff box, determinism hashes).
+import fs from 'fs';
+import path from 'path';
+import os from 'os';
+import crypto from 'crypto';
+import { fileURLToPath } from 'url';
+import { getBrowser, serve, closeBrowser } from '../../../cast-v2/src/util.mjs';
+
+const DIR = path.dirname(fileURLToPath(import.meta.url));
+const OUT = (f) => path.join(DIR, f);
+const URLDIR = '/parts/ep01-part2/cover/';
+const TEMPLATE = '/parts/ep01-part1/cover/cover.html';
+const PART1 = '/parts/ep01-part1/cover/cover-a-1080x1920.png';
+const ASSETS = '../../../cast-v3/page/assets/';             // relative to the template's folder
+
+const SAFE = { x: 60, y: 600, w: 900, h: 720 };
+const BAND32 = { x: 0, y: 600, w: 1080, h: 720 };
+const UIWIN = { x: 60, y: 380, w: 900, h: 1160 };
+const GRID34 = { x: 0, y: 240, w: 1080, h: 1440 };
+const SHOW = { shelf: 200, grid: 128, phone: 390 };
+
+// Shared by A and B: only text and key differ.
+const SHARED = {
+  part: 'PART 2 / 7', series: 'TIME TRAVEL', tag: 'HINDI',
+  ishu: ASSETS + 'ishu-think.png',      // looks up and to his left (viewer's right): at the accent word
+  ivai: ASSETS + 'ivai-present.png',    // the probe that knows, smiling
+  tagx: 365, tagy: 610,                 // HINDI pill in the gap between the faces (Part 1's spot collides with B's line 3)
+};
+const COVERS = {
+  a: { idea: 'mechanism named', text: 'A MOVING|CLOCK|RUNS SLOW', key: 'SLOW' },
+  b: { idea: 'the time claim, time word first', text: 'TIME IS|NOT THE SAME|FOR EVERYONE', key: 'NOT,THE,SAME' },
+};
+// face boxes in the 900x900 cast PNGs (forehead to chin; IV-AI = its screen face), checked on an overlay
+const FACE = { ishu: { x: 250, y: 110, w: 360, h: 340 }, ivai: { x: 325, y: 330, w: 270, h: 270 } };
+
+const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const inside = (r, b) => r.x >= b.x && r.y >= b.y && r.x + r.w <= b.x + b.w && r.y + r.h <= b.y + b.h;
+const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+const round = (r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Math.round(v)]));
+
+const base = await serve();
+const browser = await getBrowser();
+
+async function renderCover(params, png, scale = 1) {
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: scale });
+  await page.goto(base + TEMPLATE + '?' + new URLSearchParams({ ...SHARED, ...params }).toString());
+  await page.waitForFunction(() => document.title === 'ready', null, { timeout: 60000 });
+  const info = await page.evaluate(() => {
+    const R = (r) => ({ x: r.left, y: r.top, w: r.width, h: r.height });
+    const box = (id) => R(document.getElementById(id).getBoundingClientRect());
+    const lines = Array.from(document.querySelectorAll('#txt > div')).map((d) => R(d.getBoundingClientRect()));
+    const ks = Array.from(document.querySelectorAll('#txt .key')).map((s) => s.getBoundingClientRect());
+    const key = ks.length ? { x: Math.min(...ks.map((r) => r.left)), y: Math.min(...ks.map((r) => r.top)),
+      w: Math.max(...ks.map((r) => r.right)) - Math.min(...ks.map((r) => r.left)), h: Math.max(...ks.map((r) => r.bottom)) - Math.min(...ks.map((r) => r.top)) } : null;
+    return { ...window.coverInfo, lines, key, ishuImg: box('ishu'), ivaiImg: box('ivai') };
+  });
+  if (png) await page.screenshot({ path: png, clip: { x: 0, y: 0, width: 1080, height: 1920 } });
+  await page.close();
+  return info;
+}
+async function htmlShot(html, png, w, h) {
+  const tmp = OUT('.tmp-' + path.basename(png, '.png') + '.html');
+  fs.writeFileSync(tmp, html);
+  const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+  await page.goto(base + URLDIR + path.basename(tmp));
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => Array.from(document.images).every((i) => i.complete && i.naturalWidth > 0));
+  await page.screenshot({ path: png, clip: { x: 0, y: 0, width: w, height: h } });
+  await page.close();
+  fs.unlinkSync(tmp);
+}
+
+// 1. fit both titles, lock the smaller size so A and B differ only in the words
+const probe = {};
+for (const [id, c] of Object.entries(COVERS)) probe[id] = await renderCover({ text: c.text, key: c.key }, null);
+const size = Math.min(probe.a.size, probe.b.size);
+
+// 2. previews first (540x960, rendered at half scale), then finals and the guide
+for (const [id, c] of Object.entries(COVERS)) await renderCover({ text: c.text, key: c.key, size }, OUT(`cover-${id}-540x960.png`), 0.5);
+const info = {};
+for (const [id, c] of Object.entries(COVERS)) info[id] = await renderCover({ text: c.text, key: c.key, size }, OUT(`cover-${id}-1080x1920.png`));
+await renderCover({ text: COVERS.a.text, key: COVERS.a.key, size, guide: 1 }, OUT('cover-a-guide.png'));
+
+// 3. A/B pixel diff in the browser: bounding box of every pixel that differs
+const diffPage = await browser.newPage({ viewport: { width: 200, height: 200 } });
+await diffPage.goto(base + URLDIR + 'cover-a-1080x1920.png');
+const diff = await diffPage.evaluate(async (srcs) => {
+  const load = (s) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = s; });
+  const px = async (s) => { const i = await load(s); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height).data; };
+  const [a, b] = await Promise.all(srcs.map(px));
+  let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1, n = 0;
+  for (let p = 0; p < a.length; p += 4) if (a[p] !== b[p] || a[p + 1] !== b[p + 1] || a[p + 2] !== b[p + 2] || a[p + 3] !== b[p + 3]) {
+    const q = p / 4, x = q % 1080, y = (q / 1080) | 0; n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1, pixels_changed: n };
+}, ['cover-a-1080x1920.png', 'cover-b-1080x1920.png']);
+await diffPage.close();
+
+// 4. surfaces sheet: BEFORE (no Part 2 cover), Part 1 A as the style reference, AFTER A and B, plus a 390 px phone
+const FONTS = `@font-face{font-family:'Mukta';src:url('/brand/fonts/Mukta-ExtraBold.ttf');font-weight:800}`;
+const crop = (src, r, w, extra = '') => {
+  const k = w / r.w, h = Math.round(r.h * k);
+  if (!src) return `<div class="crop none" style="width:${w}px;height:${h}px"><b>NO COVER</b></div>`;
+  return `<div class="crop" style="width:${w}px;height:${h}px"><img src="${src}" style="width:${Math.round(1080 * k)}px;left:${-Math.round(r.x * k)}px;top:${-Math.round(r.y * k)}px">${extra}</div>`;
+};
+const k3 = SHOW.phone / 1080;
+const uiShade = `<i style="left:0;top:0;width:100%;height:${Math.round(UIWIN.y * k3)}px"></i><i style="left:0;bottom:0;width:100%;height:${Math.round((1920 - UIWIN.y - UIWIN.h) * k3)}px"></i><i style="left:0;top:${Math.round(UIWIN.y * k3)}px;width:${Math.round(UIWIN.x * k3)}px;height:${Math.round(UIWIN.h * k3)}px"></i><i style="right:0;top:${Math.round(UIWIN.y * k3)}px;width:${Math.round((1080 - UIWIN.x - UIWIN.w) * k3)}px;height:${Math.round(UIWIN.h * k3)}px"></i>`;
+const cols = [
+  ['BEFORE', 'no Part 2 cover: Studio picks a frame', null],
+  ['PART 1 A', 'style reference (built 5 Nov)', PART1],
+  ['AFTER A', 'mechanism named: A MOVING CLOCK RUNS SLOW', 'cover-a-1080x1920.png'],
+  ['AFTER B', 'time claim: TIME IS NOT THE SAME FOR EVERYONE', 'cover-b-1080x1920.png'],
+];
+// 390 px phone: Shorts shelf (two 3:2 tiles side by side) and an Instagram grid row (three 3:4 tiles)
+const tileW = 183, gridW = 128; // grid: 3 x 128 + 2 x 3 px gaps = 390
+const phone = `<div class="phone"><div class="ph">YouTube · Shorts shelf</div>
+<div class="row">${crop('cover-a-1080x1920.png', BAND32, tileW)}${crop('cover-b-1080x1920.png', BAND32, tileW)}</div>
+<div class="cap"><span>A</span><span>B</span></div>
+<div class="ph">Instagram · profile grid</div>
+<div class="row g">${crop('cover-b-1080x1920.png', GRID34, gridW)}${crop('cover-a-1080x1920.png', GRID34, gridW)}${crop(PART1, GRID34, gridW)}</div>
+<div class="cap g"><span>Part 2 B</span><span>Part 2 A</span><span>Part 1 A</span></div></div>`;
+const sheet = `<!doctype html><html><head><meta charset="utf-8"><style>${FONTS}
+html,body{margin:0;background:#E9E6DF;font-family:'Mukta',sans-serif;color:#111}
+.wrap{padding:28px 32px;display:grid;grid-template-columns:150px repeat(4,410px);gap:18px 20px;align-items:start}
+h1{grid-column:1/-1;margin:0;font:800 30px/1.1 'Mukta'} .sub{grid-column:1/-1;margin:-8px 0 6px;font:800 16px/1.3 'Mukta';color:#555}
+.hd{font:800 22px/1.1 'Mukta'} .hd small{display:block;font-size:14px;color:#555;margin-top:4px}
+.rl{font:800 16px/1.25 'Mukta';color:#333} .rl small{display:block;color:#666;font-size:13px}
+.crop{position:relative;overflow:hidden;border-radius:8px;background:#000;flex:none} .crop img{position:absolute}
+.crop i{position:absolute;background:rgba(255,40,40,.24)}
+.none{display:flex;align-items:center;justify-content:center;background:#2A2A2A} .none b{font:800 13px 'Mukta';color:#999;letter-spacing:.08em}
+.dark{background:#0F0F0F;padding:10px;border-radius:10px;justify-self:start}
+.phone{width:390px;box-sizing:border-box;background:#0F0F0F;border-radius:26px;padding:16px 0 18px;color:#fff;overflow:hidden}
+.ph{font:800 14px 'Mukta';color:#bbb;margin:4px 12px 8px} .row{display:flex;gap:8px;justify-content:center} .row.g{gap:3px}
+.cap{display:flex;justify-content:space-around;font:800 12px 'Mukta';color:#888;margin:4px 0 14px}
+</style></head><body><div class="wrap">
+<h1>Ep 01 Part 2 cover: surfaces check (1 CSS px = 1 sheet px, the size on a phone)</h1>
+<div class="sub">Rows: (i) YouTube Shorts shelf, search, home: centre 3:2 at 200 px wide · (ii) Instagram profile grid: centre 3:4 at 128 px · (iii) full 9:16 at 390 px, red = Shorts player UI · (iv) a 390 px wide phone with A and B on the shelf and the grid</div>
+<div></div>${cols.map(([h, s]) => `<div class="hd">${h}<small>${s}</small></div>`).join('')}
+<div class="rl">(i) Shorts shelf<small>3:2 band, 200 x 133</small></div>${cols.map(([, , src]) => `<div class="dark">${crop(src, BAND32, SHOW.shelf)}</div>`).join('')}
+<div class="rl">(ii) IG grid<small>3:4 crop, 128 x 171</small></div>${cols.map(([, , src]) => `<div class="dark">${crop(src, GRID34, SHOW.grid)}</div>`).join('')}
+<div class="rl">(iii) Shorts player<small>9:16, 390 x 693, UI shaded</small></div>${cols.map(([, , src]) => `<div>${crop(src, { x: 0, y: 0, w: 1080, h: 1920 }, SHOW.phone, uiShade)}</div>`).join('')}
+<div class="rl">(iv) Phone view<small>390 px wide</small></div><div style="grid-column:2/4">${phone}</div>
+</div></body></html>`;
+await htmlShot(sheet, OUT('surfaces-check.png'), 1950, 1780);
+
+// 5. determinism: render cover A again and compare
+const again = path.join(os.tmpdir(), 'brahmand-p2-cover-a-again.png');
+await renderCover({ text: COVERS.a.text, key: COVERS.a.key, size }, again);
+const h1 = sha(OUT('cover-a-1080x1920.png')), h2 = sha(again);
+fs.unlinkSync(again);
+
+// 6. report
+const faceBox = (img, f) => { const k = img.w / 900; return { x: img.x + f.x * k, y: img.y + f.y * k, w: f.w * k, h: f.h * k }; };
+const perSurface = (px) => Object.fromEntries(Object.entries(SHOW).map(([s, w]) => [s, Math.round(px * w / 1080 * 10) / 10]));
+const report = {
+  built: new Date().toISOString(),
+  template: 'productions/brahmand/parts/ep01-part1/cover/cover.html (shared with Part 1; Part 2 adds tagx/tagy only)',
+  shared_params: SHARED,
+  safe_box: SAFE, surfaces: { band_3x2: BAND32, shorts_ui_window: UIWIN, ig_grid_3x4: GRID34, shown_width_px: SHOW },
+  title_px: size, title_cap_height_px: info.a.cap,
+  title_cap_height_on_surface_px: perSurface(info.a.cap),
+  covers: Object.fromEntries(Object.entries(COVERS).map(([id, c]) => {
+    const i = info[id];
+    const title = round(i.title), tag = round(i.tag), ishu = round(faceBox(i.ishuImg, FACE.ishu)), ivai = round(faceBox(i.ivaiImg, FACE.ivai)), key = round(i.key);
+    const ishuC = { x: ishu.x + ishu.w / 2, y: ishu.y + ishu.h / 2 }, keyC = { x: key.x + key.w / 2, y: key.y + key.h / 2 };
+    return [id, { idea: c.idea, text: c.text.replace(/\|/g, ' '), key: c.key.replace(/,/g, ' '), fitted_px: probe[id].size,
+      title, title_lines: i.lines.map(round), key_box: key, tag, ishu_face: ishu, ivai_face: ivai,
+      all_inside_safe_box: [title, tag, ishu, ivai].every((r) => inside(r, SAFE)),
+      tag_clear_of_title_and_faces: !i.lines.some((l) => overlap(l, i.tag)) && !overlap(i.tag, ishu) && !overlap(i.tag, ivai),
+      eye_line: { from_ishu_face_centre: round(ishuC), to_key_centre: round(keyC),
+        key_is_up_and_right: keyC.y < ishuC.y && keyC.x > ishuC.x,
+        note: 'ishu-think looks up and to the viewer\'s right' } }];
+  })),
+  ab_pixel_diff: { ...diff, note: 'every pixel that differs between cover A and cover B lies in this box' },
+  before: { part2: 'no cover: pack.json said "To build (designer)"; on YouTube Studio would pick a frame from the video', reference: 'productions/brahmand/parts/ep01-part1/cover/cover-a-1080x1920.png' },
+  determinism: { cover_a_render_1: h1, cover_a_render_2: h2, identical: h1 === h2 },
+};
+fs.writeFileSync(OUT('build-report.json'), JSON.stringify(report, null, 2) + '\n');
+await closeBrowser();
+console.log(JSON.stringify({ size, fitted: { a: probe.a.size, b: probe.b.size }, cap: info.a.cap, onSurface: report.title_cap_height_on_surface_px,
+  inside: { a: report.covers.a.all_inside_safe_box, b: report.covers.b.all_inside_safe_box },
+  tagClear: { a: report.covers.a.tag_clear_of_title_and_faces, b: report.covers.b.tag_clear_of_title_and_faces },
+  eye: { a: report.covers.a.eye_line.key_is_up_and_right, b: report.covers.b.eye_line.key_is_up_and_right },
+  diff, identical: h1 === h2, h1 }, null, 1));

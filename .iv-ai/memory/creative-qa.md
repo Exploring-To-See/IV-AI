@@ -54,3 +54,7 @@
 - 2026-11-25: strip comments before a source-text check, and check the drawn text is the derived value, not just that the helper is called.
 - 2026-11-25: a weekday-only bridge burned into a Short drifts after launch week; ask for a date.
 - 2026-11-25: test the stage with its data file missing: render and determinism tools wait out 600 s.
+- 2026-11-27: a safe-box check on faces does not see a pill covering the rest of a character; check the probe's panels and dish too.
+- 2026-11-27: a geometric eye-line check is not a gaze check; look at the pupils.
+- 2026-11-27: when a checker gains a skip rule, test a stray file, an empty folder and a built Part stripped to the skipped shape.
+- 2026-11-27: when a title leads with a search term, find the second the term is first said and shown.

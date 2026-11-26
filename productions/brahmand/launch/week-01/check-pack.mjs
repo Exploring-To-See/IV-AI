@@ -165,6 +165,8 @@ const DAY_OR_HOUR = new RegExp(`\\b(${DAYS.join("|")}|tonight)\\b|\\b\\d{1,2}(:\
 for (const p of pack.parts.filter((x) => x.part <= 6)) {
   const dir = path.join(REPO, "productions/brahmand/parts", `ep01-part${p.part}`);
   if (!fs.existsSync(dir)) continue;
+  // a folder that holds only cover/ (covers and titles made before the Part is built) is not a built Part (27 Nov)
+  if (!fs.readdirSync(dir).some((f) => f !== "cover")) continue;
   const mod = fs.readdirSync(dir).find((f) => f.endsWith(".js"));
   const w = `Part ${p.part} end card (parts/ep01-part${p.part}/${mod || "?"})`;
   if (!mod) { fail(`${w}: no part module`); continue; }

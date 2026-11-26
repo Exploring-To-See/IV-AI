@@ -7,3 +7,7 @@
 - 2026-11-15: test a new check-pack rule on a pack whose POSTING.md matches it, or the drift check fires first and hides the rule.
 - 2026-11-15: run ig-human before and after a one-line caption change; two short sentences beat one verbless line.
 - 2026-11-15: a bridge with a fixed day goes stale once the day passes: every bridge needs a switch step; include plan-pdf in every CTA grep.
+- 2026-11-27: lead the Short title with the term the Part says aloud and shows on screen ("Time Dilation" at character 1).
+- 2026-11-27: attribution words ("Einstein's torch", "Einstein's proof") are claims; drop them unless a FACT-CHECK row backs them.
+- 2026-11-27: keep caption lines after the first identical between A and B so the test changes one idea; question vs statement gets its own test.
+- 2026-11-27: run the generator round trip (gen, then git status) before editing a template.

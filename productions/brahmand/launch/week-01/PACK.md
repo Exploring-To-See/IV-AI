@@ -24,7 +24,7 @@ Written 2026-11-07 IST, social strategist desk (nightly run); bridge lines and S
 | Post | Day | Slot | Length (with 1 s cover) | Cover text | Cover |
 |---|---|---|---|---|---|
 | Part 1: Hawking's party that nobody came to | Sunday | Evening, 19:00 IST (proposed) | 109.98 s | The party nobody came to | Built: cover A and B (parts/ep01-part1/cover/), safe box passes |
-| Part 2: A moving clock runs slow | Monday | Evening, 19:00 IST (proposed) | 117.13 s | Why moving clocks run slow | To build (designer): same cover.html template, same safe box |
+| Part 2: A moving clock runs slow | Monday | Evening, 19:00 IST (proposed) | 117.13 s | A moving clock runs slow | Built: cover A and B (parts/ep01-part2/cover/), safe box: see build-report.json |
 | Part 3: The proof: planes, clocks and muons | Tuesday | Evening, 19:00 IST (proposed) | 114.89 s | Clocks that flew and changed | To build (designer): same cover.html template, same safe box |
 | Part 4: Gravity slows time too | Wednesday | Evening, 19:00 IST (proposed) | 107.95 s | Your head ages faster | To build (designer): same cover.html template, same safe box |
 | Part 5: Your phone runs on Einstein | Thursday | Evening, 19:00 IST (proposed) | 113.56 s | Your phone runs on Einstein | To build (designer): same cover.html template, same safe box |
@@ -137,16 +137,16 @@ Pinned comment: Agar aapko Hawking ki party ka invitation milta, toh kis saal se
 | Post | Monday, Evening, 19:00 IST (proposed) |
 | File | 1080x1920, 117.13 s (116.13 s + 1 s cover) |
 | Cover / last frame | This Part's cover as the last frame |
-| Title (61 chars) | A Moving Clock Runs Slow: Einstein's Torch on a Train \| Hindi |
+| Title (77 chars) | Time Dilation: A Moving Clock Runs Slow. A Train and a Torch Show Why \| Hindi |
 | Hashtags (3, max 3 shown) | #Einstein #TimeDilation #Shorts |
 | Related video | Part 1 Short (public by then). Saturday evening, once the long video is public: switch to the long video. |
 | AI disclosure | No (see section 3) |
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (1028 chars):
+Description (1079 chars):
 ```
-Throw a ball forward on a moving train and the speeds add up. Switch on a torch and they don't: light's speed is the same for everyone. So something else has to give: time. A light clock shows why a moving clock ticks slower for anyone watching from outside, and that includes heartbeats and ageing. Part 2 of 7.
+Time dilation, explained with a train and a torch. Throw a ball forward on a moving train and the speeds add up. Switch on a torch and they don't: light's speed is the same for everyone. So something else has to give: time. A light clock shows why a moving clock ticks slower for anyone watching from outside, and that includes heartbeats and ageing. Part 2 of 7.
 
 Part 3 tomorrow: clocks that flew around the world.
 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
@@ -168,16 +168,17 @@ Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne sh
 |---|---|
 | Post | Monday, Evening, 19:00 IST (proposed) |
 | File | the same 1080x1920 master, 117.13 s |
-| Cover | This Part's cover PNG, custom upload |
+| Cover | Default pending Ishan's answer to the Trial Reels question (IMPROVE.md section 6): cover A with caption A (mechanism named, the Part 1 tie style). If he says yes, post A and B as two trials (parts/ep01-part2/cover/TITLES.md section 2); if Part 1's test has run, its winning style sets the default |
+| Trial variant A | cover "TIME IS NOT THE SAME FOR EVERYONE"; caption first line "Time isn't the same for everyone. You'll see why with just a train and a torch." |
 | Hashtags (5 of 5) | #einstein #timedilation #physics #scienceinhindi #ivaibrahmand |
 | Link | No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set |
 | AI info label | AI info: On (see section 3) |
 | Share to Facebook toggle | Off (Facebook gets its own native upload) |
 | Comment keyword | None |
 
-Caption (370 chars):
+Caption (367 chars):
 ```
-A moving clock runs slow. Einstein's proof needs just a train and a torch.
+A moving clock runs slow. You'll see why with just a train and a torch.
 Speeds add up for a ball, never for light.
 So time stretches instead: for the watcher outside, the moving clock ticks slower.
 Part 2 of 7. Follow so you don't miss Part 3.
@@ -199,9 +200,9 @@ Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne sh
 | AI info label | AI info: On (see section 3) |
 | Income | None claimed or planned |
 
-Caption (370 chars):
+Caption (367 chars):
 ```
-A moving clock runs slow. Einstein's proof needs just a train and a torch.
+A moving clock runs slow. You'll see why with just a train and a torch.
 Speeds add up for a ball, never for light.
 So time stretches instead: for the watcher outside, the moving clock ticks slower.
 Part 2 of 7. Follow so you don't miss Part 3.

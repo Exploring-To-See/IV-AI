@@ -60,12 +60,12 @@ Share both as trial Reels in the same hour, auto-share off. At 24 h compare view
 
 ## Part 2 · 116 s · Monday
 
-**YouTube Shorts title:** A Moving Clock Runs Slow: Einstein's Torch on a Train | Hindi
+**YouTube Shorts title:** Time Dilation: A Moving Clock Runs Slow. A Train and a Torch Show Why | Hindi
 Hinglish option: Chalti Hui Ghadi Dheemi Chalti Hai | Time Travel Part 2
 
 **Description:**
 ```
-Throw a ball forward on a moving train and the speeds add up. Switch on a torch and they don't: light's speed is the same for everyone. So something else has to give: time. A light clock shows why a moving clock ticks slower for anyone watching from outside, and that includes heartbeats and ageing. Part 2 of 7.
+Time dilation, explained with a train and a torch. Throw a ball forward on a moving train and the speeds add up. Switch on a torch and they don't: light's speed is the same for everyone. So something else has to give: time. A light clock shows why a moving clock ticks slower for anyone watching from outside, and that includes heartbeats and ageing. Part 2 of 7.
 
 Part 3 tomorrow: clocks that flew around the world.
 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
@@ -80,16 +80,24 @@ Characters are fictional; voices are AI-generated.
 ```
 **Pinned comment:** Train mein torch jalao: light ki speed badhti kyun nahi? Apne shabdon mein samjhaiye 👇 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
-**Instagram Reel caption:**
+**Instagram Reel caption** (the first line changes with the cover; see the Trial Reels test below):
 ```
-A moving clock runs slow. Einstein's proof needs just a train and a torch.
+A moving clock runs slow. You'll see why with just a train and a torch.
 Speeds add up for a ball, never for light.
 So time stretches instead: for the watcher outside, the moving clock ticks slower.
 Part 2 of 7. Follow so you don't miss Part 3.
 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #einstein #timedilation #physics #scienceinhindi #ivaibrahmand
 ```
-**Cover text:** Why moving clocks run slow
+**Cover text:** A moving clock runs slow
+
+**Instagram A/B with Trial Reels (needs Ishan's yes and an Instagram professional account):**
+| | Cover (designer, `../../parts/ep01-part2/cover/`) | Caption first line (the rest of the caption stays word for word the same) |
+|---|---|---|
+| A, mechanism named | A MOVING CLOCK RUNS SLOW | A moving clock runs slow. You'll see why with just a train and a torch. |
+| B, time claim | TIME IS NOT THE SAME FOR EVERYONE | Time isn't the same for everyone. You'll see why with just a train and a torch. |
+
+Same method as Part 1: both as trial Reels in the same hour, auto-share off; at 24 h the winner needs at least 1.2× the other's views (our rule of thumb, not a platform figure), otherwise call it a tie and keep A. If Part 1's test has run by then, its winning style sets the default instead (topic named: A; mystery: B). Full steps: `../../parts/ep01-part2/cover/TITLES.md`.
 
 ---
 

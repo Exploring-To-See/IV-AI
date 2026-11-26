@@ -30,3 +30,8 @@
 - 2026-11-21: every IV-AI v3 still reaches to its right, so IV-AI stands on a slide's left; Ishu's stills stop at the chest, so stand him on an edge.
 - 2026-11-21: deck slides as Playwright JPG q90 (~160 KB each, deterministic) instead of PNG (~750 KB).
 - 2026-11-21: Mukta and Anek have no arrow or save glyphs; draw hint icons as SVG.
+- 2026-11-27: Part 1's cover fit loop checks title width and height but not the HINDI tag; a long third line can run under the pill. Check tag vs line overlap in the build report.
+- 2026-11-27: reuse a cover template across Parts by loading it by URL with optional params; prove no regression by rebuilding the old Part and matching its PNG hashes to HEAD.
+- 2026-11-27: `ishu-think` looks up and to the viewer's right: stand him bottom-left, accent word upper-right, record the key-word box vs face centre.
+- 2026-11-27: in an A/B the longer copy sets the shared title size; count the on-surface cap height before accepting it.
+- 2026-11-27: Playwright deviceScaleFactor 0.5 renders a true 540x960 preview from the 1080 template, so the preview comes first.
