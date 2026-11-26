@@ -23,6 +23,7 @@ Sources of truth, in order: `reference/docs/kendu-proposal.pdf` (scope) → `ref
 | L-13 | Owner view: next tie with crests and a countdown ring; lineup of two eligible players per match, editable until the start and hidden from the other team; squad (add, edit or remove within league limits, WhatsApp invite); fixtures and league table; team fee payment and receipts. | Proposal §7; walkthrough pp. 24-25. Fee payment and receipts are an addition by Ishan. |
 | L-14 | Payments: Razorpay UI flow (UPI, card, net banking), GST invoice, refunds. Mocked; real keys come later. | Proposal §4, §5. |
 | L-15 | Copy rule: UI copy and docs say "web app", never "app". Parts of it are "views". | Ishan's house style. |
+| L-16 | **Redesign allowed (26 Nov, later message).** The prototype and walkthrough were a demo. The whole platform may be redesigned (visual language, information architecture, flows) to industry best practice for sports management products and sports company websites. Scope, roles, rules and data stay as locked above. **No redesigned screen is built out until Ishan approves the direction from a picture or an artifact demo.** | Ishan: "you have the permission to redesign the entire platform ... get it approved by me though via photo or artifact demo". Supersedes L-04 and the design parts of C-12, C-35 and C-39 once a direction is approved; until then they describe the prototype only. |
 
 ## Contradictions between sources (resolved)
 
@@ -74,3 +75,13 @@ Filled in by the Phase 1 audit. See `C-xx` rows below.
 
 | ID | Phase | Decision | Reason |
 |---|---|---|---|
+| D-01 | 0 | Commit after every feature and push the `flexon-frontend` branch to the private repo after every phase. | Questions-log 1: the cloud container is temporary. Overrides "commit, never push". |
+| D-02 | 0 | Wide screens get a true responsive layout: side rail from `lg`, multi-column lists, two-pane match centre and organiser Today. | Questions-log 2. |
+| D-03 | 0 | Theme follows the device, with a remembered light, dark or system switch. | Questions-log 3. |
+| D-04 | 0 | The mock clock is a rolling matchday: today is always day 3 of the Kolkata Open; Diwali Doubles Bash is always open for entry. A test hook can freeze the clock. | Questions-log 4; tests need determinism. |
+| D-05 | 0 | Reference screenshots are 8-bit PNGs (quantised after capture), 40 MB instead of 95 MB. | Keeps the private repo and the handover folder small; flat UI loses nothing visible. |
+| D-06 | 0 | Skills `harness-creator` and `Graphify` are not installed in the IV-AI kits (Graphify is listed "on demand, not installed": it calls external LLM APIs and installs with `curl \| sh`). The harness is written by hand from `context-engineering`, `subagent-driven-development` and `verification-before-completion`; the codebase map is `docs/route-graph.md` plus `docs/feature-graph.md`. | Ishan: "if a skill is missing, say so and carry on". |
+| D-07 | 2 | The Stop hook runs `npm run verify` only when code changed since the last green run (content fingerprint of everything except `docs/`, `reference/` and `*.md`), and stops blocking after five failures in a row. | Doc-only changes cannot break verify; a broken environment must not trap a session for ever. |
+| D-08 | 3 | Build order is adjusted: the Expo scaffold ran alongside the audit, and the engines, contract and mock backend are built while the design direction waits for approval (L-16). Screens and the component kit start only after approval. | Nothing in the engines or the contract depends on the look. |
+| D-09 | 3 | Data fetching uses TanStack Query over the `ApiClient`; realtime `subscribe()` events update or invalidate query caches. The mock keeps its store in memory, saves snapshots through the storage interface and syncs browser tabs with `BroadcastChannel`, so a referee tab, a public tab and an organiser tab see each other. | A pattern the backend engineer will know; the matchday simulation needs several roles at once. |
+| D-10 | 3 | Engine-facing schemas (scoring rules, rally, match state, standings rows, draw, schedule slots, windows, money) live in `src/contract/rules.ts`, owned by the engine tester; every other schema is owned by the contract keeper. | Lets both work at once without two sources of truth. |

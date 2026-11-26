@@ -1,0 +1,46 @@
+import { z } from 'zod';
+
+/** Branded string ids: a `MatchId` cannot be passed where a `TeamId` is expected. Make one with `XIdSchema.parse(value)`. */
+const id = <B extends string>(_brand: B) => z.string().min(1).max(80).brand<B>();
+
+export const UserIdSchema = id('UserId');
+export type UserId = z.infer<typeof UserIdSchema>;
+export const PlayerIdSchema = id('PlayerId');
+export type PlayerId = z.infer<typeof PlayerIdSchema>;
+export const TournamentIdSchema = id('TournamentId');
+export type TournamentId = z.infer<typeof TournamentIdSchema>;
+export const CategoryIdSchema = id('CategoryId');
+export type CategoryId = z.infer<typeof CategoryIdSchema>;
+export const QuestionIdSchema = id('QuestionId');
+export type QuestionId = z.infer<typeof QuestionIdSchema>;
+export const EntryIdSchema = id('EntryId');
+export type EntryId = z.infer<typeof EntryIdSchema>;
+export const TeamIdSchema = id('TeamId');
+export type TeamId = z.infer<typeof TeamIdSchema>;
+export const TieIdSchema = id('TieId');
+export type TieId = z.infer<typeof TieIdSchema>;
+export const MatchIdSchema = id('MatchId');
+export type MatchId = z.infer<typeof MatchIdSchema>;
+export const AlertIdSchema = id('AlertId');
+export type AlertId = z.infer<typeof AlertIdSchema>;
+export const OrderIdSchema = id('OrderId');
+export type OrderId = z.infer<typeof OrderIdSchema>;
+export const PaymentIdSchema = id('PaymentId');
+export type PaymentId = z.infer<typeof PaymentIdSchema>;
+export const RefundIdSchema = id('RefundId');
+export type RefundId = z.infer<typeof RefundIdSchema>;
+export const AuditIdSchema = id('AuditId');
+export type AuditId = z.infer<typeof AuditIdSchema>;
+export const EnquiryIdSchema = id('EnquiryId');
+export type EnquiryId = z.infer<typeof EnquiryIdSchema>;
+export const MessageIdSchema = id('MessageId');
+export type MessageId = z.infer<typeof MessageIdSchema>;
+export const CodeRequestIdSchema = id('CodeRequestId');
+export type CodeRequestId = z.infer<typeof CodeRequestIdSchema>;
+/** One scoring device (an installation of the web app). Stable across reloads; part of every score event key. */
+export const ClientIdSchema = id('ClientId');
+export type ClientId = z.infer<typeof ClientIdSchema>;
+
+/** Courts are numbered from 1 at the venue (L-07: one venue, one organiser). */
+export const CourtNumberSchema = z.number().int().min(1).max(99);
+export type CourtNumber = z.infer<typeof CourtNumberSchema>;

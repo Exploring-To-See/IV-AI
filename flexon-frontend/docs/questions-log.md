@@ -8,3 +8,13 @@ Every multiple-choice question asked during the build, with the answer. Target: 
 | 2 | 0 | Layout at tablet and desktop widths | True responsive: side rail on wide screens, multi-column lists, two-pane match centre and organiser Today |
 | 3 | 0 | Which theme people see first | Follow the device, with a remembered toggle in Me and Setup |
 | 4 | 0 | Demo clock for the mock backend | Rolling matchday: today is always day 3 of the Kolkata Open; Diwali Doubles Bash always open for entry |
+| 5 | design gate | What to keep from today's brand | Keep court blue and ball yellow as anchors; type, layout, shapes, imagery and motion are open |
+| 6 | design gate | How far the redesign goes | Looks, navigation and flows; scope, roles and rules stay |
+| 7 | design gate | Which products FLEXON should feel closest to | Live-score products, broadcast and pro tours, clean modern utility (not the premium-editorial brand feel) |
+| 8 | design gate | How to approve the design | One clickable artifact: 3 directions on the same 6 key screens (home, Play, match centre, referee scorer, organiser day, team owner), phone and desktop, light and dark |
+| 9 | 3 | How login codes behave on the mock backend | A clearly labelled demo "paste code" helper fills the right code; wrong codes show the real error, resend timer and attempt limit; the helper disappears with the real backend |
+| 10 | 3 | Languages | English on screen now, every string in one place so Hindi or Bengali can be added later |
+| 11 | 3 | Flexon rating scale | 2.00 to 6.00, the same shape as category skill levels |
+| 12 | 3 | When to ask for browser notification permission | Right after the first Follow, with one line explaining why |
+
+Unprompted instructions from Ishan (not questions): 26 Nov, "you have the permission to redesign the entire platform ... get it approved by me via photo or artifact demo" → decision L-16.

@@ -1,0 +1,103 @@
+import { z } from 'zod';
+
+import { EmailSchema, GenderSchema, InstantSchema, LocalDateSchema, PhoneSchema, UrlSchema } from './common';
+import { GameScoreSchema } from './engine-shapes';
+import { CategoryIdSchema, MatchIdSchema, PlayerIdSchema, TournamentIdSchema } from './ids';
+
+/** Career totals, kept by the backend as results are confirmed. */
+export const PlayerStatsSchema = z.object({
+  played: z.number().int().min(0),
+  won: z.number().int().min(0),
+  titles: z.number().int().min(0),
+});
+
+/** The public profile. Nothing here is private: mobile, email and date of birth live in `PlayerContact`. */
+export const PlayerSchema = z.object({
+  id: PlayerIdSchema,
+  name: z.string().min(1).max(80),
+  area: z.string().max(60),
+  gender: GenderSchema,
+  /** L-08: Flexon rating, 2.00 to 6.00, calculated from results. */
+  rating: z.number().min(2).max(6),
+  /** L-08: optional text, never fetched from or sent to DUPR. */
+  duprId: z.string().max(40).nullable(),
+  photoUrl: UrlSchema.nullable(),
+  stats: PlayerStatsSchema,
+  isMobileVerified: z.boolean(),
+  createdAt: InstantSchema,
+});
+export type Player = z.infer<typeof PlayerSchema>;
+
+export const TshirtSizeSchema = z.enum(['S', 'M', 'L', 'XL']);
+
+/** Private details: readable by the player and by organisers only. */
+export const PlayerContactSchema = z.object({
+  playerId: PlayerIdSchema,
+  mobile: PhoneSchema,
+  mobileVerifiedAt: InstantSchema.nullable(),
+  email: EmailSchema.nullable(),
+  dateOfBirth: LocalDateSchema.nullable(),
+  tshirtSize: TshirtSizeSchema.nullable(),
+  club: z.string().max(80).nullable(),
+  emergencyContact: z.string().max(120).nullable(),
+});
+export type PlayerContact = z.infer<typeof PlayerContactSchema>;
+
+/** The small shape used wherever a player is named. */
+export const PlayerRefSchema = PlayerSchema.pick({ id: true, name: true, photoUrl: true });
+export type PlayerRef = z.infer<typeof PlayerRefSchema>;
+
+export const PlayerViewSchema = PlayerSchema.extend({
+  /** Newest first, at most five. */
+  form: z.array(z.enum(['W', 'L'])).max(5),
+  liveMatchId: MatchIdSchema.nullable(),
+});
+export type PlayerView = z.infer<typeof PlayerViewSchema>;
+
+export const PlayerFilterSchema = z.object({
+  /** Case-insensitive match on name and area. */
+  query: z.string().max(60).optional(),
+  sort: z.enum(['win_rate', 'rating', 'name']).optional(),
+});
+
+export const PlayerResultSchema = z.object({
+  matchId: MatchIdSchema,
+  tournamentId: TournamentIdSchema,
+  tournamentName: z.string(),
+  categoryName: z.string(),
+  roundLabel: z.string(),
+  opponentNames: z.array(z.string()),
+  isWin: z.boolean(),
+  isWalkover: z.boolean(),
+  games: z.array(GameScoreSchema),
+  playedAt: InstantSchema,
+});
+
+export const RoundReachedSchema = z.enum(['champion', 'final', 'semi_final', 'quarter_final', 'group', 'playing', 'entered']);
+export const PlayerTournamentSchema = z.object({
+  tournamentId: TournamentIdSchema,
+  tournamentName: z.string(),
+  categoryId: CategoryIdSchema,
+  categoryName: z.string(),
+  roundReached: RoundReachedSchema,
+  startsOn: LocalDateSchema,
+});
+
+export const MyProfileSchema = z.object({ player: PlayerSchema, contact: PlayerContactSchema });
+export type MyProfile = z.infer<typeof MyProfileSchema>;
+
+/** The mobile is the login and is not editable here. */
+export const UpdateMyProfileInputSchema = z
+  .object({
+    name: PlayerSchema.shape.name,
+    area: PlayerSchema.shape.area,
+    gender: GenderSchema,
+    duprId: PlayerSchema.shape.duprId,
+    photoUrl: PlayerSchema.shape.photoUrl,
+    email: PlayerContactSchema.shape.email,
+    dateOfBirth: PlayerContactSchema.shape.dateOfBirth,
+    tshirtSize: PlayerContactSchema.shape.tshirtSize,
+    club: PlayerContactSchema.shape.club,
+    emergencyContact: PlayerContactSchema.shape.emergencyContact,
+  })
+  .partial();
