@@ -46,9 +46,15 @@ function EntryFlow({ tournamentId }: { tournamentId: string }) {
   const router = useRouter();
   const tournament = useApiQuery('tournaments', 'get', { tournamentId });
   const form = useApiQuery('tournaments', 'getForm', { tournamentId });
+  // Verifying the mobile starts a session, which reads everything again: keep the flow (and its draft) on
+  // screen with what was read before, rather than unmounting it while the reads are pending.
+  const [kept, setKept] = useState<{ t: TournamentView; f: RegistrationForm } | null>(null);
+  if (tournament.data && form.data && (kept?.t !== tournament.data || kept.f !== form.data)) setKept({ t: tournament.data, f: form.data });
+  const t = tournament.data ?? kept?.t;
+  const f = form.data ?? kept?.f;
 
-  if (tournament.isPending || form.isPending) return <Loading />;
-  if (!tournament.data || !form.data) {
+  if (!t || !f) {
+    if (tournament.isPending || form.isPending) return <Loading />;
     const notFound = tournament.error?.code === 'not_found';
     return (
       <Screen className="pt-8" testID={notFound ? 'enter-not-found' : 'enter-error'}>
@@ -56,7 +62,6 @@ function EntryFlow({ tournamentId }: { tournamentId: string }) {
       </Screen>
     );
   }
-  const t = tournament.data;
   if (t.entryPhase !== 'open') {
     return (
       <Screen className="pb-16 pt-8" testID="enter-closed">
@@ -69,7 +74,7 @@ function EntryFlow({ tournamentId }: { tournamentId: string }) {
       </Screen>
     );
   }
-  return <Flow tournament={t} form={form.data} />;
+  return <Flow tournament={t} form={f} />;
 }
 
 type Draft = Details & { categoryId: string | null; partnerName: string; partnerMobile: string; wantsPartner: boolean; teamName: string; accepted: boolean };
@@ -117,7 +122,7 @@ function Flow({ tournament: t, form }: { tournament: TournamentView; form: Regis
   const next = () => {
     if (step === 0) {
       if (!category) return setErrors({ category: entryCopy.chooseCategory });
-      if (active.has(category.id)) return setErrors({ category: entryCopy.duplicate });
+      if (category.discipline !== 'team' && active.has(category.id)) return setErrors({ category: entryCopy.duplicate });
       if (category.offer === 'full' || category.offer === 'closed') return setErrors({ category: entryCopy.categoryFull });
       return go(1);
     }
@@ -423,6 +428,7 @@ function VerifyStep({ draft, verifiedMobile, onVerified }: { draft: Draft; verif
     <View testID="verify-step">
       {request ? (
         <CodeStep
+          key={request.request.id}
           request={request.request}
           receivedAt={request.at}
           channelName={request.request.channel}
@@ -430,6 +436,7 @@ function VerifyStep({ draft, verifiedMobile, onVerified }: { draft: Draft; verif
           sentLine={entryCopy.codeSent(formatPhone(mobile))}
           onRequest={(r) => setRequest({ request: r, at: Date.now() })}
           onVerified={onVerified}
+          onRenew={send}
           submitLabel={entryCopy.verify}
         />
       ) : (

@@ -10,7 +10,7 @@ import { createMemoryStorage } from '../../../storage/memory';
 import { type ApiNamespace, type MethodSpec, apiSpec } from '../../client';
 import { buildSeed } from '../seed';
 
-import { AARAV, NEW_MOBILE, NOON, ORGANISER_EMAIL, TANVI, type TestClient, type TestMock, codeOf, createHub, createTestMock, draft, loginWithCode, must } from './harness';
+import { AARAV, NEW_MOBILE, NOON, ORGANISER_EMAIL, TANVI, type TestClient, type TestMock, codeOf, createHub, createTestMock, draft, loginWithCode, must, photo } from './harness';
 
 type RoleName = 'visitor' | 'player' | 'owner' | 'referee' | 'organiser';
 const ROLES: RoleName[] = ['visitor', 'player', 'owner', 'referee', 'organiser'];
@@ -174,6 +174,11 @@ function inputsFor(role: RoleName, made: Made): Record<string, unknown> {
     'enquiries.create': { clientId: `enquiry-${role}`, name: 'Rina Shah', mobile: NEW_MOBILE, email: 'rina@example.com', message: 'A court for our club, please.', pillar: 'venues' },
     'enquiries.list': page,
     'audit.list': page,
+    // Own row: the player's own entry photo, the owner's own squad, any tournament for the organiser.
+    'media.upload': role === 'player' ? photo('entry_photo', 'as') : role === 'owner' ? photo('squad_photo', 'team-sls') : photo('tournament_cover', 'diwali'),
+    // The photo the upload just made: methods run in order.
+    'media.remove': { mediaId: 'media-0001' },
+    'media.list': { ownerId: 'diwali', purpose: 'tournament_gallery' },
     'organiser.getDayBoard': {},
     'organiser.listNeedsYou': undefined,
   };

@@ -68,8 +68,8 @@ function keysOf(schema: z.ZodType, found: [key: string, type: string][] = [], se
 const isSecret = ([key, type]: [string, string]) => /^(pin|pinHash|otp|token|secret|password|loginCode)$/i.test(key) || (['code', 'body'].includes(key) && type === 'string');
 
 describe('the client', () => {
-  it('has the fifteen namespaces, and realtime beside them', () => {
-    expect(Object.keys(apiSpec)).toEqual(['auth', 'tournaments', 'entries', 'players', 'teams', 'matches', 'scoring', 'draw', 'schedule', 'alerts', 'payments', 'setup', 'enquiries', 'audit', 'organiser']);
+  it('has the sixteen namespaces, and realtime beside them', () => {
+    expect(Object.keys(apiSpec)).toEqual(['auth', 'tournaments', 'entries', 'players', 'teams', 'matches', 'scoring', 'draw', 'schedule', 'alerts', 'payments', 'setup', 'enquiries', 'audit', 'media', 'organiser']);
     expect(methods.length).toBeGreaterThanOrEqual(130);
   });
 

@@ -34,9 +34,11 @@ While it is on, every live match that no scoring device holds gets a plausible r
 
 ## Realtime, tabs, snapshots (D-09)
 
-`subscribe(channel, handler, onError?)` delivers the typed events of `src/contract/realtime.ts` after each write. Who may listen follows the tab's current session. Tabs of one browser share the store through `BroadcastChannel('flexon-mock')`; the store is cut into cells (one for each table, match log and runtime part) and a write sends and saves only the cells it changed. One session is kept for each role and a tab acts in one of them (remembered in `sessionStorage`), so a referee tab, an organiser tab and a public tab work side by side (D-C14). A reload keeps the store, the sessions and the clock.
+`subscribe(channel, handler, onError?)` delivers the typed events of `src/contract/realtime.ts` after each write. Who may listen follows the tab's current session. Tabs of one browser share the store through `BroadcastChannel('flexon-mock')`; the store is cut into cells (one for each table, match log, photo's bytes and runtime part) and a write sends and saves only the cells it changed. One session is kept for each role and a tab acts in one of them (remembered in `sessionStorage`), so a referee tab, an organiser tab and a public tab work side by side (D-C14). A reload keeps the store, the sessions and the clock.
 
 Nothing touches storage, `BroadcastChannel` or a timer until the first call, so rendering on the server for the static export is safe.
+
+Photos (D-C20): `media.upload` keeps the bytes as a data URL in the store, one cell per photo, so they are saved through the storage interface (IndexedDB on the web), reach other tabs, ride in snapshots and go with a reset. Reads answer a `blob:` URL made once a tab (the data URL where there are no object URLs). A Blob sent to `media.upload` is read before the call.
 
 ## Demo logins
 

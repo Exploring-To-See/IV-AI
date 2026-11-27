@@ -5,6 +5,7 @@ import { buildSchedule } from '../../../lib/schedule';
 import { canRemoveFromSquad, lineupStatus, removeFromLineup, validateLineup } from '../../../lib/window';
 import { type Ctx, alertUsers, audit, contactOf, emit, entryOf, fail, isOrganiser, need, nextId, nextNumber, nextToken, notify, ownerOf, ownsTeam, page, requireTeamAccess, teamOf, tieOf, tournamentOf } from '../ctx';
 import { emitReviews, findOrCreatePlayer, isOver, newTeamEntry } from '../domain/entries';
+import { squadPhoto } from '../domain/media';
 import { moveTie } from '../domain/play';
 import { leagueTable, playoffTies } from '../domain/tables';
 import { MINUTE, addDays, daysBetween, iso, venueInstant } from '../time';
@@ -166,6 +167,7 @@ export const teams: Handlers<'teams'> = {
     const other = db.teams.find((t) => t.tournamentId === team.tournamentId && t.squad.some((m) => m.playerId === player.id));
     if (other) fail('conflict', `${player.name} is already in ${other.id === team.id ? 'this squad' : other.name}`, 'mobile');
     if (input.photoUrl) player.photoUrl = input.photoUrl;
+    if (input.photoId) player.photoUrl = squadPhoto(ctx, team.id, input.photoId);
     team.squad.push({ playerId: player.id, playsIn: input.playsIn, inviteStatus: 'sent', invitedAt: ctx.at, confirmedAt: null });
     db.runtime.squadTokens[nextToken(db, 'squad')] = { teamId: team.id, playerId: player.id };
     // The WhatsApp invite: the player confirms from its link and only then counts for a lineup.
@@ -182,6 +184,7 @@ export const teams: Handlers<'teams'> = {
     const player = need(ctx.db.players.find((p) => p.id === member.playerId), 'player');
     if (input.name !== undefined) player.name = input.name;
     if (input.photoUrl !== undefined) player.photoUrl = input.photoUrl;
+    if (input.photoId !== undefined) player.photoUrl = input.photoId === null ? null : squadPhoto(ctx, team.id, input.photoId);
     if (input.playsIn !== undefined && input.playsIn !== member.playsIn) {
       member.playsIn = input.playsIn;
       // The matches they were picked for may no longer admit them.

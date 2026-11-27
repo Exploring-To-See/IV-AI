@@ -70,6 +70,8 @@ export const routes: readonly RouteEntry[] = [
   { path: '/play/players', view: 'play', title: 'Players' },
   { path: '/play/p/[id]', view: 'play', title: 'Player profile', example: '/play/p/as' },
   { path: '/play/alerts', view: 'play', title: 'Alerts' },
+  { path: '/play/rules', view: 'play', title: 'Pickleball rules' },
+  { path: '/play/court/[n]', view: 'play', title: 'Court link', example: '/play/court/1' },
   {
     path: '/play/enter/[id]',
     view: 'play',

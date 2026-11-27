@@ -17,6 +17,7 @@ import { draw } from './draw';
 import { enquiries } from './enquiries';
 import { entries } from './entries';
 import { matches } from './matches';
+import { media } from './media';
 import { resolving } from './not-implemented';
 import { organiser } from './organiser';
 import { payments } from './payments';
@@ -46,6 +47,7 @@ export const supabaseClient: ApiClient = {
   setup: resolving(setup),
   enquiries: resolving(enquiries),
   audit: resolving(audit),
+  media: resolving(media),
   organiser: resolving(organiser),
   realtime,
 };

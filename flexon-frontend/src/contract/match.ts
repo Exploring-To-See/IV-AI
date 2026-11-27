@@ -15,23 +15,25 @@ import {
 import { PlayerRefSchema } from './player';
 import { RoundSchema } from './round';
 import {
+  ForfeitStateSchema,
   MatchEventSchema,
   MatchResultSchema,
   MatchStateSchema,
   MatchStatsSchema,
   PairSchema,
-  RallyEventSchema,
   ScoringRulesSchema,
   SideSchema,
   SlotSourceSchema,
-  TimeoutEventSchema,
   WalkoverStateSchema,
   WindowStateSchema,
 } from './rules';
 import { TeamRefSchema } from './team-ref';
 
-/** Shown as "Scheduled", "Live, scoring open", "Completed, locked". */
-export const MatchStatusSchema = z.enum(['scheduled', 'live', 'completed']);
+/**
+ * Shown as "Scheduled", "Called to court", "Live, scoring open", "Completed, locked". `called`: the organiser
+ * called the match to its court (`calledAt`) and it has not started; the late-arrival clock runs (D-22).
+ */
+export const MatchStatusSchema = z.enum(['scheduled', 'called', 'live', 'completed']);
 export type MatchStatus = z.infer<typeof MatchStatusSchema>;
 
 /**
@@ -88,7 +90,7 @@ export const MatchSchema = z.object({
   sides: z.tuple([MatchSideSchema, MatchSideSchema]),
   rules: ScoringRulesSchema,
   firstServer: SideSchema,
-  /** When the organiser called the match to its court; the walkover clock runs from here (L-10). */
+  /** When the organiser called the match to its court; the late-arrival clock runs from here (D-22). */
   calledAt: InstantSchema.nullable(),
   startedAt: InstantSchema.nullable(),
   completedAt: InstantSchema.nullable(),
@@ -114,8 +116,14 @@ export const MatchViewSchema = MatchSchema.extend({
   plannedMinutes: z.number().int().min(1),
   refereeName: z.string().nullable(),
   streamUrl: UrlSchema.nullable(),
-  /** C-27: whether the organiser may award a walkover, and from when. Null once the match has started. */
+  /** C-27's one-step walkover, kept for views that have not moved to `forfeit`. Null once the match has started. */
   walkover: WalkoverStateSchema.nullable(),
+  /**
+   * D-22 late arrival, from the call: whether the organiser may award a game forfeit or a match forfeit now
+   * (`matches.awardGameForfeit`, `matches.awardMatchForfeit`), and when each becomes available. Null until the
+   * match is called and once it has started.
+   */
+  forfeit: ForfeitStateSchema.nullable(),
   isFollowed: z.boolean(),
 });
 export type MatchView = z.infer<typeof MatchViewSchema>;
@@ -161,11 +169,25 @@ export const UndoEventSchema = z.object({
 });
 
 /**
- * One tap on the scorer. Rallies and timeouts are the engine's log events. Every event has a `clientId`
- * made once on the scoring device (the idempotency key: the same event sent twice is stored once) and a
- * `seq` that orders the events of a match, so a replayed offline queue lands exactly once and in order.
+ * "Undo to" (Case 3-26): takes every rally from `from` (a rally's `clientId`) to the end out of the log;
+ * time-outs, penalties and the other events stay. `scoring.describeUndoTo` says what it removes first.
  */
-export const ScoreEventSchema = z.discriminatedUnion('type', [RallyEventSchema, TimeoutEventSchema, UndoEventSchema]);
+export const UndoToEventSchema = z.object({
+  type: z.literal('undo_to'),
+  clientId: z.string().min(1),
+  seq: z.number().int().min(0),
+  at: InstantSchema,
+  from: z.string().min(1),
+});
+
+/**
+ * One tap on the scorer: every event kind of the engine's log (rally, time-out of any kind, the pre-match
+ * setup, a game's starting servers, an end change, a penalty, a retirement, a game or match forfeit), an undo
+ * of the last rally, or an undo to an earlier rally. Every event has a `clientId` made once on the scoring
+ * device (the idempotency key: the same event sent twice is stored once) and a `seq` that orders the events of
+ * a match, so a replayed offline queue lands exactly once and in order.
+ */
+export const ScoreEventSchema = z.discriminatedUnion('type', [...MatchEventSchema.options, UndoEventSchema, UndoToEventSchema]);
 export type ScoreEvent = z.infer<typeof ScoreEventSchema>;
 
 /**
@@ -250,6 +272,17 @@ export const MovePreviewSchema = z.object({
   tie: z.object({ tieId: TieIdSchema, startsAt: InstantSchema, window: WindowStateSchema }).nullable(),
 });
 export type MovePreview = z.infer<typeof MovePreviewSchema>;
+
+/** A late-arrival forfeit (D-22): `side` is the side that has not reported. */
+export const ForfeitInputSchema = z.object({
+  matchId: MatchIdSchema,
+  side: SideSchema,
+  reason: z.string().min(3).max(200),
+});
+/** What "Undo to" would remove: from the rally with this `clientId` to the end. */
+export const UndoToInputSchema = z.object({ matchId: MatchIdSchema, from: z.string().min(1) });
+/** The referee's confirm step: the score calls that go, and the sentence ("Remove 2 rallies: 4–2–2, 5–2–2"). */
+export const UndoToPreviewSchema = z.object({ removedCount: z.number().int().min(0), calls: z.array(z.string()), text: z.string() });
 
 export const WalkoverInputSchema = z.object({
   matchId: MatchIdSchema,

@@ -37,6 +37,9 @@ export const MessageIdSchema = id('MessageId');
 export type MessageId = z.infer<typeof MessageIdSchema>;
 export const CodeRequestIdSchema = id('CodeRequestId');
 export type CodeRequestId = z.infer<typeof CodeRequestIdSchema>;
+/** A stored photo (D-25). */
+export const MediaIdSchema = id('MediaId');
+export type MediaId = z.infer<typeof MediaIdSchema>;
 /**
  * One scoring device (an installation of the web app), stable across reloads. It holds the scorer lock of a
  * match. Not the `clientId` of a score event: that is the id of one event (see `rules.ts`).

@@ -8,10 +8,12 @@ import {
   CourtNumberSchema,
   EntryIdSchema,
   MatchIdSchema,
+  MediaIdSchema,
   PlayerIdSchema,
   TeamIdSchema,
   TournamentIdSchema,
 } from './ids';
+import { GALLERY_MAX, MediaRefSchema } from './media';
 import { RoundSchema } from './round';
 import {
   EntryOfferSchema,
@@ -123,6 +125,10 @@ export const TournamentSchema = z.object({
   categories: z.array(CategorySchema),
   extraRules: z.array(z.object({ label: z.string().max(40), text: z.string().max(200) })),
   champions: z.array(ChampionSchema),
+  /** D-25: the photo on tiles, the header and share cards; null shows the court art. */
+  coverPhotoId: MediaIdSchema.nullable(),
+  /** D-25: venue, courts, past editions and match-day photos, in the organiser's order. */
+  galleryIds: z.array(MediaIdSchema).max(GALLERY_MAX),
   publishedAt: InstantSchema.nullable(),
   schedulePublishedAt: InstantSchema.nullable(),
   resultsPublishedAt: InstantSchema.nullable(),
@@ -161,8 +167,33 @@ export const TournamentActionSchema = z.discriminatedUnion('kind', [
 ]);
 export type TournamentAction = z.infer<typeof TournamentActionSchema>;
 
+/**
+ * The registration link (D-25) as paths: the web app puts its own origin in front. The QR code and the
+ * share sheet are drawn by the web app from `entry`.
+ */
+export const TournamentLinksSchema = z.object({
+  /** The public tournament page, with Enter. */
+  page: z.string().regex(/^\/play\/t\/[^/]+$/),
+  /** Straight into the five-step entry for this tournament. */
+  entry: z.string().regex(/^\/play\/enter\/[^/]+$/),
+});
+/** What the share message is made of; the sentence itself lives in `src/copy`, with the link from `links.entry`. */
+export const TournamentShareSchema = z.object({
+  name: z.string(),
+  startsOn: LocalDateSchema,
+  endsOn: LocalDateSchema,
+  venueName: z.string(),
+  /** The lowest fee among the offered categories; null when none is offered. */
+  feeFromPaise: PaiseSchema.nullable(),
+  feeUnit: FeeUnitSchema.nullable(),
+});
+
 /** What read methods return: the stored tournament plus everything that is derived (C-13, C-17, C-36). */
-export const TournamentViewSchema = TournamentSchema.extend({
+export const TournamentViewSchema = TournamentSchema.omit({ coverPhotoId: true, galleryIds: true }).extend({
+  coverPhoto: MediaRefSchema.nullable(),
+  gallery: z.array(MediaRefSchema).max(GALLERY_MAX),
+  links: TournamentLinksSchema,
+  share: TournamentShareSchema,
   categories: z.array(CategoryViewSchema),
   /** The whole tournament: the sum of its categories. */
   places: PlacesSchema,
@@ -210,10 +241,17 @@ export const TournamentDraftSchema = z.object({
   league: LeagueSettingsSchema.nullable(),
   categories: z.array(CategoryDraftSchema).min(1),
   form: RegistrationFormSchema,
+  /** D-25: photos uploaded in the wizard with the draft's `clientId` as their owner. */
+  coverPhotoId: TournamentSchema.shape.coverPhotoId.optional(),
+  galleryIds: TournamentSchema.shape.galleryIds.optional(),
 });
 export type TournamentDraft = z.infer<typeof TournamentDraftSchema>;
 
-/** Partial update of the details and format after publishing. */
+/**
+ * Partial update of the details and format after publishing. Photos are free at any time, also after the
+ * event (records): `coverPhotoId` sets or (null) removes the cover; `galleryIds` is the whole gallery in order,
+ * so adding, reordering and removing are one call.
+ */
 export const TournamentPatchSchema = z.object({
   tournamentId: TournamentIdSchema,
   patch: TournamentDraftSchema.omit({ clientId: true, type: true, categories: true, form: true })

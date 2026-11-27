@@ -2,6 +2,7 @@
 import type { Player } from '../../../contract';
 import { type Ctx, categoryOf, contactOf, includesText, need, page, playerName, playerOf, tournamentOf } from '../ctx';
 import { isOver } from '../domain/entries';
+import { photoUrlOf } from '../domain/media';
 import { playerView, resultsOf } from '../views';
 
 import type { Handlers } from './types';
@@ -9,6 +10,11 @@ import type { Handlers } from './types';
 const winRate = (player: Player) => (player.stats.played === 0 ? 0 : player.stats.won / player.stats.played);
 const me = (ctx: Ctx) => need(ctx.db.players.find((p) => p.id === ctx.session?.playerId), 'player profile');
 const myProfile = (ctx: Ctx) => ({ player: me(ctx), contact: contactOf(ctx.db, me(ctx).id) });
+/** The profile as read methods give it: an uploaded photo as its URL. */
+const shown = (ctx: Ctx) => {
+  const { player, contact } = myProfile(ctx);
+  return { player: { ...player, photoUrl: photoUrlOf(ctx.db, player.photoUrl) }, contact };
+};
 
 const REACHED = { final: 'final', semi_final: 'semi_final', quarter_final: 'quarter_final', knockout: 'group', group: 'group', tie: 'group' } as const;
 const DEPTH = ['group', 'quarter_final', 'semi_final', 'final'] as const;
@@ -82,7 +88,7 @@ export const players: Handlers<'players'> = {
     };
   },
 
-  getMe: (_input, ctx) => myProfile(ctx),
+  getMe: (_input, ctx) => shown(ctx),
 
   updateMe: (input, ctx) => {
     const { player, contact } = myProfile(ctx);
@@ -92,6 +98,6 @@ export const players: Handlers<'players'> = {
     if (email !== undefined) contact.emailVerifiedAt = null;
     const user = ctx.db.users.find((u) => u.id === ctx.session?.userId);
     if (user) user.name = player.name;
-    return myProfile(ctx);
+    return shown(ctx);
   },
 };

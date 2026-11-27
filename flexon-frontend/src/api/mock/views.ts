@@ -36,6 +36,7 @@ import { walkoverState, windowState } from '../../lib/window';
 
 import { type Ctx, categoryOf, formOf, isOrganiser, logOf, ownsTeam, playerName } from './ctx';
 import type { Db } from './db';
+import { mediaRefById, photoUrlOf } from './domain/media';
 import { daysBetween, venueDate } from './time';
 
 type In<S extends z.ZodType> = z.input<S>;
@@ -57,7 +58,7 @@ export function scoreOf(db: Db, match: Match): MatchState {
 
 export const playerRef = (db: Db, id: string) => {
   const player = db.players.find((p) => p.id === id);
-  return { id, name: player?.name ?? id, photoUrl: player?.photoUrl ?? null };
+  return { id, name: player?.name ?? id, photoUrl: photoUrlOf(db, player?.photoUrl ?? null) };
 };
 export const teamRef = (db: Db, teamId: string | null): TeamRef | null => {
   const team = db.teams.find((t) => t.id === teamId);
@@ -198,7 +199,7 @@ export function teamView(ctx: Ctx, team: Team): In<typeof TeamViewSchema> {
       return {
         ...member,
         name: player?.name ?? member.playerId,
-        photoUrl: player?.photoUrl ?? null,
+        photoUrl: photoUrlOf(db, player?.photoUrl ?? null),
         mobile: mayReadContacts ? mobileOf(member.playerId) : null,
         isInNextLineup: picked.includes(member.playerId),
       };
@@ -225,6 +226,7 @@ export function resultsOf(db: Db, playerId: string): { match: Match; side: Side 
 export function playerView(db: Db, player: Player): In<typeof PlayerViewSchema> {
   return {
     ...player,
+    photoUrl: photoUrlOf(db, player.photoUrl),
     form: resultsOf(db, player.id)
       .slice(0, 5)
       .map(({ match, side }) => (match.result?.winner === side ? 'W' : 'L')),
@@ -289,8 +291,15 @@ export function tournamentView(ctx: Ctx, tournament: Tournament): In<typeof Tour
   });
   const today = venueDate(ctx.now, tournament.venue.timeZone);
   const of = daysBetween(tournament.startsOn, tournament.endsOn) + 1;
+  const { coverPhotoId, galleryIds, ...stored } = tournament;
+  const cheapest = categories.filter((c) => c.isOffered).sort((a, b) => a.feePaise - b.feePaise)[0];
+  const path = encodeURIComponent(tournament.id);
   return {
-    ...tournament,
+    ...stored,
+    coverPhoto: mediaRefById(db, coverPhotoId),
+    gallery: galleryIds.flatMap((id) => mediaRefById(db, id) ?? []),
+    links: { page: `/play/t/${path}`, entry: `/play/enter/${path}` },
+    share: { name: tournament.name, startsOn: tournament.startsOn, endsOn: tournament.endsOn, venueName: tournament.venue.name, feeFromPaise: cheapest?.feePaise ?? null, feeUnit: cheapest?.feeUnit ?? null },
     categories,
     places: total,
     entryPhase: phase,

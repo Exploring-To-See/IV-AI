@@ -37,6 +37,7 @@ import { auth } from './handlers/auth';
 import { draw } from './handlers/draw';
 import { entries } from './handlers/entries';
 import { matches } from './handlers/matches';
+import { media, readUpload } from './handlers/media';
 import { audit, enquiries, organiser } from './handlers/misc';
 import { payments } from './handlers/payments';
 import { players } from './handlers/players';
@@ -206,7 +207,7 @@ function sessionMemory(): TabMemory {
   };
 }
 
-const handlers = { auth, tournaments, entries, players, teams, matches, scoring, draw, schedule, alerts, payments, setup, enquiries, audit, organiser } satisfies { [N in ApiNamespace]: Handlers<N> };
+const handlers = { auth, tournaments, entries, players, teams, matches, scoring, draw, schedule, alerts, payments, setup, enquiries, audit, media, organiser } satisfies { [N in ApiNamespace]: Handlers<N> };
 type AnyHandler = (input: unknown, ctx: Ctx) => unknown;
 
 let tabCount = 0;
@@ -233,6 +234,16 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
   let saveTimer: ReturnType<typeof setTimeout> | null = null;
   const subscriptions = new Map<string, Set<{ handler: (event: never) => void }>>();
   const statusHandlers = new Set<(status: RealtimeStatus) => void>();
+  /** The JSON of each text cell (a photo's bytes), kept while the text is the same: megabytes are not written out on every call. */
+  const texts = new Map<string, [value: string, text: string]>();
+  function textOf(key: string, value: unknown): string {
+    if (typeof value !== 'string') return JSON.stringify(value);
+    const known = texts.get(key);
+    if (known?.[0] === value) return known[1];
+    const text = JSON.stringify(value);
+    texts.set(key, [value, text]);
+    return text;
+  }
 
   // ---------- the store ----------
 
@@ -253,7 +264,7 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     // The matchday rolls: a store saved on another day is yesterday's tournament, so it starts again (D-04).
     if (!meta || meta.version !== VERSION || meta.matchday !== today) return false;
     const keys = (await storage.keys(CELL_PREFIX)).map((key) => key.slice(CELL_PREFIX.length));
-    const draft = { logs: {}, runtime: {} } as unknown as Db;
+    const draft = { logs: {}, mediaData: {}, runtime: {} } as unknown as Db;
     const cells = await Promise.all(
       keys.map(async (key) => {
         const schema = cellSchema(key);
@@ -304,7 +315,7 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     for (const [key, value] of cellsOf(db)) {
       const kept = committed.get(key);
       if (kept === undefined) applyCell(db, key, undefined);
-      else if (JSON.stringify(value) !== kept) applyCell(db, key, JSON.parse(kept));
+      else if (textOf(key, value) !== kept) applyCell(db, key, JSON.parse(kept));
     }
     for (const [key, kept] of committed) if (!cellsOf(db).has(key)) applyCell(db, key, JSON.parse(kept));
   }
@@ -314,7 +325,7 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     const cells = cellsOf(db);
     const changed: Record<string, string | null> = {};
     for (const [key, value] of cells) {
-      const text = JSON.stringify(value);
+      const text = textOf(key, value);
       // A reset sends every cell: another tab's store may differ in ways this tab never saw.
       if (!isReset && committed.get(key) === text) continue;
       committed.set(key, text);
@@ -544,6 +555,9 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
   const table = handlers as unknown as Record<string, Record<string, AnyHandler | undefined>>;
   const namespaces = Object.fromEntries((Object.keys(apiSpec) as ApiNamespace[]).map((namespace) => [namespace, bind(namespace, apiSpec[namespace], table[namespace] ?? {})]));
   // Typed by `handlers satisfies Handlers<N>` above; here the methods are only wrapped by name.
+  // A handler is synchronous, so a photo sent as a Blob is read into a data URL before the call.
+  const upload = namespaces.media?.upload;
+  if (namespaces.media && upload) namespaces.media.upload = async (input: unknown) => upload(await readUpload(input));
   const client = { adapter: 'mock', ...namespaces, auth: { ...namespaces.auth, ...bind('auth', mockOnlySpec.auth, table.auth ?? {}) }, realtime } as unknown as ApiClient;
 
   // ---------- controls ----------

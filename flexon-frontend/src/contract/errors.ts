@@ -40,6 +40,9 @@ export const ApiErrorCodeSchema = z.enum([
   'payment_cancelled',
   'payment_pending',
   'refund_not_allowed',
+  // photos
+  'unsupported_type',
+  'too_large',
   // system
   'not_implemented',
   'network',

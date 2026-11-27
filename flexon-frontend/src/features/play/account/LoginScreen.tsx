@@ -94,11 +94,13 @@ export function LoginScreen() {
               {loginCopy.codeTitle}
             </Text>
             <CodeStep
+              key={request.request.id}
               request={request.request}
               receivedAt={request.at}
               channelName={loginCopy.channels[request.request.channel]}
               onRequest={(r) => setRequest({ request: r, at: Date.now() })}
               onVerified={done}
+              onRenew={() => void send()}
               submitLabel={loginCopy.verify}
             />
             <View className="mt-4 self-start">

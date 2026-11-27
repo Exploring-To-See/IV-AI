@@ -1,5 +1,5 @@
-import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { useApiMutation, useApiQuery, useSession } from '@/api/hooks';
@@ -52,6 +52,8 @@ function PlayerAlerts() {
   const mark = markRead.mutate;
   // What was unread when it arrived stays marked "New" for this visit, while the bell clears at once.
   const [fresh, setFresh] = useState<ReadonlySet<string>>(new Set());
+  // Leaving the view ends the visit: coming back, what was read shows as read.
+  useFocusEffect(useCallback(() => () => setFresh(new Set()), []));
   const items = q.data?.items ?? [];
   const arrived = items.filter((a) => !a.isRead && !fresh.has(a.id)).map((a) => a.id as string);
   if (arrived.length > 0) setFresh(new Set([...fresh, ...arrived]));

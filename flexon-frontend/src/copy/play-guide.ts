@@ -1,6 +1,7 @@
 /**
  * The "Pickleball rules" guide (PLAY-041, D-20), in FLEXON's own words. Generated once from
  * docs/rules/pickleball-guide.md: edit that file and regenerate, or edit here and copy the change back.
+ * The FLEXON section follows D-21 (official tie-breaks) and D-22 (official late arrival), which came after that file.
  * Inline: **bold**; rule numbers in brackets, such as (7.E), are rule numbers of the 2026 USA Pickleball rulebook.
  */
 export type GuideListItem = { text: string; indent?: boolean };
@@ -817,12 +818,12 @@ export const guideSections: GuideSection[] = [
           ['Timeouts', '2 per side per game, 1 minute each'],
           [
             'Late arrival',
-            'The organiser can give a walkover 10 minutes after the match is called. It is never given automatically',
+            'Counted from the call: the organiser can give a game forfeit at 10 minutes and a match forfeit at 15 (at 10 in a one-game match). It is never given automatically (18.F)',
           ],
           ['Group table', '2 table points for a win'],
           [
             'Ties in the table',
-            "Head to head (only when two are level), then game difference, then point difference, then points scored, then the organiser's decision",
+            'Matches won, then head to head among all tied teams, point difference over all games, point difference in head-to-head games, point difference against the next-highest team, then points scored. Game difference is not used (15.B.4)',
           ],
           ['Knockout', 'Group winners play runners-up from another group'],
           [
@@ -844,12 +845,6 @@ export const guideSections: GuideSection[] = [
           {
             kind: 'ul',
             items: [
-              {
-                text: '**Ties in the table.** The rulebook uses head to head among all tied teams, then point difference across all games, then point difference in games between the tied teams, then point difference against the next team up, then points scored (15.B.4). FLEXON uses its own order, shown above.',
-              },
-              {
-                text: '**Late arrival.** The rulebook gives away one game at 10 minutes and the whole match at 15 minutes in a match of several games (18.F). FLEXON lets the organiser give the match as a walkover from 10 minutes.',
-              },
               {
                 text: "**Timeouts in games to 21.** The rulebook allows 3 (21.A). FLEXON's standard setting is 2.",
               },

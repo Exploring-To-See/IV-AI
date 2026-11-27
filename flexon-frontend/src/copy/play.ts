@@ -162,7 +162,7 @@ export const play = {
     // Standings
     group: (label: string) => label,
     standingsNote: (points: number, qualifiers: number) =>
-      `${points} table ${points === 1 ? 'point' : 'points'} a win. The top ${qualifiers} of each group go through (green edge). Ties are split by head to head, then game difference, then point difference.`,
+      `${points} table ${points === 1 ? 'point' : 'points'} a win. The top ${qualifiers} of each group go through (green edge). Ties: matches won, then head to head among all tied pairs, point difference over all games, point difference in head-to-head games, point difference against the next-highest pair, then points scored.`,
     leagueNote: (points: number, playoff: number) =>
       `${points} table ${points === 1 ? 'point' : 'points'} a tie won. The top ${playoff} play the playoffs (green edge).`,
     noDraw: 'The draw for this category is not made yet. Standings show here once it is.',
@@ -185,10 +185,11 @@ export const play = {
     rulesFormats: { doubles: 'Doubles', singles: 'Singles' } as Record<string, string>,
     appliesTo: (names: string) => names,
     standingsRule: (points: number) =>
-      `${points} ${points === 1 ? 'point' : 'points'} a win. Ties are split by head to head, game difference and point difference.`,
+      `${points} ${points === 1 ? 'point' : 'points'} a win. Ties are split by head to head among all tied teams, point difference over all games, head-to-head point difference, point difference against the next-highest team and points scored.`,
     standingsLabel: 'Standings',
     lateLabel: 'Late arrival',
-    lateRule: (minutes: number) => `Walkover ${minutes} minutes after the call. The organiser gives it; it is never automatic.`,
+    lateRule: (minutes: number) =>
+      `Counted from the call: game forfeit ${minutes} minutes after the call, match forfeit at 15 (${minutes} in a one-game match). The organiser decides; it is never automatic.`,
     timeoutsLabel: 'Timeouts',
     timeoutsRule: (n: number, seconds: number) => `${n} per side per game, ${seconds === 60 ? '1 minute' : `${seconds} seconds`} each`,
     knockoutLabel: 'Knockout',

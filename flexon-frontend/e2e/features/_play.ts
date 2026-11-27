@@ -12,6 +12,7 @@ import path from 'node:path';
 import { expect, type Page, type TestInfo } from '@playwright/test';
 
 import { createTestMock, type TestMock } from '../../src/api/mock/__tests__/harness';
+import type { RegistrationForm } from '../../src/contract';
 
 export const AARAV = { mobile: '9830012345', name: 'Aarav Sen' };
 export const NEW_PLAYER = { mobile: '9876543210', name: 'Test Player' };
@@ -145,4 +146,108 @@ export async function peek<T>(page: Page, fn: (mock: TestMock) => Promise<T>): P
 export async function go(page: Page, url: string): Promise<void> {
   await page.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
   await page.goto(url);
+}
+
+export const XD30 = 'diwali-xd30';
+export const MD35 = 'diwali-md35';
+export const TANVI = { name: 'Tanvi Shah', mobile: '9830040097' };
+
+/** Step 1: choose a category and continue. */
+export async function chooseCategory(page: Page, categoryId: string): Promise<void> {
+  await page.getByTestId(`category-${categoryId}`).click();
+  await page.getByTestId('enter-continue').click();
+  await expect(page.getByTestId('enter-step-of')).toHaveText(/Step 2 of/);
+}
+
+/** Step 2: the details Diwali asks for. Name and mobile only when they are not pre-filled. */
+export async function fillDetails(page: Page, who?: { name: string; mobile: string }): Promise<void> {
+  if (who) {
+    await page.getByTestId('field-name').locator('input').fill(who.name);
+    await page.getByTestId('field-mobile').locator('input').fill(who.mobile);
+  }
+  const email = page.getByTestId('field-email').locator('input');
+  if ((await email.count()) > 0 && !(await email.inputValue())) await email.fill('player@example.com');
+  const gender = page.getByTestId('field-gender-trigger');
+  if ((await gender.count()) > 0 && (await gender.getAttribute('aria-label'))?.endsWith('Choose one')) {
+    await gender.click();
+    await page.getByRole('radio', { name: 'Woman', exact: true }).click();
+  }
+  await page.getByTestId('enter-continue').click();
+  await expect(page.getByTestId('enter-step-of')).toHaveText(/Step 3 of/);
+}
+
+/** Step 3: continue when verified, or paste the demo code and verify. */
+export async function verifyStep(page: Page): Promise<void> {
+  const done = page.getByTestId('verify-done');
+  const step = page.getByTestId('code-step');
+  await expect(done.or(step)).toBeVisible();
+  if (await done.isVisible()) await page.getByTestId('enter-continue').click();
+  else {
+    await page.getByTestId('demo-paste').click();
+    await page.getByTestId('code-verify').click();
+  }
+  await expect(page.getByTestId('enter-step-of')).toHaveText(/Step 4 of/);
+}
+
+/** Step 4: the partner, or "find me a partner". */
+export async function partnerStep(page: Page, partner: { name: string; mobile: string } | 'find'): Promise<void> {
+  if (partner === 'find') await page.getByTestId('partner-find').click();
+  else {
+    await page.getByTestId('partner-name').locator('input').fill(partner.name);
+    await page.getByTestId('partner-mobile').locator('input').fill(partner.mobile);
+  }
+  await page.getByTestId('enter-continue').click();
+  await expect(page.getByTestId('enter-step-of')).toHaveText(/Step 5 of/);
+}
+
+/** Steps 1 to 4 for Aarav (logged in) or a new player, ending on Pay. */
+export async function toPay(page: Page, opts: { category?: string; who?: { name: string; mobile: string }; partner?: { name: string; mobile: string } | 'find' } = {}): Promise<void> {
+  await go(page, '/play/enter/diwali');
+  await chooseCategory(page, opts.category ?? XD30);
+  await fillDetails(page, opts.who);
+  await verifyStep(page);
+  await partnerStep(page, opts.partner ?? TANVI);
+}
+
+/** Ticks the box, pays, and in the checkout pays by `method` (UPI on desktop: "I have paid"). */
+export async function pay(page: Page, method: 'upi' | 'card' | 'netbanking' = 'upi'): Promise<void> {
+  const tick = page.getByTestId('pay-accept');
+  if ((await tick.getAttribute('aria-checked')) !== 'true') await tick.click();
+  await page.getByTestId('enter-pay').click();
+  await expect(page.getByTestId('checkout')).toBeVisible();
+  if (method === 'upi') {
+    const desk = page.getByTestId('upi-paid');
+    if (await desk.isVisible()) await desk.click();
+    else await page.getByTestId('upi-app-googlepay').click();
+  } else if (method === 'card') {
+    await page.getByTestId('checkout-method').getByRole('radio', { name: 'Card' }).click();
+    await page.getByTestId('card-number').locator('input').fill('4111111111111111');
+    await page.getByTestId('card-expiry').locator('input').fill('12/29');
+    await page.getByTestId('card-cvv').locator('input').fill('123');
+    await page.getByTestId('card-pay').click();
+  } else {
+    await page.getByTestId('checkout-method').getByRole('radio', { name: 'Net banking' }).click();
+    await page.getByTestId('bank-select-trigger').click();
+    await page.getByRole('radio', { name: 'HDFC Bank' }).click();
+    await page.getByTestId('bank-pay').click();
+  }
+}
+
+/** Places taken in a Diwali category, as the API has it. */
+export const placesOf = (page: Page, categoryId: string) =>
+  peek(page, async (mock) => {
+    const t = await mock.api.tournaments.get({ tournamentId: 'diwali' });
+    return t.ok ? (t.data.categories.find((c) => c.id === categoryId)?.places.taken ?? -1) : -1;
+  });
+
+/** Changes Diwali's entry controls or form fields as the organiser. */
+export async function diwaliForm(page: Page, change: (form: RegistrationForm) => void): Promise<void> {
+  await backend(page, async (mock) => {
+    const api = await asOrganiser(mock);
+    const form = await api.tournaments.getForm({ tournamentId: 'diwali' });
+    if (!form.ok) throw new Error(form.error.message);
+    change(form.data);
+    const r = await api.tournaments.updateForm({ tournamentId: 'diwali', form: form.data as never });
+    if (!r.ok) throw new Error(r.error.message);
+  });
 }

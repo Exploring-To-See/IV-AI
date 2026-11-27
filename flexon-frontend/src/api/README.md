@@ -9,6 +9,7 @@ The typed client that every view reads and writes through (decision L-05): one i
 | `mock/seed/` | `buildSeed(now)`: the Kolkata dataset as one relational store, true at 12:06 PM on the rolling matchday (D-04, D-C3). Tests in `mock/seed/__tests__`. |
 | `mock/` | The mock adapter: every method over an in-memory store, with permissions as row-level security will enforce them, the rolling clock, the live-score ticker, realtime, tab sync and `mockControls` on `globalThis.__FLEXON_MOCK__`. See `mock/README.md`. |
 | `supabase/` | The stub: every method signed, with a comment naming its tables, RPC or Edge Function, its access rule and its realtime channel. Each throws `NotImplemented`; callers get the typed `not_implemented` error (D-C2). No key, address or token lives here. |
+| `media/` | `resizeImage(file, purpose, { crop })`: the photo resized on the device before `media.upload` (D-25, D-C21); `fit.ts` holds the sizing rules. Native builds get `resize.native.ts`, a stub. |
 | `hooks/` | The React hooks views use: `ApiProvider`, queries, mutations, `useSession`, `useRallyQueue`, realtime to cache. See `hooks/README.md`. |
 | `__tests__/contract.test.ts` | Both adapters satisfy `ApiClient`; every answer parses against its schema; no response holds a PIN or a code; `docs/api-contract.md` is up to date. |
 

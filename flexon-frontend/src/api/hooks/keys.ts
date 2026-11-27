@@ -70,6 +70,7 @@ export const STALE_AFTER: Record<ApiNamespace, readonly ApiNamespace[]> = {
   setup: ['setup', 'matches', 'organiser', 'audit'],
   enquiries: ['enquiries'],
   audit: [],
+  media: ['media', 'tournaments', 'teams', 'players'],
   organiser: [],
 };
 /** Writes that happen many times a minute and are told by realtime: they make nothing stale by themselves. */

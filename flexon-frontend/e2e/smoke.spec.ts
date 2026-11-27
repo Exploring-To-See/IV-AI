@@ -9,7 +9,6 @@ import { expect, test, type ConsoleMessage, type Page } from '@playwright/test';
 
 const views = [
   { path: '/', title: 'FLEXON home' },
-  { path: '/play', title: 'Play home' },
   { path: '/organiser', title: 'Organiser login' },
   { path: '/ref', title: 'Referee login (court and PIN)' },
   { path: '/owner', title: 'Team owner login' },
@@ -101,7 +100,8 @@ test('/admin redirects to /organiser', async ({ page }) => {
 
 test('the theme override wins over the device scheme', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/play');
+  // A view that is still a placeholder (Play has its own views and specs in e2e/features).
+  await page.goto('/builds');
   const screen = page.getByTestId('placeholder-screen');
   const background = () => screen.evaluate((el) => getComputedStyle(el).backgroundColor);
 

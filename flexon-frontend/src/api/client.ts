@@ -78,6 +78,9 @@ import {
   MatchRefInputSchema,
   MatchStatsViewSchema,
   MatchViewSchema,
+  MediaFilterSchema,
+  MediaRefInputSchema,
+  MediaRefSchema,
   MergeFollowsInputSchema,
   MoneyScopeSchema,
   MoveMatchInputSchema,
@@ -165,6 +168,7 @@ import {
   UpdateSquadPlayerInputSchema,
   UpdateStreamsInputSchema,
   UpdateTeamInputSchema,
+  UploadMediaInputSchema,
   UpsertCourtInputSchema,
   VerifyCodeInputSchema,
   WalkoverInputSchema,
@@ -244,9 +248,15 @@ export const apiSpec = {
     countByFormat: read(None, z.array(FormatCountSchema), anyone),
     /** The six sports; only pickleball is live (L-09). */
     listSports: read(None, z.array(SportSchema), anyone),
-    /** Publishes a new tournament from the wizard's six steps. Organiser only. Safe to repeat: the same `clientId` answers the tournament it made. */
+    /**
+     * Publishes a new tournament from the wizard's six steps; photos uploaded for the draft's `clientId` move to it.
+     * Organiser only. Safe to repeat: the same `clientId` answers the tournament it made.
+     */
     create: write(TournamentDraftSchema, TournamentViewSchema, organiser),
-    /** Changes details and format after publishing; only the fields sent change. Organiser only. Safe to repeat. */
+    /**
+     * Changes details, format and photos after publishing; only the fields sent change. Photos stay free after
+     * the event; a cover or gallery id must be a photo of this tournament for that purpose. Organiser only. Safe to repeat.
+     */
     update: write(TournamentPatchSchema, TournamentViewSchema, organiser, ['invalid_state']),
     /** Replaces the category list. A category with entries cannot be removed (`conflict`). Organiser only. */
     saveCategories: write(SaveCategoriesInputSchema, TournamentViewSchema, organiser, ['conflict']),
@@ -577,6 +587,27 @@ export const apiSpec = {
     list: read(paged(AuditFilterSchema.shape), pageOf(AuditEntrySchema), organiser),
   },
 
+  media: {
+    /**
+     * Stores one photo (D-25) for a purpose and an owner and answers it with its URL; resize it first with
+     * `resizeImage` (`src/api/media`). JPEG, PNG or WebP only (`unsupported_type`, also when the bytes are not
+     * the type they say), up to 8 MB (`too_large`). Covers and gallery photos: organiser only, for a tournament
+     * or a wizard draft's `clientId`. Entry photos: the player for themselves (owner: own player id), or an
+     * organiser. Squad photos: the team's owner for own team, or an organiser. A photo is used by passing its id on.
+     */
+    upload: write(UploadMediaInputSchema, MediaRefSchema, payer, ['unsupported_type', 'too_large', 'access_paused']),
+    /**
+     * Deletes a photo and takes it off the tournament, gallery or player it was on. Who may: as `upload` for the
+     * same photo. Safe to repeat: a photo already gone is `not_found`.
+     */
+    remove: write(MediaRefInputSchema, DoneSchema, payer, ['access_paused']),
+    /**
+     * An owner's photos, newest first. Tournament photos: anyone once the tournament is published (organisers
+     * also drafts). Squad photos: anyone. Entry photos: the player themselves and organisers.
+     */
+    list: read(paged(MediaFilterSchema.shape), pageOf(MediaRefSchema), anyone),
+  },
+
   organiser: {
     /**
      * The day board: the tiles and the "up next" queue of one tournament (the day's biggest unless one is
@@ -634,6 +665,7 @@ export type PaymentsApi = Namespace<ApiSpec['payments']>;
 export type SetupApi = Namespace<ApiSpec['setup']>;
 export type EnquiriesApi = Namespace<ApiSpec['enquiries']>;
 export type AuditApi = Namespace<ApiSpec['audit']>;
+export type MediaApi = Namespace<ApiSpec['media']>;
 export type OrganiserApi = Namespace<ApiSpec['organiser']>;
 
 export interface ApiClient {
@@ -653,6 +685,7 @@ export interface ApiClient {
   readonly setup: SetupApi;
   readonly enquiries: EnquiriesApi;
   readonly audit: AuditApi;
+  readonly media: MediaApi;
   readonly organiser: OrganiserApi;
   readonly realtime: RealtimeApi;
 }

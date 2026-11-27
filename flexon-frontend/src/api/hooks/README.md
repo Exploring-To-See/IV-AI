@@ -41,6 +41,10 @@ State machine 6. Every tap is saved to the device first and sent second.
 
 `tap({ type: 'rally', winner })`, `tap({ type: 'timeout', side })`, `undo()`, `confirm()` and `retry()` answer a `Result`; a tap the device could not save is refused and the score does not change. Sending is retried on the browser's `online` event, on focus, when realtime reconnects and every five seconds; with `court` the hook also sends the referee's heartbeat.
 
+## Photos
+
+`resizeImage(file, purpose, { crop })` (from `@/api/hooks`), then `useApiMutation('media', 'upload')` with `{ purpose, ownerId, ...resized.data }`. Use the answer's `id`: a tournament's `coverPhotoId` and `galleryIds` through `tournaments.update` (in the wizard, the draft's `clientId` is the owner and the ids go in the draft), a squad player's `photoId`, the entry form's `answers.photo`. Show `url`. Refusals are `unsupported_type` and `too_large`, from the resize already.
+
 ## Static export
 
 Rendering a hook on the server touches no storage, channel or network: queries and subscriptions start in effects. Dynamic screens still read route params after `useHydrated()` (CLAUDE.md rule 11) and pass `{ enabled: hydrated }`.

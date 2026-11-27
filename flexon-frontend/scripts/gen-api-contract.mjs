@@ -65,6 +65,9 @@ function show(schema, expand = false, indent = '') {
       return d.options.map((option) => show(option, false, indent)).join(' | ');
     case 'lazy':
       return 'Json';
+    case 'custom':
+      // A custom schema says what it is through `.describe()` (the upload's `Blob`).
+      return schema.description ?? 'unknown';
     case 'object': {
       const fields = Object.entries(d.shape).map(([key, field]) => `${key}${isOptional(field) ? '?' : ''}: ${show(field, false, `${indent}  `)}`);
       if (fields.length === 0) return '{}';

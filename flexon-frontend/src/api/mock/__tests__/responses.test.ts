@@ -6,7 +6,7 @@ import { resultOf } from '../../../contract';
 import { type ApiNamespace, type MethodSpec, apiSpec, mockOnlySpec } from '../../client';
 import { buildSeed } from '../seed';
 
-import { AARAV, MINUTE, NEW_MOBILE, NOON, ORGANISER_EMAIL, TANVI, type TestClient, createTestMock, draft, loginWithCode, must, playOut, refusal } from './harness';
+import { AARAV, MINUTE, NEW_MOBILE, NOON, ORGANISER_EMAIL, TANVI, type TestClient, createTestMock, draft, loginWithCode, must, photo, playOut, refusal } from './harness';
 
 const seed = buildSeed(new Date(NOON));
 const mobileOf = (playerId: string) => seed.contacts.find((c) => c.playerId === playerId)?.mobile ?? '';
@@ -133,6 +133,12 @@ describe('the mock adapter: every response', () => {
     const cup = await must(api.tournaments.create(draft()));
     expect(cup.progress.done).toBe(2);
     await must(api.tournaments.update({ tournamentId: cup.id, patch: { name: 'Test Cup 2026' } }));
+    // Its photos (D-25): a cover and a gallery photo, set, listed, and one taken away again.
+    const cover = await must(api.media.upload(photo('tournament_cover', cup.id)));
+    const shot = await must(api.media.upload(photo('tournament_gallery', cup.id)));
+    expect((await must(api.tournaments.update({ tournamentId: cup.id, patch: { coverPhotoId: cover.id, galleryIds: [shot.id] } }))).gallery.map((p) => p.id)).toEqual([shot.id]);
+    expect((await must(api.media.list({ ownerId: cup.id }))).items.map((p) => p.id)).toEqual([shot.id, cover.id]);
+    await must(api.media.remove({ mediaId: shot.id }));
     const category = cup.categories[0];
     await must(api.tournaments.saveCategories({ tournamentId: cup.id, categories: draft().categories.map((c) => ({ ...c, id: category?.id, maxEntries: 8 })) }));
     await must(api.tournaments.updateForm({ tournamentId: cup.id, form: draft().form }));
@@ -281,6 +287,6 @@ describe('the mock adapter: every response', () => {
 
     expect(misfits).toEqual([]);
     expect([...specs.keys()].filter((id) => !succeeded.has(id))).toEqual([]);
-    expect(specs.size).toBe(132);
+    expect(specs.size).toBe(135);
   });
 });

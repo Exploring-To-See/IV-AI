@@ -87,7 +87,8 @@ const PersonSchema = z.object({ name: z.string().min(1).max(80), mobile: PhoneSc
 
 /**
  * Steps 1, 2, 4 and 5 of the entry flow in one write; step 3 is `auth.verifyCode`. A full category answers
- * with a `waitlist` entry when the tournament allows it, otherwise `category_full`.
+ * with a `waitlist` entry when the tournament allows it, otherwise `category_full`. `answers.photo` is the id of
+ * an `entry_photo` the player uploaded with `media.upload` (D-25).
  */
 export const CreateEntryInputSchema = z.object({
   tournamentId: TournamentIdSchema,

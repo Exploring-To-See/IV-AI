@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { InstantSchema, PhoneSchema, UrlSchema } from './common';
-import { CourtNumberSchema, EntryIdSchema, MatchIdSchema, PlayerIdSchema, TeamIdSchema, TieIdSchema, TournamentIdSchema, UserIdSchema } from './ids';
+import { CourtNumberSchema, EntryIdSchema, MatchIdSchema, MediaIdSchema, PlayerIdSchema, TeamIdSchema, TieIdSchema, TournamentIdSchema, UserIdSchema } from './ids';
 import { MatchStatusSchema } from './match';
 import {
   FeeStateSchema,
@@ -174,6 +174,8 @@ export const AddSquadPlayerInputSchema = z.object({
   mobile: PhoneSchema,
   playsIn: PlaysInSchema,
   photoUrl: UrlSchema.nullable(),
+  /** A `squad_photo` uploaded for this team (D-25); it wins over `photoUrl`. */
+  photoId: MediaIdSchema.nullable().optional(),
 });
 /** "Only the player can change their number": no mobile here. */
 export const UpdateSquadPlayerInputSchema = z.object({
@@ -182,6 +184,8 @@ export const UpdateSquadPlayerInputSchema = z.object({
   name: z.string().min(1).max(80).optional(),
   playsIn: PlaysInSchema.optional(),
   photoUrl: UrlSchema.nullable().optional(),
+  /** A `squad_photo` uploaded for this team (D-25), or null to take the photo away; it wins over `photoUrl`. */
+  photoId: MediaIdSchema.nullable().optional(),
 });
 export const SquadPlayerRefInputSchema = z.object({ teamId: TeamIdSchema, playerId: PlayerIdSchema });
 /** The link in the WhatsApp invite; the token is the only secret. */

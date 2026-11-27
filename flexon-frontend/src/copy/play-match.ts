@@ -346,6 +346,7 @@ export const loginCopy = {
   code: 'Code',
   verify: 'Log in',
   resend: 'Resend code',
+  newCode: 'Send a new code',
   resendIn: (s: number) => `Resend in 0:${String(s).padStart(2, '0')}`,
   noResends: 'No more resends. Start again.',
   change: 'Change number or email',

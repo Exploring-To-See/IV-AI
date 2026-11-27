@@ -82,6 +82,10 @@ export const entries: Handlers<'entries'> = {
     // C-34: what the organiser set to Required must be answered; the locked fields are the entry itself.
     for (const field of fields) if (field.state === 'required' && !field.isLocked && !input.answers[field.key]?.trim()) fail('validation', `${field.key} is required`, `answers.${field.key}`);
     for (const question of questions) if (question.isRequired && !input.answers[question.id]?.trim()) fail('validation', `${question.label} is required`, `answers.${question.id}`);
+    // D-25: the photo answer is an entry photo this player uploaded.
+    const photoId = input.answers.photo?.trim();
+    const photo = db.media.find((m) => m.id === photoId);
+    if (photoId && fields.some((f) => f.key === 'photo' && f.state !== 'off') && (photo?.purpose !== 'entry_photo' || photo.ownerId !== me.id)) fail('validation', 'Upload your photo first', 'answers.photo');
 
     if (category.discipline === 'team') {
       const name = input.team?.name.trim() ?? fail('validation', 'Give the team a name', 'team.name');

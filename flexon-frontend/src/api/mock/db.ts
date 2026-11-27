@@ -8,6 +8,7 @@ import { z } from 'zod';
 import {
   CheckoutMethodSchema,
   CodeRequestSchema,
+  DataUrlSchema,
   DeviceIdSchema,
   EntryIdSchema,
   InstantSchema,
@@ -88,6 +89,7 @@ export function dbFromSeed(seed: Seed, tickerSeed = 2026): Db {
         audit: highest(seed.audit.map((a) => a.id)),
         alert: highest(seed.alerts.map((a) => a.id)),
         tie: highest(seed.ties.map((t) => t.id)),
+        media: highest(seed.media.map((m) => m.id)),
       },
       sessions: {},
       lastRole: null,
@@ -116,10 +118,10 @@ export function dbFromSeed(seed: Seed, tickerSeed = 2026): Db {
 }
 
 /**
- * The store cut into cells: one for each table, and one for each match log and each part of `runtime`, so a
- * rally saves and sends a few kilobytes, not the megabyte the store is.
+ * The store cut into cells: one for each table, and one for each match log, each photo's bytes and each part
+ * of `runtime`, so a rally saves and sends a few kilobytes, not the megabyte the store is.
  */
-const NESTED = ['logs', 'runtime'] as const;
+const NESTED = ['logs', 'mediaData', 'runtime'] as const;
 type Nested = (typeof NESTED)[number];
 const isNested = (table: string): table is Nested => (NESTED as readonly string[]).includes(table);
 
@@ -145,6 +147,7 @@ export function applyCell(db: Db, key: string, value: unknown): void {
 export function cellSchema(key: string): z.ZodType | null {
   const [table = '', inner] = key.split('/');
   if (table === 'logs' && inner) return z.array(MatchEventSchema);
+  if (table === 'mediaData' && inner) return DataUrlSchema;
   if (table === 'runtime' && inner) return (RuntimeSchema.shape as Record<string, z.ZodType>)[inner] ?? null;
   if (inner !== undefined || isNested(table)) return null;
   return (SeedSchema.shape as Record<string, z.ZodType>)[table] ?? null;
@@ -154,5 +157,6 @@ export function cellSchema(key: string): z.ZodType | null {
 export function emptyDb(seed: Seed): Db {
   const db = dbFromSeed(seed);
   db.logs = {};
+  db.mediaData = {};
   return db;
 }

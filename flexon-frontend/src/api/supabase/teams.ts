@@ -70,7 +70,7 @@ export const teams = {
     throw new NotImplemented('teams.addSquadPlayer');
   },
   /**
-   * Tables: `squad_members`, `players` (name, photo); `audit_log`. Access: `owns_team(team_id)` or the organiser
+   * Tables: `squad_members`, `players` (name, photo: `photo_media_id`, a `squad_photo` of this team in `media`); `audit_log`. Access: `owns_team(team_id)` or the organiser
    * role. Realtime: `team:{teamId}` (`squad`).
    */
   updateSquadPlayer: () => {

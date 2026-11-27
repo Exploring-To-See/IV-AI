@@ -105,6 +105,13 @@ export async function playOut(mock: Pick<TestMock, 'api' | 'controls'>, matchId:
   return state;
 }
 
+/** A real 1 x 1 PNG. `media.upload` checks a file's first bytes and its size, so this is all a test needs. */
+export const PNG_1PX = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+/** The input of `media.upload` for a data URL, with its type and size read from it. */
+export function photo(purpose: 'tournament_cover' | 'tournament_gallery' | 'entry_photo' | 'squad_photo', ownerId: string, data = PNG_1PX) {
+  return { purpose, ownerId, file: data, mime: data.slice(5, data.indexOf(';')), bytes: atob(data.slice(data.indexOf(',') + 1)).length, width: 1, height: 1 };
+}
+
 type Draft = z.input<typeof TournamentDraftSchema>;
 const field = (key: FormFieldKey, state: 'required' | 'optional' | 'off', isLocked = false) => ({ key, state, isLocked });
 /** A small tournament as the wizard sends it: one men's doubles category, entries open now, the fee collected online. */

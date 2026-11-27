@@ -52,13 +52,16 @@ export type CodeStepProps = {
   submitLabel: string;
   /** Replaces the masked "We sent a code to" line (the entry flow names the number the person typed). */
   sentLine?: string;
+  /** A new request for the same destination, once this one has expired. */
+  onRenew?: () => void;
 };
 
-export function CodeStep({ request, receivedAt, channelName, name, onRequest, onVerified, submitLabel, sentLine }: CodeStepProps) {
+export function CodeStep({ request, receivedAt, channelName, name, onRequest, onVerified, submitLabel, sentLine, onRenew }: CodeStepProps) {
   const { verifyCode, resendCode, demoCodeHint } = useSession();
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [blocked, setBlocked] = useState(false);
+  const [expired, setExpired] = useState(false);
   const wait = useResendCountdown(request, receivedAt);
 
   const verify = async (value: string) => {
@@ -70,12 +73,14 @@ export function CodeStep({ request, receivedAt, channelName, name, onRequest, on
     } catch (e) {
       const failure = e as ApiFailure;
       if (failure.code === 'too_many_attempts') setBlocked(true);
+      if (failure.code === 'code_expired') setExpired(true);
       setError(errorText(failure));
     }
   };
 
   const resend = async () => {
     setError(null);
+    if (expired && onRenew) return onRenew();
     try {
       onRequest(await resendCode.mutateAsync({ requestId: request.id }));
       setCode('');
@@ -110,10 +115,10 @@ export function CodeStep({ request, receivedAt, channelName, name, onRequest, on
       <View className="flex-row flex-wrap items-center gap-3">
         <Button label={submitLabel} variant="primary" onPress={() => void verify(code)} loading={verifyCode.isPending} disabled={blocked || code.length !== CODE_POLICY.codeLength} testID="code-verify" />
         <Button
-          label={request.resendsLeft === 0 ? loginCopy.noResends : wait > 0 ? loginCopy.resendIn(wait) : loginCopy.resend}
-          variant="ghost"
+          label={expired ? loginCopy.newCode : request.resendsLeft === 0 ? loginCopy.noResends : wait > 0 ? loginCopy.resendIn(wait) : loginCopy.resend}
+          variant={expired ? 'outline' : 'ghost'}
           size="sm"
-          disabled={wait > 0 || request.resendsLeft === 0 || blocked}
+          disabled={!expired && (wait > 0 || request.resendsLeft === 0 || blocked)}
           loading={resendCode.isPending}
           onPress={() => void resend()}
           testID="code-resend"

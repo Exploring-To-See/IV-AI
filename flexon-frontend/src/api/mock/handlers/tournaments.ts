@@ -4,6 +4,7 @@ import { defaultRules } from '../../../lib/scoring';
 import { tieResult } from '../../../lib/standings';
 import { type Ctx, alertUsers, audit, emit, fail, formOf, page, tournamentFollowers, tournamentOf } from '../ctx';
 import { isOver, withdrawEntry } from '../domain/entries';
+import { isTournamentPhoto, setTournamentPhotos } from '../domain/media';
 import { bracketOf, drawOf, groupTables, leagueTable, playoffTies } from '../domain/tables';
 import { disciplinesOf, phaseOf, resultsOfTie, tournamentView } from '../views';
 
@@ -101,12 +102,17 @@ export const tournaments: Handlers<'tournaments'> = {
       categories: input.categories.map((c, i) => ({ ...c, id: `${id}-c${i + 1}`, tournamentId: id, isOffered: c.isOffered ?? true, rules: c.rules ?? defaultRules(c.discipline === 'singles' ? 'singles' : 'doubles') })),
       extraRules: [],
       champions: [],
+      coverPhotoId: null,
+      galleryIds: [],
       publishedAt: ctx.at,
       schedulePublishedAt: null,
       resultsPublishedAt: null,
       createdAt: ctx.at,
       updatedAt: ctx.at,
     });
+    // D-25: the photos uploaded for the draft become the tournament's.
+    for (const photo of db.media) if (photo.ownerId === input.clientId && isTournamentPhoto(photo.purpose)) photo.ownerId = tournament.id;
+    setTournamentPhotos(ctx, tournament, input, '');
     db.tournaments.push(tournament);
     db.forms.push({ tournamentId: tournament.id, form: input.form });
     db.runtime.clientIds[key] = tournament.id;
@@ -144,6 +150,7 @@ export const tournaments: Handlers<'tournaments'> = {
       extraRules: next.extraRules,
       venue: { ...tournament.venue, name: patch.venueName ?? tournament.venue.name },
     } satisfies Partial<Tournament>);
+    setTournamentPhotos(ctx, tournament, patch, 'patch.');
     audit(ctx, 'tournament_edit', { tournamentId: tournament.id, before, after: { name: tournament.name, startsOn: tournament.startsOn, endsOn: tournament.endsOn, courtCount: tournament.courtCount, format: tournament.format } });
     updated(ctx, tournament);
     return tournamentView(ctx, tournament);

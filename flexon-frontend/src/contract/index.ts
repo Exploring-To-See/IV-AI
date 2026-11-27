@@ -10,6 +10,7 @@ export * from './common';
 export * from './errors';
 export * from './round';
 export * from './form';
+export * from './media';
 export * from './tournament';
 export * from './player';
 export * from './entry';
@@ -38,6 +39,7 @@ export {
   EntryStatusSchema,
   EventNoteSchema,
   FeeStateSchema,
+  ForfeitStateSchema,
   FullPolicySchema,
   LeagueRowSchema,
   LineupErrorCodeSchema,
@@ -60,6 +62,7 @@ export {
   SideSchema,
   SlotSourceSchema,
   StandingRowSchema,
+  ThirdPlaceSchema,
   TieBreakSchema,
   TieMatchSpecSchema,
   TieResultSchema,
@@ -80,6 +83,7 @@ export type {
   EntryStatus,
   EventNote,
   FeeState,
+  ForfeitState,
   FullPolicy,
   LeagueRow,
   LineupErrorCode,
@@ -102,6 +106,7 @@ export type {
   Side,
   SlotSource,
   StandingRow,
+  ThirdPlace,
   TieBreak,
   TieMatchSpec,
   TieResult,

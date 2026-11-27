@@ -21,7 +21,8 @@ export const entries = {
   },
   /**
    * Edge Function: `create-entry`. Checks the entry phase, the category's places (row lock on `categories`),
-   * duplicates (unique on `entry_players(category_id, player_id)` while the entry holds a place) and eligibility;
+   * duplicates (unique on `entry_players(category_id, player_id)` while the entry holds a place), eligibility and,
+   * when the form asks for a photo, that `answers.photo` is the caller's own `entry_photo` row in `media`;
    * inserts `entries`, `partner_invites` and, when the fee is collected, `orders` (Razorpay order). Access: player
    * role; the entry is the caller's. Realtime: `tournament:{tournamentId}` (`places`).
    */

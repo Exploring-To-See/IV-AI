@@ -40,7 +40,12 @@ export function FollowControl({ t }: { t: TournamentView }) {
     }
     setBusy(true);
     try {
-      const result = await follow({ type: 'tournament', tournamentId: t.id, categories: whole ? 'all' : (picked as never) });
+      // Following only ever adds categories, so a narrower choice replaces the old one.
+      const wanted = whole ? 'all' : picked;
+      const had = current?.categories;
+      const narrower = had !== undefined && (had === 'all' ? wanted !== 'all' : wanted !== 'all' && had.some((id) => !wanted.includes(id)));
+      if (narrower) await unfollow({ type: 'tournament', tournamentId: t.id });
+      const result = await follow({ type: 'tournament', tournamentId: t.id, categories: wanted as never });
       setOpen(false);
       setToast(play.tournament.saved);
       permission.afterFollow(result.isFirstFollow);

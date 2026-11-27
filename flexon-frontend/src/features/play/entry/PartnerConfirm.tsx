@@ -105,6 +105,7 @@ export function PartnerConfirm({ token }: { tournamentId: string; token: string 
         ) : request ? (
           <View className="mt-6">
             <CodeStep
+              key={request.request.id}
               request={request.request}
               receivedAt={request.at}
               channelName={loginCopy.channels.whatsapp}

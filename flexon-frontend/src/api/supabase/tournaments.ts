@@ -5,8 +5,9 @@ import { NotImplemented } from './not-implemented';
 /** Tournaments, their categories and their registration form. */
 export const tournaments = {
   /**
-   * Tables: `tournaments`, `categories`, `entries`, `follows`. RPC `tournament_views(filter, cursor, limit)`
-   * computes places, entry phase and the caller's action. Access: RLS select for anyone where `published_at` is set.
+   * Tables: `tournaments`, `categories`, `entries`, `follows`, `media`, `tournament_photos`. RPC
+   * `tournament_views(filter, cursor, limit)` computes places, entry phase, the caller's action, the photo URLs
+   * and the link paths. Access: RLS select for anyone where `published_at` is set.
    * Realtime: `tournament:{tournamentId}` (`updated`, `places`).
    */
   list: () => {
@@ -38,15 +39,16 @@ export const tournaments = {
     throw new NotImplemented('tournaments.listSports');
   },
   /**
-   * RPC: `create_tournament(draft)` writes `tournaments`, `categories`, `registration_forms` and `audit_log` in one
-   * transaction; unique on `tournaments.client_id`. Access: organiser role (`is_organiser()`). Realtime:
+   * RPC: `create_tournament(draft)` writes `tournaments`, `categories`, `registration_forms`, `tournament_photos`
+   * and `audit_log` in one transaction, and moves the draft's `media` rows to the new tournament; unique on `tournaments.client_id`. Access: organiser role (`is_organiser()`). Realtime:
    * `tournament:{tournamentId}` (`updated`).
    */
   create: () => {
     throw new NotImplemented('tournaments.create');
   },
   /**
-   * RPC: `update_tournament(id, patch)` refuses fields that are no longer free; writes `audit_log`. Access:
+   * RPC: `update_tournament(id, patch)` refuses fields that are no longer free; sets `cover_photo_id` and the
+   * ordered `tournament_photos(tournament_id, media_id, position)` rows (D-25); writes `audit_log`. Access:
    * organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`updated`).
    */
   update: () => {
