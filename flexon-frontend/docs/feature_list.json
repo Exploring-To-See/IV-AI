@@ -1462,15 +1462,16 @@
     "id": "PLAY-006",
     "view": "play",
     "route": "/play/sports",
-    "title": "Sports: Pickleball live, five sports 'Coming soon' (replaced by the approved structure, D-12: the route redirects to /play/tournaments, whose sport switcher shows pickleball live and the other sports and practice mode as Coming soon)",
+    "title": "Sports: Pickleball live, five sports 'Coming soon'",
     "phase": 4,
     "deps": [
       "PLAY-005"
     ],
     "acceptance": [
-      "1. Open /play/sports: six sports are listed: Pickleball as available, and Padel, Badminton, Tennis, Table tennis and Squash each marked \"Coming soon\" (L-09).",
-      "2. Activate Pickleball: the URL is /play/pickleball.",
-      "3. Negative: each of the five other sports is disabled: activating it by pointer or keyboard changes nothing, and it is announced as unavailable."
+      "1. Open /play/sports: the web app redirects to /play/tournaments (D-24; the sport and format funnel is replaced by the approved structure, D-12).",
+      "2. On /play/tournaments the sport switcher shows Pickleball as live and Padel, Badminton, Tennis, Table tennis and Squash as Coming soon; choosing one of those shows a Coming soon state and no tournaments.",
+      "3. Practice mode appears as Coming soon (L-09) and does nothing else.",
+      "4. Format filter chips (All, Singles, Doubles, League) replace the old format picker and filter the list."
     ],
     "status": "todo",
     "evidence": null,
@@ -1489,16 +1490,16 @@
     "id": "PLAY-007",
     "view": "play",
     "route": "/play/pickleball",
-    "title": "Pickleball: Tournaments, or Practice mode 'Coming soon' (replaced by the approved structure, D-12: the route redirects to /play/tournaments, whose sport switcher shows pickleball live and the other sports and practice mode as Coming soon)",
+    "title": "Pickleball: Tournaments, or Practice mode 'Coming soon'",
     "phase": 4,
     "deps": [
       "PLAY-006"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/pickleball: it offers Tournaments, with a count line of 3 coming up or live and 2 past, and Practice mode marked \"Coming soon\".",
-      "2. Activate Tournaments: the URL is /play/formats.",
-      "3. Negative: Practice mode is disabled and leads nowhere (L-09).",
-      "4. A back link returns to /play/sports."
+      "1. Open /play/pickleball: the web app redirects to /play/tournaments (D-24; the sport and format funnel is replaced by the approved structure, D-12).",
+      "2. On /play/tournaments the sport switcher shows Pickleball as live and Padel, Badminton, Tennis, Table tennis and Squash as Coming soon; choosing one of those shows a Coming soon state and no tournaments.",
+      "3. Practice mode appears as Coming soon (L-09) and does nothing else.",
+      "4. Format filter chips (All, Singles, Doubles, League) replace the old format picker and filter the list."
     ],
     "status": "todo",
     "evidence": null,
@@ -1517,17 +1518,17 @@
     "id": "PLAY-008",
     "view": "play",
     "route": "/play/formats",
-    "title": "Format picker: Singles, Doubles, League with tournament counts; 'See all tournaments' (replaced by the approved structure, D-12: the route redirects to /play/tournaments, whose sport switcher shows pickleball live and the other sports and practice mode as Coming soon)",
+    "title": "Format picker: Singles, Doubles, League with tournament counts; 'See all tournaments'",
     "phase": 4,
     "deps": [
       "PLAY-007",
       "PLAY-009"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/formats: Singles, Doubles and League are listed with tournament counts derived from categories: Singles 2, Doubles 4, League 1 (C-17).",
-      "2. Activate League: /play/tournaments opens filtered to League and lists only Flexon Team League 2026.",
-      "3. Go back and use \"See all tournaments\": the listing opens with no format filter.",
-      "4. Edge: through the test hook publish a singles tournament: the Singles count reads 3 after a reload."
+      "1. Open /play/formats: the web app redirects to /play/tournaments (D-24; the sport and format funnel is replaced by the approved structure, D-12).",
+      "2. On /play/tournaments the sport switcher shows Pickleball as live and Padel, Badminton, Tennis, Table tennis and Squash as Coming soon; choosing one of those shows a Coming soon state and no tournaments.",
+      "3. Practice mode appears as Coming soon (L-09) and does nothing else.",
+      "4. Format filter chips (All, Singles, Doubles, League) replace the old format picker and filter the list."
     ],
     "status": "todo",
     "evidence": null,
