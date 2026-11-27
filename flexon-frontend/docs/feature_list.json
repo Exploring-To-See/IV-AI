@@ -3220,7 +3220,8 @@
     "phase": 6,
     "deps": [
       "ORG-022",
-      "PLAY-026"
+      "PLAY-026",
+      "SYS-060"
     ],
     "acceptance": [
       "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). /organiser/t/diwali Registration shows the tag \"Entries open\", \"50 of 80 places\", and the opening and closing dates.",
@@ -6075,6 +6076,115 @@
     "source": [
       "decision D-20",
       "docs/rules/pickleball-guide.md"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "ORG-060",
+    "view": "organiser",
+    "route": "/organiser/new",
+    "title": "Wizard step 2 Photos: cover photo with 16:9 crop and up to 12 gallery photos, reorder and remove; court art when no cover is set (D-25)",
+    "phase": 6,
+    "deps": [
+      "ORG-013",
+      "SYS-060"
+    ],
+    "acceptance": [
+      "1. As organiser, open /organiser/new, choose Doubles and reach step 2 Details: a Photos section offers Add cover photo and Add photos.",
+      "2. Add a JPEG cover: a 16:9 crop appears; confirm it and the cover thumbnail shows with Change and Remove.",
+      "3. Add three gallery photos, drag or move the third to first, remove the second: the order and count (2) are shown.",
+      "4. Finish the wizard and publish: /play/t/<new id> shows the cover in its header and the tournament tile on /play and /play/tournaments uses the cover; the gallery shows the two photos in the chosen order.",
+      "5. Negative: a 12 MB file or a PDF is refused with a clear message; with no cover, tiles show court art.",
+      "6. Reload: the photos are still there (mock persistence)."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-25",
+      "Ishan 27 Nov"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "ORG-061",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Registration is open page after Publish: public registration link and direct entry link, Copy link, Share on WhatsApp, QR code, Preview as a player; same block in the Registration tab (D-25)",
+    "phase": 6,
+    "deps": [
+      "ORG-021",
+      "ORG-026"
+    ],
+    "acceptance": [
+      "1. Publish a tournament from the wizard: the next screen says registration is open (or opens on its open date) and shows the public link to the tournament and the direct entry link.",
+      "2. Copy link copies the entry link and confirms it; Share opens the system share sheet (or copies when sharing is unavailable) with a message naming the tournament, dates, fee and link.",
+      "3. The QR code encodes the entry link; Download QR saves an image.",
+      "4. Preview as a player opens the entry link in the Play view and step 1 lists the categories just created.",
+      "5. Open the entry link while logged out: the 5-step entry starts for this tournament.",
+      "6. The Registration tab (ORG-026) shows the same links and QR."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-25",
+      "Ishan 27 Nov",
+      "proposal §6",
+      "walkthrough p.17"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "ORG-062",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Tournament photos after publishing: edit the cover and gallery, add match-day photos after the event (records)",
+    "phase": 6,
+    "deps": [
+      "ORG-060",
+      "ORG-024"
+    ],
+    "acceptance": [
+      "1. On /organiser/t/diwali Overview, Edit photos opens the same Photos editor as the wizard.",
+      "2. Replace the cover: the public tournament page and tiles update without reload.",
+      "3. After results are published for a completed tournament, Add match-day photos adds images to the gallery shown on the public page's Overview.",
+      "4. Negative: a referee or owner session cannot reach this editor (forbidden)."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-25",
+      "proposal §2 Records"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "SYS-060",
+    "view": "system",
+    "route": "*",
+    "title": "Media API: image upload with client-side resize, type and size checks, stored through the storage interface in the mock and Supabase Storage later; tournament cover and gallery fields; entry-form photo field uploads; owner squad photos use it (D-25)",
+    "phase": 3,
+    "deps": [
+      "SYS-001"
+    ],
+    "acceptance": [
+      "1. Unit: media.upload accepts JPEG, PNG and WebP up to 8 MB and returns an id, URL, width and height; anything else returns a typed error.",
+      "2. Unit: a tournament's coverPhoto and gallery round-trip through tournaments.update and appear in tournaments.get and list tiles.",
+      "3. Unit: an entry with the form's photo field set to Required cannot be submitted without an upload.",
+      "4. Unit: permissions: organiser uploads tournament photos; a player uploads only their own entry photo; an owner only their squad's photos.",
+      "5. The Supabase stub documents the Storage bucket and RLS for each case."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-contract-keeper",
+    "source": [
+      "decision D-25"
     ],
     "prototypeStatus": "missing",
     "proposed": false
