@@ -80,6 +80,9 @@ function Me({ session }: { session: Session }) {
   const me = useApiQuery('players', 'getMe');
   const entries = useApiQuery('entries', 'list', { limit: 100 });
   const refunds = useApiQuery('payments', 'listRefunds', { limit: 100 });
+  // Withdraw only before a tournament starts: a live or finished one has nothing left to withdraw from.
+  const tournaments = useApiQuery('tournaments', 'list', { limit: 50 });
+  const upcoming = useMemo(() => new Set((tournaments.data?.items ?? []).filter((t) => t.status === 'upcoming').map((t) => t.id as string)), [tournaments.data]);
   const [withdrawing, setWithdrawing] = useState<EntryView | null>(null);
 
   // Entry and refund changes reach the player as alerts: read again when one arrives.
@@ -154,7 +157,7 @@ function Me({ session }: { session: Session }) {
             <View className="md:-mx-3 md:flex-row md:flex-wrap">
               {list.map((e) => (
                 <View key={e.id} className="md:w-1/2 md:px-3 2xl:w-1/3">
-                  <EntryCard entry={e} refund={refundOf.get(e.id) ?? null} onWithdraw={() => setWithdrawing(e)} />
+                  <EntryCard entry={e} refund={refundOf.get(e.id) ?? null} canWithdraw={upcoming.has(e.tournamentId)} onWithdraw={() => setWithdrawing(e)} />
                 </View>
               ))}
             </View>
@@ -189,7 +192,7 @@ function ThemeChoice() {
 
 type Refund = { amountPaise: number; status: 'requested' | 'processed' | 'declined' };
 
-function EntryCard({ entry, refund, onWithdraw }: { entry: EntryView; refund: Refund | null; onWithdraw: () => void }) {
+function EntryCard({ entry, refund, canWithdraw, onWithdraw }: { entry: EntryView; refund: Refund | null; canWithdraw: boolean; onWithdraw: () => void }) {
   const router = useRouter();
   const status = entry.status === 'waitlist' ? meCopy.waitlist(entry.waitlistPosition) : entryStatusCopy[entry.status];
   const names = entry.teamName ?? entry.players.map((p) => p.name).join(' and ');
@@ -224,7 +227,7 @@ function EntryCard({ entry, refund, onWithdraw }: { entry: EntryView; refund: Re
             <Button label={meCopy.invoice} variant="secondary" size="sm" onPress={() => router.setParams({ invoice: entry.paymentId ?? undefined })} testID={`entry-invoice-${entry.number}`} />
           </>
         ) : null}
-        {ACTIVE.has(entry.status) ? <Button label={meCopy.withdraw} variant="ghost" size="sm" onPress={onWithdraw} testID={`entry-withdraw-${entry.number}`} /> : null}
+        {canWithdraw && ACTIVE.has(entry.status) ? <Button label={meCopy.withdraw} variant="ghost" size="sm" onPress={onWithdraw} testID={`entry-withdraw-${entry.number}`} /> : null}
       </View>
     </View>
   );

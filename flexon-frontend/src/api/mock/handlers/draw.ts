@@ -1,12 +1,12 @@
 /** Draws, group tables and brackets, one for each category (SYS-016 to SYS-018). */
 import type { z } from 'zod';
 
-import { type BracketMatchViewSchema, type Category, type Draw, DrawSchema, type Tournament, channels } from '../../../contract';
+import { type BracketMatchViewSchema, type Category, type Draw, DrawSchema, TIE_BREAK_ORDER, type Tournament, channels } from '../../../contract';
 import type { BracketMatch } from '../../../contract/rules';
 import { makeGroups, swapEntries } from '../../../lib/draw';
 import { type Ctx, audit, categoryOf, emit, entryOf, fail, isOrganiser, need, nextNumber } from '../ctx';
 import { voidMatch } from '../domain/play';
-import { bracketOf, downstreamOf, drawOf, groupTables, playoffTies, roundOfSlot, syncBracket } from '../domain/tables';
+import { EMPTY_BRACKET, bracketOf, downstreamOf, drawOf, groupTables, playoffTies, roundOfSlot, syncBracket } from '../domain/tables';
 import { entryNameById, phaseOf } from '../views';
 
 import type { Handlers } from './types';
@@ -30,6 +30,7 @@ function standingsOf(ctx: Ctx, tournament: Tournament, category: Category) {
     categoryId: category.id,
     pointsPerWin: tournament.format.pointsPerWin,
     qualifiersPerGroup: draw?.qualifiersPerGroup ?? tournament.format.qualifiersPerGroup,
+    tieBreakOrder: TIE_BREAK_ORDER,
     groups: draw ? groupTables(ctx.db, tournament, draw).map((table) => ({ ...table, rows: table.rows.map((row) => ({ ...row, name: entryNameById(ctx.db, row.id) ?? row.id })) })) : [],
   };
 }
@@ -37,7 +38,7 @@ function standingsOf(ctx: Ctx, tournament: Tournament, category: Category) {
 function bracketView(ctx: Ctx, tournament: Tournament, category: Category) {
   const { db } = ctx;
   const isShown = tournament.type === 'league' || visibleDraw(ctx, category.id) !== null;
-  const bracket = isShown ? bracketOf(db, tournament, category) : { rounds: [], thirdPlace: null };
+  const bracket = isShown ? bracketOf(db, tournament, category) : EMPTY_BRACKET;
   const card = (slot: BracketMatch): z.input<typeof BracketMatchViewSchema> => {
     const names: [string | null, string | null] = [entryNameById(db, slot.slots[0].entryId), entryNameById(db, slot.slots[1].entryId)];
     const tie = tournament.type === 'league' ? playoffTies(db, tournament.id).find((t) => t.bracketMatchId === slot.id) : undefined;
@@ -55,7 +56,13 @@ function bracketView(ctx: Ctx, tournament: Tournament, category: Category) {
       court: match?.court ?? null,
     };
   };
-  return { tournamentId: tournament.id, categoryId: category.id, rounds: bracket.rounds.map((round) => round.map(card)), thirdPlace: bracket.thirdPlace ? card(bracket.thirdPlace) : null };
+  return {
+    tournamentId: tournament.id,
+    categoryId: category.id,
+    rounds: bracket.rounds.map((round) => round.map(card)),
+    thirdPlace: bracket.thirdPlace ? card(bracket.thirdPlace) : null,
+    consolation: (bracket.consolation ?? []).map((round) => round.map(card)),
+  };
 }
 
 export const draw: Handlers<'draw'> = {
@@ -79,7 +86,7 @@ export const draw: Handlers<'draw'> = {
     const groupCount = tournament.format.stage === 'ko' ? 1 : input.groupCount;
     if (entered.length < groupCount * 2) fail('invalid_state', 'There are not enough entries for that many groups', undefined, { entries: entered.length });
     const groups = makeGroups(entered.map((e) => ({ id: e.id, seed: seedOf(e) })), groupCount, nextNumber(db, 'draw') * 104729);
-    const made = DrawSchema.parse({ tournamentId: tournament.id, categoryId: category.id, groupCount, qualifiersPerGroup: input.qualifiersPerGroup, groups, manualOrder: [], status: 'draft', generatedAt: ctx.at, confirmedAt: null });
+    const made = DrawSchema.parse({ tournamentId: tournament.id, categoryId: category.id, groupCount, qualifiersPerGroup: input.qualifiersPerGroup, groups, manualOrder: [], status: 'draft', ...(input.thirdPlace ? { thirdPlace: input.thirdPlace } : {}), generatedAt: ctx.at, confirmedAt: null });
     db.draws = [...db.draws.filter((d) => d.categoryId !== category.id), made];
     audit(ctx, 'draw_edit', { tournamentId: tournament.id, after: { category: category.name, groups: groupCount } });
     return drawView(ctx, made);

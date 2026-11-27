@@ -1,7 +1,7 @@
 /** The referee's scorer (L-12, state machine 6): one device at a time, idempotent events, confirm locks the result. */
 import { type DeviceId, type Match, channels } from '../../../contract';
-import { resultOf } from '../../../lib/scoring';
-import { type Ctx, audit, emit, fail, matchOf, need, requireCourt } from '../ctx';
+import { describeUndoTo, resultOf } from '../../../lib/scoring';
+import { type Ctx, audit, emit, fail, logOf, matchOf, need, requireCourt } from '../ctx';
 import { applyScore, completeMatch, courtState, holderOf, scorerState } from '../domain/play';
 import { matchView, refereeConnection, scoreOf } from '../views';
 
@@ -58,6 +58,16 @@ export const scoring: Handlers<'scoring'> = {
       emit(ctx, channels.match(match.id), { type: 'scorer', matchId: match.id, lockedBy: null });
     }
     return scorerState(ctx, match);
+  },
+
+  describeUndoTo: (input, ctx) => {
+    const match = matchOf(ctx.db, input.matchId);
+    requireCourt(ctx, match.court);
+    const log = logOf(ctx.db, match.id);
+    const index = log.findIndex((e) => e.clientId === input.from && e.type === 'rally');
+    if (index === -1) fail('not_found', 'There is no such rally in this match');
+    const { calls, text } = describeUndoTo(log, index, match.rules, { firstServer: match.firstServer });
+    return { removedCount: log.slice(index).filter((e) => e.type === 'rally').length, calls, text };
   },
 
   submit: (input, ctx) => {

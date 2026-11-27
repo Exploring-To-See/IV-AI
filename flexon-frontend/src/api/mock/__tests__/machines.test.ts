@@ -203,7 +203,8 @@ describe('state machine 2: match', () => {
     expect(heard).toContain('organiser:today board');
     const waiting = await must(api.matches.get({ matchId: 'm104' }));
     expect([waiting.status, waiting.walkover?.eligible]).toEqual(['scheduled', true]);
-    expect((await must(api.organiser.listNeedsYou())).some((i) => i.kind === 'walkover_available' && i.matchId === 'm104')).toBe(true);
+    // D-22: "needs you" lists the late-arrival forfeits of called matches now, not walkovers.
+    expect((await must(api.organiser.listNeedsYou())).some((i) => 'matchId' in i && i.matchId === 'm104')).toBe(false);
     expect(await codeOf(api.matches.awardWalkover({ matchId: 'm104', winner: 0, reason: '' }))).toBe('validation');
     const awarded = await must(api.matches.awardWalkover({ matchId: 'm104', winner: 1, reason: 'Jain / Pillai did not arrive' }));
     expect(awarded.result).toMatchObject({ winner: 1, walkover: true, games: [[0, 11], [0, 11]], walkoverReason: 'Jain / Pillai did not arrive' });

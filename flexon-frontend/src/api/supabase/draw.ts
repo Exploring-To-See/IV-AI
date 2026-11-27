@@ -13,7 +13,7 @@ export const draw = {
   },
   /**
    * Edge Function: `generate-draw` (the draw engine's `makeGroups` over confirmed entries and their seeds) upserts a
-   * draft row in `draws`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`draw`).
+   * draft row in `draws` with `third_place` (`groupKnockout` and `seededKnockout` read it). Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`draw`).
    */
   generate: () => {
     throw new NotImplemented('draw.generate');
@@ -39,7 +39,8 @@ export const draw = {
     throw new NotImplemented('draw.confirm');
   },
   /**
-   * Edge Function: `standings` (the standings engine over completed `matches` of the category's groups). Access:
+   * Edge Function: `standings` (the standings engine over completed `matches` of the category's groups, with
+   * withdrawn `entries` as `removed`, and the engine's tie-break order). Access:
    * anyone, once the draw is confirmed. Realtime: `tournament:{tournamentId}` (`standings`).
    */
   getStandings: () => {

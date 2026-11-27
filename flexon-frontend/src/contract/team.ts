@@ -9,6 +9,7 @@ import {
   LineupPicksSchema,
   LineupStatusSchema,
   PlaysInSchema,
+  TieBreakSchema,
   TieResultSchema,
   WindowStateSchema,
 } from './rules';
@@ -152,6 +153,8 @@ export const LeagueTableSchema = z.object({
   tournamentId: TournamentIdSchema,
   playoffTeamCount: z.number().int().min(0),
   pointsPerWin: z.number().int(),
+  /** The tie-break order in use (D-21), for the Rules tab; a withdrawn team is listed last with `removed` set. */
+  tieBreakOrder: z.array(TieBreakSchema),
   rows: z.array(LeagueRowSchema.extend({ team: TeamRefSchema })),
 });
 

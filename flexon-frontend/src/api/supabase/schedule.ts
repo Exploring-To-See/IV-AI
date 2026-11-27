@@ -13,7 +13,7 @@ export const schedule = {
   },
   /**
    * Edge Function: `build-schedule` (the draw engine's fixtures, then the schedule engine's `buildSchedule`)
-   * replaces the row in `schedule_drafts`. Access: organiser role (`is_organiser()`). Realtime: none.
+   * with `minRestMinutes`, replaces the row in `schedule_drafts`; `findClashes` uses the same rest. Access: organiser role (`is_organiser()`). Realtime: none.
    */
   build: () => {
     throw new NotImplemented('schedule.build');

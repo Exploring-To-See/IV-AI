@@ -117,7 +117,11 @@ function inputsFor(role: RoleName, made: Made): Record<string, unknown> {
     'matches.previewMove': { matchId: 'm110', ...SLOT },
     'matches.awardWalkover': { matchId: 'm108', winner: 0, reason: 'Checking who may award' },
     'matches.correctResult': { matchId: 'm092', games: [[11, 6], [11, 4]], reason: 'Checking who may correct' },
+    // Not called: refused for the state, not for who asks.
+    'matches.awardGameForfeit': { matchId: 'm108', side: 1, reason: 'Checking who may award' },
+    'matches.awardMatchForfeit': { matchId: 'm108', side: 1, reason: 'Checking who may award' },
     'scoring.getCourt': { court: 1 },
+    'scoring.describeUndoTo': { matchId: 'm101', from: 'm101:e53' },
     'scoring.claim': { matchId: 'm101', deviceId: 'phone-1' },
     'scoring.release': { matchId: 'm101', deviceId: 'phone-1' },
     'scoring.submit': { matchId: 'm101', deviceId: 'phone-1', events: [rally] },

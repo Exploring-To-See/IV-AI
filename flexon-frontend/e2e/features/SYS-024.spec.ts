@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { actor, start, watchErrors } from './_browse';
+import { actor, evidence, start, watchErrors } from './_browse';
 
 /** A stand-in Notification API that records permission requests and notifications. */
 async function fakeNotifications(page: Page, answer: 'granted' | 'denied' | 'none') {
@@ -37,13 +37,14 @@ async function fakeNotifications(page: Page, answer: 'granted' | 'denied' | 'non
 const asked = (page: Page) => page.evaluate(() => Number(sessionStorage.getItem('e2e-asked') ?? '0'));
 const shown = (page: Page) => page.evaluate(() => (window as unknown as { __shown: { title: string; body: string }[] }).__shown);
 
-test('SYS-024 browser notifications after the first Follow', async ({ page }) => {
+test('SYS-024 browser notifications after the first Follow', async ({ page }, info) => {
   const errors = watchErrors(page);
   await fakeNotifications(page, 'granted');
   // 1. First Follow (m104, from its court link): one line explains, then the browser asks.
   await start(page, '/play/court/4');
   await page.getByTestId('court-follow').click();
   await expect(page.getByText('We will send a browser notification when a match you follow starts, is moved or ends.')).toBeVisible();
+  await evidence(page, info, 'SYS-024', 'explain-then-ask');
   await expect.poll(() => asked(page)).toBe(1);
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('e2e-permission'))).toBe('granted');
 

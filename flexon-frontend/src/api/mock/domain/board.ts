@@ -2,7 +2,7 @@
 import type { z } from 'zod';
 
 import type { Match, NeedsYouItemSchema } from '../../../contract';
-import { walkoverState } from '../../../lib/window';
+import { forfeitState } from '../../../lib/window';
 
 import type { Ctx } from '../ctx';
 import { entryName, isHoldEnded, refereeConnection } from '../views';
@@ -40,11 +40,12 @@ export function needsYou(ctx: Ctx): Item[] {
       items.push({ kind: 'lineup_missing', id: `lineup_missing:${tie.id}:${team.id}`, since: tie.startsAt, tieId: tie.id, teamId: team.id, teamName: team.name, startsAt: tie.startsAt });
     }
   }
+  // D-22: a called side that has not reported; the organiser decides, nothing is automatic.
   for (const match of db.matches) {
-    if (match.status !== 'scheduled' || !isDecided(match)) continue;
-    const afterMinutes = db.tournaments.find((t) => t.id === match.tournamentId)?.format.walkoverAfterMinutes ?? 10;
-    const walkover = walkoverState(ctx.at, match.calledAt ?? match.scheduledAt, { afterMinutes });
-    if (walkover.eligible) items.push({ kind: 'walkover_available', id: `walkover_available:${match.id}`, since: walkover.eligibleAt, matchId: match.id, court: match.court });
+    if (match.status !== 'called' || !match.calledAt || !isDecided(match)) continue;
+    const forfeit = forfeitState(ctx.at, match.calledAt, match.rules);
+    const since = forfeit.available === 'match_forfeit' ? forfeit.matchForfeitAt : forfeit.gameForfeitAt;
+    if (forfeit.available !== 'none' && since) items.push({ kind: `${forfeit.available}_available`, id: `${forfeit.available}_available:${match.id}`, since, matchId: match.id, court: match.court });
   }
   return items.sort((a, b) => Date.parse(a.since) - Date.parse(b.since));
 }

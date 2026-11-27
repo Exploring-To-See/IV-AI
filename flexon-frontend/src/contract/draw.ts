@@ -4,7 +4,7 @@ import { InstantSchema } from './common';
 import { CategoryIdSchema, CourtNumberSchema, EntryIdSchema, MatchIdSchema, TieIdSchema, TournamentIdSchema } from './ids';
 import { MatchStatusSchema } from './match';
 import { RoundSchema } from './round';
-import { BracketMatchSchema, PairSchema, SideSchema, StandingRowSchema } from './rules';
+import { BracketMatchSchema, PairSchema, SideSchema, StandingRowSchema, ThirdPlaceSchema, TieBreakSchema } from './rules';
 import { GroupCountSchema, QualifiersSchema } from './tournament';
 
 /**
@@ -20,6 +20,8 @@ export const DrawSchema = z.object({
   /** The organiser's order for entries that nothing else separates (audit question 7). */
   manualOrder: z.array(EntryIdSchema),
   status: z.enum(['draft', 'confirmed']),
+  /** After the knockout (G-16): nothing, a third-place match, or a consolation bracket (15.B.2). Absent: none. */
+  thirdPlace: ThirdPlaceSchema.optional(),
   generatedAt: InstantSchema,
   confirmedAt: InstantSchema.nullable(),
 });
@@ -30,7 +32,7 @@ export const DrawViewSchema = DrawSchema.extend({
   names: z.record(EntryIdSchema, z.string()),
 });
 
-export const GenerateDrawInputSchema = DrawSchema.pick({ categoryId: true, groupCount: true, qualifiersPerGroup: true });
+export const GenerateDrawInputSchema = DrawSchema.pick({ categoryId: true, groupCount: true, qualifiersPerGroup: true, thirdPlace: true });
 /** Seed 1 first. Entries left out are drawn at random. */
 export const SetSeedsInputSchema = z.object({ categoryId: CategoryIdSchema, entryIds: z.array(EntryIdSchema) });
 const CellSchema = z.object({ group: z.number().int().min(0), index: z.number().int().min(0) });
@@ -44,12 +46,23 @@ export const SetKnockoutSideInputSchema = z.object({
   entryId: EntryIdSchema,
 });
 
-/** C-15: computed from confirmed results by the standings engine, never stored. */
+/**
+ * The order ties on matches won are broken in (D-21, 15.B.4), as the standings engine applies it: what the
+ * Rules tab lists. `manual` is the organiser's order; rows still level after it are `unresolved`.
+ */
+export const TieBreakOrderSchema = z.array(TieBreakSchema);
+export const TIE_BREAK_ORDER = TieBreakSchema.options.filter((criterion) => criterion !== 'unresolved');
+
+/**
+ * C-15: computed from confirmed results by the standings engine, never stored. A withdrawn entry is listed
+ * last with `removed` set, its results counted for nobody (15.B.4.a).
+ */
 export const StandingsSchema = z.object({
   tournamentId: TournamentIdSchema,
   categoryId: CategoryIdSchema,
   pointsPerWin: z.number().int(),
   qualifiersPerGroup: z.number().int(),
+  tieBreakOrder: TieBreakOrderSchema,
   groups: z.array(
     z.object({
       /** 0-based: 0 is Group A. */
@@ -82,4 +95,6 @@ export const BracketViewSchema = z.object({
   /** `rounds[0]` is the first knockout round; the last one holds the final. */
   rounds: z.array(z.array(BracketMatchViewSchema)),
   thirdPlace: BracketMatchViewSchema.nullable(),
+  /** The consolation bracket's rounds (15.B.2) when the draw has one; empty otherwise. */
+  consolation: z.array(z.array(BracketMatchViewSchema)),
 });

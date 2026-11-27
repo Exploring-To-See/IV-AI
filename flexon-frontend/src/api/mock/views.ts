@@ -32,9 +32,9 @@ import { pairName } from '../../lib/format';
 import { teamFeeState } from '../../lib/money';
 import { replay } from '../../lib/scoring';
 import { tieResult } from '../../lib/standings';
-import { walkoverState, windowState } from '../../lib/window';
+import { forfeitState, walkoverState, windowState } from '../../lib/window';
 
-import { type Ctx, categoryOf, formOf, isOrganiser, logOf, ownsTeam, playerName } from './ctx';
+import { type Ctx, categoryOf, formOf, isOrganiser, logOf, notStarted, ownsTeam, playerName } from './ctx';
 import type { Db } from './db';
 import { mediaRefById, photoUrlOf } from './domain/media';
 import { daysBetween, venueDate } from './time';
@@ -135,7 +135,8 @@ export function matchView(ctx: Ctx, match: Match): In<typeof MatchViewSchema> {
     plannedMinutes: tournament.format.matchMinutes,
     refereeName: court?.refereeName ?? null,
     streamUrl: court?.streamUrl ?? null,
-    walkover: match.status === 'scheduled' ? walkoverState(ctx.at, match.calledAt ?? match.scheduledAt, { afterMinutes: tournament.format.walkoverAfterMinutes }) : null,
+    walkover: notStarted(match) ? walkoverState(ctx.at, match.calledAt ?? match.scheduledAt, { afterMinutes: tournament.format.walkoverAfterMinutes }) : null,
+    forfeit: match.status === 'called' && match.calledAt ? forfeitState(ctx.at, match.calledAt, match.rules) : null,
     isFollowed: isMatchFollowed(ctx, match),
   };
 }

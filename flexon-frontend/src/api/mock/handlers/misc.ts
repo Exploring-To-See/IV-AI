@@ -3,7 +3,7 @@ import type { z } from 'zod';
 
 import { type CourtBoardSchema, EnquirySchema, channels } from '../../../contract';
 import { daySummary } from '../../../lib/schedule';
-import { emit, need, nextId, page } from '../ctx';
+import { emit, need, nextId, notStarted, page } from '../ctx';
 import { needsYou } from '../domain/board';
 import { courtState } from '../domain/play';
 import { daysBetween, venueDate } from '../time';
@@ -77,7 +77,7 @@ export const organiser: Handlers<'organiser'> = {
         };
       }),
       upNext: mine
-        .filter((m) => m.status === 'scheduled')
+        .filter(notStarted)
         .sort((a, b) => Date.parse(a.scheduledAt) - Date.parse(b.scheduledAt) || a.court - b.court)
         .map((m) => matchView(ctx, m)),
       needsYou: needsYou(ctx),

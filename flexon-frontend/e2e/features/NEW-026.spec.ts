@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { evidence, go, start, watchErrors } from './_play';
+import { evidence, go, login, pay, start, toPay, watchErrors } from './_play';
 
 type Shared = { title?: string; text?: string; url?: string; files?: { name: string; type: string; size: number }[] };
 
@@ -44,4 +44,30 @@ test('NEW-026 copy link where there is no share sheet', async ({ page, context }
   await expect(page.getByTestId('match-share-note')).toHaveText('Link copied.');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/\/play\/match\/m090$/);
   await go(page, '/play/match/m090');
+});
+
+test('NEW-026 the ticket shares an "I\'m in" card with no number, mobile or amount', async ({ page }, info) => {
+  const errors = watchErrors(page);
+  await page.addInitScript(() => {
+    const w = window as unknown as { __shared: unknown[] };
+    w.__shared = [];
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: ShareData) => void w.__shared.push({ title: data.title, text: data.text, url: data.url, files: (data.files ?? []).length }) });
+  });
+  // 3. After an entry for Diwali: Share names the tournament and the category, and nothing private.
+  await start(page, '/play');
+  await login(page);
+  await toPay(page);
+  await pay(page, 'upi');
+  await expect(page.getByTestId('entry-ticket')).toBeVisible();
+  await page.getByTestId('ticket-share').click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __shared: unknown[] }).__shared.length)).toBe(1);
+  const shared = (await page.evaluate(() => (window as unknown as { __shared: Shared[] }).__shared[0])) as Shared & { files: number };
+  const all = `${shared.title} ${shared.text} ${shared.url}`;
+  expect(all).toContain('Diwali Doubles Bash 2026');
+  expect(all).toContain('Mixed doubles 3.0');
+  expect(all).not.toMatch(/FX-|₹|98300|\+91/);
+  expect(shared.files).toBe(1);
+  await evidence(page, info, 'NEW-026', 'ticket');
+  expect(errors).toEqual([]);
 });

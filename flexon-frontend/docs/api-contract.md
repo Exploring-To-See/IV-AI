@@ -4,7 +4,7 @@
 
 Every view of the web app reads and writes through one typed client, `ApiClient` (`src/api/client.ts`), with two adapters: the mock (in memory, seeded with the Kolkata data) and Supabase (a stub: every method signed and documented, none written yet). This file lists every method and realtime channel with its request and response shapes. The Zod schemas in `src/contract` are the source of truth; this file is generated from them, and a test fails when it is out of date.
 
-134 methods in 16 namespaces, 1 mock-only method, 6 realtime channel families, 312 schemas, 34 error codes.
+137 methods in 16 namespaces, 1 mock-only method, 6 realtime channel families, 319 schemas, 34 error codes.
 
 ## Conventions
 
@@ -233,8 +233,8 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: Edge Function: `submit-lineup` (the window and lineup engines) checks the window at `now()`, access and eligibility, upserts `lineups`; writes `audit_log`. Access: `owns_team(team_id)` with access on. Realtime: `team:{teamId}` (`lineup`); `organiser:entries` (`review`).
 - **`teams.rejectLineup`** Sends a lineup back while the window is open; the owner is alerted (C-25). Organiser only.
   - Backend: RPC: `reject_lineup(tie_id, team_id, reason)` while the window is open; alerts the owner; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `team:{teamId}` (`lineup`); `alerts:{userId}`.
-- **`teams.getTable`** The league table, computed from tie results (C-30).
-  - Backend: Edge Function: `league-table` (the standings engine over completed `ties` and `matches`); cached per tournament. Access: anyone. Realtime: `tournament:{tournamentId}` (`standings`).
+- **`teams.getTable`** The league table, computed from tie results (C-30), with the tie-break order in use (D-21); a withdrawn team is listed last, `removed`.
+  - Backend: Edge Function: `league-table` (the standings engine over completed `ties` and `matches`, withdrawn teams as `removed`); cached per tournament. Access: anyone. Realtime: `tournament:{tournamentId}` (`standings`).
 
 ### matches
 
@@ -250,6 +250,8 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `matches.move` | write | organiser | MoveMatchInput | MatchView | `invalid_state`, `match_locked`, `schedule_clash` |
 | `matches.previewMove` | read | organiser | MoveMatchInput | MovePreview | `invalid_state`, `match_locked` |
 | `matches.awardWalkover` | write | organiser | WalkoverInput | MatchView | `invalid_state`, `match_locked` |
+| `matches.awardGameForfeit` | write | organiser | ForfeitInput | MatchView | `invalid_state`, `conflict` |
+| `matches.awardMatchForfeit` | write | organiser | ForfeitInput | MatchView | `invalid_state` |
 | `matches.correctResult` | write | organiser | CorrectResultInput | MatchView | `invalid_state` |
 
 - **`matches.list`** Matches by tournament, category, court, player, tie, day or "following"; live first, then by time.
@@ -262,7 +264,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: Edge Function: `match-stats` (the scoring engine's `stats` over `match_events`). Access: anyone. Realtime: `match:{matchId}` (`score`).
 - **`matches.listCourts`** Courts with their stream link, for the referee login and the Watch view. Never a PIN.
   - Backend: View: `courts_public` (number, stream link) over `courts`. Access: RLS select for anyone; the PIN hash is in `court_pins`, which no client role can read. Realtime: none.
-- **`matches.call`** Calls a scheduled match to its court; the walkover clock starts. Organiser only. Safe to repeat.
+- **`matches.call`** Calls a scheduled match to its court: status `called`, and the late-arrival clock starts (D-22). Organiser only. Safe to repeat.
   - Backend: RPC: `call_match(id)` sets `called_at`; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `court:{courtNumber}` (`assignment`); `organiser:today` (`board`).
 - **`matches.start`** Starts a match with the first server, on its own court or (`court`) on another free one. A court with a live match is `conflict`; an undecided side or a missing lineup is `invalid_state`. Safe to repeat: a match that is already live answers itself. Organiser: any match. Referee: a match on own court.
   - Backend: RPC: `start_match(id, first_server, court)` checks the court is free, both sides are known and, for a tie match, both lineups are locked; copies lineup players to the sides; writes `audit_log`; alerts players and followers. Access: the organiser role, or a referee whose `court` claim is the match's court. Realtime: `match:{matchId}` (`status`); `court:{courtNumber}` (`assignment`); `tournament:{tournamentId}` (`match`); `organiser:today` (`board`); `alerts:{userId}`.
@@ -272,6 +274,10 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: Edge Function: `move-match` with `dry_run`: the same clash check, a count over `follows`, `entries` and `teams.owner_user_id`, and the window engine for a tie match; it writes nothing. Access: organiser role (`is_organiser()`). Realtime: none.
 - **`matches.awardWalkover`** Awards a walkover with a reason: straight games to the target at nil (C-27). Organiser only.
   - Backend: Edge Function: `award-walkover` (the scoring engine's `walkoverResult`) stores the result, advances the winner, recomputes standings; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `match:{matchId}` (`result`, `status`); `tournament:{tournamentId}` (`standings`); `alerts:{userId}`.
+- **`matches.awardGameForfeit`** Late arrival (D-22, 18.F.1): `side` has not reported 10 minutes after the call, so it forfeits game 1 and the match starts on its court from game 2. Only while the match is `called` and `forfeit.available` is not `none`; a one-game match takes a match forfeit instead. A busy court is `conflict`. Organiser only.
+  - Backend: Edge Function: `award-forfeit` with `game`: checks `matches.status = 'called'` and the window engine's `forfeitState` from `called_at`, starts the match and inserts a `game_forfeit` row in `match_events`; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `match:{matchId}` (`status`, `score`); `court:{courtNumber}` (`assignment`).
+- **`matches.awardMatchForfeit`** Late arrival (D-22, 18.F.2): `side` has not reported 15 minutes after the call (10 in a one-game match), so it forfeits the match: every game to the other side, the result locked, no rating moves. Only while the match is `called` and `forfeit.available` is `match_forfeit`. Organiser only.
+  - Backend: Edge Function: `award-forfeit` with `match`: the same check, a `match_forfeit` row in `match_events`, the scoring engine's result stored and the winner advanced as `confirm-result` does, no rating change; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `match:{matchId}` (`result`, `status`); `tournament:{tournamentId}` (`standings`); `alerts:{userId}`.
 - **`matches.correctResult`** Corrects the games of a completed match with a reason; standings and bracket follow; the change is logged (L-12). Organiser only.
   - Backend: Edge Function: `correct-result` (the scoring engine's `resultFromGames`) appends to `matches.corrections`, recomputes standings, bracket and ratings; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `match:{matchId}` (`result`); `tournament:{tournamentId}` (`standings`); `alerts:{userId}`.
 
@@ -282,6 +288,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `scoring.getCourt` | read | referee, organiser | CourtRefInput | CourtScorer |  |
 | `scoring.claim` | write | referee, organiser | ClaimScorerInput | ScorerState | `scorer_locked`, `invalid_state` |
 | `scoring.release` | write | referee, organiser | ScorerInput | ScorerState |  |
+| `scoring.describeUndoTo` | read | referee, organiser | UndoToInput | UndoToPreview |  |
 | `scoring.submit` | write | referee, organiser | SubmitScoreInput | ScorerState | `scorer_locked`, `match_locked`, `invalid_state`, `idempotency_mismatch`, `sequence_gap` |
 | `scoring.confirm` | write | referee, organiser | ScorerInput | MatchView | `invalid_state`, `scorer_locked` |
 | `scoring.heartbeat` | write | referee | HeartbeatInput | Done |  |
@@ -292,8 +299,10 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: RPC: `claim_scorer(match_id, device_id, force)` inserts into `scorer_locks` (primary key `match_id`); `force` needs the organiser role and writes `audit_log` (`scorer_takeover`). Access: the court's referee, or the organiser role. Realtime: `match:{matchId}` (`scorer`).
 - **`scoring.release`** Gives the scorer back. Safe to repeat. Referee: own court.
   - Backend: Tables: `scorer_locks` (delete where `device_id` matches). Access: the court's referee, or the organiser role. Realtime: `match:{matchId}` (`scorer`).
-- **`scoring.submit`** Sends rallies, timeouts and undos, online or from the offline queue. Idempotent: an event is stored once per `clientId`, in `seq` order; the same `clientId` with another body is `idempotency_mismatch`. A batch that skips a number is `sequence_gap` with the server's `params.lastSeq`: send again from the event after it. Referee: own court. Organiser: any.
-  - Backend: Edge Function: `submit-score`. Checks the lock, inserts `match_events` with the unique key `(match_id, client_id)` and a body hash, refuses a gap in `seq`, replays the log with the scoring engine and stores `matches.score_cache`; undo and timeout write `audit_log`. Access: the court's referee, or the organiser role; the device must hold the lock. Realtime: `match:{matchId}` (`score`); `court:{courtNumber}`; `tournament:{tournamentId}` (`match`).
+- **`scoring.describeUndoTo`** What "Undo to" the rally `from` would remove (Case 3-26): the score calls that go and the sentence for the confirm step. The scorer works the same out offline. Referee: own court. Organiser: any.
+  - Backend: Edge Function: `describe-undo` (the scoring engine's `describeUndoTo` over `match_events`); writes nothing. Access: the court's referee, or the organiser role. Realtime: none.
+- **`scoring.submit`** Sends every event of the log (rallies, time-outs of any kind, setup, game setup, end change, penalty, retirement, game and match forfeit) and undos, online or from the offline queue. Only standard time-outs count against a game's allowance; an event the rules do not allow now is `invalid_state`. Idempotent: an event is stored once per `clientId`, in `seq` order; the same `clientId` with another body is `idempotency_mismatch`. A batch that skips a number is `sequence_gap` with the server's `params.lastSeq`: send again from the event after it. Referee: own court. Organiser: any.
+  - Backend: Edge Function: `submit-score`. Checks the lock, inserts `match_events` with the unique key `(match_id, client_id)` and a body hash, refuses a gap in `seq`, replays the log with the scoring engine and stores `matches.score_cache`; every event kind of the scoring engine is accepted, an event the replay refuses is `invalid_state`, only standard time-outs count against a game's allowance, `undo_to` removes the rallies from `from` on; undo, time-outs, penalties, retirements and forfeits write `audit_log`. Access: the court's referee, or the organiser role; the device must hold the lock. Realtime: `match:{matchId}` (`score`); `court:{courtNumber}`; `tournament:{tournamentId}` (`match`).
 - **`scoring.confirm`** Confirms the result of a finished match and locks it (L-12). Safe to repeat. Referee: own court.
   - Backend: Edge Function: `confirm-result` (the scoring, standings, draw and rating engines) stores the result once, advances the winner, completes a tie, updates ratings; writes `audit_log`; alerts players and followers. Access: the court's referee, or the organiser role; the device must hold the lock. Realtime: `match:{matchId}` (`result`, `status`); `court:{courtNumber}` (`assignment`); `tournament:{tournamentId}` (`standings`, `match`); `alerts:{userId}`.
 - **`scoring.heartbeat`** The scorer's heartbeat with its queue size; the organiser's court board shows the connection from it. Referee: own court.
@@ -315,19 +324,19 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 
 - **`draw.get`** A category's draw, or null before one is made. Others see it once it is confirmed.
   - Backend: Tables: `draws`, `entries`. Access: RLS select for anyone where `status = 'confirmed'`; drafts for the organiser role. Realtime: `tournament:{tournamentId}` (`draw`).
-- **`draw.generate`** Makes a new draft draw from the confirmed entries and their seeds. Organiser only.
-  - Backend: Edge Function: `generate-draw` (the draw engine's `makeGroups` over confirmed entries and their seeds) upserts a draft row in `draws`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`draw`).
+- **`draw.generate`** Makes a new draft draw from the confirmed entries and their seeds; `thirdPlace` adds a third-place match or a consolation bracket (15.B.2). Organiser only.
+  - Backend: Edge Function: `generate-draw` (the draw engine's `makeGroups` over confirmed entries and their seeds) upserts a draft row in `draws` with `third_place` (`groupKnockout` and `seededKnockout` read it). Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`draw`).
 - **`draw.setSeeds`** Sets the seeding order used by the next `generate`. Organiser only. Safe to repeat.
   - Backend: Tables: `entries.seed` (update). Access: organiser role (`is_organiser()`). Realtime: none.
 - **`draw.swap`** Swaps two entries of a draft draw. Organiser only.
   - Backend: Edge Function: `swap-draw` (the draw engine's `swapEntries`) on a draft row of `draws`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`draw`).
 - **`draw.confirm`** Confirms the draw; standings and bracket appear. Organiser only. Safe to repeat.
   - Backend: RPC: `confirm_draw(category_id)` sets `status` and `confirmed_at`, builds the bracket; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`draw`).
-- **`draw.getStandings`** Group tables computed from confirmed results (C-15).
-  - Backend: Edge Function: `standings` (the standings engine over completed `matches` of the category's groups). Access: anyone, once the draw is confirmed. Realtime: `tournament:{tournamentId}` (`standings`).
+- **`draw.getStandings`** Group tables computed from confirmed results (C-15), with the tie-break order in use (D-21); a withdrawn entry is listed last, `removed`.
+  - Backend: Edge Function: `standings` (the standings engine over completed `matches` of the category's groups, with withdrawn `entries` as `removed`, and the engine's tie-break order). Access: anyone, once the draw is confirmed. Realtime: `tournament:{tournamentId}` (`standings`).
 - **`draw.setManualOrder`** The organiser's order for entries nothing else separates (audit question 7). Organiser only.
   - Backend: Tables: `draws.manual_order` (update); `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`standings`).
-- **`draw.getBracket`** The knockout bracket with names, scores, times and courts.
+- **`draw.getBracket`** The knockout bracket with names, scores, times and courts, and its third-place match or consolation rounds.
   - Backend: Edge Function: `bracket` (the draw engine's bracket joined with `matches` or, for a league, `ties`). Access: anyone, once the draw is confirmed. Realtime: `tournament:{tournamentId}` (`draw`, `match`).
 - **`draw.setKnockoutSide`** Puts an entry into a knockout slot by hand; a result that depended on the slot no longer stands. Organiser only.
   - Backend: Edge Function: `set-knockout-side` (the draw engine's `setSlot`) updates the side of the `matches` row, clears results downstream; writes `audit_log` (`draw_edit`). Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`draw`).
@@ -343,8 +352,8 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 
 - **`schedule.getDraft`** The schedule that is not published yet, with its clashes; null when there is none. Organiser only.
   - Backend: Tables: `schedule_drafts` (one row a tournament, slots as JSON). Access: organiser role (`is_organiser()`). Realtime: none.
-- **`schedule.build`** Builds a draft from the confirmed draws. Organiser only. Replaces the draft.
-  - Backend: Edge Function: `build-schedule` (the draw engine's fixtures, then the schedule engine's `buildSchedule`) replaces the row in `schedule_drafts`. Access: organiser role (`is_organiser()`). Realtime: none.
+- **`schedule.build`** Builds a draft from the confirmed draws, with `minRestMinutes` between a player's matches (21.G; 10 when left out). Organiser only. Replaces the draft.
+  - Backend: Edge Function: `build-schedule` (the draw engine's fixtures, then the schedule engine's `buildSchedule`) with `minRestMinutes`, replaces the row in `schedule_drafts`; `findClashes` uses the same rest. Access: organiser role (`is_organiser()`). Realtime: none.
 - **`schedule.moveSlot`** Moves one slot of the draft; clashes are reported, never refused. Organiser only.
   - Backend: Edge Function: `move-slot` (the schedule engine's `moveSlot`) updates `schedule_drafts` and returns the clashes. Access: organiser role (`is_organiser()`). Realtime: none.
 - **`schedule.publish`** Turns every slot into a match and alerts entered players and followers. Refused while the draft has a court clash or a player on two courts at once (`schedule_clash`). Organiser only. Safe to repeat.
@@ -608,10 +617,13 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `matches.move` | no | no | no | no | yes |
 | `matches.previewMove` | no | no | no | no | yes |
 | `matches.awardWalkover` | no | no | no | no | yes |
+| `matches.awardGameForfeit` | no | no | no | no | yes |
+| `matches.awardMatchForfeit` | no | no | no | no | yes |
 | `matches.correctResult` | no | no | no | no | yes |
 | `scoring.getCourt` | no | no | no | yes | yes |
 | `scoring.claim` | no | no | no | yes | yes |
 | `scoring.release` | no | no | no | yes | yes |
+| `scoring.describeUndoTo` | no | no | no | yes | yes |
 | `scoring.submit` | no | no | no | yes | yes |
 | `scoring.confirm` | no | no | no | yes | yes |
 | `scoring.heartbeat` | no | no | no | yes | no |
@@ -886,7 +898,7 @@ string
 #### `AuditAction`
 
 ```ts
-'match_call' | 'match_start' | 'scorer_takeover' | 'undo' | 'timeout' | 'confirm' | 'correct' | 'move' | 'walkover' | 'entry_approve' | 'entry_reject' | 'entry_withdraw' | 'entry_edit' | 'entry_add' | 'waitlist_promote' | 'refund_request' | 'refund' | 'payment_desk' | 'pin_reset' | 'court_change' | 'access_change' | 'owner_assign' | 'squad_change' | 'team_edit' | 'lineup_submit' | 'lineup_reject' | 'tournament_publish' | 'tournament_edit' | 'tournament_cancel' | 'entries_close' | 'entries_reopen' | 'draw_confirm' | 'draw_edit' | 'ties_generate' | 'tie_move' | 'schedule_publish' | 'results_publish' | 'settings_change'
+'match_call' | 'match_start' | 'scorer_takeover' | 'undo' | 'timeout' | 'confirm' | 'correct' | 'move' | 'walkover' | 'penalty' | 'retirement' | 'forfeit' | 'entry_approve' | 'entry_reject' | 'entry_withdraw' | 'entry_edit' | 'entry_add' | 'waitlist_promote' | 'refund_request' | 'refund' | 'payment_desk' | 'pin_reset' | 'court_change' | 'access_change' | 'owner_assign' | 'squad_change' | 'team_edit' | 'lineup_submit' | 'lineup_reject' | 'tournament_publish' | 'tournament_edit' | 'tournament_cancel' | 'entries_close' | 'entries_reopen' | 'draw_confirm' | 'draw_edit' | 'ties_generate' | 'tie_move' | 'schedule_publish' | 'results_publish' | 'settings_change'
 ```
 
 #### `AuditEntry`
@@ -964,6 +976,7 @@ Blob
   categoryId: CategoryId;
   rounds: BracketMatchView[][];
   thirdPlace: BracketMatchView | null;
+  consolation: BracketMatchView[][];
 }
 ```
 
@@ -974,6 +987,7 @@ Blob
   tournamentId: TournamentId;
   firstMatchTime: LocalTime;
   matchMinutes: number;
+  minRestMinutes?: number;
 }
 ```
 
@@ -1399,6 +1413,7 @@ string
   groups: EntryId[][];
   manualOrder: EntryId[];
   status: 'draft' | 'confirmed';
+  thirdPlace?: ThirdPlace;
   generatedAt: Instant;
   confirmedAt: Instant | null;
 }
@@ -1415,6 +1430,7 @@ string
   groups: EntryId[][];
   manualOrder: EntryId[];
   status: 'draft' | 'confirmed';
+  thirdPlace?: ThirdPlace;
   generatedAt: Instant;
   confirmedAt: Instant | null;
   names: Record<EntryId, string>;
@@ -1648,6 +1664,16 @@ string
 }
 ```
 
+#### `ForfeitInput`
+
+```ts
+{
+  matchId: MatchId;
+  side: Side;
+  reason: string;
+}
+```
+
 #### `FormFieldKey`
 
 ```ts
@@ -1700,6 +1726,7 @@ string
   categoryId: CategoryId;
   groupCount: GroupCount;
   qualifiersPerGroup: Qualifiers;
+  thirdPlace?: ThirdPlace;
 }
 ```
 
@@ -1759,6 +1786,7 @@ string (datetime)
   tournamentId: TournamentId;
   playoffTeamCount: number;
   pointsPerWin: number;
+  tieBreakOrder: TieBreak[];
   rows: ({ id: string; rank: number; played: number; won: number; lost: number; gamesFor: number; gamesAgainst: number; gameDiff: number; pointsFor: number; pointsAgainst: number; pointDiff: number; tablePoints: number; qualifies: boolean; decidedBy: TieBreak | null; removed: boolean; drawn: number; matchesFor: number; matchesAgainst: number; matchDiff: number; team: TeamRef })[];
 }
 ```
@@ -1932,7 +1960,7 @@ string
 #### `MatchStatus`
 
 ```ts
-'scheduled' | 'live' | 'completed'
+'scheduled' | 'called' | 'live' | 'completed'
 ```
 
 #### `MatchView`
@@ -1969,6 +1997,7 @@ string
   refereeName: string | null;
   streamUrl: Url | null;
   walkover: WalkoverState | null;
+  forfeit: ForfeitState | null;
   isFollowed: boolean;
 }
 ```
@@ -2135,7 +2164,7 @@ string
 #### `NeedsYouItem`
 
 ```ts
-{ kind: 'entry_review'; id: string; since: Instant; entryId: EntryId; tournamentId: TournamentId; names: string[] } | { kind: 'partner_hold_ended'; id: string; since: Instant; entryId: EntryId; tournamentId: TournamentId; names: string[] } | { kind: 'referee_offline'; id: string; since: Instant; court: CourtNumber; refereeName: string; matchId: MatchId | null; queuedCount: number } | { kind: 'court_idle'; id: string; since: Instant; court: CourtNumber; nextMatchId: MatchId | null } | { kind: 'lineup_missing'; id: string; since: Instant; tieId: TieId; teamId: TeamId; teamName: string; startsAt: Instant } | { kind: 'walkover_available'; id: string; since: Instant; matchId: MatchId; court: CourtNumber }
+{ kind: 'entry_review'; id: string; since: Instant; entryId: EntryId; tournamentId: TournamentId; names: string[] } | { kind: 'partner_hold_ended'; id: string; since: Instant; entryId: EntryId; tournamentId: TournamentId; names: string[] } | { kind: 'referee_offline'; id: string; since: Instant; court: CourtNumber; refereeName: string; matchId: MatchId | null; queuedCount: number } | { kind: 'court_idle'; id: string; since: Instant; court: CourtNumber; nextMatchId: MatchId | null } | { kind: 'lineup_missing'; id: string; since: Instant; tieId: TieId; teamId: TeamId; teamName: string; startsAt: Instant } | { kind: 'walkover_available'; id: string; since: Instant; matchId: MatchId; court: CourtNumber } | { kind: 'game_forfeit_available'; id: string; since: Instant; matchId: MatchId; court: CourtNumber } | { kind: 'match_forfeit_available'; id: string; since: Instant; matchId: MatchId; court: CourtNumber }
 ```
 
 #### `NextTie`
@@ -2813,6 +2842,7 @@ string
   status: 'draft' | 'published';
   firstMatchTime: LocalTime;
   matchMinutes: number;
+  minRestMinutes?: number (default 10);
   slots: DraftSlot[];
   unscheduled: string[];
   clashes: Clash[];
@@ -2822,7 +2852,7 @@ string
 #### `ScoreEvent`
 
 ```ts
-RallyEvent | TimeoutEvent | UndoEvent
+RallyEvent | TimeoutEvent | { type: 'setup'; tossWinner: Side; choice: 'serve' | 'receive' | 'end' | 'defer'; firstServer: Side; ends: Side; startingServers: [0 | 1, 0 | 1]; clientId: string; seq: number; at: string (datetime) } | { type: 'game_setup'; startingServers: [0 | 1, 0 | 1]; clientId: string; seq: number; at: string (datetime) } | { type: 'end_change'; clientId: string; seq: number; at: string (datetime) } | { type: 'penalty'; side: Side; level: 'verbal' | 'technical_warning' | 'technical_foul'; reason: string; player?: 0 | 1; clientId: string; seq: number; at: string (datetime) } | { type: 'retirement'; side: Side; reason: string; player?: 0 | 1; partnerContinues?: boolean; clientId: string; seq: number; at: string (datetime) } | { type: 'game_forfeit'; side: Side; cause: 'late_arrival' | 'conduct' | 'equipment' | 'other'; reason: string; clientId: string; seq: number; at: string (datetime) } | { type: 'match_forfeit'; side: Side; cause: 'late_arrival' | 'conduct' | 'equipment' | 'other'; reason: string; clientId: string; seq: number; at: string (datetime) } | UndoEvent | UndoToEvent
 ```
 
 #### `ScorerInput`
@@ -2981,6 +3011,7 @@ RallyEvent | TimeoutEvent | UndoEvent
   categoryId: CategoryId;
   pointsPerWin: number;
   qualifiersPerGroup: number;
+  tieBreakOrder: TieBreakOrder;
   groups: ({ group: number; isComplete: boolean; rows: ({ id: string; rank: number; played: number; won: number; lost: number; gamesFor: number; gamesAgainst: number; gameDiff: number; pointsFor: number; pointsAgainst: number; pointDiff: number; tablePoints: number; qualifies: boolean; decidedBy: TieBreak | null; removed: boolean; name: string })[] })[];
 }
 ```
@@ -3114,6 +3145,12 @@ string
   squadMax: number;
   feeState: FeeState | null;
 }
+```
+
+#### `TieBreakOrder`
+
+```ts
+TieBreak[]
 ```
 
 #### `TieFilter`
@@ -3389,6 +3426,37 @@ string
 }
 ```
 
+#### `UndoToEvent`
+
+```ts
+{
+  type: 'undo_to';
+  clientId: string;
+  seq: number;
+  at: Instant;
+  from: string;
+}
+```
+
+#### `UndoToInput`
+
+```ts
+{
+  matchId: MatchId;
+  from: string;
+}
+```
+
+#### `UndoToPreview`
+
+```ts
+{
+  removedCount: number;
+  calls: string[];
+  text: string;
+}
+```
+
 #### `UnfollowInput`
 
 ```ts
@@ -3627,6 +3695,17 @@ From `src/contract/rules.ts`, owned by the rules engines (D-10).
 
 ```ts
 'paid' | 'due' | 'overdue'
+```
+
+#### `ForfeitState`
+
+```ts
+{
+  available: 'none' | 'game_forfeit' | 'match_forfeit';
+  gameForfeitAt: string (datetime) | null;
+  matchForfeitAt: string (datetime);
+  msLeft: number;
+}
 ```
 
 #### `FullPolicy`
@@ -3878,6 +3957,12 @@ RallyEvent | TimeoutEvent | { type: 'setup'; tossWinner: Side; choice: 'serve' |
   decidedBy: TieBreak | null;
   removed: boolean;
 }
+```
+
+#### `ThirdPlace`
+
+```ts
+'none' | 'match' | 'consolation'
 ```
 
 #### `TieBreak`

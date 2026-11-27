@@ -6,8 +6,8 @@
  */
 import { channels } from '../../../contract';
 import { places } from '../../../lib/entries';
-import { walkoverState } from '../../../lib/window';
-import { type Ctx, alertUsers, audit, emit, formOf, ownerOf, tournamentFollowers } from '../ctx';
+import { forfeitState } from '../../../lib/window';
+import { type Ctx, alertUsers, audit, emit, formOf, notStarted, ownerOf, tournamentFollowers } from '../ctx';
 import { DAY, venueInstant } from '../time';
 import { HEARTBEAT_MS, holdEndedFlag, limitOf, placeEntries, windowOf } from '../views';
 
@@ -86,9 +86,10 @@ export function sweep(ctx: Ctx): boolean {
 
   const board = () => emit(ctx, channels.organiserToday, { type: 'board' });
   for (const match of db.matches) {
-    if (match.status !== 'scheduled') continue;
-    const afterMinutes = db.tournaments.find((t) => t.id === match.tournamentId)?.format.walkoverAfterMinutes ?? 10;
-    if (due(match.scheduledAt) || due(walkoverState(ctx.at, match.calledAt ?? match.scheduledAt, { afterMinutes }).eligibleAt)) board();
+    if (!notStarted(match)) continue;
+    // The board shows a match due to start, and a game or match forfeit as it becomes available (D-22).
+    const forfeit = match.status === 'called' && match.calledAt ? forfeitState(ctx.at, match.calledAt, match.rules) : null;
+    if (due(match.scheduledAt) || (forfeit && ((forfeit.gameForfeitAt && due(forfeit.gameForfeitAt)) || due(forfeit.matchForfeitAt)))) board();
   }
   // The seed's scoring devices are the ticker's: while it is on they keep sending heartbeats, so a court
   // reads offline only when a real device took it over and then went quiet.

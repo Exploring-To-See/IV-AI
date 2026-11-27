@@ -1,13 +1,31 @@
 /** Matches as everyone reads them, and the organiser's match control (state machine 2). */
-import { channels } from '../../../contract';
-import { replay, resultFromGames, stats, walkoverResult } from '../../../lib/scoring';
-import { walkoverState } from '../../../lib/window';
-import { audit, emit, fail, includesText, logOf, matchOf, page, requireCourt, tournamentOf } from '../ctx';
-import { completeMatch, correctMatch, emitCourt, moveMatch, previewMove, startMatch } from '../domain/play';
+import { type Match, channels } from '../../../contract';
+import type { MatchEvent } from '../../../contract/rules';
+import { replay, resultFromGames, resultOf, stats, walkoverResult } from '../../../lib/scoring';
+import { forfeitState, walkoverState } from '../../../lib/window';
+import { type Ctx, actorOf, audit, emit, fail, includesText, logOf, matchOf, need, notStarted, page, requireCourt, tournamentOf } from '../ctx';
+import { applyScore, completeMatch, correctMatch, emitCourt, moveMatch, previewMove, startMatch } from '../domain/play';
 import { venueDate } from '../time';
 import { byLiveThenTime, isMatchFollowed, matchView } from '../views';
 
 import type { Handlers } from './types';
+
+/** D-22: what the late-arrival clock of a called match allows now; nothing is imposed by the clock itself. */
+function lateArrival(ctx: Ctx, match: Match) {
+  if (match.status !== 'called' || !match.calledAt) fail('invalid_state', 'Call the match to its court first: the late-arrival clock runs from the call');
+  if (match.sides.some((side) => side.entryId === null)) fail('invalid_state', 'A side of this match is not decided yet');
+  return forfeitState(ctx.at, match.calledAt, match.rules);
+}
+/** A late-arrival forfeit as an event of the match's log, in the organiser's name. */
+const forfeitEvent = (ctx: Ctx, match: Match, type: 'game_forfeit' | 'match_forfeit', side: 0 | 1, reason: string, seq: number): MatchEvent => ({
+  type,
+  side,
+  cause: 'late_arrival',
+  reason,
+  clientId: `organiser:${match.id}:${type}:${seq}`,
+  seq,
+  at: ctx.at,
+});
 
 export const matches: Handlers<'matches'> = {
   list: (input, ctx) => {
@@ -15,7 +33,8 @@ export const matches: Handlers<'matches'> = {
     const zoneOf = (tournamentId: string) => db.tournaments.find((t) => t.id === tournamentId)?.venue.timeZone ?? db.anchor.timeZone;
     const found = db.matches
       .filter((m) => (input.tournamentId === undefined || m.tournamentId === input.tournamentId) && (input.categoryId === undefined || m.categoryId === input.categoryId))
-      .filter((m) => (input.status === undefined || m.status === input.status) && (input.court === undefined || m.court === input.court) && (input.tieId === undefined || m.tieId === input.tieId))
+      // `scheduled` is every match not started yet, called ones too, as before D-22; `called` is only those.
+      .filter((m) => (input.status === undefined || (input.status === 'scheduled' ? notStarted(m) : m.status === input.status)) && (input.court === undefined || m.court === input.court) && (input.tieId === undefined || m.tieId === input.tieId))
       .filter((m) => input.playerId === undefined || m.sides.some((s) => s.playerIds.includes(input.playerId as (typeof s.playerIds)[number])))
       .filter((m) => input.day === undefined || venueDate(m.scheduledAt, zoneOf(m.tournamentId)) === input.day)
       .filter((m) => input.isFollowed === undefined || isMatchFollowed(ctx, m) === input.isFollowed)
@@ -56,12 +75,12 @@ export const matches: Handlers<'matches'> = {
 
   call: (input, ctx) => {
     const match = matchOf(ctx.db, input.matchId);
+    if (match.status === 'called') return matchView(ctx, match);
     if (match.status !== 'scheduled') fail('invalid_state', 'Only a scheduled match can be called');
-    if (match.calledAt === null) {
-      match.calledAt = ctx.at;
-      audit(ctx, 'match_call', { tournamentId: match.tournamentId, matchId: match.id, after: { court: match.court } });
-      emitCourt(ctx, match.court);
-    }
+    Object.assign(match, { status: 'called', calledAt: ctx.at } satisfies Partial<Match>);
+    audit(ctx, 'match_call', { tournamentId: match.tournamentId, matchId: match.id, after: { court: match.court } });
+    emit(ctx, channels.match(match.id), { type: 'status', matchId: match.id, status: 'called', at: ctx.at });
+    emitCourt(ctx, match.court);
     return matchView(ctx, match);
   },
 
@@ -84,13 +103,37 @@ export const matches: Handlers<'matches'> = {
     const match = matchOf(ctx.db, input.matchId);
     if (match.status === 'completed') fail('match_locked', 'This match is already completed');
     if (match.sides.some((side) => side.entryId === null)) fail('invalid_state', 'A side of this match is not decided yet');
-    if (match.status === 'scheduled') {
+    if (notStarted(match)) {
       // C-27: available 10 minutes after the call (or the scheduled start), and never awarded by the clock.
       const afterMinutes = tournamentOf(ctx.db, match.tournamentId).format.walkoverAfterMinutes;
       const walkover = walkoverState(ctx.at, match.calledAt ?? match.scheduledAt, { afterMinutes });
       if (!walkover.eligible) fail('invalid_state', 'A walkover is not available yet', undefined, { eligibleAt: walkover.eligibleAt });
     }
     completeMatch(ctx, match, walkoverResult(input.winner, match.rules), { action: 'walkover', by: ctx.session?.displayName ?? '', reason: input.reason });
+    return matchView(ctx, match);
+  },
+
+  awardGameForfeit: (input, ctx) => {
+    const match = matchOf(ctx.db, input.matchId);
+    const forfeit = lateArrival(ctx, match);
+    if (match.rules.bestOf === 1) fail('invalid_state', 'In a one-game match a late side forfeits the match');
+    if (forfeit.available === 'none') fail('invalid_state', 'A game forfeit is not available yet', undefined, { availableAt: forfeit.gameForfeitAt ?? forfeit.matchForfeitAt });
+    // 18.F.1: the match goes on with game 1 to the side that was there; scoring continues from game 2.
+    startMatch(ctx, match, input.side === 0 ? 1 : 0);
+    applyScore(ctx, match, [forfeitEvent(ctx, match, 'game_forfeit', input.side, input.reason, 0)]);
+    return matchView(ctx, match);
+  },
+
+  awardMatchForfeit: (input, ctx) => {
+    const { db } = ctx;
+    const match = matchOf(db, input.matchId);
+    const forfeit = lateArrival(ctx, match);
+    if (forfeit.available !== 'match_forfeit') fail('invalid_state', 'A match forfeit is not available yet', undefined, { availableAt: forfeit.matchForfeitAt });
+    // 18.F.2: every game to the side that was there, as the engine writes it; no play, so no rating moves.
+    const log = [forfeitEvent(ctx, match, 'match_forfeit', input.side, input.reason, 0)];
+    const result = need(resultOf(replay(log, match.rules, { firstServer: match.firstServer }).final), 'forfeit result');
+    db.logs[match.id] = log;
+    completeMatch(ctx, match, result, { action: 'forfeit', by: actorOf(ctx).name, reason: input.reason });
     return matchView(ctx, match);
   },
 

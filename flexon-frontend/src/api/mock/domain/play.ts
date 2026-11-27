@@ -19,10 +19,10 @@ import {
 import type { MatchEvent, MatchResult, ScheduleSlot } from '../../../contract/rules';
 import { rateMatch } from '../../../lib/rating';
 import { moveSlot } from '../../../lib/schedule';
-import { mergeQueue, replay, undo } from '../../../lib/scoring';
+import { mergeQueue, replay, undo, undoTo } from '../../../lib/scoring';
 import { lineupStatus } from '../../../lib/window';
 
-import { type Ctx, actorOf, alertMatch, alertUsers, audit, emit, fail, followersOf, logOf, ownerOf, tournamentOf, usersOfPlayers } from '../ctx';
+import { type Ctx, actorOf, alertMatch, alertUsers, audit, emit, fail, followersOf, logOf, notStarted, ownerOf, tournamentOf, usersOfPlayers } from '../ctx';
 import type { Db } from '../db';
 import { MINUTE, iso } from '../time';
 import { scoreOf, windowOf } from '../views';
@@ -38,7 +38,7 @@ export const SCORER_LOCK_MS = 60_000;
 
 export function courtState(ctx: Ctx, court: number): { state: In<typeof CourtStateSchema>; match: Match | null; next: Match | null } {
   const { db } = ctx;
-  const waiting = db.matches.filter((m) => m.court === court && m.status === 'scheduled').sort((a, b) => Date.parse(a.scheduledAt) - Date.parse(b.scheduledAt));
+  const waiting = db.matches.filter((m) => m.court === court && notStarted(m)).sort((a, b) => Date.parse(a.scheduledAt) - Date.parse(b.scheduledAt));
   const live = db.matches.find((m) => m.court === court && m.status === 'live');
   if (live) return { state: scoreOf(db, live).matchOver ? 'awaiting_confirm' : 'live', match: live, next: waiting[0] ?? null };
   const called = waiting.find((m) => m.calledAt !== null);
@@ -67,7 +67,7 @@ export function lockTie(ctx: Ctx, tie: Tie): void {
   ([tie.teamAId, tie.teamBId] as const).forEach((teamId, side) => {
     if (!teamId) return;
     const lineup = db.lineups.find((l) => l.tieId === tie.id && l.teamId === teamId);
-    for (const match of db.matches.filter((m) => m.tieId === tie.id && m.status === 'scheduled')) {
+    for (const match of db.matches.filter((m) => m.tieId === tie.id && notStarted(m))) {
       const picked = lineup?.picks[match.tieMatchId ?? ''] ?? [];
       const target = match.sides[side as Side];
       target.playerIds = picked.flatMap((id) => db.players.find((p) => p.id === id)?.id ?? []);
@@ -193,12 +193,26 @@ export function applyScore(ctx: Ctx, match: Match, events: readonly ScoreEvent[]
       state = replay(log, match.rules, options).final;
       audit(ctx, 'undo', { ...refs, after: { undoes: event.undoes } }, actor);
       emitScore(ctx, match, state, log.length, null);
+    } else if (event.type === 'undo_to') {
+      // Case 3-26: every rally from `from` on goes; time-outs, penalties and the other events stay.
+      const index = log.findIndex((e) => e.clientId === event.from && e.type === 'rally');
+      if (index === -1) fail('invalid_state', 'There is no such rally to undo to', 'events');
+      log = undoTo(log, index);
+      state = replay(log, match.rules, options).final;
+      audit(ctx, 'undo', { ...refs, after: { undoesFrom: event.from } }, actor);
+      emitScore(ctx, match, state, log.length, null);
     } else {
       if (state.matchOver) fail('invalid_state', 'The match is over: confirm the result, or undo the last rally', 'events');
-      if (event.type === 'timeout' && state.timeoutsLeft[event.side] === 0) fail('invalid_state', 'That side has no timeout left in this game', 'events');
+      // Only standard time-outs count against the allowance of a game (21.A); the other kinds do not.
+      if (event.type === 'timeout' && (event.kind ?? 'standard') === 'standard' && state.timeoutsLeft[event.side] === 0) fail('invalid_state', 'That side has no timeout left in this game', 'events');
       log = mergeQueue(log, [event]);
       state = replay(log, match.rules, options).final;
-      if (event.type === 'timeout') audit(ctx, 'timeout', { ...refs, after: { side: event.side } }, actor);
+      // The engine refuses what the rules do not allow now (a setup after the first rally, an end change not due): nothing is kept.
+      if (state.note === 'refused' || state.note === 'timeout_refused') fail('invalid_state', `The rules do not allow this ${event.type.replace('_', ' ')} now`, 'events');
+      if (event.type === 'timeout') audit(ctx, 'timeout', { ...refs, after: { side: event.side, kind: event.kind ?? 'standard' } }, actor);
+      if (event.type === 'penalty') audit(ctx, 'penalty', { ...refs, reason: event.reason, after: { side: event.side, level: event.level } }, actor);
+      if (event.type === 'retirement') audit(ctx, 'retirement', { ...refs, reason: event.reason, after: { side: event.side } }, actor);
+      if (event.type === 'game_forfeit' || event.type === 'match_forfeit') audit(ctx, 'forfeit', { ...refs, reason: event.reason, after: { side: event.side, kind: event.type, cause: event.cause } }, actor);
       emitScore(ctx, match, state, log.length, event);
       if (state.gameEnded && !state.matchOver) alertMatch(ctx, match, { kind: 'game_won', matchId: match.id, winner: state.gameEnded.winner, games: state.games });
     }
@@ -227,7 +241,7 @@ function applyRatings(ctx: Ctx, match: Match, before: MatchResult | null): void 
   }
   delete db.runtime.ratingMoves[match.id];
   const count = (result: MatchResult | null, by: 1 | -1) => {
-    if (!result || result.walkover) return;
+    if (!result || result.walkover || result.outcome === 'match_forfeit') return;
     ([0, 1] as const).forEach((side) =>
       sides[side].forEach((player) => {
         player.stats.played += by;
@@ -238,7 +252,7 @@ function applyRatings(ctx: Ctx, match: Match, before: MatchResult | null): void 
   count(before, -1);
   const result = match.result;
   count(result, 1);
-  if (!result || result.walkover || sides[0].length === 0 || sides[1].length === 0) return;
+  if (!result || result.walkover || result.outcome === 'match_forfeit' || sides[0].length === 0 || sides[1].length === 0) return;
   const next = rateMatch([sides[0].map((p) => p.rating), sides[1].map((p) => p.rating)], result);
   const moves: Record<string, number> = {};
   ([0, 1] as const).forEach((side) =>
@@ -286,7 +300,7 @@ export function voidMatch(ctx: Ctx, match: Match): void {
 }
 
 /** Locks a result (L-12): a referee's confirm or an organiser's walkover. */
-export function completeMatch(ctx: Ctx, match: Match, result: MatchResult, how: { action: 'confirm' | 'walkover'; by: string; reason?: string; actor?: AuditEntry['actor'] }): void {
+export function completeMatch(ctx: Ctx, match: Match, result: MatchResult, how: { action: 'confirm' | 'walkover' | 'forfeit'; by: string; reason?: string; actor?: AuditEntry['actor'] }): void {
   match.status = 'completed';
   match.completedAt = ctx.at;
   match.result = { ...result, walkoverReason: how.reason ?? null, confirmedAt: ctx.at, confirmedBy: how.by };
@@ -357,7 +371,7 @@ export function moveTie(ctx: Ctx, tie: Tie, to: { startsAt: string; court: numbe
     match.movedFrom = { ...slot, movedAt: ctx.at };
     match.scheduledAt = iso(Date.parse(match.scheduledAt) + shift);
     match.court = to.court;
-    if (match.status === 'scheduled') match.calledAt = null;
+    if (notStarted(match)) Object.assign(match, { status: 'scheduled', calledAt: null } satisfies Partial<Match>);
     emit(ctx, channels.match(match.id), { type: 'moved', matchId: match.id, from: slot, to: { scheduledAt: match.scheduledAt, court: match.court } });
   }
   tie.movedFrom = { ...from, movedAt: ctx.at };
@@ -397,7 +411,7 @@ export function moveMatch(ctx: Ctx, match: Match, to: { scheduledAt: string; cou
   match.movedFrom = { ...from, movedAt: ctx.at };
   match.scheduledAt = to.scheduledAt;
   match.court = to.court;
-  if (match.status === 'scheduled') match.calledAt = null;
+  if (notStarted(match)) Object.assign(match, { status: 'scheduled', calledAt: null } satisfies Partial<Match>);
   else if (db.runtime.scorers[match.id]) {
     // Scoring passes to the new court's referee.
     delete db.runtime.scorers[match.id];

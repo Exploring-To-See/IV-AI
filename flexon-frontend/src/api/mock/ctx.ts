@@ -115,6 +115,8 @@ export const playerOf = (db: Db, id: string): Player => need(db.players.find((p)
 export const contactOf = (db: Db, playerId: string): PlayerContact => need(db.contacts.find((c) => c.playerId === playerId), `contact of ${playerId}`);
 export const playerName = (db: Db, id: string): string => db.players.find((p) => p.id === id)?.name ?? id;
 export const logOf = (db: Db, matchId: string) => db.logs[matchId as Match['id']] ?? [];
+/** Not started yet: scheduled, or called to its court (D-22). */
+export const notStarted = (match: Pick<Match, 'status'>): boolean => match.status === 'scheduled' || match.status === 'called';
 
 // ---------- who is calling ----------
 

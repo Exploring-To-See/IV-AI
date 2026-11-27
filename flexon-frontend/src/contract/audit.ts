@@ -18,6 +18,10 @@ export const AuditActionSchema = z.enum([
   'correct',
   'move',
   'walkover',
+  // D-22, D-23: the referee's conduct and outcome events, and the organiser's late-arrival forfeits
+  'penalty',
+  'retirement',
+  'forfeit',
   'entry_approve',
   'entry_reject',
   'entry_withdraw',

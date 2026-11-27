@@ -27,9 +27,18 @@ export const scoring = {
     throw new NotImplemented('scoring.release');
   },
   /**
+   * Edge Function: `describe-undo` (the scoring engine's `describeUndoTo` over `match_events`); writes nothing.
+   * Access: the court's referee, or the organiser role. Realtime: none.
+   */
+  describeUndoTo: () => {
+    throw new NotImplemented('scoring.describeUndoTo');
+  },
+  /**
    * Edge Function: `submit-score`. Checks the lock, inserts `match_events` with the unique key `(match_id,
    * client_id)` and a body hash, refuses a gap in `seq`, replays the log with the scoring engine and stores
-   * `matches.score_cache`; undo and timeout write `audit_log`. Access: the court's referee, or the organiser role;
+   * `matches.score_cache`; every event kind of the scoring engine is accepted, an event the replay refuses is
+   * `invalid_state`, only standard time-outs count against a game's allowance, `undo_to` removes the rallies from
+   * `from` on; undo, time-outs, penalties, retirements and forfeits write `audit_log`. Access: the court's referee, or the organiser role;
    * the device must hold the lock. Realtime: `match:{matchId}` (`score`); `court:{courtNumber}`;
    * `tournament:{tournamentId}` (`match`).
    */

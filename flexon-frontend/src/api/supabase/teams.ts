@@ -154,7 +154,7 @@ export const teams = {
     throw new NotImplemented('teams.rejectLineup');
   },
   /**
-   * Edge Function: `league-table` (the standings engine over completed `ties` and `matches`); cached per tournament.
+   * Edge Function: `league-table` (the standings engine over completed `ties` and `matches`, withdrawn teams as `removed`); cached per tournament.
    * Access: anyone. Realtime: `tournament:{tournamentId}` (`standings`).
    */
   getTable: () => {

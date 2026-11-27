@@ -89,4 +89,22 @@ export const matches = {
   correctResult: () => {
     throw new NotImplemented('matches.correctResult');
   },
+  /**
+   * Edge Function: `award-forfeit` with `game`: checks `matches.status = 'called'` and the window engine's
+   * `forfeitState` from `called_at`, starts the match and inserts a `game_forfeit` row in `match_events`; writes
+   * `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `match:{matchId}` (`status`, `score`);
+   * `court:{courtNumber}` (`assignment`).
+   */
+  awardGameForfeit: () => {
+    throw new NotImplemented('matches.awardGameForfeit');
+  },
+  /**
+   * Edge Function: `award-forfeit` with `match`: the same check, a `match_forfeit` row in `match_events`, the
+   * scoring engine's result stored and the winner advanced as `confirm-result` does, no rating change; writes
+   * `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `match:{matchId}` (`result`, `status`);
+   * `tournament:{tournamentId}` (`standings`); `alerts:{userId}`.
+   */
+  awardMatchForfeit: () => {
+    throw new NotImplemented('matches.awardMatchForfeit');
+  },
 } satisfies MatchesApi;

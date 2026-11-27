@@ -161,6 +161,8 @@ export async function chooseCategory(page: Page, categoryId: string): Promise<vo
 
 /** Step 2: the details Diwali asks for. Name and mobile only when they are not pre-filled. */
 export async function fillDetails(page: Page, who?: { name: string; mobile: string }): Promise<void> {
+  await expect(page.getByTestId('details-step')).toBeVisible();
+  await expect(page.getByTestId('field-name')).toBeVisible();
   if (who) {
     await page.getByTestId('field-name').locator('input').fill(who.name);
     await page.getByTestId('field-mobile').locator('input').fill(who.mobile);

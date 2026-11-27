@@ -7,7 +7,7 @@ import type { Bracket, BracketMatch, LeagueRow, StandingRow, StandingsMatch } fr
 import { advance, groupKnockout, placeQualifiers, seededKnockout, setSlot } from '../../../lib/draw';
 import { leagueStandings, standings, tieResult } from '../../../lib/standings';
 
-import { type Ctx, categoryOf, emit } from '../ctx';
+import { type Ctx, categoryOf, emit, notStarted } from '../ctx';
 import type { Db } from '../db';
 import { resultsOfTie } from '../views';
 
@@ -37,26 +37,33 @@ export function groupTables(db: Db, tournament: Tournament, draw: Draw): GroupTa
     return {
       group,
       isComplete: entryIds.length >= 2 && played.length >= (entryIds.length * (entryIds.length - 1)) / 2,
-      rows: standings(entryIds, played, { pointsPerWin: tournament.format.pointsPerWin, qualifiers: draw.qualifiersPerGroup, manualOrder: draw.manualOrder }),
+      // 15.B.4.a: a withdrawn entry is listed last and its results count for nobody.
+      rows: standings(entryIds, played, { pointsPerWin: tournament.format.pointsPerWin, qualifiers: draw.qualifiersPerGroup, manualOrder: draw.manualOrder, removed: entryIds.filter((id) => isWithdrawn(db, id)) }),
     };
   });
 }
 
 /** The league table from completed round-robin ties. Teams are in it once their entry is confirmed. */
 export function leagueTable(db: Db, tournament: Tournament): LeagueRow[] {
-  const teamIds = db.teams.filter((t) => t.tournamentId === tournament.id && db.entries.find((e) => e.id === t.entryId)?.status === 'confirmed').map((t) => t.id);
+  const teams = db.teams.filter((t) => t.tournamentId === tournament.id);
+  // A team that withdrew after playing stays in the table, last, with its ties counted for nobody (15.B.4.a).
+  const hasPlayed = (teamId: string) => db.ties.some((t) => (t.teamAId === teamId || t.teamBId === teamId) && t.status === 'completed');
+  const status = (entryId: string) => db.entries.find((e) => e.id === entryId)?.status;
+  const removed = teams.filter((t) => status(t.entryId) === 'withdrawn' && hasPlayed(t.id)).map((t) => t.id);
+  const teamIds = [...teams.filter((t) => status(t.entryId) === 'confirmed').map((t) => t.id), ...removed];
   const ties = db.ties.flatMap((tie) =>
     tie.tournamentId === tournament.id && tie.stage === 'round_robin' && tie.status === 'completed' && tie.teamAId && tie.teamBId
       ? [{ id: tie.id, sides: [tie.teamAId, tie.teamBId] as [string, string], matches: resultsOfTie(db, tie) }]
       : [],
   );
-  return leagueStandings(teamIds, ties, { pointsPerWin: tournament.format.pointsPerWin, qualifiers: tournament.league?.playoffTeamCount ?? 0 });
+  return leagueStandings(teamIds, ties, { pointsPerWin: tournament.format.pointsPerWin, qualifiers: tournament.league?.playoffTeamCount ?? 0, removed });
 }
 
 export const playoffTies = (db: Db, tournamentId: string): Tie[] => db.ties.filter((t) => t.tournamentId === tournamentId && t.stage !== 'round_robin');
 const entryOfTeam = (db: Db, teamId: string | null): string | null => db.teams.find((t) => t.id === teamId)?.entryId ?? null;
 
-export const allMatches = (bracket: Bracket): BracketMatch[] => [...bracket.rounds.flat(), ...(bracket.thirdPlace ? [bracket.thirdPlace] : [])];
+export const allMatches = (bracket: Bracket): BracketMatch[] => [...bracket.rounds.flat(), ...(bracket.thirdPlace ? [bracket.thirdPlace] : []), ...(bracket.consolation ?? []).flat()];
+const isWithdrawn = (db: Db, entryId: string) => db.entries.find((e) => e.id === entryId)?.status === 'withdrawn';
 
 /**
  * The bracket of a category as the draw engine builds it, with everything that is known put in: group
@@ -81,21 +88,23 @@ export function bracketOf(db: Db, tournament: Tournament, category: Category): B
   const draw = drawOf(db, category.id);
   if (!draw || tournament.format.stage === 'rr') return EMPTY_BRACKET;
   let bracket: Bracket;
-  if (tournament.format.stage === 'ko') bracket = seededKnockout(draw.groups.flat());
+  // G-16: a third-place match or a consolation bracket (15.B.2), as the draw was made.
+  const options = { thirdPlace: draw.thirdPlace ?? 'none' };
+  if (tournament.format.stage === 'ko') bracket = seededKnockout(draw.groups.flat(), options);
   else {
     const tables = groupTables(db, tournament, draw);
     const rankings = tables.map((t) => (t.isComplete ? t.rows.map((row) => row.id) : []));
-    bracket = placeQualifiers(groupKnockout(draw.groupCount, draw.qualifiersPerGroup === 1 ? 1 : 2), rankings);
+    bracket = placeQualifiers(groupKnockout(draw.groupCount, draw.qualifiersPerGroup === 1 ? 1 : 2, options), rankings);
   }
   const stored = knockoutMatches(db, category.id);
-  for (const round of bracket.rounds) {
+  for (const round of [...bracket.rounds, ...(bracket.thirdPlace ? [[bracket.thirdPlace]] : []), ...(bracket.consolation ?? [])]) {
     for (const { id } of round) {
       const match = stored.find((m) => m.bracketMatchId === id);
       if (!match) continue;
       ([0, 1] as const).forEach((side) => {
         const { entryId, source } = match.sides[side];
         // By hand (no source), or played: the stored side is the fact.
-        if ((source === null && entryId) || match.status !== 'scheduled') bracket = setSlot(bracket, id, side, entryId);
+        if ((source === null && entryId) || !notStarted(match)) bracket = setSlot(bracket, id, side, entryId);
       });
       const winner: Side | undefined = match.result?.winner;
       const slots = allMatches(bracket).find((m) => m.id === id)?.slots;
@@ -131,7 +140,7 @@ export function syncBracket(ctx: Ctx, categoryId: string): void {
   let changed = false;
   for (const slot of allMatches(bracket)) {
     const match = db.matches.find((m) => m.categoryId === categoryId && m.bracketMatchId === slot.id);
-    if (!match || match.status !== 'scheduled') continue;
+    if (!match || !notStarted(match)) continue;
     ([0, 1] as const).forEach((side) => {
       const stored = match.sides[side];
       const entryId = slot.slots[side].entryId;

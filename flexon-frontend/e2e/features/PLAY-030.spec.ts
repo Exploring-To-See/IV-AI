@@ -39,7 +39,10 @@ test('PLAY-030 entry for a league: the team, and its owner', async ({ page }, in
   await go(page, `/play/enter/${id}`);
   await page.locator('[data-testid^="category-"][role="radio"]').first().click();
   await page.getByTestId('enter-continue').click();
+  await expect(page.getByTestId('details-step')).toBeVisible();
+  await expect(page.getByTestId('field-name').locator('input')).toHaveValue('Aarav Sen');
   await page.getByTestId('enter-continue').click();
+  await expect(page.getByTestId('verify-done')).toBeVisible();
   await page.getByTestId('enter-continue').click();
   await expect(page.getByTestId('enter-step-title')).toHaveText('Team');
   await expect(page.getByTestId('team-step')).toContainText('You become the team owner');
@@ -64,7 +67,11 @@ test('PLAY-030 entry for a league: the team, and its owner', async ({ page }, in
   // 5. The name of a team already in the league is refused.
   await go(page, `/play/enter/${id}`);
   await page.locator('[data-testid^="category-"][role="radio"]').first().click();
-  for (let i = 0; i < 3; i += 1) await page.getByTestId('enter-continue').click();
+  await page.getByTestId('enter-continue').click();
+  await expect(page.getByTestId('field-name').locator('input')).toHaveValue('Aarav Sen');
+  await page.getByTestId('enter-continue').click();
+  await expect(page.getByTestId('verify-done')).toBeVisible();
+  await page.getByTestId('enter-continue').click();
   await page.getByTestId('team-name').locator('input').fill('Lake Town Lobbers');
   await page.getByTestId('enter-continue').click();
   await page.getByTestId('pay-accept').click();

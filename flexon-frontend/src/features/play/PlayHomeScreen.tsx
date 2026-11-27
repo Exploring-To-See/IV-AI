@@ -300,7 +300,7 @@ function PlayerCard({ p, rank }: { p: PlayerView; rank: number }) {
       </Text>
       <Text variant="display-md">{`${winRate(p.stats)}%`}</Text>
       <Text variant="caption" tone="muted">
-        {`${play.home.winRateLabel}, ${play.home.flexonRating.toLowerCase()} ${p.rating.toFixed(2)}`}
+        {`${play.home.winRateLabel}, ${play.home.flexonRating} ${p.rating.toFixed(2)}`}
       </Text>
     </Pressable>
   );

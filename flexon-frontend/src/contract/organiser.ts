@@ -72,8 +72,25 @@ export const NeedsYouItemSchema = z.discriminatedUnion('kind', [
     teamName: z.string(),
     startsAt: InstantSchema,
   }),
+  /** C-27's walkover; no longer listed since D-22 (the forfeit items below), kept for older views. */
   z.object({
     kind: z.literal('walkover_available'),
+    id: z.string(),
+    since: InstantSchema,
+    matchId: MatchIdSchema,
+    court: CourtNumberSchema,
+  }),
+  /** D-22: a called side is 10 minutes late (multi-game match): "Game forfeit available". */
+  z.object({
+    kind: z.literal('game_forfeit_available'),
+    id: z.string(),
+    since: InstantSchema,
+    matchId: MatchIdSchema,
+    court: CourtNumberSchema,
+  }),
+  /** D-22: 15 minutes late (10 in a one-game match): "Match forfeit available". */
+  z.object({
+    kind: z.literal('match_forfeit_available'),
     id: z.string(),
     since: InstantSchema,
     matchId: MatchIdSchema,

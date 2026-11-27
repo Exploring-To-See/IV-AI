@@ -66,6 +66,7 @@ import {
   FollowInputSchema,
   FollowResultSchema,
   FollowsSchema,
+  ForfeitInputSchema,
   FormatCountSchema,
   GenerateDrawInputSchema,
   GstInvoiceSchema,
@@ -160,6 +161,8 @@ import {
   TournamentRefInputSchema,
   TournamentViewSchema,
   UnfollowInputSchema,
+  UndoToInputSchema,
+  UndoToPreviewSchema,
   UnreadCountSchema,
   type Unsubscribe,
   UpdateFormInputSchema,
@@ -379,7 +382,7 @@ export const apiSpec = {
     submitLineup: write(SubmitLineupInputSchema, LineupSchema, owner, ['window_closed', 'lineup_invalid', 'access_paused']),
     /** Sends a lineup back while the window is open; the owner is alerted (C-25). Organiser only. */
     rejectLineup: write(RejectLineupInputSchema, LineupSchema, organiser, ['window_closed']),
-    /** The league table, computed from tie results (C-30). */
+    /** The league table, computed from tie results (C-30), with the tie-break order in use (D-21); a withdrawn team is listed last, `removed`. */
     getTable: read(TournamentRefInputSchema, LeagueTableSchema, anyone),
   },
 
@@ -394,7 +397,7 @@ export const apiSpec = {
     getStats: read(MatchRefInputSchema, MatchStatsViewSchema, anyone),
     /** Courts with their stream link, for the referee login and the Watch view. Never a PIN. */
     listCourts: read(None, z.array(CourtPublicSchema), anyone),
-    /** Calls a scheduled match to its court; the walkover clock starts. Organiser only. Safe to repeat. */
+    /** Calls a scheduled match to its court: status `called`, and the late-arrival clock starts (D-22). Organiser only. Safe to repeat. */
     call: write(MatchRefInputSchema, MatchViewSchema, organiser, ['invalid_state']),
     /**
      * Starts a match with the first server, on its own court or (`court`) on another free one. A court with a
@@ -415,6 +418,18 @@ export const apiSpec = {
     previewMove: read(MoveMatchInputSchema, MovePreviewSchema, organiser, ['invalid_state', 'match_locked']),
     /** Awards a walkover with a reason: straight games to the target at nil (C-27). Organiser only. */
     awardWalkover: write(WalkoverInputSchema, MatchViewSchema, organiser, ['invalid_state', 'match_locked']),
+    /**
+     * Late arrival (D-22, 18.F.1): `side` has not reported 10 minutes after the call, so it forfeits game 1 and the
+     * match starts on its court from game 2. Only while the match is `called` and `forfeit.available` is not `none`;
+     * a one-game match takes a match forfeit instead. A busy court is `conflict`. Organiser only.
+     */
+    awardGameForfeit: write(ForfeitInputSchema, MatchViewSchema, organiser, ['invalid_state', 'conflict']),
+    /**
+     * Late arrival (D-22, 18.F.2): `side` has not reported 15 minutes after the call (10 in a one-game match), so it
+     * forfeits the match: every game to the other side, the result locked, no rating moves. Only while the match is
+     * `called` and `forfeit.available` is `match_forfeit`. Organiser only.
+     */
+    awardMatchForfeit: write(ForfeitInputSchema, MatchViewSchema, organiser, ['invalid_state']),
     /** Corrects the games of a completed match with a reason; standings and bracket follow; the change is logged (L-12). Organiser only. */
     correctResult: write(CorrectResultInputSchema, MatchViewSchema, organiser, ['invalid_state']),
   },
@@ -427,7 +442,14 @@ export const apiSpec = {
     /** Gives the scorer back. Safe to repeat. Referee: own court. */
     release: write(ScorerInputSchema, ScorerStateSchema, scorer),
     /**
-     * Sends rallies, timeouts and undos, online or from the offline queue. Idempotent: an event is stored
+     * What "Undo to" the rally `from` would remove (Case 3-26): the score calls that go and the sentence for the
+     * confirm step. The scorer works the same out offline. Referee: own court. Organiser: any.
+     */
+    describeUndoTo: read(UndoToInputSchema, UndoToPreviewSchema, scorer),
+    /**
+     * Sends every event of the log (rallies, time-outs of any kind, setup, game setup, end change, penalty,
+     * retirement, game and match forfeit) and undos, online or from the offline queue. Only standard time-outs
+     * count against a game's allowance; an event the rules do not allow now is `invalid_state`. Idempotent: an event is stored
      * once per `clientId`, in `seq` order; the same `clientId` with another body is `idempotency_mismatch`.
      * A batch that skips a number is `sequence_gap` with the server's `params.lastSeq`: send again from the
      * event after it. Referee: own court. Organiser: any.
@@ -448,7 +470,7 @@ export const apiSpec = {
   draw: {
     /** A category's draw, or null before one is made. Others see it once it is confirmed. */
     get: read(CategoryRefInputSchema, DrawViewSchema.nullable(), anyone),
-    /** Makes a new draft draw from the confirmed entries and their seeds. Organiser only. */
+    /** Makes a new draft draw from the confirmed entries and their seeds; `thirdPlace` adds a third-place match or a consolation bracket (15.B.2). Organiser only. */
     generate: write(GenerateDrawInputSchema, DrawViewSchema, organiser, ['invalid_state']),
     /** Sets the seeding order used by the next `generate`. Organiser only. Safe to repeat. */
     setSeeds: write(SetSeedsInputSchema, DrawViewSchema.nullable(), organiser),
@@ -456,11 +478,11 @@ export const apiSpec = {
     swap: write(SwapDrawInputSchema, DrawViewSchema, organiser, ['invalid_state']),
     /** Confirms the draw; standings and bracket appear. Organiser only. Safe to repeat. */
     confirm: write(CategoryRefInputSchema, DrawViewSchema, organiser, ['invalid_state']),
-    /** Group tables computed from confirmed results (C-15). */
+    /** Group tables computed from confirmed results (C-15), with the tie-break order in use (D-21); a withdrawn entry is listed last, `removed`. */
     getStandings: read(CategoryRefInputSchema, StandingsSchema, anyone),
     /** The organiser's order for entries nothing else separates (audit question 7). Organiser only. */
     setManualOrder: write(SetManualOrderInputSchema, StandingsSchema, organiser),
-    /** The knockout bracket with names, scores, times and courts. */
+    /** The knockout bracket with names, scores, times and courts, and its third-place match or consolation rounds. */
     getBracket: read(CategoryRefInputSchema, BracketViewSchema, anyone),
     /** Puts an entry into a knockout slot by hand; a result that depended on the slot no longer stands. Organiser only. */
     setKnockoutSide: write(SetKnockoutSideInputSchema, BracketViewSchema, organiser, ['invalid_state']),
@@ -469,7 +491,7 @@ export const apiSpec = {
   schedule: {
     /** The schedule that is not published yet, with its clashes; null when there is none. Organiser only. */
     getDraft: read(TournamentRefInputSchema, ScheduleDraftSchema.nullable(), organiser),
-    /** Builds a draft from the confirmed draws. Organiser only. Replaces the draft. */
+    /** Builds a draft from the confirmed draws, with `minRestMinutes` between a player's matches (21.G; 10 when left out). Organiser only. Replaces the draft. */
     build: write(BuildScheduleInputSchema, ScheduleDraftSchema, organiser, ['invalid_state']),
     /** Moves one slot of the draft; clashes are reported, never refused. Organiser only. */
     moveSlot: write(MoveSlotInputSchema, ScheduleDraftSchema, organiser, ['invalid_state']),

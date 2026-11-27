@@ -75,7 +75,7 @@ const daysOf = (tournament: Tournament, firstMatchTime: string) =>
   });
 
 /** The clashes that stop a schedule from being published: a court or a person in two places at once. */
-const blocking = (draft: Draft) => findClashes(draft.slots).find((c) => c.type === 'court' || c.type === 'participant');
+const blocking = (draft: Draft) => findClashes(draft.slots, { minRestMinutes: draft.minRestMinutes }).find((c) => c.type === 'court' || c.type === 'participant');
 
 export const schedule: Handlers<'schedule'> = {
   getDraft: (input, ctx) => ctx.db.runtime.scheduleDrafts[tournamentOf(ctx.db, input.tournamentId).id] ?? null,
@@ -87,12 +87,13 @@ export const schedule: Handlers<'schedule'> = {
     if (tournament.schedulePublishedAt !== null) fail('invalid_state', 'The schedule is already published: move matches one by one');
     if (!isDrawDone(db, tournament)) fail('invalid_state', 'Confirm the draw of every category first');
     const fixtures = fixturesOf(ctx, tournament);
-    const built = buildSchedule(fixtures, { days: daysOf(tournament, input.firstMatchTime), matchMinutes: input.matchMinutes, courts: tournament.courtCount });
+    const minRestMinutes = input.minRestMinutes ?? 10;
+    const built = buildSchedule(fixtures, { days: daysOf(tournament, input.firstMatchTime), matchMinutes: input.matchMinutes, courts: tournament.courtCount, minRestMinutes });
     const slots = built.slots.flatMap((slot): Slot[] => {
       const fixture = fixtures.find((f) => f.id === slot.fixtureId);
       return fixture ? [{ ...slot, categoryId: fixture.category.id, round: fixture.round, sideNames: [entryNameById(db, fixture.sides[0].entryId), entryNameById(db, fixture.sides[1].entryId)] }] : [];
     });
-    const draft: Draft = { tournamentId: tournament.id, status: 'draft', firstMatchTime: input.firstMatchTime, matchMinutes: input.matchMinutes, slots, unscheduled: built.unscheduled, clashes: findClashes(slots) };
+    const draft: Draft = { tournamentId: tournament.id, status: 'draft', firstMatchTime: input.firstMatchTime, matchMinutes: input.matchMinutes, minRestMinutes, slots, unscheduled: built.unscheduled, clashes: findClashes(slots, { minRestMinutes }) };
     db.runtime.scheduleDrafts[tournament.id] = ScheduleDraftSchema.parse(draft);
     return draft;
   },
@@ -101,9 +102,9 @@ export const schedule: Handlers<'schedule'> = {
     const draft = ctx.db.runtime.scheduleDrafts[tournamentOf(ctx.db, input.tournamentId).id] ?? fail('invalid_state', 'Build the schedule first');
     const slot = need(draft.slots.find((s) => s.fixtureId === input.fixtureId), `match ${input.fixtureId} in the draft`);
     // D-E07: the move is always made; the clashes it causes are reported, never refused.
-    const moved = moveSlot(draft.slots, slot.fixtureId, { startsAt: input.startsAt, court: input.court }).slots.find((s) => s.fixtureId === slot.fixtureId);
+    const moved = moveSlot(draft.slots, slot.fixtureId, { startsAt: input.startsAt, court: input.court }, { minRestMinutes: draft.minRestMinutes }).slots.find((s) => s.fixtureId === slot.fixtureId);
     if (moved) Object.assign(slot, { court: moved.court, startsAt: moved.startsAt, endsAt: moved.endsAt });
-    draft.clashes = findClashes(draft.slots);
+    draft.clashes = findClashes(draft.slots, { minRestMinutes: draft.minRestMinutes });
     return draft;
   },
 

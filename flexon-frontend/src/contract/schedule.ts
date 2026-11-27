@@ -19,6 +19,8 @@ export const ScheduleDraftSchema = z.object({
   status: z.enum(['draft', 'published']),
   firstMatchTime: LocalTimeSchema,
   matchMinutes: z.number().int(),
+  /** Rest between a player's matches (21.G); a shorter gap is a `rest` clash. */
+  minRestMinutes: z.number().int().min(0).max(60).default(10),
   slots: z.array(DraftSlotSchema),
   /** Fixtures that did not fit into the tournament's days. */
   unscheduled: z.array(z.string()),
@@ -30,6 +32,8 @@ export const BuildScheduleInputSchema = z.object({
   tournamentId: TournamentIdSchema,
   firstMatchTime: LocalTimeSchema,
   matchMinutes: z.number().int().min(10).max(120),
+  /** Rest a player should have between matches (21.G). Absent: 10. */
+  minRestMinutes: z.number().int().min(0).max(60).optional(),
 });
 export const MoveSlotInputSchema = z.object({
   tournamentId: TournamentIdSchema,

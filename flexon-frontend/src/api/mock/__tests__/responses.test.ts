@@ -174,6 +174,12 @@ describe('the mock adapter: every response', () => {
     expect((await must(api.draw.setKnockoutSide({ categoryId: 'kol26-xd35', bracketMatchId: 'r1m1', side: 0, entryId: 'kol26-e025' }))).rounds[0]?.[0]?.names[0]).toBe('Das / Roy');
     await at('12:41');
     expect((await must(api.matches.awardWalkover({ matchId: 'm104', winner: 0, reason: 'Qureshi / Gupta did not arrive' }))).result?.walkover).toBe(true);
+    // Late arrival (D-22): called at 12:41, ten minutes on a game forfeit (best of 3) and a match forfeit (one game).
+    expect((await must(api.matches.call({ matchId: 'm110' }))).status).toBe('called');
+    await must(api.matches.call({ matchId: 'm107' }));
+    await at('12:51');
+    expect((await must(api.matches.awardGameForfeit({ matchId: 'm110', side: 1, reason: 'Not at the court' }))).score.gamesWon).toEqual([1, 0]);
+    expect((await must(api.matches.awardMatchForfeit({ matchId: 'm107', side: 0, reason: 'Not at the court' }))).result?.outcome).toBe('match_forfeit');
 
     // The league.
     const team = await must(api.teams.create({ tournamentId: 'league1', name: 'Behala Bangers', owner: { name: 'Nita Roy', mobile: '+919876500021' } }));
@@ -278,6 +284,7 @@ describe('the mock adapter: every response', () => {
     expect((await must(api.scoring.claim({ matchId: 'm101', deviceId: 'ref-phone-1' }))).lockedBy).toBe('ref-phone-1');
     const rally = { type: 'rally' as const, winner: 0 as const, clientId: 'ref-phone-1:m101:54', seq: 54, at: await now() };
     expect((await must(api.scoring.submit({ matchId: 'm101', deviceId: 'ref-phone-1', events: [rally] }))).eventCount).toBe(55);
+    expect((await must(api.scoring.describeUndoTo({ matchId: 'm101', from: rally.clientId }))).removedCount).toBe(1);
     expect((await must(api.scoring.release({ matchId: 'm101', deviceId: 'ref-phone-1' }))).lockedBy).toBeNull();
     expect((await refusal(api.scoring.getCourt({ court: 2 }))).code).toBe('forbidden');
     await must(api.auth.logout());
@@ -287,6 +294,6 @@ describe('the mock adapter: every response', () => {
 
     expect(misfits).toEqual([]);
     expect([...specs.keys()].filter((id) => !succeeded.has(id))).toEqual([]);
-    expect(specs.size).toBe(135);
+    expect(specs.size).toBe(138);
   });
 });

@@ -9,7 +9,7 @@ import { z } from 'zod';
 
 import { type ApiError, type MatchState, type MatchView, type Result, type ScoreEvent, ScoreEventSchema, ScoringRulesSchema, type Side, SideSchema, channels, err } from '../../contract';
 import { MatchEventSchema } from '../../contract/rules';
-import { mergeQueue, replay, undo as undoLast } from '../../lib/scoring';
+import { describeUndoTo as describeUndo, mergeQueue, replay, undo as undoLast, undoTo as undoToIndex } from '../../lib/scoring';
 import type { Storage } from '../../storage';
 import type { ApiClient } from '../client';
 
@@ -80,7 +80,19 @@ function later(run: () => void, ms: number): void {
   timer.unref?.();
 }
 
-export type Tap = { type: 'rally'; winner: Side } | { type: 'timeout'; side: Side };
+type Untimed<E> = E extends unknown ? Omit<E, 'clientId' | 'seq' | 'at'> : never;
+/** One tap of the scorer: any event of the log (rally, time-out of any kind, setup, end change, penalty, retirement, forfeit). */
+export type Tap = Untimed<Exclude<ScoreEvent, { type: 'undo' | 'undo_to' }>>;
+
+/** A queued event folded into a log as the backend applies it: an undo takes the last rally, an undo to every rally from `from`. */
+function applyQueued(log: Stored['log'], event: ScoreEvent): Stored['log'] {
+  if (event.type === 'undo') return undoLast(log);
+  if (event.type === 'undo_to') {
+    const index = log.findIndex((e) => e.clientId === event.from);
+    return index === -1 ? log : undoToIndex(log, index);
+  }
+  return mergeQueue(log, [event]);
+}
 
 export function createRallyQueue({ client, storage, matchId, deviceId, now = () => new Date().toISOString(), lock, schedule = later }: RallyQueueOptions) {
   const key = `rally-queue/${matchId}`;
@@ -95,7 +107,7 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
   const listeners = new Set<() => void>();
 
   /** The accepted log with the queue on top, as the backend will apply it. */
-  const merged = (): Stored['log'] => record.events.reduce<Stored['log']>((log, event) => (event.type === 'undo' ? undoLast(log) : mergeQueue(log, [event])), record.log);
+  const merged = (): Stored['log'] => record.events.reduce<Stored['log']>(applyQueued, record.log);
   function publish(patch: Partial<RallyQueueState> = {}): void {
     const score = record.rules ? replay(merged(), record.rules, { firstServer: record.firstServer }).final : null;
     const next = { ...state, ...patch, savedCount: record.events.length, setAsideCount: record.setAside.length, score };
@@ -112,7 +124,7 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
   /** Moves events the backend has accepted from the queue into the log. */
   function accept(lastSeq: number): number {
     const taken = record.events.filter((e) => e.seq <= lastSeq);
-    const log = taken.reduce<Stored['log']>((all, event) => (event.type === 'undo' ? undoLast(all) : mergeQueue(all, [event])), record.log);
+    const log = taken.reduce<Stored['log']>(applyQueued, record.log);
     record = { ...record, log, events: record.events.filter((e) => e.seq > lastSeq) };
     return taken.length;
   }
@@ -234,9 +246,10 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
     if (state.status === 'conflict') return refuse('The organiser changed this match');
     if (!state.score) return refuse('The score is not loaded yet');
     if (state.score.matchOver) return refuse('The match is over: confirm the result, or undo the last rally');
-    if (input.type === 'timeout' && state.score.timeoutsLeft[input.side] === 0) return refuse('That side has no timeout left in this game');
+    // Only standard time-outs count against the allowance of a game (21.A); the other kinds do not.
+    if (input.type === 'timeout' && (input.kind ?? 'standard') === 'standard' && state.score.timeoutsLeft[input.side] === 0) return refuse('That side has no timeout left in this game');
     const seq = record.nextSeq;
-    return add({ ...input, clientId: `${deviceId}:${matchId}:${seq}`, seq, at: now() }, seq + 1);
+    return add({ ...input, clientId: `${deviceId}:${matchId}:${seq}`, seq, at: now() } as ScoreEvent, seq + 1);
   }
 
   async function undo(): Promise<Result<RallyQueueState>> {
@@ -259,6 +272,23 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
     }
     const seq = record.nextSeq;
     return add({ type: 'undo', undoes: target.clientId, clientId: `${deviceId}:${matchId}:${seq}`, seq, at: now() }, seq + 1);
+  }
+
+  /** What "Undo to" the rally `from` (its `clientId`) would remove, for the confirm step; null when it is not a rally of the log. Works offline. */
+  function describeUndoTo(from: string): { removedCount: number; calls: string[]; text: string } | null {
+    const log = merged();
+    const index = log.findIndex((e) => e.clientId === from && e.type === 'rally');
+    if (index === -1 || !record.rules) return null;
+    const { calls, text } = describeUndo(log, index, record.rules, { firstServer: record.firstServer });
+    return { removedCount: log.slice(index).filter((e) => e.type === 'rally').length, calls, text };
+  }
+
+  /** Undo to (Case 3-26): every rally from `from` on leaves the score; time-outs and penalties stay. Queued like any tap. */
+  async function undoTo(from: string): Promise<Result<RallyQueueState>> {
+    if (!state.isReady || state.isReadOnly || state.status === 'conflict') return refuse('This device does not hold the scorer');
+    if (!describeUndoTo(from)) return refuse('There is no such rally to undo to');
+    const seq = record.nextSeq;
+    return add({ type: 'undo_to', from, clientId: `${deviceId}:${matchId}:${seq}`, seq, at: now() }, seq + 1);
   }
 
   /** Confirm is never queued: it needs a connection and an empty queue (invariant 6). */
@@ -300,6 +330,8 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
     start,
     tap,
     undo,
+    undoTo,
+    describeUndoTo,
     confirm,
     retry,
     wentOffline,
@@ -361,6 +393,7 @@ export function useRallyQueue({ matchId, court }: { matchId: string | null; cour
       ready,
       stop,
       getState: () => queue?.getState() ?? IDLE,
+      describeUndoTo: (from: string) => queue?.describeUndoTo(from) ?? null,
       subscribe: (listener: () => void) => {
         listeners.add(listener);
         return () => void listeners.delete(listener);
@@ -417,6 +450,8 @@ export function useRallyQueue({ matchId, court }: { matchId: string | null; cour
       ...state,
       tap: async (input: Tap) => (await scorer?.ready)?.tap(input) ?? err('invalid_state', 'There is no match to score'),
       undo: async () => (await scorer?.ready)?.undo() ?? err('invalid_state', 'There is no match to score'),
+      undoTo: async (from: string) => (await scorer?.ready)?.undoTo(from) ?? err('invalid_state', 'There is no match to score'),
+      describeUndoTo: (from: string) => scorer?.describeUndoTo(from) ?? null,
       confirm: async () => (await scorer?.ready)?.confirm() ?? err('invalid_state', 'There is no match to score'),
       retry: async () => (await scorer?.ready)?.retry(),
     }),

@@ -1,5 +1,5 @@
 /** League teams, squads, ties and lineups (state machine 4, L-13). */
-import { type Lineup, LineupSchema, MatchSchema, type Team, type Tie, TieSchema, type Tournament, channels } from '../../../contract';
+import { type Lineup, LineupSchema, MatchSchema, TIE_BREAK_ORDER, type Team, type Tie, TieSchema, type Tournament, channels } from '../../../contract';
 import { roundRobin, seededKnockout } from '../../../lib/draw';
 import { buildSchedule } from '../../../lib/schedule';
 import { canRemoveFromSquad, lineupStatus, removeFromLineup, validateLineup } from '../../../lib/window';
@@ -363,6 +363,7 @@ export const teams: Handlers<'teams'> = {
       tournamentId: tournament.id,
       playoffTeamCount: league.playoffTeamCount,
       pointsPerWin: tournament.format.pointsPerWin,
+      tieBreakOrder: TIE_BREAK_ORDER,
       rows: leagueTable(ctx.db, tournament).flatMap((row) => {
         const team = teamRef(ctx.db, row.id);
         return team ? [{ ...row, team }] : [];

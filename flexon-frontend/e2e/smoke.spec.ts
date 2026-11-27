@@ -81,8 +81,8 @@ test('an unknown tournament id hard-loads through the dynamic shell', async ({ p
   const errors = collectConsoleErrors(page);
   const response = await page.goto('/play/t/some-unknown-id');
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tournament');
-  await expect(page.getByTestId('route-path')).toContainText('/play/t/some-unknown-id');
+  // The tournament view loads from the shared shell and answers with its own not-found state.
+  await expect(page.getByTestId('tournament-not-found')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -164,6 +164,6 @@ test('the service worker serves cached shells offline', async ({ page, context }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tournaments');
   // A dynamic id that was never pre-rendered still loads from its cached shell.
   await page.goto('/play/t/made-after-the-build');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tournament');
+  await expect(page.getByTestId('tournament-not-found')).toBeVisible();
   await context.setOffline(false);
 });

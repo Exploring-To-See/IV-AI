@@ -2,7 +2,7 @@
 import { type Category, CategorySchema, type Champion, type Tournament, TournamentSchema, channels } from '../../../contract';
 import { defaultRules } from '../../../lib/scoring';
 import { tieResult } from '../../../lib/standings';
-import { type Ctx, alertUsers, audit, emit, fail, formOf, page, tournamentFollowers, tournamentOf } from '../ctx';
+import { type Ctx, alertUsers, audit, emit, fail, formOf, notStarted, page, tournamentFollowers, tournamentOf } from '../ctx';
 import { isOver, withdrawEntry } from '../domain/entries';
 import { isTournamentPhoto, setTournamentPhotos } from '../domain/media';
 import { bracketOf, drawOf, groupTables, leagueTable, playoffTies } from '../domain/tables';
@@ -169,7 +169,7 @@ export const tournaments: Handlers<'tournaments'> = {
       if (draft.id && !current) fail('not_found', `There is no category ${draft.id}`);
       const rules = draft.rules ?? current?.rules ?? defaultRules(draft.discipline === 'singles' ? 'singles' : 'doubles');
       // A category's scoring is free until it has a result.
-      if (current && JSON.stringify(rules) !== JSON.stringify(current.rules) && db.matches.some((m) => m.categoryId === current.id && m.status !== 'scheduled')) {
+      if (current && JSON.stringify(rules) !== JSON.stringify(current.rules) && db.matches.some((m) => m.categoryId === current.id && !notStarted(m))) {
         fail('conflict', `${current.name} has results: its scoring can no longer change`, 'categories');
       }
       return CategorySchema.parse({ ...draft, id: current?.id ?? `${tournament.id}-c${(made += 1)}`, tournamentId: tournament.id, isOffered: draft.isOffered ?? current?.isOffered ?? true, rules });
