@@ -50,6 +50,8 @@ const textStack = (family) => [family, ...fontFallbacks.text];
 module.exports = {
   content: ['./app/**/*.{ts,tsx}', './src/**/*.{ts,tsx}'],
   presets: [require('nativewind/preset')],
+  // Icons and drawn text pick their colour class from a token name at runtime.
+  safelist: semanticColorNames.map((name) => `text-${name}`),
   theme: {
     // Replaced, not extended: only token values exist.
     screens: Object.fromEntries(Object.entries(breakpoints).map(([k, v]) => [k, px(v)])),
@@ -116,6 +118,9 @@ module.exports = {
           ':root:not([data-theme="light"])': { ...dark, 'color-scheme': 'dark' },
         },
         ':root[data-theme="dark"]': { ...dark, 'color-scheme': 'dark' },
+        // A subtree can pin a scheme (ThemeScope): the catalogue's light and dark side by side.
+        '[data-theme="dark"]': { ...dark, 'color-scheme': 'dark' },
+        '[data-theme="light"]': { ...light, 'color-scheme': 'light' },
         'html, body': { 'background-color': 'rgb(var(--color-bg))' },
         '@media (prefers-reduced-motion: reduce)': {
           '*, *::before, *::after': {

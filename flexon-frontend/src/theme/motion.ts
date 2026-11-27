@@ -23,10 +23,8 @@ const zero: Durations = {
   press: 0,
   fast: 0,
   medium: 0,
-  slow: 0,
   roll: 0,
   serve: 0,
-  moment: 0,
 };
 
 /**

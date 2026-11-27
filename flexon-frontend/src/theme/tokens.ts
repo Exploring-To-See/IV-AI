@@ -135,11 +135,9 @@ type StyleTokens = {
   /** Control outline width. */
   borderWidth: number;
   motion: {
-    duration: Record<'instant' | 'press' | 'fast' | 'medium' | 'slow' | 'roll' | 'serve' | 'moment', number>;
+    duration: Record<'instant' | 'press' | 'fast' | 'medium' | 'roll' | 'serve', number>;
     easing: Record<'out' | 'inOut' | 'spring', readonly [number, number, number, number]>;
     pressScale: number;
-    /** Hero rally flavour: arc height in court units, ms per shot, second bounce (0 to 1). */
-    rally: { peak: number; shot: number; hop: number };
   };
 };
 
@@ -313,16 +311,21 @@ const original = {
   // Pills for every control; tiles, score boxes, inputs and sheets square.
   radii: { none: 0, pill: 999, full: 9999, tile: 0, box: 0, field: 0 },
   borderWidth: 1.5,
+  // D-19: motion only where it carries information or answers a touch, and
+  // every UI duration at 300 ms or less (the demo's slow 420 and roll 380 are cut).
   motion: {
     duration: {
       instant: 0,
+      /** Press feedback (scale to 0.97). */
       press: 130,
+      /** Small state changes: a tick, a flag, a highlight. */
       fast: 170,
+      /** Indicators, sheets, toasts, strips. */
       medium: 260,
-      slow: 420,
-      roll: 380,
-      serve: 520,
-      moment: 1200,
+      /** Digits rolling on a score change. */
+      roll: 280,
+      /** The serving ball moving to the other side on a side out. */
+      serve: 300,
     },
     easing: {
       out: [0.23, 1, 0.32, 1],
@@ -330,7 +333,6 @@ const original = {
       spring: [0.34, 1.45, 0.5, 1],
     },
     pressScale: 0.97,
-    rally: { peak: 4.2, shot: 720, hop: 0.3 },
   },
 } as const satisfies StyleTokens;
 

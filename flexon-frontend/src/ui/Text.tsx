@@ -10,7 +10,7 @@ import { cx } from './cx';
  */
 const variants = {
   /** The hero headline at its phone size; `Hero` sets the fluid size. */
-  hero: 'font-display-black text-display-hero uppercase',
+  hero: 'font-display-black uppercase',
   /** View titles: 46, 60 from lg. */
   title: 'font-display text-display-title lg:text-display-xl',
   /** Section heads: 31, 36 from md. */
@@ -71,7 +71,11 @@ const tones = {
   'on-court-muted': 'text-on-court-muted',
   'on-ball': 'text-on-ball',
   'on-live': 'text-on-live',
+  'on-ok': 'text-on-ok',
+  /** Page colour as text, on a solid text-colour fill. */
+  bg: 'text-bg',
   ink: 'text-ink',
+  paper: 'text-paper',
   inherit: '',
   play: 'text-play',
   builds: 'text-builds',

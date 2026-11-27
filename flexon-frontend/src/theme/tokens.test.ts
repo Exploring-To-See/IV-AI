@@ -145,13 +145,15 @@ describe('theme tokens', () => {
     expect(motion.duration.press).toBe(130);
     expect(motion.duration.fast).toBe(170);
     expect(motion.duration.medium).toBe(260);
-    expect(motion.duration.slow).toBe(420);
-    expect(motion.duration.roll).toBe(380);
     expect(motion.pressScale).toBe(0.97);
     expect(cubicBezier('out')).toBe('cubic-bezier(0.23,1,0.32,1)');
     expect(cubicBezier('spring')).toBe('cubic-bezier(0.34,1.45,0.5,1)');
-    // The game-won panel never hides the board for more than 1.2 s.
-    expect(motion.duration.moment).toBeLessThanOrEqual(1200);
+  });
+
+  it('keeps every UI duration at 300 ms or less (D-19)', () => {
+    for (const ms of Object.values(motion.duration)) {
+      expect(ms).toBeLessThanOrEqual(300);
+    }
   });
 
   it('clamps the hero headline like the demo', () => {

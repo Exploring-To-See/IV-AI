@@ -17,6 +17,7 @@ import { vars } from 'nativewind';
 import {
   createContext,
   useCallback,
+  useContext,
   useEffect,
   useMemo,
   useState,
@@ -114,6 +115,39 @@ export function ThemeProvider({
   return (
     <ThemeContext.Provider value={value}>
       <View style={[{ flex: 1 }, Platform.OS === 'web' ? null : nativeVars[scheme]]}>
+        {children}
+      </View>
+    </ThemeContext.Provider>
+  );
+}
+
+export type ThemeScopeProps = {
+  scheme: ColorScheme;
+  children: ReactNode;
+  className?: string;
+};
+
+/**
+ * Pins a subtree to one scheme, whatever the page uses: classes and
+ * `useTheme().colors` inside it are that scheme's. Used by the catalogue to show
+ * light and dark side by side.
+ */
+export function ThemeScope({ scheme, children, className }: ThemeScopeProps) {
+  const parent = useContext(ThemeContext);
+  const value = useMemo<ThemeContextValue>(
+    () => ({
+      preference: scheme,
+      scheme,
+      colors: colors[scheme],
+      setPreference: parent?.setPreference ?? (() => {}),
+    }),
+    [scheme, parent],
+  );
+  const web = Platform.OS === 'web';
+  const scopeProps = web ? { dataSet: { theme: scheme } } : {};
+  return (
+    <ThemeContext.Provider value={value}>
+      <View {...scopeProps} className={className} style={web ? undefined : nativeVars[scheme]}>
         {children}
       </View>
     </ThemeContext.Provider>
