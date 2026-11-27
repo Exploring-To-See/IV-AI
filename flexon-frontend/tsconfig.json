@@ -19,5 +19,5 @@
     "expo-types.d.ts",
     "nativewind-env.d.ts"
   ],
-  "exclude": ["node_modules", "dist", "reference", "scripts/reference"]
+  "exclude": ["node_modules", "dist", "dist-*", "reference", "scripts/reference", "e2e/tmp"]
 }

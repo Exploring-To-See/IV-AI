@@ -287,7 +287,7 @@ function CategoryDraw({ tournament, category, locked, show }: { tournament: Tour
       <View className="mt-4">
         {draw ? (
           ko ? null : (
-            <Groups draw={draw} seeds={seeds} through={draw.qualifiersPerGroup} editing={editing} selected={selected} swapped={swapped} onPick={pick} />
+            <Groups draw={draw} seeds={seeds} through={confirmed ? 0 : draw.qualifiersPerGroup} editing={editing} selected={selected} swapped={swapped} onPick={pick} />
           )
         ) : (
           <Note testID="draw-empty">{run.draw.notYet}</Note>

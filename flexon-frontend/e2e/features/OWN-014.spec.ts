@@ -30,7 +30,7 @@ test('OWN-014 league table: P, W, L, Pts, playoff places, tie-breaks', async ({ 
   // 4. The same table as /play/t/league1?tab=standings, row for row.
   const mine = await allRows(page, 'owner-table');
   await go(page, '/play/t/league1?tab=standings');
-  expect(await allRows(page, 'league-table')).toEqual(mine);
+  await expect.poll(() => allRows(page, 'league-table')).toEqual(mine);
   await go(page, '/owner/fixtures');
   // 5. Negative: a tie in play changes nothing until it is completed.
   await walkovers(page, TIE, [0, null, null], await venueInstant(page, '16:31'));

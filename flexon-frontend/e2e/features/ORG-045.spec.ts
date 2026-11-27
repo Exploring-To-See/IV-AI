@@ -17,7 +17,7 @@ test('ORG-045 money tiles and places', async ({ page }, info) => {
   const tiles = page.getByTestId('money-tiles');
   // 1. All open tournaments: collected, fees, refunded; Diwali places 18, 14, 11 and 7 of 20.
   await expect(page.getByTestId('entries-scope-trigger')).toHaveAccessibleName('Tournament: All open tournaments');
-  for (const [id, line] of [['diwali-md35', '18 of 20'], ['diwali-wd35', '14 of 20'], ['diwali-xdo', '11 of 20'], ['diwali-xd30', '7 of 20']]) await expect(page.getByTestId(`places-${id}`)).toContainText(line);
+  for (const [id, line] of [['diwali-md35', '18 of 20'], ['diwali-wd35', '14 of 20'], ['diwali-xdo', '11 of 20'], ['diwali-xd30', '7 of 20']] as const) await expect(page.getByTestId(`places-${id}`)).toContainText(line);
   await expect(tiles.getByLabel(/^Collected: ₹[\d,]+(\.\d\d)?$/)).toBeVisible();
   await evidence(page, info, 'ORG-045', 'all');
   // 2. Diwali: collected and fees equal the sums of its paid payments.

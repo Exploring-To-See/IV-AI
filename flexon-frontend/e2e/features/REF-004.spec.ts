@@ -27,12 +27,12 @@ test('REF-004 tap the side that won the rally', async ({ page, context }, info) 
   await expectCall(page, 'Score call 6–6–1, game 2');
   await expect(page.getByTestId('ref-zone-1-status')).toHaveText('Serving, first server');
   await expect(page.getByTestId('ref-zone-0-status')).toHaveText('Receiving');
-  await expect(viewer.getByTestId('scoreboard')).toContainText('6–6–1', { timeout: 2000 });
+  await expect(viewer.getByTestId('scoreboard')).toContainText('Sen / Mehta 6, Rao / Nair 6. Game 2. Rao / Nair serving, first server', { timeout: 2000 });
 
   // 2. Again: their point, 7–6–1.
   await tapSide(page, 1);
   await expectCall(page, 'Score call 7–6–1, game 2');
-  await expect(viewer.getByTestId('scoreboard')).toContainText('7–6–1', { timeout: 2000 });
+  await expect(viewer.getByTestId('scoreboard')).toContainText('Sen / Mehta 6, Rao / Nair 7', { timeout: 2000 });
   await evidence(page, info, 'REF-004', 'after-taps');
 
   // 5. Each tap is its own rally in the feed.

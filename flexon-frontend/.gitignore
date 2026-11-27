@@ -46,3 +46,4 @@ yarn-error.*
 # local caches
 .cache/
 dist-*/
+e2e/tmp/

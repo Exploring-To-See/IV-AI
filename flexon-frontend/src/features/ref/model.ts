@@ -165,6 +165,7 @@ export function phaseOf(score: MatchState): ScorerPhase {
   if (score.matchOver) return 'over';
   if (score.endChangeDue && score.gameRallies === 0 && score.gameNumber > 1) return 'between_games';
   // The end-change point of this game was just reached (a missed change between games is only a reminder).
-  if (score.endChangeDue && score.endChangePassed && score.gameRallies > 0) return 'end_change';
+  // A change missed earlier is only a reminder ("Change ends now").
+  if (score.endChangeDue && score.endChangePassed && score.gameRallies > 0 && Math.max(...score.points) === score.endChangeAt) return 'end_change';
   return 'play';
 }

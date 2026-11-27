@@ -33,7 +33,7 @@ test('ORG-065 approve or reject a league team entry', async ({ page }, info) => 
     );
     if (!league.ok) throw new Error(league.error.message);
     leagueId = league.data.id;
-    for (const [mobile, name, team] of [[MOBILE, 'Test Player', 'Lake Town Lobbers'], ['+919876500077', 'Second Player', 'Dum Dum Drivers']]) {
+    for (const [mobile, name, team] of [[MOBILE, 'Test Player', 'Lake Town Lobbers'], ['+919876500077', 'Second Player', 'Dum Dum Drivers']] as const) {
       await mock.player(mobile, name);
       const made = await mock.api.entries.create({ tournamentId: league.data.id, categoryId: league.data.categories[0]?.id ?? '', answers: {}, partner: null, wantsPartner: false, team: { name: team }, acceptsRules: true });
       if (!made.ok) throw new Error(made.error.message);

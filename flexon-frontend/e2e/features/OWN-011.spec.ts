@@ -22,7 +22,7 @@ test('OWN-011 edit player: photo, name, plays in, Remove, Save', async ({ page }
   await expect(page.getByTestId('squad-photo-change')).toBeVisible();
   await expect(page.getByTestId('squad-mobile').locator('input')).not.toBeEditable();
   await expect(sheet).toContainText('Only the player can change their number.');
-  await expect(page.getByTestId('squad-plays').getByRole('radio', { name: 'Men’s' })).toBeVisible();
+  await expect(page.getByTestId('squad-plays').getByRole('radio', { name: 'Men’s', exact: true })).toBeVisible();
   await expect(page.getByTestId('squad-remove')).toBeVisible();
   await evidence(page, info, 'OWN-011', 'edit');
   // 2. A new name is saved, also after a reload.

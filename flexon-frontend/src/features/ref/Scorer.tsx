@@ -302,7 +302,7 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
   };
   if (!locked && canTap && phase === 'end_change' && laterKey !== stepKey) {
     main = (
-      <Panel title={copy.changeEnds} body={copy.changeEndsBody(sideName(match, leaderOf(score)), Math.max(...score.points))} clock={stepClock(60)} testID="ref-change-ends">
+      <Panel title={copy.changeEnds} body={copy.changeEndsBody(sideName(match, leaderOf(score)), score.endChangeAt ?? Math.max(...score.points))} clock={stepClock(60)} testID="ref-change-ends">
         <View className="flex-row flex-wrap gap-3">
           <Button label={copy.endsChanged} variant="yellow" size="lg" onPress={() => void endChange()} testID="ref-ends-changed" />
           <Button label={copy.later} variant="slab" size="lg" onPress={() => setLaterKey(stepKey)} testID="ref-ends-later" />

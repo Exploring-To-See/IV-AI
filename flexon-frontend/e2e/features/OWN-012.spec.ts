@@ -10,7 +10,7 @@ async function openAdd(page: import('@playwright/test').Page) {
 async function fillAdd(page: import('@playwright/test').Page, name: string, mobile: string, plays: 'Men’s' | 'Women’s' = 'Men’s') {
   await page.getByTestId('squad-add-name').locator('input').fill(name);
   await page.getByTestId('squad-add-mobile').locator('input').fill(mobile);
-  await page.getByTestId('squad-add-plays').getByRole('radio', { name: plays }).click();
+  await page.getByTestId('squad-add-plays').getByRole('radio', { name: plays, exact: true }).click();
   await page.getByTestId('squad-add-save').click();
 }
 
