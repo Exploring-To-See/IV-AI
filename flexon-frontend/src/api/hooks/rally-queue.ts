@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import { z } from 'zod';
 
-import { type ApiError, type MatchState, type MatchView, type Result, type ScoreEvent, ScoreEventSchema, ScoringRulesSchema, type Side, SideSchema, channels, err } from '../../contract';
+import { type ApiError, type MatchState, type MatchView, type Result, type ScoreEvent, ScoreEventSchema, ScoringRulesSchema, SideSchema, channels, err } from '../../contract';
 import { MatchEventSchema } from '../../contract/rules';
 import { describeUndoTo as describeUndo, mergeQueue, replay, undo as undoLast, undoTo as undoToIndex } from '../../lib/scoring';
 import type { Storage } from '../../storage';

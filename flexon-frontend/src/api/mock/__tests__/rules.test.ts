@@ -57,10 +57,12 @@ describe('the scorer: every event kind, on own court', () => {
     const state = await must(mock.api.scoring.claim({ matchId: 'm101', deviceId: 'phone-1' }));
     let seq = (state.lastSeq ?? -1) + 1;
     const at = await mock.controls.clock.now();
-    const send = (event: Record<string, unknown>) => {
+    // A refused event is not stored, so its number is used again.
+    const send = async (event: Record<string, unknown>) => {
       const body = { ...event, clientId: `phone-1:m101:${seq}`, seq, at };
-      seq += 1;
-      return mock.api.scoring.submit({ matchId: 'm101', deviceId: 'phone-1', events: [body as never] });
+      const answer = await mock.api.scoring.submit({ matchId: 'm101', deviceId: 'phone-1', events: [body as never] });
+      if (answer.ok) seq += 1;
+      return answer;
     };
     return { mock, send, state };
   }
@@ -81,6 +83,7 @@ describe('the scorer: every event kind, on own court', () => {
     const count = fouled.eventCount;
     expect((await refusal(send({ type: 'setup', tossWinner: 0, choice: 'serve', firstServer: 0, ends: 0, startingServers: [0, 0] }))).code).toBe('invalid_state');
     expect((await must(mock.api.matches.get({ matchId: 'm101' }))).eventCount).toBe(count);
+    await mock.organiser();
     expect((await must(mock.api.audit.list({ matchId: 'm101', action: 'penalty' }))).total).toBe(1);
     // Another court's referee may send none of it.
     await mock.referee(2);
@@ -98,7 +101,8 @@ describe('the scorer: every event kind, on own court', () => {
     expect(preview.text).toMatch(/2 rallies/);
     const before = await must(mock.api.matches.get({ matchId: 'm101' }));
     const after = await must(send({ type: 'undo_to', from }));
-    expect(after.eventCount).toBe(before.eventCount - 2 + 1);
+    // The undo itself is not an event of the log, as with a plain undo.
+    expect(after.eventCount).toBe(before.eventCount - 2);
     // Back to the score after the rally before `from`.
     expect(after.score.call).toBe(rallies[2]?.state.call);
     expect(await codeOf(mock.api.scoring.describeUndoTo({ matchId: 'm101', from }))).toBe('not_found');

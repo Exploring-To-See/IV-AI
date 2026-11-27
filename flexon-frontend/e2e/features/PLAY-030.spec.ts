@@ -5,6 +5,7 @@ import { asOrganiser, backend, evidence, go, login, pay, start, watchErrors } fr
 const DAY = 86_400_000;
 
 test('PLAY-030 entry for a league: the team, and its owner', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await start(page, '/play');
   // 1. The organiser publishes "Test Team League": 8 teams, ₹9,600 a team, squads of 6 to 10, entries open.

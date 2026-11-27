@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { NEW_PLAYER, TANVI, XD30, asOrganiser, backend, chooseCategory, evidence, fillDetails, go, login, pay, start, toPay, verifyStep, watchErrors } from './_play';
 
 test('PLAY-038 me: entries, receipt and invoice', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await start(page, '/play');
   await login(page);

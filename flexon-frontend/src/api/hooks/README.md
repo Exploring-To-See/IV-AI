@@ -39,7 +39,7 @@ State machine 6. Every tap is saved to the device first and sent second.
 | `setAsideCount`, `isReadOnly` | Conflict: the organiser changed the match, or another device or tab holds the scorer |
 | `isDurable` | False in private browsing: warn before scoring |
 
-`tap({ type: 'rally', winner })`, `tap({ type: 'timeout', side })`, `undo()`, `confirm()` and `retry()` answer a `Result`; a tap the device could not save is refused and the score does not change. Sending is retried on the browser's `online` event, on focus, when realtime reconnects and every five seconds; with `court` the hook also sends the referee's heartbeat.
+`tap(event)` (any event of the log without `clientId`, `seq` and `at`: `{ type: 'rally', winner }`, `{ type: 'timeout', side, kind? }`, a setup, end change, penalty, retirement or forfeit), `undo()`, `undoTo(fromClientId)`, `confirm()` and `retry()` answer a `Result`; `describeUndoTo(fromClientId)` gives the confirm text ("Remove 2 rallies: …"), offline too. Only standard time-outs count against a game's allowance; a tap the device could not save is refused and the score does not change. Sending is retried on the browser's `online` event, on focus, when realtime reconnects and every five seconds; with `court` the hook also sends the referee's heartbeat.
 
 ## Photos
 

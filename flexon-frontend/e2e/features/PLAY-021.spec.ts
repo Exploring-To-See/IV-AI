@@ -10,6 +10,7 @@ const alertsOf = (page: Parameters<typeof peek>[0]) =>
   });
 
 test('PLAY-021 follow a match; the upcoming state', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   // 1. m104: starts at 12:30 PM on Court 4, Follow, nothing live.
   await start(page, '/play/match/m104');

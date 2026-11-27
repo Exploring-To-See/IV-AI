@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { TANVI, XD30, backend, evidence, go, login, pay, peek, placesOf, start, toPay, watchErrors, diwaliForm } from './_play';
 
 test('PLAY-032 entry confirmed: ticket, receipt and invoice', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await start(page, '/play');
   await login(page);

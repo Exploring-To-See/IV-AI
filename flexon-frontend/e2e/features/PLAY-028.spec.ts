@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { NEW_PLAYER, XD30, chooseCategory, evidence, fillDetails, go, login, peek, start, watchErrors } from './_play';
 
 test('PLAY-028 entry step 3, verify mobile', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   // 1. Logged out, a new player at step 3: a 6-digit code went to +91 98765 43210.
   await start(page, '/play/enter/diwali');

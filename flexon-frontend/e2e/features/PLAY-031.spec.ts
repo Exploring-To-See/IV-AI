@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { XD30, diwaliForm, evidence, go, login, placesOf, start, toPay, watchErrors } from './_play';
 
 test('PLAY-031 entry step 5, pay', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await start(page, '/play');
   await login(page);

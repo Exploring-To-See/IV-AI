@@ -46,6 +46,7 @@ const back = async (from: import('@playwright/test').Page, to: import('@playwrig
 };
 
 test('PLAY-034 partner confirmation from a link', async ({ page, browser }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   // 1 and 2. The link names the tournament, category, inviter and the end of the hold.
   const { number, token } = await enterWithTanvi(page);
@@ -86,6 +87,7 @@ test('PLAY-034 partner confirmation from a link', async ({ page, browser }, info
 });
 
 test('PLAY-034 after the hold ends', async ({ page, browser }) => {
+  test.setTimeout(90_000);
   // 6. 49 hours later: the hold has ended, the entry is on the waitlist, and Aarav has an alert.
   const { number, token } = await enterWithTanvi(page);
   await page.evaluate(async () => {

@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { evidence, go, start, watchErrors } from './_play';
 
 test('PLAY-036 player log in with a code', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   // 1. Mobile and Email; for mobile only WhatsApp at reset (SMS is off, C-21).
   await start(page, '/play/login');

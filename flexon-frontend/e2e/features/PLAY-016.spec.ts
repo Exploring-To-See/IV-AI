@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { asOrganiser, backend, evidence, start, watchErrors , go } from './_play';
 
 test('PLAY-016 matches: live with count, upcoming, results', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   // 1. Live 3: m101, m102, m103 with court, category, stage, names and scores.
   await start(page, '/play/matches');

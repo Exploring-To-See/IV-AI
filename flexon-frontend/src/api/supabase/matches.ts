@@ -40,7 +40,7 @@ export const matches = {
     throw new NotImplemented('matches.listCourts');
   },
   /**
-   * RPC: `call_match(id)` sets `called_at`; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime:
+   * RPC: `call_match(id)` sets `status = 'called'` and `called_at`; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime:
    * `court:{courtNumber}` (`assignment`); `organiser:today` (`board`).
    */
   call: () => {

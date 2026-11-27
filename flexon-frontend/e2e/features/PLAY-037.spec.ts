@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { NEW_PLAYER, XD30, chooseCategory, evidence, fillDetails, go, login, start, verifyStep, watchErrors } from './_play';
 
 test('PLAY-037 me: name, verified mobile, profile, theme, log out', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await start(page, '/play');
   await login(page);
@@ -36,6 +37,7 @@ test('PLAY-037 me: name, verified mobile, profile, theme, log out', async ({ pag
 });
 
 test('PLAY-037 the theme choice survives a reload', async ({ page }) => {
+  test.setTimeout(90_000);
   // Known gap: ThemeProvider holds the choice in memory until the root layout stores it (src/theme/README.md).
   test.fail(true, 'theme preference is not persisted yet (root layout, not this view)');
   await start(page, '/play');

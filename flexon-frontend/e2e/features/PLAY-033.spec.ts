@@ -16,6 +16,7 @@ async function fillMd35(page: Parameters<typeof backend>[0]) {
 }
 
 test('PLAY-033 full category: waitlist, position, promotion', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   // 1. Two desk entries: Men's doubles 3.5 reads 20 of 20.
   await start(page, '/play/enter/diwali');

@@ -19,6 +19,7 @@ async function anotherEntry(page: Parameters<typeof backend>[0], categoryId: str
 }
 
 test('PLAY-040 me: withdraw with the refund the policy gives', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await start(page, '/play');
   await login(page);

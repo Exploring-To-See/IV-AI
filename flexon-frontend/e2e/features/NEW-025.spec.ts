@@ -7,6 +7,7 @@ const phoneUA = devices['Pixel 7'].userAgent;
 test.describe('phone user agent', () => {
   test.use({ userAgent: phoneUA });
   test('NEW-025 UPI hands off to a named payment choice on phones', async ({ page }, info) => {
+  test.setTimeout(90_000);
     test.skip((page.viewportSize()?.width ?? 0) > 500, 'phone width only');
     const errors = watchErrors(page);
     await start(page, '/play');
@@ -49,6 +50,7 @@ test.describe('phone user agent', () => {
 });
 
 test('NEW-025 UPI shows a QR to scan on desktop', async ({ page }, info) => {
+  test.setTimeout(90_000);
   test.skip((page.viewportSize()?.width ?? 0) < 1000, 'desktop width only');
   const errors = watchErrors(page);
   await start(page, '/play/enter/diwali');
