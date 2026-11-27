@@ -26,6 +26,7 @@ import {
   SlotSourceSchema,
   TimeoutEventSchema,
   WalkoverStateSchema,
+  WindowStateSchema,
 } from './rules';
 import { TeamRefSchema } from './team-ref';
 
@@ -234,6 +235,22 @@ export const MoveMatchInputSchema = z.object({
   court: CourtNumberSchema,
   reason: z.string().max(200).optional(),
 });
+/**
+ * What a move would do, before it is made (the Move sheet): the clash that would refuse it, how many people
+ * would be alerted, and for a league tie match the tie's new lineup window (C-26).
+ */
+export const MovePreviewSchema = z.object({
+  /** False when the match already has this slot: nothing would change and nobody would be alerted. */
+  isChange: z.boolean(),
+  /** The match that makes the move a `schedule_clash`, and whether it is the court or a player; null when the slot is free. */
+  clash: z.object({ matchId: MatchIdSchema, reason: z.enum(['court', 'player']) }).nullable(),
+  /** Players, followers and (for a tie) owners who would get an alert. */
+  alertCount: z.number().int().min(0),
+  /** League tie matches only: the tie that moves with the match and its window after the move. */
+  tie: z.object({ tieId: TieIdSchema, startsAt: InstantSchema, window: WindowStateSchema }).nullable(),
+});
+export type MovePreview = z.infer<typeof MovePreviewSchema>;
+
 export const WalkoverInputSchema = z.object({
   matchId: MatchIdSchema,
   winner: SideSchema,

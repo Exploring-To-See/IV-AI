@@ -48,7 +48,7 @@ export const phaseByView: Record<ViewKey, number> = {
 };
 
 /** Placeholder ids that the static export pre-renders (see `generateStaticParams`). */
-export const tournamentIds = ['kol26', 'diwali', 'league26'] as const;
+export const tournamentIds = ['kol26', 'diwali', 'league1'] as const;
 export const matchIds = ['m105', 'm106', 'm107'] as const;
 export const playerIds = ['as'] as const;
 export const courtNumbers = ['1', '2', '3', '4'] as const;

@@ -66,6 +66,14 @@ export const matches = {
     throw new NotImplemented('matches.move');
   },
   /**
+   * Edge Function: `move-match` with `dry_run`: the same clash check, a count over `follows`, `entries` and
+   * `teams.owner_user_id`, and the window engine for a tie match; it writes nothing. Access: organiser role
+   * (`is_organiser()`). Realtime: none.
+   */
+  previewMove: () => {
+    throw new NotImplemented('matches.previewMove');
+  },
+  /**
    * Edge Function: `award-walkover` (the scoring engine's `walkoverResult`) stores the result, advances the winner,
    * recomputes standings; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `match:{matchId}`
    * (`result`, `status`); `tournament:{tournamentId}` (`standings`); `alerts:{userId}`.

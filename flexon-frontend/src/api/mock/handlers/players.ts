@@ -1,0 +1,97 @@
+/** Public profiles (never a mobile, email or date of birth) and the logged-in player's own profile. */
+import type { Player } from '../../../contract';
+import { type Ctx, categoryOf, contactOf, includesText, need, page, playerName, playerOf, tournamentOf } from '../ctx';
+import { isOver } from '../domain/entries';
+import { playerView, resultsOf } from '../views';
+
+import type { Handlers } from './types';
+
+const winRate = (player: Player) => (player.stats.played === 0 ? 0 : player.stats.won / player.stats.played);
+const me = (ctx: Ctx) => need(ctx.db.players.find((p) => p.id === ctx.session?.playerId), 'player profile');
+const myProfile = (ctx: Ctx) => ({ player: me(ctx), contact: contactOf(ctx.db, me(ctx).id) });
+
+const REACHED = { final: 'final', semi_final: 'semi_final', quarter_final: 'quarter_final', knockout: 'group', group: 'group', tie: 'group' } as const;
+const DEPTH = ['group', 'quarter_final', 'semi_final', 'final'] as const;
+
+export const players: Handlers<'players'> = {
+  list: (input, ctx) => {
+    const sort = input.sort ?? 'win_rate';
+    const found = ctx.db.players
+      .filter((p) => includesText(`${p.name} ${p.area}`, input.query))
+      .sort((a, b) => (sort === 'name' ? 0 : sort === 'rating' ? b.rating - a.rating : winRate(b) - winRate(a)) || (a.name < b.name ? -1 : 1));
+    const { items, ...rest } = page(found, input);
+    return { items: items.map((p) => playerView(ctx.db, p)), ...rest };
+  },
+
+  get: (input, ctx) => playerView(ctx.db, playerOf(ctx.db, input.playerId)),
+
+  listResults: (input, ctx) => {
+    const { db } = ctx;
+    const { items, ...rest } = page(resultsOf(db, playerOf(db, input.playerId).id), input);
+    return {
+      items: items.flatMap(({ match, side }) => {
+        const { tournament, category } = categoryOf(db, match.categoryId);
+        const result = match.result;
+        if (!result) return [];
+        return [
+          {
+            matchId: match.id,
+            tournamentId: tournament.id,
+            tournamentName: tournament.name,
+            categoryName: category.name,
+            round: match.round,
+            opponentNames: match.sides[side === 0 ? 1 : 0].playerIds.map((id) => playerName(db, id)),
+            isWin: result.winner === side,
+            isWalkover: result.walkover,
+            side,
+            games: result.games,
+            playedAt: match.completedAt ?? match.scheduledAt,
+          },
+        ];
+      }),
+      ...rest,
+    };
+  },
+
+  listTournaments: (input, ctx) => {
+    const { db } = ctx;
+    const player = playerOf(db, input.playerId);
+    const entered = db.entries.filter((e) => e.playerIds.includes(player.id) && !isOver(e) && e.status !== 'pending_payment').sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+    const { items, ...rest } = page(entered, input);
+    return {
+      items: items.map((entry) => {
+        const tournament = tournamentOf(db, entry.tournamentId);
+        const { category } = categoryOf(db, entry.categoryId);
+        const played = db.matches.filter((m) => m.categoryId === category.id && m.sides.some((s) => s.entryId === entry.id));
+        const furthest = played.reduce<(typeof DEPTH)[number] | null>((best, m) => {
+          const reached = REACHED[m.round.kind];
+          return best === null || DEPTH.indexOf(reached) > DEPTH.indexOf(best) ? reached : best;
+        }, null);
+        const isChampion = tournament.champions.some((c) => c.entryId === entry.id);
+        const isPlaying = tournament.status === 'live' && played.some((m) => m.status !== 'completed');
+        return {
+          tournamentId: tournament.id,
+          tournamentName: tournament.name,
+          categoryId: category.id,
+          categoryName: category.name,
+          roundReached: isChampion ? ('champion' as const) : isPlaying ? ('playing' as const) : (furthest ?? ('entered' as const)),
+          startsOn: tournament.startsOn,
+        };
+      }),
+      ...rest,
+    };
+  },
+
+  getMe: (_input, ctx) => myProfile(ctx),
+
+  updateMe: (input, ctx) => {
+    const { player, contact } = myProfile(ctx);
+    const { email, dateOfBirth, tshirtSize, club, emergencyContact, ...profile } = input;
+    Object.assign(player, Object.fromEntries(Object.entries(profile).filter(([, value]) => value !== undefined)));
+    Object.assign(contact, Object.fromEntries(Object.entries({ email, dateOfBirth, tshirtSize, club, emergencyContact }).filter(([, value]) => value !== undefined)));
+    if (email !== undefined) contact.emailVerifiedAt = null;
+    const user = ctx.db.users.find((u) => u.id === ctx.session?.userId);
+    if (user) user.name = player.name;
+    return myProfile(ctx);
+  },
+};

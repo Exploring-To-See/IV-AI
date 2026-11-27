@@ -1,0 +1,47 @@
+/** The organiser's day (research 4.6): every court with what is on it, and what waits for a decision. */
+import type { z } from 'zod';
+
+import type { Match, NeedsYouItemSchema } from '../../../contract';
+import { walkoverState } from '../../../lib/window';
+
+import type { Ctx } from '../ctx';
+import { entryName, refereeConnection } from '../views';
+
+import { courtState } from './play';
+
+type Item = z.input<typeof NeedsYouItemSchema>;
+
+export const isDecided = (match: Match): boolean => match.sides.every((side) => side.entryId !== null);
+
+export function needsYou(ctx: Ctx): Item[] {
+  const { db, now } = ctx;
+  const items: Item[] = [];
+  for (const entry of db.entries.filter((e) => e.status === 'pending_review')) {
+    items.push({ kind: 'entry_review', id: `entry_review:${entry.id}`, since: entry.updatedAt, entryId: entry.id, tournamentId: entry.tournamentId, names: [entryName(db, entry)] });
+  }
+  for (const court of db.courts) {
+    const { state, match, next } = courtState(ctx, court.number);
+    const referee = refereeConnection(ctx, court.number);
+    if (match?.status === 'live' && referee.state === 'offline' && referee.lastSeenAt) {
+      items.push({ kind: 'referee_offline', id: `referee_offline:${court.number}`, since: referee.lastSeenAt, court: court.number, refereeName: court.refereeName, matchId: match.id, queuedCount: referee.queuedCount });
+    }
+    if (state === 'free' && next && isDecided(next) && Date.parse(next.scheduledAt) <= now) {
+      items.push({ kind: 'court_idle', id: `court_idle:${court.number}`, since: next.scheduledAt, court: court.number, nextMatchId: next.id });
+    }
+  }
+  for (const tie of db.ties) {
+    if (tie.status === 'completed' || now < Date.parse(tie.startsAt)) continue;
+    for (const teamId of [tie.teamAId, tie.teamBId]) {
+      const team = db.teams.find((t) => t.id === teamId);
+      if (!team || db.lineups.some((l) => l.tieId === tie.id && l.teamId === team.id)) continue;
+      items.push({ kind: 'lineup_missing', id: `lineup_missing:${tie.id}:${team.id}`, since: tie.startsAt, tieId: tie.id, teamId: team.id, teamName: team.name, startsAt: tie.startsAt });
+    }
+  }
+  for (const match of db.matches) {
+    if (match.status !== 'scheduled' || !isDecided(match)) continue;
+    const afterMinutes = db.tournaments.find((t) => t.id === match.tournamentId)?.format.walkoverAfterMinutes ?? 10;
+    const walkover = walkoverState(ctx.at, match.calledAt ?? match.scheduledAt, { afterMinutes });
+    if (walkover.eligible) items.push({ kind: 'walkover_available', id: `walkover_available:${match.id}`, since: walkover.eligibleAt, matchId: match.id, court: match.court });
+  }
+  return items.sort((a, b) => Date.parse(a.since) - Date.parse(b.since));
+}

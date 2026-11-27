@@ -81,6 +81,7 @@ import {
   MergeFollowsInputSchema,
   MoneyScopeSchema,
   MoveMatchInputSchema,
+  MovePreviewSchema,
   MoveSlotInputSchema,
   MoveTieInputSchema,
   MyProfileSchema,
@@ -175,8 +176,10 @@ import {
 /** `anyone` includes people who are not logged in; `signed_in` is any of the four roles. */
 export type Access = 'anyone' | 'signed_in' | 'player' | 'owner' | 'referee' | 'organiser';
 
-export interface MethodSpec<I extends z.ZodType = z.ZodType, O extends z.ZodType = z.ZodType> {
-  kind: 'read' | 'write';
+export type MethodKind = 'read' | 'write';
+
+export interface MethodSpec<I extends z.ZodType = z.ZodType, O extends z.ZodType = z.ZodType, K extends MethodKind = MethodKind> {
+  kind: K;
   input: I;
   output: O;
   access: readonly Access[];
@@ -184,13 +187,13 @@ export interface MethodSpec<I extends z.ZodType = z.ZodType, O extends z.ZodType
 }
 
 const spec =
-  (kind: MethodSpec['kind']) =>
+  <K extends MethodKind>(kind: K) =>
   <I extends z.ZodType, O extends z.ZodType>(
     input: I,
     output: O,
     access: readonly Access[],
     errors: readonly ApiErrorCode[] = [],
-  ): MethodSpec<I, O> => ({ kind, input, output, access, errors });
+  ): MethodSpec<I, O, K> => ({ kind, input, output, access, errors });
 const read = spec('read');
 const write = spec('write');
 
@@ -395,6 +398,11 @@ export const apiSpec = {
      * nothing changes. Moving to the slot the match already has changes nothing. Organiser only.
      */
     move: write(MoveMatchInputSchema, MatchViewSchema, organiser, ['invalid_state', 'match_locked', 'schedule_clash']),
+    /**
+     * What `move` would do with the same input, without doing it: the clash that would refuse it, how many
+     * people would be alerted, and for a league tie match the tie's new lineup window (C-26). Organiser only.
+     */
+    previewMove: read(MoveMatchInputSchema, MovePreviewSchema, organiser, ['invalid_state', 'match_locked']),
     /** Awards a walkover with a reason: straight games to the target at nil (C-27). Organiser only. */
     awardWalkover: write(WalkoverInputSchema, MatchViewSchema, organiser, ['invalid_state', 'match_locked']),
     /** Corrects the games of a completed match with a reason; standings and bracket follow; the change is logged (L-12). Organiser only. */

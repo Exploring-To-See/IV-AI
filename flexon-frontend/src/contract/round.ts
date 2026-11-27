@@ -5,10 +5,11 @@ import { z } from 'zod';
  * the format engine, so no English label travels through the API.
  */
 export const RoundSchema = z.object({
-  kind: z.enum(['group', 'quarter_final', 'semi_final', 'final', 'tie']),
+  /** `knockout` is a round before the quarter-finals; the match's `bracketMatchId` ("r1m5") says which. */
+  kind: z.enum(['group', 'knockout', 'quarter_final', 'semi_final', 'final', 'tie']),
   /** 0-based group index for group matches, as in the engines: 0 is Group A. */
   group: z.number().int().min(0).nullable(),
-  /** 1-based number inside the round: quarter-final 3, semi-final 1. Null for groups, finals and tie matches. */
+  /** 1-based number inside the round: quarter-final 3, semi-final 1; the number of the round for tie matches. Null for groups and finals. */
   number: z.number().int().min(1).nullable(),
 });
 export type Round = z.infer<typeof RoundSchema>;

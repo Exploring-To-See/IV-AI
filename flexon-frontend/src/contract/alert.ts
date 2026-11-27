@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { InstantSchema, PhoneSchema } from './common';
+import { InstantSchema, PaiseSchema, PhoneSchema } from './common';
 import { EntryStateSchema } from './entry';
 import {
   AlertIdSchema,
@@ -15,6 +15,7 @@ import {
   TournamentIdSchema,
   UserIdSchema,
 } from './ids';
+import { RefundStatusSchema } from './payment';
 import { RoundSchema } from './round';
 import { PairSchema, SideSchema } from './rules';
 
@@ -30,12 +31,18 @@ export const AlertBodySchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('entries_closing'), closesAt: InstantSchema, placesLeft: z.number().int().min(0) }),
   z.object({ kind: z.literal('match_starting'), matchId: MatchIdSchema, round: RoundSchema, at: SlotSchema }),
   z.object({ kind: z.literal('game_won'), matchId: MatchIdSchema, winner: SideSchema, games: z.array(PairSchema) }),
-  z.object({ kind: z.literal('result'), matchId: MatchIdSchema, winner: SideSchema, games: z.array(PairSchema), isWalkover: z.boolean() }),
+  z.object({ kind: z.literal('result'), matchId: MatchIdSchema, winner: SideSchema, games: z.array(PairSchema), isWalkover: z.boolean(), isCorrection: z.boolean().optional() }),
   z.object({ kind: z.literal('schedule_published') }),
   z.object({ kind: z.literal('entry_update'), entryId: EntryIdSchema, status: EntryStateSchema }),
   z.object({ kind: z.literal('tie_moved'), tieId: TieIdSchema, from: SlotSchema, to: SlotSchema }),
   z.object({ kind: z.literal('lineup_window'), tieId: TieIdSchema, opensAt: InstantSchema, closesAt: InstantSchema }),
   z.object({ kind: z.literal('lineup_rejected'), tieId: TieIdSchema, reason: z.string() }),
+  /** The tie started with no lineup, or a picked player left the squad and the lineup has a gap again. */
+  z.object({ kind: z.literal('lineup_incomplete'), tieId: TieIdSchema, reason: z.enum(['missing', 'player_removed']) }),
+  /** A refund was sent or declined (state machine 5). */
+  z.object({ kind: z.literal('refund_update'), entryId: EntryIdSchema, status: RefundStatusSchema, amountPaise: PaiseSchema }),
+  /** Step six: the results are published and the champions are on the tournament. */
+  z.object({ kind: z.literal('results_published') }),
 ]);
 export type AlertBody = z.infer<typeof AlertBodySchema>;
 export const AlertKindSchema = z.enum(AlertBodySchema.options.map((o) => o.shape.kind.value));
