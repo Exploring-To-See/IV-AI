@@ -15,12 +15,12 @@ Approved by Ishan on 27 Nov 2026 (questions-log 18, decision D-17). This file an
 3. **Tokens** come from the README's token table and the `original` blocks in section 2 of `v2.html`, moved into `src/theme/tokens.ts`. No hex in screens. Pillars: Play, Builds, Events, Venues as listed.
 4. **Type:** Big Shoulders Display 700 and 900 for display and scores, Instrument Sans 400, 600, 700 for text, tabular lining figures for every number.
 5. **Shape:** pills for every control; tiles, score boxes, inputs and sheets square.
-6. **Motion** (Reanimated; everything off or instant under reduced motion): brand moment, live hero rally, rolling digits, sliding serving ball, game-point flag and band sweep, game-won panel, momentum and feed entries, referee tap mark, sliding tab and segment indicators, snapping rails, ticking ring, press scale 0.97. Nothing blocks reading for more than 600 ms.
+6. **Motion only when it means something** (D-19, Ishan: "don't add meaningless motion graphics; this is a sports web app"). Motion is allowed when it carries information or answers a touch: rolling digits when a score or count changes, the serving ball moving on a side out, the Live dot pulse, a short highlight on a changed score, the game-point flag, the countdown ring, sliding tab and segment indicators, press feedback (scale 0.97), rail snap, sheets and toasts entering and leaving, the slide to confirm drag, a new rally feed row appearing. Not allowed: the first-open brand moment, the animated hero rally, court lines drawing in, ball hops and spins, band sweeps, the game-won wipe panel (use a static "Game to …" state instead), bars filling on load, any looping decoration. UI motion under 300 ms; everything instant under reduced motion. The hero keeps a static court and ball.
 7. **Styles stay switchable.** Keep every visual value in tokens grouped by style (`original` now), so a second style can be added later by adding tokens and a few overrides, without touching screens.
 8. Contrast 4.5:1 for text and 3:1 for control outlines in both themes; touch targets at least 44 px.
 
 ## Known weak spots to fix during the build (from the designer's notes)
-- Two balls in the hero: keep the brand ball, make the rally ball clearly part of the court (smaller, with its trace), and label it "Court 1, live".
+- Two balls in the hero: resolved by D-19; the hero rally is not animated, so only the brand ball remains, with a static "Court 1, live" link.
 - The 2 by 2 court board is tight at 360 px: allow category lines to wrap to two and keep scores aligned.
-- The game-won panel hides the scoreboard for about a second: keep it under 1.2 s and show the game score on it.
+- The game-won panel is replaced by a static state (D-19).
 - Following, forms and organiser lists are plain beside the hero: give them the same craft (tiles, stamps, pills), not the same loudness.
