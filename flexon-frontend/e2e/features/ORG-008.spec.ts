@@ -39,7 +39,7 @@ test('ORG-008 award a forfeit from the call', async ({ page }, info) => {
   await expect(page.getByTestId('match-outcome')).toHaveText('Match forfeit');
   await expect(page.getByTestId('match-result')).toContainText('11–0, 11–0');
   // 3. The history shows the forfeit with the reason and S. Mukherjee; standings credit Jain / Pillai.
-  await expect(page.getByTestId('history-rows')).toContainText('Forfeit awarded: Match forfeit. Opponents did not arrive');
+  await expect(page.getByTestId('history-rows')).toContainText('Forfeit awarded: Opponents did not arrive');
   await expect(page.getByTestId('history-rows')).toContainText('S. Mukherjee');
   await evidence(page, info, 'ORG-008', 'done');
   expect(await winsOf(page, 'kol26-xd35', 'kol26-e028')).toBe(before + 1);

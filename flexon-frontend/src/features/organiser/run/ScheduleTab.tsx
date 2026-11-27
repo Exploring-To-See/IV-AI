@@ -39,7 +39,7 @@ function Controls({ item }: { item: Item }) {
     <View className="flex-row items-center gap-1.5">
       <StatusTag status={item.status} />
       {item.status === 'completed' && item.sheet ? <Button label={run.schedule.scoresheet} size="sm" variant="ghost" onPress={item.sheet} testID={`sheet-${item.id}`} /> : null}
-      {item.move && !locked ? <Button label={run.schedule.move} size="sm" variant="secondary" accessibilityLabel={run.schedule.moveLabel(`${item.a} v ${item.b}`)} onPress={item.move} testID={`move-${item.id}`} /> : null}
+      {item.move && !locked ? <Button label={run.schedule.move} size="sm" variant="outline" accessibilityLabel={run.schedule.moveLabel(`${item.a} v ${item.b}`)} onPress={item.move} testID={`move-${item.id}`} /> : null}
     </View>
   );
 }

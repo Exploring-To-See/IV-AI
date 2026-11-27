@@ -312,8 +312,8 @@ export const oc = {
       `Teams of ${min} to ${max} players`,
     ],
     tie: (names: string) => `Each tie: ${names}`,
-    form: (fields: number, approval: string, opens: string, closes: string) =>
-      `${plural(fields, 'field', 'fields')}, ${approval}, entries ${opens} to ${closes}`,
+    form: (fields: number, opens: string, closes: string) =>
+      `${plural(fields, 'field', 'fields')}, entries ${opens} to ${closes}`,
     controls: (approval: string, full: string, refunds: string) =>
       `${approval}. ${full}. ${refunds}.`,
     publishNote: (opens: string) =>

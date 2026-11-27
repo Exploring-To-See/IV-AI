@@ -20,9 +20,13 @@ test('NEW-016 activity log', async ({ page }, info) => {
   await backend(page, async (mock) => {
     await mock.organiser();
     const m = await mock.api.matches.get({ matchId: 'm105' });
-    const at = new Date(Date.parse(m.ok ? m.data.scheduledAt : '') + 60 * 60_000).toISOString();
-    const r = await mock.api.matches.move({ matchId: 'm105', scheduledAt: at, court: 2 });
-    if (!r.ok) throw new Error(r.error.message);
+    const base = Date.parse(m.ok ? m.data.scheduledAt : '');
+    let moved = false;
+    for (let k = 1; k <= 16 && !moved; k += 1) {
+      const r = await mock.api.matches.move({ matchId: 'm105', scheduledAt: new Date(base + k * 15 * 60_000).toISOString(), court: 2 });
+      moved = r.ok;
+    }
+    if (!moved) throw new Error('no free slot for m105');
   });
   await page.getByTestId('activity-open').click();
   const rows = drawer.getByTestId('activity-rows').locator('[data-testid^="audit-"]');

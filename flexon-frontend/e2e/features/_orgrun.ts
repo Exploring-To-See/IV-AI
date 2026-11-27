@@ -76,3 +76,17 @@ export async function asOrganiserDo(page: Page, calls: ((api: Awaited<ReturnType
     }
   });
 }
+
+export const DIWALI_CATS = ['diwali-md35', 'diwali-wd35', 'diwali-xdo', 'diwali-xd30'];
+
+/** Closes Diwali's entries and generates and confirms a draw of two groups (top 2) in every category. */
+export async function confirmDiwaliDraws(page: Page): Promise<void> {
+  await asOrganiserDo(page, [
+    (api) => api.tournaments.setEntriesClosed({ tournamentId: 'diwali', isClosed: true }),
+    ...DIWALI_CATS.flatMap((categoryId) => [
+      (api: Api) => api.draw.generate({ categoryId, groupCount: 2, qualifiersPerGroup: 2 }),
+      (api: Api) => api.draw.confirm({ categoryId }),
+    ]),
+  ]);
+}
+type Api = Awaited<ReturnType<typeof import('../../src/api/mock/__tests__/harness').createTestMock>>['api'];

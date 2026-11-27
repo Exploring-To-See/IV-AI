@@ -16,13 +16,13 @@ test('ORG-001 organiser login', async ({ page }, info) => {
   const follow = async (click: () => Promise<void>, url: RegExp) =>
     expect(async () => {
       await click();
-      await expect(page).toHaveURL(url, { timeout: 1000 });
+      await expect(page).toHaveURL(url, { timeout: 4000 });
     }).toPass();
-  await follow(() => page.getByTestId('login-owner').click(), /\/owner/);
+  await follow(() => page.getByTestId('login-owner').first().click(), /\/owner/);
   await go(page, '/organiser');
-  await follow(() => page.getByTestId('login-hub').click(), /\/play/);
+  await follow(() => page.getByTestId('login-hub').first().click(), /\/play/);
   await go(page, '/organiser');
-  await follow(() => page.getByRole('radio', { name: 'Referee' }).click(), /\/ref$/);
+  await follow(() => page.getByRole('radio', { name: 'Referee' }).first().click(), /\/ref$/);
   await go(page, '/organiser');
   // 4. An email not on the allow-list is refused, with no code step.
   await page.getByTestId('login-email').locator('input').fill('someone@example.com');

@@ -106,3 +106,38 @@ export async function orgScore(page: Page, matchId: string, winners: (0 | 1)[], 
     await mock.api.scoring.release({ matchId, deviceId });
   });
 }
+
+/** The rallies in a match's feed (newest first) as the API has them. */
+export const ralliesOf = (page: Page, matchId: string) =>
+  peek(page, async (mock) => {
+    const r = await mock.api.matches.getFeed({ matchId, limit: 100 });
+    return r.ok ? r.data.items.filter((i) => i.event.type === 'rally').map((i) => i.state.call) : [];
+  });
+
+/** Logs out at /ref and logs in for another court. */
+export async function switchCourt(page: Page, court: number): Promise<void> {
+  await page.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
+  await page.goto('/ref');
+  const out = page.getByTestId('ref-logout');
+  if (await out.isVisible().catch(() => false)) await out.click();
+  await expect(page.getByTestId('ref-pin-form')).toBeVisible();
+  await refLogin(page, court);
+}
+
+/** The zone of the side whose players include `name`. */
+export const zoneOf = (page: Page, name: string) => page.getByRole('button', { name: new RegExp(`^Rally to ([^.]* and )?${name}`) });
+
+/** Drags the slide's knob `fraction` of the way and lets go. */
+export async function drag(page: Page, fraction: number): Promise<void> {
+  const knob = page.getByTestId('ref-slide-knob');
+  const track = await page.getByTestId('ref-slide').boundingBox();
+  const box = await knob.boundingBox();
+  if (!track || !box) throw new Error('no slide');
+  const y = box.y + box.height / 2;
+  const x0 = box.x + box.width / 2;
+  const x1 = x0 + (track.width - box.width - 8) * fraction;
+  await page.mouse.move(x0, y);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i += 1) await page.mouse.move(x0 + ((x1 - x0) * i) / 10, y);
+  await page.mouse.up();
+}

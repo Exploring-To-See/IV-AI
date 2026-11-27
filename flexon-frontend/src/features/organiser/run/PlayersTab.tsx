@@ -239,7 +239,7 @@ export default function PlayersTab({ tournamentId }: { tournamentId: string }) {
 
       {sheet?.kind === 'add' ? <AddEntrySheet tournament={tournament} categoryId={categoryId} onClose={() => setSheet(null)} onDone={(m) => show(m)} /> : null}
       {sheet?.kind === 'edit' ? <EditEntrySheet entry={sheet.entry} category={category} drawConfirmed={drawConfirmed} onClose={() => setSheet(null)} onDone={(m) => show(m)} /> : null}
-      {sheet?.kind === 'seeding' && category ? <SeedingSheet category={category} entries={entries.filter((e) => e.status === 'confirmed')} locked={drawConfirmed} onClose={() => setSheet(null)} onDone={(m) => show(m)} /> : null}
+      {sheet?.kind === 'seeding' && category ? <SeedingSheet category={category} entries={entries.filter((e) => e.status === 'confirmed')} locked={drawConfirmed} onClose={() => setSheet(null)} onDone={(m) => (show(m), void entriesQ.refetch())} /> : null}
       {notice}
     </View>
   );

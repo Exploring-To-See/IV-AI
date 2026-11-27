@@ -105,7 +105,7 @@ function Loaded({
             showsHorizontalScrollIndicator={false}
             contentContainerClassName="min-w-full px-4 md:px-0"
           >
-            <View className="min-w-full flex-1">
+            <View className="min-w-[540px] flex-1 md:min-w-full">
               <Tabs
                 testID="org-tournament-tabs"
                 accessibilityLabel={oc.view.tabsLabel}

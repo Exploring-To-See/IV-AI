@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { choose, cont, expectStep, fixture, input, restOfWizard, typeAndDetails, winterOpen } from './_create';
+import { choose, cont, expectStep, fixture, restOfWizard, typeAndDetails, winterOpen } from './_create';
 import { loginOrganiser } from './_org';
 import { evidence, go, peek, watchErrors } from './_play';
 

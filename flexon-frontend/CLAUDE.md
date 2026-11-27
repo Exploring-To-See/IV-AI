@@ -18,6 +18,7 @@ The approved look is Original+: `docs/design/APPROVED.md` is the law, with the r
 - `npm run verify`: typecheck, lint, unit tests, web export. Must be green before any "done". About 15 s warm.
 - `npm run build:web` then `npm run serve` (PORT, default 4321): the static export behind the same routing rules nginx will use.
 - Parallel agents: set `DIST_DIR=dist-<name>` (and a distinct `PORT`) for `build:web`, `serve` and `e2e` so builds do not overwrite each other.
+- Scratch or debug specs go only in `e2e/tmp/` (ignored by typecheck, lint, the suite and git). Never leave debug specs or `console.log` in `e2e/features/`.
 - `npm run e2e -- --trace off`: Playwright (1.63.0 pinned; never run `playwright install`). Projects: 390x844, 768x1024, 1440x900.
 - `npm test -- <path>`: one unit test file.
 

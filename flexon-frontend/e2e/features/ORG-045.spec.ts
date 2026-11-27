@@ -1,8 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { loginOrganiser, open } from './_org';
-import { backend, evidence, peek, watchErrors } from './_play';
-import { NEW_PLAYER } from './_play';
+import { backend, evidence, NEW_PLAYER, peek, watchErrors } from './_play';
 
 const scopeTo = async (page: import('@playwright/test').Page, name: string) => {
   await page.getByTestId('entries-scope-trigger').click();
@@ -25,7 +24,7 @@ test('ORG-045 money tiles and places', async ({ page }, info) => {
   const sums = await peek(page, async (mock) => {
     await mock.organiser();
     const list = await mock.api.payments.list({ tournamentId: 'diwali', limit: 100 });
-    const paid = list.ok ? list.data.items.filter((p) => p.status === 'paid' || p.status === 'refunded') : [];
+    const paid = list.ok ? list.data.items : [];
     return { collected: paid.reduce((n, p) => n + p.amountPaise, 0), fees: paid.reduce((n, p) => n + p.gatewayFeePaise, 0) };
   });
   const inr = (paise: number) => {

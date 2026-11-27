@@ -62,6 +62,17 @@ function Framed({ children }: { children: ReactNode }) {
     return () => document.removeEventListener('keydown', onKey);
   }, [isOrganiser]);
 
+  useEffect(() => {
+    if (palette || !back.current) return undefined;
+    // After the modal has gone (it moves focus itself as it leaves), focus goes back to where it was.
+    const el = back.current;
+    const t = setTimeout(() => {
+      el.focus();
+      back.current = null;
+    }, 80);
+    return () => clearTimeout(t);
+  }, [palette]);
+
   const summary = useApiQuery('entries', 'getSummary', {}, { enabled: isOrganiser });
   const board = useApiQuery('organiser', 'getDayBoard', {}, { enabled: isOrganiser });
   const reviews = summary.data?.reviewCount ?? 0;
@@ -107,11 +118,7 @@ function Framed({ children }: { children: ReactNode }) {
       <TabBar testID="organiser-tabbar" items={items} activeKey={tabOf(pathname)} onChange={go} />
       <CommandPalette
         visible={palette}
-        onClose={() => {
-          setPalette(false);
-          const el = back.current;
-          setTimeout(() => el?.focus(), 0);
-        }}
+        onClose={() => setPalette(false)}
       />
     </View>
   );

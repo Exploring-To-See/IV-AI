@@ -1,0 +1,49 @@
+import { expect, test } from '@playwright/test';
+
+import { evidence, start, watchErrors } from './_play';
+import { expectCall, ralliesOf, refLogin, stubWakeLock, switchCourt, tapSide, zoneOf } from './_ref';
+
+test('REF-005 undo the last rally, across a game and match boundary', async ({ page, context }, info) => {
+  const errors = watchErrors(page);
+  await stubWakeLock(page);
+  await start(page, '/ref');
+  await refLogin(page, 1);
+  const viewer = await context.newPage();
+  await viewer.goto('/play/match/m101');
+
+  // 1. Sen / Mehta win a rally (7–6–2), then Undo: 6–6–2 and a message.
+  const rallies = (await ralliesOf(page, 'm101')).length;
+  await tapSide(page, 0);
+  await expectCall(page, 'Score call 7–6–2, game 2');
+  await expect(viewer.getByTestId('scoreboard')).toContainText('Sen / Mehta 7, Rao / Nair 6');
+  await page.getByTestId('ref-undo').click();
+  await expectCall(page, 'Score call 6–6–2, game 2');
+  await expect(page.getByTestId('ref-toast')).toContainText('Last rally removed. 6–6–2');
+  await evidence(page, info, 'REF-005', 'undone');
+
+  // 2. The public view goes back to 6–6 and the feed loses the row.
+  await expect(viewer.getByTestId('scoreboard')).toContainText('Sen / Mehta 6, Rao / Nair 6');
+  await expect.poll(async () => (await ralliesOf(page, 'm101')).length).toBe(rallies);
+
+  // 4. Play the doubles game (and the match) to its end, then Undo: back to the last point of that game.
+  for (let i = 0; i < 5; i += 1) await tapSide(page, 0);
+  await expect(page.getByTestId('ref-call')).toHaveAttribute('aria-label', /^Final\. Sen \/ Mehta won 2–0/);
+  await page.getByTestId('ref-undo').click();
+  await expectCall(page, 'Score call 10–6–2, game 2');
+  await expect(page.getByTestId('ref-slide')).toHaveCount(0);
+  await viewer.close();
+
+  // 3. Court 3: Das wins at 15–7, then Undo: in play at 14–7 and no confirm offered.
+  await switchCourt(page, 3);
+  const das = zoneOf(page, 'Rohan Das');
+  for (let i = 0; i < 3; i += 1) {
+    await das.click();
+    await page.waitForTimeout(350);
+  }
+  await expect(page.getByTestId('ref-call')).toHaveAttribute('aria-label', /^Final\. Das won 15–7/);
+  await expect(page.getByTestId('ref-slide')).toBeVisible();
+  await page.getByTestId('ref-undo').click();
+  await expect(page.getByTestId('ref-call')).toHaveAttribute('aria-label', /^Score call 14–7/);
+  await expect(page.getByTestId('ref-slide')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

@@ -160,12 +160,7 @@ function StepReview({ draft, go }: { draft: WizardDraft; go: (step: number) => v
         testID="review-form"
         label={r.rows.form}
         lines={[
-          r.form(
-            asked,
-            oc.form.approvals[c.approval].toLowerCase(),
-            opens,
-            c.closesOn ? formatDate(c.closesOn) : '',
-          ),
+          r.form(asked, opens, c.closesOn ? formatDate(c.closesOn) : ''),
           r.controls(
             oc.form.approvals[c.approval],
             oc.form.fullOptions[c.whenFull],
