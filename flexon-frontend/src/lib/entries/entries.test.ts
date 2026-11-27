@@ -146,6 +146,53 @@ describe('promotions: who is offered a place when one frees', () => {
   });
 });
 
+describe('promotions with an incomplete entry (D-18)', () => {
+  const category = { id: 'md', max: 2 };
+  // The 48-hour partner hold of `held` ended: it is first in line (paid first) but its partner has not confirmed.
+  const held: PlaceEntry = { ...entry('md', 'waitlist', '2026-10-01T09:00:00+05:30', 'held'), isComplete: false };
+  const next = entry('md', 'waitlist', '2026-10-02T09:00:00+05:30', 'next');
+  const last = entry('md', 'waitlist', '2026-10-03T09:00:00+05:30', 'last');
+  const ids = (list: readonly PlaceEntry[]) => list.map((e) => e.id);
+
+  it('skips an incomplete entry first in line and offers the place to the first complete one', () => {
+    expect(promotions([entry('md', 'confirmed'), held, next, last], category)).toEqual(['next']);
+  });
+
+  it('keeps the incomplete entry at its position on the waitlist', () => {
+    expect(ids(waitlist([last, next, held], 'md'))).toEqual(['held', 'next', 'last']);
+  });
+
+  it('offers the incomplete entry the next free place first once its partner confirms', () => {
+    const confirmed: PlaceEntry = { ...held, isComplete: true };
+    expect(promotions([entry('md', 'confirmed'), next, confirmed, last], category)).toEqual(['held']);
+    expect(promotions([next, confirmed, last], category)).toEqual(['held', 'next']);
+  });
+
+  it('skips every incomplete entry, wherever it stands', () => {
+    const second: PlaceEntry = { ...entry('md', 'waitlist', '2026-10-02T12:00:00+05:30', 'second'), isComplete: false };
+    expect(ids(waitlist([held, next, second, last], 'md'))).toEqual(['held', 'next', 'second', 'last']);
+    expect(promotions([held, next, second, last], category)).toEqual(['next', 'last']);
+  });
+
+  it('offers nobody when no complete entry is waiting, and the place stays free', () => {
+    const second: PlaceEntry = { ...entry('md', 'waitlist', '2026-10-02T12:00:00+05:30', 'second'), isComplete: false };
+    const entries = [entry('md', 'confirmed'), held, second];
+    expect(promotions(entries, category)).toEqual([]);
+    expect(places(entries, [category]).byCategory.md).toMatchObject({ left: 1, waitlisted: 2 });
+  });
+
+  it('offers nobody when a partner confirms while no place is free; the entry stays first in line', () => {
+    const confirmed: PlaceEntry = { ...held, isComplete: true };
+    const entries = [...many(2, 'md'), next, confirmed];
+    expect(promotions(entries, category)).toEqual([]);
+    expect(ids(waitlist(entries, 'md'))).toEqual(['held', 'next']);
+  });
+
+  it('reads an entry that does not say as complete', () => {
+    expect(promotions([entry('md', 'confirmed'), next], category)).toEqual(['next']);
+  });
+});
+
 describe('entryPhase (C-36): one state for every view', () => {
   const window = { opensAt: '2026-10-01T00:00:00+05:30', closesAt: '2026-10-18T23:59:59+05:30' };
 

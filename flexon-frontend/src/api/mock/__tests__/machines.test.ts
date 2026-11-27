@@ -340,9 +340,8 @@ describe('state machine 3: entry', () => {
     await mock.player(AARAV);
     expect((await must(api.alerts.list({ limit: 5 }))).items[0]?.body).toMatchObject({ kind: 'entry_update', entryId: held.entry.id, status: 'waitlist' });
     await mock.as('organiser');
-    // D-E10: paid entries come first on the list, so the entry that lost its hold is ahead of Rohan Das's unpaid one,
-    // and it cannot take the place while its partner is still missing: the organiser names a partner first (ORG-030).
-    expect((await refusal(api.entries.promote({ entryId: waiting.entry.id }))).code).toBe('invalid_state');
+    // The entry that lost its hold cannot take the place while its partner is still missing: the organiser can
+    // name a partner (ORG-030). D-18 (the skip itself) is the next test.
     expect((await refusal(api.entries.promote({ entryId: held.entry.id }))).code).toBe('invalid_state');
     await must(api.entries.edit({ entryId: held.entry.id, partner: { name: 'Dev Malhotra', mobile: mobileOf('dm') } }));
     const promoted = await must(api.entries.promote({ entryId: held.entry.id }));
@@ -360,6 +359,58 @@ describe('state machine 3: entry', () => {
     expect(await codeOf(api.entries.create({ tournamentId: strict.id, categoryId: strictCategory, answers: {}, partner: { name: 'Dev Malhotra', mobile: mobileOf('dm') }, wantsPartner: false, team: null, acceptsRules: true }))).toBe('category_full');
     // A women's category does not admit a men's pair.
     expect(await codeOf(api.entries.create({ tournamentId: 'diwali', categoryId: 'diwali-wd35', answers: { email: 'n@example.com', gender: 'M' }, partner: null, wantsPartner: true, team: null, acceptsRules: true }))).toBe('not_eligible');
+  });
+
+  it('D-18: skips an entry whose partner hold ended, keeps its position, alerts both sides, and offers it the next place once its partner confirms', async () => {
+    const mock = createTestMock();
+    const { api, controls } = mock;
+    await mock.organiser();
+    const cup = await must(api.tournaments.create(draft({ categories: [{ ...draft().categories[0], name: "Men's doubles", discipline: 'doubles', eligibility: 'men', maxEntries: 2, feePaise: 100_000, feeUnit: 'pair' }] })));
+    const categoryId = cup.categories[0]?.id ?? '';
+    const first = await must(api.entries.addAtDesk({ tournamentId: cup.id, categoryId, players: [{ name: 'Player 1A', mobile: '+919876501011' }, { name: 'Player 1B', mobile: '+919876501012' }], teamName: null, isPaidAtDesk: true }));
+    const enter = (partner: { name: string; mobile: string }) => api.entries.create({ tournamentId: cup.id, categoryId, answers: {}, partner, wantsPartner: false, team: null, acceptsRules: true });
+    const position = async (entryId: string) => (await must(api.entries.get({ entryId }))).waitlistPosition;
+    const hasHoldItem = async (entryId: string) => (await must(api.organiser.listNeedsYou())).some((i) => i.kind === 'partner_hold_ended' && i.entryId === entryId);
+
+    // Aarav Sen takes the last place and invites Kabir Mehta; Rohan Das joins the waitlist behind him.
+    await mock.player(AARAV);
+    const held = await must(enter({ name: 'Kabir Mehta', mobile: KABIR }));
+    await must(api.payments.pay({ orderId: held.order?.id ?? '', method: 'card' }));
+    await mock.player(mobileOf('rd'));
+    const waiting = await must(enter({ name: 'Aditya Jain', mobile: mobileOf('aj') }));
+    await mock.as('organiser');
+    expect(await hasHoldItem(held.entry.id)).toBe(false);
+
+    // The hold ends: the player is alerted, the organiser gets a "needs you" item, and the entry stays first in line.
+    await controls.clock.advance(48 * HOUR + MINUTE);
+    expect(await hasHoldItem(held.entry.id)).toBe(true);
+    expect([await position(held.entry.id), await position(waiting.entry.id)]).toEqual([1, 2]);
+    await mock.player(AARAV);
+    expect((await must(api.alerts.list({ limit: 5 }))).items[0]?.body).toMatchObject({ kind: 'entry_update', entryId: held.entry.id, status: 'waitlist' });
+
+    // The freed place goes to the first complete entry: Rohan Das's, behind it.
+    await mock.as('organiser');
+    expect((await refusal(api.entries.promote({ entryId: held.entry.id }))).code).toBe('invalid_state');
+    expect((await must(api.entries.promote({ entryId: waiting.entry.id }))).status).toBe('pending_payment');
+    await mock.player(mobileOf('rd'));
+    const order = await must(api.payments.createOrder({ entryId: waiting.entry.id }));
+    await must(api.payments.pay({ orderId: order.id, method: 'upi' }));
+    await mock.player(mobileOf('nb'));
+    const later = await must(enter({ name: 'Dev Malhotra', mobile: mobileOf('dm') }));
+    expect([later.entry.status, later.entry.waitlistPosition]).toEqual(['waitlist', 2]);
+
+    // Kabir confirms while the category is full: the entry is complete, still first, and not offered a place yet.
+    await mock.player(KABIR);
+    const pair = await must(api.entries.confirmPartner({ token: (await controls.links.partner(held.entry.id)) ?? '' }));
+    expect([pair.status, pair.playerIds, pair.waitlistPosition]).toEqual(['waitlist', ['as', 'km'], 1]);
+    await mock.as('organiser');
+    expect(await hasHoldItem(held.entry.id)).toBe(false);
+    expect(await codeOf(api.entries.promote({ entryId: held.entry.id }))).toBe('category_full');
+
+    // A place frees: it is offered to Aarav's entry first, not to the complete one behind it.
+    await must(api.entries.edit({ entryId: first.id, status: 'withdrawn', reason: 'Injured', refund: true }));
+    expect((await refusal(api.entries.promote({ entryId: later.entry.id }))).code).toBe('invalid_state');
+    expect((await must(api.entries.promote({ entryId: held.entry.id }))).status).toBe('confirmed');
   });
 
   it('makes the entrant of a league team its owner once the organiser approves (C-37)', async () => {

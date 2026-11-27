@@ -2,7 +2,7 @@
 import type { z } from 'zod';
 
 import { type ApiError, type Entry, type EntryViewSchema, type ReviewItemSchema, channels } from '../../../contract';
-import { places, waitlist } from '../../../lib/entries';
+import { places, promotions } from '../../../lib/entries';
 import { moneyTotals } from '../../../lib/money';
 import { type Ctx, Fail, alertUsers, audit, canSeeEntry, categoryOf, contactOf, emit, entryOf, fail, formOf, includesText, need, page, playerOf, requireEntry, tournamentOf, userOf } from '../ctx';
 import {
@@ -26,7 +26,7 @@ import {
   withdrawEntry,
 } from '../domain/entries';
 import { drawOf } from '../domain/tables';
-import { entryName, entryView, limitOf, phaseOf, placeEntries, playerRef, teamRef } from '../views';
+import { entryName, entryView, isHoldEnded, limitOf, phaseOf, placeEntries, playerRef, teamRef } from '../views';
 
 import type { Handlers } from './types';
 
@@ -149,7 +149,9 @@ export const entries: Handlers<'entries'> = {
     const entry = entryOf(db, need(db.runtime.partnerTokens[input.token], 'invite for this link'));
     const invite = need(entry.partnerInvite, 'invite for this link');
     if (invite.confirmedAt !== null && entry.playerIds.includes(me.id)) return entryView(db, entry);
-    if (entry.status !== 'pending_partner' || invite.confirmedAt !== null || ctx.now >= Date.parse(invite.holdUntil)) fail('invalid_state', 'This invite is no longer open');
+    // D-18: after the hold ends the partner may still confirm; the entry keeps its waitlist position.
+    const isLate = isHoldEnded(db, entry);
+    if (!isLate && (entry.status !== 'pending_partner' || invite.confirmedAt !== null || ctx.now >= Date.parse(invite.holdUntil))) fail('invalid_state', 'This invite is no longer open');
     // The partner link is the only secret; the partner still proves the mobile it was sent to.
     if (contactOf(db, me.id).mobile !== invite.mobile) fail('forbidden', 'Log in with the mobile number the invite was sent to');
     if (hasEntryIn(db, me.id, entry.categoryId, entry.id)) {
@@ -161,7 +163,12 @@ export const entries: Handlers<'entries'> = {
     if (reason) fail('not_eligible', 'This category does not admit this pair', undefined, { reason });
     entry.playerIds.push(me.id);
     invite.confirmedAt = ctx.at;
-    admit(ctx, entry);
+    if (isLate) {
+      entry.updatedAt = ctx.at;
+      alertUsers(ctx, [entry.createdBy], { audience: 'player', tournamentId: entry.tournamentId, categoryId: entry.categoryId, body: { kind: 'entry_update', entryId: entry.id, status: entry.status }, link: { type: 'entry', entryId: entry.id } });
+      emitPlaces(ctx, entry);
+      emit(ctx, channels.organiserToday, { type: 'board' });
+    } else admit(ctx, entry);
     emitReviews(ctx);
     return entryView(db, entry);
   },
@@ -270,7 +277,9 @@ export const entries: Handlers<'entries'> = {
     const { category } = categoryOf(db, entry.categoryId);
     const counted = placeEntries(db, entry.tournamentId);
     if (places(counted, [limitOf(category)]).total.left === 0) fail('category_full', 'This category has no free place');
-    if (waitlist(counted, category.id)[0]?.id !== entry.id) fail('invalid_state', 'Another entry is first on the waitlist');
+    // D-18: the place goes to the first complete entry; one whose partner hold ended waits for its partner.
+    if (isHoldEnded(db, entry)) fail('invalid_state', 'The partner has not confirmed: change the partner first');
+    if (promotions(counted, limitOf(category))[0] !== entry.id) fail('invalid_state', 'Another entry is first on the waitlist');
     const { controls } = formOf(db, entry.tournamentId);
     if (controls.collectsFee && category.feePaise > 0 && !paymentOf(db, entry)) setStatus(ctx, entry, 'pending_payment');
     else if (entry.partnerInvite && entry.partnerInvite.confirmedAt === null) fail('invalid_state', 'The partner has not confirmed: change the partner first');

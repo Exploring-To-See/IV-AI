@@ -2031,7 +2031,7 @@ string
 #### `NeedsYouItem`
 
 ```ts
-{ kind: 'entry_review'; id: string; since: Instant; entryId: EntryId; tournamentId: TournamentId; names: string[] } | { kind: 'referee_offline'; id: string; since: Instant; court: CourtNumber; refereeName: string; matchId: MatchId | null; queuedCount: number } | { kind: 'court_idle'; id: string; since: Instant; court: CourtNumber; nextMatchId: MatchId | null } | { kind: 'lineup_missing'; id: string; since: Instant; tieId: TieId; teamId: TeamId; teamName: string; startsAt: Instant } | { kind: 'walkover_available'; id: string; since: Instant; matchId: MatchId; court: CourtNumber }
+{ kind: 'entry_review'; id: string; since: Instant; entryId: EntryId; tournamentId: TournamentId; names: string[] } | { kind: 'partner_hold_ended'; id: string; since: Instant; entryId: EntryId; tournamentId: TournamentId; names: string[] } | { kind: 'referee_offline'; id: string; since: Instant; court: CourtNumber; refereeName: string; matchId: MatchId | null; queuedCount: number } | { kind: 'court_idle'; id: string; since: Instant; court: CourtNumber; nextMatchId: MatchId | null } | { kind: 'lineup_missing'; id: string; since: Instant; tieId: TieId; teamId: TeamId; teamName: string; startsAt: Instant } | { kind: 'walkover_available'; id: string; since: Instant; matchId: MatchId; court: CourtNumber }
 ```
 
 #### `NextTie`

@@ -85,6 +85,8 @@ export function settleEntry(ctx: Ctx, entry: Entry): void {
   if (!entry.teamId && isCategoryFull(ctx.db, entry)) setStatus(ctx, entry, 'waitlist');
   else if (entry.partnerInvite && entry.partnerInvite.confirmedAt === null) {
     setStatus(ctx, entry, 'pending_partner', 'nobody');
+    // The place is held from now (state machine 3, "Paid"), also for an entry promoted from the waitlist.
+    entry.partnerInvite.holdUntil = iso(ctx.now + controls.partnerHoldHours * HOUR);
     notify(ctx, { kind: 'partner_link', channel: 'whatsapp', to: entry.partnerInvite.mobile, entryId: entry.id });
   } else if (entry.wantsPartner && entry.playerIds.length < 2) setStatus(ctx, entry, 'pending_partner', 'nobody');
   else if (controls.approval === 'manual') setStatus(ctx, entry, 'pending_review', 'nobody');

@@ -5,7 +5,7 @@ import type { Match, NeedsYouItemSchema } from '../../../contract';
 import { walkoverState } from '../../../lib/window';
 
 import type { Ctx } from '../ctx';
-import { entryName, refereeConnection } from '../views';
+import { entryName, isHoldEnded, refereeConnection } from '../views';
 
 import { courtState } from './play';
 
@@ -18,6 +18,9 @@ export function needsYou(ctx: Ctx): Item[] {
   const items: Item[] = [];
   for (const entry of db.entries.filter((e) => e.status === 'pending_review')) {
     items.push({ kind: 'entry_review', id: `entry_review:${entry.id}`, since: entry.updatedAt, entryId: entry.id, tournamentId: entry.tournamentId, names: [entryName(db, entry)] });
+  }
+  for (const entry of db.entries.filter((e) => isHoldEnded(db, e))) {
+    items.push({ kind: 'partner_hold_ended', id: `partner_hold_ended:${entry.id}`, since: entry.partnerInvite?.holdUntil ?? entry.updatedAt, entryId: entry.id, tournamentId: entry.tournamentId, names: [entryName(db, entry)] });
   }
   for (const court of db.courts) {
     const { state, match, next } = courtState(ctx, court.number);

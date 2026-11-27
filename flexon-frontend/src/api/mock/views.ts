@@ -73,9 +73,15 @@ export const entryNameById = (db: Db, entryId: string | null): string | null => 
 
 // ---------- entries and places ----------
 
+/** The flag the clock sets when an entry's partner hold ends (D-18). */
+export const holdEndedFlag = (entryId: string) => `hold-ended:${entryId}`;
+/** A waitlisted entry whose partner hold ended and whose partner has still not confirmed (D-18). */
+export const isHoldEnded = (db: Db, entry: Entry): boolean =>
+  entry.status === 'waitlist' && db.runtime.flags[holdEndedFlag(entry.id)] === true && entry.partnerInvite?.confirmedAt === null;
+
 /** The entries the places engine counts: an unpaid entry holds no place (open point 2). */
 export const placeEntries = (db: Db, tournamentId: string): PlaceEntry[] =>
-  db.entries.flatMap((e) => (e.tournamentId === tournamentId && e.status !== 'pending_payment' ? [{ id: e.id, categoryId: e.categoryId, status: e.status, paidAt: e.paidAt, createdAt: e.createdAt }] : []));
+  db.entries.flatMap((e) => (e.tournamentId === tournamentId && e.status !== 'pending_payment' ? [{ id: e.id, categoryId: e.categoryId, status: e.status, paidAt: e.paidAt, createdAt: e.createdAt, isComplete: !isHoldEnded(db, e) }] : []));
 export const limitOf = (category: Category) => ({ id: category.id, max: category.maxEntries });
 
 export function phaseOf(ctx: Ctx, tournamentId: string) {

@@ -37,6 +37,15 @@ export const NeedsYouItemSchema = z.discriminatedUnion('kind', [
     tournamentId: TournamentIdSchema,
     names: z.array(z.string()),
   }),
+  /** D-18: a partner hold ended with the partner unconfirmed; the entry waits on the waitlist until a partner confirms. */
+  z.object({
+    kind: z.literal('partner_hold_ended'),
+    id: z.string(),
+    since: InstantSchema,
+    entryId: EntryIdSchema,
+    tournamentId: TournamentIdSchema,
+    names: z.array(z.string()),
+  }),
   z.object({
     kind: z.literal('referee_offline'),
     id: z.string(),

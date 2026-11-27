@@ -574,6 +574,8 @@ export const PlaceEntrySchema = z.object({
   /** When the fee was paid; orders the waitlist (audit question 19). */
   paidAt: IsoDateTimeSchema.nullable(),
   createdAt: IsoDateTimeSchema,
+  /** False for a waitlisted entry whose partner hold ended before the partner confirmed (D-18). Absent means complete. */
+  isComplete: z.boolean().optional(),
 });
 export type PlaceEntry = z.infer<typeof PlaceEntrySchema>;
 

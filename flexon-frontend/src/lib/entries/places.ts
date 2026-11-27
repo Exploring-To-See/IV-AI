@@ -78,9 +78,10 @@ export function waitlist(entries: readonly PlaceEntry[], categoryId: string): Pl
 }
 
 /**
- * Who is offered a place now: the first entries of the waitlist, as many as
- * there are places left. The organiser confirms each one; nothing here
- * changes an entry.
+ * Who is offered a place now: the first complete entries of the waitlist, as
+ * many as there are places left (D-18). An incomplete entry keeps its position
+ * and is passed over until its partner confirms. The organiser confirms each
+ * offer; nothing here changes an entry.
  */
 export function promotions(
   entries: readonly PlaceEntry[],
@@ -89,6 +90,7 @@ export function promotions(
 ): string[] {
   const { left } = countPlaces(entries, category, options.holding ?? DEFAULT_HOLDING);
   return waitlist(entries, category.id)
+    .filter((e) => e.isComplete !== false)
     .slice(0, left)
     .map((e) => e.id);
 }

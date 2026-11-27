@@ -9,7 +9,7 @@ import { places } from '../../../lib/entries';
 import { walkoverState } from '../../../lib/window';
 import { type Ctx, alertUsers, audit, emit, formOf, ownerOf, tournamentFollowers } from '../ctx';
 import { DAY, venueInstant } from '../time';
-import { HEARTBEAT_MS, limitOf, placeEntries, windowOf } from '../views';
+import { HEARTBEAT_MS, holdEndedFlag, limitOf, placeEntries, windowOf } from '../views';
 
 import { capture, emitPlaces, setStatus } from './entries';
 import { SCORER_LOCK_MS, lockTie } from './play';
@@ -62,8 +62,11 @@ export function sweep(ctx: Ctx): boolean {
   for (const entry of db.entries) {
     if (entry.status !== 'pending_partner' || !entry.partnerInvite || entry.partnerInvite.confirmedAt !== null) continue;
     if (now < Date.parse(entry.partnerInvite.holdUntil)) continue;
+    // D-18: the player hears it from the status alert; the organiser from "needs you".
     setStatus(ctx, entry, 'waitlist');
+    db.runtime.flags[holdEndedFlag(entry.id)] = true;
     emitPlaces(ctx, entry);
+    emit(ctx, channels.organiserToday, { type: 'board' });
   }
 
   for (const tie of db.ties) {
