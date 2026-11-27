@@ -4,7 +4,7 @@
 
 Every view of the web app reads and writes through one typed client, `ApiClient` (`src/api/client.ts`), with two adapters: the mock (in memory, seeded with the Kolkata data) and Supabase (a stub: every method signed and documented, none written yet). This file lists every method and realtime channel with its request and response shapes. The Zod schemas in `src/contract` are the source of truth; this file is generated from them, and a test fails when it is out of date.
 
-131 methods in 15 namespaces, 1 mock-only method, 6 realtime channel families, 299 schemas, 32 error codes.
+134 methods in 16 namespaces, 1 mock-only method, 6 realtime channel families, 312 schemas, 34 error codes.
 
 ## Conventions
 
@@ -19,7 +19,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 
 ## Error codes
 
-`validation`, `unauthenticated`, `forbidden`, `not_found`, `conflict`, `rate_limited`, `code_invalid`, `code_expired`, `too_many_attempts`, `pin_invalid`, `not_registered`, `access_paused`, `entries_closed`, `category_full`, `duplicate_entry`, `not_eligible`, `window_closed`, `lineup_invalid`, `squad_limit`, `schedule_clash`, `invalid_state`, `match_locked`, `scorer_locked`, `idempotency_mismatch`, `sequence_gap`, `payment_failed`, `payment_cancelled`, `payment_pending`, `refund_not_allowed`, `not_implemented`, `network`, `internal`
+`validation`, `unauthenticated`, `forbidden`, `not_found`, `conflict`, `rate_limited`, `code_invalid`, `code_expired`, `too_many_attempts`, `pin_invalid`, `not_registered`, `access_paused`, `entries_closed`, `category_full`, `duplicate_entry`, `not_eligible`, `window_closed`, `lineup_invalid`, `squad_limit`, `schedule_clash`, `invalid_state`, `match_locked`, `scorer_locked`, `idempotency_mismatch`, `sequence_gap`, `payment_failed`, `payment_cancelled`, `payment_pending`, `refund_not_allowed`, `unsupported_type`, `too_large`, `not_implemented`, `network`, `internal`
 
 ## Methods
 
@@ -71,7 +71,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `tournaments.cancel` | write | organiser | CancelTournamentInput | TournamentView | `invalid_state` |
 
 - **`tournaments.list`** Every published tournament, newest first; each with places, entry state and the caller's action summary.
-  - Backend: Tables: `tournaments`, `categories`, `entries`, `follows`. RPC `tournament_views(filter, cursor, limit)` computes places, entry phase and the caller's action. Access: RLS select for anyone where `published_at` is set. Realtime: `tournament:{tournamentId}` (`updated`, `places`).
+  - Backend: Tables: `tournaments`, `categories`, `entries`, `follows`, `media`, `tournament_photos`. RPC `tournament_views(filter, cursor, limit)` computes places, entry phase, the caller's action, the photo URLs and the link paths. Access: RLS select for anyone where `published_at` is set. Realtime: `tournament:{tournamentId}` (`updated`, `places`).
 - **`tournaments.get`** One tournament with its categories (the shared category picker), places and the caller's action summary.
   - Backend: Tables: as `list`. RPC `tournament_view(id)`. Access: RLS select for anyone where `published_at` is set. Realtime: `tournament:{tournamentId}`.
 - **`tournaments.getForm`** The registration form: entry step 2 is drawn from it (C-34), and the organiser's form builder edits it.
@@ -80,10 +80,10 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: Tables: `tournaments`, `categories`. View `format_counts`. Access: RLS select for anyone. Realtime: none.
 - **`tournaments.listSports`** The six sports; only pickleball is live (L-09).
   - Backend: Tables: `sports` (six fixed rows). Access: RLS select for anyone. Realtime: none.
-- **`tournaments.create`** Publishes a new tournament from the wizard's six steps. Organiser only. Safe to repeat: the same `clientId` answers the tournament it made.
-  - Backend: RPC: `create_tournament(draft)` writes `tournaments`, `categories`, `registration_forms` and `audit_log` in one transaction; unique on `tournaments.client_id`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`updated`).
-- **`tournaments.update`** Changes details and format after publishing; only the fields sent change. Organiser only. Safe to repeat.
-  - Backend: RPC: `update_tournament(id, patch)` refuses fields that are no longer free; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`updated`).
+- **`tournaments.create`** Publishes a new tournament from the wizard's six steps; photos uploaded for the draft's `clientId` move to it. Organiser only. Safe to repeat: the same `clientId` answers the tournament it made.
+  - Backend: RPC: `create_tournament(draft)` writes `tournaments`, `categories`, `registration_forms`, `tournament_photos` and `audit_log` in one transaction, and moves the draft's `media` rows to the new tournament; unique on `tournaments.client_id`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`updated`).
+- **`tournaments.update`** Changes details, format and photos after publishing; only the fields sent change. Photos stay free after the event; a cover or gallery id must be a photo of this tournament for that purpose. Organiser only. Safe to repeat.
+  - Backend: RPC: `update_tournament(id, patch)` refuses fields that are no longer free; sets `cover_photo_id` and the ordered `tournament_photos(tournament_id, media_id, position)` rows (D-25); writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`updated`).
 - **`tournaments.saveCategories`** Replaces the category list. A category with entries cannot be removed (`conflict`). Organiser only.
   - Backend: RPC: `save_categories(id, categories)`; a category with entries cannot be deleted (foreign key). Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`updated`, `places`).
 - **`tournaments.updateForm`** Saves the registration form and the entry controls (dates, approval, waitlist, refunds). Organiser only.
@@ -119,7 +119,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 - **`entries.get`** One entry. Player: own. Owner: own team's. Organiser: any.
   - Backend: Tables: as `list`. Access: RLS as `list`. Realtime: none.
 - **`entries.create`** Enters the logged-in player (and partner, or a new league team they will own, C-37). Answers the entry and, when the tournament collects the fee, the order to pay. Entering the same category twice is `duplicate_entry`: after a lost answer, `entries.list` has the entry the first call made.
-  - Backend: Edge Function: `create-entry`. Checks the entry phase, the category's places (row lock on `categories`), duplicates (unique on `entry_players(category_id, player_id)` while the entry holds a place) and eligibility; inserts `entries`, `partner_invites` and, when the fee is collected, `orders` (Razorpay order). Access: player role; the entry is the caller's. Realtime: `tournament:{tournamentId}` (`places`).
+  - Backend: Edge Function: `create-entry`. Checks the entry phase, the category's places (row lock on `categories`), duplicates (unique on `entry_players(category_id, player_id)` while the entry holds a place), eligibility and, when the form asks for a photo, that `answers.photo` is the caller's own `entry_photo` row in `media`; inserts `entries`, `partner_invites` and, when the fee is collected, `orders` (Razorpay order). Access: player role; the entry is the caller's. Realtime: `tournament:{tournamentId}` (`places`).
 - **`entries.withdraw`** Withdraws an entry; a refund follows the tournament's refund policy. Player: own. Owner: own team's.
   - Backend: RPC: `withdraw_entry(id, reason)` sets the status, creates the `refunds` row the policy gives, writes `audit_log`, alerts the partner. Access: RLS: own entry, or own team's for an owner. Realtime: `tournament:{tournamentId}` (`places`); `organiser:entries` (`refund`); `alerts:{userId}`.
 - **`entries.getPartnerInvite`** What the partner link shows before the partner logs in. Anyone with the link.
@@ -212,7 +212,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 - **`teams.addSquadPlayer`** Adds a player and sends the WhatsApp invite, within the league's squad limit. Owner: own team. Organiser: any.
   - Backend: RPC: `add_squad_player(input)` checks the squad limit, inserts `players` as needed and `squad_members`, queues the WhatsApp invite in `outbox`; writes `audit_log`. Access: `owns_team(team_id)` or the organiser role. Realtime: `team:{teamId}` (`squad`).
 - **`teams.updateSquadPlayer`** Changes a squad player's name, photo or category. Owner: own team. Organiser: any.
-  - Backend: Tables: `squad_members`, `players` (name, photo); `audit_log`. Access: `owns_team(team_id)` or the organiser role. Realtime: `team:{teamId}` (`squad`).
+  - Backend: Tables: `squad_members`, `players` (name, photo: `photo_media_id`, a `squad_photo` of this team in `media`); `audit_log`. Access: `owns_team(team_id)` or the organiser role. Realtime: `team:{teamId}` (`squad`).
 - **`teams.removeSquadPlayer`** Removes a squad player and clears them from a submitted lineup (audit question 32). Owner: own team. Organiser: any.
   - Backend: RPC: `remove_squad_player(team_id, player_id)` checks the squad minimum once the season has started and clears the player from `lineups`; writes `audit_log`; alerts the owner. Access: `owns_team(team_id)` or the organiser role. Realtime: `team:{teamId}` (`squad`, `lineup`).
 - **`teams.confirmSquadInvite`** The player confirms the invite from its link and becomes eligible for lineups. Anyone with the link.
@@ -494,6 +494,21 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 - **`audit.list`** The activity log: every start, move, walkover, correction, approval and refund with who and when. Organiser only.
   - Backend: Tables: `audit_log` (insert only, by triggers and functions; no update or delete policy). Access: organiser role (`is_organiser()`). Realtime: `organiser:today` (`activity`).
 
+### media
+
+| Method | Kind | Who | Input | Output | Adds errors |
+|---|---|---|---|---|---|
+| `media.upload` | write | player, owner, organiser | UploadMediaInput | MediaRef | `unsupported_type`, `too_large`, `access_paused` |
+| `media.remove` | write | player, owner, organiser | MediaRefInput | Done | `access_paused` |
+| `media.list` | read | anyone | { ownerId: string; purpose?: MediaPurpose } & PageRequest | Page<MediaRef> |  |
+
+- **`media.upload`** Stores one photo (D-25) for a purpose and an owner and answers it with its URL; resize it first with `resizeImage` (`src/api/media`). JPEG, PNG or WebP only (`unsupported_type`, also when the bytes are not the type they say), up to 8 MB (`too_large`). Covers and gallery photos: organiser only, for a tournament or a wizard draft's `clientId`. Entry photos: the player for themselves (owner: own player id), or an organiser. Squad photos: the team's owner for own team, or an organiser. A photo is used by passing its id on.
+  - Backend: Edge Function `media-upload` (multipart: the file and the input): checks type, size and magic bytes, writes the object to the purpose's bucket at the path above and inserts the `media` row in one step; answers the row with its URL. Access: per purpose as above (organiser for tournaments, the player for own entry photos, the owner for own team). Realtime: none (the photo is used by passing its id on).
+- **`media.remove`** Deletes a photo and takes it off the tournament, gallery or player it was on. Who may: as `upload` for the same photo. Safe to repeat: a photo already gone is `not_found`.
+  - Backend: RPC `remove_media(id)`: deletes the `media` row, clears `tournaments.cover_photo_id`, the row in `tournament_photos` and `players.photo_media_id` that point at it, then removes the Storage object. Access: as `upload` for the same purpose and owner. Realtime: `tournament:{tournamentId}` (`updated`) when a tournament photo goes.
+- **`media.list`** An owner's photos, newest first. Tournament photos: anyone once the tournament is published (organisers also drafts). Squad photos: anyone. Entry photos: the player themselves and organisers.
+  - Backend: Table: `media` where `owner_id` (and `purpose`) match, newest first, with URLs made from `bucket` and `path`. Access: RLS select as the bucket's select policy above. Realtime: none.
+
 ### organiser
 
 | Method | Kind | Who | Input | Output | Adds errors |
@@ -651,6 +666,9 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `enquiries.create` | yes | yes | yes | yes | yes |
 | `enquiries.list` | no | no | no | no | yes |
 | `audit.list` | no | no | no | no | yes |
+| `media.upload` | no | yes | yes | no | yes |
+| `media.remove` | no | yes | yes | no | yes |
+| `media.list` | yes | yes | yes | yes | yes |
 | `organiser.getDayBoard` | no | no | no | no | yes |
 | `organiser.listNeedsYou` | no | no | no | no | yes |
 
@@ -773,6 +791,7 @@ Every schema exported from `src/contract`, by name. `?` marks a field that may b
   mobile: Phone;
   playsIn: PlaysIn;
   photoUrl: Url | null;
+  photoId?: MediaId | null;
 }
 ```
 
@@ -835,7 +854,7 @@ string
 #### `ApiErrorCode`
 
 ```ts
-'validation' | 'unauthenticated' | 'forbidden' | 'not_found' | 'conflict' | 'rate_limited' | 'code_invalid' | 'code_expired' | 'too_many_attempts' | 'pin_invalid' | 'not_registered' | 'access_paused' | 'entries_closed' | 'category_full' | 'duplicate_entry' | 'not_eligible' | 'window_closed' | 'lineup_invalid' | 'squad_limit' | 'schedule_clash' | 'invalid_state' | 'match_locked' | 'scorer_locked' | 'idempotency_mismatch' | 'sequence_gap' | 'payment_failed' | 'payment_cancelled' | 'payment_pending' | 'refund_not_allowed' | 'not_implemented' | 'network' | 'internal'
+'validation' | 'unauthenticated' | 'forbidden' | 'not_found' | 'conflict' | 'rate_limited' | 'code_invalid' | 'code_expired' | 'too_many_attempts' | 'pin_invalid' | 'not_registered' | 'access_paused' | 'entries_closed' | 'category_full' | 'duplicate_entry' | 'not_eligible' | 'window_closed' | 'lineup_invalid' | 'squad_limit' | 'schedule_clash' | 'invalid_state' | 'match_locked' | 'scorer_locked' | 'idempotency_mismatch' | 'sequence_gap' | 'payment_failed' | 'payment_cancelled' | 'payment_pending' | 'refund_not_allowed' | 'unsupported_type' | 'too_large' | 'not_implemented' | 'network' | 'internal'
 ```
 
 #### `ApiError`
@@ -907,6 +926,12 @@ string
 
 ```ts
 string
+```
+
+#### `Blob`
+
+```ts
+Blob
 ```
 
 #### `BracketMatchView`
@@ -1082,6 +1107,8 @@ string
   games: Pair[];
   gamesWon: Pair;
   walkover?: boolean (default false);
+  outcome?: 'played' | 'retired' | 'game_forfeit' | 'match_forfeit' | 'walkover' | 'withdrawn';
+  reason?: string | null;
   walkoverReason: string | null;
   confirmedAt: Instant;
   confirmedBy: string;
@@ -1240,6 +1267,12 @@ number
   initials: string;
   tone: 'ball' | 'white' | 'play' | 'builds' | 'events' | 'venues';
 }
+```
+
+#### `DataUrl`
+
+```ts
+string
 ```
 
 #### `DayBoardInput`
@@ -1726,7 +1759,7 @@ string (datetime)
   tournamentId: TournamentId;
   playoffTeamCount: number;
   pointsPerWin: number;
-  rows: ({ id: string; rank: number; played: number; won: number; lost: number; gamesFor: number; gamesAgainst: number; gameDiff: number; pointsFor: number; pointsAgainst: number; pointDiff: number; tablePoints: number; qualifies: boolean; decidedBy: TieBreak | null; drawn: number; matchesFor: number; matchesAgainst: number; matchDiff: number; team: TeamRef })[];
+  rows: ({ id: string; rank: number; played: number; won: number; lost: number; gamesFor: number; gamesAgainst: number; gameDiff: number; pointsFor: number; pointsAgainst: number; pointDiff: number; tablePoints: number; qualifies: boolean; decidedBy: TieBreak | null; removed: boolean; drawn: number; matchesFor: number; matchesAgainst: number; matchDiff: number; team: TeamRef })[];
 }
 ```
 
@@ -1937,6 +1970,77 @@ string
   streamUrl: Url | null;
   walkover: WalkoverState | null;
   isFollowed: boolean;
+}
+```
+
+#### `MediaFile`
+
+```ts
+Blob | DataUrl
+```
+
+#### `MediaFilter`
+
+```ts
+{
+  ownerId: string;
+  purpose?: MediaPurpose;
+}
+```
+
+#### `MediaId`
+
+```ts
+string
+```
+
+#### `MediaMime`
+
+```ts
+'image/jpeg' | 'image/png' | 'image/webp'
+```
+
+#### `MediaPurpose`
+
+```ts
+'tournament_cover' | 'tournament_gallery' | 'entry_photo' | 'squad_photo'
+```
+
+#### `MediaRefInput`
+
+```ts
+{
+  mediaId: MediaId;
+}
+```
+
+#### `MediaRef`
+
+```ts
+{
+  id: MediaId;
+  url: string (url);
+  width: number;
+  height: number;
+  mime: MediaMime;
+  bytes: number;
+  createdAt: Instant;
+}
+```
+
+#### `Media`
+
+```ts
+{
+  id: MediaId;
+  width: number;
+  height: number;
+  mime: MediaMime;
+  bytes: number;
+  createdAt: Instant;
+  purpose: MediaPurpose;
+  ownerId: string;
+  createdBy: UserId;
 }
 ```
 
@@ -2877,7 +2981,7 @@ RallyEvent | TimeoutEvent | UndoEvent
   categoryId: CategoryId;
   pointsPerWin: number;
   qualifiersPerGroup: number;
-  groups: ({ group: number; isComplete: boolean; rows: ({ id: string; rank: number; played: number; won: number; lost: number; gamesFor: number; gamesAgainst: number; gameDiff: number; pointsFor: number; pointsAgainst: number; pointDiff: number; tablePoints: number; qualifies: boolean; decidedBy: TieBreak | null; name: string })[] })[];
+  groups: ({ group: number; isComplete: boolean; rows: ({ id: string; rank: number; played: number; won: number; lost: number; gamesFor: number; gamesAgainst: number; gameDiff: number; pointsFor: number; pointsAgainst: number; pointDiff: number; tablePoints: number; qualifies: boolean; decidedBy: TieBreak | null; removed: boolean; name: string })[] })[];
 }
 ```
 
@@ -3112,6 +3216,8 @@ string
   league: LeagueSettings | null;
   categories: CategoryDraft[];
   form: RegistrationForm;
+  coverPhotoId?: MediaId | null;
+  galleryIds?: MediaId[];
 }
 ```
 
@@ -3146,12 +3252,21 @@ string
 string
 ```
 
+#### `TournamentLinks`
+
+```ts
+{
+  page: string;
+  entry: string;
+}
+```
+
 #### `TournamentPatch`
 
 ```ts
 {
   tournamentId: TournamentId;
-  patch: { name?: string; startsOn?: LocalDate; endsOn?: LocalDate; venueName?: string; courtCount?: number; format?: Format; league?: LeagueSettings | null; extraRules?: { label: string; text: string }[] };
+  patch: { name?: string; startsOn?: LocalDate; endsOn?: LocalDate; venueName?: string; courtCount?: number; format?: Format; league?: LeagueSettings | null; coverPhotoId?: MediaId | null; galleryIds?: MediaId[]; extraRules?: { label: string; text: string }[] };
 }
 ```
 
@@ -3181,11 +3296,26 @@ string
   categories: Category[];
   extraRules: { label: string; text: string }[];
   champions: Champion[];
+  coverPhotoId: MediaId | null;
+  galleryIds: MediaId[];
   publishedAt: Instant | null;
   schedulePublishedAt: Instant | null;
   resultsPublishedAt: Instant | null;
   createdAt: Instant;
   updatedAt: Instant;
+}
+```
+
+#### `TournamentShare`
+
+```ts
+{
+  name: string;
+  startsOn: LocalDate;
+  endsOn: LocalDate;
+  venueName: string;
+  feeFromPaise: Paise | null;
+  feeUnit: FeeUnit | null;
 }
 ```
 
@@ -3224,6 +3354,10 @@ string
   resultsPublishedAt: Instant | null;
   createdAt: Instant;
   updatedAt: Instant;
+  coverPhoto: MediaRef | null;
+  gallery: MediaRef[];
+  links: TournamentLinks;
+  share: TournamentShare;
   places: Places;
   entryPhase: EntryPhase;
   entriesOpenAt: Instant;
@@ -3312,6 +3446,7 @@ string
   name?: string;
   playsIn?: PlaysIn;
   photoUrl?: Url | null;
+  photoId?: MediaId | null;
 }
 ```
 
@@ -3330,6 +3465,20 @@ string
   teamId: TeamId;
   name?: string;
   crest?: Crest;
+}
+```
+
+#### `UploadMediaInput`
+
+```ts
+{
+  purpose: MediaPurpose;
+  ownerId: string;
+  file: MediaFile;
+  mime: string;
+  bytes: number;
+  width: number;
+  height: number;
 }
 ```
 
@@ -3430,7 +3579,7 @@ From `src/contract/rules.ts`, owned by the rules engines (D-10).
 
 ```ts
 {
-  type: 'court' | 'participant' | 'back_to_back';
+  type: 'court' | 'participant' | 'back_to_back' | 'rest';
   fixtureIds: [string, string];
   court: number | null;
   participants: string[];
@@ -3471,7 +3620,7 @@ From `src/contract/rules.ts`, owned by the rules engines (D-10).
 #### `EventNote`
 
 ```ts
-'point' | 'second_server' | 'side_out' | 'side_out_point' | 'timeout' | 'timeout_refused' | 'ignored'
+'point' | 'second_server' | 'side_out' | 'side_out_point' | 'timeout' | 'timeout_refused' | 'setup' | 'game_setup' | 'end_change' | 'penalty' | 'technical_foul' | 'game_forfeit' | 'match_forfeit' | 'retired' | 'player_retired' | 'refused' | 'ignored'
 ```
 
 #### `FeeState`
@@ -3504,6 +3653,7 @@ From `src/contract/rules.ts`, owned by the rules engines (D-10).
   tablePoints: number;
   qualifies: boolean;
   decidedBy: TieBreak | null;
+  removed: boolean;
   drawn: number;
   matchesFor: number;
   matchesAgainst: number;
@@ -3532,7 +3682,7 @@ Record<string, string[]>
 #### `MatchEvent`
 
 ```ts
-RallyEvent | TimeoutEvent
+RallyEvent | TimeoutEvent | { type: 'setup'; tossWinner: Side; choice: 'serve' | 'receive' | 'end' | 'defer'; firstServer: Side; ends: Side; startingServers: [0 | 1, 0 | 1]; clientId: string; seq: number; at: string (datetime) } | { type: 'game_setup'; startingServers: [0 | 1, 0 | 1]; clientId: string; seq: number; at: string (datetime) } | { type: 'end_change'; clientId: string; seq: number; at: string (datetime) } | { type: 'penalty'; side: Side; level: 'verbal' | 'technical_warning' | 'technical_foul'; reason: string; player?: 0 | 1; clientId: string; seq: number; at: string (datetime) } | { type: 'retirement'; side: Side; reason: string; player?: 0 | 1; partnerContinues?: boolean; clientId: string; seq: number; at: string (datetime) } | { type: 'game_forfeit'; side: Side; cause: 'late_arrival' | 'conduct' | 'equipment' | 'other'; reason: string; clientId: string; seq: number; at: string (datetime) } | { type: 'match_forfeit'; side: Side; cause: 'late_arrival' | 'conduct' | 'equipment' | 'other'; reason: string; clientId: string; seq: number; at: string (datetime) }
 ```
 
 #### `MatchFormat`
@@ -3549,6 +3699,8 @@ RallyEvent | TimeoutEvent
   games: Pair[];
   gamesWon: Pair;
   walkover?: boolean (default false);
+  outcome?: 'played' | 'retired' | 'game_forfeit' | 'match_forfeit' | 'walkover' | 'withdrawn';
+  reason?: string | null;
 }
 ```
 
@@ -3573,6 +3725,26 @@ RallyEvent | TimeoutEvent
   timeoutsLeft: Pair;
   counted: number;
   note: EventNote | null;
+  gameFirstServer: Side;
+  startingServers: [0 | 1, 0 | 1];
+  servingPlayer: 0 | 1;
+  receivingPlayer: 0 | 1;
+  courtSides: [('right' | 'left')[], ('right' | 'left')[]];
+  offCourt: [(0 | 1)[], (0 | 1)[]];
+  setup: { tossWinner: Side; choice: 'serve' | 'receive' | 'end' | 'defer' } | null;
+  ends: Side;
+  endChangeAt: number | null;
+  endChangeDue: boolean;
+  endChangePassed: boolean;
+  gameRallies: number;
+  timeoutsUsed: { standard: Pair; medical: Pair; referee: Pair; equipment: Pair; end_change: Pair; between_games: Pair };
+  medicalTimeoutsLeft: [number[], number[]];
+  activeTimeout: TimeoutRecord | null;
+  penalties: ({ side: Side; level: 'verbal' | 'technical_warning' | 'technical_foul'; applied: 'verbal' | 'technical_warning' | 'technical_foul' | 'game_forfeit' | 'match_forfeit'; reason: string; player: 0 | 1 | null; game: number; at: string (datetime) })[];
+  conduct: [{ verbal: number; technicalWarnings: number; technicalFouls: number; gameForfeit: boolean }, { verbal: number; technicalWarnings: number; technicalFouls: number; gameForfeit: boolean }];
+  forfeits: ({ game: number; side: Side; cause: 'late_arrival' | 'conduct' | 'equipment' | 'other'; reason: string })[];
+  outcome: 'played' | 'retired' | 'game_forfeit' | 'match_forfeit' | 'walkover' | 'withdrawn' | null;
+  outcomeReason: string | null;
 }
 ```
 
@@ -3663,6 +3835,8 @@ RallyEvent | TimeoutEvent
   format: MatchFormat;
   timeoutsPerGame?: number (default 2);
   timeoutSeconds?: number (default 60);
+  endChangeAt?: number | null;
+  goldenPointAt?: number;
 }
 ```
 
@@ -3702,13 +3876,14 @@ RallyEvent | TimeoutEvent
   tablePoints: number;
   qualifies: boolean;
   decidedBy: TieBreak | null;
+  removed: boolean;
 }
 ```
 
 #### `TieBreak`
 
 ```ts
-'head_to_head' | 'match_difference' | 'game_difference' | 'point_difference' | 'points_scored' | 'manual' | 'unresolved'
+'head_to_head' | 'point_difference' | 'head_to_head_point_difference' | 'next_highest_point_difference' | 'points_scored' | 'manual' | 'unresolved'
 ```
 
 #### `TieMatchSpec`
@@ -3738,6 +3913,8 @@ RallyEvent | TimeoutEvent
 {
   type: 'timeout';
   side: Side;
+  kind?: 'standard' | 'medical' | 'referee' | 'equipment' | 'end_change' | 'between_games';
+  player?: 0 | 1;
   clientId: string;
   seq: number;
   at: string (datetime);
@@ -3751,7 +3928,9 @@ RallyEvent | TimeoutEvent
   side: Side;
   at: string (datetime);
   game: number;
-  seconds: number;
+  seconds: number | null;
+  kind: 'standard' | 'medical' | 'referee' | 'equipment' | 'end_change' | 'between_games';
+  player: 0 | 1 | null;
 }
 ```
 

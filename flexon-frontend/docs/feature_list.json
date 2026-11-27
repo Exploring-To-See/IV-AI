@@ -6188,5 +6188,906 @@
     ],
     "prototypeStatus": "missing",
     "proposed": false
+  },
+  {
+    "id": "SYS-061",
+    "view": "system",
+    "route": "*",
+    "title": "Alerts for entries opening and closing on followed tournaments (the bell lists closing entries)",
+    "phase": 3,
+    "deps": [
+      "SYS-023"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Through the test hook, as Aarav Sen follow a tournament whose entries close tomorrow, then advance the clock past the reminder time (24 hours before the close, to confirm with Flexon): he has one alert that names the tournament, the closing date and the places left, and links to the tournament view.",
+      "2. A followed tournament published with a later opening date alerts its followers when entries open, with the fee and the link to enter.",
+      "3. Closing entries by hand (ORG-023) alerts the tournament's followers that entries are closed.",
+      "4. Advancing the clock past the same reminder twice creates one alert, not two.",
+      "5. Negative: a user who follows nothing, or follows only a match of another tournament, gets no entry alert; a player who already holds an entry in every followed category gets no closing reminder."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-contract-keeper",
+    "source": [
+      "walkthrough p.11",
+      "proposal §4",
+      "decision D-C7"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "SYS-062",
+    "view": "system",
+    "route": "*",
+    "title": "Scoring engine for the D-23 rules: end changes, toss and starting servers, time-outs by target and kind, conduct penalties, retirement and forfeit outcomes, golden point",
+    "phase": 3,
+    "deps": [
+      "SYS-015"
+    ],
+    "acceptance": [
+      "1. Run npm test -- src/lib/scoring: in a single-game match or deciding game an end change is due at 6 for games to 11, 8 for 15 and 11 for 21, and between every game; the state says which side is at the referee's left.",
+      "2. A setup event (toss winner, choice, starting server of each team) makes replay name the serving and the receiving player and their court sides for every rally of side-out doubles.",
+      "3. Time-outs: 2 standard per game for targets 11 and 15 and 3 for 21 by default; medical once per player per match; referee, equipment and end-change time-outs never count against the allowance; a time-out taken between games is charged to the next game.",
+      "4. Penalties: a technical foul takes a point from the offending side, or gives one to the opponent when the offender has none, without changing the server; a second technical warning becomes a technical foul; a warning plus a foul gives a game forfeit; a second foul gives a match forfeit.",
+      "5. Outcomes played, retired, game forfeit, match forfeit, walkover and withdrawn are distinct results, each with the side and the reason; with win by 1 (golden point) a game to 11 ends at 11–10, with win by 2 it does not.",
+      "6. Negative: undoing any of these events equals the replay without it, and no function reads a clock or uses randomness."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-engine-tester",
+    "source": [
+      "decision D-23",
+      "docs/rules/rules-analysis.md G-01 to G-08, G-13",
+      "proposal §9",
+      "proposal §10"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "SYS-063",
+    "view": "system",
+    "route": "*",
+    "title": "Draw and schedule engines: third place (none, a match or a consolation bracket) and a minimum rest between a side's matches (D-23 G-14, G-16)",
+    "phase": 3,
+    "deps": [
+      "SYS-018",
+      "SYS-019"
+    ],
+    "acceptance": [
+      "1. Run npm test -- src/lib/draw/knockout: with the third-place option set to match, the semi-final losers meet in a third-place match once both semi-finals are confirmed; with none, no such match exists.",
+      "2. Correcting a semi-final result so the loser changes replaces that side in the third-place match.",
+      "3. With the option consolation, losers before the final play a consolation bracket whose final decides third place, with no immediate rematch (D-E25).",
+      "4. Run npm test -- src/lib/schedule: with a minimum rest of 10 minutes no side starts a match less than 10 minutes after its previous one ends where the slots allow; where they do not, the result reports a rest clash naming the side.",
+      "5. The clash check for a move reports a rest clash separately from court and player clashes.",
+      "6. Negative: a minimum rest of 0 gives the same schedule as before, and no function reads a clock."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-engine-tester",
+    "source": [
+      "decision D-23",
+      "docs/rules/rules-analysis.md G-14, G-16",
+      "decision D-E25",
+      "decision D-E24"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "PLAY-042",
+    "view": "play",
+    "route": "/play/match/[id]",
+    "title": "Match centre shows rule events: who serves and receives, ends changed, time-out kind and clock, penalties, called to court, and results that were not played out",
+    "phase": 4,
+    "deps": [
+      "PLAY-017",
+      "PLAY-018",
+      "SYS-062"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/match/m101: besides the team and server number, the scoreboard names the player serving and the player receiving.",
+      "2. Through the test hook, as the Court 1 referee call a standard time-out for Sen / Mehta: the page shows the time-out with its kind, its clock and the time-outs left, with no reload.",
+      "3. Through the test hook record a technical foul against Rao / Nair: a penalty mark and the point change are shown, and the feed holds a line for it.",
+      "4. Through the test hook, as organiser call m104 to court: /play/match/m104 says the players are called to Court 4.",
+      "5. A result that was not played out reads with its outcome (walkover, game forfeit, match forfeit, retired or withdrawn) on the match page and in the Results list.",
+      "6. Negative: none of these is drawn over the stream (C-38), and a feed line that was undone disappears."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-23",
+      "decision D-22",
+      "docs/rules/rules-analysis.md section 6 Public",
+      "walkthrough p.8"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "PLAY-043",
+    "view": "play",
+    "route": "/play/enter/[tournamentId]",
+    "title": "Enter step 2: photo upload, emergency contact and club or academy when the organiser switches them on",
+    "phase": 4,
+    "deps": [
+      "PLAY-027",
+      "SYS-060"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Through the test hook, as organiser set Diwali's Photo and Emergency contact to Required and Club or academy to Optional. Open /play/enter/diwali logged out, choose Mixed doubles 3.0 and continue.",
+      "2. Step 2 shows a photo control, the emergency contact's name and mobile, and club or academy marked optional.",
+      "3. Negative: continuing with no photo, or with a nine-digit emergency contact mobile, is refused with each field's message.",
+      "4. Choose a JPEG: a preview is shown; once the entry is complete, the organiser's Players tab shows the photo with the entry.",
+      "5. Negative: a PDF or a 12 MB file is refused with a clear message (D-25)."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "proposal §6",
+      "walkthrough p.15",
+      "decision D-25"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "PLAY-044",
+    "view": "play",
+    "route": "/play/enter/[tournamentId]",
+    "title": "Entering a singles category: four steps, no partner step",
+    "phase": 4,
+    "deps": [
+      "PLAY-028",
+      "PLAY-031"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Through the test hook, as organiser publish \"Test Singles Open\" (type Singles, one category \"Men's singles open\", ₹800, entries open today).",
+      "2. Log in at /play/login as player Aarav Sen (mobile 98300 12345, code from the demo paste helper). Open its entry flow: the steps are Category, Your details, Verify mobile and Pay, and the progress reads step 1 of 4.",
+      "3. After Verify mobile the Pay step follows; its summary shows Men's singles open, ₹800 and no partner.",
+      "4. Pay with the outcome success: the ticket names Aarav Sen alone and the entry waits for no partner confirmation.",
+      "5. Negative: no partner fields and no \"Find me a partner instead\" choice appear anywhere in the flow."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "proposal §3",
+      "proposal §4",
+      "proposal §6",
+      "walkthrough p.14"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "PLAY-045",
+    "view": "play",
+    "route": "/play/me",
+    "title": "Me: edit my details (name, area, photo) and change my mobile number with a new code",
+    "phase": 4,
+    "deps": [
+      "PLAY-037"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /play/login as player Aarav Sen (mobile 98300 12345, code from the demo paste helper). On /play/me choose Edit details, change the area to \"New Town\" and save: /play/p/as shows New Town.",
+      "2. Choose Change mobile, enter 98765 43219 and verify it with the demo code: /play/me shows +91 98765 43219 as the verified mobile.",
+      "3. His entries, follows and receipts are all still listed after the change.",
+      "4. Negative: the change does not happen without the code, and a mobile that another player already uses is refused.",
+      "5. Negative: no other player's details can be edited from this view (forbidden through the test hook)."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "walkthrough p.25",
+      "proposal §2",
+      "proposal §4"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "ORG-063",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Draw tab for a knockout-only category: seeded bracket with byes, swap two sides, confirm",
+    "phase": 6,
+    "deps": [
+      "ORG-037",
+      "ORG-039",
+      "SYS-018"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Through the test hook, as organiser publish \"Test Knockout\" (doubles, one category of 6 desk entries seeded 1 to 6, stage Knockout) and close its entries. Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper).",
+      "2. Open its Draw tab: no groups or \"go through\" choices are offered; Generate draw shows a bracket in which seeds 1 and 2 get byes and can meet only in the final.",
+      "3. Choose Edit matchups and swap two first-round sides: the bracket shows the swap, and after Done editing and a reload it is kept.",
+      "4. Confirm the draw: Make the draw is done, and in a second context the public tournament view offers a Bracket tab with the same bracket.",
+      "5. Negative: with fewer than two entries Generate is refused with a message, and a confirmed bracket offers no Edit matchups."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "proposal §6",
+      "proposal §3",
+      "walkthrough p.14",
+      "decision D-E06"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "ORG-064",
+    "view": "organiser",
+    "route": "/organiser/players",
+    "title": "Players directory for the organiser: find any player, edit their details, see their entries, payments and teams",
+    "phase": 6,
+    "deps": [
+      "ORG-002",
+      "SYS-027"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). Open /organiser/players: the players the API returns are listed with name, mobile, area and Flexon rating, with a search by name, mobile or area.",
+      "2. Search \"aarav\" and open Aarav Sen: his entries (Diwali Doubles Bash 2026, Men's doubles 3.5, Confirmed), his payments with receipts, and the team he owns (Salt Lake Smashers) are listed.",
+      "3. Change his area to \"New Town\" and save: /play/p/as shows New Town, and the history records the change with the old and new values and S. Mukherjee.",
+      "4. Change a player's mobile with a reason: that player's next login works with the new number only, and the change is logged.",
+      "5. Negative: with a player or owner session the list and the edit method are refused with forbidden (test hook), and a mobile already used by another player is refused."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "proposal §5",
+      "proposal §12",
+      "walkthrough p.2",
+      "walkthrough p.18"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "ORG-065",
+    "view": "organiser",
+    "route": "/organiser/entries",
+    "title": "Entries: approve or reject a league team entry; on approval the entrant becomes the team owner",
+    "phase": 6,
+    "deps": [
+      "ORG-046",
+      "PLAY-030",
+      "ORG-033"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Through the test hook publish a league \"Test Team League\" (8 teams, ₹9,600 per team, squads of 6 to 10) and, as a new player (name \"Test Player\", mobile 98765 43210), enter the team \"Lake Town Lobbers\" and pay. Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper).",
+      "2. /organiser/entries, To review, lists Lake Town Lobbers with the league, the entrant and \"Paid ₹9,600\", with Approve and Reject.",
+      "3. Negative: before approval, a login at /owner with 98765 43210 answers that the mobile is not registered (D-C16).",
+      "4. Approve it: it moves to Confirmed, the league's Teams tab lists Lake Town Lobbers with owner Test Player and access on, and in a second context a login at /owner with 98765 43210 opens that team.",
+      "5. Reject another team entry with a reason: it leaves the list, a refund of ₹9,600 is listed under Refunds, and the entrant has an alert."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "walkthrough p.20",
+      "proposal §5",
+      "decision C-37",
+      "decision D-C16"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "ORG-066",
+    "view": "organiser",
+    "route": "/organiser/match/[id]",
+    "title": "Call a match to court, and late-arrival forfeits counted from the call: game forfeit at 10 minutes, match forfeit at 15, extend (D-22)",
+    "phase": 6,
+    "deps": [
+      "ORG-005",
+      "ORG-008",
+      "NEW-013",
+      "SYS-027",
+      "SYS-062"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On /organiser/match/m104 choose Call to court: the status reads Called at 12:10 PM, the Court 4 card on /organiser/today reads called, and in a second context /play/match/m104 says the players are called to Court 4.",
+      "2. Advance the clock to 12:19 PM: no forfeit is offered. At 12:20 PM \"Game forfeit available\" is offered; awarding it to Jain / Pillai with a reason records game 1 as a forfeit and the match is still to be played.",
+      "3. Advance to 12:25 PM with the other side still absent: \"Match forfeit available\" is offered; awarding it completes the match with the outcome match forfeit.",
+      "4. Advance the clock to 2:00 PM and call m107 (one game to 15): at 2:10 PM a match forfeit is offered and no game forfeit.",
+      "5. Choose Extend with a new time on a called match: the forfeit offers move to that time, and the history shows the call, the extension and any forfeit with S. Mukherjee.",
+      "6. Negative: nothing is forfeited by the clock alone, and starting the match ends the reporting clock."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-22",
+      "docs/rules/rules-analysis.md G-07",
+      "proposal §5",
+      "walkthrough p.13"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "ORG-067",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Withdraw an entry from a category in play: its remaining matches are withdrawn and it leaves the standings and qualification (D-21)",
+    "phase": 6,
+    "deps": [
+      "ORG-030",
+      "SYS-016",
+      "PLAY-012"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On /organiser/t/kol26 Players, Mixed doubles 3.5, choose Edit on Jain / Pillai: with the draw confirmed, the sheet offers \"Withdraw from the category\" with a reason (injury, retired, no-show).",
+      "2. Confirm with the reason \"Injury\": their remaining group matches read withdrawn and cannot be started, and the history records the withdrawal.",
+      "3. In a second context /play/t/kol26?tab=standings, Mixed doubles 3.5 Group A, lists Jain / Pillai apart as withdrawn, not ranked and not marked as going through (D-21).",
+      "4. The withdrawn matches leave the court board and the Up next list.",
+      "5. Negative: a referee or player session calling the method is refused with forbidden (test hook), and a withdrawal needs a reason."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-21",
+      "docs/rules/rules-analysis.md G-12",
+      "proposal §6",
+      "walkthrough p.17"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "ORG-068",
+    "view": "organiser",
+    "route": "/organiser/new",
+    "title": "Wizard step 4 additions (D-23): win by 2 or golden point, time-outs per game, third place, minimum rest between matches",
+    "phase": 6,
+    "deps": [
+      "ORG-016",
+      "SYS-062",
+      "SYS-063"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On /organiser/new with the type Doubles reach step 4: it also offers win by 2 or golden point (win by 1), time-outs per game (2 preset for games to 11), third place (none, a match or a consolation bracket) and the minimum rest between a side's matches (10 minutes preset).",
+      "2. Choose games to 21: time-outs per game is preset to 3 and stays editable.",
+      "3. Choose golden point for a league's tie matches and publish: the Review and the public Rules tab read \"Golden point at 10–10\" for games to 11.",
+      "4. Choose third place: a match, publish, and confirm a draw: the knockout lists a third-place match between the semi-final losers.",
+      "5. Set the minimum rest to 20 minutes and build the schedule: the summary reports any side that could not be given 20 minutes between matches.",
+      "6. Negative: a rest below 0 or above 120 minutes is refused with a message."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-23",
+      "docs/rules/rules-analysis.md G-03, G-13, G-14, G-16",
+      "proposal §6",
+      "decision D-E25"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "ORG-069",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Tournament history and Setup history: the organiser's audit trail with filters",
+    "phase": 6,
+    "deps": [
+      "ORG-022",
+      "SYS-027"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On /organiser/t/diwali open History: every action on the tournament is listed newest first (publish, edits, approvals and rejections, desk entries, partner changes, withdrawals, refunds, draw and schedule steps), each with what, who, when and the old and new values.",
+      "2. Close entries and approve one entry: two rows appear with no reload, naming S. Mukherjee.",
+      "3. Filter by kind (money, entries, draw and schedule, matches) and by date: only matching rows are listed; activating a match row opens its match control.",
+      "4. /organiser/setup offers a Setup history listing PIN resets, stream link changes, login code settings and owner access switches, with no PIN or code in any row.",
+      "5. Negative: rows offer no edit or delete, and a player, owner or referee session is refused with forbidden (test hook)."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "proposal §14",
+      "proposal §10",
+      "walkthrough p.13",
+      "decision L-12"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "REF-013",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Pre-match toss, choice, starting ends and starting server of each team; starting server again between games",
+    "phase": 5,
+    "deps": [
+      "NEW-023",
+      "SYS-062"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Through the test hook, as organiser start m104. Log in at /ref for Court 4 (PIN 2580): the pre-match check asks who won the toss, their choice (serve, receive, end or defer), which side starts at the referee's left, and each team's starting server.",
+      "2. Record Jain / Pillai winning the toss and choosing to serve, with Aditya Jain starting, and start: the scorer names Aditya Jain serving and the receiver, with the call \"0–0–2\".",
+      "3. In a second context /play/match/m104 names the same server and receiver.",
+      "4. When game 1 ends, a between-games step shows a 2-minute clock and asks each team's starting server for game 2 (unchanged by default).",
+      "5. Negative: Start scoring is refused until each team has a starting server, and a reload before the first rally shows the check again with the choices kept."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-23",
+      "docs/rules/rules-analysis.md G-01, G-02",
+      "proposal §9"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "REF-014",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Change ends: a step at the end-change point and between games, a 1-minute clock, and the tap areas swap",
+    "phase": 5,
+    "deps": [
+      "REF-004",
+      "SYS-062"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Through the test hook, as organiser start m104 and, as its referee, add rallies until each side has won one game. Log in at /ref for Court 4 (PIN 2580) and tap until one side reaches 6 in game 3: a full-width \"Change ends\" step is shown with a 1-minute clock.",
+      "2. Choose Ends changed: the two tap areas swap so they match the court, each still names its players, and the score and server are unchanged.",
+      "3. In a second context the /play/match/m104 feed holds a line saying ends were changed, with the score at that moment.",
+      "4. At the end of a game the between-games step includes the end change, and the tap areas swap once it is confirmed.",
+      "5. Negative: a missed change can be made later with \"Change ends now\", and it never alters the score."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-23",
+      "docs/rules/rules-analysis.md G-01",
+      "walkthrough p.22"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "REF-015",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Time-outs by kind and allowance: standard (2, or 3 for games to 21), medical, referee and equipment; 15-second warning and \"Time in\"",
+    "phase": 5,
+    "deps": [
+      "REF-006",
+      "SYS-062"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /ref as referee of Court 1 (PIN 2580). Choose Time-out: a sheet offers Standard, Medical, Referee and Equipment; Standard for Sen / Mehta starts a 60-second clock and shows 1 of 2 used.",
+      "2. Advance the clock: at 45 seconds the clock shows \"15 seconds\" and at 60 it shows \"Time in\".",
+      "3. Medical asks for the player and starts a 15-minute clock; a second medical time-out for the same player in the match is refused.",
+      "4. Referee and Equipment time-outs are logged with their kind and leave the standard count unchanged; the audit log (test hook) holds each with kind, side and time.",
+      "5. Through the test hook start a match of a category played to 21: 3 standard time-outs per side are allowed in a game and a fourth is refused."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-23",
+      "docs/rules/rules-analysis.md G-03, G-04",
+      "proposal §9"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "REF-016",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Conduct penalties: verbal warning, technical warning, technical foul with the point change, and escalations",
+    "phase": 5,
+    "deps": [
+      "REF-004",
+      "SYS-062",
+      "SYS-027"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /ref as referee of Court 1 (PIN 2580). Choose Penalty: a sheet behind a confirm step offers verbal warning, technical warning and technical foul, the side, an optional player and a reason.",
+      "2. Give Rao / Nair a technical foul for \"Abuse of equipment\" at 6–6: Rao / Nair lose a point (the call reads 6–5–2) and the server does not change.",
+      "3. Give Rao / Nair a technical warning and then a second one: the sheet says before confirming that the second becomes a technical foul, and it is applied as one.",
+      "4. In a second context /play/match/m101 shows the penalty and its point change, and the organiser's match history lists each penalty with the reason and the referee.",
+      "5. Negative: Undo removes a penalty like a rally, and a penalty can be recorded before the first rally of a match."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-23",
+      "docs/rules/rules-analysis.md G-05"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "REF-017",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Retire a side, or a player whose partner plays on; the outcome is recorded with the reason",
+    "phase": 5,
+    "deps": [
+      "REF-009",
+      "SYS-062"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /ref as referee of Court 2 (PIN 2580). Choose Retire, pick Shah / Iyer and the reason \"Injury\", and confirm twice: the match ends with the outcome retired and Confirm result is offered.",
+      "2. Confirm the result: in a second context /play/match/m102 reads that Kapoor / Bose won and Shah / Iyer retired (injury).",
+      "3. Reset and choose \"Partner continues alone\" for Shah: the match stays live, Shah is marked off court and scoring goes on.",
+      "4. The organiser's match history and the audit log hold the retirement with side, reason and referee.",
+      "5. Negative: Retire needs a reason, and the organiser can still correct the result afterwards (ORG-009)."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-23",
+      "docs/rules/rules-analysis.md G-06"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "REF-018",
+    "view": "referee",
+    "route": "/ref/court/[n]",
+    "title": "Undo to an earlier rally: pick how far back, with every rally it removes named",
+    "phase": 5,
+    "deps": [
+      "NEW-024",
+      "REF-005"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /ref as referee of Court 1 (PIN 2580). Tap Rao / Nair twice and Sen / Mehta once, then open \"Undo to\": the recent rallies are listed with their calls, newest first.",
+      "2. Pick the rally two back: a confirm step says it removes 2 rallies and names their calls; confirm: the score is as it was before them.",
+      "3. A time-out taken in between is kept, and the audit log holds one undo entry naming the rallies removed.",
+      "4. In a second context /play/match/m101 loses those feed rows with no reload.",
+      "5. Negative: Undo to cannot reach before the start of the match or past a confirmed result."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-23",
+      "docs/rules/rules-analysis.md G-08"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "ECO-008",
+    "view": "home",
+    "route": "/",
+    "title": "FLEXON home third band: enquiry with WhatsApp and call links (D-12 three-band home)",
+    "phase": 8,
+    "deps": [
+      "ECO-002",
+      "ECO-007",
+      "NEW-005"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /: the page has three bands: what is on now, the four pillars, and an enquiry band with the enquiry form, a WhatsApp link and a call link.",
+      "2. The pillar has no preset on / and must be chosen; send a valid enquiry with the pillar Venues: a confirmation is shown and the organiser's enquiry list (test hook) holds it with the pillar Venues.",
+      "3. The WhatsApp link is a wa.me link and the call link a tel: link to the number set for Flexon, each with an accessible name.",
+      "4. Negative: sending the empty form shows an error on each required field and saves nothing."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-12",
+      "research §4.3",
+      "research §1.1",
+      "decision L-01"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "HRD-004",
+    "view": "system",
+    "route": "*",
+    "title": "Every view checked at four sizes before launch (proposal: every screen at 4 sizes)",
+    "phase": 10,
+    "deps": [
+      "SYS-031"
+    ],
+    "acceptance": [
+      "1. Run the screen sweep: every route of docs/route-graph.md (kol26, diwali, m101, as and court 1 for the dynamic ones) is captured at 360x780, 768x1024, 1024x768 and 1440x900, in light and dark (the four sizes to confirm with Flexon).",
+      "2. At each size no page scrolls sideways (scrollWidth equals clientWidth) and no text is cut off or overlapping in the captures.",
+      "3. From 1024 wide the side rail is used and lists use more than one column (D-02).",
+      "4. Negative: the sweep fails if any route answers anything but 200 or logs a console error at any of the four sizes."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "proposal §2",
+      "proposal §14"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "ORG-070",
+    "view": "organiser",
+    "route": "/organiser/today",
+    "title": "Match-day check-in: mark players present at the desk; the court board and Up next show who has arrived",
+    "phase": 6,
+    "deps": [
+      "ORG-028",
+      "NEW-013",
+      "NEW-014"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On /organiser/today open Check-in: today's entries are listed by name with a Present control and a search.",
+      "2. Mark Jain / Pillai present: the Up next row for m104 shows them as here, and the other side as not here yet.",
+      "3. Through the test hook check in the other side: m104 reads ready to call.",
+      "4. Negative: check-in changes no result and starts no clock; undoing a check-in is logged."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "coverage-check implied",
+      "research §1.6",
+      "docs/rules/rules-analysis.md 4.3"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": true
+  },
+  {
+    "id": "ORG-071",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Seeding: set the seed order of a category (Flexon rating by default, reorder by hand) before generating the draw",
+    "phase": 6,
+    "deps": [
+      "ORG-028",
+      "ORG-037"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). With Diwali entries closed, open Players, Men's doubles 3.5, and choose Seeding: the entries are listed in seed order with each pair's Flexon rating.",
+      "2. Choose \"Seed by rating\": the order follows the pair average, highest first.",
+      "3. Move one pair up by two places and save: Generate draw on the Draw tab spreads the seeds in the new order.",
+      "4. Negative: once the draw is confirmed the seed order cannot be changed, and the change history names S. Mukherjee."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "coverage-check implied",
+      "research §1.6",
+      "walkthrough p.19",
+      "docs/rules/rules-analysis.md 4.3"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": true
+  },
+  {
+    "id": "ORG-072",
+    "view": "organiser",
+    "route": "/organiser/tournaments",
+    "title": "Duplicate a past tournament as a new draft: categories, format, form and entry rules copied, dates and photos cleared",
+    "phase": 6,
+    "deps": [
+      "ORG-011",
+      "ORG-021"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On /organiser/tournaments open Summer Slam 2026 and choose Duplicate: the wizard opens on step 2 with the name \"Summer Slam 2026 (copy)\" and no dates.",
+      "2. Steps 3 to 5 hold the original categories, fees, format and registration form.",
+      "3. Enter new dates and publish: a new tournament exists and Summer Slam 2026 is unchanged.",
+      "4. Negative: entries, results and photos of the original are not copied."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "coverage-check implied",
+      "research §1.6"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": true
+  },
+  {
+    "id": "ORG-073",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Export a tournament's entries, form answers and payments as a CSV file",
+    "phase": 6,
+    "deps": [
+      "ORG-028",
+      "ORG-045"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On /organiser/t/diwali Players choose Export: a CSV file downloads with one row per entry (category, players, mobiles, status, form answers such as T-shirt size).",
+      "2. On /organiser/entries with the scope Diwali Doubles Bash 2026 choose Export payments: each payment is a row with amount, method, fee, receipt and invoice numbers.",
+      "3. Amounts are in rupees with two decimals and dates in the venue's time zone.",
+      "4. Negative: a player or owner session cannot export (forbidden through the test hook)."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "coverage-check implied",
+      "research §1.6"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": true
+  },
+  {
+    "id": "ORG-074",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Announcement to a tournament's entrants and followers, sent as an in-site and browser alert",
+    "phase": 6,
+    "deps": [
+      "ORG-022",
+      "SYS-023"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On /organiser/t/kol26 choose Announcement, write \"Play resumes at 2:00 PM after the rain\" and pick Men's doubles open: a preview names how many people will get it.",
+      "2. Send it: entered players and followers of that category have an alert with the text, and the history records it.",
+      "3. Negative: nothing goes to the WhatsApp outbox (C-22), and an empty message cannot be sent."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "coverage-check implied",
+      "research §1.6",
+      "decision C-22"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": true
+  },
+  {
+    "id": "ORG-075",
+    "view": "organiser",
+    "route": "/organiser/match/[id]",
+    "title": "Suspend and resume a live match (rain, light, safety) with the score, server and time-outs kept",
+    "phase": 6,
+    "deps": [
+      "ORG-005",
+      "REF-004"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On /organiser/match/m101 choose Suspend with the reason \"Rain\": the status reads Suspended, the scorer stops taking taps, and /play/match/m101 says play is suspended.",
+      "2. Choose Resume: the scorer continues from 6–6–2 with the same server and time-outs.",
+      "3. The history records the suspension and the resumption with the reason.",
+      "4. Negative: a suspended match cannot be confirmed, and a referee cannot suspend or resume."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "coverage-check implied",
+      "research §1.6",
+      "docs/rules/rules-analysis.md G-10"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": true
+  },
+  {
+    "id": "ORG-076",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Postpone or cancel a tournament: new dates or a cancellation, alerts to everyone entered, and refunds in one step",
+    "phase": 6,
+    "deps": [
+      "ORG-024",
+      "ORG-048"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On /organiser/t/diwali choose Postpone and give new dates: the public page shows them, and entered players and followers have an alert.",
+      "2. Choose Cancel with a reason: every paid entry gets a full refund request, listed under Entries, Refunds, and each player has an alert.",
+      "3. The tournament reads Cancelled under Past and offers no Enter.",
+      "4. Negative: a tournament with confirmed results cannot be cancelled."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "coverage-check implied",
+      "research §1.4"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": true
+  },
+  {
+    "id": "ORG-077",
+    "view": "organiser",
+    "route": "/organiser/new",
+    "title": "Category eligibility: gender, Flexon rating ceiling and age group, checked when a player enters",
+    "phase": 6,
+    "deps": [
+      "ORG-014",
+      "PLAY-026"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On wizard step 3 a category offers who may enter: gender (men, women, mixed pair, open), a rating ceiling for the higher-rated partner, and an age group by date of birth.",
+      "2. Set Men's doubles 3.5 to a ceiling of 3.50 and publish: a player rated above 3.50 sees the category greyed with the reason.",
+      "3. A mixed category refuses a pair of two men with a message.",
+      "4. Negative: a desk entry that breaks a rule asks the organiser to confirm an exception, which is logged."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "coverage-check implied",
+      "research §1.2",
+      "docs/rules/rules-analysis.md G-22"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": true
+  },
+  {
+    "id": "ORG-078",
+    "view": "organiser",
+    "route": "/organiser/t/[id]",
+    "title": "Printable sheets for the venue: draw, schedule by court, and a match scoresheet",
+    "phase": 6,
+    "deps": [
+      "ORG-039",
+      "ORG-043",
+      "ORG-010"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On /organiser/t/kol26 choose Print draw: a print view lists each category's groups and knockout with no navigation.",
+      "2. Print schedule gives one page per court with times and sides.",
+      "3. On /organiser/match/m090 Print scoresheet lists the games, the server per game, time-outs, the referee and the confirm time.",
+      "4. Negative: no print view shows a PIN, a mobile number or money."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "coverage-check implied",
+      "research §1.6",
+      "docs/rules/rules-analysis.md G-18"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": true
+  },
+  {
+    "id": "PLAY-046",
+    "view": "play",
+    "route": "/play/me",
+    "title": "Partner hold countdown on My entries, and resend the partner link (player and organiser)",
+    "phase": 4,
+    "deps": [
+      "PLAY-034",
+      "PLAY-038"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /play/login as player Aarav Sen (mobile 98300 12345, code from the demo paste helper). Enter Diwali Mixed doubles 3.0 with the partner Tanvi Shah (98300 40097) and pay: /play/me shows the entry waiting for the partner with the time left on the 48-hour hold.",
+      "2. Choose Resend link: the mock outbox (test hook) holds a second partner link to 98300 40097, and Resend is unavailable for the next 10 minutes.",
+      "3. The organiser's Players tab offers the same resend on that entry.",
+      "4. Negative: once the partner confirms, neither countdown nor resend is shown."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "coverage-check implied",
+      "research §1.4"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": true
   }
 ]

@@ -95,21 +95,25 @@ stateDiagram-v2
 
 ## 2. Match
 
-Stored `status`: `scheduled`, `live`, `completed`, shown as "Scheduled", "Live, scoring open", "Completed, locked" (walkthrough p.13, `src/contract/match.ts`). The score is not stored: it is the replay of the rally log (SYS-015).
+Stored `status`: `scheduled`, `called`, `live`, `completed`, shown as "Scheduled", "Called to court", "Live, scoring open", "Completed, locked" (walkthrough p.13, `src/contract/match.ts`; `called` with `calledAt` is D-22, for the contract keeper to add). The score is not stored: it is the replay of the match log (SYS-015): rallies, time-outs of every kind, the setup (toss, ends, starting servers), starting-server changes, end changes, penalties, retirements and forfeits (D-23, `src/lib/README.md`). How the match was decided is the result's `outcome`: `played`, `retired`, `game_forfeit`, `match_forfeit`, `walkover`, `withdrawn`, with a reason.
 
 ```mermaid
 stateDiagram-v2
   [*] --> scheduled: schedule published or knockout built
   scheduled --> scheduled: organiser moves time or court
+  scheduled --> called: organiser calls the match to its court
+  called --> called: 10 minutes, game forfeit available; 15, match forfeit available
+  called --> live: organiser starts the match
+  called --> completed: match forfeit for late arrival
   scheduled --> live: organiser starts the match
-  scheduled --> completed: organiser awards a walkover
-  live --> live: referee scores a rally, undoes or calls a timeout
-  live --> completed: referee confirms the result
-  live --> completed: organiser awards a walkover
+  live --> live: rally, undo, time-out, setup, end change, penalty, game forfeit, partner retires
+  live --> completed: referee confirms the result (played, retired, forfeit)
+  live --> completed: organiser awards a forfeit
   completed --> completed: organiser corrects the result
   completed --> [*]
 
   state "scheduled" as scheduled
+  state "called, the reporting clock runs (18.F)" as called
   state "live, scoring open for the court's referee" as live
   state "completed and locked" as completed
 ```
@@ -121,11 +125,17 @@ stateDiagram-v2
 | none | Schedule published, or a knockout round built | Draw confirmed (machine 1) | organiser | `scheduled` | Match created with court, time and sides; an undecided side holds its source, "winner of quarter-final 1" (SYS-018). Realtime: `tournament:{id}` `schedule` |
 | `scheduled` | Start match and score, with the first server (audit question 13) | The court has no live match; both sides are known; for a league tie match the tie has started and both lineups are locked (machine 4) [`invalid_state`] | organiser | `live` | `startedAt` set. Scoring opens for that court's referee (proposal §9: only live matches can be scored). Audit `match_start`. Realtime: `match:{id}` `status`, `court:{n}` `assignment`, `tournament:{id}` `match`, `organiser:today` `board`. Alert to players and followers that it has begun (PLAY-021) |
 | `scheduled` | Move (new time, new court) | The court is free then and no player of either side is on another court then [`schedule_clash`, naming the other match] | organiser | `scheduled` | `movedFrom` set. Audit `move` with the old and new slot. Realtime: `match:{id}` `moved`, `court:{n}` `assignment` for both courts, `tournament:{id}` `schedule`. Alerts to the players and to followers of the match, its category or its tournament (C-14, proposal §5). The walkover clock restarts from the new time. For a league tie match the tie moves and the window is recalculated (C-26, machine 4), and both owners are alerted |
-| `scheduled` | 10 minutes pass after the scheduled start | Not started | system (clock) | `scheduled`, walkover available | `isWalkoverAvailable` becomes true and the organiser sees "Walkover available" (L-10, C-27). Realtime: `organiser:today` `board`. Nothing is awarded by the clock |
-| `scheduled` | Award walkover (winner, reason) | Walkover available; reason given [`invalid_state`, `validation`] | organiser | `completed` | Result flagged as a walkover, with straight games to the category's target at nil: 11–0, 11–0 or 15–0 (C-27). Audit `walkover`. Realtime: `match:{id}` `result` and `status`, `tournament:{id}` `standings`. Standings recompute; the winner advances. Alert to players and followers |
-| `live` | Rally, undo, timeout | Sent by the device that holds the scorer for this match; the next sequence number (machine 6) [`scorer_locked`, `sequence_gap`]; a timeout only while the side has one left (audit question 12) | referee of that court; an organiser who took over | `live` | A rally is one row of the rally log. Realtime: `match:{id}` `score` (and `timeout`), `court:{n}`, `tournament:{id}` `match`. Audit `undo` and `timeout` (rallies are their own log). Alert to followers at the end of each game (PLAY-021) |
+| `scheduled` | Call to court | The court has no live match | organiser | `called` | `calledAt` set: the reporting clock of 18.F starts (D-22). Realtime: `court:{n}` `assignment`, `organiser:today` `board`. Alert to the players |
+| `called` | 10 minutes pass after the call | A side has not reported | system (clock) | `called`, forfeit available | `forfeitState(now, calledAt, rules)`: a multi-game match offers "Game forfeit available" (18.F.1); a one-game match offers "Match forfeit available" (18.F.1, 22.G.2). Nothing is imposed by the clock. Realtime: `organiser:today` `board` |
+| `called` | 15 minutes pass after the call | Multi-game match; a side has not reported | system (clock) | `called`, match forfeit available | "Match forfeit available" (18.F.2) |
+| `called` | Extend reporting time (minutes, reason) | Organiser only | organiser | `called` | Both steps move by the minutes granted (16.M). Audit `extend` |
+| `called` | Game forfeit for late arrival | Game forfeit available; multi-game match | organiser | `live` | A `game_forfeit` event (`cause: late_arrival`) opens the log: game 1 written at the target to nil (22.H); the deciding game then has no end change (21.B). Audit `forfeit` |
+| `called` | Match forfeit for late arrival (winner, reason) | Match forfeit available [`invalid_state`, `validation`] | organiser | `completed` | Every game at the target to nil (22.K), `outcome: match_forfeit` (FLEXON's "walkover", C-27). Audit `walkover`. Realtime: `match:{id}` `result` and `status`, `tournament:{id}` `standings`. Standings recompute; the winner advances. Alert to players and followers. Both sides absent: the organiser decides the winner by coin toss (Case 4-23) |
+| `live` | Rally, undo (also "Undo to …", Case 3-26), time-out of any kind, setup, starting-server change, end change, penalty | Sent by the device that holds the scorer for this match; the next sequence number (machine 6) [`scorer_locked`, `sequence_gap`]; the engine refuses what the rules do not allow now (a standard time-out with none left, a second medical time-out for one player, a setup after the first rally, an end change that is not due) | referee of that court; an organiser who took over | `live` | One row of the match log. Realtime: `match:{id}` `score` (and `timeout`), `court:{n}`, `tournament:{id}` `match`. Audit `undo`, `timeout`, `penalty`. A technical foul changes the score (22.E.1); a game forfeit (by escalation or logged) writes the game at the target to nil and play goes on (22.F to 22.H). Alert to followers at the end of each game (PLAY-021) |
+| `live` | A doubles player retires and the partner plays on | Doubles; the partner is on court | referee | `live` | `retirement` with `partnerContinues`; the player is off court for the rest of the match (21.C.9, CD 17) |
+| `live` | Retirement, match forfeit (logged or reached by escalation: a second technical foul, or a warning after a conduct game forfeit, 22.I.7) | As for a rally | referee; an organiser who took over | `live`, match over | The replay ends the match: scores per 23.A.4 (retirement) or 22.K (forfeit), `outcome` and reason set. Confirm result follows as for a played match |
 | `live` | Confirm result | The match is over under its rules (games to the target, win by 2, best of N: L-10); the referee's queue is empty (machine 6) [`invalid_state`] | referee of that court; an organiser who took over | `completed` | Result stored and locked with `confirmedBy`. Audit `confirm`. Realtime: `match:{id}` `result` and `status`, `court:{n}` `assignment` with the next match, `tournament:{id}` `standings` and `match`. Standings recompute (SYS-016); the winner is placed in the next round (SYS-018); ratings recompute (SYS-029). Alert to players and followers with the game scores. The referee stays on the court and sees the next match (C-33). The last match of a league tie completes the tie and updates the league table (C-30) |
-| `live` | Award walkover (a side cannot go on) | Reason given | organiser | `completed` | As the walkover above; the rallies already played are kept in the log (**default**) |
+| `live` | Award a forfeit (a side cannot go on, paddle not approved 18.A.2, director's forfeit 22.J) | Reason given | organiser | `completed` | A `match_forfeit` event ends the log: every game at the target to nil (22.K); the rallies already played stay in the log (**default**) |
 | `live` | Move to another court | The new court has no live match [`schedule_clash`] | organiser | `live` | As Move; scoring passes to the new court's referee (**default**: the prototype offers Move on a live match, audit 2.2) |
 | `completed` | Correct the result (new game scores, reason) | Organiser only [`forbidden`]; reason given; the scores are a valid result under the category's rules [`validation`] | organiser | `completed` | The match stays completed; rally scoring is not reopened (audit question 5). A correction row keeps the old and new scores, who and when (L-12). Audit `correct`. Realtime: `match:{id}` `result` with `isCorrection` true, `tournament:{id}` `standings`. Standings, bracket and ratings recompute. Alert to players and followers that the result changed |
 
@@ -135,9 +145,10 @@ stateDiagram-v2
 2. A referee scores only the live match on their own court (L-11, C-09); an organiser can open any court's scorer.
 3. `completed` is final for referees. Only organisers change a completed result, and every change is logged (L-12).
 4. The score on every view is the replay of the same rally log, so the scorer, the match centre and the organiser's card can never disagree for longer than the delivery delay.
-5. A walkover is its own flag and is never awarded by the clock (C-27).
+5. A walkover or forfeit is never imposed by the clock (C-27, D-22): the clock only makes it available, counted from `calledAt`.
 6. Every alert comes from an event: there is no alert without a move, a start, a game, a result or a correction behind it (C-14).
 7. Sequence numbers of score events rise by one; the server applies each event once, in order (machine 6).
+8. Every result names its `outcome`; a team withdrawn, retired or forfeited from a round-robin event leaves the table (15.B.4.a, D-21).
 
 ### Edge cases
 
@@ -430,7 +441,7 @@ stateDiagram-v2
 
 On the referee's device (L-12, proposal §9, walkthrough p.23). Every tap is saved to the device first and sent second, so a rally is never lost when the signal drops and never counted twice when it returns. The queue lives behind the storage interface (L-05: IndexedDB on web, AsyncStorage on native).
 
-An event is a rally, an undo or a timeout. It carries the device's `clientId` and a sequence number: 1, 2, 3 ... for that match (`ScoreEvent`, `src/contract/match.ts`). The server keeps `lastSeq`, the number of the last event it accepted.
+An event is a rally, an undo, a time-out of any kind, or one of the official-rules events of D-23: setup, starting-server change, end change, penalty, retirement, game forfeit, match forfeit (`MatchEvent`, `src/contract/rules.ts`). Every kind is queued, numbered, sent and undone exactly like a rally. It carries the device's `clientId` and a sequence number: 1, 2, 3 ... for that match (`ScoreEvent`, `src/contract/match.ts`; the new kinds are to be added there by the contract keeper). The server keeps `lastSeq`, the number of the last event it accepted.
 
 ```mermaid
 stateDiagram-v2
@@ -496,7 +507,8 @@ stateDiagram-v2
 5. One device scores a match at a time; a second device is refused with `scorer_locked` and sees the match as being scored (REF-012).
 6. A result can be confirmed only when the queue is empty.
 7. The organiser's change wins a conflict: saved rallies are never applied on top of a completed or corrected match (L-12).
-8. An undo and a timeout are events with their own numbers, so they replay in the right place.
+8. An undo, a time-out and every official-rules event have their own numbers, so they replay in the right place: a technical foul logged before or after a rally gives the order of Case 6-22.
+9. "Undo to …" removes only rallies; penalties and time-outs taken meanwhile stay (Case 3-26).
 
 ### Edge cases
 
