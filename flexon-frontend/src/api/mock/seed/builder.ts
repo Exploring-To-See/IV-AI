@@ -29,6 +29,8 @@ import {
   type UserId,
 } from '../../../contract';
 
+import { gatewayFee } from '../../../lib/money';
+
 import { type SeedClock, iso, seedClock, VENUE_TIME_ZONE } from './clock';
 import { buildPeople, ORGANISER, pid, userOf } from './people';
 import { type Random, gamesFor, lcg, rallyEvents, rallyWinners } from './rally';
@@ -54,12 +56,6 @@ export const LEAGUE_RULES: ScoringRules = { ...DOUBLES_RULES, bestOf: 1 };
 
 export const REFEREES = ['S. Ghosh', 'P. Dutta', 'A. Paul', 'R. Sarkar'];
 const MINUTE = 60_000;
-
-/** shortcut: 2% plus 18% GST on the fee, in whole paise, as the Setup view states; part 2 takes it from the money engine. */
-const gatewayFeePaise = (amountPaise: number) => {
-  const fee = Math.round((amountPaise * 200) / 10_000);
-  return fee + Math.round((fee * 1800) / 10_000);
-};
 
 export interface EntrySpec {
   tournamentId: TournamentId;
@@ -102,6 +98,8 @@ export interface MatchSpec {
   tieMatchId?: string;
   rules?: ScoringRules;
   movedFrom?: Match['movedFrom'];
+  /** Minutes until the next match on the court: a played match's log ends inside them. Default 30. */
+  slotMinutes?: number;
 }
 /** An entry (with the players on court, when they differ from the entry's) or where the side will come from. */
 export type SideSpec = { entryId: EntryId | null; playerIds?: PlayerId[]; source?: SlotSource };
@@ -145,6 +143,7 @@ export function createBuilder(now: Date) {
       },
       payments: {
         gateway: 'razorpay',
+        mode: 'demo',
         isConnected: true,
         accountName: 'Flexon Ventures',
         feeBasisPoints: 200,
@@ -195,7 +194,7 @@ export function createBuilder(now: Date) {
         entryId: id,
         tournamentId: spec.tournamentId,
         amountPaise,
-        gatewayFeePaise: paid === 'desk' ? 0 : gatewayFeePaise(amountPaise),
+        gatewayFeePaise: paid === 'desk' ? 0 : gatewayFee(amountPaise).totalPaise,
         refundedPaise: 0,
         method,
         status: 'paid',
@@ -208,7 +207,7 @@ export function createBuilder(now: Date) {
     }
     seed.entries.push({
       id,
-      number: spec.number ?? `FX-${2400 + entryCount}`,
+      number: spec.number ?? `FX-${2500 + entryCount}`,
       tournamentId: spec.tournamentId,
       categoryId: spec.category.id,
       playerIds,
@@ -267,7 +266,8 @@ export function createBuilder(now: Date) {
     if (spec.play.state === 'done') {
       const { games } = spec.play;
       const startedAt = spec.startMs + 2 * MINUTE;
-      const { events, endMs } = rallyEvents(id, rallyWinners(games, rules, 0, rand), startedAt, rand);
+      const span = ((spec.slotMinutes ?? 30) - 5) * MINUTE;
+      const { events, endMs } = rallyEvents(id, rallyWinners(games, rules, 0, rand), startedAt, rand, span);
       const gamesWon: Pair = [games.filter((g) => g[0] > g[1]).length, games.filter((g) => g[1] > g[0]).length];
       const confirmedAt = iso(endMs + 45_000);
       seed.logs[id] = events;
@@ -305,7 +305,8 @@ export function createBuilder(now: Date) {
   function addAudit(entry: {
     at: Instant;
     action: AuditAction;
-    by?: 'organiser' | 'system' | { court: CourtNumber };
+    /** Who did it: the organiser (default), the system, a court's referee, or a player or owner by their player id. */
+    by?: 'organiser' | 'system' | { court: CourtNumber } | { role: 'player' | 'owner'; player: string };
     tournamentId?: TournamentId;
     matchId?: MatchId;
     tieId?: TieId;
@@ -323,7 +324,9 @@ export function createBuilder(now: Date) {
         ? { role: 'organiser', userId: ORGANISER.userId, name: ORGANISER.name, court: null }
         : by === 'system'
           ? { role: 'system', userId: null, name: 'Flexon', court: null }
-          : { role: 'referee', userId: null, name: REFEREES[by.court - 1] ?? 'Referee', court: by.court };
+          : 'court' in by
+            ? { role: 'referee', userId: null, name: REFEREES[by.court - 1] ?? 'Referee', court: by.court }
+            : { role: by.role, userId: userOf(by.player), name: people.players.find((p) => p.id === by.player)?.name ?? by.player, court: null };
     seed.audit.push({
       id: AuditIdSchema.parse(`audit-${String(auditCount).padStart(4, '0')}`),
       at: entry.at,

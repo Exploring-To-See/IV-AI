@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { InstantSchema } from './common';
+import { InstantSchema, LocalDateSchema } from './common';
 import { RoleSchema } from './auth';
 import { AuditIdSchema, CourtNumberSchema, EntryIdSchema, MatchIdSchema, PaymentIdSchema, TeamIdSchema, TieIdSchema, TournamentIdSchema, UserIdSchema } from './ids';
 
@@ -11,6 +11,7 @@ import { AuditIdSchema, CourtNumberSchema, EntryIdSchema, MatchIdSchema, Payment
 export const AuditActionSchema = z.enum([
   'match_call',
   'match_start',
+  'scorer_takeover',
   'undo',
   'timeout',
   'confirm',
@@ -21,21 +22,27 @@ export const AuditActionSchema = z.enum([
   'entry_reject',
   'entry_withdraw',
   'entry_edit',
+  'entry_add',
   'waitlist_promote',
   'refund_request',
   'refund',
+  'payment_desk',
   'pin_reset',
   'court_change',
   'access_change',
   'owner_assign',
   'squad_change',
+  'team_edit',
   'lineup_submit',
   'lineup_reject',
   'tournament_publish',
   'tournament_edit',
+  'tournament_cancel',
   'entries_close',
   'entries_reopen',
   'draw_confirm',
+  'draw_edit',
+  'ties_generate',
   'tie_move',
   'schedule_publish',
   'results_publish',
@@ -74,4 +81,6 @@ export const AuditFilterSchema = z.object({
   entryId: EntryIdSchema.optional(),
   teamId: TeamIdSchema.optional(),
   action: AuditActionSchema.optional(),
+  /** A day at the venue: the day's activity log. */
+  day: LocalDateSchema.optional(),
 });

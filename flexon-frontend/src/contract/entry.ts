@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { InstantSchema, PaiseSchema, PhoneSchema } from './common';
+import { ApiErrorSchema } from './errors';
 import {
   CategoryIdSchema,
   EntryIdSchema,
@@ -77,6 +78,8 @@ export const EntryFilterSchema = z.object({
   categoryId: CategoryIdSchema.optional(),
   status: EntryStateSchema.optional(),
   playerId: PlayerIdSchema.optional(),
+  /** Case-insensitive match on player names, the team name and the entry number. */
+  query: z.string().max(60).optional(),
 });
 export const EntryRefInputSchema = z.object({ entryId: EntryIdSchema });
 
@@ -117,7 +120,7 @@ export const EditEntryInputSchema = z.object({
   reason: z.string().max(200).optional(),
 });
 
-/** Approve or reject one entry or a selection of them (research 4.6: batch mode). All or nothing. */
+/** Approve or reject one entry or a selection of them (research 4.6: batch mode). Each entry is decided by itself. */
 export const DecideEntriesInputSchema = z.object({
   entryIds: z.array(EntryIdSchema).min(1).max(100),
   decision: z.enum(['approve', 'reject']),
@@ -125,6 +128,12 @@ export const DecideEntriesInputSchema = z.object({
   reason: z.string().min(3).max(200).optional(),
   /** With `reject`: also create the refund of a paid entry. */
   refund: z.boolean().optional(),
+});
+
+/** What `entries.decide` answers: the entries that were decided, and the ones that could not be, each with its reason. */
+export const DecideEntriesResultSchema = z.object({
+  decided: z.array(EntryViewSchema),
+  failed: z.array(z.object({ entryId: EntryIdSchema, error: ApiErrorSchema })),
 });
 
 /** Makes one pair out of two players who each asked for a partner; the second entry is withdrawn into the first. */

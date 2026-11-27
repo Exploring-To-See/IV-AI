@@ -45,7 +45,8 @@ export const MatchSideSchema = z.object({
 });
 export type MatchSide = z.infer<typeof MatchSideSchema>;
 
-const SlotSchema = z.object({ scheduledAt: InstantSchema, court: CourtNumberSchema });
+/** When and where a match is due. */
+export const MatchSlotSchema = z.object({ scheduledAt: InstantSchema, court: CourtNumberSchema });
 
 /** The engine's result plus who locked it and when. C-27: a walkover is a flag with straight games at nil. */
 export const ConfirmedResultSchema = MatchResultSchema.extend({
@@ -91,7 +92,7 @@ export const MatchSchema = z.object({
   startedAt: InstantSchema.nullable(),
   completedAt: InstantSchema.nullable(),
   result: ConfirmedResultSchema.nullable(),
-  movedFrom: SlotSchema.extend({ movedAt: InstantSchema }).nullable(),
+  movedFrom: MatchSlotSchema.extend({ movedAt: InstantSchema }).nullable(),
   corrections: z.array(CorrectionSchema),
 });
 export type Match = z.infer<typeof MatchSchema>;
@@ -133,6 +134,8 @@ export const MatchFilterSchema = z.object({
   day: LocalDateSchema.optional(),
   /** Only matches the caller follows, directly or through a tournament or category. */
   isFollowed: z.boolean().optional(),
+  /** Case-insensitive match on player and team names and the match id. */
+  query: z.string().max(60).optional(),
 });
 export const MatchRefInputSchema = z.object({ matchId: MatchIdSchema });
 
@@ -219,7 +222,12 @@ export const RefereeConnectionSchema = z.object({
 });
 export type RefereeConnection = z.infer<typeof RefereeConnectionSchema>;
 
-export const StartMatchInputSchema = z.object({ matchId: MatchIdSchema, firstServer: SideSchema });
+/** `court` starts the match on another, free court (research 4.6 "Start on Court 3"): the move and the start are one action. */
+export const StartMatchInputSchema = z.object({
+  matchId: MatchIdSchema,
+  firstServer: SideSchema,
+  court: CourtNumberSchema.optional(),
+});
 export const MoveMatchInputSchema = z.object({
   matchId: MatchIdSchema,
   scheduledAt: InstantSchema,

@@ -2,9 +2,9 @@
  * Makes the rally log of a match from its game scores, for seeded matches the prototype has no log for.
  * Deterministic: the same seed number gives the same log.
  *
- * shortcut: this walks the serve itself (side-out, second server, rally scoring) to land on a given score,
- * and uses only the scoring engine's types. `seed.test.ts` replays every log through the real engine and
- * compares; once the mock adapter is wired to the engines (part 2) that check stays the guard.
+ * It works backwards from a score to rallies, which the scoring engine does not do, so it walks the serve
+ * itself (side-out, second server, rally scoring). `seed.test.ts` replays every log through the engine and
+ * compares the result with the seeded score: that test is the guard.
  */
 import type { MatchEvent, Pair, ScoringRules, Side } from '../../../contract';
 
@@ -85,16 +85,23 @@ export function rallyWinners(
   return rallies;
 }
 
-/** Rally events with times: 20 to 55 seconds a rally, counted from `startMs`. */
+/**
+ * Rally events with times: 20 to 55 seconds a rally, counted from `startMs`. With `maxSpanMs` a long match
+ * is played faster, so that it ends inside its slot and the court is free for the next match.
+ */
 export function rallyEvents(
   matchId: string,
   winners: readonly Side[],
   startMs: number,
   rand: Random,
+  maxSpanMs = Infinity,
 ): { events: MatchEvent[]; endMs: number } {
-  let at = startMs + 60_000;
+  const gaps = winners.map(() => Math.round((20 + rand() * 35) * 1000));
+  const total = gaps.reduce((sum, gap) => sum + gap, 60_000);
+  const pace = Math.min(1, maxSpanMs / total);
+  let at = startMs + Math.round(60_000 * pace);
   const events = winners.map((winner, seq): MatchEvent => {
-    at += Math.round((20 + rand() * 35) * 1000);
+    at += Math.round((gaps[seq] ?? 0) * pace);
     return { type: 'rally', winner, clientId: `${matchId}-${seq}`, seq, at: iso(at) };
   });
   return { events, endMs: at };

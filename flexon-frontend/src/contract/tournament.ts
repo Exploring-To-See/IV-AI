@@ -65,11 +65,15 @@ export const CategoryViewSchema = CategorySchema.extend({
 });
 export type CategoryView = z.infer<typeof CategoryViewSchema>;
 
+/** The wizard's choices: 1, 2 or 4 groups; the top 1, 2 or (a league's playoffs) 4 go through. */
+export const GroupCountSchema = z.union([z.literal(1), z.literal(2), z.literal(4)]);
+export const QualifiersSchema = z.union([z.literal(1), z.literal(2), z.literal(4)]);
+
 export const FormatSchema = z.object({
   stage: StageSchema,
   /** Defaults for a new draw; each category's draw keeps its own numbers. */
-  groupCount: z.union([z.literal(1), z.literal(2), z.literal(4)]),
-  qualifiersPerGroup: z.union([z.literal(1), z.literal(2), z.literal(4)]),
+  groupCount: GroupCountSchema,
+  qualifiersPerGroup: QualifiersSchema,
   matchMinutes: z.number().int().min(10).max(120),
   pointsPerWin: z.number().int().min(1).max(3),
   firstMatchTime: LocalTimeSchema,
@@ -190,8 +194,12 @@ export const CategoryDraftSchema = CategorySchema.omit({ id: true, tournamentId:
 });
 export type CategoryDraft = z.infer<typeof CategoryDraftSchema>;
 
-/** The six wizard steps in one payload; publishing creates the tournament with entries per the form's dates. */
+/**
+ * The six wizard steps in one payload; publishing creates the tournament with entries per the form's dates.
+ * `clientId` is made once when the wizard opens: publishing the same draft twice gives one tournament.
+ */
 export const TournamentDraftSchema = z.object({
+  clientId: z.string().min(8).max(80),
   name: z.string().min(1).max(80),
   type: TournamentTypeSchema,
   startsOn: LocalDateSchema,
@@ -208,7 +216,7 @@ export type TournamentDraft = z.infer<typeof TournamentDraftSchema>;
 /** Partial update of the details and format after publishing. */
 export const TournamentPatchSchema = z.object({
   tournamentId: TournamentIdSchema,
-  patch: TournamentDraftSchema.omit({ type: true, categories: true, form: true })
+  patch: TournamentDraftSchema.omit({ clientId: true, type: true, categories: true, form: true })
     .extend({ extraRules: TournamentSchema.shape.extraRules })
     .partial(),
 });
@@ -219,7 +227,12 @@ export const SaveCategoriesInputSchema = z.object({
   categories: z.array(CategoryDraftSchema.extend({ id: CategoryIdSchema.optional() })).min(1),
 });
 export const UpdateFormInputSchema = z.object({ tournamentId: TournamentIdSchema, form: RegistrationFormSchema });
-export const SetEntriesClosedInputSchema = z.object({ tournamentId: TournamentIdSchema, isClosed: z.boolean() });
+/** Reopening after the closing date has passed needs a new one (`closesAt`); otherwise leave it out. */
+export const SetEntriesClosedInputSchema = z.object({
+  tournamentId: TournamentIdSchema,
+  isClosed: z.boolean(),
+  closesAt: InstantSchema.optional(),
+});
 export const CancelTournamentInputSchema = z.object({
   tournamentId: TournamentIdSchema,
   reason: z.string().min(3).max(200),

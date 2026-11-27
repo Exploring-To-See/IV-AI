@@ -22,6 +22,7 @@ import {
   AddSquadPlayerInputSchema,
   AlertFilterSchema,
   AlertSchema,
+  type ApiError,
   type ApiErrorCode,
   AssignOwnerInputSchema,
   AuditEntrySchema,
@@ -46,6 +47,7 @@ import {
   DayBoardInputSchema,
   DayBoardSchema,
   DecideEntriesInputSchema,
+  DecideEntriesResultSchema,
   DeclineRefundInputSchema,
   DemoCodeHintInputSchema,
   DemoCodeHintSchema,
@@ -76,6 +78,7 @@ import {
   MatchRefInputSchema,
   MatchStatsViewSchema,
   MatchViewSchema,
+  MergeFollowsInputSchema,
   MoneyScopeSchema,
   MoveMatchInputSchema,
   MoveSlotInputSchema,
@@ -104,13 +107,14 @@ import {
   PlayerResultSchema,
   PlayerTournamentSchema,
   PlayerViewSchema,
+  ProcessRefundInputSchema,
   PublishedScheduleSchema,
   PushSubscriptionInputSchema,
   type RealtimeStatus,
   ReceiptSchema,
   RefereeLoginInputSchema,
   RefundFilterSchema,
-  RefundRefInputSchema,
+  RefundQuoteSchema,
   RefundSchema,
   RefundViewSchema,
   RegistrationFormSchema,
@@ -237,7 +241,7 @@ export const apiSpec = {
     countByFormat: read(None, z.array(FormatCountSchema), anyone),
     /** The six sports; only pickleball is live (L-09). */
     listSports: read(None, z.array(SportSchema), anyone),
-    /** Publishes a new tournament from the wizard's six steps. Organiser only. Not safe to repeat: it makes a second one. */
+    /** Publishes a new tournament from the wizard's six steps. Organiser only. Safe to repeat: the same `clientId` answers the tournament it made. */
     create: write(TournamentDraftSchema, TournamentViewSchema, organiser),
     /** Changes details and format after publishing; only the fields sent change. Organiser only. Safe to repeat. */
     update: write(TournamentPatchSchema, TournamentViewSchema, organiser, ['invalid_state']),
@@ -245,8 +249,11 @@ export const apiSpec = {
     saveCategories: write(SaveCategoriesInputSchema, TournamentViewSchema, organiser, ['conflict']),
     /** Saves the registration form and the entry controls (dates, approval, waitlist, refunds). Organiser only. */
     updateForm: write(UpdateFormInputSchema, RegistrationFormSchema, organiser),
-    /** Closes entries by hand, or reopens them (C-36). Organiser only. Safe to repeat. */
-    setEntriesClosed: write(SetEntriesClosedInputSchema, TournamentViewSchema, organiser),
+    /**
+     * Closes entries by hand, or reopens them (C-36). Reopening is refused once a draw is confirmed, and needs
+     * a new `closesAt` when the closing date has passed; unconfirmed draws are discarded. Organiser only. Safe to repeat.
+     */
+    setEntriesClosed: write(SetEntriesClosedInputSchema, TournamentViewSchema, organiser, ['invalid_state']),
     /** Step six: publishes the results and sets the champions from the finals. Organiser only. */
     publishResults: write(TournamentRefInputSchema, TournamentViewSchema, organiser, ['invalid_state']),
     /** Cancels a tournament; paid entries get a refund request. Organiser only. */
@@ -260,7 +267,8 @@ export const apiSpec = {
     get: read(EntryRefInputSchema, EntryViewSchema, payer),
     /**
      * Enters the logged-in player (and partner, or a new league team they will own, C-37). Answers the entry
-     * and, when the tournament collects the fee, the order to pay. Entering the same category twice is `duplicate_entry`.
+     * and, when the tournament collects the fee, the order to pay. Entering the same category twice is
+     * `duplicate_entry`: after a lost answer, `entries.list` has the entry the first call made.
      */
     create: write(CreateEntryInputSchema, EntryCheckoutSchema, player, [
       'entries_closed',
@@ -280,8 +288,12 @@ export const apiSpec = {
     addAtDesk: write(DeskEntryInputSchema, EntryViewSchema, organiser, ['duplicate_entry']),
     /** Changes the partner or the status of an entry; `withdrawn` with `refund` also creates the refund. Organiser only. */
     edit: write(EditEntryInputSchema, EntryViewSchema, organiser, ['invalid_state']),
-    /** Approves or rejects one entry or a selection, all or nothing. Organiser only. Safe to repeat. */
-    decide: write(DecideEntriesInputSchema, z.array(EntryViewSchema), organiser, ['invalid_state', 'category_full']),
+    /**
+     * Approves or rejects one entry or a selection. Each entry is decided by itself: the answer lists the ones
+     * decided and, with its error (`category_full`, `invalid_state`), each one that could not be. A rejection
+     * of a paid entry creates its refund. Organiser only. Safe to repeat.
+     */
+    decide: write(DecideEntriesInputSchema, DecideEntriesResultSchema, organiser),
     /** Gives a waitlisted entry the place that came free (audit question 19). Organiser only. */
     promote: write(EntryRefInputSchema, EntryViewSchema, organiser, ['invalid_state', 'category_full']),
     /** Makes a pair out of two players who asked for a partner. Organiser only. */
@@ -336,8 +348,13 @@ export const apiSpec = {
     listTies: read(paged(TieFilterSchema.shape), pageOf(TieViewSchema), anyone),
     /** Makes the round-robin ties once entries are closed. Organiser only. */
     generateTies: write(TournamentRefInputSchema, z.array(TieViewSchema), organiser, ['invalid_state']),
-    /** Moves a tie; its matches and its lineup window move with it, and both owners are alerted. Organiser only. */
-    moveTie: write(MoveTieInputSchema, TieViewSchema, organiser, ['invalid_state']),
+    /**
+     * Makes the playoff ties from the league table once every round-robin tie is completed (C-19): semi-finals
+     * first v fourth and second v third, and the final they feed. Organiser only.
+     */
+    generatePlayoffs: write(TournamentRefInputSchema, z.array(TieViewSchema), organiser, ['invalid_state']),
+    /** Moves a tie; its matches and its lineup window move with it, and both owners are alerted. A taken court is `schedule_clash`. Organiser only. */
+    moveTie: write(MoveTieInputSchema, TieViewSchema, organiser, ['invalid_state', 'schedule_clash']),
     /** The owner's "Next tie": the tie, the window state and own lineup. Owner: own team. Organiser: any. */
     getNextTie: read(TeamRefInputSchema, NextTieSchema, ownerOrOrganiser),
     /**
@@ -366,10 +383,18 @@ export const apiSpec = {
     listCourts: read(None, z.array(CourtPublicSchema), anyone),
     /** Calls a scheduled match to its court; the walkover clock starts. Organiser only. Safe to repeat. */
     call: write(MatchRefInputSchema, MatchViewSchema, organiser, ['invalid_state']),
-    /** Starts a match with the first server. Organiser: any match. Referee: a match on own court. */
+    /**
+     * Starts a match with the first server, on its own court or (`court`) on another free one. A court with a
+     * live match is `conflict`; an undecided side or a missing lineup is `invalid_state`. Safe to repeat: a
+     * match that is already live answers itself. Organiser: any match. Referee: a match on own court.
+     */
     start: write(StartMatchInputSchema, MatchViewSchema, scorer, ['invalid_state', 'conflict']),
-    /** Moves a match to a new time or court and alerts players and followers. Clashes are reported, never refused. Organiser only. */
-    move: write(MoveMatchInputSchema, MatchViewSchema, organiser, ['invalid_state', 'match_locked']),
+    /**
+     * Moves a match to a new time or court and alerts players and followers. A court that is taken then, or a
+     * player who is on another court then, is `schedule_clash` with the other match in `params.matchId`, and
+     * nothing changes. Moving to the slot the match already has changes nothing. Organiser only.
+     */
+    move: write(MoveMatchInputSchema, MatchViewSchema, organiser, ['invalid_state', 'match_locked', 'schedule_clash']),
     /** Awards a walkover with a reason: straight games to the target at nil (C-27). Organiser only. */
     awardWalkover: write(WalkoverInputSchema, MatchViewSchema, organiser, ['invalid_state', 'match_locked']),
     /** Corrects the games of a completed match with a reason; standings and bracket follow; the change is logged (L-12). Organiser only. */
@@ -386,13 +411,15 @@ export const apiSpec = {
     /**
      * Sends rallies, timeouts and undos, online or from the offline queue. Idempotent: an event is stored
      * once per `clientId`, in `seq` order; the same `clientId` with another body is `idempotency_mismatch`.
-     * Referee: own court. Organiser: any.
+     * A batch that skips a number is `sequence_gap` with the server's `params.lastSeq`: send again from the
+     * event after it. Referee: own court. Organiser: any.
      */
     submit: write(SubmitScoreInputSchema, ScorerStateSchema, scorer, [
       'scorer_locked',
       'match_locked',
       'invalid_state',
       'idempotency_mismatch',
+      'sequence_gap',
     ]),
     /** Confirms the result of a finished match and locks it (L-12). Safe to repeat. Referee: own court. */
     confirm: write(ScorerInputSchema, MatchViewSchema, scorer, ['invalid_state', 'scorer_locked']),
@@ -428,8 +455,11 @@ export const apiSpec = {
     build: write(BuildScheduleInputSchema, ScheduleDraftSchema, organiser, ['invalid_state']),
     /** Moves one slot of the draft; clashes are reported, never refused. Organiser only. */
     moveSlot: write(MoveSlotInputSchema, ScheduleDraftSchema, organiser, ['invalid_state']),
-    /** Turns every slot into a match and alerts followers. Organiser only. */
-    publish: write(TournamentRefInputSchema, PublishedScheduleSchema, organiser, ['invalid_state']),
+    /**
+     * Turns every slot into a match and alerts entered players and followers. Refused while the draft has a
+     * court clash or a player on two courts at once (`schedule_clash`). Organiser only. Safe to repeat.
+     */
+    publish: write(TournamentRefInputSchema, PublishedScheduleSchema, organiser, ['invalid_state', 'schedule_clash']),
   },
 
   alerts: {
@@ -448,6 +478,8 @@ export const apiSpec = {
     follow: write(FollowInputSchema, FollowResultSchema, player),
     /** Stops following. Safe to repeat. */
     unfollow: write(UnfollowInputSchema, FollowsSchema, player),
+    /** Adds the follows a visitor made on this device before logging in to their account. Safe to repeat. */
+    mergeFollows: write(MergeFollowsInputSchema, FollowsSchema, player),
     /** Saves this device's browser push subscription, or removes it with null. Safe to repeat. */
     setPush: write(PushSubscriptionInputSchema, DoneSchema, ['signed_in']),
     /**
@@ -461,9 +493,15 @@ export const apiSpec = {
 
   payments: {
     /** Makes the order for an unpaid entry. Repeating it returns the open order. Player: own entry. Owner: own team's fee. */
-    createOrder: write(EntryRefInputSchema, OrderSchema, payer, ['invalid_state', 'entries_closed']),
-    /** Pays an order with the chosen method. A paid order answers its payment again. */
-    pay: write(PayInputSchema, PaymentSchema, payer, ['payment_failed', 'payment_cancelled', 'invalid_state']),
+    createOrder: write(EntryRefInputSchema, OrderSchema, payer, ['invalid_state', 'entries_closed', 'conflict']),
+    /** One order with its status: read it again after `payment_pending`. Player and owner: own. Organiser: any. */
+    getOrder: read(OrderRefInputSchema, OrderSchema, payer),
+    /**
+     * Pays an order with the chosen method and answers once the backend has verified the payment. A paid order
+     * answers its payment again. `payment_pending`: the gateway has not answered yet; nothing is lost, read
+     * the order again. The backend's verification, never this answer alone, marks an entry paid.
+     */
+    pay: write(PayInputSchema, PaymentSchema, payer, ['payment_failed', 'payment_cancelled', 'payment_pending', 'invalid_state']),
     /** Closes the pay sheet without paying. Safe to repeat. */
     cancelOrder: write(OrderRefInputSchema, OrderSchema, payer),
     /** Player and owner: own payments. Organiser: every payment, with filters. */
@@ -478,10 +516,18 @@ export const apiSpec = {
     recordDeskPayment: write(EntryRefInputSchema, PaymentSchema, organiser, ['invalid_state']),
     /** Player and owner: own refunds. Organiser: every refund, with filters. */
     listRefunds: read(paged(RefundFilterSchema.shape), pageOf(RefundViewSchema), payer),
-    /** Asks for a refund. Player and owner: own payment, when the refund policy allows. Organiser: any. */
+    /** What withdrawing an entry would give back now, under the tournament's refund policy. Player and owner: own entry. Organiser: any. */
+    getRefundQuote: read(EntryRefInputSchema, RefundQuoteSchema, payer),
+    /**
+     * Asks for a refund; a payment has one open request at a time (`invalid_state`). Player and owner: own
+     * payment, when the refund policy allows. Organiser: any.
+     */
     requestRefund: write(CreateRefundInputSchema, RefundSchema, payer, ['refund_not_allowed', 'invalid_state']),
-    /** Sends the refund through the gateway. Organiser only. A processed refund answers itself again. */
-    processRefund: write(RefundRefInputSchema, RefundSchema, organiser, ['invalid_state', 'payment_failed']),
+    /**
+     * Sends the refund through the gateway, in full or (`amountPaise`) in part; never more than is left of the
+     * payment. Organiser only. A processed refund answers itself again.
+     */
+    processRefund: write(ProcessRefundInputSchema, RefundSchema, organiser, ['invalid_state', 'payment_failed', 'refund_not_allowed']),
     /** Declines a refund request with a reason. Organiser only. */
     declineRefund: write(DeclineRefundInputSchema, RefundSchema, organiser, ['invalid_state']),
   },
@@ -512,7 +558,7 @@ export const apiSpec = {
   },
 
   enquiries: {
-    /** Sends an enquiry from Builds, Events or Venues (L-01). Anyone; limited per device. */
+    /** Sends an enquiry from Builds, Events or Venues (L-01). Anyone; limited per device. Safe to repeat: the same `clientId` is saved once. */
     create: write(CreateEnquiryInputSchema, EnquirySchema, anyone),
     /** The enquiries received, newest first. Organiser only. */
     list: read(paged(EnquiryFilterSchema.shape), pageOf(EnquirySchema), organiser),
@@ -524,7 +570,10 @@ export const apiSpec = {
   },
 
   organiser: {
-    /** The day board: tiles, every court with its state and referee connection, the "up next" queue and "needs you". Organiser only. */
+    /**
+     * The day board: the tiles and the "up next" queue of one tournament (the day's biggest unless one is
+     * asked for), every court with its state, elapsed time and referee connection, and "needs you". Organiser only.
+     */
     getDayBoard: read(DayBoardInputSchema, DayBoardSchema, organiser),
     /** Only the "needs you" list, for the badge. Organiser only. */
     listNeedsYou: read(None, z.array(NeedsYouItemSchema), organiser),
@@ -552,9 +601,13 @@ export interface RealtimeApi {
   /**
    * Listens to a channel; every event is typed by the channel's name. Build names with `channels` from the
    * contract. Returns the function that stops listening. Who may listen is in `channelCatalogue`; a channel
-   * the caller may not hear delivers nothing.
+   * the caller may not hear delivers nothing and reports `forbidden` to `onError`.
    */
-  subscribe<C extends ChannelName>(channel: C, handler: (event: ChannelEvent<C>) => void): Unsubscribe;
+  subscribe<C extends ChannelName>(
+    channel: C,
+    handler: (event: ChannelEvent<C>) => void,
+    onError?: (error: ApiError) => void,
+  ): Unsubscribe;
   /** Reports the connection state now and on every change. */
   onStatus(handler: (status: RealtimeStatus) => void): Unsubscribe;
 }

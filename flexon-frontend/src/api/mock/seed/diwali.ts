@@ -81,14 +81,13 @@ export function seedDiwali(b: Builder): void {
   const pairs = (people: string[]) => Array.from({ length: Math.floor(people.length / 2) }, (_, i) => [people[2 * i], people[2 * i + 1]] as [string, string]);
   const invite = (name: string, mobile: string) => ({ name, mobile, holdUntil: iso(clock.snapshotMs + 30 * 3_600_000), confirmedAt: null });
 
-  // Men's doubles 3.5: 18 places held (16 confirmed pairs, 2 waiting for a partner) and one withdrawal.
+  // Men's doubles 3.5: 18 confirmed pairs, seeded 1 to 18 in the order they entered (the prototype's seeds),
+  // and one withdrawal. Aditya Jain is not in it: the organiser can still make him Aarav Sen's partner.
   const withdrawing = ['dm', 'deep-majumdar'];
-  const menLeft = ALL_MEN.filter((id) => !withdrawing.includes(id) && id !== 'as' && id !== 'km');
-  const first = b.addEntry({ tournamentId: T, category: md, players: ['as', 'km'], made: [-12, '19:20'], number: 'FX-2471', answers: { 'diwali-q1': 'Mornings' } });
+  const menLeft = ALL_MEN.filter((id) => !['as', 'km', 'aj', ...withdrawing].includes(id));
+  const first = b.addEntry({ tournamentId: T, category: md, players: ['as', 'km'], made: [-12, '19:20'], number: 'FX-2471', seed: 1, answers: { 'diwali-q1': 'Mornings' } });
   approve(first, clock.at(-11, '10:00'));
-  pairs(menLeft.slice(0, 30)).forEach((players) => b.addEntry({ tournamentId: T, category: md, players, made: when() }));
-  b.addEntry({ tournamentId: T, category: md, players: [menLeft[30] ?? 'as'], made: [-1, '20:10'], status: 'pending_partner', partnerInvite: invite('Arko Sen', '+919830077001') });
-  b.addEntry({ tournamentId: T, category: md, players: [menLeft[31] ?? 'as'], made: [0, '09:05'], status: 'pending_partner', partnerInvite: invite('Rishi Dutta', '+919830077002') });
+  pairs(menLeft.slice(0, 34)).forEach((players, i) => b.addEntry({ tournamentId: T, category: md, players, made: when(), seed: i + 2 }));
   // The prototype's one refund: Dev Malhotra, injury, 1,400 rupees, not processed yet.
   const withdrawn = b.addEntry({ tournamentId: T, category: md, players: withdrawing, made: [-9, '18:00'], status: 'withdrawn' });
   const refunded = seed.payments.find((p) => p.entryId === withdrawn);
@@ -107,8 +106,8 @@ export function seedDiwali(b: Builder): void {
       processedAt: null,
       gatewayRefundId: null,
     });
-    b.addAudit({ at: clock.at(-1, '16:30'), action: 'entry_withdraw', by: 'system', tournamentId: T, entryId: withdrawn, reason: 'Injury' });
-    b.addAudit({ at: clock.at(-1, '16:30'), action: 'refund_request', by: 'system', tournamentId: T, entryId: withdrawn, paymentId: refunded.id, reason: 'Injury' });
+    b.addAudit({ at: clock.at(-1, '16:30'), action: 'entry_withdraw', by: { role: 'player', player: 'dm' }, tournamentId: T, entryId: withdrawn, reason: 'Injury' });
+    b.addAudit({ at: clock.at(-1, '16:30'), action: 'refund_request', by: { role: 'player', player: 'dm' }, tournamentId: T, entryId: withdrawn, paymentId: refunded.id, reason: 'Injury' });
   }
 
   // Women's doubles 3.5: 14 places held; Gupta / Pillai wait for review, one entry waits for a partner.
@@ -118,11 +117,17 @@ export function seedDiwali(b: Builder): void {
   pairs(womenLeft.slice(0, 22)).forEach((players) => b.addEntry({ tournamentId: T, category: wd, players, made: when() }));
   b.addEntry({ tournamentId: T, category: wd, players: [womenLeft[22] ?? 'rk'], made: [-2, '21:15'], status: 'pending_partner', partnerInvite: invite('Anusha Pal', '+919830077003') });
 
-  // Mixed doubles open: 11 places held; Banerjee / Roy wait for review.
+  // Mixed doubles open: 11 places held; Banerjee / Roy wait for review. Aarav Sen has one Diwali entry, the
+  // men's doubles one; Dev Malhotra is out injured.
   b.addEntry({ tournamentId: T, category: xdOpen, players: ['nb', 'ir'], made: [0, '11:18'], status: 'pending_review' });
-  const mixedMen = ALL_MEN.filter((id) => id !== 'nb');
+  const mixedMen = ALL_MEN.filter((id) => !['nb', 'as', 'dm'].includes(id));
   const mixedWomen = ALL_WOMEN.filter((id) => id !== 'ir');
-  for (let i = 0; i < 10; i += 1) b.addEntry({ tournamentId: T, category: xdOpen, players: [mixedMen[i] ?? 'as', mixedWomen[i] ?? 'rk'], made: when() });
-  // Mixed doubles 3.0: 7 places held, by other players.
-  for (let i = 10; i < 17; i += 1) b.addEntry({ tournamentId: T, category: xd30, players: [mixedMen[i] ?? 'as', mixedWomen[i] ?? 'rk'], made: when() });
+  const mixed = (i: number) => {
+    const [man, woman] = [mixedMen[i], mixedWomen[i]];
+    if (!man || !woman) throw new RangeError('diwali seed: not enough players for the mixed categories');
+    return [man, woman];
+  };
+  for (let i = 0; i < 10; i += 1) b.addEntry({ tournamentId: T, category: xdOpen, players: mixed(i), made: when() });
+  // Mixed doubles 3.0: 7 places held, by other players (Tanvi Shah is not one of them).
+  for (let i = 10; i < 17; i += 1) b.addEntry({ tournamentId: T, category: xd30, players: mixed(i), made: when() });
 }

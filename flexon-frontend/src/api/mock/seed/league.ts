@@ -35,7 +35,8 @@ const LINEUPS: Record<TeamKey, Record<'md' | 'wd' | 'xd', [string, string]> | nu
 /**
  * Flexon Team League 2026, in season on the rolling matchday (C-29, D-C4): entries closed, five of eight
  * team places taken, round 1 played yesterday, Salt Lake Smashers v New Town Dinks today at 3:00 PM,
- * moved from 4:00 PM. The league table is not stored: it follows from the tie results (C-30).
+ * moved from 4:00 PM. No lineup is in for it yet: its window opens at 2:30 PM, after the 12:06 PM snapshot.
+ * The league table is not stored: it follows from the tie results (C-30).
  */
 export function seedLeague(b: Builder): void {
   const { clock, seed } = b;
@@ -146,6 +147,7 @@ export function seedLeague(b: Builder): void {
         play: game ? { state: 'done', games: [game] } : { state: 'scheduled' },
         tieId: id,
         tieMatchId: spec.id,
+        slotMinutes: 40,
       }).id;
     });
     seed.ties.push({
@@ -153,6 +155,7 @@ export function seedLeague(b: Builder): void {
       tournamentId: T,
       round,
       stage: 'round_robin',
+      bracketMatchId: null,
       teamAId: teamId(a),
       teamBId: teamId(bKey),
       startsAt: iso(startMs),
@@ -177,7 +180,7 @@ export function seedLeague(b: Builder): void {
           rejectedReason: null,
         };
         seed.lineups.push(lineup);
-        b.addAudit({ at: lineup.submittedAt, action: 'lineup_submit', by: owner ? 'system' : 'organiser', tournamentId: T, tieId: id, teamId: lineup.teamId });
+        b.addAudit({ at: lineup.submittedAt, action: 'lineup_submit', by: owner ? { role: 'owner', player: owner } : 'organiser', tournamentId: T, tieId: id, teamId: lineup.teamId });
       });
     }
     return id;

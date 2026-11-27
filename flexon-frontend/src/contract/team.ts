@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { InstantSchema, PhoneSchema, UrlSchema } from './common';
 import { CourtNumberSchema, EntryIdSchema, MatchIdSchema, PlayerIdSchema, TeamIdSchema, TieIdSchema, TournamentIdSchema, UserIdSchema } from './ids';
+import { MatchStatusSchema } from './match';
 import {
   FeeStateSchema,
   LeagueRowSchema,
@@ -65,16 +66,22 @@ export const TeamViewSchema = TeamSchema.extend({
 });
 export type TeamView = z.infer<typeof TeamViewSchema>;
 
-export const TieStatusSchema = z.enum(['scheduled', 'live', 'completed']);
+/** A tie has the statuses of a match: scheduled until its first match starts, completed when its last one is confirmed. */
+export const TieStatusSchema = MatchStatusSchema;
 
-/** A league tie: one match per `league.tieMatches` entry, played in `matchIds` order on one court. */
+/**
+ * A league tie: one match per `league.tieMatches` entry, played in `matchIds` order on one court. A playoff
+ * tie (C-19) is made before its teams are known: a team id is null until the tie that feeds it is completed,
+ * and `bracketMatchId` is its place in the draw engine's bracket ("r1m1", "r2m1").
+ */
 export const TieSchema = z.object({
   id: TieIdSchema,
   tournamentId: TournamentIdSchema,
   round: z.number().int().min(1),
   stage: z.enum(['round_robin', 'semi_final', 'final']),
-  teamAId: TeamIdSchema,
-  teamBId: TeamIdSchema,
+  bracketMatchId: z.string().max(20).nullable(),
+  teamAId: TeamIdSchema.nullable(),
+  teamBId: TeamIdSchema.nullable(),
   startsAt: InstantSchema,
   court: CourtNumberSchema,
   status: TieStatusSchema,
@@ -88,8 +95,8 @@ export type Tie = z.infer<typeof TieSchema>;
  * the read, in three states (research 4.7): `not_open` (opens at), `open` (countdown), `closed` (what stands).
  */
 export const TieViewSchema = TieSchema.extend({
-  teamA: TeamRefSchema,
-  teamB: TeamRefSchema,
+  teamA: TeamRefSchema.nullable(),
+  teamB: TeamRefSchema.nullable(),
   window: WindowStateSchema,
   /** Matches, games and points won by each team, from the league engine; null until a match is confirmed. */
   result: TieResultSchema.nullable(),

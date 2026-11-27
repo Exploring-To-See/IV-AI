@@ -50,6 +50,7 @@ const ADDED: [name: string, gender: Gender][] = [
   ['Rohit Gupta', 'M'], ['Aman Verma', 'M'], ['Siddharth Roy', 'M'], ['Yash Agarwal', 'M'],
   ['Imran Khan', 'M'], ['Varun Reddy', 'M'], ['Harsh Jalan', 'M'], ['Pranav Menon', 'M'],
   ['Sagar Biswas', 'M'], ['Tushar Ganguly', 'M'], ['Mohit Sharma', 'M'], ['Deep Majumdar', 'M'],
+  ['Kunal Shaw', 'M'], ['Rajat Bagchi', 'M'], ['Soham Kundu', 'M'], ['Ayan Mondal', 'M'],
   ['Shreya Ray', 'F'], ['Diya Bose', 'F'], ['Trisha Dasgupta', 'F'], ['Aditi Roy', 'F'],
   ['Payel Mukherjee', 'F'], ['Rimi Ganguly', 'F'], ['Sneha Banik', 'F'], ['Ankita Majumdar', 'F'],
   ['Neha Agarwal', 'F'], ['Priya Jalan', 'F'], ['Zoya Khan', 'F'], ['Farah Ahmed', 'F'],
@@ -57,10 +58,12 @@ const ADDED: [name: string, gender: Gender][] = [
   ['Isha Sharma', 'F'], ['Tania Sen', 'F'], ['Ruchi Verma', 'F'], ['Megha Paul', 'F'],
 ];
 
-const AREAS = ['Salt Lake', 'New Town', 'Ballygunge', 'Behala', 'Alipore', 'Park Street', 'Rajarhat', 'Dum Dum', 'Howrah', 'Tollygunge', 'Lake Town', 'Bhowanipore', 'Garia', 'Jadavpur'];
+/** No "Salt Lake" here: the players list is searched for "salt" and finds the prototype's three (PLAY-022). */
+const AREAS = ['New Town', 'Ballygunge', 'Behala', 'Alipore', 'Park Street', 'Rajarhat', 'Dum Dum', 'Howrah', 'Tollygunge', 'Lake Town', 'Bhowanipore', 'Garia', 'Jadavpur'];
 
-/** The mobiles the prototype shows for the four team owners. */
+/** The mobiles the prototype shows for the four team owners, and the walkthrough's example number (Tanvi Shah's here). */
 const KNOWN_MOBILES: Record<string, string> = {
+  ts: '+919830040097',
   as: '+919830012345',
   km: '+919830022211',
   vr: '+919831044556',
@@ -84,7 +87,7 @@ export function buildPeople(clock: SeedClock): { players: Player[]; contacts: Pl
       return {
         id: slug(name),
         name,
-        area: AREAS[i % AREAS.length] ?? 'Salt Lake',
+        area: AREAS[i % AREAS.length] ?? 'New Town',
         played,
         won: Math.round(played * (0.35 + rand() * 0.25)),
         titles: 0,
@@ -111,6 +114,7 @@ export function buildPeople(clock: SeedClock): { players: Player[]; contacts: Pl
     mobile: mobileOf(row.id, index),
     mobileVerifiedAt: joined,
     email: `${slug(row.name).replace('-', '.')}@example.com`,
+    emailVerifiedAt: null,
     // The demo player's profile is filled in as the prototype's entry form shows it.
     dateOfBirth: row.id === 'as' ? '1994-05-12' : null,
     tshirtSize: row.id === 'as' ? 'M' : null,

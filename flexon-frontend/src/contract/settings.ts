@@ -28,6 +28,8 @@ export const PlayerLoginChannelsSchema = z.object({ channels: z.array(LoginChann
 /** Setup, Payments. Rates are basis points: 200 is 2%, 1800 is 18% GST on the fee. No keys or secrets. */
 export const PaymentsSetupSchema = z.object({
   gateway: z.literal('razorpay'),
+  /** `demo`: no gateway behind it (the mock backend). `test` and `live` are Razorpay's two modes. */
+  mode: z.enum(['demo', 'test', 'live']),
   isConnected: z.boolean(),
   accountName: z.string(),
   feeBasisPoints: z.number().int().min(0),

@@ -92,8 +92,11 @@ export const UnfollowInputSchema = z.discriminatedUnion('type', [
  */
 export const FollowResultSchema = z.object({ follows: FollowsSchema, isFirstFollow: z.boolean() });
 
+/** Follows a visitor made before logging in, kept on the device, handed over once at login. */
+export const MergeFollowsInputSchema = FollowsSchema.pick({ matchIds: true, tournaments: true });
+
 export const AlertFilterSchema = z.object({
-  audience: z.enum(['player', 'owner']).optional(),
+  audience: AlertSchema.shape.audience.optional(),
   isRead: z.boolean().optional(),
 });
 

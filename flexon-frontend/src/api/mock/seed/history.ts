@@ -73,6 +73,7 @@ function seedCompleted(b: Builder, spec: { id: string; name: string; firstDay: n
         ],
         // The better-placed entry won; the final went to the champion.
         play: { state: 'done', games: b.scoreline(f.i < f.j ? 0 : 1, f.category.rules, (scoreSeed += 1)) },
+        slotMinutes: 45,
       }),
     );
   const round = (r: number) =>

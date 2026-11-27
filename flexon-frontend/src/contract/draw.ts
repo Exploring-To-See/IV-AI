@@ -1,10 +1,11 @@
 import { z } from 'zod';
 
 import { InstantSchema } from './common';
-import { CategoryIdSchema, CourtNumberSchema, EntryIdSchema, MatchIdSchema, TournamentIdSchema } from './ids';
+import { CategoryIdSchema, CourtNumberSchema, EntryIdSchema, MatchIdSchema, TieIdSchema, TournamentIdSchema } from './ids';
 import { MatchStatusSchema } from './match';
 import { RoundSchema } from './round';
 import { BracketMatchSchema, PairSchema, SideSchema, StandingRowSchema } from './rules';
+import { GroupCountSchema, QualifiersSchema } from './tournament';
 
 /**
  * One draw per category (the prototype had one per tournament). `groups` are entry ids as the draw engine
@@ -13,8 +14,8 @@ import { BracketMatchSchema, PairSchema, SideSchema, StandingRowSchema } from '.
 export const DrawSchema = z.object({
   tournamentId: TournamentIdSchema,
   categoryId: CategoryIdSchema,
-  groupCount: z.union([z.literal(1), z.literal(2), z.literal(4)]),
-  qualifiersPerGroup: z.union([z.literal(1), z.literal(2), z.literal(4)]),
+  groupCount: GroupCountSchema,
+  qualifiersPerGroup: QualifiersSchema,
   groups: z.array(z.array(EntryIdSchema)),
   /** The organiser's order for entries that nothing else separates (audit question 7). */
   manualOrder: z.array(EntryIdSchema),
@@ -59,10 +60,14 @@ export const StandingsSchema = z.object({
   ),
 });
 
-/** A match of the draw engine's bracket plus what a bracket card shows. */
+/**
+ * A match of the draw engine's bracket plus what a bracket card shows. In a league's playoffs a card is a
+ * tie: `tieId` is set, `matchId` is null, the slots hold the teams' entries and `games` stays empty.
+ */
 export const BracketMatchViewSchema = BracketMatchSchema.extend({
   /** The stored match, once the schedule is published. */
   matchId: MatchIdSchema.nullable(),
+  tieId: TieIdSchema.nullable(),
   matchRound: RoundSchema,
   /** A pair's name once known; null while the slot waits (its `source` says for whom). */
   names: z.tuple([z.string().nullable(), z.string().nullable()]),

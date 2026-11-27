@@ -26,6 +26,7 @@ export function createStorage(backend: StorageBackend): Storage {
     async remove(key) {
       await backend.removeItem(KEY_PREFIX + key);
     },
+    isDurable: () => backend.isDurable?.() ?? true,
     async keys(prefix = '') {
       const all = await backend.allKeys();
       return all

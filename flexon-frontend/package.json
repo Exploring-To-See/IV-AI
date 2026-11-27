@@ -13,6 +13,7 @@
     "serve": "node scripts/serve-dist.mjs",
     "e2e": "playwright test --trace off",
     "verify": "bash scripts/verify.sh",
+    "docs:api": "node scripts/gen-api-contract.mjs",
     "format": "prettier --write .",
     "icons": "node scripts/generate-pwa-icons.mjs"
   },

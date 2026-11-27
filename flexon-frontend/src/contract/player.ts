@@ -34,9 +34,11 @@ export const TshirtSizeSchema = z.enum(['S', 'M', 'L', 'XL']);
 /** Private details: readable by the player and by organisers only. */
 export const PlayerContactSchema = z.object({
   playerId: PlayerIdSchema,
-  mobile: PhoneSchema,
+  /** Null for a player who has only ever logged in by email (L-11); entering a tournament verifies a mobile. */
+  mobile: PhoneSchema.nullable(),
   mobileVerifiedAt: InstantSchema.nullable(),
   email: EmailSchema.nullable(),
+  emailVerifiedAt: InstantSchema.nullable(),
   dateOfBirth: LocalDateSchema.nullable(),
   tshirtSize: TshirtSizeSchema.nullable(),
   club: z.string().max(80).nullable(),

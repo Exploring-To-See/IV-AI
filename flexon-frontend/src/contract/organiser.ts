@@ -79,7 +79,19 @@ export type NeedsYouItem = z.infer<typeof NeedsYouItemSchema>;
  */
 export const DayBoardSchema = z.object({
   date: LocalDateSchema,
+  /** The tournaments with matches on this day, the one with the most matches first: the tournament choice. */
+  tournaments: z.array(
+    z.object({
+      tournamentId: TournamentIdSchema,
+      name: z.string(),
+      day: z.object({ number: z.number().int().min(1), of: z.number().int().min(1) }).nullable(),
+      matchCount: z.number().int().min(0),
+    }),
+  ),
+  /** The tournament `summary` and `upNext` are about: the one asked for, else the first of `tournaments`; null on an empty day. */
+  tournamentId: TournamentIdSchema.nullable(),
   summary: DaySummarySchema,
+  /** Every court of the venue with whatever is on it, of any tournament. */
   courts: z.array(CourtBoardSchema),
   /** Matches that have not started, in the order they should go on; `matches.start` puts one on its court. */
   upNext: z.array(MatchViewSchema),
@@ -90,4 +102,5 @@ export type DayBoard = z.infer<typeof DayBoardSchema>;
 export const DayBoardInputSchema = z.object({
   /** A day at the venue; today when left out. */
   date: LocalDateSchema.optional(),
+  tournamentId: TournamentIdSchema.optional(),
 });

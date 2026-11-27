@@ -34,9 +34,11 @@ export const ApiErrorCodeSchema = z.enum([
   'match_locked',
   'scorer_locked',
   'idempotency_mismatch',
+  'sequence_gap',
   // money
   'payment_failed',
   'payment_cancelled',
+  'payment_pending',
   'refund_not_allowed',
   // system
   'not_implemented',
@@ -47,7 +49,8 @@ export type ApiErrorCode = z.infer<typeof ApiErrorCodeSchema>;
 
 /**
  * Every failed call returns this. `field` names the input field at fault, as a dotted path. `params` are the
- * values the sentence needs: `attemptsLeft` and `retryAt` for a wrong code, `reason` for a refused lineup.
+ * values the sentence needs: `attemptsLeft` and `retryAt` for a wrong code, `reason` for a refused lineup,
+ * `lastSeq` for a gap in score events, `matchId` for a schedule clash.
  */
 export const ApiErrorSchema = z.object({
   code: ApiErrorCodeSchema,

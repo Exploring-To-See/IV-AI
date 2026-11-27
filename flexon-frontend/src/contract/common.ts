@@ -4,7 +4,10 @@ import { z } from 'zod';
 export const PaiseSchema = z.number().int().min(0);
 export type Paise = z.infer<typeof PaiseSchema>;
 
-/** An instant in UTC as an ISO 8601 string ending in `Z`. Display in the venue's time zone. */
+/**
+ * An instant in UTC as an ISO 8601 string ending in `Z`. Display in the venue's time zone. Every value fits the
+ * engines' `IsoDateTimeSchema` (`rules.ts`), which also takes other offsets; the API only ever sends UTC.
+ */
 export const InstantSchema = z.iso.datetime();
 export type Instant = z.infer<typeof InstantSchema>;
 

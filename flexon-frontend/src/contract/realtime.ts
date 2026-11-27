@@ -16,11 +16,9 @@ import {
   TieIdSchema,
   TournamentIdSchema,
 } from './ids';
-import { ConfirmedResultSchema, MatchStatusSchema, RefereeConnectionSchema } from './match';
+import { ConfirmedResultSchema, MatchSlotSchema, MatchStatusSchema, RefereeConnectionSchema } from './match';
 import { CourtStateSchema } from './organiser';
 import { LineupStatusSchema, MatchEventSchema, MatchStateSchema, PlacesSchema, WindowStateSchema } from './rules';
-
-const SlotSchema = z.object({ scheduledAt: InstantSchema, court: CourtNumberSchema });
 
 /** `match:{matchId}`: everything the match centre and the scorer show. */
 export const MatchChannelEventSchema = z.discriminatedUnion('type', [
@@ -35,7 +33,7 @@ export const MatchChannelEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('status'), matchId: MatchIdSchema, status: MatchStatusSchema, at: InstantSchema }),
   /** Confirmed, awarded as a walkover, or corrected. */
   z.object({ type: z.literal('result'), matchId: MatchIdSchema, result: ConfirmedResultSchema, isCorrection: z.boolean() }),
-  z.object({ type: z.literal('moved'), matchId: MatchIdSchema, from: SlotSchema, to: SlotSchema }),
+  z.object({ type: z.literal('moved'), matchId: MatchIdSchema, from: MatchSlotSchema, to: MatchSlotSchema }),
   /** The scoring device changed (REF-012). */
   z.object({ type: z.literal('scorer'), matchId: MatchIdSchema, lockedBy: DeviceIdSchema.nullable() }),
 ]);

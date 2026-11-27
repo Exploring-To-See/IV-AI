@@ -8,6 +8,7 @@ import type { Storage } from './types';
 
 export { KEY_PREFIX, createStorage } from './create';
 export { createMemoryStorage } from './memory';
+export { withFallback } from './fallback';
 export type { Storage, StorageBackend } from './types';
 
 export const storage: Storage = createMemoryStorage();

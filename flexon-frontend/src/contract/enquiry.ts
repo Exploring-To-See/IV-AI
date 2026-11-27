@@ -6,7 +6,9 @@ import { EnquiryIdSchema } from './ids';
 /** L-01: Builds, Events and Venues each take enquiries; Play has none. */
 export const EnquiryPillarSchema = z.enum(['builds', 'events', 'venues']);
 
+/** `clientId` is made once when the form opens: the same enquiry sent twice is saved once. */
 export const CreateEnquiryInputSchema = z.object({
+  clientId: z.string().min(8).max(80),
   name: z.string().trim().min(2).max(80),
   mobile: PhoneSchema,
   email: EmailSchema,
@@ -15,7 +17,7 @@ export const CreateEnquiryInputSchema = z.object({
 });
 export type CreateEnquiryInput = z.infer<typeof CreateEnquiryInputSchema>;
 
-export const EnquirySchema = CreateEnquiryInputSchema.extend({ id: EnquiryIdSchema, createdAt: InstantSchema });
+export const EnquirySchema = CreateEnquiryInputSchema.omit({ clientId: true }).extend({ id: EnquiryIdSchema, createdAt: InstantSchema });
 export type Enquiry = z.infer<typeof EnquirySchema>;
 
 export const EnquiryFilterSchema = z.object({ pillar: EnquiryPillarSchema.optional() });

@@ -25,11 +25,14 @@ export const CODE_POLICY = {
 /**
  * L-11, C-21: players by WhatsApp, SMS or email (only the channels the organiser left on); team owners by
  * WhatsApp to the registered mobile; organisers by work email on the allow-list.
+ *
+ * `role` is the login the person chose. Left out (the one log-in entry of research 4.2), the backend goes
+ * by what the mobile or email is registered as, and the session lists every role it may act in.
  */
 export const RequestCodeInputSchema = z.discriminatedUnion('channel', [
-  z.object({ channel: z.literal('whatsapp'), role: z.enum(['player', 'owner']), mobile: PhoneSchema }),
-  z.object({ channel: z.literal('sms'), role: z.literal('player'), mobile: PhoneSchema }),
-  z.object({ channel: z.literal('email'), role: z.enum(['player', 'organiser']), email: EmailSchema }),
+  z.object({ channel: z.literal('whatsapp'), role: z.enum(['player', 'owner']).optional(), mobile: PhoneSchema }),
+  z.object({ channel: z.literal('sms'), role: z.literal('player').optional(), mobile: PhoneSchema }),
+  z.object({ channel: z.literal('email'), role: z.enum(['player', 'organiser']).optional(), email: EmailSchema }),
 ]);
 export type RequestCodeInput = z.infer<typeof RequestCodeInputSchema>;
 
@@ -52,6 +55,11 @@ export type CodeRequest = z.infer<typeof CodeRequestSchema>;
 export const VerifyCodeInputSchema = z.object({
   requestId: CodeRequestIdSchema,
   code: z.string().regex(/^\d{6}$/),
+  /**
+   * A player's first login makes their profile: this is its name (entry step 2). Left out, the profile is
+   * named after the masked mobile or email until `players.updateMe` sets it. Ignored for a known player.
+   */
+  name: z.string().trim().min(1).max(80).optional(),
 });
 export const ResendCodeInputSchema = z.object({ requestId: CodeRequestIdSchema });
 /** Five wrong PINs lock the court's login for five minutes (`too_many_attempts` with `params.retryAt`). */
@@ -81,8 +89,10 @@ export const SessionSchema = z.object({
   userId: UserIdSchema.nullable(),
   displayName: z.string(),
   playerId: PlayerIdSchema.nullable(),
-  /** Owner: the teams this mobile is registered for. */
+  /** Owner: the teams this mobile is registered for and may manage. */
   teamIds: z.array(TeamIdSchema),
+  /** Teams this mobile is registered for whose access the organiser paused: the view says so; nothing of them is readable. */
+  pausedTeamIds: z.array(TeamIdSchema),
   /** Referee: the one court they may score. */
   court: CourtNumberSchema.nullable(),
   startedAt: InstantSchema,

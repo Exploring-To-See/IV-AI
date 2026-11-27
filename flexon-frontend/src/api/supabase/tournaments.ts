@@ -1,0 +1,93 @@
+import type { TournamentsApi } from '../client';
+
+import { NotImplemented } from './not-implemented';
+
+/** Tournaments, their categories and their registration form. */
+export const tournaments = {
+  /**
+   * Tables: `tournaments`, `categories`, `entries`, `follows`. RPC `tournament_views(filter, cursor, limit)`
+   * computes places, entry phase and the caller's action. Access: RLS select for anyone where `published_at` is set.
+   * Realtime: `tournament:{tournamentId}` (`updated`, `places`).
+   */
+  list: () => {
+    throw new NotImplemented('tournaments.list');
+  },
+  /**
+   * Tables: as `list`. RPC `tournament_view(id)`. Access: RLS select for anyone where `published_at` is set.
+   * Realtime: `tournament:{tournamentId}`.
+   */
+  get: () => {
+    throw new NotImplemented('tournaments.get');
+  },
+  /**
+   * Tables: `registration_forms`. Access: RLS select for anyone. Realtime: `tournament:{tournamentId}` (`updated`).
+   */
+  getForm: () => {
+    throw new NotImplemented('tournaments.getForm');
+  },
+  /**
+   * Tables: `tournaments`, `categories`. View `format_counts`. Access: RLS select for anyone. Realtime: none.
+   */
+  countByFormat: () => {
+    throw new NotImplemented('tournaments.countByFormat');
+  },
+  /**
+   * Tables: `sports` (six fixed rows). Access: RLS select for anyone. Realtime: none.
+   */
+  listSports: () => {
+    throw new NotImplemented('tournaments.listSports');
+  },
+  /**
+   * RPC: `create_tournament(draft)` writes `tournaments`, `categories`, `registration_forms` and `audit_log` in one
+   * transaction; unique on `tournaments.client_id`. Access: organiser role (`is_organiser()`). Realtime:
+   * `tournament:{tournamentId}` (`updated`).
+   */
+  create: () => {
+    throw new NotImplemented('tournaments.create');
+  },
+  /**
+   * RPC: `update_tournament(id, patch)` refuses fields that are no longer free; writes `audit_log`. Access:
+   * organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`updated`).
+   */
+  update: () => {
+    throw new NotImplemented('tournaments.update');
+  },
+  /**
+   * RPC: `save_categories(id, categories)`; a category with entries cannot be deleted (foreign key). Access:
+   * organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`updated`, `places`).
+   */
+  saveCategories: () => {
+    throw new NotImplemented('tournaments.saveCategories');
+  },
+  /**
+   * Tables: `registration_forms` (upsert), `audit_log`. Access: organiser role (`is_organiser()`). Realtime:
+   * `tournament:{tournamentId}` (`updated`).
+   */
+  updateForm: () => {
+    throw new NotImplemented('tournaments.updateForm');
+  },
+  /**
+   * RPC: `set_entries_closed(id, is_closed, closes_at)` sets `registration_forms.closed_by_organiser_at`, deletes
+   * unconfirmed `draws` on reopening; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime:
+   * `tournament:{tournamentId}` (`updated`).
+   */
+  setEntriesClosed: () => {
+    throw new NotImplemented('tournaments.setEntriesClosed');
+  },
+  /**
+   * RPC: `publish_results(id)` checks every match is completed, sets `status`, `results_published_at` and
+   * `champions`; alerts followers; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime:
+   * `tournament:{tournamentId}` (`updated`); `alerts:{userId}`.
+   */
+  publishResults: () => {
+    throw new NotImplemented('tournaments.publishResults');
+  },
+  /**
+   * RPC: `cancel_tournament(id, reason)` sets `status`, creates `refunds` for paid entries; writes `audit_log`.
+   * Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`updated`);
+   * `organiser:entries` (`refund`).
+   */
+  cancel: () => {
+    throw new NotImplemented('tournaments.cancel');
+  },
+} satisfies TournamentsApi;

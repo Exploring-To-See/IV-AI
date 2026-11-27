@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { InstantSchema, PaiseSchema } from './common';
 import { EntryViewSchema } from './entry';
 import { CategoryIdSchema, EntryIdSchema, OrderIdSchema, PaymentIdSchema, RefundIdSchema, TournamentIdSchema, UserIdSchema } from './ids';
-import { MoneySummarySchema, PlacesSchema } from './rules';
+import { MoneySummarySchema, PlacesSchema, RefundDueSchema, RefundPolicySchema } from './rules';
 
 /** The three rows of the Razorpay sheet (L-14). */
 export const CheckoutMethodSchema = z.enum(['upi', 'card', 'netbanking']);
@@ -105,16 +105,28 @@ export const RefundFilterSchema = z.object({
 
 export const OrderRefInputSchema = z.object({ orderId: OrderIdSchema });
 export const PaymentRefInputSchema = z.object({ paymentId: PaymentIdSchema });
-export const RefundRefInputSchema = z.object({ refundId: RefundIdSchema });
+/** `amountPaise` refunds part of what was asked for, or sets the amount of a request that has none ("organiser decides"). */
+export const ProcessRefundInputSchema = z.object({ refundId: RefundIdSchema, amountPaise: PaiseSchema.optional() });
+/**
+ * What withdrawing an entry would give back right now, for the confirmation a player reads first: the money
+ * engine's answer under the tournament's refund policy. `paymentId` is null for an entry that was never paid.
+ */
+export const RefundQuoteSchema = RefundDueSchema.extend({
+  entryId: EntryIdSchema,
+  paymentId: PaymentIdSchema.nullable(),
+  policy: RefundPolicySchema,
+  entriesCloseAt: InstantSchema,
+});
 export const DeclineRefundInputSchema = z.object({ refundId: RefundIdSchema, reason: z.string().min(3).max(200) });
 /** The answer of the pay sheet (L-14): the chosen method. Failure and cancel come back as error codes. */
 export const PayInputSchema = z.object({ orderId: OrderIdSchema, method: CheckoutMethodSchema });
 
 /** What `entries.create` answers: the entry, and the order to pay when the tournament collects the fee. */
 export const EntryCheckoutSchema = z.object({ entry: EntryViewSchema, order: OrderSchema.nullable() });
+/** Without `amountPaise` the request is for what the tournament's refund policy gives. */
 export const CreateRefundInputSchema = z.object({
   paymentId: PaymentIdSchema,
-  amountPaise: PaiseSchema,
+  amountPaise: PaiseSchema.optional(),
   reason: z.string().min(3).max(200),
 });
 
