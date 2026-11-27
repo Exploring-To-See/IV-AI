@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "test": "jest --ci",
-    "build:web": "expo export -p web && node scripts/postexport-pwa.mjs",
+    "build:web": "node scripts/build-web.mjs",
     "serve": "node scripts/serve-dist.mjs",
     "e2e": "playwright test --trace off",
     "verify": "bash scripts/verify.sh",

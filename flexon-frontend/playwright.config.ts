@@ -29,7 +29,7 @@ export default defineConfig({
   webServer: {
     command: 'node scripts/serve-dist.mjs',
     url: baseURL,
-    env: { PORT: String(port) },
+    env: { PORT: String(port), DIST_DIR: process.env.DIST_DIR ?? 'dist' },
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
   },

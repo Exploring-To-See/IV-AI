@@ -21,7 +21,8 @@ import { fileURLToPath } from 'node:url';
 import { findDynamicShells, listFiles, resolveRoute } from './lib/static-routes.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const distDir = join(root, 'dist');
+// DIST_DIR lets parallel builds use separate folders (default dist).
+const distDir = join(root, process.env.DIST_DIR || 'dist');
 const port = Number(process.env.PORT ?? 4321);
 const host = process.env.HOST ?? '127.0.0.1';
 

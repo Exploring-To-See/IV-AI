@@ -18,7 +18,8 @@ import { tokens } from './lib/tokens.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
-const distDir = join(root, 'dist');
+// DIST_DIR lets parallel builds use separate folders (default dist).
+const distDir = join(root, process.env.DIST_DIR || 'dist');
 const iconSource = join(root, 'assets', 'pwa');
 
 if (!existsSync(join(distDir, 'index.html'))) {
