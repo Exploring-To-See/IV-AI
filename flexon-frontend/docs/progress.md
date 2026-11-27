@@ -2,7 +2,7 @@
 
 The conductor (main session) keeps this file current. A fresh session reads it first, then `CLAUDE.md`, then `docs/decisions.md`.
 
-Last update: 26 Nov 2026, six agents relaunched after container restarts (D-14).
+Last update: 27 Nov 2026, design round 2 started (D-15, D-16).
 
 ## Where we are
 
@@ -10,9 +10,9 @@ Last update: 26 Nov 2026, six agents relaunched after container restarts (D-14).
 |---|---|---|
 | 0 Setup | done | Branch `flexon-frontend`, reference docs, prototype downloaded through a browser (Vercel's bot check blocks plain downloads). |
 | 1 Audit | done | `reference/walkthrough/` (25 pages), `reference/screens/` (236 states × 3 widths × 2 themes = 1,416 files, index in `INDEX.md`), `docs/00-audit.md`, `docs/feature-inventory.json` (160), `docs/route-graph.md`, contradictions C-04..C-39. |
-| 2 Harness | in progress | Done: `CLAUDE.md`, five agents in `.claude/agents/flexon-*.md`, Stop hook, `scripts/verify.sh`. Running: `feature_list.json`, `feature-graph.md`, `state-machines.md`. |
-| 3 Foundation | in progress | Done: Expo SDK 58 scaffold, tokens (prototype language), fonts, placeholder routes for all views, PWA post-export, static server, verify green, 54 e2e smoke tests. Running: engines (`src/lib`), contract + seed + storage (part 1). Waiting: mock adapter wiring (part 2), then component kit and `/_catalogue` after the design gate. |
-| Design gate (L-16) | in progress | Research done (`docs/design/research.md`, 61 sources). Brief: `docs/design/demo-brief.md`. Three designers are building `docs/design/directions/{scorebug,pulse,courtlines}/`. Next: conductor reviews screenshots, builds `index.html` overview, publishes the artifact, Ishan picks. Then `docs/design/APPROVED.md` and new tokens. **Blocks the component kit and every screen.** |
+| 2 Harness | done | `CLAUDE.md`, five agents in `.claude/agents/flexon-*.md`, Stop hook, `scripts/verify.sh`, `docs/feature_list.json` (209 features, 29 of them proposed; `node scripts/check-feature-list.mjs`), `docs/feature-graph.md`, `docs/state-machines.md`. |
+| 3 Foundation | in progress | Done: Expo SDK 58 scaffold, tokens (prototype language), fonts, placeholder routes, PWA post-export, static server; engines in `src/lib` (466 tests, 22/22 golden vectors); contract part 1 (298 schemas, about 130 client methods, relational seed, Supabase stub, generated `docs/api-contract.md`). Running: contract part 2 (mock adapter behaviour in `src/api/mock/`, hooks in `src/api/hooks/`, `mockControls`). Waiting on the design gate: tokens for the approved look, component kit, `/_catalogue`. |
+| Design gate (L-16) | in progress, round 2 | Round 1 (A Scorebug, B Pulse, C Court Lines) published at https://claude.ai/artifact/EZJ9x3yg3aUZTMvCVgkSZw. Ishan approved the new structure and the name FLEXON PLAY, but not a look: he prefers the earlier design's personality and wants richer visuals (D-15, D-16). Round 2 brief: `docs/design/demo-brief-round2.md`. Stage 1 running: `docs/design/directions/v2/v2.html`, style Original+. Stage 2: add styles Night Session and Fresh Court to the same file, then republish the artifact (add v2 at the top of `index.html`) and ask again. **Blocks the component kit and every screen.** |
 | 4 Play | waiting on design gate | |
 | 5 Referee | waiting on design gate | |
 | 6 Organiser | waiting on design gate | |
@@ -38,3 +38,4 @@ Asked so far: see `docs/questions-log.md` (target at least 50). Open questions w
 ## Log
 - 26 Nov: setup, audit, scaffold committed (`54f2379`) and pushed. Ishan allowed a full redesign with approval by demo (L-16). Engines, contract, harness docs and design research started.
 - 26 Nov, later: container restarted three times; engines, contract and harness-doc agents were cut off and relaunched to resume from disk (commit `f9ee5ed`). Questions 5 to 12 answered. Design directions A Scorebug, B Pulse, C Court Lines briefed.
+- 27 Nov: usage limit and two more restarts. Engines done (`2b6f86b`), contract part 1 done (`6f96b70`), harness docs done. Round 1 design published; answers 13 to 17 logged; round 2 briefed. Three acceptance steps need updating to the curated seed (PLAY-022.1, PLAY-005.4, PLAY-025.1).
