@@ -1437,11 +1437,11 @@
       "SYS-023"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play: the navigation offers Home, Matches, the tournaments entry point, Players and Log in, and each leads to its route (/play, /play/matches, the sports or tournaments listing, /play/players, /play/login).",
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play: the navigation offers Home, Matches, Tournaments and Players, and each leads to its route (/play, /play/matches, /play/tournaments, /play/players); the alert bell and Log in (/play/login) are offered as well.",
       "2. The Matches destination shows the live count 3, equal to the number of live matches the API returns.",
-      "3. Log in at /play/login as player Aarav Sen (mobile 98300 12345, code from the demo paste helper). The Log in destination is replaced by Me and leads to /play/me.",
-      "4. Through the test hook give Aarav Sen two new alerts: the bell shows 2; open /play/alerts and the bell shows no count.",
-      "5. The view carries the names \"FLEXON\" and \"Sports Hub\" (C-39), and a link for organisers, referees and team owners leads to /play/login.",
+      "3. Log in at /play/login as player Aarav Sen (mobile 98300 12345, code from the demo paste helper). Log in is replaced by his account, which leads to /play/me.",
+      "4. Aarav Sen starts with two unread alerts in the seed (D-C7): the bell shows 2. Through the test hook give him one more: the bell shows 3. Open /play/alerts and the bell shows no count.",
+      "5. The view carries the name \"FLEXON PLAY\" (questions-log 15; \"Sports Hub\" stays in the page title and description), and a link for organisers, referees and team owners leads to /play/login.",
       "6. Negative: logged out, opening /play/me ends on /play/login."
     ],
     "status": "todo",
@@ -1922,8 +1922,8 @@
       "PLAY-005"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/players: 16 players are listed by win rate, starting with Riya Kapoor (78%), each with name, area, titles and win percentage.",
-      "2. Type \"salt\" in the search: Aarav Sen, Ananya Bose and Aditya Jain (all Salt Lake) remain. Type \"kapoor\": Riya Kapoor remains.",
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/players: the players the API returns (68 in the seed, D-C6) are listed by win rate, highest first, each with name, area, Flexon rating, titles and win percentage; the list count equals the API's count.",
+      "2. Type \"salt\" in the search: every remaining player has \"salt\" in the name or area, and Aarav Sen, Ananya Bose and Aditya Jain (all Salt Lake) are among them. Type \"aarav sen\": Aarav Sen remains.",
       "3. Activate Aarav Sen: the URL is /play/p/as.",
       "4. Negative: type \"zzz\": an empty state says no player matches \"zzz\"."
     ],
@@ -2005,8 +2005,8 @@
       "SYS-023"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /play/login as player Aarav Sen (mobile 98300 12345, code from the demo paste helper). Through the test hook follow m104 as Aarav Sen, then as organiser move m104 to 1:00 PM on Court 3 and then move m107 (not followed).",
-      "2. Open /play/alerts: one alert about m104 is listed first and marked unread, naming 1:00 PM and Court 3 with its tournament and category; there is none about m107.",
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /play/login as player Aarav Sen (mobile 98300 12345, code from the demo paste helper). Note his alert count. Through the test hook follow m104 as Aarav Sen, then as organiser move m104 to 1:00 PM on Court 3 and then move a match he does not follow (m102, Women's doubles: he follows only Men's doubles open and Men's singles of the Kolkata Open, D-C7).",
+      "2. Open /play/alerts: one new alert about m104 is listed first and marked unread, naming 1:00 PM and Court 3 with its tournament and category; there is none about m102.",
       "3. Activate it: the URL is /play/match/m104; back on /play/alerts it is marked read and the bell shows no count.",
       "4. A second alert arriving while the list is open appears first with no reload.",
       "5. Negative: a logged-out visitor who follows nothing sees an empty state that explains alerts."

@@ -25,7 +25,7 @@ const matrix = new Map(
 );
 
 const SLOT = { scheduledAt: '2026-09-30T12:00:00.000Z', court: 4 };
-const rally = { type: 'rally', winner: 0, clientId: 'phone-1:m101:54', seq: 54, at: NOON };
+const rally = { type: 'rally' as const, winner: 0 as const, clientId: 'phone-1:m101:54', seq: 54, at: NOON };
 
 /**
  * A valid input for every method. Where a comment gives a row rule, the input is the caller's own row:
@@ -283,7 +283,7 @@ describe('row rules: own entries, own team, own court', () => {
       api.matches.start({ matchId: 'm106', firstServer: 0 }),
       api.matches.start({ matchId: 'm108', firstServer: 0, court: 4 }),
     ]) {
-      expect(await codeOf(call)).toBe('forbidden');
+      expect(await codeOf<unknown>(call)).toBe('forbidden');
     }
     expect((await must(api.scoring.submit({ matchId: 'm101', deviceId: 'phone-1', events: [event] }))).eventCount).toBe(55);
     // A new PIN ends the session the old one started.
