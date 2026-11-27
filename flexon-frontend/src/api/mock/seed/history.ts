@@ -115,6 +115,8 @@ function seedCompleted(b: Builder, spec: { id: string; name: string; firstDay: n
       if (!entryId) throw new RangeError('history seed: a category has no entries');
       return { categoryId: category.id, entryId, playerIds: b.entryPlayers.get(entryId) ?? [], teamId: null };
     }),
+    coverPhotoId: null,
+    galleryIds: [],
     publishedAt: clock.at(spec.firstDay - 45, '10:00'),
     schedulePublishedAt: clock.at(spec.firstDay - 6, '18:00'),
     resultsPublishedAt: clock.at(lastDay, '18:00'),

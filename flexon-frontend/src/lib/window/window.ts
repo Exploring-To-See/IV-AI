@@ -1,4 +1,6 @@
 import type {
+  ForfeitState,
+  LateArrivalOptions,
   LineupWindow,
   LineupWindowOptions,
   WalkoverOptions,
@@ -50,4 +52,31 @@ export function walkoverState(
   const eligibleAt = Date.parse(calledAt) + (options.afterMinutes ?? 10) * MINUTE;
   const msLeft = Math.max(0, eligibleAt - Date.parse(now));
   return { eligible: msLeft === 0, eligibleAt: iso(eligibleAt), msLeft };
+}
+
+/**
+ * Late arrival (18.F, D-22), counted from the moment the match was called:
+ * in a multi-game match a game forfeit is available 10 minutes after the call
+ * (18.F.1) and a match forfeit at 15 (18.F.2); in a one-game match the game
+ * forfeit at 10 is a match forfeit (22.G.2). `extendedMinutes` moves both
+ * (16.M). Nothing is imposed automatically.
+ */
+export function forfeitState(
+  now: string,
+  calledAt: string,
+  rules: { bestOf: number },
+  options: LateArrivalOptions = {},
+): ForfeitState {
+  const { gameForfeitMinutes = 10, matchForfeitMinutes = 15, extendedMinutes = 0 } = options;
+  const called = Date.parse(calledAt) + extendedMinutes * MINUTE;
+  const at = Date.parse(now);
+  const oneGame = rules.bestOf === 1;
+  const gameAt = called + gameForfeitMinutes * MINUTE;
+  const matchAt = oneGame ? gameAt : called + matchForfeitMinutes * MINUTE;
+  const gameForfeitAt = oneGame ? null : iso(gameAt);
+  if (at >= matchAt) return { available: 'match_forfeit', gameForfeitAt, matchForfeitAt: iso(matchAt), msLeft: 0 };
+  if (!oneGame && at >= gameAt) {
+    return { available: 'game_forfeit', gameForfeitAt, matchForfeitAt: iso(matchAt), msLeft: matchAt - at };
+  }
+  return { available: 'none', gameForfeitAt, matchForfeitAt: iso(matchAt), msLeft: gameAt - at };
 }

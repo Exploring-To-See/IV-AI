@@ -6,9 +6,11 @@ import type {
   Side,
   SlotSource,
   StandingRow,
+  ThirdPlace,
 } from '@/contract/rules';
 
 type SlotRef = NonNullable<BracketMatch['winnerTo']>;
+type MatchMaker = (round: number, index: number, slots: [BracketSlot, BracketSlot]) => BracketMatch;
 
 const THIRD_PLACE_ID = 'third';
 
@@ -26,12 +28,22 @@ const cloneMatch = (m: BracketMatch): BracketMatch => ({
 const cloneBracket = (bracket: Bracket): Bracket => ({
   rounds: bracket.rounds.map((round) => round.map(cloneMatch)),
   thirdPlace: bracket.thirdPlace ? cloneMatch(bracket.thirdPlace) : null,
+  ...(bracket.consolation ? { consolation: bracket.consolation.map((round) => round.map(cloneMatch)) } : {}),
 });
 
 const allMatches = (bracket: Bracket): BracketMatch[] => [
   ...bracket.rounds.flat(),
   ...(bracket.thirdPlace ? [bracket.thirdPlace] : []),
+  ...(bracket.consolation ?? []).flat(),
 ];
+
+const thirdPlaceOf = (options: KnockoutOptions): ThirdPlace => {
+  const asked = options.thirdPlace ?? false;
+  if (asked === true) return 'match';
+  return asked === false ? 'none' : asked;
+};
+
+const isConsolation = (match: BracketMatch) => match.id.startsWith('c');
 
 function findMatch(bracket: Bracket, matchId: string): BracketMatch {
   const match = allMatches(bracket).find((m) => m.id === matchId);
@@ -39,13 +51,74 @@ function findMatch(bracket: Bracket, matchId: string): BracketMatch {
   return match;
 }
 
-/** Puts an entry into a slot. If that changes the slot, the match's result no longer stands. */
+/**
+ * Puts an entry into a slot. If that changes the slot, the match's result no
+ * longer stands. In the consolation bracket an entry facing a bye goes
+ * straight on.
+ */
 function place(bracket: Bracket, ref: SlotRef | null, entryId: string | null): void {
   if (!ref) return;
   const target = findMatch(bracket, ref.matchId);
   if (target.slots[ref.side].entryId === entryId) return;
   target.slots[ref.side].entryId = entryId;
   reset(bracket, target);
+  const opposite = target.slots[ref.side === 0 ? 1 : 0];
+  if (entryId !== null && opposite.bye && isConsolation(target)) {
+    target.winner = ref.side;
+    place(bracket, target.winnerTo, entryId);
+  }
+}
+
+/**
+ * The consolation bracket of 15.B.2: losers of the first round meet; after
+ * each later round before the final its losers join the consolation winners
+ * (from the other half, to avoid a rematch), with a round between to halve
+ * the field when needed; the last two play for third. A loser's slot from a
+ * first-round bye is a bye, and a match of two byes passes a bye on.
+ */
+function buildConsolation(rounds: readonly BracketMatch[][], match: MatchMaker): BracketMatch[][] {
+  const main = rounds.slice(0, -1);
+  const first = main[0];
+  if (!first) return [];
+  const isBye = (m: BracketMatch) => m.slots[0].bye || m.slots[1].bye;
+  const loserOf = (m: BracketMatch, ref: SlotRef) => {
+    m.loserTo = ref;
+    return slot({ type: 'loser', matchId: m.id }, null, m.round === 1 && isBye(m));
+  };
+  const winnerOf = (m: BracketMatch, ref: SlotRef) => {
+    m.winnerTo = ref;
+    return slot({ type: 'winner', matchId: m.id }, null, m.slots[0].bye && m.slots[1].bye);
+  };
+  const consolation: BracketMatch[][] = [];
+  const addRound = (pairs: number, makeSlots: (i: number, id: string) => [BracketSlot, BracketSlot]) => {
+    const round = consolation.length + 1;
+    const created = Array.from({ length: pairs }, (_, i) => {
+      const id = `c${round}m${i + 1}`;
+      return { ...match(round, i + 1, makeSlots(i, id)), id };
+    });
+    consolation.push(created);
+    return created;
+  };
+  const reduce = (from: BracketMatch[]) =>
+    addRound(from.length / 2, (i, id) => [
+      winnerOf(from[2 * i] as BracketMatch, { matchId: id, side: 0 }),
+      winnerOf(from[2 * i + 1] as BracketMatch, { matchId: id, side: 1 }),
+    ]);
+
+  let current = addRound(first.length / 2, (i, id) => [
+    loserOf(first[2 * i] as BracketMatch, { matchId: id, side: 0 }),
+    loserOf(first[2 * i + 1] as BracketMatch, { matchId: id, side: 1 }),
+  ]);
+  for (const losers of main.slice(1)) {
+    if (current.length > losers.length) current = reduce(current);
+    const from = current;
+    current = addRound(losers.length, (i, id) => [
+      winnerOf(from[i] as BracketMatch, { matchId: id, side: 0 }),
+      loserOf(losers[losers.length - 1 - i] as BracketMatch, { matchId: id, side: 1 }),
+    ]);
+  }
+  while (current.length > 1) current = reduce(current);
+  return consolation;
 }
 
 /** Clears a match's result and takes back whoever it sent on, all the way down. */
@@ -61,9 +134,10 @@ function buildBracket(
   firstRound: readonly (readonly [BracketSlot, BracketSlot])[],
   options: KnockoutOptions,
 ): Bracket {
-  if (firstRound.length === 0) return { rounds: [], thirdPlace: null };
+  const third = thirdPlaceOf(options);
+  if (firstRound.length === 0) return { rounds: [], thirdPlace: null, ...(third === 'consolation' ? { consolation: [] } : {}) };
 
-  const match = (round: number, index: number, slots: [BracketSlot, BracketSlot]): BracketMatch => ({
+  const match: MatchMaker = (round, index, slots) => ({
     id: `r${round}m${index}`,
     round,
     index,
@@ -92,8 +166,9 @@ function buildBracket(
   }
 
   const bracket: Bracket = { rounds, thirdPlace: null };
+  if (third === 'consolation') bracket.consolation = buildConsolation(rounds, match);
   const semiFinals = rounds.length >= 2 ? (rounds[rounds.length - 2] as BracketMatch[]) : [];
-  if (options.thirdPlace && semiFinals.length === 2) {
+  if (third === 'match' && semiFinals.length === 2) {
     const [first, second] = semiFinals as [BracketMatch, BracketMatch];
     const isBye = (m: BracketMatch) => m.slots[0].bye || m.slots[1].bye;
     bracket.thirdPlace = {
@@ -210,7 +285,7 @@ export function seededKnockout(
 
 /**
  * Records the winner of a match and moves them on (the loser too, when a
- * third-place match waits for them). Entering another winner later replaces
+ * third-place match or the consolation bracket waits for them). Entering another winner later replaces
  * the entry downstream and clears results that depended on the old one.
  */
 export function advance(bracket: Bracket, matchId: string, winner: Side): Bracket {

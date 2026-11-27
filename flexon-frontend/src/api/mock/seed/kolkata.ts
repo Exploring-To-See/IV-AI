@@ -77,6 +77,8 @@ export function seedKolkata(b: Builder): void {
     categories: [md, wd, xd, ms],
     extraRules: [{ label: 'Paddles', text: 'Approved paddles only, checked before play' }],
     champions: [],
+    coverPhotoId: null,
+    galleryIds: [],
     publishedAt: clock.at(-45, '10:00'),
     schedulePublishedAt: clock.at(-6, '18:00'),
     resultsPublishedAt: null,

@@ -640,12 +640,22 @@ export const BracketSchema = z.object({
   /** `rounds[0]` is the first round; the last one holds the final. Empty when the table decides. */
   rounds: z.array(z.array(BracketMatchSchema)),
   thirdPlace: BracketMatchSchema.nullable(),
+  /**
+   * Single elimination with consolation (15.B.2): every loser before the
+   * final plays on here ("c1m1" ...); the last match is for third place.
+   * Present only when asked for.
+   */
+  consolation: z.array(z.array(BracketMatchSchema)).optional(),
 });
 export type Bracket = z.infer<typeof BracketSchema>;
 
+/** Third place (G-16): none (15.B.3), a match between the losing semi-finalists, or a consolation bracket (15.B.2). */
+export const ThirdPlaceSchema = z.enum(['none', 'match', 'consolation']);
+export type ThirdPlace = z.infer<typeof ThirdPlaceSchema>;
+
 export const KnockoutOptionsSchema = z.object({
-  /** Play a third-place match between the losing semi-finalists (audit question 6: off). */
-  thirdPlace: z.boolean().default(false),
+  /** Audit question 6: off. `true` is read as `match`, `false` as `none`. */
+  thirdPlace: z.union([z.boolean(), ThirdPlaceSchema]).default(false),
 });
 export type KnockoutOptions = z.input<typeof KnockoutOptionsSchema>;
 
@@ -674,6 +684,8 @@ export const ScheduleConfigSchema = z.object({
   /** Length of a slot in minutes (the wizard offers 20, 30, 40). */
   matchMinutes: z.number().int().min(1),
   courts: z.number().int().min(1),
+  /** Rest a player or team should have between matches (21.G: 10 minutes). Absent: 10. */
+  minRestMinutes: count.optional(),
 });
 export type ScheduleConfig = z.infer<typeof ScheduleConfigSchema>;
 
@@ -698,8 +710,9 @@ export type Schedule = z.infer<typeof ScheduleSchema>;
  * - `court`: two matches on one court at the same time.
  * - `participant`: the same player or team on two courts at the same time.
  * - `back_to_back`: the same player or team with no rest between two matches.
+ * - `rest`: some rest, but less than the minimum (21.G: 10 minutes).
  */
-export const ClashTypeSchema = z.enum(['court', 'participant', 'back_to_back']);
+export const ClashTypeSchema = z.enum(['court', 'participant', 'back_to_back', 'rest']);
 export type ClashType = z.infer<typeof ClashTypeSchema>;
 
 export const ClashSchema = z.object({
@@ -716,6 +729,8 @@ export type Clash = z.infer<typeof ClashSchema>;
 export const ClashOptionsSchema = z.object({
   /** Two matches of one participant closer than this are back to back. Default 0: one starts as the other ends. */
   restMinutes: count.default(0),
+  /** A gap shorter than this (and longer than `restMinutes`) is a `rest` clash (21.G). */
+  minRestMinutes: count.default(10),
 });
 export type ClashOptions = z.input<typeof ClashOptionsSchema>;
 
@@ -785,6 +800,28 @@ export const WalkoverStateSchema = z.object({
   msLeft: count,
 });
 export type WalkoverState = z.infer<typeof WalkoverStateSchema>;
+
+/** Reporting times after the call (18.F) and the delay the tournament director granted (16.M). */
+export const LateArrivalOptionsSchema = z.object({
+  gameForfeitMinutes: count.default(10),
+  matchForfeitMinutes: count.default(15),
+  extendedMinutes: count.default(0),
+});
+export type LateArrivalOptions = z.input<typeof LateArrivalOptionsSchema>;
+
+/**
+ * What the organiser may impose on a side that has not reported (D-22). Never
+ * automatic: the organiser decides and may extend.
+ */
+export const ForfeitStateSchema = z.object({
+  available: z.enum(['none', 'game_forfeit', 'match_forfeit']),
+  /** When a game forfeit becomes available; null in a one-game match, where 10 minutes is a match forfeit. */
+  gameForfeitAt: IsoDateTimeSchema.nullable(),
+  matchForfeitAt: IsoDateTimeSchema,
+  /** Milliseconds until the next step; 0 once a match forfeit is available. */
+  msLeft: count,
+});
+export type ForfeitState = z.infer<typeof ForfeitStateSchema>;
 
 export const PlaysInSchema = z.enum(['mens', 'womens']);
 export type PlaysIn = z.infer<typeof PlaysInSchema>;

@@ -5,6 +5,7 @@ import {
   AuditEntrySchema,
   CourtNumberSchema,
   CourtSchema,
+  DataUrlSchema,
   DeviceIdSchema,
   DrawSchema,
   EnquirySchema,
@@ -17,6 +18,8 @@ import {
   MatchEventSchema,
   MatchIdSchema,
   MatchSchema,
+  MediaIdSchema,
+  MediaSchema,
   OrderSchema,
   OrganiserAccountSchema,
   OutboxMessageSchema,
@@ -78,5 +81,9 @@ export const SeedSchema = z.object({
   audit: z.array(AuditEntrySchema),
   enquiries: z.array(EnquirySchema),
   settings: z.object({ loginCodes: LoginCodeSettingsSchema, payments: PaymentsSetupSchema }),
+  /** Uploaded photos (D-25). The seed has none: tiles show the court art. */
+  media: z.array(MediaSchema),
+  /** The bytes of each photo as a data URL, by media id: one storage cell each, like a match log. */
+  mediaData: z.record(MediaIdSchema, DataUrlSchema),
 });
 export type Seed = z.infer<typeof SeedSchema>;

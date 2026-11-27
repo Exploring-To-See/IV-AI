@@ -3,7 +3,7 @@
 Pure functions that hold every rule of the web app. No I/O, no `Date.now()`, no unseeded randomness: "now" and seeds are arguments, so the same input always gives the same output on every device. Nothing here imports React Native, the theme or the API client.
 
 - Types and schemas: `src/contract/rules.ts` (D-10). Sides are `0` (A) and `1` (B), pairs are `[sideA, sideB]`, instants are ISO strings, money is integer paise.
-- Rules: `docs/decisions.md` (L-10, C-13 to C-36, D-E rows) and `docs/00-audit.md` sections 5, 6, 8.4 and 11.
+- Rules: `docs/decisions.md` (L-10, C-13 to C-36, D-20 to D-23, D-E rows), `docs/rules/rules-analysis.md` (official rulebook, rule numbers below) and `docs/00-audit.md` sections 5, 6, 8.4 and 11.
 - Tests sit next to the code (`*.test.ts`). `npx jest src/lib` runs them; `npx jest src/lib --coverage --collectCoverageFrom='src/lib/**/*.ts'` shows coverage.
 - Only screens are barred from importing an engine directly: they go through `src/api` hooks. The mock backend calls the functions below.
 
@@ -11,21 +11,41 @@ Pure functions that hold every rule of the web app. No I/O, no `Date.now()`, no 
 
 A match is its log of events. `replay` folds the log into the state after every event; nothing else is stored while a match is live.
 
+Event kinds (`MatchEvent`, all pure, all undone by replaying without them):
+
+| `type` | Fields | Rule |
+|---|---|---|
+| `rally` | `winner` | 4, 5, 14.A |
+| `timeout` | `side`, `kind?` (`standard` default, `medical`, `referee`, `equipment`, `end_change`, `between_games`), `player?` | 21 |
+| `setup` | `tossWinner`, `choice` (`serve`, `receive`, `end`, `defer`), `firstServer`, `ends` (side at the referee's left), `startingServers` | 17.C.4, 17.C.5 |
+| `game_setup` | `startingServers` for the game, before its first rally | 21.F.3, Case 3-24 |
+| `end_change` | the referee confirms the players changed ends | 21.B, 21.F.2 |
+| `penalty` | `side`, `level` (`verbal`, `technical_warning`, `technical_foul`), `reason`, `player?` | 22.B to 22.I |
+| `retirement` | `side`, `reason`, `player?`, `partnerContinues?` | 23.A, 21.C.9 |
+| `game_forfeit`, `match_forfeit` | `side`, `cause` (`late_arrival`, `conduct`, `equipment`, `other`), `reason` | 18.F, 22.F to 22.K |
+
+Players are indexes into a side's `playerIds` (0 in singles). Refused events (a setup after the first rally, an end change that is not due, a second medical time-out for one player) change nothing and set `note: 'refused'` or `'timeout_refused'`.
+
 | Function | What it gives |
 |---|---|
 | `replay(events, rules, opts?)` | `{ initial, states, final }`: `states[i]` is the state after `events[i]`. `opts.firstServer` picks who serves first in game 1 (default side A) |
 | `applyEvent(state, event, rules, opts?)`, `initialState(rules, opts?)` | One step of the fold, for a live scorer |
-| `undo(events)` | The log without its last rally (timeouts stay). Replay it for the state before, across game and match boundaries |
+| `undo(events)` | The log without its last rally (every other event stays). Replay it for the state before, across game and match boundaries |
+| `undoTo(events, index)`, `describeUndoTo(events, index, rules)` | "Undo to …" (Case 3-26): every rally from `index` on removed, penalties and time-outs kept; "Remove 2 rallies: 4–2–2, 5–2–2" |
+| `withoutEvent(events, clientId)` | The log without one event of any kind (a mistaken penalty or time-out) |
 | `scoreCall(state, rules)` | "6–6–2" (side-out doubles), "7–4" (everything else), "Final" |
 | `resultOf(state)` | The result "Confirm result" stores, or null while live |
-| `walkoverResult(winner, rules)` | Straight games to the target at nil, flagged `walkover` (C-27) |
+| `walkoverResult(winner, rules)` | Straight games to the target at nil, flagged `walkover` (C-27), `outcome: 'walkover'` |
+| `withdrawalResult(winner, rules, reason)` | Every game not played 0–0, `outcome: 'withdrawn'` (23.B.4) |
 | `resultFromGames(games, rules)` | A corrected or desk-entered result, or the reason the scores cannot be right (audit question 5) |
-| `summary(result, names)` | "Sen / Mehta won 2–0, 11–5, 11–8" |
+| `summary(result, names)` | "Sen / Mehta won 2–0, 11–5, 11–8"; "…, Das / Roy retired"; "won by forfeit"; "won, Das / Roy withdrew" |
 | `stats(events, rules, opts?)` | Rallies won, points, points on serve, longest run, side-outs |
 | `momentum(events, n = 24)` | Winners of the last `n` rallies, oldest first |
 | `mergeQueue(serverLog, queue)` | Offline queue merged by `clientId` and `seq`: duplicates dropped, order restored, idempotent |
 | `defaultRules(format)` | L-10 defaults: doubles side-out to 11, best of 3; singles rally to 15, one game |
 | `gamesNeeded(rules)`, `firstServerOfGame(i, opts?)`, `usesServerNumber(rules)` | Small helpers |
+| `endChangeAtFor(target)`, `timeoutsForTarget(target)`, `timeoutSecondsFor(kind, rules)` | 21.B (4, 6, 8, 11), 21.A (2, 2, 3), 21.A.5 to 21.F.1 (60 s, 15 min, as needed, 1 and 2 min) |
+| `isGameWon(points, rules)`, `winningScore(loser, rules)` | Win by `winBy` or the golden point (`goldenPointAt`, IPA FAQ Q16); the score a retirement gives the opponent (23.A.4) |
 
 ```ts
 import { defaultRules, mergeQueue, replay, resultOf, undo } from '@/lib/scoring';
@@ -38,7 +58,9 @@ final.matchOver ? resultOf(final) : null;          // what "Confirm result" stor
 const before = replay(undo(log), rules).final;     // undo is replay of n-1
 ```
 
-State after each event carries: `points`, `gamesWon`, `games`, `gameNumber`, `server`, `serverNumber`, `serviceCourt`, `call`, `sideOuts`, `gameOver`, `gameEnded`, `matchOver`, `winner`, `timeouts`, `timeoutsLeft`, `counted`, `note`. The engine reproduces all 22 browser-verified vectors (377 states) of `reference/prototype-data/scoring-golden.json`.
+State after each event carries: `points`, `gamesWon`, `games`, `gameNumber`, `server`, `serverNumber`, `serviceCourt`, `call`, `sideOuts`, `gameOver`, `gameEnded`, `matchOver`, `winner`, `timeouts`, `timeoutsLeft`, `counted`, `note`; players and positions `gameFirstServer`, `startingServers`, `servingPlayer`, `receivingPlayer`, `courtSides[side][player]`, `offCourt`, `setup`; ends `ends` (side at the referee's left), `endChangeAt`, `endChangeDue`, `endChangePassed`, `gameRallies`; time-outs `timeoutsUsed[kind]`, `medicalTimeoutsLeft[side][player]`, `activeTimeout`; conduct and outcome `penalties`, `conduct[side]`, `forfeits`, `outcome`, `outcomeReason`. The engine reproduces all 22 browser-verified vectors (377 states) of `reference/prototype-data/scoring-golden.json`.
+
+Rules in short: positions follow each side's score and starting server (5.B.3); after a side out the player on the right serves, under rally scoring too (14.A.4); the ends change between games and, in a one-game match or the deciding game, at `endChangeAt` (from the target unless set; none in the deciding game after a late-arrival forfeit of game 1); a missed change stays due until confirmed; a technical foul takes a point from the offender or gives one to the opponent at zero, keeps the server and can end the game (22.E); a second verbal warning is a technical warning, a second technical warning a technical foul, a warning and a foul (or three warnings) a game forfeit, a second foul or anything after a conduct game forfeit a match forfeit; a game forfeit writes the game at the target to nil, a match forfeit every game, a retirement keeps the retiring side's score and gives the opponent a winning one. `timeoutsPerGame` is a rule setting: fill it with `timeoutsForTarget(target)` when the target changes.
 
 ## standings
 
@@ -48,7 +70,11 @@ State after each event carries: `points`, `gamesWon`, `games`, `gameNumber`, `se
 | `leagueStandings(teamIds, ties, options?)` | League table from ties (adds drawn, matches for and against) |
 | `tieResult(matches)` | Matches, games and points of one league tie and its winner (null for a draw) |
 
-Order: table points (2 a win by default); head to head only when exactly two rows are level; then game difference, point difference, points scored; then `options.manualOrder`; rows nothing separates are marked `unresolved` and listed by id. Leagues put match difference first. `options.qualifiers` sets how many rows go through. Walkovers count as recorded.
+Order (D-21, 15.B.4, the only order): table points (matches won; 2 a win by default); then among the level rows head to head among all of them (wins minus losses), point difference over all games, point difference in the head-to-head games, point difference against the rows with the next-highest number of wins, points scored. The first criterion that separates any of them ranks them all; rows still level are ranked again from head to head among themselves. Then `options.manualOrder`; rows nothing separates are `unresolved`, listed by id. Leagues use the same order on ties (match and game difference are shown, not used). `options.removed` (and any side that withdrew, `outcome: 'withdrawn'`) is listed last with no results counted for anyone and never qualifies (15.B.4.a). `options.qualifiers` sets how many rows go through. Walkovers and forfeits count as recorded.
+
+| Function | What it gives |
+|---|---|
+| `rankAcrossPools(rows, options?)` | Rows of different pools ranked against each other: matches won, then point difference and points scored only when the pools are the same size (15.B.4.c, f), then the organiser |
 
 ```ts
 import { standings } from '@/lib/standings';
@@ -71,7 +97,7 @@ rows[0]; // { id, rank: 1, played, won, lost, gameDiff, pointDiff, tablePoints, 
 | `advance(bracket, matchId, winner)` | Records a winner and moves them on (the loser too, into a third-place match) |
 | `setSlot(bracket, matchId, side, entryId)` | Hand edit; clears results that depended on the slot |
 
-`options.thirdPlace` adds a third-place match (off by default).
+`options.thirdPlace`: `none` (default, or `false`), `match` (or `true`) for a match between the losing semi-finalists, or `consolation` for 15.B.2: every loser before the final plays on in `bracket.consolation` (first-round losers meet, each later round's losers join from the other half, the last two play for third; byes pass straight through).
 
 ```ts
 import { advance, advancers, groupKnockout, makeGroups, placeQualifiers } from '@/lib/draw';
@@ -87,11 +113,11 @@ bracket = advance(bracket, 'r1m1', 0);                   // winner is now in r2m
 | Function | What it gives |
 |---|---|
 | `buildSchedule(fixtures, config)` | Slots from each day's first match time, the match length and the courts; what does not fit is `unscheduled` |
-| `findClashes(slots, options?)` | Court clashes, a player or team on two courts, back-to-back matches |
+| `findClashes(slots, options?)` | Court clashes, a player or team on two courts, back-to-back matches, and `rest` under `minRestMinutes` (default 10, 21.G) |
 | `moveSlot(slots, fixtureId, to, options?)` | The moved schedule and the clashes the move causes (the move is still made) |
 | `daySummary(matches, now)` | Played of total, on court, next start, on time or late by N minutes |
 
-Nobody is put on two courts at once; a match is played back to back only when the court would otherwise stay empty; play never runs past a day's end.
+Nobody is put on two courts at once; a match whose players have had less than `minRestMinutes` (default 10) is played only when the court would otherwise stay empty; play never runs past a day's end.
 
 ```ts
 import { buildSchedule, moveSlot } from '@/lib/schedule';
@@ -107,7 +133,8 @@ moved.clashes; // [] or [{ type: 'participant', fixtureIds, participants }]
 |---|---|
 | `lineupWindow(tieStart, options?)` | Opens 30 minutes before the tie, closes at its start; derived from the start, so it moves with the tie |
 | `windowState(now, tieStart, options?)` | `state`, `msUntilOpen`, `msLeft`, and `progress` for the countdown ring |
-| `walkoverState(now, calledAt, options?)` | Whether the organiser may award a walkover (10 minutes after the call) and the time left |
+| `forfeitState(now, calledAt, rules, options?)` | Late arrival (D-22, 18.F) from the call: `available` `none`, `game_forfeit` (10 minutes, multi-game) or `match_forfeit` (15 minutes; 10 in a one-game match); `extendedMinutes` for the director's delay (16.M); never automatic |
+| `walkoverState(now, calledAt, options?)` | L-10's one-step walkover, kept until the mock moves to `forfeitState` |
 | `validateLineup(picks, squad, tieMatches)` | Typed errors; an empty list means the lineup can be submitted |
 | `lineupStatus(phase, submitted)` | `not_open`, `to_submit`, `submitted`, `locked` or `missing` (never an automatic forfeit) |
 | `removeFromLineup(picks, playerId)` | Picks with that player's matches cleared, and which matches |

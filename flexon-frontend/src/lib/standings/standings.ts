@@ -1,6 +1,8 @@
-import type { Pair, StandingRow, StandingsMatch, StandingsOptions } from '@/contract/rules';
+import type { Pair, Side, StandingRow, StandingsMatch, StandingsOptions } from '@/contract/rules';
 
 import { buildTable } from './table';
+
+const otherSide = (side: Side): Side => (side === 0 ? 1 : 0);
 
 export const sumGames = (games: readonly Pair[]): Pair =>
   games.reduce<Pair>((sum, g) => [sum[0] + g[0], sum[1] + g[1]], [0, 0]);
@@ -24,7 +26,7 @@ export function standings(
     matches: [0, 0] as Pair,
     games: m.result.gamesWon,
     points: sumGames(m.result.games),
-    withdrew: m.result.outcome === 'withdrawn' ? (m.result.winner === 0 ? 1 : 0) : null,
+    withdrew: m.result.outcome === 'withdrawn' ? otherSide(m.result.winner) : null,
   }));
   return buildTable(entryIds, contests, options).map((row) => ({
     id: row.id,

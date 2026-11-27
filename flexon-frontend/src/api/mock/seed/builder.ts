@@ -133,6 +133,8 @@ export function createBuilder(now: Date) {
     outbox: [],
     audit: [],
     enquiries: [],
+    media: [],
+    mediaData: {},
     settings: {
       loginCodes: {
         channels: [

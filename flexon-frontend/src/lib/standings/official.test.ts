@@ -162,6 +162,11 @@ describe('15.B.4.a: withdrawn, retired or forfeited teams', () => {
     expect(rows.find((r) => r.id === 'D')).toMatchObject({ removed: false, played: 0 });
   });
 
+  it('removes side B when side B withdrew', () => {
+    const withdrawn = { id: 'dc', sides: ['D', 'C'] as [string, string], result: withdrawalResult(0, { bestOf: 1 }, 'Left the event') };
+    expect(standings(['A', 'B', 'C', 'D'], [...played, withdrawn]).find((r) => r.id === 'C')?.removed).toBe(true);
+  });
+
   it('lists several removed teams by id at the bottom', () => {
     expect(ids(standings(['C', 'A', 'B'], played, { removed: ['C', 'A'] }))).toEqual(['B', 'A', 'C']);
   });

@@ -17,13 +17,15 @@ function slotStarts(config: ScheduleConfig): number[] {
  * Puts fixtures on courts, slot by slot, from the first match time of each day.
  *
  * - Nobody is on two courts at once (the prototype's generator double-booked).
- * - A match whose players have just come off court waits when another match
- *   can go on; it is played back to back only when the court would stay empty.
+ * - A match whose players have had less than `minRestMinutes` (21.G: 10)
+ *   waits when another match can go on; it is played without the rest only
+ *   when the court would stay empty.
  * - A fixture with `after` starts only when the fixtures that feed it are over.
  * - Fixtures are taken in the order given; what does not fit is `unscheduled`.
  */
 export function buildSchedule(fixtures: readonly ScheduleFixture[], config: ScheduleConfig): Schedule {
   const length = config.matchMinutes * MINUTE;
+  const minRest = (config.minRestMinutes ?? 10) * MINUTE;
   const known = new Set(fixtures.map((f) => f.id));
   const endOf = new Map<string, number>();
   const lastEnd = new Map<string, number>();
@@ -36,7 +38,7 @@ export function buildSchedule(fixtures: readonly ScheduleFixture[], config: Sche
     const fed = (f: ScheduleFixture) =>
       (f.after ?? []).every((id) => !known.has(id) || (endOf.get(id) ?? Infinity) <= start);
     const free = (f: ScheduleFixture) => f.participants.every((p) => !playing.has(p));
-    const rested = (f: ScheduleFixture) => f.participants.every((p) => lastEnd.get(p) !== start);
+    const rested = (f: ScheduleFixture) => f.participants.every((p) => start - (lastEnd.get(p) ?? -Infinity) >= minRest);
 
     for (let court = 1; court <= config.courts; court++) {
       const ready = waiting.filter((f) => fed(f) && free(f));

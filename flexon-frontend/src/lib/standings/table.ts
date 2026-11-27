@@ -109,7 +109,7 @@ const blank = (id: string): Tally => ({
 export function buildTable(
   ids: readonly string[],
   contests: readonly Contest[],
-  options: StandingsOptions = {},
+  options: StandingsOptions,
 ): Ranked[] {
   const { pointsPerWin = 2, pointsPerDraw = 1, qualifiers = 2, manualOrder = [], removed = [] } = options;
   const known = new Set(ids);

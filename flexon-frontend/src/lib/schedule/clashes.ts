@@ -4,11 +4,13 @@ const MINUTE = 60_000;
 
 /**
  * Every clash in a schedule: two matches on one court at once, one player or
- * team on two courts at once, or one player or team with no rest between two
- * matches. Each pair of fixtures is listed once per kind, the earlier first.
+ * team on two courts at once, one player or team with no rest between two
+ * matches, or with less than the minimum rest (21.G). Each pair of fixtures
+ * is listed once per kind, the earlier first.
  */
 export function findClashes(slots: readonly ScheduleSlot[], options: ClashOptions = {}): Clash[] {
   const rest = (options.restMinutes ?? 0) * MINUTE;
+  const minRest = (options.minRestMinutes ?? 10) * MINUTE;
   const timed = slots
     .map((slot) => ({ slot, start: Date.parse(slot.startsAt), end: Date.parse(slot.endsAt) }))
     .sort((x, y) => x.start - y.start || (x.slot.fixtureId < y.slot.fixtureId ? -1 : 1));
@@ -27,6 +29,8 @@ export function findClashes(slots: readonly ScheduleSlot[], options: ClashOption
         clashes.push({ type: 'participant', fixtureIds, court: null, participants: shared });
       } else if (second.start - first.end <= rest) {
         clashes.push({ type: 'back_to_back', fixtureIds, court: null, participants: shared });
+      } else if (second.start - first.end < minRest) {
+        clashes.push({ type: 'rest', fixtureIds, court: null, participants: shared });
       }
     }
   });

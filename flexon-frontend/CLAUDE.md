@@ -64,8 +64,8 @@ Specialists never spawn other specialists and never commit.
 13. **No secrets, no model identifiers** in files or commits. No real network calls from the mock.
 14. **Context.** If your context is filling up, update `docs/progress.md` first so a fresh session can resume.
 
-## Rules of the game (defaults, editable per category)
-Doubles: best of 3 to 11, side-out scoring, start 0-0-2. Singles: 1 game to 15, rally scoring. Win by 2. Table: 2 points a win; ties by head to head (two-way only), game difference, point difference. Knockout: group winners meet runners-up from another group. Walkover 10 minutes after the call. Lineup window: opens 30 minutes before the tie, closes at the start, moves with the tie. Details and state machines: `docs/state-machines.md`.
+## Rules of the game (official USA Pickleball 2026 rulebook, adopted by the IPA; defaults editable per category)
+Doubles: best of 3 to 11, side-out scoring, start 0-0-2. Singles: 1 game to 15, rally scoring. Win by 2 (golden point optional). Ends change between games and at 6, 8 or 11 in a single or deciding game. Time-outs: 2 a game (3 in games to 21) plus medical, referee, equipment kinds. Conduct: warnings and technical fouls change the score. Table: matches won; ties by the official order (D-21: withdrawn removed, head to head among all tied, point difference, head-to-head point difference, against the next team, points scored). Late arrival from the call: game forfeit at 10 minutes, match forfeit at 15 (D-22). Knockout: group winners meet runners-up from another group. Lineup window: opens 30 minutes before the tie, closes at the start, moves with the tie. Rulebooks: `reference/docs/rules/`; analysis: `docs/rules/rules-analysis.md`; state machines: `docs/state-machines.md`.
 
 ## Roles
 Organiser: everything; only organisers correct results, and every correction is logged. Referee: court + 4-digit PIN, scores the live match on their court only. Team owner: own team only; lineup hidden from the other team until the start. Player: own entries. The mock enforces these exactly as RLS will.
