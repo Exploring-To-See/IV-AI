@@ -65,3 +65,14 @@ export async function playerEnters(page: Page, who: { mobile: string; name?: str
   });
   return id;
 }
+
+/** Organiser calls through the API (test hook), each of which must succeed. */
+export async function asOrganiserDo(page: Page, calls: ((api: Awaited<ReturnType<typeof import('../../src/api/mock/__tests__/harness').createTestMock>>['api']) => Promise<{ ok: boolean; error?: { message: string } }>)[]): Promise<void> {
+  await backend(page, async (mock) => {
+    await mock.organiser();
+    for (const call of calls) {
+      const r = await call(mock.api);
+      if (!r.ok) throw new Error(r.error?.message ?? 'refused');
+    }
+  });
+}

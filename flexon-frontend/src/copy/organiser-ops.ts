@@ -346,6 +346,7 @@ export const orgOps = {
     paymentsMeta: 'Razorpay, fees, invoices',
     enquiries: 'Enquiries',
     enquiriesMeta: 'From Builds, Events and Venues',
+    enquiriesCount: (n: number) => `${plural(n, 'enquiry', 'enquiries')} received`,
     theme: 'Theme',
     themeOptions: { light: 'Light', dark: 'Dark', system: 'System' },
     logout: 'Log out',

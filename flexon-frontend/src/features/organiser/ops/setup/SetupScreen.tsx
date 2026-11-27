@@ -5,7 +5,7 @@
 import { useRouter, type Href } from 'expo-router';
 import { View } from 'react-native';
 
-import { useSession } from '@/api/hooks';
+import { useApiQuery, useSession } from '@/api/hooks';
 import { orgOps } from '@/copy/organiser-ops';
 import { useTheme, type ThemePreference } from '@/theme';
 import { Button, Row, Screen, Seg, Text, type IconName } from '@/ui';
@@ -22,6 +22,9 @@ export function SetupScreen() {
   const router = useRouter();
   const { logout } = useSession();
   const { preference, setPreference } = useTheme();
+  // The API has no "new" flag on an enquiry, so the row shows how many have come in.
+  const enquiries = useApiQuery('enquiries', 'list', { limit: 1 });
+  const received = enquiries.data?.total ?? 0;
   const out = async () => {
     await logout.mutateAsync().catch(() => undefined);
     router.replace('/organiser');
@@ -34,7 +37,14 @@ export function SetupScreen() {
       <View className="mt-4 gap-10 lg:flex-row">
         <View role="list" className="border-t border-line lg:flex-1">
           {ITEMS.map((item) => (
-            <Row key={item.key} title={item.title} meta={item.meta} icon={item.icon} onPress={() => router.navigate(item.href)} testID={`setup-${item.key}`} />
+            <Row
+              key={item.key}
+              title={item.title}
+              meta={item.key === 'enquiries' && received > 0 ? `${item.meta}. ${orgOps.setup.enquiriesCount(received)}` : item.meta}
+              icon={item.icon}
+              onPress={() => router.navigate(item.href)}
+              testID={`setup-${item.key}`}
+            />
           ))}
         </View>
         <View className="gap-6 lg:w-[340px]">

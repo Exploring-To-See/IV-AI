@@ -24,7 +24,7 @@ test('ORG-045 money tiles and places', async ({ page }, info) => {
   await scopeTo(page, 'Diwali Doubles Bash 2026');
   const sums = await peek(page, async (mock) => {
     await mock.organiser();
-    const list = await mock.api.payments.list({ tournamentId: 'diwali', limit: 200 });
+    const list = await mock.api.payments.list({ tournamentId: 'diwali', limit: 100 });
     const paid = list.ok ? list.data.items.filter((p) => p.status === 'paid' || p.status === 'refunded') : [];
     return { collected: paid.reduce((n, p) => n + p.amountPaise, 0), fees: paid.reduce((n, p) => n + p.gatewayFeePaise, 0) };
   });
@@ -57,7 +57,7 @@ test('ORG-045 money tiles and places', async ({ page }, info) => {
   // 6. A desk payment adds to collected and nothing to fees.
   const desk = await peek(page, async (mock) => {
     await mock.organiser();
-    const p = await mock.api.payments.list({ tournamentId: 'diwali', limit: 200 });
+    const p = await mock.api.payments.list({ tournamentId: 'diwali', limit: 100 });
     return p.ok ? p.data.items.filter((x) => x.method === 'desk').every((x) => x.gatewayFeePaise === 0) : false;
   });
   expect(desk).toBeTruthy();
