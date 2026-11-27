@@ -98,9 +98,9 @@ flowchart LR
   sys_kit["System: kit, shell and platform<br/>24 features, 1 proposed"]
   sys_data["System: contract, mock and data<br/>16 features"]
   sys_engines["System: engines<br/>13 features"]
-  play["Play<br/>56 features, 1 proposed"]
+  play["Play<br/>56 features"]
   referee["Referee<br/>23 features"]
-  organiser["Organiser<br/>83 features, 9 proposed"]
+  organiser["Organiser<br/>83 features"]
   owner["Team owner<br/>17 features"]
   eco["Home and ecosystem<br/>8 features"]
   matchday["Matchday<br/>6 features"]
@@ -550,7 +550,6 @@ flowchart LR
   PLAY_036 --> NEW_002
   ORG_001 --> NEW_002
   OWN_001 --> NEW_002
-  class PLAY_046 proposed;
   class NEW_027,ORG_001,OWN_001,SYS_001,SYS_003,SYS_004,SYS_006,SYS_007,SYS_008,SYS_012,SYS_015,SYS_016,SYS_018,SYS_021,SYS_022,SYS_023,SYS_028,SYS_029,SYS_030,SYS_032,SYS_039,SYS_060,SYS_062 outside;
 ```
 
@@ -956,7 +955,6 @@ flowchart LR
   OWN_009 --> ORG_055
   ORG_049 --> ORG_056
   ECO_007 --> ORG_056
-  class ORG_070,ORG_071,ORG_072,ORG_073,ORG_074,ORG_075,ORG_076,ORG_077,ORG_078 proposed;
   class ECO_007,OWN_009,PLAY_004,PLAY_009,PLAY_010,PLAY_011,PLAY_012,PLAY_013,PLAY_020,PLAY_026,PLAY_027,PLAY_029,PLAY_030,PLAY_033,PLAY_036,PLAY_038,REF_001,REF_004,SYS_003,SYS_004,SYS_006,SYS_007,SYS_012,SYS_016,SYS_017,SYS_018,SYS_019,SYS_020,SYS_022,SYS_023,SYS_027,SYS_033,SYS_038,SYS_039,SYS_060,SYS_062,SYS_063 outside;
 ```
 
@@ -1209,7 +1207,7 @@ Topological: every feature comes after everything it depends on. Inside a phase 
 96. `PLAY-043` Enter step 2: photo upload, emergency contact and club or academy when the organiser switches them on. Owner: ui-builder. After: PLAY-027, SYS-060.
 97. `PLAY-044` Entering a singles category: four steps, no partner step. Owner: ui-builder. After: PLAY-028, PLAY-031.
 98. `PLAY-045` Me: edit my details (name, area, photo) and change my mobile number with a new code. Owner: ui-builder. After: PLAY-037.
-99. `PLAY-046` Partner hold countdown on My entries, and resend the partner link (player and organiser) (proposed). Owner: ui-builder. After: PLAY-034, PLAY-038.
+99. `PLAY-046` Partner hold countdown on My entries, and resend the partner link (player and organiser). Owner: ui-builder. After: PLAY-034, PLAY-038.
 
 #### Phase 5: referee (21)
 
@@ -1310,15 +1308,15 @@ Topological: every feature comes after everything it depends on. Inside a phase 
 191. `ORG-067` Withdraw an entry from a category in play: its remaining matches are withdrawn and it leaves the standings and qualification (D-21). Owner: ui-builder. After: ORG-030, SYS-016, PLAY-012.
 192. `ORG-068` Wizard step 4 additions (D-23): win by 2 or golden point, time-outs per game, third place, minimum rest between matches. Owner: ui-builder. After: ORG-016, SYS-062, SYS-063.
 193. `ORG-069` Tournament history and Setup history: the organiser's audit trail with filters. Owner: ui-builder. After: ORG-022, SYS-027.
-194. `ORG-070` Match-day check-in: mark players present at the desk; the court board and Up next show who has arrived (proposed). Owner: ui-builder. After: ORG-028, NEW-013, NEW-014.
-195. `ORG-071` Seeding: set the seed order of a category (Flexon rating by default, reorder by hand) before generating the draw (proposed). Owner: ui-builder. After: ORG-028, ORG-037.
-196. `ORG-072` Duplicate a past tournament as a new draft: categories, format, form and entry rules copied, dates and photos cleared (proposed). Owner: ui-builder. After: ORG-011, ORG-021.
-197. `ORG-073` Export a tournament's entries, form answers and payments as a CSV file (proposed). Owner: ui-builder. After: ORG-028, ORG-045.
-198. `ORG-074` Announcement to a tournament's entrants and followers, sent as an in-site and browser alert (proposed). Owner: ui-builder. After: ORG-022, SYS-023.
-199. `ORG-075` Suspend and resume a live match (rain, light, safety) with the score, server and time-outs kept (proposed). Owner: ui-builder. After: ORG-005, REF-004.
-200. `ORG-076` Postpone or cancel a tournament: new dates or a cancellation, alerts to everyone entered, and refunds in one step (proposed). Owner: ui-builder. After: ORG-024, ORG-048.
-201. `ORG-077` Category eligibility: gender, Flexon rating ceiling and age group, checked when a player enters (proposed). Owner: ui-builder. After: ORG-014, PLAY-026.
-202. `ORG-078` Printable sheets for the venue: draw, schedule by court, and a match scoresheet (proposed). Owner: ui-builder. After: ORG-039, ORG-043, ORG-010.
+194. `ORG-070` Match-day check-in: mark players present at the desk; the court board and Up next show who has arrived. Owner: ui-builder. After: ORG-028, NEW-013, NEW-014.
+195. `ORG-071` Seeding: set the seed order of a category (Flexon rating by default, reorder by hand) before generating the draw. Owner: ui-builder. After: ORG-028, ORG-037.
+196. `ORG-072` Duplicate a past tournament as a new draft: categories, format, form and entry rules copied, dates and photos cleared. Owner: ui-builder. After: ORG-011, ORG-021.
+197. `ORG-073` Export a tournament's entries, form answers and payments as a CSV file. Owner: ui-builder. After: ORG-028, ORG-045.
+198. `ORG-074` Announcement to a tournament's entrants and followers, sent as an in-site and browser alert. Owner: ui-builder. After: ORG-022, SYS-023.
+199. `ORG-075` Suspend and resume a live match (rain, light, safety) with the score, server and time-outs kept. Owner: ui-builder. After: ORG-005, REF-004.
+200. `ORG-076` Postpone or cancel a tournament: new dates or a cancellation, alerts to everyone entered, and refunds in one step. Owner: ui-builder. After: ORG-024, ORG-048.
+201. `ORG-077` Category eligibility: gender, Flexon rating ceiling and age group, checked when a player enters. Owner: ui-builder. After: ORG-014, PLAY-026.
+202. `ORG-078` Printable sheets for the venue: draw, schedule by court, and a match scoresheet. Owner: ui-builder. After: ORG-039, ORG-043, ORG-010.
 
 #### Phase 7: team owner (20)
 

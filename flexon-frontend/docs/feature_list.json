@@ -430,9 +430,9 @@
       "SYS-009"
     ],
     "acceptance": [
-      "1. Run npm test -- src/lib/standings: points are wins times points per win; order is points, then head to head only when exactly two entries are tied, then game difference, point difference, points scored (L-10, audit question 7).",
-      "2. Fixture: three entries that beat each other in a circle are ordered by game difference, and a full tie is returned flagged for an organiser decision.",
-      "3. A walkover counts as a win with straight games at nil (C-27).",
+      "1. Run npm test -- src/lib/standings: points are wins times points per win; the order follows D-21 (USA Pickleball rule 15.B.4), which replaces the head to head, game difference, point difference order of the title: matches won; withdrawn, retired or forfeited teams removed and unable to qualify; head to head among all tied entries (any number); point difference over all games (not compared across pools of unequal size); point difference in head-to-head games; point difference against the entry with the next-highest match wins; points scored. Game difference is never used.",
+      "2. Fixture: three entries that beat each other in a circle are split by point difference over all games, not game difference; the method that breaks the tie ranks all three (D-21), and a tie nothing separates is returned flagged for an organiser decision.",
+      "3. A walkover counts as a win with straight games at nil (C-27). A single late-arrival game or match forfeit counts as that match's result and does not remove the team; an entry withdrawn from the event is removed, listed last with nothing counted, and cannot qualify (D-21, D-E22).",
       "4. The qualifier mark follows the category's \"top N\" setting, not a fixed two rows.",
       "5. League table: a tie is won on matches won, 2 points for a tie won, and Salt Lake Smashers' seeded 2–1 win over Howrah Heat gives them played 1, won 1, 2 points.",
       "6. Negative: an unconfirmed (live or scheduled) match never changes a table."
@@ -492,7 +492,7 @@
       "2. A side that is not known yet carries its source (a group rank, or the winner of a named match).",
       "3. Confirming a result puts the winner into the next round's open side.",
       "4. Correcting a result so the winner changes swaps the advanced entry and returns the later matches that are affected.",
-      "5. Negative: no third-place match is ever created, and building before the groups finish assigns no entries."
+      "5. Negative: with the category's third-place option at none (the default) no third-place match is created, and with it set to match one is (SYS-063, D-23 G-16); building before the groups finish assigns no entries."
     ],
     "status": "todo",
     "evidence": null,
@@ -549,7 +549,7 @@
       "1. Run npm test -- src/lib/window: a tie at 4:00 PM has the window 3:30 to 4:00 PM, and at 3:00 PM it has 2:30 to 3:00 PM (proposal section 8).",
       "2. The state for a given time is not open before 2:30 PM, open at 2:41:18 PM with 18:42 left and progress 0.62, and closed at exactly 3:00 PM.",
       "3. Changing the start recalculates the window; a window that crosses noon is labelled 11:45 AM to 12:15 PM.",
-      "4. Walkover eligibility is false until 10 minutes after the scheduled start and true from then on (L-10, C-27).",
+      "4. Late-arrival forfeits count from the call time (calledAt), not the scheduled start (D-22): in a multi-game match the state is none until 10 minutes after the call, a game forfeit from 10 minutes and a match forfeit from 15; in a one-game match a match forfeit from 10 minutes; an organiser extension moves both steps; a match that was never called offers nothing.",
       "5. Negative: every function takes the time as an argument and none reads a clock."
     ],
     "status": "todo",
@@ -878,7 +878,7 @@
     "acceptance": [
       "1. Run an axe scan on /, /play, /play/match/m101, /play/enter/diwali, /organiser/today, /ref/court/1 and /owner/tie in light and dark: no serious or critical violation.",
       "2. With the keyboard only: follow m104, complete entry step 1 for diwali, and pick a lineup at /owner/lineup; focus is visible at every stop.",
-      "3. Emulate reduced motion: the splash is skipped and no decorative animation runs, while score and state changes still show.",
+      "3. Emulate reduced motion: no decorative animation runs, while score and state changes still show.",
       "4. The score on /play/match/m101 sits in a polite live region and a new point is announced once.",
       "5. On 390 wide screenshots every interactive element measures at least 44 by 44 px.",
       "6. Edge: at 320 wide and at 200% zoom, /play/t/kol26 loses no content and no function."
@@ -906,7 +906,7 @@
       "1. Run npm test -- src/lib/entries: for Diwali's seed the engine gives 18, 14, 11 and 7 taken, 50 of 80 in all, 30 left (C-13).",
       "2. Entry state is not open before the opening date, open between the dates, and closed after the closing date or once closed by hand (C-36).",
       "3. A full category gives a waitlisted entry with its position when the setting is \"Start a waitlist\", and category_full when it is \"Close it\".",
-      "4. When a place frees, the candidate for promotion is the earliest waitlisted entry (audit question 19).",
+      "4. When a place frees, the waitlist is ordered by payment time, then creation time, then id, with unpaid entries after paid ones (D-E10); the place goes to the first complete entry (partner confirmed), and an incomplete entry keeps its position and is the candidate for the next place once its partner confirms (D-18).",
       "5. A partner hold ends 48 hours after it starts; an entry whose hold has ended is moved to the waitlist (audit question 18).",
       "6. Negative: a player who already holds an entry in the category gives duplicate_entry, and a player the category does not admit gives not_eligible."
     ],
@@ -1124,11 +1124,11 @@
       "SYS-008"
     ],
     "acceptance": [
-      "1. In a new browser session open /: a splash shows \"FLEXON\" with \"THE SPORTS ECOSYSTEM\", and within 3 seconds the four pillars are shown without any action.",
-      "2. In a new session open / and tap during the splash: the pillars are shown at once.",
-      "3. Go to /play and back to / in the same session: the splash is not shown again (audit question 29).",
-      "4. Negative: with reduced motion emulated, a new session shows the pillars with no splash.",
-      "5. Negative: opening /play first in a new session shows no splash over the Sports Hub (C-10)."
+      "1. In a new browser session open /: there is no splash (D-12, D-19, APPROVED rule 2); the FLEXON home loads straight into its content, the what is on now band, the four pillars and the enquiry band (NEW-005, ECO-002, ECO-008), with no intro screen and no action needed.",
+      "2. Nothing animates on first open: read document.getAnimations() and take a screenshot at 100, 500 and 1500 ms after load: the screenshots show the same content, and no animation runs except the Live dot pulse that D-19 keeps; no bouncing ball, brand moment, hero rally, line draw-in or band sweep appears.",
+      "3. Go to /play and back to / in the same session, then reload /: the home content is shown at once each time, as on the first open.",
+      "4. Negative: with reduced motion emulated, a new session shows the same home content at once and nothing moves.",
+      "5. Negative: opening /play first in a new session shows the Sports Hub home at once, with no splash or brand moment over it (C-10, D-12)."
     ],
     "status": "todo",
     "evidence": null,
@@ -1437,7 +1437,7 @@
       "SYS-023"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play: the navigation offers Home, Matches, Tournaments and Players, and each leads to its route (/play, /play/matches, /play/tournaments, /play/players); the alert bell and Log in (/play/login) are offered as well.",
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play: the navigation offers Home, Matches, Tournaments and Players, and each leads to its route (/play, /play/matches, /play/tournaments, /play/players); the alert bell and Log in (/play/login) are offered as well, outside the four destinations. No destination is named Events (D-12 replaces the title's tabs Home, Matches, Events, Players and its footer login link).",
       "2. The Matches destination shows the live count 3, equal to the number of live matches the API returns.",
       "3. Log in at /play/login as player Aarav Sen (mobile 98300 12345, code from the demo paste helper). Log in is replaced by his account, which leads to /play/me.",
       "4. Aarav Sen starts with two unread alerts in the seed (D-C7): the bell shows 2. Through the test hook give him one more: the bell shows 3. Open /play/alerts and the bell shows no count.",
@@ -1638,7 +1638,7 @@
     ],
     "acceptance": [
       "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/t/kol26?tab=standings and choose Mixed doubles 3.5, Group A: a table shows played, won, lost, games, points and table points for each pair, with Das / Roy credited with their win over Jain / Pillai (m090).",
-      "2. The rows that go through are marked according to the category's setting (top 2), and a note states the tie-break order: head to head, game difference, point difference.",
+      "2. The rows that go through are marked according to the category's setting (top 2), and a note states the tie-break order of D-21: matches won, then head to head among all tied pairs, point difference over all games, point difference in head-to-head games, point difference against the next-highest pair, points scored; the note does not mention game difference.",
       "3. Choose Men's singles, Group B: a different table is shown.",
       "4. Through the test hook finish and confirm m103 with Das winning: Das's played and won counts in Men's singles Group B rise by one without a reload.",
       "5. Open /play/t/league1?tab=standings: the league table is shown with Salt Lake Smashers on played 1, won 1, 2 points.",
@@ -1697,7 +1697,7 @@
     ],
     "acceptance": [
       "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/t/kol26?tab=rules: the doubles line reads best of 3 games to 11, win by 2, side-out scoring; the singles line reads 1 game to 15, rally scoring, win by 2.",
-      "2. The standings line reads 2 points a win with ties split by head to head, game difference and point difference; the late-arrival line reads walkover 10 minutes after the call.",
+      "2. The standings line reads 2 points a win with ties split by head to head among all tied teams, point difference over all games, head-to-head point difference, point difference against the next-highest team and points scored, with no game difference (D-21); the late-arrival line reads game forfeit 10 minutes after the call, match forfeit at 15 (10 in a one-game match) (D-22).",
       "3. Through the test hook, as organiser set Diwali's points for a win to 3: /play/t/diwali?tab=rules reads 3 points a win after a reload.",
       "4. Negative: the lines come from the tournament: /play/t/league1?tab=rules does not show the Kolkata Open's singles line."
     ],
@@ -1810,10 +1810,10 @@
       "PLAY-017"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/match/m101?tab=live: a momentum strip covers the last 24 rallies and a feed lists rallies newest first, each with its call, who won it and a clock time, plus the line \"Game 1 to Sen / Mehta\".",
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/match/m101: one scroll holds the sections scoreboard, stream, momentum, feed, scorecard and stats, with no Live, Scorecard or Watch tabs (D-12). The momentum section covers the last 24 rallies and the feed section lists rallies newest first, each with its call, who won it and a clock time, plus the line \"Game 1 to Sen / Mehta\".",
       "2. Through the test hook add a rally: a new feed row appears first and the strip gains one mark, with no reload.",
       "3. Through the test hook undo that rally: the row and the mark are removed.",
-      "4. Open /play/match/m090?tab=live: the completed match still shows its rally feed (rallies are kept)."
+      "4. Open /play/match/m090: the completed match still shows its feed section with the rallies (rallies are kept)."
     ],
     "status": "todo",
     "evidence": null,
@@ -1837,10 +1837,10 @@
       "PLAY-017"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/match/m101?tab=card: a table gives each side's score by game (11–5, then the game in play); match stats show points won on serve, rallies won and longest run for both sides.",
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/match/m101 and go to its scorecard and stats sections (one scroll, no Scorecard tab, D-12): a table gives each side's score by game (11–5, then the game in play); match stats show points won on serve, rallies won and longest run for both sides.",
       "2. The format reads best of 3 games to 11, side-out scoring, and the referee reads S. Ghosh.",
       "3. Through the test hook add a rally: rallies won rises by one for that side with no reload.",
-      "4. Open /play/match/m090?tab=card: the table reads 11–7, 11–9 and the stats are filled.",
+      "4. Open /play/match/m090: the scorecard section reads 11–7, 11–9 and the stats section is filled.",
       "5. Negative: /play/match/m104, which has not started, shows no scorecard figures."
     ],
     "status": "todo",
@@ -1864,10 +1864,10 @@
       "PLAY-017"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/match/m101?tab=watch: an embedded YouTube player for Court 1's stream link is shown, and the score is shown beside or under it, not over the video (C-38).",
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/match/m101: its stream section (one scroll, no Watch tab, D-12) holds an embedded YouTube player for Court 1's stream link, and the score is shown beside or under it, not over the video (C-38).",
       "2. Through the test hook add a rally: the score next to the player changes with no reload and the player is not reloaded.",
-      "3. Negative: through the test hook, as organiser clear Court 2's stream link: /play/match/m102?tab=watch says there is no stream for this court and shows no player.",
-      "4. Edge: offline, the Watch tab shows a message in place of the player and the scoreboard still shows the last score."
+      "3. Negative: through the test hook, as organiser clear Court 2's stream link: the stream section of /play/match/m102 says there is no stream for this court and shows no player.",
+      "4. Edge: offline, the stream section shows a message in place of the player and the scoreboard still shows the last score."
     ],
     "status": "todo",
     "evidence": null,
@@ -2280,7 +2280,7 @@
       "3. Verify the mobile 98300 40097 with the demo code and confirm: a success message is shown; for Aarav Sen at /play/me the entry moves from waiting for the partner to waiting for approval.",
       "4. Negative: a link with a changed token shows an invalid-link message and no entry details.",
       "5. Negative: verifying with another mobile is refused.",
-      "6. Edge: advance the clock 49 hours before confirming: the link says the hold has ended, the entry is on the waitlist and Aarav Sen has an alert (audit question 18)."
+      "6. Edge: advance the clock 49 hours before confirming: the link says the hold has ended, the entry is on the waitlist, and both Aarav Sen and the organiser have an alert (D-18, audit question 18)."
     ],
     "status": "todo",
     "evidence": null,
@@ -2302,7 +2302,7 @@
       "PLAY-005"
     ],
     "acceptance": [
-      "1. Open /play/login logged out: three roles are offered: Player, Team owner, and Organiser or referee (C-05).",
+      "1. Open /play/login logged out: it asks for a mobile number or an email first (D-12, NEW-002). Choose \"I'm not sure\": three roles are offered: Player, Team owner, and Organiser or referee (C-05).",
       "2. Choose Team owner: the URL is /owner. Go back and choose Organiser or referee: the URL is /organiser.",
       "3. Choose Player: the player login is shown and a control returns to the role choice.",
       "4. Negative: no text on the page uses the single word \"app\" (C-06)."
@@ -2598,10 +2598,10 @@
       "ORG-004"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). Open /organiser/match/m104: it shows the sides, Court 4, 12:30 PM, the referee R. Sarkar, the status Scheduled out of the three steps Scheduled, Live (scoring open), Completed (locked), and the actions Start match and score, Move match and Award walkover.",
-      "2. Open /organiser/match/m101: the status is Live, the scoreboard reads 11–5 and 6–6, and the actions are Score this match, Move match and Award walkover.",
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). Open /organiser/match/m104: it shows the sides, Court 4, 12:30 PM, the referee R. Sarkar, the status Scheduled out of the four steps Scheduled, Called (with the call time), Live (scoring open), Completed (locked) (D-22), and the actions Call to court, Start match and score, Move match and Award forfeit. Choose Call to court: the status reads Called at 12:10 PM.",
+      "2. Open /organiser/match/m101: the status is Live, the scoreboard reads 11–5 and 6–6, and the actions are Score this match, Move match and Award forfeit.",
       "3. Open /organiser/match/m090: the status is Completed, the result reads 11–7, 11–9, and the only result action is Correct the result.",
-      "4. Negative: m090 offers no Start, Move or Award walkover; m104 offers no Correct the result.",
+      "4. Negative: m090 offers no Start, Move or Award forfeit; m104 offers no Correct the result.",
       "5. Negative: /organiser/match/does-not-exist shows the not-found state."
     ],
     "status": "todo",
@@ -2696,12 +2696,12 @@
       "SYS-027"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On /organiser/match/m104 at 12:10 PM there is no \"Walkover available\" notice. Advance the clock to 12:41 PM: the notice is shown (L-10, C-27).",
-      "2. Choose Award walkover, pick Jain / Pillai and give the reason \"Opponents did not arrive\": the status reads Completed, the result is marked as a walkover and reads 11–0, 11–0.",
-      "3. /play/t/kol26?tab=standings, Mixed doubles 3.5 Group A, credits Jain / Pillai with a win; the match history shows the walkover with the reason and S. Mukherjee.",
-      "4. Award a walkover on m107 (singles, 1 game to 15) after its notice shows: the result reads 15–0.",
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). On /organiser/match/m104 at 12:10 PM there is no forfeit notice. Choose Call to court (ORG-066): at 12:19 PM there is still no notice; at 12:20 PM, 10 minutes after the call, \"Game forfeit available\" is shown (D-22).",
+      "2. Advance the clock to 12:25 PM, 15 minutes after the call, with the other side still absent: \"Match forfeit available\" is shown. Choose it, pick Jain / Pillai and give the reason \"Opponents did not arrive\": the status reads Completed, the result is marked as a match forfeit and reads 11–0, 11–0.",
+      "3. /play/t/kol26?tab=standings, Mixed doubles 3.5 Group A, credits Jain / Pillai with a win; the match history shows the forfeit with the reason and S. Mukherjee.",
+      "4. Advance the clock to 2:00 PM and call m107 (singles, 1 game to 15): at 2:10 PM a match forfeit is offered and no game forfeit; awarding it gives a result that reads 15–0 (D-22).",
       "5. Negative: confirming without a reason, or without choosing a side, is refused.",
-      "6. Negative: m090 (completed) offers no Award walkover, and a walkover is never awarded by the clock alone."
+      "6. Negative: m090 (completed) offers no Award forfeit, and a forfeit is never awarded by the clock alone."
     ],
     "status": "todo",
     "evidence": null,
@@ -2931,7 +2931,7 @@
       "2. With the type Singles, step 4 is preset to rally scoring, games to 15 and best of 1 (C-18).",
       "3. With the type League, the stage offers \"Round robin\" and \"Round robin, then playoffs\" (C-19).",
       "4. Set Mixed doubles to rally scoring to 15 as a category override: the Review step and, after publishing, the Rules tab of the public tournament show that line for Mixed doubles only (C-17).",
-      "5. A note states that ties in the table are split by head to head, then game difference, then point difference, and that every game is won by 2.",
+      "5. A note states that ties in the table are split by head to head among all tied teams, then point difference over all games, head-to-head point difference, point difference against the next-highest team and points scored, with no game difference (D-21; the walkthrough p.14 note is superseded), and that every game is won by 2.",
       "6. Negative: with the stage Knockout the groups and qualifiers choices are not offered."
     ],
     "status": "todo",
@@ -3402,7 +3402,7 @@
     ],
     "acceptance": [
       "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Through the test hook fill Diwali Men's doubles 3.5 to 20 of 20 and add two waitlisted entries. Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper).",
-      "2. /organiser/t/diwali Players, Men's doubles 3.5, shows a waitlist with positions 1 and 2 in the order they joined.",
+      "2. /organiser/t/diwali Players, Men's doubles 3.5, shows a waitlist with positions 1 and 2, paid entries first in order of payment time, not of joining (D-E10). Through the test hook mark the partner of position 1 as unconfirmed: it keeps position 1, is marked as waiting for its partner and is skipped for promotion, not moved (D-18); confirm the partner again (test hook) before going on.",
       "3. Withdraw one confirmed entry: the category reads 19 of 20 and the entry at position 1 is offered for promotion.",
       "4. Promote it: it is listed as an entry that holds a place, the category reads 20 of 20, the other waitlisted entry is now position 1, and the promoted player has an alert.",
       "5. The promotion is in the tournament history.",
@@ -3976,7 +3976,7 @@
     "acceptance": [
       "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). /organiser/setup/streams shows one YouTube link field for each court; Courts 1 to 3 are filled and Court 4 is empty.",
       "2. Paste a YouTube live link for Court 4 and save; reload: it is still there, and Court 4's card on /organiser/today says it has a stream.",
-      "3. Clear Court 2's link and save: in a second context /play/match/m102?tab=watch says there is no stream.",
+      "3. Clear Court 2's link and save: in a second context the stream section of /play/match/m102 says there is no stream.",
       "4. Negative: a value that is not a YouTube link is refused with a message and nothing is saved."
     ],
     "status": "todo",
@@ -4095,7 +4095,7 @@
       "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). Advance the clock to 3:00 PM with no lineup from New Town Dinks: /organiser/today flags the tie Salt Lake Smashers v New Town Dinks as \"Lineup missing\" and names the team.",
       "2. The tie's matches cannot be started while a lineup is missing, and the reason is stated.",
       "3. Move the tie to 4:00 PM: the flag clears, both owners have an alert, and /owner/tie for New Town Dinks says the window opens at 3:30 PM; a lineup Salt Lake Smashers had submitted is kept.",
-      "4. Reset and repeat to 3:00 PM, advance to 3:10 PM and award a walkover on each of the three matches to Salt Lake Smashers: the tie reads completed at 3–0 and the league table gives Salt Lake Smashers 2 points.",
+      "4. Reset and repeat to 3:00 PM, call the tie's three matches at 3:00 PM and advance: a game forfeit is offered at 3:10 PM and a match forfeit at 3:15 PM (D-22). Award a match forfeit on each of the three matches to Salt Lake Smashers: the tie reads completed at 3–0 and the league table gives Salt Lake Smashers 2 points.",
       "5. Negative: nothing is forfeited by the clock alone: at 3:30 PM with no action the tie is still flagged and has no result."
     ],
     "status": "todo",
@@ -4269,7 +4269,7 @@
       "2. Tap the Rao / Nair area again: the call reads \"7–6–1\" (their point).",
       "3. In a second context /play/match/m101 shows the same score and call within 2 seconds of each tap, with no reload.",
       "4. Log in at /ref as referee of Court 3 (PIN 2580). On Court 3 (m103, rally scoring) tap Rohan Das's area: the score reads 13–7 and Das serves.",
-      "5. Each tap is stored as its own rally: the feed at /play/match/m101?tab=live gains one row for each tap.",
+      "5. Each tap is stored as its own rally: the feed section of /play/match/m101 gains one row for each tap.",
       "6. Negative: a double tap inside 300 ms counts once, or as two rallies only if both are shown at once; the count on screen always equals the rallies in the feed."
     ],
     "status": "todo",
@@ -4326,7 +4326,7 @@
       "SYS-027"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /ref as referee of Court 1 (PIN 2580). Choose Timeout and pick Sen / Mehta: a 60-second countdown is shown and the scorer shows 1 of 2 timeouts used by that side in this game.",
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /ref as referee of Court 1 (PIN 2580). Choose Time-out, then Standard, and pick Sen / Mehta: a 60-second countdown is shown and the scorer shows 1 of 2 standard time-outs used by that side in this game. This feature is the standard time-out in games to 11 or 15; the other kinds and 3 a game for games to 21 are REF-015 (D-23 G-03, G-04), on the same sheet.",
       "2. The audit log for m101 (test hook) has a timeout entry with the side and the time, and /play/match/m101 shows that a timeout is on.",
       "3. Tap a side while the countdown runs: the rally is scored (the countdown does not block scoring).",
       "4. Advance the clock 60 seconds: the countdown ends by itself.",
@@ -4417,8 +4417,8 @@
     ],
     "acceptance": [
       "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /ref as referee of Court 3 (PIN 2580). While m103 is in play, choosing Confirm locks nothing and says to confirm only once the match is over.",
-      "2. Tap Das three times: the scorer reads Final, Das won 15–7, and \"Confirm result\" is offered.",
-      "3. Choose Confirm result: the scorer shows the result as confirmed and locked, and tapping an area changes nothing.",
+      "2. Tap Das three times: the scorer reads Final, Das won 15–7, and the slide to confirm the result is offered (NEW-022).",
+      "3. Confirm through the slide (drag it to the end) or its keyboard path (focus it, press Enter, then confirm in the dialog) (D-12): the scorer shows the result as confirmed and locked, and tapping an area changes nothing.",
       "4. In a second context /play/match/m103 reads completed at 15–7, and /play/t/kol26?tab=standings, Men's singles Group B, gives Das one more win, with no reload.",
       "5. Log in at /ref as referee of Court 1 (PIN 2580). Finish m101 with Sen / Mehta winning and confirm: /play/t/kol26?tab=bracket names Sen / Mehta in semi-final 1.",
       "6. The audit log has a confirm entry naming the Court 3 referee, and followers of m103 have a result alert.",
@@ -5682,9 +5682,9 @@
     ],
     "acceptance": [
       "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). /organiser/today shows a \"Needs you\" list that includes the entries to review, with their count.",
-      "2. Advance the clock to 12:41 PM without starting m104: the list gains \"Walkover available\" for m104, and activating it opens /organiser/match/m104.",
+      "2. On /organiser/match/m104 choose Call to court at 12:10 PM, do not start it, and return to /organiser/today. Advance the clock to 12:20 PM: the list gains \"Game forfeit available\" for m104; at 12:25 PM the item reads \"Match forfeit available\"; activating it opens /organiser/match/m104. A match that was never called gains no forfeit item (D-22).",
       "3. Through the test hook take the Court 2 referee offline and advance 3 minutes: the list gains an item for Court 2's referee.",
-      "4. Start m104: its walkover item leaves the list with no reload.",
+      "4. Start m104: its forfeit item leaves the list with no reload.",
       "5. Negative: with nothing to do the list shows an empty state."
     ],
     "status": "todo",
@@ -6011,7 +6011,7 @@
       "PLAY-018"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/match/m101?tab=live: the feed holds the summary line \"Game 1 to Sen / Mehta, 11–5\" between the rallies of game 1 and game 2.",
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/match/m101: its feed section holds the summary line \"Game 1 to Sen / Mehta, 11–5\" between the rallies of game 1 and game 2.",
       "2. The momentum strip can show the whole of game 1 (32 rallies), not only the last 24.",
       "3. Through the test hook add five rallies in a row for Rao / Nair: a \"5-point run\" line for Rao / Nair appears with no reload.",
       "4. Negative: undo one of those rallies (test hook): the run line is removed."
@@ -6848,7 +6848,7 @@
       "docs/rules/rules-analysis.md 4.3"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "ORG-071",
@@ -6876,7 +6876,7 @@
       "docs/rules/rules-analysis.md 4.3"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "ORG-072",
@@ -6902,7 +6902,7 @@
       "research §1.6"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "ORG-073",
@@ -6928,7 +6928,7 @@
       "research §1.6"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "ORG-074",
@@ -6954,7 +6954,7 @@
       "decision C-22"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "ORG-075",
@@ -6981,7 +6981,7 @@
       "docs/rules/rules-analysis.md G-10"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "ORG-076",
@@ -7007,7 +7007,7 @@
       "research §1.4"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "ORG-077",
@@ -7034,7 +7034,7 @@
       "docs/rules/rules-analysis.md G-22"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "ORG-078",
@@ -7062,7 +7062,7 @@
       "docs/rules/rules-analysis.md G-18"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "PLAY-046",
@@ -7088,6 +7088,6 @@
       "research §1.4"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   }
 ]

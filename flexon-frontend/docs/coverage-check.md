@@ -888,6 +888,8 @@ Not edited here; each needs the conductor to change the feature.
 18. **PLAY-005** title: "tabs Home, Matches (live count), Events, Players, Log in or Me … role login link in the footer". Fix (**D-12**): four destinations Home, Matches, Tournaments, Players with the bell and Log in in the top bar (the steps already say this).
 19. **REF-006** title and step 1: one kind of time-out, always 2 a game. Not wrong for games to 11, but **D-23** (G-03, G-04) adds kinds and 3 for games to 21; REF-015 extends it. Fix: point REF-006 at REF-015 so the two do not disagree on the sheet.
 
+Applied 27 Nov by the conductor's agent: items 1 to 19.
+
 ---
 
 ## 9. New features appended in this pass
