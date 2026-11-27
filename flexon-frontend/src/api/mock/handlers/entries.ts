@@ -17,7 +17,7 @@ import {
   isCategoryFull,
   isOver,
   newEntry,
-  newTeam,
+  newTeamEntry,
   openOrder,
   paymentOf,
   reviewCount,
@@ -102,20 +102,12 @@ export const entries: Handlers<'entries'> = {
 
     const full = isCategoryFull(db, { tournamentId: tournament.id, categoryId: category.id });
     if (full && controls.whenFull === 'close') fail('category_full', 'This category is full');
-    const entry = newEntry(ctx, {
-      tournamentId: tournament.id,
-      categoryId: category.id,
-      playerIds: category.discipline === 'team' ? [] : [me.id],
-      teamId: null,
-      status: 'pending_payment',
-      wantsPartner: input.wantsPartner,
-      answers: input.answers,
-    });
-    if (category.discipline === 'team' && input.team) {
-      // C-37: the entrant becomes the owner once the entry is confirmed; until then access is off.
-      const team = newTeam(ctx, tournament.id, input.team.name.trim(), user.mobile ? { userId: user.id, name: user.name, mobile: user.mobile } : null, entry.id, false);
-      entry.teamId = team.id;
-    }
+    const made = { tournamentId: tournament.id, categoryId: category.id, status: 'pending_payment' as const, wantsPartner: input.wantsPartner, answers: input.answers };
+    // C-37: the entrant of a league team becomes its owner once the entry is confirmed; until then access is off.
+    const entry =
+      category.discipline === 'team' && input.team
+        ? newTeamEntry(ctx, made, input.team.name.trim(), user.mobile ? { userId: user.id, name: user.name, mobile: user.mobile } : null, false).entry
+        : newEntry(ctx, { ...made, playerIds: [me.id], teamId: null });
     if (input.partner && !input.wantsPartner) invitePartner(ctx, entry, input.partner);
     if (full) {
       // Open point 1: nothing is paid on joining the waitlist.
@@ -205,8 +197,8 @@ export const entries: Handlers<'entries'> = {
     if (players.some((p) => hasEntryIn(db, p.id, category.id))) fail('duplicate_entry', 'One of these players is already entered in this category', 'players');
     const reason = ineligibility(db, category.id, players.map((p) => p.id));
     if (reason) fail('validation', 'This category does not admit this entry', 'players', { reason });
-    const entry = newEntry(ctx, { tournamentId: tournament.id, categoryId: category.id, playerIds: players.map((p) => p.id), teamId: null, status: 'pending_payment' });
-    if (isTeam && input.teamName) entry.teamId = newTeam(ctx, tournament.id, input.teamName, null, entry.id, false).id;
+    const fields = { tournamentId: tournament.id, categoryId: category.id, status: 'pending_payment' as const };
+    const entry = isTeam && input.teamName ? newTeamEntry(ctx, fields, input.teamName, null, false).entry : newEntry(ctx, { ...fields, playerIds: players.map((p) => p.id), teamId: null });
     audit(ctx, 'entry_add', { tournamentId: tournament.id, entryId: entry.id, after: { isPaidAtDesk: input.isPaidAtDesk } });
     if (input.isPaidAtDesk) {
       capture(ctx, entry, 'desk', null);

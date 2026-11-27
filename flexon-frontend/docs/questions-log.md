@@ -16,5 +16,10 @@ Every multiple-choice question asked during the build, with the answer. Target: 
 | 10 | 3 | Languages | English on screen now, every string in one place so Hindi or Bengali can be added later |
 | 11 | 3 | Flexon rating scale | 2.00 to 6.00, the same shape as category skill levels |
 | 12 | 3 | When to ask for browser notification permission | Right after the first Follow, with one line explaining why |
+| 13 | design gate | Which of the three directions to build (A Scorebug, B Pulse, C Court Lines, or the recommended mix B + A's scoreboards) | "Recommended. But somehow our earlier design was better I feel, the link which I gave" |
+| 14 | design gate | Approve the new structure (four Play tabs, bell and Log in in the top bar, no splash, no sport and format funnel, one-scroll match centre, organiser court board) | Approved as shown |
+| 15 | design gate | Name of the public view in the top bar | FLEXON PLAY ("Sports Hub" stays in titles and descriptions) |
+| 16 | design gate | What the earlier design does better | All four: the big blue hero, softer and friendlier shapes, the bold headline type, the overall personality. Plus: matches and tournaments slid sideways to show more, and intricate details Ishan added himself. "When I said improve frontend design I meant offer me different and better visual (design, font, color, motion graphics, new style format, etc.)" |
+| 17 | design gate | How to proceed | A fourth demo: the earlier look, raised in craft, on the new structure, built to the answer above, shown before building |
 
 Unprompted instructions from Ishan (not questions): 26 Nov, "you have the permission to redesign the entire platform ... get it approved by me via photo or artifact demo" → decision L-16.

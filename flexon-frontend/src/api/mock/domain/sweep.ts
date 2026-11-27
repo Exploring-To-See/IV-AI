@@ -5,14 +5,11 @@
  * to the moment it falls due, between the last sweep and now.
  */
 import { channels } from '../../../contract';
-
-import { type Ctx, alertUsers, audit, emit, formOf, ownerOf, tournamentFollowers } from '../ctx';
-import { DAY, venueInstant } from '../time';
-import { HEARTBEAT_MS, placeEntries, windowOf } from '../views';
-import { limitOf } from '../views';
-
 import { places } from '../../../lib/entries';
 import { walkoverState } from '../../../lib/window';
+import { type Ctx, alertUsers, audit, emit, formOf, ownerOf, tournamentFollowers } from '../ctx';
+import { DAY, venueInstant } from '../time';
+import { HEARTBEAT_MS, limitOf, placeEntries, windowOf } from '../views';
 
 import { capture, emitPlaces, setStatus } from './entries';
 import { SCORER_LOCK_MS, lockTie } from './play';
@@ -89,6 +86,13 @@ export function sweep(ctx: Ctx): boolean {
     if (match.status !== 'scheduled') continue;
     const afterMinutes = db.tournaments.find((t) => t.id === match.tournamentId)?.format.walkoverAfterMinutes ?? 10;
     if (due(match.scheduledAt) || due(walkoverState(ctx.at, match.calledAt ?? match.scheduledAt, { afterMinutes }).eligibleAt)) board();
+  }
+  // The seed's scoring devices are the ticker's: while it is on they keep sending heartbeats, so a court
+  // reads offline only when a real device took it over and then went quiet.
+  for (const seen of db.presence) {
+    if (!db.runtime.ticker.isOn || !seen.deviceId.startsWith('device-court-') || now - Date.parse(seen.lastSeenAt) <= 2 * HEARTBEAT_MS) continue;
+    seen.lastSeenAt = ctx.at;
+    changed = true;
   }
   for (const seen of db.presence) {
     if (!due(Date.parse(seen.lastSeenAt) + 3 * HEARTBEAT_MS + 1)) continue;

@@ -1,34 +1,25 @@
 /**
- * The mock adapter. Part 1 ships its data (`./seed`); its behaviour (the in-memory store, permissions, the
- * live-score ticker, the rolling clock, latency and failure switches, test hooks) is part 2. Until then this
- * placeholder has every method of `ApiClient` and answers each with the typed `not_implemented` error, so the
- * build and the adapter switch work.
+ * The mock adapter (L-05): every method of `ApiClient` over an in-memory store seeded with the Kolkata data,
+ * with permissions as row-level security will enforce them, a rolling matchday clock, a live-score ticker,
+ * realtime, tab-to-tab sync and saved snapshots. No network, no key, no secret. See `README.md`.
  */
-import { type Result, err } from '../../contract';
-import { type ApiClient, type ApiNamespace, type RealtimeApi, apiSpec } from '../client';
+import { createMemoryStorage, storage } from '../../storage';
 
-type Method = () => Promise<Result<never>>;
+import { type TabChannel, createMockApi } from './core';
 
-const placeholder = (namespace: ApiNamespace): Record<string, Method> =>
-  Object.fromEntries(
-    Object.keys(apiSpec[namespace]).map((name): [string, Method] => {
-      const method = `${namespace}.${name}`;
-      return [name, async () => err('not_implemented', `${method} is not in the mock adapter yet`, undefined, { method })];
-    }),
-  );
+export { createMockApi } from './core';
+export type { MockControls, MockOptions, MockSnapshot, TabChannel, TabMemory } from './core';
+export { createClock } from './clock';
+export type { Clock } from './clock';
 
-const namespaces = Object.fromEntries(
-  (Object.keys(apiSpec) as ApiNamespace[]).map((namespace) => [namespace, placeholder(namespace)]),
-);
+const isTest = process.env.NODE_ENV === 'test';
+/** A page in a browser, or the native app. Not a unit test, and not the static export rendering pages in Node. */
+const isLive = !isTest && (typeof document !== 'undefined' || (globalThis.navigator as { product?: string } | undefined)?.product === 'ReactNative');
 
-const realtime: RealtimeApi = {
-  subscribe: () => () => {},
-  onStatus: (handler) => {
-    handler('offline');
-    return () => {};
-  },
-};
-
-// shortcut: built by name from `apiSpec`, so the cast is unchecked (contract.test.ts checks every method is
-// there); part 2 replaces it with the real adapter, typed method by method.
-export const mockClient = { adapter: 'mock', ...namespaces, realtime } as unknown as ApiClient;
+/** The instance the web app uses. It does nothing until its first call: no storage, no channel, no timer. */
+export const { client: mockClient, controls: mockControls } = createMockApi({
+  storage: isTest ? createMemoryStorage() : storage,
+  latencyMs: isTest ? 0 : 150,
+  timers: isLive,
+  channel: isLive && typeof BroadcastChannel !== 'undefined' ? () => new BroadcastChannel('flexon-mock') as TabChannel : null,
+});

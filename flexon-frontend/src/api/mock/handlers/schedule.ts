@@ -1,7 +1,7 @@
 /** The schedule: a draft from the confirmed draws, editable, then published as matches (SYS-019, D-C10). */
 import type { z } from 'zod';
 
-import { type Category, type DraftSlotSchema, MatchSchema, type MatchSide, type Round, type ScheduleDraftSchema, type Tournament, channels } from '../../../contract';
+import { type Category, type DraftSlotSchema, MatchSchema, type MatchSide, type Round, ScheduleDraftSchema, type Tournament, channels } from '../../../contract';
 import type { ScheduleFixture } from '../../../contract/rules';
 import { groupFixtures } from '../../../lib/draw';
 import { buildSchedule, findClashes, moveSlot } from '../../../lib/schedule';
@@ -93,7 +93,7 @@ export const schedule: Handlers<'schedule'> = {
       return fixture ? [{ ...slot, categoryId: fixture.category.id, round: fixture.round, sideNames: [entryNameById(db, fixture.sides[0].entryId), entryNameById(db, fixture.sides[1].entryId)] }] : [];
     });
     const draft: Draft = { tournamentId: tournament.id, status: 'draft', firstMatchTime: input.firstMatchTime, matchMinutes: input.matchMinutes, slots, unscheduled: built.unscheduled, clashes: findClashes(slots) };
-    db.runtime.scheduleDrafts[tournament.id] = draft as (typeof db.runtime.scheduleDrafts)[string];
+    db.runtime.scheduleDrafts[tournament.id] = ScheduleDraftSchema.parse(draft);
     return draft;
   },
 

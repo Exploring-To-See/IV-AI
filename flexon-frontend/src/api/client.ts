@@ -287,10 +287,10 @@ export const apiSpec = {
     confirmPartner: write(PartnerTokenInputSchema, EntryViewSchema, player, ['invalid_state', 'not_eligible', 'duplicate_entry']),
     /** "Partners wanted": players who asked the organiser for a partner, when the tournament allows it. */
     listPartnerRequests: read(paged(PartnerRequestFilterSchema.shape), pageOf(PartnerRequestSchema), anyone),
-    /** A desk sign-up; it may go past the category limit. Organiser only. */
-    addAtDesk: write(DeskEntryInputSchema, EntryViewSchema, organiser, ['duplicate_entry']),
+    /** A desk sign-up; it may go past the category limit, and is taken until the category's draw is confirmed. Organiser only. */
+    addAtDesk: write(DeskEntryInputSchema, EntryViewSchema, organiser, ['duplicate_entry', 'invalid_state']),
     /** Changes the partner or the status of an entry; `withdrawn` with `refund` also creates the refund. Organiser only. */
-    edit: write(EditEntryInputSchema, EntryViewSchema, organiser, ['invalid_state']),
+    edit: write(EditEntryInputSchema, EntryViewSchema, organiser, ['invalid_state', 'duplicate_entry', 'category_full']),
     /**
      * Approves or rejects one entry or a selection. Each entry is decided by itself: the answer lists the ones
      * decided and, with its error (`category_full`, `invalid_state`), each one that could not be. A rejection
@@ -332,7 +332,7 @@ export const apiSpec = {
     /** Adds a team, with or without an owner. Organiser only. */
     create: write(CreateTeamInputSchema, TeamViewSchema, organiser, ['conflict', 'category_full']),
     /** Changes a team's name or crest. Owner: own team. Organiser: any. */
-    update: write(UpdateTeamInputSchema, TeamViewSchema, ownerOrOrganiser, ['conflict']),
+    update: write(UpdateTeamInputSchema, TeamViewSchema, ownerOrOrganiser, ['conflict', 'access_paused']),
     /** Removes a team that has not played. Organiser only. */
     remove: write(TeamRefInputSchema, DoneSchema, organiser, ['invalid_state']),
     /** Sets or replaces the owner; the owner logs in with this mobile. Organiser only. */
@@ -340,11 +340,11 @@ export const apiSpec = {
     /** The access switch: off pauses the owner's login. Organiser only. Safe to repeat. */
     setAccess: write(SetTeamAccessInputSchema, TeamViewSchema, organiser),
     /** Adds a player and sends the WhatsApp invite, within the league's squad limit. Owner: own team. Organiser: any. */
-    addSquadPlayer: write(AddSquadPlayerInputSchema, TeamViewSchema, ownerOrOrganiser, ['squad_limit', 'conflict']),
+    addSquadPlayer: write(AddSquadPlayerInputSchema, TeamViewSchema, ownerOrOrganiser, ['squad_limit', 'conflict', 'access_paused']),
     /** Changes a squad player's name, photo or category. Owner: own team. Organiser: any. */
-    updateSquadPlayer: write(UpdateSquadPlayerInputSchema, TeamViewSchema, ownerOrOrganiser),
+    updateSquadPlayer: write(UpdateSquadPlayerInputSchema, TeamViewSchema, ownerOrOrganiser, ['access_paused']),
     /** Removes a squad player and clears them from a submitted lineup (audit question 32). Owner: own team. Organiser: any. */
-    removeSquadPlayer: write(SquadPlayerRefInputSchema, TeamViewSchema, ownerOrOrganiser, ['squad_limit']),
+    removeSquadPlayer: write(SquadPlayerRefInputSchema, TeamViewSchema, ownerOrOrganiser, ['squad_limit', 'access_paused']),
     /** The player confirms the invite from its link and becomes eligible for lineups. Anyone with the link. */
     confirmSquadInvite: write(SquadInviteTokenInputSchema, TeamViewSchema, anyone, ['invalid_state']),
     /** A league's ties, or one team's fixtures, each with its lineup window as it stands now. */
@@ -359,14 +359,14 @@ export const apiSpec = {
     /** Moves a tie; its matches and its lineup window move with it, and both owners are alerted. A taken court is `schedule_clash`. Organiser only. */
     moveTie: write(MoveTieInputSchema, TieViewSchema, organiser, ['invalid_state', 'schedule_clash']),
     /** The owner's "Next tie": the tie, the window state and own lineup. Owner: own team. Organiser: any. */
-    getNextTie: read(TeamRefInputSchema, NextTieSchema, ownerOrOrganiser),
+    getNextTie: read(TeamRefInputSchema, NextTieSchema, ownerOrOrganiser, ['access_paused']),
     /**
      * A team's lineup for a tie. Until the tie starts only that team's owner and organisers get it; everyone
      * else gets null (L-13). From the start it is public.
      */
     getLineup: read(TieTeamInputSchema, LineupSchema.nullable(), anyone),
     /** Submits or replaces the lineup while the window is open. Safe to repeat. Owner: own team. */
-    submitLineup: write(SubmitLineupInputSchema, LineupSchema, owner, ['window_closed', 'lineup_invalid']),
+    submitLineup: write(SubmitLineupInputSchema, LineupSchema, owner, ['window_closed', 'lineup_invalid', 'access_paused']),
     /** Sends a lineup back while the window is open; the owner is alerted (C-25). Organiser only. */
     rejectLineup: write(RejectLineupInputSchema, LineupSchema, organiser, ['window_closed']),
     /** The league table, computed from tie results (C-30). */

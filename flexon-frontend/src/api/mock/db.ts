@@ -94,8 +94,11 @@ export function dbFromSeed(seed: Seed, tickerSeed = 2026): Db {
       codeRequests: [],
       pinAttempts: {},
       demoPins: {},
-      partnerTokens: {},
-      squadTokens: {},
+      // The links of the invites the seed left open, so they can be opened like any other.
+      partnerTokens: Object.fromEntries(seed.entries.filter((e) => e.partnerInvite && e.partnerInvite.confirmedAt === null).map((e) => [`partner-seed-${e.id}`, e.id])),
+      squadTokens: Object.fromEntries(
+        seed.teams.flatMap((team) => team.squad.filter((m) => m.inviteStatus === 'sent').map((m) => [`squad-seed-${team.id}-${m.playerId}`, { teamId: team.id, playerId: m.playerId }])),
+      ),
       scorers: {},
       scoring: {},
       ratingMoves: {},

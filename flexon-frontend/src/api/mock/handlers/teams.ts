@@ -4,7 +4,7 @@ import { roundRobin, seededKnockout } from '../../../lib/draw';
 import { buildSchedule } from '../../../lib/schedule';
 import { canRemoveFromSquad, lineupStatus, removeFromLineup, validateLineup } from '../../../lib/window';
 import { type Ctx, alertUsers, audit, contactOf, emit, entryOf, fail, isOrganiser, need, nextId, nextNumber, nextToken, notify, ownerOf, ownsTeam, page, requireTeamAccess, teamOf, tieOf, tournamentOf } from '../ctx';
-import { emitReviews, findOrCreatePlayer, isOver, newEntry, newTeam } from '../domain/entries';
+import { emitReviews, findOrCreatePlayer, isOver, newTeamEntry } from '../domain/entries';
 import { moveTie } from '../domain/play';
 import { leagueTable, playoffTies } from '../domain/tables';
 import { MINUTE, addDays, daysBetween, iso, venueInstant } from '../time';
@@ -42,7 +42,7 @@ function clearFromLineups(ctx: Ctx, team: Team, playerId: string): void {
 }
 
 /** One tie with a match for each of the league's tie matches, one after the other on one court. */
-function addTie(ctx: Ctx, tournament: Tournament, fields: Pick<Tie, 'round' | 'stage' | 'bracketMatchId' | 'teamAId' | 'teamBId' | 'startsAt' | 'court'>): Tie {
+function addTie(ctx: Ctx, tournament: Tournament, fields: { round: number; stage: Tie['stage']; bracketMatchId: string | null; teamAId: string | null; teamBId: string | null; startsAt: string; court: number }): Tie {
   const { db } = ctx;
   const category = need(tournament.categories[0], 'league category');
   const id = nextId(db, 'tie', 'tie', 2);
@@ -97,10 +97,8 @@ export const teams: Handlers<'teams'> = {
     if (nameTaken(ctx, tournament.id, input.name)) fail('conflict', 'A team with this name is already in the league', 'name');
     if (db.teams.filter((t) => t.tournamentId === tournament.id && !isOver(entryOf(db, t.entryId))).length >= league.teamCount) fail('category_full', 'The league has all its teams');
     // A team the organiser adds is in: its fee stays due until it is paid (audit question 17).
-    const entry = newEntry(ctx, { tournamentId: tournament.id, categoryId: category.id, playerIds: [], teamId: null, status: 'confirmed' });
     const owner = input.owner ? { userId: db.users.find((u) => u.mobile === input.owner?.mobile)?.id ?? null, ...input.owner } : null;
-    const team = newTeam(ctx, tournament.id, input.name.trim(), owner, entry.id, owner !== null);
-    entry.teamId = team.id;
+    const { team, entry } = newTeamEntry(ctx, { tournamentId: tournament.id, categoryId: category.id, status: 'confirmed' }, input.name.trim(), owner, owner !== null);
     if (owner) notify(ctx, { kind: 'owner_invite', channel: 'whatsapp', to: owner.mobile, teamId: team.id });
     audit(ctx, 'team_edit', { tournamentId: tournament.id, teamId: team.id, entryId: entry.id, after: { name: team.name } });
     emit(ctx, channels.tournament(tournament.id), { type: 'updated', tournamentId: tournament.id });
@@ -255,7 +253,7 @@ export const teams: Handlers<'teams'> = {
     if (unscheduled.length > 0) fail('invalid_state', `${unscheduled.length} ties do not fit the league's days`, undefined, { unscheduled: unscheduled.length });
     const made = fixtures.flatMap((fixture) => {
       const slot = slots.find((s) => s.fixtureId === fixture.id);
-      return slot ? [addTie(ctx, tournament, { round: fixture.round, stage: 'round_robin', bracketMatchId: null, teamAId: fixture.a as Tie['teamAId'], teamBId: fixture.b as Tie['teamBId'], startsAt: slot.startsAt, court: slot.court })] : [];
+      return slot ? [addTie(ctx, tournament, { round: fixture.round, stage: 'round_robin', bracketMatchId: null, teamAId: fixture.a, teamBId: fixture.b, startsAt: slot.startsAt, court: slot.court })] : [];
     });
     audit(ctx, 'ties_generate', { tournamentId: tournament.id, after: { ties: made.length } });
     emit(ctx, channels.tournament(tournament.id), { type: 'schedule', tournamentId: tournament.id });
@@ -282,8 +280,8 @@ export const teams: Handlers<'teams'> = {
           round: lastRound + r + 1,
           stage: r === bracket.rounds.length - 1 ? 'final' : 'semi_final',
           bracketMatchId: slot.id,
-          teamAId: (slot.slots[0].entryId as Tie['teamAId']) ?? null,
-          teamBId: (slot.slots[1].entryId as Tie['teamBId']) ?? null,
+          teamAId: slot.slots[0].entryId,
+          teamBId: slot.slots[1].entryId,
           startsAt: iso(venueInstant(date, tournament.format.firstMatchTime, zone)),
           court: (i % tournament.courtCount) + 1,
         });

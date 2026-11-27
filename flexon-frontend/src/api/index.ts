@@ -6,7 +6,7 @@
 import { z } from 'zod';
 
 import type { ApiClient } from './client';
-import { mockClient } from './mock';
+import { type MockControls, mockClient, mockControls } from './mock';
 import { supabaseClient } from './supabase';
 
 export * from './client';
@@ -23,3 +23,9 @@ const adapters: Record<AdapterName, ApiClient> = { mock: mockClient, supabase: s
 
 // shortcut: both adapters are in the bundle; split them by a build-time import once the mock's size shows up in the performance budget (HRD-002).
 export const api: ApiClient = adapters[adapterName(process.env.EXPO_PUBLIC_API_ADAPTER)];
+
+declare global {
+  /** The mock adapter's controls, for Playwright and the browser console. There only while the mock is the adapter. */
+  var __FLEXON_MOCK__: MockControls | undefined;
+}
+if (api === mockClient) globalThis.__FLEXON_MOCK__ = mockControls;

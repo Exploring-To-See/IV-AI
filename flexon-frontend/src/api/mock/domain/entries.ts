@@ -3,7 +3,6 @@
  * the fee is in, the refund a withdrawal or a rejection asks for, the capture the gateway reports.
  */
 import {
-  type CheckoutMethod,
   type Entry,
   EntrySchema,
   type Gender,
@@ -17,6 +16,7 @@ import {
   type Refund,
   RefundSchema,
   type Team,
+  TeamSchema,
   UserSchema,
   channels,
 } from '../../../contract';
@@ -25,8 +25,7 @@ import { gatewayFee, refundDue } from '../../../lib/money';
 
 import { type Ctx, alertUsers, audit, categoryOf, emit, fail, formOf, nextId, nextNumber, nextToken, notify, usersOfEntry } from '../ctx';
 import type { Db } from '../db';
-import { HOUR } from '../time';
-import { iso } from '../time';
+import { HOUR, iso } from '../time';
 import { isEntryPaid, limitOf, placeEntries } from '../views';
 
 /** An entry is over once it is withdrawn or rejected. */
@@ -153,23 +152,26 @@ export function invitePartner(ctx: Ctx, entry: Entry, partner: { name: string; m
   ctx.db.runtime.partnerTokens[nextToken(ctx.db, 'partner')] = entry.id;
 }
 
-export function newTeam(ctx: Ctx, tournamentId: string, name: string, owner: Team['owner'], entryId: string, isAccessOn: boolean): Team {
+/** A league team with the entry that is its place in the league: each names the other, so they are made together. */
+export function newTeamEntry(ctx: Ctx, fields: Pick<Entry, 'tournamentId' | 'categoryId' | 'status'> & Partial<Entry>, name: string, owner: Team['owner'], isAccessOn: boolean): { team: Team; entry: Entry } {
+  const teamId = nextId(ctx.db, 'team', 'team');
+  const entry = newEntry(ctx, { ...fields, playerIds: [], teamId: teamId as Team['id'] });
   const initials = name.split(/\s+/).map((word) => word[0] ?? '').join('').slice(0, 2).toUpperCase() || 'T';
   const tones = ['ball', 'white', 'play', 'builds', 'events', 'venues'] as const;
-  const team: Team = {
-    id: nextId(ctx.db, 'team', 'team') as Team['id'],
-    tournamentId: tournamentId as Team['tournamentId'],
-    entryId: entryId as Team['entryId'],
+  const team = TeamSchema.parse({
+    id: teamId,
+    tournamentId: fields.tournamentId,
+    entryId: entry.id,
     name,
-    crest: { initials, tone: tones[ctx.db.teams.length % tones.length] ?? 'ball' },
+    crest: { initials, tone: tones[ctx.db.teams.length % tones.length] },
     owner,
     isAccessOn,
     squad: [],
     createdAt: ctx.at,
     updatedAt: ctx.at,
-  };
+  });
   ctx.db.teams.push(team);
-  return team;
+  return { team, entry };
 }
 
 // ---------- money ----------
@@ -278,7 +280,7 @@ function recordPayment(ctx: Ctx, entry: Entry, method: Payment['method'], order:
  * The capture the gateway's webhook reports (state machine 5): the one thing that marks an entry paid. A
  * second capture for an entry that is already paid is set aside for a refund at once.
  */
-export function capture(ctx: Ctx, entry: Entry, method: CheckoutMethod | 'desk', order: Order | null): Payment {
+export function capture(ctx: Ctx, entry: Entry, method: Payment['method'], order: Order | null): Payment {
   const { db } = ctx;
   const paid = order ? db.payments.find((p) => p.orderId === order.id) : undefined;
   if (paid) return paid;
