@@ -7,9 +7,9 @@ The typed client that every view reads and writes through (decision L-05): one i
 | `client.ts` | `apiSpec`: the one list of methods (input schema, output schema, who may call it, the error codes it adds). `ApiClient`, both adapters and `docs/api-contract.md` follow from it. Realtime is `realtime.subscribe(channel, handler, onError?)`. |
 | `index.ts` | `api`, the client the web app uses. `EXPO_PUBLIC_API_ADAPTER` picks the adapter at build time: `mock` (default) or `supabase`; any other value stops the first load. |
 | `mock/seed/` | `buildSeed(now)`: the Kolkata dataset as one relational store, true at 12:06 PM on the rolling matchday (D-04, D-C3). Tests in `mock/seed/__tests__`. |
-| `mock/index.ts` | The mock adapter. Its behaviour (store, permissions, live-score ticker, rolling clock, test hooks) is part 2; today it is a typed placeholder that answers `not_implemented`. |
+| `mock/` | The mock adapter: every method over an in-memory store, with permissions as row-level security will enforce them, the rolling clock, the live-score ticker, realtime, tab sync and `mockControls` on `globalThis.__FLEXON_MOCK__`. See `mock/README.md`. |
 | `supabase/` | The stub: every method signed, with a comment naming its tables, RPC or Edge Function, its access rule and its realtime channel. Each throws `NotImplemented`; callers get the typed `not_implemented` error (D-C2). No key, address or token lives here. |
-| `hooks/` | The React hooks views use (part 2). |
+| `hooks/` | The React hooks views use: `ApiProvider`, queries, mutations, `useSession`, `useRallyQueue`, realtime to cache. See `hooks/README.md`. |
 | `__tests__/contract.test.ts` | Both adapters satisfy `ApiClient`; every answer parses against its schema; no response holds a PIN or a code; `docs/api-contract.md` is up to date. |
 
 ## Rules

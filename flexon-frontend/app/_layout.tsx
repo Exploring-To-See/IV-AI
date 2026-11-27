@@ -1,15 +1,15 @@
 import '../global.css';
 
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
 import { Platform, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { ApiProvider } from '@/api/hooks';
 import { ThemeProvider, fontMap, fonts, useTheme } from '@/theme';
 
 // Native: hold the splash until the fonts are in. Web never waits (fonts swap in).
@@ -52,7 +52,6 @@ function Navigation({ children }: { children: ReactNode }) {
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontMap);
-  const [queryClient] = useState(() => new QueryClient());
   const ready = fontsLoaded || fontError !== null;
 
   useEffect(() => {
@@ -68,13 +67,13 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <QueryClientProvider client={queryClient}>
+        <ApiProvider>
           <ThemeProvider>
             <Navigation>
               <Stack screenOptions={{ headerShown: false }} />
             </Navigation>
           </ThemeProvider>
-        </QueryClientProvider>
+        </ApiProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

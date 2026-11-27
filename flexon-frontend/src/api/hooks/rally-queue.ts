@@ -1,0 +1,427 @@
+/**
+ * The referee's offline rally queue (L-12, state machine 6). Every tap is saved to the device first and sent
+ * second; events carry the device's `clientId` and a sequence number, so nothing is lost when the signal
+ * drops and nothing counts twice when it returns. `createRallyQueue` is the queue itself, with no React in
+ * it; `useRallyQueue` gives it to the scorer.
+ */
+import { useEffect, useMemo, useSyncExternalStore } from 'react';
+import { z } from 'zod';
+
+import { type ApiError, type MatchState, type MatchView, type Result, type ScoreEvent, ScoreEventSchema, ScoringRulesSchema, type Side, SideSchema, channels, err } from '../../contract';
+import { MatchEventSchema } from '../../contract/rules';
+import { mergeQueue, replay, undo as undoLast } from '../../lib/scoring';
+import type { Storage } from '../../storage';
+import type { ApiClient } from '../client';
+
+import { useApi, useDeviceStorage } from './provider';
+
+/** The indicator of the scorer (state machine 6, "Indicator"). */
+export type QueueStatus = 'online' | 'offline' | 'syncing' | 'synced' | 'conflict';
+
+export interface RallyQueueState {
+  /** False until the saved queue is read back and the scorer is taken (or found to be offline). */
+  isReady: boolean;
+  status: QueueStatus;
+  /** Events saved on this device that the backend has not accepted yet: "N rallies saved on this phone". */
+  savedCount: number;
+  /** How many saved events the last sync sent: "Sent 2 saved rallies". */
+  sentCount: number;
+  /** What the scorer shows: the replay of the accepted log plus the queue (SYS-015). Null until a log is known. */
+  score: MatchState | null;
+  /** The match is over and nothing waits to be sent: only then is "Confirm result" offered. */
+  canConfirm: boolean;
+  /** Why sending stopped: the PIN session ended (`unauthenticated`), or an error to report (`idempotency_mismatch`). */
+  error: ApiError | null;
+  /** Conflict: the organiser changed the match; this many saved events were set aside, not sent and not deleted. */
+  setAsideCount: number;
+  /** Another tab of this device, or another device, holds the scorer: this one only shows the match. */
+  isReadOnly: boolean;
+  /** False when the device cannot keep the queue through a reload (private browsing): warn before scoring. */
+  isDurable: boolean;
+}
+
+const BATCH = 200;
+const SYNCED_MS = 2500;
+/** Refusals that mean "try again later": nothing is wrong with the queue. */
+const LATER = new Set(['network', 'internal', 'rate_limited', 'not_implemented']);
+/** Refusals that mean the organiser changed the match under the referee. */
+const CONFLICT = new Set(['match_locked', 'scorer_locked', 'forbidden']);
+
+const StoredSchema = z.object({
+  deviceId: z.string(),
+  /** The number the next event takes. */
+  nextSeq: z.number().int(),
+  /** The highest number a send was ever tried for: such an event is undone by an undo event, never by deletion. */
+  attemptedSeq: z.number().int(),
+  events: z.array(ScoreEventSchema),
+  setAside: z.array(ScoreEventSchema),
+  /** The log the backend has accepted, with what a replay needs, so the score shows after a reload while offline. */
+  log: z.array(MatchEventSchema),
+  rules: ScoringRulesSchema.nullable(),
+  firstServer: SideSchema,
+});
+type Stored = z.infer<typeof StoredSchema>;
+
+export interface RallyQueueOptions {
+  client: ApiClient;
+  storage: Storage;
+  matchId: string;
+  deviceId: string;
+  /** The time an event is stamped with. It is shown in the feed and decides nothing. */
+  now?: () => string;
+  /** Takes the device-wide lock for this match, or answers false when another tab has it. */
+  lock?: (name: string) => Promise<boolean>;
+  schedule?: (run: () => void, ms: number) => void;
+}
+
+/** A timer that never keeps a test run (Node) alive; in a browser it is a plain timeout. */
+function later(run: () => void, ms: number): void {
+  const timer = setTimeout(run, ms) as unknown as { unref?: () => void };
+  timer.unref?.();
+}
+
+export type Tap = { type: 'rally'; winner: Side } | { type: 'timeout'; side: Side };
+
+export function createRallyQueue({ client, storage, matchId, deviceId, now = () => new Date().toISOString(), lock, schedule = later }: RallyQueueOptions) {
+  const key = `rally-queue/${matchId}`;
+  const ids = { matchId, deviceId } as Parameters<ApiClient['scoring']['claim']>[0];
+  let record: Stored = { deviceId, nextSeq: 0, attemptedSeq: -1, events: [], setAside: [], log: [], rules: null, firstServer: 0 };
+  let state: RallyQueueState = { isReady: false, status: 'offline', savedCount: 0, sentCount: 0, score: null, canConfirm: false, error: null, setAsideCount: 0, isReadOnly: false, isDurable: storage.isDurable() };
+  let isFlushing = false;
+  let isRecovering = false;
+  let isStopped = false;
+  let recovered = 0;
+  let saving: Promise<void> = Promise.resolve();
+  const listeners = new Set<() => void>();
+
+  /** The accepted log with the queue on top, as the backend will apply it. */
+  const merged = (): Stored['log'] => record.events.reduce<Stored['log']>((log, event) => (event.type === 'undo' ? undoLast(log) : mergeQueue(log, [event])), record.log);
+  function publish(patch: Partial<RallyQueueState> = {}): void {
+    const score = record.rules ? replay(merged(), record.rules, { firstServer: record.firstServer }).final : null;
+    const next = { ...state, ...patch, savedCount: record.events.length, setAsideCount: record.setAside.length, score };
+    state = { ...next, canConfirm: score?.matchOver === true && record.events.length === 0 && (next.status === 'online' || next.status === 'synced') && !next.isReadOnly };
+    listeners.forEach((tell) => tell());
+  }
+  /** Storage first: resolves once this version of the queue is on the device, rejects if the device refuses. */
+  function save(): Promise<void> {
+    const snapshot = { ...record };
+    const written = saving.then(() => storage.set(key, snapshot));
+    saving = written.catch(() => undefined);
+    return written;
+  }
+  /** Moves events the backend has accepted from the queue into the log. */
+  function accept(lastSeq: number): number {
+    const taken = record.events.filter((e) => e.seq <= lastSeq);
+    const log = taken.reduce<Stored['log']>((all, event) => (event.type === 'undo' ? undoLast(all) : mergeQueue(all, [event])), record.log);
+    record = { ...record, log, events: record.events.filter((e) => e.seq > lastSeq) };
+    return taken.length;
+  }
+  function conflict(error: ApiError): void {
+    record = { ...record, setAside: [...record.setAside, ...record.events], events: [] };
+    isRecovering = false;
+    void save().catch(() => undefined);
+    publish({ status: 'conflict', error });
+  }
+
+  /** The accepted log and the match's rules from the backend. False when it cannot be reached. */
+  async function loadLog(): Promise<boolean> {
+    const match = await client.matches.get({ matchId: ids.matchId });
+    if (!match.ok) return false;
+    const log: Stored['log'] = [];
+    for (let cursor: string | null | undefined; cursor !== null; ) {
+      const page = await client.matches.getFeed({ matchId: ids.matchId, limit: 100, ...(cursor ? { cursor } : {}) });
+      if (!page.ok) return false;
+      log.push(...page.data.items.map((item) => item.event));
+      cursor = page.data.nextCursor;
+    }
+    // The feed is newest first.
+    record = { ...record, log: log.reverse(), rules: match.data.rules, firstServer: match.data.firstServer };
+    return true;
+  }
+
+  async function start(): Promise<void> {
+    const saved = await storage.get(key, StoredSchema).catch(() => null);
+    if (saved && saved.deviceId === deviceId) record = saved;
+    if (lock && !(await lock(`flexon-scorer:${matchId}`))) return publish({ isReady: true, isReadOnly: true, status: 'online' });
+    const claimed = await client.scoring.claim(ids);
+    if (!claimed.ok) {
+      if (CONFLICT.has(claimed.error.code)) {
+        await loadLog();
+        if (record.events.length > 0) return conflict(claimed.error), publish({ isReady: true });
+        return publish({ isReady: true, isReadOnly: true, status: 'online', error: claimed.error });
+      }
+      isRecovering = record.events.length > 0;
+      // Offline at the start: the saved queue and the score it gives are shown as they were (REF-007).
+      return publish({ isReady: true, status: 'offline', error: LATER.has(claimed.error.code) ? null : claimed.error });
+    }
+    const lastSeq = claimed.data.lastSeq ?? -1;
+    if (!(await loadLog())) return publish({ isReady: true, status: 'offline' });
+    // Events whose answer was lost are in the log already: the server's copy wins (D-E04).
+    record = { ...record, events: record.events.filter((e) => e.seq > lastSeq), nextSeq: Math.max(record.nextSeq, lastSeq + 1) };
+    isRecovering = record.events.length > 0;
+    await save().catch(() => undefined);
+    publish({ isReady: true, status: isRecovering ? 'syncing' : 'online', error: null });
+    await flush();
+  }
+
+  /** Sends the queue from its first event, in order, until it is empty or the backend cannot be reached. */
+  async function flush(): Promise<void> {
+    if (isFlushing || isStopped || !state.isReady || state.isReadOnly || state.status === 'conflict' || record.events.length === 0) return;
+    isFlushing = true;
+    if (isRecovering) publish({ status: 'syncing' });
+    try {
+      for (let gaps = 0; record.events.length > 0; ) {
+        const batch = record.events.slice(0, BATCH);
+        record = { ...record, attemptedSeq: Math.max(record.attemptedSeq, batch[batch.length - 1]?.seq ?? -1) };
+        await save().catch(() => undefined);
+        const sent = await client.scoring.submit({ ...ids, events: batch });
+        if (sent.ok) {
+          const count = accept(sent.data.lastSeq ?? -1);
+          if (isRecovering) recovered += count;
+          await save().catch(() => undefined);
+          publish({ error: null });
+          // An answer that accepts nothing would loop for ever: stop and wait for the next trigger.
+          if (count === 0) break;
+          continue;
+        }
+        const { error } = sent;
+        if (CONFLICT.has(error.code)) return conflict(error);
+        if (error.code === 'sequence_gap' && typeof error.params?.lastSeq === 'number' && (gaps += 1) <= 3) {
+          // The server is ahead of or behind this batch: drop what it has, send again from the event after it.
+          accept(error.params.lastSeq);
+          if (record.events.length === 0 || record.events[0]?.seq === error.params.lastSeq + 1) continue;
+        }
+        isRecovering = true;
+        // A code that waiting cannot fix: stop sending, keep the queue, show the error; never guess.
+        isStopped = !LATER.has(error.code) && error.code !== 'unauthenticated';
+        return publish({ status: 'offline', error: LATER.has(error.code) ? null : error });
+      }
+      if (record.events.length > 0) return;
+      if (!isRecovering) return publish({ status: 'online', error: null });
+      isRecovering = false;
+      publish({ status: 'synced', sentCount: recovered, error: null });
+      recovered = 0;
+      schedule(() => {
+        if (state.status === 'synced') publish({ status: 'online' });
+      }, SYNCED_MS);
+    } finally {
+      isFlushing = false;
+    }
+  }
+
+  const refuse = (message: string): Result<never> => err('invalid_state', message);
+  const lastRallies = (log: Stored['log']) => log.filter((e) => e.type === 'rally').reverse();
+
+  /** Saves an event to the device, shows it, then sends. A device that cannot save refuses the tap. */
+  async function add(event: ScoreEvent, nextSeq: number): Promise<Result<RallyQueueState>> {
+    const before = record;
+    record = { ...record, events: [...record.events.filter((e) => e.seq < event.seq), event], nextSeq };
+    try {
+      await save();
+    } catch {
+      record = before;
+      publish();
+      return err('internal', 'This phone could not save the rally. Nothing was scored: keep the score on paper.');
+    }
+    publish();
+    // Offline, a tap is saved and counted only (steps 1 to 3); sending waits for the connection.
+    if (state.status !== 'offline') void flush();
+    return { ok: true, data: state };
+  }
+
+  async function tap(input: Tap): Promise<Result<RallyQueueState>> {
+    if (!state.isReady || state.isReadOnly) return refuse('This device does not hold the scorer');
+    if (state.status === 'conflict') return refuse('The organiser changed this match');
+    if (!state.score) return refuse('The score is not loaded yet');
+    if (state.score.matchOver) return refuse('The match is over: confirm the result, or undo the last rally');
+    if (input.type === 'timeout' && state.score.timeoutsLeft[input.side] === 0) return refuse('That side has no timeout left in this game');
+    const seq = record.nextSeq;
+    return add({ ...input, clientId: `${deviceId}:${matchId}:${seq}`, seq, at: now() }, seq + 1);
+  }
+
+  async function undo(): Promise<Result<RallyQueueState>> {
+    if (!state.isReady || state.isReadOnly || state.status === 'conflict') return refuse('This device does not hold the scorer');
+    const target = lastRallies(merged())[0];
+    if (!target) return refuse('There is no rally to undo');
+    const last = record.events[record.events.length - 1];
+    if (last && last.clientId === target.clientId && last.seq > record.attemptedSeq) {
+      // Never sent: it leaves the queue and its number is free again.
+      const before = record;
+      record = { ...record, events: record.events.slice(0, -1), nextSeq: last.seq };
+      try {
+        await save();
+      } catch {
+        record = before;
+        return err('internal', 'This phone could not save the undo.');
+      }
+      publish();
+      return { ok: true, data: state };
+    }
+    const seq = record.nextSeq;
+    return add({ type: 'undo', undoes: target.clientId, clientId: `${deviceId}:${matchId}:${seq}`, seq, at: now() }, seq + 1);
+  }
+
+  /** Confirm is never queued: it needs a connection and an empty queue (invariant 6). */
+  async function confirm(): Promise<Result<MatchView>> {
+    if (record.events.length > 0 || state.status === 'offline' || state.status === 'syncing') return refuse('Saved rallies must be sent before the result can be confirmed');
+    if (state.status === 'conflict' || state.isReadOnly) return refuse('This device does not hold the scorer');
+    const done = await client.scoring.confirm(ids);
+    if (!done.ok && LATER.has(done.error.code)) publish({ status: 'offline' });
+    return done;
+  }
+
+  /** The connection may be back: the browser says online, the tab has focus again, the PIN was entered again. */
+  async function retry(): Promise<void> {
+    isStopped = false;
+    if (!state.isReady) return;
+    if (state.status === 'offline' && record.events.length === 0 && !state.isReadOnly) {
+      // Nothing saved: the scorer is online again as soon as the backend answers.
+      const claimed = await client.scoring.claim(ids);
+      if (claimed.ok && (record.rules || (await loadLog()))) return publish({ status: 'online', error: null });
+      if (!claimed.ok && CONFLICT.has(claimed.error.code)) return publish({ status: 'online', isReadOnly: true, error: claimed.error });
+      return;
+    }
+    await flush();
+  }
+
+  /** The device lost its connection (the browser says so, or a heartbeat failed). */
+  function wentOffline(): void {
+    if (state.status === 'online' || state.status === 'synced') {
+      isRecovering = true;
+      publish({ status: 'offline' });
+    }
+  }
+  /** Another device took the scorer, or the result was confirmed elsewhere: what is saved is set aside. */
+  function taken(error: ApiError): void {
+    if (state.status !== 'conflict') conflict(error);
+  }
+
+  return {
+    start,
+    tap,
+    undo,
+    confirm,
+    retry,
+    wentOffline,
+    taken,
+    getState: () => state,
+    subscribe: (listener: () => void) => {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
+    },
+  };
+}
+export type RallyQueue = ReturnType<typeof createRallyQueue>;
+
+const DEVICE_KEY = 'api/device-id';
+const HEARTBEAT_MS = 5000;
+
+/** This device's id for scoring: made once and kept, so a reload is the same device to the backend. */
+async function deviceIdOf(storage: Storage): Promise<string> {
+  const kept = await storage.get(DEVICE_KEY, z.string().min(8)).catch(() => null);
+  if (kept) return kept;
+  const made = `device-${globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`}`;
+  await storage.set(DEVICE_KEY, made).catch(() => undefined);
+  return made;
+}
+
+type Locks = { request(name: string, options: { ifAvailable: boolean }, held: (lock: unknown) => Promise<void> | void): Promise<void> };
+/** One tab of a device scores a match; a second tab is read-only, because both would share the queue and its numbers. */
+function tabLock(release: Promise<void>): RallyQueueOptions['lock'] {
+  const locks = (globalThis.navigator as { locks?: Locks } | undefined)?.locks;
+  if (!locks) return undefined;
+  return (name) => new Promise<boolean>((resolve) => void locks.request(name, { ifAvailable: true }, (lock) => (resolve(lock !== null), lock === null ? undefined : release)).catch(() => resolve(true)));
+}
+
+const IDLE: RallyQueueState = { isReady: false, status: 'offline', savedCount: 0, sentCount: 0, score: null, canConfirm: false, error: null, setAsideCount: 0, isReadOnly: false, isDurable: true };
+
+/**
+ * The scorer's queue for one match. `tap`, `undo` and `confirm` answer a `Result`; `status`, `savedCount` and
+ * `sentCount` are the indicator; `canConfirm` says when "Confirm result" may be offered. Pass `court` to send
+ * the referee's heartbeat, which is what the organiser's court board shows the connection from.
+ */
+export function useRallyQueue({ matchId, court }: { matchId: string | null; court?: number }) {
+  const client = useApi();
+  const storage = useDeviceStorage();
+
+  const scorer = useMemo(() => {
+    if (!matchId) return null;
+    let queue: RallyQueue | null = null;
+    let stop: () => void = () => undefined;
+    const listeners = new Set<() => void>();
+    const release = new Promise<void>((resolve) => {
+      stop = resolve;
+    });
+    const ready = deviceIdOf(storage).then((deviceId) => {
+      queue = createRallyQueue({ client, storage, matchId, deviceId, lock: tabLock(release) });
+      queue.subscribe(() => listeners.forEach((tell) => tell()));
+      return queue;
+    });
+    return {
+      ready,
+      stop,
+      getState: () => queue?.getState() ?? IDLE,
+      subscribe: (listener: () => void) => {
+        listeners.add(listener);
+        return () => void listeners.delete(listener);
+      },
+    };
+  }, [client, storage, matchId]);
+
+  useEffect(() => {
+    if (!scorer || !matchId) return undefined;
+    let queue: RallyQueue | null = null;
+    let deviceId = '';
+    void scorer.ready.then((made) => {
+      queue = made;
+      void made.start();
+    });
+    void deviceIdOf(storage).then((id) => {
+      deviceId = id;
+    });
+    const retry = () => void queue?.retry();
+    const offline = () => queue?.wentOffline();
+    const stops = [
+      client.realtime.onStatus((status) => (status === 'connected' ? retry() : offline())),
+      client.realtime.subscribe(channels.match(matchId), (event) => {
+        // The organiser took over, or the result was confirmed elsewhere: the organiser's change wins.
+        if (event.type === 'scorer' && event.lockedBy !== null && deviceId && event.lockedBy !== deviceId) queue?.taken({ code: 'scorer_locked', message: 'Another device took over scoring this match' });
+        if (event.type === 'result' && (queue?.getState().savedCount ?? 0) > 0) queue?.taken({ code: 'match_locked', message: 'The result of this match was confirmed' });
+      }),
+    ];
+    const beat = setInterval(() => {
+      const state = queue?.getState();
+      if (!state?.isReady) return;
+      if (court === undefined) return retry();
+      void client.scoring.heartbeat({ court, deviceId, queuedCount: state.savedCount } as Parameters<ApiClient['scoring']['heartbeat']>[0]).then((sent) => (sent.ok || sent.error.code === 'forbidden' ? retry() : offline()));
+    }, HEARTBEAT_MS);
+    const target = globalThis as { addEventListener?: (type: string, run: () => void) => void; removeEventListener?: (type: string, run: () => void) => void };
+    target.addEventListener?.('online', retry);
+    target.addEventListener?.('focus', retry);
+    target.addEventListener?.('offline', offline);
+    return () => {
+      stops.forEach((end) => end());
+      clearInterval(beat);
+      target.removeEventListener?.('online', retry);
+      target.removeEventListener?.('focus', retry);
+      target.removeEventListener?.('offline', offline);
+      scorer.stop();
+      // Closing the scorer gives it back (open point 8); what is saved stays on the device.
+      if (deviceId) void client.scoring.release({ matchId, deviceId } as Parameters<ApiClient['scoring']['release']>[0]);
+    };
+  }, [client, storage, scorer, matchId, court]);
+
+  const state = useSyncExternalStore(scorer?.subscribe ?? noSubscription, scorer?.getState ?? idle, idle);
+  return useMemo(
+    () => ({
+      ...state,
+      tap: async (input: Tap) => (await scorer?.ready)?.tap(input) ?? err('invalid_state', 'There is no match to score'),
+      undo: async () => (await scorer?.ready)?.undo() ?? err('invalid_state', 'There is no match to score'),
+      confirm: async () => (await scorer?.ready)?.confirm() ?? err('invalid_state', 'There is no match to score'),
+      retry: async () => (await scorer?.ready)?.retry(),
+    }),
+    [state, scorer],
+  );
+}
+const idle = () => IDLE;
+const noSubscription = () => () => undefined;

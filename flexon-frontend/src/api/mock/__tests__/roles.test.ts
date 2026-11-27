@@ -6,10 +6,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { createMemoryStorage } from '../../../storage/memory';
 import { type ApiNamespace, type MethodSpec, apiSpec } from '../../client';
 import { buildSeed } from '../seed';
 
-import { AARAV, KABIR, NEW_MOBILE, NOON, ORGANISER_EMAIL, TANVI, type TestClient, type TestMock, codeOf, createTestMock, draft, loginWithCode, must } from './harness';
+import { AARAV, NEW_MOBILE, NOON, ORGANISER_EMAIL, TANVI, type TestClient, type TestMock, codeOf, createHub, createTestMock, draft, loginWithCode, must } from './harness';
 
 type RoleName = 'visitor' | 'player' | 'owner' | 'referee' | 'organiser';
 const ROLES: RoleName[] = ['visitor', 'player', 'owner', 'referee', 'organiser'];
@@ -24,6 +25,13 @@ const matrix = new Map(
   [...doc.slice(doc.indexOf('## Role matrix'), doc.indexOf('## Realtime')).matchAll(/^\| `([\w.]+)` \| (yes|no) \| (yes|no) \| (yes|no) \| (yes|no) \| (yes|no) \|$/gm)].map((row) => [row[1] ?? '', row.slice(2).map((cell) => cell === 'yes')]),
 );
 
+interface Made {
+  requestId: string;
+  orderId: string;
+  /** The link of an invite sent to Aarav Sen's mobile: the partner's own row. */
+  partnerToken: string;
+}
+
 const SLOT = { scheduledAt: '2026-09-30T12:00:00.000Z', court: 4 };
 const rally = { type: 'rally' as const, winner: 0 as const, clientId: 'phone-1:m101:54', seq: 54, at: NOON };
 
@@ -31,7 +39,7 @@ const rally = { type: 'rally' as const, winner: 0 as const, clientId: 'phone-1:m
  * A valid input for every method. Where a comment gives a row rule, the input is the caller's own row:
  * Aarav Sen's entry and payment as a player, Salt Lake Smashers as an owner, Court 1 as a referee.
  */
-function inputsFor(role: RoleName, made: { requestId: string; orderId: string }): Record<string, unknown> {
+function inputsFor(role: RoleName, made: Made): Record<string, unknown> {
   const mine = role === 'owner' ? { entryId: 'league1-e108', paymentId: 'pay-0108' } : { entryId: 'diwali-e057', paymentId: 'pay-0057' };
   const page = { limit: 5 };
   return {
@@ -41,7 +49,8 @@ function inputsFor(role: RoleName, made: { requestId: string; orderId: string })
     'auth.resendCode': { requestId: made.requestId },
     'auth.verifyCode': { requestId: made.requestId, code: '000000' },
     'auth.loginReferee': { court: 2, pin: '0000' },
-    'auth.switchRole': { role: 'player' },
+    // Own row: the role the session already acts in (a referee and an organiser have no other).
+    'auth.switchRole': { role: role === 'visitor' ? 'player' : role },
     'auth.logout': undefined,
     'tournaments.list': page,
     'tournaments.get': { tournamentId: 'kol26' },
@@ -60,7 +69,7 @@ function inputsFor(role: RoleName, made: { requestId: string; orderId: string })
     'entries.create': { tournamentId: 'diwali', categoryId: 'diwali-xdo', answers: { email: 'a@example.com', gender: 'M' }, partner: { name: 'Riya Kapoor', mobile: mobileOf('rk') }, wantsPartner: false, team: null, acceptsRules: true },
     'entries.withdraw': { entryId: mine.entryId },
     'entries.getPartnerInvite': { token: 'partner-seed-diwali-e089' },
-    'entries.confirmPartner': { token: 'partner-seed-diwali-e089' },
+    'entries.confirmPartner': { token: made.partnerToken },
     'entries.listPartnerRequests': { tournamentId: 'diwali' },
     'entries.addAtDesk': { tournamentId: 'diwali', categoryId: 'diwali-md35', players: [{ name: 'Om Rai', mobile: '+919876500011' }, { name: 'Dev Rai', mobile: '+919876500012' }], teamName: null, isPaidAtDesk: true },
     'entries.edit': { entryId: 'diwali-e058', status: 'waitlist' },
@@ -171,28 +180,33 @@ function inputsFor(role: RoleName, made: { requestId: string; orderId: string })
 }
 
 /** A mock logged in as the role, with an unpaid entry and its order that belong to it. */
-async function setUp(role: RoleName): Promise<{ mock: TestMock; made: { requestId: string; orderId: string }; login: () => Promise<unknown> }> {
+async function setUp(role: RoleName): Promise<{ mock: TestMock; made: Made; login: () => Promise<unknown> }> {
   const mock = createTestMock();
   const { api } = mock;
+  // An invite to Aarav Sen: Tanvi Shah enters Mixed doubles 3.0 with him and pays (D-C8: she is not in it yet).
+  await mock.player(TANVI);
+  const invited = await must(api.entries.create({ tournamentId: 'diwali', categoryId: 'diwali-xd30', answers: { email: 't@example.com', gender: 'F' }, partner: { name: 'Aarav Sen', mobile: AARAV }, wantsPartner: false, team: null, acceptsRules: true }));
+  await must(api.payments.pay({ orderId: invited.order?.id ?? '', method: 'upi' }));
+  const partnerToken = (await mock.controls.links.partner(invited.entry.id)) ?? '';
   // An order the player owns (a new entry of Aarav Sen), or the team fee of a team the owner owns.
   await mock.player(AARAV);
   const checkout = await must(api.entries.create({ tournamentId: 'diwali', categoryId: 'diwali-xd30', answers: { email: 'a@example.com', gender: 'M' }, partner: { name: 'Riya Kapoor', mobile: mobileOf('rk') }, wantsPartner: false, team: null, acceptsRules: true }));
   let orderId = checkout.order?.id ?? '';
   if (role === 'owner') {
     await mock.organiser();
-    const team = await must(api.teams.create({ tournamentId: 'league1', name: 'Kabir Seconds', owner: { name: 'Kabir Mehta', mobile: KABIR } }));
-    await mock.owner(KABIR);
+    const team = await must(api.teams.create({ tournamentId: 'league1', name: 'Salt Lake Seconds', owner: { name: 'Aarav Sen', mobile: AARAV } }));
+    await mock.owner(AARAV);
     orderId = (await must(api.payments.createOrder({ entryId: team.entryId }))).id;
   }
   const request = await must(api.auth.requestCode({ channel: 'email', role: 'player', email: 'someone@example.com' }));
   const login = { visitor: () => mock.as(null), player: () => mock.player(AARAV), owner: () => mock.owner(AARAV), referee: () => mock.referee(1), organiser: () => mock.organiser() }[role];
   await login();
-  return { mock, made: { requestId: request.id, orderId }, login };
+  return { mock, made: { requestId: request.id, orderId, partnerToken }, login };
 }
 
 describe('the role matrix', () => {
   it('has a row in the doc and a valid input here for every method', () => {
-    const inputs = inputsFor('organiser', { requestId: 'code-0001', orderId: 'ord-0001' });
+    const inputs = inputsFor('organiser', { requestId: 'code-0001', orderId: 'ord-0001', partnerToken: 'partner-seed-diwali-e089' });
     expect(methods.map((m) => m.id).filter((id) => !matrix.has(id) || !(id in inputs))).toEqual([]);
     expect(methods.filter((m) => !m.spec.input.safeParse(inputs[m.id]).success).map((m) => m.id)).toEqual([]);
     expect(matrix.size).toBe(methods.length);
@@ -295,23 +309,30 @@ describe('row rules: own entries, own team, own court', () => {
   });
 
   it('realtime: a channel the caller may not hear delivers nothing and reports forbidden', async () => {
-    const mock = createTestMock();
+    // Two tabs of one browser: Tanvi Shah's, and the organiser's, which makes the changes.
+    const [channel, storage] = [createHub(), createMemoryStorage()];
+    const mock = createTestMock({ channel, storage });
+    const desk = createTestMock({ channel, storage });
     const { api } = mock;
     await mock.player(TANVI);
     const heard: string[] = [];
     const refused: string[] = [];
-    for (const channel of ['organiser:today', 'organiser:entries', 'team:team-sls', 'alerts:u-as', 'alerts:u-ts', 'match:m101'] as const) {
-      api.realtime.subscribe(channel, () => heard.push(channel), (error) => refused.push(`${channel} ${error.code}`));
+    for (const name of ['organiser:today', 'organiser:entries', 'team:team-sls', 'alerts:u-as', 'alerts:u-ts', 'match:m101'] as const) {
+      api.realtime.subscribe(name, () => heard.push(name), (error) => refused.push(`${name} ${error.code}`));
     }
     await mock.controls.ready();
-    await mock.organiser();
-    await must(api.matches.move({ matchId: 'm110', ...SLOT }));
-    await must(api.teams.setAccess({ teamId: 'team-sls', isAccessOn: false }));
-    await mock.as('player');
     await must(api.alerts.follow({ type: 'match', matchId: 'm101' }));
-    await mock.controls.ticker.step(3);
+    // The second tab opens on what the first has saved.
+    await mock.controls.flush();
+    await desk.organiser();
+    await must(desk.api.matches.move({ matchId: 'm110', ...SLOT }));
+    await must(desk.api.teams.setAccess({ teamId: 'team-sls', isAccessOn: false }));
+    await desk.controls.ticker.step(3);
     expect(refused.sort()).toEqual(['alerts:u-as forbidden', 'organiser:entries forbidden', 'organiser:today forbidden', 'team:team-sls forbidden']);
-    expect([...new Set(heard)]).toEqual(['match:m101']);
-    expect((await loginWithCode(api, { channel: 'email', role: 'organiser', email: ORGANISER_EMAIL })).role).toBe('organiser');
+    // The match she follows scored a game point or a rally: her own alerts and the public match channel, nothing else.
+    expect([...new Set(heard)].filter((name) => name !== 'alerts:u-ts')).toEqual(['match:m101']);
+    // The organiser's tab hears its own channels.
+    expect((await must(api.auth.getSession()))?.role).toBe('player');
+    expect((await loginWithCode(desk.api, { channel: 'email', role: 'organiser', email: ORGANISER_EMAIL })).role).toBe('organiser');
   });
 });

@@ -174,6 +174,8 @@ export function applyScore(ctx: Ctx, match: Match, events: readonly ScoreEvent[]
   let state = scoreOf(db, match);
   const wasOver = state.matchOver;
   let applied = 0;
+  // What the store holds if this batch fails: a refused batch keeps none of its events.
+  const storedSeq = track.lastSeq ?? -1;
   for (const event of [...events].sort((a, b) => a.seq - b.seq)) {
     const body = JSON.stringify(event);
     const seen = track.seen[event.clientId];
@@ -182,7 +184,7 @@ export function applyScore(ctx: Ctx, match: Match, events: readonly ScoreEvent[]
       continue;
     }
     if (event.seq !== (track.lastSeq === null ? 0 : track.lastSeq + 1)) {
-      fail('sequence_gap', `Send the events again from number ${(track.lastSeq ?? -1) + 1}`, 'events', { lastSeq: track.lastSeq ?? -1 });
+      fail('sequence_gap', `Send the events again from number ${storedSeq + 1}`, 'events', { lastSeq: storedSeq });
     }
     if (event.type === 'undo') {
       const lastRally = [...log].reverse().find((e) => e.type === 'rally');

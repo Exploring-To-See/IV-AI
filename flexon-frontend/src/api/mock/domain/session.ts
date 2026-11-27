@@ -3,8 +3,10 @@ import type { Role, Session, User } from '../../../contract';
 
 import type { Db } from '../db';
 
-export function ownerTeams(db: Db, user: Pick<User, 'id' | 'mobile'>) {
-  const mine = db.teams.filter((t) => t.owner !== null && (t.owner.userId === user.id || (user.mobile !== null && t.owner.mobile === user.mobile)));
+export function ownerTeams(db: Db, user: { id: string; mobile: string | null }) {
+  // C-37: the entrant of a league team is its owner once the entry is approved, not while it waits or after a rejection.
+  const isIn = (entryId: string) => ['confirmed', 'withdrawn'].includes(db.entries.find((e) => e.id === entryId)?.status ?? '');
+  const mine = db.teams.filter((t) => t.owner !== null && isIn(t.entryId) && (t.owner.userId === user.id || (user.mobile !== null && t.owner.mobile === user.mobile)));
   return { teamIds: mine.filter((t) => t.isAccessOn).map((t) => t.id), pausedTeamIds: mine.filter((t) => !t.isAccessOn).map((t) => t.id) };
 }
 

@@ -146,7 +146,7 @@ export interface MockControls {
   };
 }
 
-const VERSION = 1;
+const VERSION = 2;
 const META_KEY = 'mock/meta';
 const CELL_PREFIX = `mock/v${VERSION}/`;
 const TAB_KEY = 'flexon:mock-tab-role';
@@ -257,13 +257,14 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     const cells = await Promise.all(
       keys.map(async (key) => {
         const schema = cellSchema(key);
-        return schema ? ([key, await storage.get(CELL_PREFIX + key, schema)] as const) : null;
+        // Wrapped, because a cell may hold null (nobody has logged in yet) and a missing or misfit value reads as null.
+        return schema ? ([key, await storage.get(CELL_PREFIX + key, z.object({ v: schema }))] as const) : null;
       }),
     );
     for (const cell of cells) {
       if (!cell) continue;
       if (cell[1] === null) return false;
-      applyCell(draft, cell[0], cell[1]);
+      applyCell(draft, cell[0], cell[1].v);
     }
     const tables = Object.keys(SeedSchema.shape).every((table) => table in draft);
     const runtime = Object.keys(RuntimeSchema.shape).every((key) => key in draft.runtime);
@@ -286,7 +287,7 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     const cells = cellsOf(db);
     saving = saving
       .then(async () => {
-        await Promise.all(keys.map((key) => (cells.has(key) ? storage.set(CELL_PREFIX + key, cells.get(key)) : storage.remove(CELL_PREFIX + key))));
+        await Promise.all(keys.map((key) => (cells.has(key) ? storage.set(CELL_PREFIX + key, { v: cells.get(key) }) : storage.remove(CELL_PREFIX + key))));
         await saveMeta();
       })
       // Storage that refuses (full, blocked) must not stop the web app: the store lives on in memory.
@@ -314,7 +315,8 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     const changed: Record<string, string | null> = {};
     for (const [key, value] of cells) {
       const text = JSON.stringify(value);
-      if (committed.get(key) === text) continue;
+      // A reset sends every cell: another tab's store may differ in ways this tab never saw.
+      if (!isReset && committed.get(key) === text) continue;
       committed.set(key, text);
       changed[key] = text;
     }
@@ -347,11 +349,19 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     if (!message.success || message.data.tab === tabId) return;
     const { tab, cells, events, isReset } = message.data;
     rev = Math.max(rev, message.data.rev);
+    if (isReset) {
+      // The whole store arrives: what this tab holds beyond it (logs and runtime parts of matches since played) goes.
+      for (const key of cellsOf(db).keys()) {
+        if (key in cells || !key.includes('/')) continue;
+        committed.delete(key);
+        applyCell(db, key, undefined);
+      }
+    }
     for (const [key, text] of Object.entries(cells)) {
       const mine = stamps.get(key);
       // shortcut: last writer wins for a whole cell, so two tabs that write one table in the same instant keep
       // one of the two writes; move the store into a shared worker if a matchday ever needs more.
-      if (mine && (mine[0] > message.data.rev || (mine[0] === message.data.rev && mine[1] > tab))) continue;
+      if (!isReset && mine && (mine[0] > message.data.rev || (mine[0] === message.data.rev && mine[1] > tab))) continue;
       stamps.set(key, [message.data.rev, tab]);
       if (text === null) committed.delete(key);
       else committed.set(key, text);

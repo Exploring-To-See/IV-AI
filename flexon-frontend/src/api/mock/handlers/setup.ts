@@ -46,6 +46,8 @@ export const setup: Handlers<'setup'> = {
     court.pinSetAt = ctx.at;
     ctx.db.runtime.demoPins[String(court.number)] = pin;
     delete ctx.db.runtime.pinAttempts[String(court.number)];
+    // A new PIN ends the session the old one started (state machine 6: the referee enters the PIN again).
+    if (ctx.db.runtime.sessions.referee?.court === court.number) delete ctx.db.runtime.sessions.referee;
     if (court.refereeMobile) notify(ctx, { kind: 'court_pin', channel: 'whatsapp', to: court.refereeMobile });
     // Never the PIN in the log: only that it was set.
     audit(ctx, 'pin_reset', { after: { court: court.number } });

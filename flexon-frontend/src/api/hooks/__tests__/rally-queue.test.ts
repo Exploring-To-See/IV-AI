@@ -1,0 +1,183 @@
+/**
+ * State machine 6 on the referee's device: storage first, in order, once; Online, Offline with N saved,
+ * Syncing, Synced; a conflict sets the saved rallies aside; confirm waits for an empty queue.
+ */
+import type { Result } from '../../../contract';
+import { createMemoryStorage } from '../../../storage/memory';
+import type { ApiClient } from '../../client';
+import { NOON, createHub, createTestMock, must } from '../../mock/__tests__/harness';
+import { createRallyQueue } from '../rally-queue';
+
+const MATCH = 'm101';
+const DEVICE = 'ref-phone-1';
+
+async function until(check: () => boolean): Promise<void> {
+  for (let i = 0; i < 200 && !check(); i += 1) await new Promise((resolve) => setTimeout(resolve, 1));
+  if (!check()) throw new Error('the queue did not settle');
+}
+
+async function setUp(wrap: (client: ApiClient) => ApiClient = (client) => client) {
+  const [channel, shared] = [createHub(), createMemoryStorage()];
+  const mock = createTestMock({ channel, storage: shared });
+  await mock.referee(1);
+  await mock.controls.flush();
+  /** The organiser's desk: another tab, which stays online when the referee's device does not. */
+  const desk = createTestMock({ channel, storage: shared });
+  const device = createMemoryStorage();
+  const later: (() => void)[] = [];
+  const open = () => createRallyQueue({ client: wrap(mock.client), storage: device, matchId: MATCH, deviceId: DEVICE, now: () => NOON, schedule: (run) => void later.push(run) });
+  const queue = open();
+  await queue.start();
+  const logLength = async () => (await desk.controls.snapshot.export()).db.logs[MATCH as never] as unknown as { seq: number }[];
+  return { mock, desk, device, queue, open, later, logLength, state: () => queue.getState() };
+}
+
+describe('the offline rally queue', () => {
+  it('scores online: saved, sent and accepted, with the score of the replay', async () => {
+    const { mock, queue, state } = await setUp();
+    const server = await must(mock.api.matches.get({ matchId: MATCH }));
+    expect(state()).toMatchObject({ isReady: true, status: 'online', savedCount: 0, score: server.score, canConfirm: false, isReadOnly: false });
+    const tapped = await queue.tap({ type: 'rally', winner: server.score.server });
+    expect(tapped.ok).toBe(true);
+    await until(() => state().savedCount === 0);
+    const after = await must(mock.api.matches.get({ matchId: MATCH }));
+    expect([after.eventCount, state().score, state().status]).toEqual([55, after.score, 'online']);
+    await queue.tap({ type: 'timeout', side: 0 });
+    await until(() => state().savedCount === 0);
+    expect(state().score?.timeoutsLeft).toEqual((await must(mock.api.matches.get({ matchId: MATCH }))).score.timeoutsLeft);
+  });
+
+  it('keeps scoring offline, shows the count, survives a reload, and syncs once when the signal is back', async () => {
+    const { mock, device, queue, open, later, logLength, state } = await setUp();
+    mock.controls.network.setOffline(true);
+    for (const winner of [0, 0, 1] as const) await queue.tap({ type: 'rally', winner });
+    await until(() => state().status === 'offline');
+    expect(state()).toMatchObject({ status: 'offline', savedCount: 3, canConfirm: false });
+    // Viewers see nothing new: the public log is the accepted log.
+    expect(await logLength()).toHaveLength(54);
+    // Undo of a rally that was never sent takes it out of the queue; its number is used again.
+    await queue.tap({ type: 'rally', winner: 1 });
+    expect((await queue.undo()).ok).toBe(true);
+    expect(state().savedCount).toBe(3);
+    const shown = state().score;
+
+    // The browser reloads while offline: the queue is read back from the device, with the same score and count.
+    const reloaded = open();
+    await reloaded.start();
+    expect(reloaded.getState()).toMatchObject({ isReady: true, status: 'offline', savedCount: 3, score: shown });
+    await reloaded.tap({ type: 'rally', winner: 0 });
+    expect((await reloaded.confirm()).ok).toBe(false);
+
+    // The signal is back: Syncing, then Synced with the number sent, then Online.
+    mock.controls.network.setOffline(false);
+    const seen: string[] = [];
+    reloaded.subscribe(() => seen.push(reloaded.getState().status));
+    await reloaded.retry();
+    expect(reloaded.getState()).toMatchObject({ status: 'synced', savedCount: 0, sentCount: 4, error: null });
+    expect(seen).toContain('syncing');
+    later.forEach((run) => run());
+    expect(reloaded.getState().status).toBe('online');
+    // Applied once and in order: four more events, numbered 54 to 57.
+    const log = await logLength();
+    expect(log.slice(54).map((e) => e.seq)).toEqual([54, 55, 56, 57]);
+    expect(reloaded.getState().score).toEqual((await must(mock.api.matches.get({ matchId: MATCH }))).score);
+    // Sending the same queue again changes nothing.
+    await reloaded.retry();
+    expect(await logLength()).toHaveLength(58);
+    expect(await device.keys('rally-queue/')).toEqual([`rally-queue/${MATCH}`]);
+  });
+
+  it('resends an event whose answer was lost, and undoes a sent event with an undo event, never by deletion', async () => {
+    let lose = 1;
+    const { mock, queue, logLength, state } = await setUp((client) => ({
+      ...client,
+      scoring: {
+        ...client.scoring,
+        submit: async (input) => {
+          const answer = await client.scoring.submit(input);
+          // Stored by the backend, but the answer never reaches the device.
+          return lose-- > 0 ? ({ ok: false, error: { code: 'network', message: 'The answer was lost' } } satisfies Result<never>) : answer;
+        },
+      },
+    }));
+    const before = (await must(mock.api.matches.get({ matchId: MATCH }))).score;
+    await queue.tap({ type: 'rally', winner: 0 });
+    await until(() => state().status === 'offline');
+    expect([state().savedCount, (await logLength()).length]).toEqual([1, 55]);
+    // The referee undoes it. A send was tried, so it may be stored: an undo event with the next number is queued.
+    await queue.undo();
+    expect([state().savedCount, state().score]).toEqual([2, before]);
+    await queue.retry();
+    expect(state()).toMatchObject({ status: 'synced', savedCount: 0, sentCount: 2 });
+    // The rally was skipped as already stored; the undo took it back.
+    expect((await logLength()).length).toBe(54);
+    expect((await must(mock.api.matches.get({ matchId: MATCH }))).score).toEqual(before);
+  });
+
+  it('sets the saved rallies aside when the organiser took the match over, and never applies them', async () => {
+    const { mock, desk, queue, open, logLength, state } = await setUp();
+    mock.controls.network.setOffline(true);
+    await queue.tap({ type: 'rally', winner: 0 });
+    await queue.tap({ type: 'rally', winner: 0 });
+    await until(() => state().status === 'offline');
+    await desk.organiser();
+    await must(desk.api.scoring.claim({ matchId: MATCH, deviceId: 'desk-laptop', force: true }));
+    await must(desk.api.scoring.submit({ matchId: MATCH, deviceId: 'desk-laptop', events: [{ type: 'rally', winner: 1, clientId: 'desk-laptop:m101:54', seq: 54, at: NOON }] }));
+
+    mock.controls.network.setOffline(false);
+    await mock.as('referee');
+    await queue.retry();
+    expect(state()).toMatchObject({ status: 'conflict', savedCount: 0, setAsideCount: 2, canConfirm: false });
+    expect(state().error?.code).toBe('scorer_locked');
+    expect((await queue.tap({ type: 'rally', winner: 0 })).ok).toBe(false);
+    expect((await queue.confirm()).ok).toBe(false);
+    // The organiser's rally is the only new one; the referee's two are kept on the device, not deleted.
+    expect((await logLength()).map((e) => e.seq).slice(54)).toEqual([54]);
+    const reopened = open();
+    await reopened.start();
+    expect(reopened.getState()).toMatchObject({ isReadOnly: true, setAsideCount: 2, savedCount: 0 });
+  });
+
+  it('keeps the queue when the PIN session ended, and goes on after the PIN is entered again', async () => {
+    const { mock, desk, queue, state } = await setUp();
+    mock.controls.network.setOffline(true);
+    await queue.tap({ type: 'rally', winner: 0 });
+    await until(() => state().status === 'offline');
+    await desk.organiser();
+    await must(desk.api.setup.setPin({ court: 1, pin: '4321' }));
+    mock.controls.network.setOffline(false);
+    await mock.as('referee');
+    await queue.retry();
+    expect(state()).toMatchObject({ status: 'offline', savedCount: 1 });
+    expect(state().error?.code).toBe('unauthenticated');
+    await must(mock.api.auth.loginReferee({ court: 1, pin: '4321' }));
+    await queue.retry();
+    expect(state()).toMatchObject({ status: 'synced', savedCount: 0, sentCount: 1, error: null });
+  });
+
+  it('refuses a tap the device cannot save, and offers Confirm only once the queue is empty and the match is over', async () => {
+    const { mock, device, queue, state } = await setUp();
+    const set = jest.spyOn(device, 'set').mockRejectedValueOnce(new Error('QuotaExceededError'));
+    const before = state().score;
+    const refused = await queue.tap({ type: 'rally', winner: 0 });
+    expect([refused.ok, state().savedCount, state().score]).toEqual([false, 0, before]);
+    set.mockRestore();
+
+    // Side A wins every rally to the end of the match, the last few offline.
+    for (let taps = 0; !state().score?.matchOver; taps += 1) {
+      if (taps === 2) mock.controls.network.setOffline(true);
+      await queue.tap({ type: 'rally', winner: 0 });
+    }
+    await until(() => state().status === 'offline');
+    // The match is over on the device: no more taps, and Confirm waits for Synced.
+    expect((await queue.tap({ type: 'rally', winner: 0 })).ok).toBe(false);
+    expect(state().canConfirm).toBe(false);
+    const early = await queue.confirm();
+    expect(early.ok ? '' : early.error.code).toBe('invalid_state');
+    mock.controls.network.setOffline(false);
+    await queue.retry();
+    expect(state()).toMatchObject({ status: 'synced', savedCount: 0, canConfirm: true });
+    const done = await queue.confirm();
+    expect(done.ok && done.data.status).toBe('completed');
+  });
+});

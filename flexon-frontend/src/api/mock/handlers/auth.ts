@@ -35,15 +35,16 @@ export const auth: Handlers<'auth'> & { demoCodeHint: Handler<(typeof mockOnlySp
   requestCode: (input, ctx) => {
     const { db } = ctx;
     const destination = input.channel === 'email' ? input.email.toLowerCase() : input.mobile;
-    const ownedTeams = input.channel === 'email' ? [] : db.teams.filter((t) => t.owner?.mobile === input.mobile);
+    const owned = input.channel === 'email' ? { teamIds: [], pausedTeamIds: [] } : ownerTeams(db, { id: '', mobile: input.mobile });
+    const isOwner = owned.teamIds.length + owned.pausedTeamIds.length > 0;
     const isOrganiserEmail = input.channel === 'email' && db.organisers.some((o) => o.email.toLowerCase() === destination);
     const isKnownPlayer = db.contacts.some((c) => c.mobile === destination);
     // No role chosen (the one log-in entry): go by what the mobile or email is registered as.
-    const role = input.role ?? (isOrganiserEmail ? 'organiser' : ownedTeams.length > 0 && !isKnownPlayer ? 'owner' : 'player');
+    const role = input.role ?? (isOrganiserEmail ? 'organiser' : isOwner && !isKnownPlayer ? 'owner' : 'player');
     if (role === 'organiser' && !isOrganiserEmail) fail('not_registered', 'This email is not on the organiser list', 'email');
     if (role === 'owner') {
-      if (ownedTeams.length === 0) fail('not_registered', 'This mobile is not registered for a team', 'mobile');
-      if (ownedTeams.every((t) => !t.isAccessOn)) fail('access_paused', 'The organiser paused access for this team');
+      if (!isOwner) fail('not_registered', 'This mobile is not registered for a team', 'mobile');
+      if (owned.teamIds.length === 0) fail('access_paused', 'The organiser paused access for this team');
     }
     // C-21: the setting governs player logins only; owners always use WhatsApp, organisers email.
     if (role === 'player' && !db.settings.loginCodes.channels.some((c) => c.channel === input.channel && c.isOn)) {
@@ -165,6 +166,8 @@ export const auth: Handlers<'auth'> & { demoCodeHint: Handler<(typeof mockOnlySp
 
   switchRole: (input, ctx) => {
     const session = ctx.session ?? fail('unauthenticated', 'Log in first');
+    // The role the session already acts in: nothing to do (safe to repeat; a referee has only this one).
+    if (input.role === session.role) return session;
     if (!session.availableRoles.includes(input.role)) fail('forbidden', `This account cannot act as ${input.role}`);
     userOf(ctx);
     return startSession(ctx, { ...session, role: input.role });

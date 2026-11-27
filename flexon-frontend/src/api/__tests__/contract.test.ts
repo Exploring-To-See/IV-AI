@@ -141,26 +141,28 @@ describe.each(Object.entries(adapters))('the %s adapter', (name, client) => {
 
   it('has every method of the client and nothing else', () => {
     for (const namespace of Object.keys(apiSpec) as ApiNamespace[]) {
-      expect([namespace, Object.keys(client[namespace]).sort()]).toEqual([namespace, Object.keys(apiSpec[namespace]).sort()]);
+      // The demo code helper is the one method only the mock has (questions-log 9).
+      const extra = name === 'mock' && namespace === 'auth' ? Object.keys(mockOnlySpec.auth) : [];
+      expect([namespace, Object.keys(client[namespace]).sort()]).toEqual([namespace, [...Object.keys(apiSpec[namespace]), ...extra].sort()]);
     }
-    methods.forEach(({ namespace, name }) => expect(typeof call(client, namespace, name)).toBe('function'));
+    methods.forEach(({ namespace, name: method }) => expect(typeof call(client, namespace, method)).toBe('function'));
   });
 
-  it('answers every method with the typed not_implemented error, which parses against the method\'s result schema', async () => {
-    for (const { namespace, name, id, spec } of methods) {
-      const answer = await call(client, namespace, name)?.();
-      expect(answer).toMatchObject({ ok: false, error: { code: 'not_implemented', params: { method: id } } });
-      expect(resultOf(spec.output).safeParse(answer).success).toBe(true);
+  it('answers every method with a typed result that parses against the method\'s result schema, and never throws', async () => {
+    for (const { namespace, name: method, id, spec } of methods) {
+      // No input, nobody logged in: a real answer where that is enough, else the typed refusal.
+      const answer = await call(client, namespace, method)?.();
+      expect([id, resultOf(spec.output).safeParse(answer).success]).toEqual([id, true]);
+      if (name === 'supabase') expect(answer).toMatchObject({ ok: false, error: { code: 'not_implemented', params: { method: id } } });
+      else expect(answer).not.toMatchObject({ error: { code: 'not_implemented' } });
     }
   });
 
-  it('never throws from realtime: it delivers nothing and reports offline', () => {
+  it('never throws from realtime, and reports its connection', () => {
     const onStatus = jest.fn();
-    const stop = client.realtime.subscribe(channels.match('m101'), () => {
-      throw new Error('no event is expected');
-    });
+    const stop = client.realtime.subscribe(channels.match('m101'), () => {});
     client.realtime.onStatus(onStatus)();
-    expect(onStatus).toHaveBeenCalledWith('offline');
+    expect(onStatus).toHaveBeenCalledWith(name === 'mock' ? 'connected' : 'offline');
     expect(stop()).toBeUndefined();
   });
 });
