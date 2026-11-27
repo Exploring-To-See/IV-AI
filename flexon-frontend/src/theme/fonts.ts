@@ -19,10 +19,10 @@ import { FontDisplay, type FontSource } from 'expo-font';
 import { fonts } from './tokens';
 
 // The package has no per-weight entry points; require the files directly.
-/* eslint-disable @typescript-eslint/no-require-imports */
+ 
 const BigShouldersDisplay_700Bold: number = require('@expo-google-fonts/big-shoulders-display/BigShouldersDisplay_700Bold.ttf');
 const BigShouldersDisplay_900Black: number = require('@expo-google-fonts/big-shoulders-display/BigShouldersDisplay_900Black.ttf');
-/* eslint-enable @typescript-eslint/no-require-imports */
+ 
 
 const swap = (file: number): FontSource => ({ uri: file, display: FontDisplay.SWAP });
 
