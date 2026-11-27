@@ -11,8 +11,8 @@ FLEXON is a sports ecosystem web app: FLEXON home `/`, FLEXON PLAY (Sports Hub) 
 ## Sources of truth, in order
 Locked decisions → `reference/docs/kendu-proposal.pdf` (scope) → `reference/docs/walkthrough.pdf` (rendered in `reference/walkthrough/`) → `reference/prototype/` (behaviour; screenshots in `reference/screens/`, index in `reference/screens/INDEX.md`). Never run prototype JS with node; serving it to a browser is fine.
 
-## Design gate (L-16)
-The platform is being redesigned. Scope, roles, rules and data are fixed; look, layout and flows may change. No redesigned screen is built until Ishan approves the direction (`docs/design/APPROVED.md` exists). Until then only engines, contract, mock backend, harness and docs move. After approval, `docs/design/APPROVED.md` and `src/theme/tokens.ts` are the design law.
+## Design (approved, D-17)
+The approved look is Original+: `docs/design/APPROVED.md` is the law, with the reference demo `docs/design/directions/v2/v2.html` (style `original`) and its README. Scope, roles, rules and data stay as decided. Every visual value lives in `src/theme/tokens.ts`, grouped by style so another style can be added later without touching screens.
 
 ## Commands (run from this folder)
 - `npm run verify`: typecheck, lint, unit tests, web export. Must be green before any "done". About 15 s warm.

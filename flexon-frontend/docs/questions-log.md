@@ -21,5 +21,8 @@ Every multiple-choice question asked during the build, with the answer. Target: 
 | 15 | design gate | Name of the public view in the top bar | FLEXON PLAY ("Sports Hub" stays in titles and descriptions) |
 | 16 | design gate | What the earlier design does better | All four: the big blue hero, softer and friendlier shapes, the bold headline type, the overall personality. Plus: matches and tournaments slid sideways to show more, and intricate details Ishan added himself. "When I said improve frontend design I meant offer me different and better visual (design, font, color, motion graphics, new style format, etc.)" |
 | 17 | design gate | How to proceed | A fourth demo: the earlier look, raised in craft, on the new structure, built to the answer above, shown before building |
+| 18 | design gate | Does Original+ (round 2) feel like your design, made better? | "Yes, build this": Original+ approved as the look |
+| 19 | 6 | What happens to a paid entry whose partner never confirmed within the 48-hour hold, while it blocks the waitlist | "Didn't understand": asked again in plainer words (question 20) |
+| 20 | 6 | Question 19 in plainer words: an incomplete paid entry (partner not confirmed in 48 hours) is first in the waiting line when a place opens | Give the place to the next complete pair; the incomplete entry keeps its spot and gets the next place once its partner confirms; player and organiser are alerted |
 
 Unprompted instructions from Ishan (not questions): 26 Nov, "you have the permission to redesign the entire platform ... get it approved by me via photo or artifact demo" → decision L-16.
