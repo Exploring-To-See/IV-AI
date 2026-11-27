@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FLEXON Court Lines</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,700;100,700;125,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ Court Lines: tokens ============ */
+:root{
+  /* neutrals: the apron around the courts */
+  --ground:#EEF1F4; --paper:#FFFFFF; --ink:#0F1720; --ink2:#4A5563; --hair:#CDD4DC; --ctl:#6B7684;
+  /* four court surfaces (fills are the same in both themes; white lines on top) */
+  --play:#1F4FD1; --play-deep:#173FB0;
+  --builds:#0E7046; --builds-deep:#0A5A38;
+  --events:#9E4A08; --events-deep:#833D06;
+  --venues:#6336C2; --venues-deep:#502AA3;
+  --on:#FFFFFF; --on2:rgba(255,255,255,.84);
+  /* the same four as line and text colours on neutral ground */
+  --play-ln:#1F4FD1; --builds-ln:#0E7046; --events-ln:#9E4A08; --venues-ln:#6336C2;
+  --play-wash:#E4EAFA;
+  /* the ball: the only yellow, the only round thing */
+  --ball:#DDF33B; --ball-ring:#0F1720;
+  /* states and system strips */
+  --bad:#B3261E; --inv:#0F1720; --on-inv:#FFFFFF; --focus:#0F1720; --video:#0B0E13; --on-video:#F1F4F8;
+  --act:#1F4FD1; --act-edge:#1F4FD1; --on-act:#FFFFFF;
+  /* demo chrome (not part of the design) */
+  --demo-bg:#2B2B2B; --demo-fg:#D6D6D6; --demo-line:#555555; --demo-field:#3A3A3A;
+  /* type */
+  --fd:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --ft:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  /* space, line, motion */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --line:2px; --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px));
+  --dh:calc(40px + env(safe-area-inset-top,0px)); --bar:58px; --tab:62px; --rail:208px;
+  --out:cubic-bezier(.23,1,.32,1); --move:cubic-bezier(.5,0,.2,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#0B0E13; --paper:#141A23; --ink:#F1F4F8; --ink2:#A3ADBA; --hair:#2B3440; --ctl:#7C8795;
+    --play-ln:#8FA8FF; --builds-ln:#62D29B; --events-ln:#F3A95B; --venues-ln:#B9A3FF;
+    --play-wash:#16213F; --ball-ring:#0B0E13;
+    --bad:#FF8A7A; --inv:#F1F4F8; --on-inv:#0B0E13; --focus:#F1F4F8;
+    --act-edge:#8FA8FF;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0B0E13; --paper:#141A23; --ink:#F1F4F8; --ink2:#A3ADBA; --hair:#2B3440; --ctl:#7C8795;
+  --play-ln:#8FA8FF; --builds-ln:#62D29B; --events-ln:#F3A95B; --venues-ln:#B9A3FF;
+  --play-wash:#16213F; --ball-ring:#0B0E13;
+  --bad:#FF8A7A; --inv:#F1F4F8; --on-inv:#0B0E13; --focus:#F1F4F8;
+  --act-edge:#8FA8FF;
+}
+
+/* ============ base ============ */
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--dh) + var(--bar) + 16px)}
+body{margin:0;display:flex;flex-direction:column;background:var(--ground);color:var(--ink);font:400 16px/1.5 var(--ft);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+svg{display:block}
+[hidden]{display:none!important}
+::selection{background:var(--play);color:#fff}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.surf :focus-visible,.surf:focus-visible{outline-color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+.ic--s{width:18px;height:18px}
+
+/* type: three Archivo styles, three Instrument Sans weights */
+.wide{font-family:var(--fd);font-weight:800;font-stretch:125%;line-height:1.04;letter-spacing:-.012em}
+.mid{font-family:var(--fd);font-weight:700;font-stretch:100%;line-height:1.15;letter-spacing:-.005em}
+.cond{font-family:var(--fd);font-weight:700;font-stretch:62%;line-height:1}
+.lab{font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:14px;line-height:1.1;letter-spacing:.07em;text-transform:uppercase}
+.meta{font-size:14px;line-height:1.4;color:var(--ink2)}
+.surf .meta{color:var(--on2)}
+.h1{font-size:30px;text-wrap:balance}
+.h2{font-size:21px}
+.b{font-weight:600}
+.sep{display:inline-block;width:2px;height:.72em;background:currentColor;opacity:.38;margin:0 8px;vertical-align:-.02em}
+
+/* the ball */
+.ball{display:block;flex:none;width:12px;height:12px;border-radius:50%;background:var(--ball);box-shadow:0 0 0 1.5px var(--ball-ring)}
+.surf .ball{box-shadow:none}
+.ball.mv{position:absolute;left:0;top:0;z-index:3;pointer-events:none;transition:transform .32s var(--move),opacity .16s linear}
+.ball.mv.now{transition:none}
+.slot{display:block;flex:none;width:12px;height:12px}
+.live .ball{animation:bounce 1.5s var(--move) infinite}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(.62)}}
+.live{display:inline-flex;align-items:center;gap:6px}
+
+/* buttons, tags, fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;font-family:var(--fd);font-weight:700;font-stretch:100%;font-size:15px;line-height:1.1;text-decoration:none;white-space:nowrap;border:var(--line) solid var(--ink);background:transparent;color:var(--ink);transition:transform .12s var(--out),background-color .12s linear}
+.btn:active{transform:scale(.97)}
+.btn--pri{background:var(--act);border-color:var(--act-edge);color:var(--on-act)}
+.btn--inv{background:#fff;border-color:#fff;color:var(--surf,var(--play))}
+.btn--onsurf{border-color:#fff;color:#fff}
+.btn--wide{width:100%}
+.btn[disabled]{background:var(--hair);border-color:var(--hair);color:var(--ink2);cursor:not-allowed;transform:none}
+.link{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;text-underline-offset:3px;text-decoration-thickness:2px}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 7px;border:1.5px solid currentColor;font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:13.5px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.tag--fill{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.fld{display:block}
+.fld>span,.fld>label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.inp{display:block;width:100%;min-height:48px;padding:10px 12px;background:var(--paper);border:var(--line) solid var(--ctl);color:var(--ink);font-size:16px;appearance:none;-webkit-appearance:none}
+.inp:focus{border-color:var(--ink);outline-offset:0}
+textarea.inp{min-height:104px;resize:vertical}
+.err{color:var(--bad);font-size:14px;font-weight:600;margin-top:6px}
+
+/* ============ demo chrome (neutral, system font) ============ */
+.demo{position:sticky;top:0;z-index:100;flex:none;display:flex;align-items:center;gap:8px;height:var(--dh);padding:env(safe-area-inset-top,0px) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px));background:var(--demo-bg);color:var(--demo-fg);font:11px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.demo b{display:block;font-weight:600;color:#fff}
+.demo-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo select{height:28px;max-width:104px;padding:0 4px;background:var(--demo-field);color:#fff;border:1px solid var(--demo-line);border-radius:4px;font:11px system-ui,sans-serif}
+.demo a{color:#fff;white-space:nowrap}
+.demo :focus-visible{outline:2px solid #fff;outline-offset:1px}
+@media (min-width:640px){.demo b{display:inline}.demo{font-size:12px;gap:12px}.demo select{font-size:12px;max-width:none}}
+
+/* ============ shell: bar, tabs or rail ============ */
+#app{flex:1 0 auto;display:flex;flex-direction:column}
+.scr{flex:1 0 auto;display:flex;flex-direction:column}
+.bar{position:sticky;top:var(--dh);z-index:20;flex:none;display:flex;align-items:center;gap:10px;height:var(--bar);padding:0 var(--gr) 0 var(--gl);background:var(--paper);border-bottom:var(--line) solid var(--ink)}
+.wm{font-size:19px;letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;min-height:44px}
+.wm-p{margin-left:8px;padding:3px 7px 2px;background:var(--play);color:#fff;font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.wm-p--n{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bar-sp{flex:1}
+.bar .btn{border-color:transparent;padding:0 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.ibtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:600;line-height:1}
+.ibtn .cnt{position:absolute;top:3px;right:1px}
+.who{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.who i{display:flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--ink);color:var(--paper);font-style:normal;font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:15px;letter-spacing:.04em}
+.shell{flex:1 0 auto;display:flex;flex-direction:column}
+.main{flex:1 0 auto;min-width:0;padding-bottom:calc(var(--tab) + 40px + env(safe-area-inset-bottom,0px))}
+.main--notab{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.wrap{padding-left:var(--gl);padding-right:var(--gr)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;height:calc(var(--tab) + env(safe-area-inset-bottom,0px));padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--paper);border-top:var(--line) solid var(--ink)}
+.nav-i{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;font-size:12.5px;font-weight:500;color:var(--ink2);text-decoration:none;white-space:nowrap}
+.nav-i[aria-current]{color:var(--ink);font-weight:600}
+.nav-ic{position:relative;display:flex}
+.nav-ic .slot{position:absolute;top:-5px;right:-11px;width:10px;height:10px}
+.nav .ball{width:10px;height:10px}
+.nav-i .cnt{position:absolute;top:-6px;left:-14px;min-width:16px;height:16px;font-size:11.5px}
+.nav-g{display:none}
+@media (min-width:1024px){
+  :root{--gl:32px;--gr:32px;--bar:62px}
+  .shell{flex-direction:row}
+  .rail{flex:none;width:var(--rail);border-right:var(--line) solid var(--ink);background:var(--paper)}
+  .nav{position:sticky;top:calc(var(--dh) + var(--bar));flex-direction:column;height:auto;padding:20px 0;border-top:0;background:transparent}
+  .nav-i{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;height:48px;padding:0 20px 0 40px;font-size:15px}
+  .nav-ic .slot{top:7px;right:auto;left:-26px}
+  .nav-i .cnt{position:static;margin-left:auto;order:3}
+  .nav-g{display:block;margin:20px 20px 4px;padding-top:16px;border-top:1px solid var(--hair);color:var(--ink2)}
+  .nav-s{display:flex;align-items:center;gap:10px;height:40px;padding:0 20px;font-size:14.5px;font-weight:500;color:var(--ink2);text-decoration:none}
+  .nav-s i{width:12px;height:12px;flex:none}
+  .main,.main--notab{padding-bottom:64px}
+  .shell>.main{flex:1 1 0}
+  .wrap{max-width:1232px;margin:0 auto;width:100%}
+  .h1{font-size:40px}.h2{font-size:23px}
+}
+@media (max-width:1023.98px){.nav-s{display:none}}
+
+/* section rhythm */
+.sec{padding-top:36px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sec-h .link{min-height:0;font-size:14.5px}
+.zone{background:var(--paper);border:var(--line) solid var(--ink)}
+.row{display:flex;align-items:center;gap:12px}
+.cols{display:flex;flex-direction:column}
+@media (min-width:1024px){.cols{flex-direction:row;gap:40px;align-items:flex-start}.col-a{flex:15;min-width:0}.col-b{flex:7;min-width:320px}.sec{padding-top:44px}}
+
+/* ============ the court ============ */
+.ct{--ln:#fff;position:relative;display:flex;border:var(--line) solid var(--ln);min-width:0}
+.ct--live{background:var(--play);color:#fff;margin:8px;box-shadow:0 0 0 8px var(--play)}
+.hero .ct--live{margin:0;box-shadow:none}
+.ct--free{--ln:var(--play-ln);background:transparent;color:var(--ink);margin:8px}
+.ct-end{flex:1;min-width:0;display:flex}
+.ct-svc{position:relative;flex:15;min-width:0;display:flex;flex-direction:column}
+.ct-svc>.tm{flex:1;display:flex;align-items:center;padding:0 12px;min-width:0}
+.ct-end--b .ct-svc>.tm{justify-content:flex-end;text-align:right}
+.ct-svc>.tm+.tm{border-top:var(--line) solid var(--ln)}
+.ct-svc>.slot{position:absolute;left:-7px;top:50%;margin-top:-6px}
+.ct-end--b .ct-svc>.slot{left:auto;right:-7px}
+.ct-kit{flex:7;min-width:0;display:flex;align-items:center;justify-content:center;border-left:var(--line) solid var(--ln)}
+.ct-end--b .ct-kit{border-left:0;border-right:var(--line) solid var(--ln)}
+.ct--live .ct-kit{background:var(--play-deep)}
+.ct-net{flex:none;position:relative;width:var(--line);margin:-8px 0;background:var(--ln)}
+.ct-net::before,.ct-net::after{content:"";position:absolute;left:-2px;width:6px;height:6px;background:var(--ln)}
+.ct-net::before{top:0}.ct-net::after{bottom:0}
+.ct--free .ct-net{background:var(--ln)}
+.tm{font-family:var(--fd);font-weight:700;font-stretch:100%;font-size:15.5px;line-height:1.15;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.sc b{font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:40px;line-height:.92}
+.sc i{font-style:normal;font-weight:600;font-size:14px;line-height:1;opacity:.86}
+.ct--row{height:72px}
+/* vertical court: baseline on top, net across */
+.ct--v{flex-direction:column}
+.ct--v .ct-end{flex-direction:column}
+.ct--v .ct-svc{flex-direction:row}
+.ct--v .ct-svc>.tm,.ct--v .ct-end--b .ct-svc>.tm{justify-content:center;text-align:center;padding:0 4px}
+.ct--v .ct-svc>.tm+.tm{border-top:0;border-left:var(--line) solid var(--ln)}
+.ct--v .ct-svc>.slot{left:50%;margin-left:-6px;top:-7px;margin-top:0}
+.ct--v .ct-end--b .ct-svc>.slot{left:50%;right:auto;top:auto;bottom:-7px}
+.ct--v .ct-kit{border-left:0;border-right:0;border-top:var(--line) solid var(--ln)}
+.ct--v .ct-end--b .ct-kit{border-top:0;border-bottom:var(--line) solid var(--ln)}
+.ct--v .ct-net{width:auto;height:var(--line);margin:0 -8px}
+.ct--v .ct-net::before,.ct--v .ct-net::after{top:-2px;bottom:auto}
+.ct--v .ct-net::before{left:0}.ct--v .ct-net::after{left:auto;right:0}
+.ct--v .sc{flex-direction:row;align-items:baseline;gap:10px}
+.ct--v .sc i{min-width:1.25em;text-align:right}
+.ct--v .sc i:first-child{margin-left:-1.25em}
+/* court caption lines */
+.cl{display:flex;align-items:center;gap:8px;min-height:24px;margin-bottom:6px}
+.cl .meta{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap{margin-top:9px;font-size:14px;line-height:1.35;color:var(--ink2)}
+.surf .cap{color:var(--on2)}
+.st{display:inline-flex;align-items:center;gap:6px;font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:14px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+
+/* ============ home ============ */
+.hero{--surf:var(--play);background:var(--play);color:#fff;padding:24px var(--gr) 24px var(--gl)}
+.hero-in{max-width:1168px;margin:0 auto;display:flex;flex-direction:column}
+.hero-top{display:contents}
+.hero-cta{order:3;align-self:flex-start;margin-top:22px}
+.hero .cts{order:2}
+.hero h1{font-size:34px;margin:10px 0 8px}
+.hero .cts{margin-top:6px}
+.hero .cx{padding-top:14px}
+.hero .cx+.cx{margin-top:14px;border-top:1px solid rgba(255,255,255,.3)}
+.eo{margin-top:20px;padding:18px 16px 16px;--ln:var(--play-ln);border-color:var(--play-ln)}
+.eo h2{margin:10px 0 4px}
+.eo-f{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;font-size:15px}
+.eo-b{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px}
+.eo .pl{width:205px}
+.pl{display:flex;flex-wrap:wrap;gap:3px;width:258px;max-width:100%}
+.pl i{width:10px;height:10px;border:1.5px solid var(--play-ln)}
+.pl i.t{background:var(--play-ln)}
+.pl-c{font-size:14px;margin-top:8px}
+.eco-h{max-width:15em}
+.eco{display:flex;flex-direction:column;gap:14px;margin-top:20px}
+.pc{--ln:#fff;display:flex;flex-direction:column;background:var(--surf);color:#fff}
+.pc--play{--surf:var(--play);--deep:var(--play-deep)}
+.pc--builds{--surf:var(--builds);--deep:var(--builds-deep)}
+.pc--events{--surf:var(--events);--deep:var(--events-deep)}
+.pc--venues{--surf:var(--venues);--deep:var(--venues-deep)}
+.pc-in{flex:1;display:flex;flex-direction:column;margin:8px;border:var(--line) solid #fff}
+.pc-svc{flex:15;padding:16px 14px 18px}
+.pc-svc h3{font-size:22px;margin-bottom:8px}
+.pc-svc p{font-size:15.5px;line-height:1.42;color:var(--on2);max-width:34em}
+.pc-kit{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:12px 14px;border-top:var(--line) solid #fff;background:var(--deep)}
+.pc-kit .meta{color:var(--on2)}
+.pc-net{position:relative;height:var(--line);margin:0 -8px;background:#fff}
+.pc-net::before,.pc-net::after{content:"";position:absolute;top:-2px;width:6px;height:6px;background:#fff}
+.pc-net::before{left:0}.pc-net::after{right:0}
+.pc-kit--b{border-top:0;border-bottom:var(--line) solid #fff}
+.pc-box{display:flex}
+.pc-box a{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:84px;padding:12px 14px;text-decoration:none}
+.pc-box a+a{border-left:var(--line) solid #fff}
+.pc-box b{font-family:var(--fd);font-weight:700;font-size:17px;line-height:1.15}
+.pc-box span{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--on2)}
+.pc-go{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1;min-height:48px;text-decoration:none;font-family:var(--fd);font-weight:700;font-size:16px}
+.svcs{display:flex;flex-direction:column;gap:14px}
+.enq{display:flex;flex-direction:column;gap:20px}
+.enq-t p{margin-top:10px;max-width:30em;color:var(--ink2)}
+.form{--k:var(--builds-ln);padding:18px 16px 16px;border-color:var(--k);transition:border-color .2s linear}
+.form[data-k="events"]{--k:var(--events-ln)}.form[data-k="venues"]{--k:var(--venues-ln)}
+.form-g{display:flex;flex-direction:column;gap:14px}
+.mob{display:flex}
+.mob span{display:flex;align-items:center;padding:0 12px;border:var(--line) solid var(--ctl);border-right:0;background:var(--ground);font-weight:600}
+.sel{position:relative}
+.sel svg{position:absolute;right:12px;top:14px;pointer-events:none;transform:rotate(90deg)}
+.sel i{position:absolute;left:12px;top:17px;width:14px;height:14px;background:var(--k)}
+.sel .inp{padding-left:36px;padding-right:40px}
+.form .btn--pri{margin-top:4px}
+.done{display:flex;gap:10px;align-items:flex-start;padding:14px;border:var(--line) solid var(--ink);font-weight:500}
+@media (min-width:768px){
+  .hero{padding-top:36px;padding-bottom:36px}
+  .hero h1{font-size:52px}
+  .hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .hero-cta{margin-top:0;margin-bottom:8px}
+  .eo{display:flex;align-items:center;gap:32px;padding:22px 24px}
+  .eo-a{flex:1}.eo h2{margin-top:8px}
+  .eo-b{margin-top:0;gap:28px;align-items:center}.eo .pl{width:258px}
+  .svcs{flex-direction:row}.svcs .pc{flex:1}
+  .pc-svc h3{font-size:24px}
+  .form-g{flex-direction:row;flex-wrap:wrap}.form-g>*{flex:1 1 100%}.form-g>.half{flex:1 1 calc(50% - 7px)}
+  .form{padding:24px}
+}
+@media (min-width:1100px){
+  .hero .cts{display:flex;gap:16px}
+  .hero .cx{flex:1;min-width:0}
+  .hero .cx+.cx{margin-top:0;border-top:0}
+}
+@media (min-width:1024px){
+  .eco{flex-direction:row;align-items:stretch;gap:16px}
+  .eco .pc--play{flex:15;min-width:0}
+  .svcs{flex:7;flex-direction:column;min-width:300px}
+  .pc--play .pc-in{flex-direction:row}
+  .pc--play .pc-half{flex:1;display:flex;min-width:0}
+  .pc--play .pc-svc{display:flex;flex-direction:column;justify-content:center;padding:28px}
+  .pc--play .pc-svc h3{font-size:44px;margin-bottom:14px}
+  .pc--play .pc-svc p{font-size:17px}
+  .pc--play .pc-kit{flex:7;flex-direction:column;align-items:stretch;justify-content:center;border-top:0;border-left:var(--line) solid #fff;padding:14px}
+  .pc--play .pc-kit--b{border-left:0;border-bottom:0;border-right:var(--line) solid #fff}
+  .pc--play .pc-net{width:var(--line);height:auto;margin:-8px 0}
+  .pc--play .pc-net::before,.pc--play .pc-net::after{left:-2px;right:auto}
+  .pc--play .pc-net::before{top:0}.pc--play .pc-net::after{top:auto;bottom:0}
+  .pc--play .pc-box{flex:15;flex-direction:column}
+  .pc--play .pc-box a{padding:16px 20px}
+  .pc--play .pc-box a+a{border-left:0;border-top:var(--line) solid #fff}
+  .pc--play .pc-go{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
+  .svcs .pc-in{flex-direction:row}
+  .svcs .pc-svc{padding:16px 18px}
+  .svcs .pc-kit{flex:7;min-width:112px;justify-content:center;border-top:0;border-left:var(--line) solid #fff}
+  .enq{flex-direction:row;gap:56px}.enq-t{flex:7}.form{flex:15}
+}
+
+/* ============ play ============ */
+.ph{padding-top:24px}
+.ph h1{margin:8px 0 6px}
+.ocn{display:flex;flex-direction:column;gap:18px}
+.tl{display:flex;flex-direction:column;gap:14px}
+.tc{padding:16px}
+.tc{border-color:var(--ctl)}
+.tc--open{border-color:var(--play-ln)}
+.tc h3{font-size:19px;margin:10px 0 4px}
+.tc .pl{margin-top:14px}
+.tc .btn{margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{min-height:44px;padding:0 14px;border:var(--line) solid var(--ctl);font-weight:600;font-size:14.5px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sport{margin-top:14px;font-size:14px;color:var(--ink2)}
+.empty{padding:18px 16px;border:var(--line) dashed var(--ctl);color:var(--ink2);font-size:15px}
+.tb{background:var(--paper);border-top:var(--line) solid var(--ink)}
+.tb-r{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 14px;border-top:1px solid var(--hair)}
+.tb-r:first-child{border-top:0}
+.tb-h{min-height:0;padding:14px;display:block;border-bottom:1px solid var(--hair)}
+.tb-h+.tb-r{border-top:0}
+.rk{width:22px;flex:none;font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:22px;line-height:1;text-align:center}
+.rt{margin-left:auto;font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:26px;line-height:1;letter-spacing:.01em}
+.p1{display:block;padding:14px}
+.p1-s{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin-top:10px;font-size:14.5px}
+.form5{display:flex;gap:4px;margin-top:12px;align-items:center}
+.form5 i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:1.5px solid var(--ink);font-style:normal;font-weight:600;font-size:13px;line-height:1}
+.form5 i.w{background:var(--ink);color:var(--paper)}
+.wn{margin-left:auto;font-weight:600;text-align:right}
+@media (min-width:768px){
+  .ocn{flex-direction:row;flex-wrap:wrap;gap:22px 20px}.ocn>.cx{flex:1 1 calc(50% - 10px);min-width:0}
+  .tl{flex-direction:row}.tl>*{flex:1;min-width:0}
+  .ct--row{height:84px}
+}
+
+/* ============ match centre ============ */
+.mh{padding-top:14px}
+.ct--xl{height:184px}
+.ct--xl .ct-end:not(.ct-end--b) .ct-svc{flex-direction:column-reverse}
+.pb{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 12px;text-align:left}
+.pb+.pb{border-top:var(--line) solid var(--ln)}
+.ct--xl .ct-end:not(.ct-end--b) .pb+.pb{border-top:0;border-bottom:var(--line) solid var(--ln)}
+.ct-end--b .pb{text-align:right;align-items:flex-end}
+.pb small{font-size:14px;line-height:1.2;color:var(--on2)}
+.pb b{font-family:var(--fd);font-weight:700;font-stretch:100%;font-size:20px;line-height:1.1}
+.pb em{display:block;font-style:normal;font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:13.5px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;margin-top:5px;min-height:16px}
+.pb .slot{position:absolute;left:-9px;top:50%;margin-top:-8px;width:16px;height:16px}
+.ct-end--b .pb .slot{left:auto;right:-9px}
+.ct--xl>.ball{width:16px;height:16px}
+.ct--xl .sc b{font-size:76px}
+.ct--xl .sc{gap:6px}
+.ct--xl .sc i{font-size:15px}
+.tick{animation:tick .22s var(--out)}
+@keyframes tick{from{transform:translateY(8px);opacity:.2}to{transform:none;opacity:1}}
+.call{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:20px}
+.call-n{font-size:46px;line-height:.95;letter-spacing:.005em}
+.mini{position:fixed;left:0;right:0;top:calc(var(--dh) + var(--bar));z-index:15;display:flex;align-items:center;gap:10px;height:48px;padding:0 var(--gr) 0 var(--gl);background:var(--play);color:#fff;border-bottom:var(--line) solid #fff;transform:translateY(-110%);transition:transform .22s var(--out);visibility:hidden}
+.mini.on{transform:none;visibility:visible}
+.mini .tm{font-size:14.5px;white-space:nowrap}
+.mini-s{display:flex;align-items:center;gap:8px;margin:0 auto;font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:30px;line-height:1}
+.mini-s u{display:block;width:2px;height:30px;background:#fff;text-decoration:none}
+.mini .slot{width:10px;height:10px}
+.mini .ball{width:10px;height:10px}
+.mini-a,.mini-b{flex:1;display:flex;align-items:center;gap:7px;min-width:0}
+.mini-b{justify-content:flex-end}
+.vid{position:relative;background:var(--video);color:var(--on-video);border:var(--line) solid var(--ink)}
+.vid::before{content:"";display:block;padding-top:56.25%}
+.vid-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
+.vid-p{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border:var(--line) solid var(--on-video)}
+.vid small{font-size:14px;opacity:.8}
+.mo{position:relative;padding:12px 0 10px;border-top:var(--line) solid var(--ink);border-bottom:var(--line) solid var(--ink)}
+.mo svg{width:100%;height:auto;overflow:visible}
+.mo-l{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.mo-l span:last-child{font-weight:400;color:var(--ink2)}
+.mo-k{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:14px;color:var(--ink2)}
+.mo-k span{display:inline-flex;align-items:center;gap:6px}
+.mo-k i{width:9px;height:9px;border:1.5px solid var(--ink);flex:none}
+.mo-k i.f{background:var(--ink)}
+.m-ln{stroke:var(--play-ln);stroke-width:2;fill:none;stroke-linejoin:miter}
+.m-net{stroke:var(--ink);stroke-width:2}
+.m-gd{stroke:var(--ctl);stroke-width:1.5;stroke-dasharray:3 3}
+.m-pt{fill:var(--ink);stroke:var(--ink);stroke-width:1.5}
+.m-no{fill:var(--ground);stroke:var(--ink);stroke-width:1.5}
+.m-ball{fill:var(--ball);stroke:var(--ball-ring);stroke-width:1.5}
+.m-tx{font:600 13px var(--ft);fill:var(--ink2)}
+.feed li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid var(--hair)}
+.feed li:first-child{border-top:0}
+.feed li.in{animation:tick .24s var(--out)}
+.fc{width:62px;flex:none;font-family:var(--fd);font-weight:700;font-stretch:100%;font-size:17px;line-height:1.2;color:var(--ink2)}
+.feed .pt .fc{color:var(--ink)}
+.ft{flex:1;min-width:0;font-size:15px;line-height:1.35}
+.ft i{font-style:normal;color:var(--ink2)}
+.feed .pt .ft i{color:var(--ink);font-weight:600}
+.feed time{flex:none;font-size:14px;color:var(--ink2)}
+.stt{padding:14px 0;border-top:1px solid var(--hair)}
+.stt:first-of-type{border-top:0}
+.stt-l{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14.5px}
+.stt-l b{font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:26px;line-height:1;min-width:26px}
+.stt-l b:last-child{text-align:right}
+.stt-l small{font-size:13px;color:var(--ink2);font-weight:400;font-family:var(--ft);font-stretch:100%;margin:0 4px;letter-spacing:0}
+.stt-b{display:flex;align-items:center;height:10px;margin-top:8px}
+.stt-b span{flex:1;height:10px;display:flex}
+.stt-b span:first-child{justify-content:flex-end}
+.stt-b i{height:10px;background:var(--play-ln);transition:width .3s var(--out)}
+.stt-b span:last-child i{background:transparent;box-shadow:inset 0 0 0 2px var(--play-ln)}
+.stt-b u{width:2px;height:18px;background:var(--ink);flex:none}
+.tabs2{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:2px}
+@media (min-width:768px){.ct--xl{height:240px}.ct--xl .sc b{font-size:104px}.pb b{font-size:26px}.pb small{font-size:15px}.pb{padding:0 20px}.call-n{font-size:60px}}
+@media (min-width:1024px){.mini{left:var(--rail)}.mh{padding-top:22px}.ct--xl{height:280px}.ct--xl .sc b{font-size:124px}.ct--xl .sc i{font-size:17px}}
+
+/* ============ referee ============ */
+html.is-ref,html.is-ref body{overflow:hidden}
+html.is-ref #app{flex:1 1 0;min-height:0}
+.ref{flex:1 1 0;min-height:0;display:flex;flex-direction:column;height:100%}
+.ref-hd{flex:none;display:flex;align-items:center;gap:6px;min-height:56px;padding:6px var(--gr) 6px calc(var(--gl) - 10px);border-bottom:var(--line) solid var(--ink);background:var(--paper)}
+.ref-t{flex:1;min-width:0}
+.ref-t b{display:block;font-family:var(--fd);font-weight:700;font-size:15.5px;line-height:1.2}
+.ref-t>span{display:block;font-size:14px;line-height:1.3;color:var(--ink2)}
+.ref-t>span span{display:inline-block;white-space:nowrap;margin-right:.3em}
+.net{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:var(--line) solid var(--ink);font-weight:600;font-size:14px;white-space:nowrap}
+.net[aria-pressed="true"]{background:var(--inv);color:var(--on-inv)}
+.strip{flex:none;display:flex;align-items:center;gap:10px;padding:10px var(--gr) 10px var(--gl);background:var(--inv);color:var(--on-inv);font-size:15px;font-weight:500;line-height:1.3}
+.strip b{font-weight:600}
+.ref-call{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gr) 4px var(--gl)}
+.ref-n{font-size:50px;line-height:.95}
+.ref-n.fin{font-size:30px;line-height:1.1}
+.ref-hint{font-size:14px;line-height:1.3;color:var(--ink2);text-align:right;max-width:9.5em}
+.ref-court{flex:1 1 0;min-height:0;display:flex;margin:10px var(--gr) 12px var(--gl)}
+.ct--ref{flex:1;background:var(--play);color:#fff;margin:14px;box-shadow:0 0 0 14px var(--play)}
+.ct--ref .ct-end{position:relative;cursor:pointer;color:#fff;transition:background-color .1s linear}
+.ct--ref .ct-end:active{background:#3E69E0}
+.ct--ref .ct-end[disabled]{cursor:default}
+.ct--ref .ct-end:focus-visible{outline:3px solid #fff;outline-offset:-7px}
+.ct--ref .ct-end:not(.ct-end--b) .ct-svc{flex-direction:column-reverse}
+.ct--ref .pb+.pb{border-top:var(--line) solid #fff;border-left:0}
+.ct--ref .ct-end:not(.ct-end--b) .pb+.pb{border-top:0;border-bottom:var(--line) solid #fff}
+.ct--ref .ct-kit{background:var(--play-deep)}
+.ct--ref .sc b{font-size:112px;line-height:.86}
+.ct--ref .pb b{font-size:21px}
+.ct--ref .pb .slot,.ct--ref>.ball{width:28px;height:28px}
+.ct--ref .pb .slot{left:-15px;margin-top:-14px}
+.ct--ref .ct-end--b .pb .slot{left:auto;right:-15px}
+.ct--ref.ct--v .ct-end .ct-svc{flex-direction:row}
+.ct--ref.ct--v .ct-end--b .ct-svc{flex-direction:row-reverse}
+.ct--ref.ct--v .pb{align-items:flex-start;text-align:left;padding:0 14px}
+.ct--ref.ct--v .pb+.pb,.ct--ref.ct--v .ct-end:not(.ct-end--b) .pb+.pb{border:0;border-left:var(--line) solid #fff}
+.ct--ref.ct--v .ct-end--b .pb+.pb{border-left:0;border-right:var(--line) solid #fff}
+.ct--ref.ct--v .pb .slot{left:50%;right:auto;margin:0 0 0 -14px;top:-15px}
+.ct--ref.ct--v .ct-end--b .pb .slot{top:auto;bottom:-15px;left:50%;right:auto}
+.ct--ref.ct--v .sc b{font-size:92px}
+.ct--ref .sc i{font-size:18px}
+.ct--ref.fin .ct-end{cursor:default}
+.ct--ref.fin .ct-end:active{background:transparent}
+.won{display:inline-block;margin-top:6px;padding:2px 6px;background:#fff;color:var(--play);font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:14px;letter-spacing:.07em;text-transform:uppercase}
+.ref-ctl{flex:none;display:flex;flex-direction:column;gap:10px;padding:0 var(--gr) calc(14px + env(safe-area-inset-bottom,0px)) var(--gl)}
+.ref-row{display:flex;gap:10px}
+.ref-row .btn{min-height:52px;flex:1;min-width:0;padding:0 12px;white-space:normal;text-align:left;justify-content:flex-start}
+.ref-row .btn--to{flex:none}
+.sl{position:relative;height:60px;border:var(--line) solid var(--ink);background:var(--paper);touch-action:none;user-select:none;-webkit-user-select:none}
+.sl-t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:56px;font-family:var(--fd);font-weight:700;font-size:15.5px}
+.sl-f{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--play)}
+.sl-h{position:absolute;left:4px;top:4px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
+.sl-h .ball{width:36px;height:36px}
+.sl.back .sl-h,.sl.back .sl-f{transition:transform .25s var(--out),width .25s var(--out)}
+.sl-e{position:absolute;right:10px;top:50%;width:2px;height:28px;margin-top:-14px;background:var(--ink)}
+.locked{display:flex;align-items:center;gap:10px;min-height:60px;padding:0 16px;border:var(--line) solid var(--ink);background:var(--inv);color:var(--on-inv);font-family:var(--fd);font-weight:700;font-size:16px}
+@media (min-width:1024px){.ref-n{font-size:64px}.ref-hint{max-width:none;font-size:15px}.ref-court{margin-top:16px;margin-bottom:20px}.ref-ctl{flex-direction:row-reverse;padding-bottom:24px}.ref-ctl>*{flex:1}.ct--ref .pb b{font-size:30px}.ct--ref .pb{padding:0 24px}.ct--ref .sc b{font-size:168px}}
+
+/* ============ organiser ============ */
+.oh{padding-top:22px}
+.sum{display:flex;flex-wrap:wrap;margin-top:16px;border-width:var(--line) 0 0}
+.sum>div{flex:1 1 50%;min-width:0;padding:12px 14px}
+.sum>div:nth-child(even){border-left:1px solid var(--hair)}
+.sum>div:nth-child(n+3){border-top:1px solid var(--hair)}
+.sum dt{font-size:14px;color:var(--ink2)}
+.sum dd{display:flex;align-items:baseline;gap:6px;margin-top:2px;font-family:var(--fd);font-weight:700;font-size:22px;line-height:1.2;white-space:nowrap}
+.sum dd small{font-family:var(--ft);font-weight:400;font-size:14px;color:var(--ink2)}
+.sq4{display:flex;gap:3px;margin-left:auto;align-self:center}
+.sq4 i{width:10px;height:14px;border:1.5px solid var(--play-ln)}
+.sq4 i.t{background:var(--play-ln)}
+.brd{display:flex;flex-wrap:wrap;gap:22px 12px}
+.oc{flex:1 1 calc(50% - 6px);min-width:0;display:flex;flex-direction:column}
+.oc .cl{margin-bottom:8px;justify-content:space-between}
+.oc .ct{height:196px}
+.oc .ct--live.fresh{animation:paint .45s var(--out)}
+@keyframes paint{from{background-color:transparent;box-shadow:0 0 0 8px transparent}}
+.oc .tm{font-size:14.5px}
+.oc .sc b{font-size:34px}
+.oc-m{margin-top:10px;font-size:14px;line-height:1.35;flex:1}
+.oc-m li{display:flex;align-items:baseline;gap:6px;padding:2px 0}
+.oc-m .k{color:var(--ink2)}
+.oc-m .bad{color:var(--bad);font-weight:600}
+.dot{display:inline-block;flex:none;width:8px;height:8px;background:var(--ink);align-self:center}
+.dot--off{background:transparent;border:1.5px solid var(--bad)}
+.el{display:block;height:4px;margin-top:5px;background:var(--hair)}
+.el i{display:block;height:4px;background:var(--ink)}
+.oc-a{position:relative;display:flex;gap:8px;margin-top:10px}
+.oc-a .btn{flex:1;min-width:0;padding:0 8px;font-size:14.5px}
+.menu{position:absolute;right:0;bottom:50px;z-index:5;min-width:168px;background:var(--paper);border:var(--line) solid var(--ink)}
+.menu button{display:flex;align-items:center;width:100%;min-height:44px;padding:0 14px;font-weight:500;font-size:15px}
+.menu button+button{border-top:1px solid var(--hair)}
+.un li,.ny li{display:flex;gap:12px;padding:12px 14px;border-top:1px solid var(--hair)}
+.un li:first-child,.ny li:first-child{border-top:0}
+.un-t{flex:none;width:66px;font-family:var(--fd);font-weight:700;font-size:15px;line-height:1.3}
+.un-b{min-width:0;font-size:15px;line-height:1.35}
+.un-b b{display:block;font-weight:600}
+.ny li{align-items:center;min-height:52px;font-size:15px;line-height:1.35;font-weight:500}
+.ny .ic{margin-left:auto;color:var(--ink2)}
+.ny i{flex:none;width:10px;height:10px;border:2px solid var(--ink)}
+.ny i.bad{border-color:var(--bad);background:var(--bad)}
+.log{display:none}
+.log li{padding:10px 14px;border-top:1px solid var(--hair);font-size:14.5px;line-height:1.4}
+.log li:first-child{border-top:0}
+.log time{display:block;color:var(--ink2);font-size:14px}
+@media (min-width:768px){
+  .sum>div{flex:1 1 25%;border-top:0!important}
+  .sum>div+div{border-left:1px solid var(--hair)}
+  .oc .ct{height:112px}
+  .oc .tm{font-size:15.5px}.oc .sc b{font-size:40px}
+  .brd{gap:28px 20px}.oc{flex-basis:calc(50% - 10px)}
+}
+@media (min-width:1024px){.log{display:block}}
+
+/* ============ team owner ============ */
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px var(--gr) 12px var(--gl);background:var(--inv);color:var(--on-inv);font-size:15px;line-height:1.4;font-weight:500}
+.tie{height:132px}
+.tie .ct-svc{flex:12;align-items:flex-start;justify-content:center;gap:8px;padding:0 12px}
+.tie .ct-end--b .ct-svc{align-items:flex-end}
+.tie .ct-svc b{font-family:var(--fd);font-weight:700;font-size:16.5px;line-height:1.12}
+.tie .ct-kit{flex:10;flex-direction:column;gap:4px;text-align:center}
+.tie .ct-kit b{font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:21px;line-height:1;white-space:nowrap}
+.tie .ct-kit span{font-size:13.5px;line-height:1;color:var(--on2)}
+.crest{display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:#fff;color:var(--play);font-family:var(--fd);font-weight:800;font-stretch:125%;font-size:13px}
+.crest--o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.lap{display:flex;align-items:center;gap:16px;margin-top:20px}
+.lap-g{position:relative;flex:none;width:150px;height:92px}
+.lap-g svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lap-bg{fill:none;stroke:var(--hair);stroke-width:4;vector-effect:non-scaling-stroke}
+.lap-fg{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:butt;vector-effect:non-scaling-stroke}
+.lap-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lap-n b{font-family:var(--fd);font-weight:700;font-stretch:62%;font-size:40px;line-height:1}
+.lap-n span{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.lap .ball{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px}
+.lap .ball.run{transition:transform 1s linear}
+.lap-t b{display:block;font-family:var(--fd);font-weight:700;font-size:17px;line-height:1.2}
+.lap-t p{font-size:14.5px;line-height:1.4;color:var(--ink2);margin-top:4px}
+.win{display:flex;margin-top:16px;border:var(--line) solid var(--ink)}
+.win li{flex:1;min-width:0;padding:8px 10px;font-size:13.5px;line-height:1.3;color:var(--ink2)}
+.win li+li{border-left:var(--line) solid var(--ink)}
+.win b{display:block;font-size:14.5px;color:var(--ink)}
+.win .cur{background:var(--ink);color:var(--paper)}
+.win .cur b{color:var(--paper)}
+.win .cur{color:var(--paper)}
+.lu{margin-top:22px}
+.lu-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.lu-h span{font-size:14.5px;font-weight:600;color:var(--ink2)}
+.lu-h span.ok{color:var(--ink)}
+.hc{display:flex;border:var(--line) solid var(--play-ln)}
+.hc-b{flex:1;min-width:0;min-height:62px;display:flex;flex-direction:column;justify-content:center;padding:6px 10px}
+.hc-b+.hc-b{border-left:var(--line) solid var(--play-ln)}
+.hc-b small{font-size:12.5px;color:var(--ink2);line-height:1.2}
+.hc-b b{font-family:var(--fd);font-weight:700;font-size:15.5px;line-height:1.15}
+.hc-b.mt b{font-weight:400;font-family:var(--ft);color:var(--ink2);font-size:15px}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pk button{flex:1 1 calc(50% - 4px);min-width:0;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 10px;border:var(--line) solid var(--ctl);font-weight:500;font-size:15px;line-height:1.15}
+.pk button i{flex:none;width:16px;height:16px;border:var(--line) solid var(--ctl);display:flex;align-items:center;justify-content:center}
+.pk button i svg{width:12px;height:12px;stroke-width:3;opacity:0}
+.pk button[aria-pressed="true"]{background:var(--play-wash);border-color:var(--play-ln);font-weight:600}
+.pk button[aria-pressed="true"] i{background:var(--play-ln);border-color:var(--play-ln);color:var(--paper)}
+.pk button[aria-pressed="true"] i svg{opacity:1}
+.pk-g{flex:1 1 100%;font-size:13.5px;color:var(--ink2);margin-bottom:-2px}
+.rule{margin-top:20px;font-size:14.5px;color:var(--ink2);line-height:1.4}
+.sub{margin-top:18px}
+.sub-h{margin-top:8px;font-size:14.5px;color:var(--ink2)}
+.sub .done{margin-top:12px;font-size:15px;line-height:1.4}
+@media (min-width:768px){.tie{height:156px}.tie .ct-svc{padding:0 24px}.tie .ct-svc b{font-size:22px}.crest{width:44px;height:44px;font-size:15px}.tie .ct-kit b{font-size:38px}.tie .ct-kit span{font-size:15px}.lus{display:flex;gap:20px}.lus .lu{flex:1;min-width:0}.pk button{flex-basis:100%}}
+@media (min-width:1024px){.note{padding-left:32px}.lap{margin-top:0;flex-direction:column;align-items:stretch}.lap-g{width:auto;height:128px}.lap-n b{font-size:56px}.lap-n span{font-size:14px}.ow-b{position:sticky;top:calc(var(--dh) + var(--bar) + 24px)}}
+
+@media (hover:hover){
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn--pri:hover{background:var(--play-deep);color:#fff}
+  .btn--inv:hover,.btn--inv:active{background:rgba(255,255,255,.86);color:var(--surf,var(--play))}
+  .btn[disabled]:hover{background:var(--hair);color:var(--ink2)}
+  .bar .btn:hover{background:transparent;color:var(--ink);text-decoration-thickness:3px}
+  .form .btn--pri:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .nav-i:hover,.nav-s:hover{color:var(--ink)}
+  .chip:hover,.pk button:hover{border-color:var(--ink)}
+  .ct--ref .ct-end:not([disabled]):hover{background:#2857D6}
+  .pc-box a:hover,.pc-go:hover{background:rgba(255,255,255,.1)}
+  .menu button:hover{background:var(--ground)}
+  .link:hover{text-decoration-thickness:3px}
+}
+@media (max-width:1023.98px){.cols--play .col-a,.cols--play .col-b,.cols--own .col-a,.cols--own .col-b,.cols--own .ow-b{display:contents}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}}
+.eo .tag,.tc--open .tag{color:var(--play-ln)}
+.form .btn--pri{background:var(--k);border-color:var(--k);color:var(--paper)}
+.inp::placeholder{color:var(--ink2);opacity:1}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-7l2-5h8l2 5v7M4 17h16M10 20.5h4"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></symbol>
+<symbol id="i-match" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM12 3.5v17M7.5 6v12M16.5 6v12"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 5h7v6M4 19h7v-6M11 12h9"/></symbol>
+<symbol id="i-paddle" viewBox="0 0 24 24"><path d="M7 3h10v9l-3 3h-4l-3-3zM12 15v6"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M6 5h12v15H6zM9 3h6v4H9zM9 11h6M9 15h4"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M5 4h14v8l-7 8-7-8z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+<symbol id="i-pay" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 14.5h4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6l-5 5 5 5M4 11h15v8h-7"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-on" viewBox="0 0 24 24"><path d="M5 19v-3M10 19v-7M15 19V8M20 19V4"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M5 19v-3M10 19v-5M15 19v-2M3 4l18 16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8 11V5h8v6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 11v6M12 7v1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="demo" role="region" aria-label="Demo controls">
+  <span class="demo-t">FLEXON redesign demo · <b>C Court Lines</b></span>
+  <label class="sr" for="d-s">Screen</label>
+  <select id="d-s">
+    <option value="home">Home</option><option value="play">Play home</option><option value="match">Match centre</option><option value="ref">Referee</option><option value="org">Organiser</option><option value="owner">Team owner</option>
+  </select>
+  <label class="sr" for="d-t">Theme</label>
+  <select id="d-t"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+  <a href="index.html">All directions</a>
+</div>
+
+<div id="app">
+
+<!-- ===================== 1. FLEXON home ===================== -->
+<section class="scr" data-s="home" hidden>
+  <header class="bar">
+    <a class="wm wide" href="#home">FLEXON</a><span class="bar-sp"></span>
+    <button type="button" class="btn">Log in</button>
+  </header>
+  <main class="main main--notab">
+    <section class="hero surf" aria-labelledby="h-on">
+      <div class="hero-in">
+        <div class="hero-top">
+          <div>
+            <p class="row"><span class="st live"><span class="ball"></span>Live</span><span class="meta">Day 3 of 4<i class="sep"></i>Flexon Arena, Salt Lake</span></p>
+            <h1 class="wide" id="h-on">Kolkata Open 2026</h1>
+          </div>
+          <a class="btn btn--inv hero-cta" href="#match">Live matches</a>
+        </div>
+        <div class="cts" data-courts="home"></div>
+      </div>
+    </section>
+    <div class="wrap">
+      <section class="zone eo" aria-labelledby="h-eo">
+        <div class="eo-a">
+          <span class="tag">Entries open</span>
+          <h2 class="mid h2" id="h-eo">Diwali Doubles Bash 2026</h2>
+          <p class="eo-f"><span>24 to 25 Oct</span><i class="sep"></i><span>₹1,400 per pair</span><i class="sep"></i><span>closes 18 Oct</span></p>
+        </div>
+        <div class="eo-b">
+          <div><div class="pl" data-pl="50,80"></div><p class="pl-c"><b>30 of 80</b> places left</p></div>
+          <a class="btn btn--pri" href="#play">Enter</a>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="h-eco">
+        <h2 class="wide h1 eco-h" id="h-eco">FLEXON, the sports ecosystem</h2>
+        <div class="eco">
+          <article class="pc pc--play surf">
+            <div class="pc-in">
+              <div class="pc-half">
+                <div class="pc-svc"><h3 class="wide">FLEXON PLAY</h3><p>Tournaments, player profiles, registrations, scores and rankings.</p></div>
+                <div class="pc-kit"><a class="btn btn--inv" href="#play">Open Play</a></div>
+              </div>
+              <div class="pc-net"></div>
+              <div class="pc-half">
+                <div class="pc-kit pc-kit--b"><a class="pc-go" href="#play"><span>Players and rankings</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a></div>
+                <div class="pc-box">
+                  <a href="#match"><b>Matches</b><span class="live"><i class="ball"></i>3 live now</span></a>
+                  <a href="#play"><b>Tournaments</b><span>Entries open</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <div class="svcs">
+            <article class="pc pc--builds surf"><div class="pc-in">
+              <div class="pc-svc"><h3 class="wide">FLEXON BUILDS</h3><p>Sports court construction, design, flooring, lighting and infrastructure.</p></div>
+              <div class="pc-kit"><button type="button" class="btn btn--inv" data-enq="builds">Enquire<span class="sr"> about Builds</span></button></div>
+            </div></article>
+            <article class="pc pc--events surf"><div class="pc-in">
+              <div class="pc-svc"><h3 class="wide">FLEXON EVENTS</h3><p>Tournament planning, leagues, competitions and sports events.</p></div>
+              <div class="pc-kit"><button type="button" class="btn btn--inv" data-enq="events">Enquire<span class="sr"> about Events</span></button></div>
+            </div></article>
+            <article class="pc pc--venues surf"><div class="pc-in">
+              <div class="pc-svc"><h3 class="wide">FLEXON VENUES</h3><p>Venue listings, court discovery, bookings and venue partnerships.</p></div>
+              <div class="pc-kit"><button type="button" class="btn btn--inv" data-enq="venues">Enquire<span class="sr"> about Venues</span></button></div>
+            </div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="enquire" aria-labelledby="h-enq">
+        <div class="enq">
+          <div class="enq-t">
+            <h2 class="wide h1" id="h-enq">Enquire</h2>
+            <p>Builds, Events and Venues start with a conversation. Tell us what you need.</p>
+          </div>
+          <form class="zone form" id="enq" novalidate data-k="builds">
+            <div class="form-g" id="e-f">
+              <div class="fld half"><label for="e-n">Name</label><input class="inp" id="e-n" name="name" autocomplete="name"></div>
+              <div class="fld half"><label for="e-m">Mobile</label><div class="mob"><span aria-hidden="true">+91</span><input class="inp" id="e-m" name="mobile" inputmode="numeric" autocomplete="tel-national" placeholder="98300 12345"></div></div>
+              <div class="fld half"><label for="e-e">Email</label><input class="inp" id="e-e" name="email" type="email" autocomplete="email"></div>
+              <div class="fld half"><label for="e-a">About</label><div class="sel"><i></i><select class="inp" id="e-a" name="about"><option value="builds">Builds</option><option value="events">Events</option><option value="venues">Venues</option></select><svg class="ic ic--s" aria-hidden="true"><use href="#i-chev"/></svg></div></div>
+              <div class="fld"><label for="e-g">Message</label><textarea class="inp" id="e-g" name="message" rows="4"></textarea></div>
+              <div><button class="btn btn--pri btn--wide" type="submit">Send enquiry</button><p class="err" id="e-err" role="alert" hidden></p></div>
+            </div>
+            <div class="done" id="e-ok" role="status" tabindex="-1" hidden></div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+</section>
+
+<!-- ===================== 2. Play home ===================== -->
+<section class="scr" data-s="play" hidden>
+  <header class="bar" data-bar="play"></header>
+  <div class="shell">
+    <aside class="rail"><nav class="nav" data-nav="play" data-on="home" aria-label="Play" data-ballbox></nav></aside>
+    <main class="main"><div class="wrap">
+      <header class="ph">
+        <p class="row"><span class="st live"><span class="ball"></span>Live</span><span class="meta">Flexon Arena, Salt Lake</span></p>
+        <h1 class="wide h1">Kolkata Open 2026</h1>
+        <p class="meta">Day 3 of 4, quarter-finals on 4 courts</p>
+      </header>
+      <div class="cols cols--play">
+        <div class="col-a">
+          <section class="sec o1" aria-labelledby="p-h1">
+            <div class="sec-h"><h2 class="mid h2" id="p-h1">On court now</h2><a class="link" href="#match">All matches</a></div>
+            <div class="ocn" data-courts="play"></div>
+          </section>
+          <section class="sec o3" id="p-tour" aria-labelledby="p-h3">
+            <div class="sec-h"><h2 class="mid h2" id="p-h3">Tournaments</h2></div>
+            <div class="chips" role="group" aria-label="Filter tournaments">
+              <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
+              <button type="button" class="chip" data-f="open" aria-pressed="false">Entries open</button>
+              <button type="button" class="chip" data-f="league" aria-pressed="false">League</button>
+            </div>
+            <div class="tl">
+              <article class="zone tc tc--open" data-k="open">
+                <span class="tag">Entries open</span>
+                <h3 class="mid">Diwali Doubles Bash 2026</h3>
+                <p class="meta">24 to 25 Oct<i class="sep"></i>Flexon Arena, Salt Lake</p>
+                <div class="pl" data-pl="50,80"></div>
+                <p class="pl-c"><b>50 of 80</b> places taken<i class="sep"></i>closes 18 Oct</p>
+                <button type="button" class="btn btn--pri btn--wide">Enter, ₹1,400 per pair</button>
+              </article>
+              <article class="zone tc" data-k="league">
+                <span class="tag">League</span>
+                <h3 class="mid">Flexon Team League 2026</h3>
+                <p class="meta">7 to 15 Nov</p>
+                <div class="pl pl--big" data-pl="5,8"></div>
+                <p class="pl-c"><b>5 of 8</b> teams</p>
+              </article>
+            </div>
+            <p class="sport">Pickleball. Five more sports: coming soon.</p>
+          </section>
+        </div>
+        <div class="col-b">
+          <section class="sec o2" aria-labelledby="p-h2">
+            <div class="sec-h"><h2 class="mid h2" id="p-h2">Following</h2></div>
+            <p class="empty">Follow a match or a tournament and it stays pinned here.</p>
+          </section>
+          <section class="sec o5" id="p-players" aria-labelledby="p-h5">
+            <div class="sec-h"><h2 class="mid h2" id="p-h5">Top players</h2><span class="meta">Flexon rating</span></div>
+            <ol class="tb">
+              <li class="p1">
+                <div class="row"><span class="rk">1</span><div><b class="mid" style="font-size:18px;display:block">Aarav Sen</b><span class="meta">Salt Lake</span></div><span class="rt">4.21</span></div>
+                <p class="p1-s"><span>41 matches</span><i class="sep"></i><span>31 won</span><i class="sep"></i><span>76% win rate</span></p>
+                <div class="form5"><span class="meta" style="margin-right:6px">Form</span><span class="sr">won, won, won, lost, won</span><i class="w" aria-hidden="true">W</i><i class="w" aria-hidden="true">W</i><i class="w" aria-hidden="true">W</i><i aria-hidden="true">L</i><i class="w" aria-hidden="true">W</i></div>
+              </li>
+              <li class="tb-r"><span class="rk">2</span><b class="b">Kabir Mehta</b><span class="rt">4.18</span></li>
+              <li class="tb-r"><span class="rk">3</span><b class="b">Vikram Rao</b><span class="rt">4.10</span></li>
+              <li class="tb-r"><span class="rk">4</span><b class="b">Ananya Bose</b><span class="rt">3.94</span></li>
+            </ol>
+          </section>
+          <section class="sec o4" aria-labelledby="p-h4">
+            <div class="sec-h"><h2 class="mid h2" id="p-h4">Champions</h2></div>
+            <div class="tb">
+              <div class="tb-h"><b class="mid" style="font-size:18px">Summer Slam</b><p class="meta">Jun 2026<i class="sep"></i>84 entries</p></div>
+              <div class="tb-r"><span>Men's doubles open</span><span class="wn">Rao / Nair</span></div>
+              <div class="tb-r"><span>Women's doubles</span><span class="wn">Kapoor / Bose</span></div>
+              <div class="tb-r"><span>Mixed doubles open</span><span class="wn">Das / Roy</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div></main>
+  </div>
+</section>
+
+<!-- ===================== 3. Match centre ===================== -->
+<section class="scr" data-s="match" hidden>
+  <header class="bar" data-bar="play"></header>
+  <div class="mini surf" id="m-mini" aria-hidden="true" data-ballbox>
+    <span class="mini-a"><span class="slot" data-t="0"></span><span class="tm">Sen / Mehta</span></span>
+    <span class="mini-s"><span id="m-ma">6</span><u></u><span id="m-mb">6</span></span>
+    <span class="mini-b"><span class="tm">Rao / Nair</span><span class="slot" data-t="1"></span></span>
+    <span class="ball mv"></span>
+  </div>
+  <div class="shell">
+    <aside class="rail"><nav class="nav" data-nav="play" data-on="matches" aria-label="Play" data-ballbox></nav></aside>
+    <main class="main"><div class="wrap">
+      <div class="mh">
+        <a class="link" href="#play"><svg class="ic ic--s" aria-hidden="true"><use href="#i-back"/></svg>Matches</a>
+      </div>
+      <div class="cols">
+        <div class="col-a">
+          <div class="cl"><span class="lab">Court 1</span><span class="meta">Men's doubles open<i class="sep"></i>Quarter-final 1</span><span class="st live" id="m-st"><span class="ball"></span>Live</span></div>
+          <div class="ct ct--live ct--xl surf" id="m-ct" role="group" aria-label="Scoreboard, Court 1" data-ballbox></div>
+          <div class="call">
+            <div><p class="meta" id="m-cl">Score call</p><p class="wide call-n" id="m-call" aria-live="polite" aria-atomic="true">6-6-2</p></div>
+            <button type="button" class="btn" id="m-fol" aria-pressed="false"><svg class="ic ic--s" aria-hidden="true"><use href="#i-plus"/></svg><span>Follow</span></button>
+          </div>
+          <p class="cap" id="m-cap">Game 2 · Sen / Mehta serving, second server</p>
+          <p class="cap b" id="m-folx" role="status" hidden>Following. You get each game and the result.</p>
+          <a class="link" href="#play">Kolkata Open 2026<svg class="ic ic--s" aria-hidden="true"><use href="#i-chev"/></svg></a>
+          <section class="sec" style="padding-top:20px" aria-labelledby="m-h1">
+            <div class="sec-h"><h2 class="mid h2" id="m-h1">Watch</h2></div>
+            <div class="vid"><div class="vid-in">
+              <span class="vid-p"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+              <b class="mid" style="font-size:17px">Court 1 live on YouTube</b>
+              <small>Stream placeholder. No video is loaded in this demo.</small>
+            </div></div>
+            <p class="cap">Streams live from the court on the Flexon YouTube channel. The score comes from the referee's phone.</p>
+          </section>
+          <section class="sec" aria-labelledby="m-h2">
+            <div class="sec-h"><h2 class="mid h2" id="m-h2">Momentum</h2><span class="meta">Last 24 rallies</span></div>
+            <div class="mo-l"><span>Sen / Mehta</span></div>
+            <div class="mo" id="m-mo"></div>
+            <div class="mo-l"><span>Rao / Nair</span></div>
+            <p class="mo-k"><span><i class="f"></i>Point scored</span><span><i></i>Serve moved, no point</span><span><span class="ball"></span>Latest rally</span></p>
+          </section>
+        </div>
+        <div class="col-b">
+          <section class="sec" aria-labelledby="m-h3">
+            <div class="sec-h"><h2 class="mid h2" id="m-h3">Rally feed</h2><span class="meta">Newest first</span></div>
+            <ol class="feed" id="m-feed"></ol>
+            <button type="button" class="btn btn--wide" id="m-more" style="margin-top:8px" aria-expanded="false">Show all rallies</button>
+          </section>
+          <section class="sec" aria-labelledby="m-h4">
+            <div class="sec-h"><h2 class="mid h2" id="m-h4">Stats</h2><span class="meta" id="m-sg">Game 2</span></div>
+            <div class="tabs2"><span>Sen / Mehta</span><span>Rao / Nair</span></div>
+            <div id="m-stats"></div>
+          </section>
+        </div>
+      </div>
+    </div></main>
+  </div>
+</section>
+
+<!-- ===================== 4. Referee scorer ===================== -->
+<section class="scr ref" data-s="ref" hidden>
+  <header class="ref-hd">
+    <a class="ibtn" href="#org" aria-label="Leave the scorer"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a>
+    <div class="ref-t"><b id="r-t">Court 1 · Men's doubles open</b><span id="r-s">Quarter-final 1 · earlier games 11-5</span></div>
+    <button type="button" class="net" id="r-net" aria-pressed="false" aria-label="Connection: online. Tap to simulate going offline"></button>
+  </header>
+  <div class="strip" id="r-strip" role="status" hidden></div>
+  <div class="ref-call">
+    <p class="wide ref-n" id="r-call" aria-live="polite" aria-atomic="true">6-6-2</p>
+    <p class="ref-hint" id="r-hint">Tap the side that won the rally</p>
+  </div>
+  <div class="ref-court"><div class="ct ct--ref surf" id="r-ct" data-auto="ref" data-ballbox></div></div>
+  <div class="ref-ctl">
+    <div class="sl" id="r-sl" hidden>
+      <span class="sl-f"></span><span class="sl-t">Slide to confirm result</span><span class="sl-e"></span>
+      <button type="button" class="sl-h" role="slider" aria-label="Slide to confirm result" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ball"></span></button>
+    </div>
+    <div class="locked" id="r-lock" role="status" hidden><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Result locked</div>
+    <div class="ref-row">
+      <button type="button" class="btn" id="r-undo"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span></span></button>
+      <button type="button" class="btn btn--to" id="r-to"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg><span>Timeout</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. Organiser, Today ===================== -->
+<section class="scr" data-s="org" hidden>
+  <header class="bar">
+    <a class="wm wide" href="#home">FLEXON<span class="wm-p wm-p--n">Organiser</span></a><span class="bar-sp"></span>
+    <span class="who"><span>S. Mukherjee</span><i aria-hidden="true">SM</i></span>
+  </header>
+  <div class="shell">
+    <aside class="rail"><nav class="nav" data-nav="org" data-on="today" aria-label="Organiser" data-ballbox></nav></aside>
+    <main class="main"><div class="wrap">
+      <header class="oh">
+        <h1 class="wide h1">Today</h1>
+        <p class="meta">Kolkata Open 2026<i class="sep"></i>Day 3 of 4</p>
+        <dl class="zone sum">
+          <div><dt>Played</dt><dd>19 <small>of 42</small></dd></div>
+          <div><dt>On court</dt><dd><span id="o-on">3</span> <small>of 4</small><span class="sq4" id="o-sq" aria-hidden="true"><i class="t"></i><i class="t"></i><i class="t"></i><i></i></span></dd></div>
+          <div><dt>Next start</dt><dd id="o-next">12:30 PM</dd></div>
+          <div><dt>Schedule</dt><dd><svg class="ic ic--s" aria-hidden="true" style="align-self:center"><use href="#i-check"/></svg>On time</dd></div>
+        </dl>
+      </header>
+      <div class="cols">
+        <div class="col-a">
+          <section class="sec" aria-labelledby="o-h1">
+            <div class="sec-h"><h2 class="mid h2" id="o-h1">Court board</h2><span class="meta">Flexon Arena, Salt Lake</span></div>
+            <div class="brd" id="o-brd"></div>
+            <p class="sr" id="o-say" role="status"></p>
+          </section>
+        </div>
+        <div class="col-b">
+          <section class="sec" aria-labelledby="o-h2">
+            <div class="sec-h"><h2 class="mid h2" id="o-h2">Needs you</h2><span class="cnt">3</span></div>
+            <ul class="tb ny">
+              <li><i></i><span>4 entries to review</span><svg class="ic ic--s" aria-hidden="true"><use href="#i-chev"/></svg></li>
+              <li><i class="bad"></i><span>Referee on Court 3 offline for 2 minutes</span><svg class="ic ic--s" aria-hidden="true"><use href="#i-chev"/></svg></li>
+              <li><i></i><span>Salt Lake Smashers lineup submitted, 2:44 PM</span><svg class="ic ic--s" aria-hidden="true"><use href="#i-chev"/></svg></li>
+            </ul>
+          </section>
+          <section class="sec" aria-labelledby="o-h3">
+            <div class="sec-h"><h2 class="mid h2" id="o-h3">Up next</h2></div>
+            <ol class="tb un">
+              <li><span class="un-t">1:15 PM</span><div class="un-b"><b>Banerjee / Malhotra v Das / Jain</b>Court 1<i class="sep"></i>Men's doubles open, Quarter-final 3</div></li>
+              <li><span class="un-t">1:15 PM</span><div class="un-b"><b>Roy / Qureshi v Pillai / Gupta</b>Court 2<i class="sep"></i>Women's doubles, Quarter-final 4</div></li>
+              <li><span class="un-t">2:00 PM</span><div class="un-b"><b>Banerjee v Jain</b>Court 3<i class="sep"></i>Men's singles, Group B</div></li>
+            </ol>
+          </section>
+          <section class="sec log" aria-labelledby="o-h4">
+            <div class="sec-h"><h2 class="mid h2" id="o-h4">Activity log</h2></div>
+            <ol class="tb" id="o-log">
+              <li><time>12:05 PM<i class="sep"></i>S. Mukherjee</time>Quarter-final 3 moved to 3:00 PM, Court 2</li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </div></main>
+  </div>
+</section>
+
+<!-- ===================== 6. Team owner, Next tie ===================== -->
+<section class="scr" data-s="owner" hidden>
+  <header class="bar">
+    <a class="wm wide" href="#home">FLEXON<span class="wm-p wm-p--n">Team owner</span></a><span class="bar-sp"></span>
+    <span class="who"><span>Aarav Sen</span><i aria-hidden="true">AS</i></span>
+  </header>
+  <div class="shell">
+    <aside class="rail"><nav class="nav" data-nav="owner" data-on="tie" aria-label="Team owner" data-ballbox></nav></aside>
+    <main class="main">
+      <div class="note" role="status"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><p>The organiser moved this tie from 4:00 PM to 3:00 PM. Your lineup window moved with it.</p></div>
+      <div class="wrap">
+        <header class="oh" style="padding-bottom:16px">
+          <h1 class="wide h1">Next tie</h1>
+          <p class="meta">Salt Lake Smashers<i class="sep"></i>Flexon Team League 2026</p>
+        </header>
+        <div class="cols cols--own">
+          <div class="col-a">
+            <div class="ct ct--live tie surf o1" role="img" aria-label="Salt Lake Smashers v New Town Dinks. Today, 3:00 PM, Court 2">
+              <div class="ct-end"><div class="ct-svc"><span class="crest">SL</span><b>Salt Lake Smashers</b></div><div class="ct-kit"><span>Today</span><b>3:00 PM</b></div></div>
+              <div class="ct-net"></div>
+              <div class="ct-end ct-end--b"><div class="ct-kit"><span>Court</span><b>2</b></div><div class="ct-svc"><span class="crest crest--o">NT</span><b>New Town Dinks</b></div></div>
+            </div>
+            <section class="o3" aria-labelledby="w-h1">
+              <div class="sec-h" style="margin:28px 0 4px"><h2 class="mid h2" id="w-h1">Lineup</h2><span class="meta">Two players per match</span></div>
+              <div class="lus" id="w-lu"></div>
+              <p class="rule">A player can play one doubles match plus the mixed doubles.</p>
+            </section>
+          </div>
+          <div class="col-b">
+            <div class="ow-b">
+              <div class="o2">
+                <div class="lap">
+                  <div class="lap-g" role="timer" aria-label="Time left to submit">
+                    <svg viewBox="0 0 150 92" preserveAspectRatio="none" aria-hidden="true"><path class="lap-bg" d="M2 2H148V90H2Z"/><path class="lap-fg" id="w-fg" d="M2 2H148V90H2Z"/></svg>
+                    <span class="ball" id="w-ball"></span>
+                    <div class="lap-n"><b id="w-n">18:42</b><span>left to submit</span></div>
+                  </div>
+                  <div class="lap-t"><b id="w-st">Lineup window open</b><p id="w-sx">Opened 2:30 PM, closes when the tie starts at 3:00 PM.</p></div>
+                </div>
+                <ol class="win" aria-label="Lineup window">
+                  <li><b>Opened</b>2:30 PM</li>
+                  <li class="cur" aria-current="step"><b>Open now</b>Pick and submit</li>
+                  <li><b>Closes</b>3:00 PM</li>
+                </ol>
+              </div>
+              <div class="sub o4">
+                <button type="button" class="btn btn--pri btn--wide" id="w-sub" disabled>Submit lineup</button>
+                <p class="sub-h" id="w-hint"></p>
+                <div class="done" id="w-ok" role="status" hidden></div>
+                <p class="rule">Tie times and courts are set by the organiser.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement;
+var ic=function(n,c){return '<svg class="ic '+(c||'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>'};
+var BALL='<span class="ball"></span>', SEP='<i class="sep"></i>';
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SCREENS=['home','play','match','ref','org','owner'], route='';
+
+/* ---------- data (from the brief) ---------- */
+var COURTS=[
+ {n:1,cat:"Men's doubles open",rd:'Quarter-final 1',a:'Sen / Mehta',b:'Rao / Nair',g:[[11,5]],p:[6,6],srv:0,cap:'Game 2 · Sen / Mehta serving, second server',ref:'S. Ghosh',on:true,stream:true,el:24},
+ {n:2,cat:"Women's doubles",rd:'Quarter-final 2',a:'Kapoor / Bose',b:'Shah / Iyer',g:[],p:[7,3],srv:0,cap:'Game 1 · Kapoor / Bose serving',ref:'P. Dutta',on:true},
+ {n:3,cat:"Men's singles",rd:'Group B',a:'Das',b:'Malhotra',g:[],p:[12,7],srv:1,cap:'One game to 15, rally scoring · Malhotra serving',ref:'A. Khan',on:false,off:'offline for 2 min',wait:'3 rallies waiting'},
+ {n:4,next:'12:30 PM',cat:'Mixed doubles 3.5',rd:'Group A',a:'Jain / Pillai',b:'Qureshi / Gupta',ref:'R. Sarkar'}
+];
+var T=[{s:'Sen / Mehta',p:[['Aarav','Sen'],['Kabir','Mehta']]},{s:'Rao / Nair',p:[['Vikram','Rao'],['Arjun','Nair']]}];
+var NAV={
+ play:[['home','Home','#play','home'],['matches','Matches','#match','match',3,'live'],['tour','Tournaments','#play','cup'],['players','Players','#play','paddle']],
+ org:[['today','Today','#org','plan'],['tour','Tournaments','','cup'],['entries','Entries','','clip',4,'to review'],['setup','Setup','','set']],
+ owner:[['tie','Next tie','#owner','match'],['squad','Squad','','shield'],['fix','Fixtures','','list'],['pay','Payments','','pay']]
+};
+
+/* ---------- the travelling ball ---------- */
+function place(box,now){
+  var b=$('.ball.mv',box); if(!b) return;
+  var t=$('.slot.on',box)||$('[aria-current] .slot',box);
+  if(!t||!box.getClientRects().length){b.style.opacity=0;return}
+  var br=box.getBoundingClientRect(), tr=t.getBoundingClientRect();
+  var x=tr.left-br.left-box.clientLeft+(tr.width-b.offsetWidth)/2, y=tr.top-br.top-box.clientTop+(tr.height-b.offsetHeight)/2;
+  if(now||b.style.opacity==='0'||!b.style.transform) b.classList.add('now');
+  b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)'; b.style.opacity=1;
+  void b.offsetWidth; b.classList.remove('now');
+}
+function placeAll(now){$$('[data-ballbox]').forEach(function(b){place(b,now)})}
+
+/* ---------- shell: bars and navigation ---------- */
+$$('[data-bar="play"]').forEach(function(h){
+  h.innerHTML='<a class="wm wide" href="#home" aria-label="FLEXON Play. Go to FLEXON home">FLEXON<span class="wm-p">Play</span></a><span class="bar-sp"></span>'+
+   '<button type="button" class="ibtn" aria-label="Alerts, 2 unread">'+ic('bell')+'<span class="cnt" aria-hidden="true">2</span></button><button type="button" class="btn">Log in</button>';
+});
+$$('nav[data-nav]').forEach(function(n){
+  var k=n.dataset.nav, on=n.dataset.on;
+  n.innerHTML=NAV[k].map(function(i){
+    var inner='<span class="nav-ic">'+ic(i[3])+'<span class="slot"></span>'+(i[4]?'<span class="cnt" aria-hidden="true">'+i[4]+'</span>':'')+'</span><span>'+i[1]+(i[4]?'<span class="sr">, '+i[4]+' '+i[5]+'</span>':'')+'</span>';
+    var cur=i[0]===on?' aria-current="page"':'';
+    return i[2]?'<a class="nav-i" data-k="'+i[0]+'" href="'+i[2]+'"'+cur+'>'+inner+'</a>':'<button type="button" class="nav-i" data-k="'+i[0]+'" title="Not part of this demo">'+inner+'</button>';
+  }).join('')+'<span class="ball mv"></span>'+(k==='play'?'<p class="nav-g lab">Flexon services</p>'+[['Builds','builds'],['Events','events'],['Venues','venues']].map(function(p){return '<a class="nav-s" href="#home"><i style="background:var(--'+p[1]+'-ln)"></i>'+p[0]+'</a>'}).join(''):'');
+});
+var pendingJump=null;
+function setTab(nav,k){$$('.nav-i',nav).forEach(function(a){if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});place(nav)}
+function jump(k){
+  var nav=$('[data-s="play"] nav'), el=k==='tour'?$('#p-tour'):k==='players'?$('#p-players'):null;
+  setTab(nav,k);
+  if(el) el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); else window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('nav[data-nav="play"] a.nav-i'); if(!a) return;
+  var k=a.dataset.k; if(k==='matches') return;
+  if(route==='play'){e.preventDefault();jump(k)} else pendingJump=k;
+});
+
+/* ---------- compact courts ---------- */
+function sc(c,i){return '<span class="sc">'+(c.g||[]).map(function(g){return '<i>'+g[i]+'</i>'}).join('')+'<b>'+c.p[i]+'</b></span>'}
+function ct(c,cls,auto){
+  var live=!c.next;
+  function end(i){
+    var nm=(i?c.b:c.a).split(' / ').map(function(n){return '<span class="tm">'+n+'</span>'}).join(''), sl=live&&c.srv===i?'<span class="slot">'+BALL+'</span>':'', k='<div class="ct-kit">'+(live?sc(c,i):'')+'</div>';
+    return '<div class="ct-end'+(i?' ct-end--b':'')+'">'+(i?k:'')+'<div class="ct-svc">'+nm+sl+'</div>'+(i?'':k)+'</div>';
+  }
+  var say='Court '+c.n+'. '+(live?c.a+' '+c.p[0]+', '+c.b+' '+c.p[1]+'. '+((c.g||[]).length?'Earlier games '+c.g.map(function(g){return g.join('-')}).join(', ')+'. ':'')+(c.srv?c.b:c.a)+' serving.':'Free. Next: '+c.a+' v '+c.b+', '+c.next+'.');
+  return '<div class="ct '+(live?'ct--live surf':'ct--free')+' '+(cls||'')+'"'+(auto?' data-auto="'+auto+'"':'')+' role="img" aria-label="'+say+'">'+end(0)+'<div class="ct-net"></div>'+end(1)+'</div>';
+}
+function cx(c,state){
+  return '<div class="cx"><div class="cl"><span class="lab">Court '+c.n+'</span><span class="meta">'+c.cat+SEP+c.rd+'</span>'+
+   (state?(c.next?'<span class="st">Next '+c.next+'</span>':'<span class="st live">'+BALL+'Live</span>'):'')+'</div>'+ct(c,'ct--row')+
+   '<p class="cap">'+(c.next?'Free court. '+c.a+' v '+c.b+' start at '+c.next+'.':c.cap)+'</p></div>';
+}
+$('[data-courts="home"]').innerHTML=COURTS.slice(0,3).map(function(c){return cx(c,false)}).join('');
+$('[data-courts="play"]').innerHTML=COURTS.map(function(c){return cx(c,true)}).join('');
+$$('[data-pl]').forEach(function(el){var v=el.dataset.pl.split(','),h='';for(var i=0;i<+v[1];i++)h+='<i'+(i<+v[0]?' class="t"':'')+'></i>';el.innerHTML=h;el.setAttribute('aria-hidden','true')});
+
+/* ---------- home: enquiry ---------- */
+var form=$('#enq'), about=$('#e-a');
+about.addEventListener('change',function(){form.dataset.k=about.value});
+$$('[data-enq]').forEach(function(b){b.addEventListener('click',function(){about.value=b.dataset.enq;form.dataset.k=about.value;$('#enquire').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setTimeout(function(){$('#e-n').focus({preventScroll:true})},reduce?0:450)})});
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=$('#e-n').value.trim(), m=$('#e-m').value.replace(/\D/g,''), err=$('#e-err'), msg='';
+  if(!n) msg='Add your name so we know who to reply to.'; else if(m.length!==10) msg='Enter a 10-digit mobile number, without +91.';
+  if(msg){err.textContent=msg;err.hidden=false;(n?$('#e-m'):$('#e-n')).focus();return}
+  err.hidden=true; $('#e-f').hidden=true;
+  var ok=$('#e-ok'), lab=about.options[about.selectedIndex].text;
+  ok.innerHTML=ic('check')+'<div><b class="mid" style="font-size:18px;display:block;margin-bottom:4px"></b><span>Your '+lab+' enquiry is ready for +91 '+m.slice(0,5)+' '+m.slice(5)+'. This is a demo, so nothing was sent.</span><br><button type="button" class="link" id="e-again">Write another enquiry</button></div>';
+  $('b',ok).textContent='Thanks, '+n+'.';
+  ok.hidden=false; ok.focus();
+  $('#e-again').addEventListener('click',function(){form.reset();form.dataset.k=about.value;ok.hidden=true;$('#e-f').hidden=false;$('#e-n').focus()});
+});
+
+/* ---------- play: tournament filter ---------- */
+$$('.chip').forEach(function(c){c.addEventListener('click',function(){
+  $$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+  $$('.tc').forEach(function(t){t.hidden=c.dataset.f!=='all'&&t.dataset.k!==c.dataset.f});
+})});
+
+/* ---------- doubles engine: side-out scoring, to 11, win by 2, best of 3 ---------- */
+function fresh(){return {g:[[11,5]],gw:[1,0],p:[0,0],srv:0,num:2,right:[0,0],who:0,first:0,log:[],done:false,win:-1}}
+function step(m,w,t){
+  if(m.done) return null;
+  var s=m.srv, kind;
+  if(w===s){m.p[s]++;m.right[s]^=1;kind='Point'}
+  else if(m.num===1){m.num=2;m.who^=1;kind='Second server'}
+  else{m.srv=w;m.num=1;m.who=m.right[w];kind='Side out'}
+  var e={w:w,s:s,kind:kind,call:m.p[m.srv]+'-'+m.p[1-m.srv]+'-'+m.num,t:t,pt:kind==='Point',gm:m.g.length+1};
+  m.log.push(e);
+  if(e.pt&&m.p[s]>=11&&m.p[s]-m.p[1-s]>=2){
+    e.game=m.p[s]+'-'+m.p[1-s]; m.g.push(m.p.slice()); m.gw[s]++;
+    if(m.gw[s]===2){m.done=true;m.win=s}
+    else{m.first=1-m.first;m.p=[0,0];m.right=[0,0];m.srv=m.first;m.num=2;m.who=0}
+  }
+  return e;
+}
+var SEED='SSSSSRSRSRRRSRRRRSSR', SEEDT=[22,22,23,23,24,25,25,26,27,28,28,29,29,30,31,31,32,32,33,34];
+function seeded(hist){var m=fresh();for(var i=0;i<SEED.length;i++){if(hist)hist.push(JSON.stringify(m));step(m,SEED[i]==='S'?0:1,SEEDT[i])}return m}
+function tm(min){var h=11+Math.floor(min/60), mm=Math.floor(min%60);return (h>12?h-12:h)+':'+(mm<10?'0':'')+mm+' '+(h>=12?'PM':'AM')}
+function pbHTML(tag){return '<'+tag+' class="pb"><span class="slot"></span><small></small><b></b><em></em></'+tag+'>'}
+function endHTML(i,tag,btn){
+  var k='<'+tag+' class="ct-kit"><span class="sc"></span></'+tag+'>', s='<'+tag+' class="ct-svc">'+pbHTML(tag)+pbHTML(tag)+'</'+tag+'>';
+  return (btn?'<button type="button" class="ct-end':'<div class="ct-end')+(i?' ct-end--b':'')+'" data-t="'+i+'">'+(i?k+s:s+k)+(btn?'</button>':'</div>');
+}
+/* fill one end of a big court: [right-court player, left-court player], scores, serving label */
+function fillEnd(el,m,i,labelFn){
+  var pbs=$$('.pb',el), order=[m.right[i],1-m.right[i]], serving=!m.done&&m.srv===i;
+  pbs.forEach(function(pb,j){
+    var pl=T[i].p[order[j]], on=serving&&m.who===order[j];
+    $('small',pb).textContent=pl[0]; $('b',pb).textContent=pl[1];
+    $('em',pb).textContent=labelFn(i,j,on); $('.slot',pb).classList.toggle('on',on);
+  });
+  var scEl=$('.sc',el), cur=m.done?m.g[m.g.length-1][i]:m.p[i], prev=m.done?m.g.slice(0,-1):m.g;
+  var html=prev.map(function(g){return '<i>'+g[i]+'</i>'}).join('')+'<b>'+cur+'</b>';
+  if(scEl.dataset.v!==html){var first=!scEl.dataset.v, was=scEl.dataset.c; scEl.dataset.v=html; scEl.dataset.c=cur; scEl.innerHTML=html; if(!first&&was!==String(cur)) $('b',scEl).classList.add('tick')}
+}
+
+/* ---------- 3. match centre (live) ---------- */
+var M=seeded(), clock=34, G1TAIL=[{w:0,pt:true,gm:1},{w:1,pt:false,gm:1},{w:0,pt:true,gm:1},{w:0,pt:true,gm:1}];
+var mct=$('#m-ct'), feed=$('#m-feed'), showAll=false;
+mct.innerHTML=endHTML(0,'div')+'<div class="ct-net"></div>'+endHTML(1,'div')+'<span class="ball mv"></span>';
+function capText(m){return m.done?'Final · '+T[m.win].s+' won '+m.gw[m.win]+'-'+m.gw[1-m.win]:'Game '+(m.g.length+1)+' · '+T[m.srv].s+' serving, '+(m.num===1?'first':'second')+' server'}
+function feedRow(e,anim){
+  return '<li class="'+(e.pt?'pt':'')+(anim?' in':'')+'"><span class="fc">'+e.call+'</span><span class="ft">Rally to '+T[e.w].s+'. <i>'+e.kind+(e.game?'. Game '+e.gm+' to '+T[e.w].s+', '+e.game:'')+'</i></span><time>'+tm(e.t)+'</time></li>';
+}
+function feedAll(){var l=M.log.slice().reverse();if(!showAll)l=l.slice(0,8);feed.innerHTML=l.map(function(e){return feedRow(e)}).join('')}
+function momentum(){
+  var all=G1TAIL.concat(M.log).slice(-24), n=all.length, W=Math.max(280,$('#m-mo').clientWidth||480), H=76, x=function(i){return 12+i*((W-24)/23)}, y=function(w){return w?58:18};
+  var pts=all.map(function(e,i){return x(i)+','+y(e.w)}).join(' '), h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Last '+n+' rallies. '+all.filter(function(e){return e.w===0}).length+' to Sen / Mehta, '+all.filter(function(e){return e.w===1}).length+' to Rao / Nair."><path class="m-net" d="M0 38H'+W+'"/>';
+  all.forEach(function(e,i){if(i&&e.gm!==all[i-1].gm){var gx=(x(i)+x(i-1))/2;h+='<path class="m-gd" d="M'+gx+' 4V'+(H-4)+'"/><text class="m-tx" x="'+(gx+5)+'" y="'+(e.w?16:H-6)+'">Game '+e.gm+'</text>'}});
+  h+='<polyline class="m-ln" points="'+pts+'"/>';
+  all.forEach(function(e,i){h+=i===n-1?'<circle class="m-ball" cx="'+x(i)+'" cy="'+y(e.w)+'" r="6.5"/>':'<rect class="'+(e.pt?'m-pt':'m-no')+'" x="'+(x(i)-4)+'" y="'+(y(e.w)-4)+'" width="8" height="8"/>'});
+  $('#m-mo').innerHTML=h+'</svg>';
+}
+function stats(){
+  var gm=M.done?M.g.length:M.g.length+1, log=M.log.filter(function(e){return e.gm===gm}), s=[0,1].map(function(t){
+    var run=0,best=0; log.forEach(function(e){if(e.w===t){run++;if(run>best)best=run}else run=0});
+    return {pts:log.filter(function(e){return e.pt&&e.w===t}).length,srv:log.filter(function(e){return e.s===t}).length,run:best,so:log.filter(function(e){return e.kind==='Side out'&&e.w===t}).length};
+  });
+  function rowH(label,a,b,xa,xb){var mx=Math.max(a,b,1);return '<div class="stt"><div class="stt-l"><b class="cond">'+a+(xa?'<small>'+xa+'</small>':'')+'</b><span>'+label+'</span><b class="cond">'+(xb?'<small>'+xb+'</small>':'')+b+'</b></div><div class="stt-b" aria-hidden="true"><span><i style="width:'+(a/mx*100)+'%"></i></span><u></u><span><i style="width:'+(b/mx*100)+'%"></i></span></div></div>'}
+  $('#m-sg').textContent='Game '+gm;
+  $('#m-stats').innerHTML=rowH('Points won on serve',s[0].pts,s[1].pts,'of '+s[0].srv,'of '+s[1].srv)+rowH('Longest run',s[0].run,s[1].run)+rowH('Side outs',s[0].so,s[1].so);
+}
+function mRender(e){
+  [0,1].forEach(function(i){fillEnd($('[data-t="'+i+'"]',mct),M,i,function(t,j,on){return on?'Serving · '+(M.num===1?'1st':'2nd'):(M.done&&M.win===t&&j===0?'Won '+M.gw[t]+'-'+M.gw[1-t]:'')})});
+  place(mct);
+  $('#m-call').textContent=M.done?'Final':M.p[M.srv]+'-'+M.p[1-M.srv]+'-'+M.num;
+  $('#m-cl').textContent=M.done?'Result':'Score call';
+  $('#m-cap').textContent=capText(M);
+  if(M.done) $('#m-st').outerHTML='<span class="st" id="m-st">Final</span>';
+  var last=M.done?M.g[M.g.length-1]:M.p; $('#m-ma').textContent=last[0]; $('#m-mb').textContent=last[1];
+  $$('#m-mini .slot').forEach(function(s){s.classList.toggle('on',!M.done&&+s.dataset.t===M.srv)}); place($('#m-mini'));
+  momentum(); stats();
+  if(e){feed.insertAdjacentHTML('afterbegin',feedRow(e,true)); if(!showAll&&feed.children.length>8) feed.lastElementChild.remove()} else feedAll();
+}
+$('#m-more').addEventListener('click',function(){showAll=!showAll;this.textContent=showAll?'Show latest 8':'Show all rallies';this.setAttribute('aria-expanded',showAll);feedAll()});
+$('#m-fol').addEventListener('click',function(){var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);this.classList.toggle('btn--pri',on);this.innerHTML=ic(on?'check':'plus','ic--s')+'<span>'+(on?'Following':'Follow')+'</span>';$('#m-folx').hidden=!on});
+var tk=null;
+function tick(){tk=null;if(route!=='match'||document.hidden||M.done)return;clock+=.55+Math.random()*.4;mRender(step(M,Math.random()<.5?0:1,clock));tk=setTimeout(tick,4000+Math.random()*1000)}
+function sync(){clearTimeout(tk);tk=null;clearInterval(cd);cd=null;if(document.hidden)return;if(route==='match'&&!M.done)tk=setTimeout(tick,4200);if(route==='owner')cd=setInterval(count,1000)}
+document.addEventListener('visibilitychange',function(){sync()});
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){$('#m-mini').classList.toggle('on',!en[0].isIntersecting&&en[0].boundingClientRect.top<200);place($('#m-mini'),true)},{rootMargin:'-110px 0px 0px 0px'}).observe(mct)}
+
+/* ---------- 4. referee ---------- */
+var RH=[], R=seeded(RH), rct=$('#r-ct'), off=false, saved=0, locked=false, toLeft=0, toInt=null, stripT=null;
+rct.innerHTML=endHTML(0,'span',true)+'<div class="ct-net"></div>'+endHTML(1,'span',true)+'<span class="ball mv"></span>';
+function undoText(){var e=R.log[R.log.length-1];if(!e||locked)return 'Nothing to undo';return 'Undo: '+(e.kind==='Point'?'point to ':e.kind==='Side out'?'side out to ':'rally to ')+T[e.w].s}
+function rRender(){
+  [0,1].forEach(function(i){
+    var el=$('[data-t="'+i+'"]',rct);
+    fillEnd(el,R,i,function(t,j,on){return on?'Serving · server '+R.num:(R.done&&R.win===t&&j===0?'Won '+R.gw[t]+'-'+R.gw[1-t]:'')});
+    el.disabled=R.done;
+    el.setAttribute('aria-label',R.done?T[i].s+', '+R.g[R.g.length-1][i]+' points':'Rally won by '+T[i].p[0].join(' ')+' and '+T[i].p[1].join(' ')+'. They have '+R.p[i]+' points'+(R.srv===i?' and are serving, server '+R.num:''));
+  });
+  rct.classList.toggle('fin',R.done); place(rct);
+  var games=R.g.map(function(g){return g.join('-')}), call=$('#r-call');
+  $('#r-t').textContent=R.done?'Final · '+T[R.win].s+' won '+R.gw[R.win]+'-'+R.gw[1-R.win]:'Court 1 · Men\'s doubles open';
+  $('#r-s').innerHTML=R.done?'<span>Court 1 · Men\'s doubles open ·</span><span>Quarter-final 1</span>':'<span>Quarter-final 1 ·</span><span>earlier games '+games.join(', ')+'</span>';
+  call.textContent=R.done?games.join(', '):R.p[R.srv]+'-'+R.p[1-R.srv]+'-'+R.num;
+  call.classList.toggle('fin',R.done);
+  $('#r-hint').textContent=locked?'The organiser has the result':R.done?'Check the games, then slide to confirm':toLeft?'Timeout · 0:'+(toLeft<10?'0':'')+toLeft:'Tap the side that won the rally';
+  $('#r-sl').hidden=!R.done||locked; $('#r-lock').hidden=!locked; $('#r-to').hidden=R.done;
+  var u=$('#r-undo'); $('span',u).textContent=undoText(); u.disabled=!RH.length||locked;
+  $('span',$('#r-to')).textContent=toLeft?'End timeout':'Timeout';
+}
+function stripShow(html,ms){var s=$('#r-strip');clearTimeout(stripT);s.innerHTML=html;s.hidden=false;if(ms)stripT=setTimeout(function(){s.hidden=true;fit()},ms);fit()}
+function stripOff(){stripShow(ic('off')+'<span><b>Offline · '+saved+(saved===1?' rally':' rallies')+' saved on this phone.</b> They send when the signal is back.</span>')}
+function netBtn(){var b=$('#r-net');b.innerHTML=ic(off?'off':'on','ic--s')+'<span>'+(off?'Offline':'Online')+'</span>';b.setAttribute('aria-pressed',off);b.setAttribute('aria-label','Connection: '+(off?'offline. Tap to simulate the signal coming back':'online. Tap to simulate going offline'))}
+function endTimeout(){clearInterval(toInt);toInt=null;toLeft=0}
+rct.addEventListener('click',function(e){
+  var b=e.target.closest('.ct-end'); if(!b||R.done) return;
+  endTimeout(); RH.push(JSON.stringify(R)); step(R,+b.dataset.t,0);
+  if(off){saved++;stripOff()}
+  if(R.done){var sl=$('#r-sl');sl.classList.add('back');slSet(0)}
+  rRender();
+});
+$('#r-undo').addEventListener('click',function(){if(!RH.length||locked)return;R=JSON.parse(RH.pop());if(off&&saved>0){saved--;stripOff()}rRender()});
+$('#r-to').addEventListener('click',function(){if(toLeft){endTimeout()}else{toLeft=60;toInt=setInterval(function(){toLeft--;if(toLeft<=0)endTimeout();rRender()},1000)}rRender()});
+$('#r-net').addEventListener('click',function(){
+  off=!off; netBtn();
+  if(off) stripOff(); else if(saved>0){stripShow(ic('check')+'<span><b>Sent '+saved+' saved '+(saved===1?'rally':'rallies')+'</b></span>',3200);saved=0} else {$('#r-strip').hidden=true;fit()}
+});
+/* slide to confirm: the handle is the ball */
+var slEl=$('#r-sl'), slH=$('.sl-h',slEl), slF=$('.sl-f',slEl), slX=0, slMax=0, slDrag=false, slX0=0;
+function slSet(v){slX=Math.max(0,Math.min(slMax,v));slH.style.transform='translateX('+slX+'px)';slF.style.width=(slX?slX+30:0)+'px';slH.setAttribute('aria-valuenow',slMax?Math.round(slX/slMax*100):0)}
+function slDone(){locked=true;rRender();$('#r-lock').focus&&$('#r-lock').setAttribute('tabindex','-1');$('#r-lock').focus()}
+slH.addEventListener('pointerdown',function(e){slMax=slEl.clientWidth-56;slDrag=true;slX0=e.clientX-slX;slEl.classList.remove('back');try{slH.setPointerCapture(e.pointerId)}catch(_){}} );
+slH.addEventListener('pointermove',function(e){if(slDrag)slSet(e.clientX-slX0)});
+function slUp(){if(!slDrag)return;slDrag=false;if(slX>=slMax*.9){slSet(slMax);slDone()}else{slEl.classList.add('back');slSet(0)}}
+slH.addEventListener('pointerup',slUp); slH.addEventListener('pointercancel',slUp);
+slH.addEventListener('keydown',function(e){if(['Enter',' ','ArrowRight','End'].indexOf(e.key)>-1){e.preventDefault();slMax=slEl.clientWidth-56;slEl.classList.add('back');slSet(slMax);slDone()}});
+
+/* ---------- 5. organiser ---------- */
+var brd=$('#o-brd');
+function oc(c){
+  var live=!c.next, m='<li class="k">'+c.cat+', '+c.rd+'</li>';
+  m+='<li><span class="dot'+(c.on===false?' dot--off':'')+'"></span><span>Referee '+c.ref+(live&&c.on===true?' <span class="k">online</span>':'')+(c.on===false?' <b class="bad">'+c.off+'</b>':'')+'</span></li>';
+  if(c.wait) m+='<li class="bad">'+c.wait+'</li>';
+  if(c.stream) m+='<li>Stream on</li>';
+  if(c.call) m+='<li>Score call '+c.call+'</li>';
+  if(c.el!=null) m+='<li style="display:block">'+c.el+' <span class="k">of 30 min</span><span class="el"><i style="width:'+(c.el/30*100)+'%"></i></span></li>';
+  if(c.next) m+='<li>Next '+c.next+'</li>';
+  return '<article class="oc" id="oc'+c.n+'"><div class="cl"><span class="lab">Court '+c.n+'</span>'+(live?'<span class="st live">'+BALL+'Live</span>':'<span class="st">Free</span>')+'</div>'+ct(c,'',"org")+'<ul class="oc-m">'+m+'</ul>'+
+   '<div class="oc-a">'+(live?'<a class="btn" href="#ref">Score</a>':'<button type="button" class="btn btn--pri" data-start="'+c.n+'">Start match</button>')+'<button type="button" class="btn" data-manage aria-expanded="false" aria-haspopup="true">Manage</button></div></article>';
+}
+function oBoard(){brd.innerHTML=COURTS.map(oc).join('');orient()}
+function closeMenus(){$$('.menu').forEach(function(m){var b=m.parentNode.querySelector('[data-manage]');b.setAttribute('aria-expanded','false');m.remove()})}
+brd.addEventListener('click',function(e){
+  var s=e.target.closest('[data-start]'), g=e.target.closest('[data-manage]'), it=e.target.closest('.menu button');
+  if(s){
+    var c=COURTS[3]; delete c.next; c.g=[]; c.p=[0,0]; c.srv=0; c.call='0-0-2'; c.el=0;
+    oBoard(); $('#oc4 .ct').classList.add('fresh'); $('#o-on').textContent='4'; $$('#o-sq i').forEach(function(i){i.className='t'}); $('#o-next').textContent='1:15 PM';
+    $('#o-log').insertAdjacentHTML('afterbegin','<li><time>Just now'+SEP+'S. Mukherjee</time>Court 4 started: Jain / Pillai v Qureshi / Gupta</li>');
+    $('#o-say').textContent='Court 4 is live at 0-0-2. 4 of 4 courts in use.';
+    var b4=$('#oc4 .btn'); if(b4) b4.focus();
+  } else if(g){
+    var open=g.getAttribute('aria-expanded')==='true'; closeMenus();
+    if(!open){g.setAttribute('aria-expanded','true');g.parentNode.insertAdjacentHTML('beforeend','<div class="menu" role="menu"><button type="button" role="menuitem">Move match</button><button type="button" role="menuitem">Walkover</button><button type="button" role="menuitem">Correct score</button></div>')}
+  } else if(it){closeMenus()}
+});
+document.addEventListener('click',function(e){if(!e.target.closest('.oc-a'))closeMenus()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenus()});
+
+/* ---------- 6. team owner ---------- */
+var MEN=['Aarav Sen','Kabir Mehta','Aditya Jain','Neel Banerjee'], WOMEN=['Ananya Bose','Ishita Roy','Kavya Pillai','Pooja Gupta'];
+var LU={md:['Aarav Sen','Kabir Mehta'],wd:['Ananya Bose','Ishita Roy'],xd:['Neel Banerjee',null]}, submitted=false, dirty=false, secs=18*60+42, cd=null;
+var MATCHES=[['md',"Men's doubles",[['',MEN]],['Player 1','Player 2']],['wd',"Women's doubles",[['',WOMEN]],['Player 1','Player 2']],['xd','Mixed doubles',[['Men',MEN],['Women',WOMEN]],['Man','Woman']]];
+function luCount(k){return LU[k].filter(Boolean).length}
+function luRender(){
+  $('#w-lu').innerHTML=MATCHES.map(function(mt){
+    var k=mt[0], n=luCount(k);
+    return '<div class="lu"><div class="lu-h"><h3 class="mid" style="font-size:17px">'+mt[1]+'</h3><span class="'+(n===2?'ok':'')+'">'+n+' of 2</span></div>'+
+     '<div class="hc">'+[0,1].map(function(i){var v=LU[k][i];return '<div class="hc-b'+(v?'':' mt')+'"><small>'+mt[3][i]+'</small><b>'+(v||'Pick a player')+'</b></div>'}).join('')+'</div>'+
+     '<div class="pk" role="group" aria-label="'+mt[1]+' players">'+mt[2].map(function(grp,gi){
+        return (grp[0]?'<span class="pk-g">'+grp[0]+'</span>':'')+grp[1].map(function(p){var on=LU[k].indexOf(p)>-1;return '<button type="button" aria-pressed="'+on+'" data-m="'+k+'" data-g="'+gi+'" data-p="'+p+'"><i>'+ic('check')+'</i><span>'+p+'</span></button>'}).join('');
+     }).join('')+'</div></div>';
+  }).join('');
+  var left=6-luCount('md')-luCount('wd')-luCount('xd'), b=$('#w-sub'), h=$('#w-hint'), ok=$('#w-ok');
+  b.disabled=left>0||(submitted&&!dirty);
+  b.textContent=submitted&&!dirty?'Lineup submitted':'Submit lineup';
+  h.textContent=left>0?'Pick '+left+' more player'+(left>1?'s':'')+' to submit.':submitted&&dirty?'You changed the lineup. Submit again to replace the 2:44 PM lineup.':submitted?'':'All three matches have 2 of 2.';
+  h.hidden=!h.textContent;
+  ok.hidden=!submitted;
+}
+$('#w-lu').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-m]'); if(!b||secs<=0) return;
+  var k=b.dataset.m, p=b.dataset.p, a=LU[k], i=a.indexOf(p);
+  if(k==='xd'){var g=+b.dataset.g;a[g]=a[g]===p?null:p}
+  else if(i>-1) a[i]=null;
+  else{var free=a.indexOf(null);if(free===-1){a[0]=a[1];a[1]=p}else a[free]=p}
+  if(submitted) dirty=true;
+  luRender(); var again=$('button[data-m="'+k+'"][data-p="'+p+'"]'); if(again) again.focus();
+});
+$('#w-sub').addEventListener('click',function(){
+  submitted=true; dirty=false;
+  $('#w-ok').innerHTML=ic('check')+'<span><b>Submitted 2:44 PM</b> · hidden from New Town Dinks until 3:00 PM · you can change it until then</span>';
+  luRender(); $('#w-ok').setAttribute('tabindex','-1'); $('#w-ok').focus();
+});
+function lap(){
+  var P=468, d=(1-secs/1800)*P, x=2, y=2, r=d;
+  if(r<=146){x=2+r}else if((r-=146)<=88){x=148;y=2+r}else if((r-=88)<=146){x=148-r;y=90}else{r-=146;x=2;y=90-r}
+  var fg=$('#w-fg'); fg.setAttribute('stroke-dasharray',(P-d)+' '+P); fg.setAttribute('stroke-dashoffset',-d);
+  var g=$('.lap-g'), b=$('#w-ball'); b.style.transform='translate('+(x/150*g.clientWidth)+'px,'+(y/92*g.clientHeight)+'px)';
+  var m=Math.floor(secs/60), s=secs%60; $('#w-n').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+function count(){
+  $('#w-ball').classList.add('run');
+  if(secs>0) secs--;
+  if(secs===0){$('#w-st').textContent='Lineup window closed';$('#w-sx').textContent=submitted?'Your 2:44 PM lineup stands.':'No lineup was submitted.';$('#w-sub').disabled=true;clearInterval(cd);cd=null}
+  lap();
+}
+
+/* ---------- orientation, routing, theme ---------- */
+function orient(){
+  var w=window.innerWidth, h=window.innerHeight;
+  $$('.ct[data-auto]').forEach(function(c){c.classList.toggle('ct--v',c.dataset.auto==='org'?w<768:h>w)});
+}
+function fit(){orient();placeAll(true);if(route==='owner')lap();if(route==='match')momentum()}
+function go(){
+  var h=location.hash.replace('#','');
+  if(h==='enquire'){h='home'}
+  if(SCREENS.indexOf(h)<0) h='home';
+  route=h;
+  $$('.scr').forEach(function(s){s.hidden=s.dataset.s!==h});
+  root.classList.toggle('is-ref',h==='ref');
+  $('#d-s').value=h;
+  window.scrollTo(0,0);
+  if(h==='play'){var nav=$('[data-s="play"] nav');if(pendingJump&&pendingJump!=='home'){var k=pendingJump;pendingJump=null;fit();setTimeout(function(){jump(k)},30)}else setTab(nav,'home')}
+  pendingJump=null;
+  fit(); sync();
+}
+window.addEventListener('hashchange',go);
+window.addEventListener('resize',fit);
+if('ResizeObserver' in window){var ro=new ResizeObserver(function(){placeAll(true)});$$('[data-ballbox]').forEach(function(b){ro.observe(b)})}
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){fit()});
+$('#d-s').addEventListener('change',function(){location.hash=this.value});
+var dt=$('#d-t');
+function theme(v){if(v)root.setAttribute('data-theme',v);else root.removeAttribute('data-theme')}
+try{var st=localStorage.getItem('flexon-demo-theme');if(st==='light'||st==='dark'){theme(st);dt.value=st}}catch(_){}
+dt.addEventListener('change',function(){theme(dt.value);try{localStorage.setItem('flexon-demo-theme',dt.value)}catch(_){}});
+
+netBtn(); mRender(); rRender(); oBoard(); luRender(); go();
+})();
+</script>
+</body>
+</html>

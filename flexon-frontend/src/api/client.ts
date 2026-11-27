@@ -1,0 +1,597 @@
+/**
+ * The typed client every view reads and writes through (L-05). `apiSpec` is the single list of methods:
+ * each entry names its input schema, its output schema, who may call it and the error codes it adds.
+ * The `ApiClient` type, the Supabase stub, the mock adapter and `docs/api-contract.md` all follow from it.
+ *
+ * Rules that hold for every method:
+ * - It takes one input object (or nothing) and resolves to `Result<T>`: `{ ok: true, data }` or
+ *   `{ ok: false, error: { code, message, field?, params? } }`. An adapter never throws for an expected failure.
+ * - Input is checked against its schema first (`validation`). Any method can also answer `unauthenticated`,
+ *   `forbidden`, `not_found`, `rate_limited`, `network` or `internal`; `errors` lists what a method adds.
+ * - `access` is the role check; the comment on the method gives the row rule (own entries, own team, own
+ *   court). The mock enforces both exactly as row-level security will.
+ * - Lists that can grow take `cursor` and `limit` and return `{ items, nextCursor, total }`.
+ * - Reads are safe to repeat. Writes say in their comment what makes a repeat safe.
+ *
+ * The comment above each entry is the method's documentation: it shows on hover and is printed in the doc.
+ */
+import { z } from 'zod';
+
+import {
+  AddOrganiserInputSchema,
+  AddSquadPlayerInputSchema,
+  AlertFilterSchema,
+  AlertSchema,
+  type ApiErrorCode,
+  AssignOwnerInputSchema,
+  AuditEntrySchema,
+  AuditFilterSchema,
+  BracketViewSchema,
+  BuildScheduleInputSchema,
+  CancelTournamentInputSchema,
+  CategoryRefInputSchema,
+  type ChannelEvent,
+  type ChannelName,
+  ClaimScorerInputSchema,
+  CodeRequestSchema,
+  CorrectResultInputSchema,
+  CourtPublicSchema,
+  CourtRefInputSchema,
+  CourtSchema,
+  CourtScorerSchema,
+  CreateEnquiryInputSchema,
+  CreateEntryInputSchema,
+  CreateRefundInputSchema,
+  CreateTeamInputSchema,
+  DayBoardInputSchema,
+  DayBoardSchema,
+  DecideEntriesInputSchema,
+  DeclineRefundInputSchema,
+  DemoCodeHintInputSchema,
+  DemoCodeHintSchema,
+  DeskEntryInputSchema,
+  DoneSchema,
+  DrawViewSchema,
+  EditEntryInputSchema,
+  EnquiryFilterSchema,
+  EnquirySchema,
+  EntriesSummarySchema,
+  EntryCheckoutSchema,
+  EntryFilterSchema,
+  EntryRefInputSchema,
+  EntryViewSchema,
+  FeedItemSchema,
+  FollowInputSchema,
+  FollowResultSchema,
+  FollowsSchema,
+  FormatCountSchema,
+  GenerateDrawInputSchema,
+  GstInvoiceSchema,
+  HeartbeatInputSchema,
+  LeagueTableSchema,
+  LineupSchema,
+  LoginCodeSettingsSchema,
+  MarkReadInputSchema,
+  MatchFilterSchema,
+  MatchRefInputSchema,
+  MatchStatsViewSchema,
+  MatchViewSchema,
+  MoneyScopeSchema,
+  MoveMatchInputSchema,
+  MoveSlotInputSchema,
+  MoveTieInputSchema,
+  MyProfileSchema,
+  NeedsYouItemSchema,
+  NextTieSchema,
+  NotifyInputSchema,
+  OrderRefInputSchema,
+  OrderSchema,
+  OrganiserAccountSchema,
+  OutboxMessageSchema,
+  PairEntriesInputSchema,
+  PartnerInviteViewSchema,
+  PartnerRequestFilterSchema,
+  PartnerRequestSchema,
+  PartnerTokenInputSchema,
+  PayInputSchema,
+  PaymentFilterSchema,
+  PaymentRefInputSchema,
+  PaymentSchema,
+  PaymentsSetupSchema,
+  PlayerFilterSchema,
+  PlayerLoginChannelsSchema,
+  PlayerRefInputSchema,
+  PlayerResultSchema,
+  PlayerTournamentSchema,
+  PlayerViewSchema,
+  PublishedScheduleSchema,
+  PushSubscriptionInputSchema,
+  type RealtimeStatus,
+  ReceiptSchema,
+  RefereeLoginInputSchema,
+  RefundFilterSchema,
+  RefundRefInputSchema,
+  RefundSchema,
+  RefundViewSchema,
+  RegistrationFormSchema,
+  RejectLineupInputSchema,
+  RemoveCourtInputSchema,
+  RemoveOrganiserInputSchema,
+  RequestCodeInputSchema,
+  ResendCodeInputSchema,
+  type Result,
+  ReviewItemSchema,
+  SaveCategoriesInputSchema,
+  ScheduleDraftSchema,
+  ScorerInputSchema,
+  ScorerStateSchema,
+  SessionSchema,
+  SetEntriesClosedInputSchema,
+  SetKnockoutSideInputSchema,
+  SetManualOrderInputSchema,
+  SetPinInputSchema,
+  SetSeedsInputSchema,
+  SetTeamAccessInputSchema,
+  SportSchema,
+  SquadInviteTokenInputSchema,
+  SquadPlayerRefInputSchema,
+  StandingsSchema,
+  StartMatchInputSchema,
+  SubmitLineupInputSchema,
+  SubmitScoreInputSchema,
+  SwapDrawInputSchema,
+  SwitchRoleInputSchema,
+  TeamRefInputSchema,
+  TeamViewSchema,
+  TieFilterSchema,
+  TieTeamInputSchema,
+  TieViewSchema,
+  TournamentDraftSchema,
+  TournamentFilterSchema,
+  TournamentPatchSchema,
+  TournamentRefInputSchema,
+  TournamentViewSchema,
+  UnfollowInputSchema,
+  UnreadCountSchema,
+  type Unsubscribe,
+  UpdateFormInputSchema,
+  UpdateLoginCodeSettingsInputSchema,
+  UpdateMyProfileInputSchema,
+  UpdateSquadPlayerInputSchema,
+  UpdateStreamsInputSchema,
+  UpdateTeamInputSchema,
+  UpsertCourtInputSchema,
+  VerifyCodeInputSchema,
+  WalkoverInputSchema,
+  WithdrawEntryInputSchema,
+  pageOf,
+  paged,
+} from '../contract';
+
+/** `anyone` includes people who are not logged in; `signed_in` is any of the four roles. */
+export type Access = 'anyone' | 'signed_in' | 'player' | 'owner' | 'referee' | 'organiser';
+
+export interface MethodSpec<I extends z.ZodType = z.ZodType, O extends z.ZodType = z.ZodType> {
+  kind: 'read' | 'write';
+  input: I;
+  output: O;
+  access: readonly Access[];
+  errors: readonly ApiErrorCode[];
+}
+
+const spec =
+  (kind: MethodSpec['kind']) =>
+  <I extends z.ZodType, O extends z.ZodType>(
+    input: I,
+    output: O,
+    access: readonly Access[],
+    errors: readonly ApiErrorCode[] = [],
+  ): MethodSpec<I, O> => ({ kind, input, output, access, errors });
+const read = spec('read');
+const write = spec('write');
+
+/** For methods that take nothing: call them with no argument. */
+const None = z.void();
+const anyone = ['anyone'] as const;
+const organiser = ['organiser'] as const;
+const player = ['player'] as const;
+const owner = ['owner'] as const;
+const ownerOrOrganiser = ['owner', 'organiser'] as const;
+const scorer = ['referee', 'organiser'] as const;
+const payer = ['player', 'owner', 'organiser'] as const;
+
+export const apiSpec = {
+  auth: {
+    /** The current session, or null. Safe to call on every start: it reads what the adapter kept. */
+    getSession: read(None, SessionSchema.nullable(), anyone),
+    /** The login channels the organiser left on for players (C-21). Owners always use WhatsApp, organisers email. */
+    getLoginChannels: read(None, PlayerLoginChannelsSchema, anyone),
+    /**
+     * Sends a six-digit code. Owner: the mobile must be registered for a team with access on. Organiser: the
+     * email must be on the allow-list. Asking again within the resend timer answers `rate_limited` with `params.retryAt`.
+     */
+    requestCode: write(RequestCodeInputSchema, CodeRequestSchema, anyone, ['not_registered', 'access_paused']),
+    /** Sends a new code for the same request, after the resend timer and at most three times. */
+    resendCode: write(ResendCodeInputSchema, CodeRequestSchema, anyone, ['code_expired', 'too_many_attempts']),
+    /**
+     * Checks the code and starts the session. A wrong code answers `code_invalid` with `params.attemptsLeft`;
+     * the fifth wrong code ends the request (`too_many_attempts`).
+     */
+    verifyCode: write(VerifyCodeInputSchema, SessionSchema, anyone, ['code_invalid', 'code_expired', 'too_many_attempts']),
+    /** Referee login: court and four-digit PIN. The session is tied to that court for the day (C-33). */
+    loginReferee: write(RefereeLoginInputSchema, SessionSchema, anyone, ['pin_invalid', 'too_many_attempts']),
+    /** Changes the role the session acts in, to another one in `availableRoles`. */
+    switchRole: write(SwitchRoleInputSchema, SessionSchema, ['signed_in']),
+    /** Ends the session. Safe to repeat. */
+    logout: write(None, DoneSchema, anyone),
+  },
+
+  tournaments: {
+    /** Every published tournament, newest first; each with places, entry state and the caller's action summary. */
+    list: read(paged(TournamentFilterSchema.shape), pageOf(TournamentViewSchema), anyone),
+    /** One tournament with its categories (the shared category picker), places and the caller's action summary. */
+    get: read(TournamentRefInputSchema, TournamentViewSchema, anyone),
+    /** The registration form: entry step 2 is drawn from it (C-34), and the organiser's form builder edits it. */
+    getForm: read(TournamentRefInputSchema, RegistrationFormSchema, anyone),
+    /** How many tournaments each format has, for the format filter. */
+    countByFormat: read(None, z.array(FormatCountSchema), anyone),
+    /** The six sports; only pickleball is live (L-09). */
+    listSports: read(None, z.array(SportSchema), anyone),
+    /** Publishes a new tournament from the wizard's six steps. Organiser only. Not safe to repeat: it makes a second one. */
+    create: write(TournamentDraftSchema, TournamentViewSchema, organiser),
+    /** Changes details and format after publishing; only the fields sent change. Organiser only. Safe to repeat. */
+    update: write(TournamentPatchSchema, TournamentViewSchema, organiser, ['invalid_state']),
+    /** Replaces the category list. A category with entries cannot be removed (`conflict`). Organiser only. */
+    saveCategories: write(SaveCategoriesInputSchema, TournamentViewSchema, organiser, ['conflict']),
+    /** Saves the registration form and the entry controls (dates, approval, waitlist, refunds). Organiser only. */
+    updateForm: write(UpdateFormInputSchema, RegistrationFormSchema, organiser),
+    /** Closes entries by hand, or reopens them (C-36). Organiser only. Safe to repeat. */
+    setEntriesClosed: write(SetEntriesClosedInputSchema, TournamentViewSchema, organiser),
+    /** Step six: publishes the results and sets the champions from the finals. Organiser only. */
+    publishResults: write(TournamentRefInputSchema, TournamentViewSchema, organiser, ['invalid_state']),
+    /** Cancels a tournament; paid entries get a refund request. Organiser only. */
+    cancel: write(CancelTournamentInputSchema, TournamentViewSchema, organiser, ['invalid_state']),
+  },
+
+  entries: {
+    /** Player: own entries. Owner: the entries of own teams. Organiser: every entry, with filters. */
+    list: read(paged(EntryFilterSchema.shape), pageOf(EntryViewSchema), payer),
+    /** One entry. Player: own. Owner: own team's. Organiser: any. */
+    get: read(EntryRefInputSchema, EntryViewSchema, payer),
+    /**
+     * Enters the logged-in player (and partner, or a new league team they will own, C-37). Answers the entry
+     * and, when the tournament collects the fee, the order to pay. Entering the same category twice is `duplicate_entry`.
+     */
+    create: write(CreateEntryInputSchema, EntryCheckoutSchema, player, [
+      'entries_closed',
+      'category_full',
+      'duplicate_entry',
+      'not_eligible',
+    ]),
+    /** Withdraws an entry; a refund follows the tournament's refund policy. Player: own. Owner: own team's. */
+    withdraw: write(WithdrawEntryInputSchema, EntryViewSchema, ['player', 'owner'], ['invalid_state']),
+    /** What the partner link shows before the partner logs in. Anyone with the link. */
+    getPartnerInvite: read(PartnerTokenInputSchema, PartnerInviteViewSchema, anyone),
+    /** The partner confirms with their own verified mobile; the pair is complete. After the hold the link is `invalid_state`. */
+    confirmPartner: write(PartnerTokenInputSchema, EntryViewSchema, player, ['invalid_state', 'not_eligible', 'duplicate_entry']),
+    /** "Partners wanted": players who asked the organiser for a partner, when the tournament allows it. */
+    listPartnerRequests: read(paged(PartnerRequestFilterSchema.shape), pageOf(PartnerRequestSchema), anyone),
+    /** A desk sign-up; it may go past the category limit. Organiser only. */
+    addAtDesk: write(DeskEntryInputSchema, EntryViewSchema, organiser, ['duplicate_entry']),
+    /** Changes the partner or the status of an entry; `withdrawn` with `refund` also creates the refund. Organiser only. */
+    edit: write(EditEntryInputSchema, EntryViewSchema, organiser, ['invalid_state']),
+    /** Approves or rejects one entry or a selection, all or nothing. Organiser only. Safe to repeat. */
+    decide: write(DecideEntriesInputSchema, z.array(EntryViewSchema), organiser, ['invalid_state', 'category_full']),
+    /** Gives a waitlisted entry the place that came free (audit question 19). Organiser only. */
+    promote: write(EntryRefInputSchema, EntryViewSchema, organiser, ['invalid_state', 'category_full']),
+    /** Makes a pair out of two players who asked for a partner. Organiser only. */
+    pair: write(PairEntriesInputSchema, EntryViewSchema, organiser, ['invalid_state', 'not_eligible']),
+    /** The "To review" list: entries, league teams and submitted lineups (C-25). Organiser only. */
+    listReviews: read(paged(MoneyScopeSchema.shape), pageOf(ReviewItemSchema), organiser),
+    /** The Entries tiles and bars for one tournament or all open ones (C-28). Organiser only. */
+    getSummary: read(MoneyScopeSchema, EntriesSummarySchema, organiser),
+  },
+
+  players: {
+    /** Public profiles, searchable by name and area. */
+    list: read(paged(PlayerFilterSchema.shape), pageOf(PlayerViewSchema), anyone),
+    /** One public profile with form and live match. Never mobile, email or date of birth. */
+    get: read(PlayerRefInputSchema, PlayerViewSchema, anyone),
+    /** A player's confirmed results, newest first. */
+    listResults: read(paged(PlayerRefInputSchema.shape), pageOf(PlayerResultSchema), anyone),
+    /** The tournaments a player entered, with the round reached. */
+    listTournaments: read(paged(PlayerRefInputSchema.shape), pageOf(PlayerTournamentSchema), anyone),
+    /** The logged-in player's own profile with private details. Player: own. */
+    getMe: read(None, MyProfileSchema, player),
+    /** Changes the logged-in player's details; only the fields sent change. The mobile is not editable. Player: own. */
+    updateMe: write(UpdateMyProfileInputSchema, MyProfileSchema, player),
+  },
+
+  teams: {
+    /** The teams of a league. Mobiles are null unless the caller is the team's owner or an organiser. */
+    list: read(paged(TournamentRefInputSchema.shape), pageOf(TeamViewSchema), anyone),
+    /** One team with its squad. Mobiles as in `list`. */
+    get: read(TeamRefInputSchema, TeamViewSchema, anyone),
+    /** The teams the logged-in owner's mobile is registered for. Owner: own teams. */
+    listMine: read(None, z.array(TeamViewSchema), owner),
+    /** Adds a team, with or without an owner. Organiser only. */
+    create: write(CreateTeamInputSchema, TeamViewSchema, organiser, ['conflict', 'category_full']),
+    /** Changes a team's name or crest. Owner: own team. Organiser: any. */
+    update: write(UpdateTeamInputSchema, TeamViewSchema, ownerOrOrganiser, ['conflict']),
+    /** Removes a team that has not played. Organiser only. */
+    remove: write(TeamRefInputSchema, DoneSchema, organiser, ['invalid_state']),
+    /** Sets or replaces the owner; the owner logs in with this mobile. Organiser only. */
+    assignOwner: write(AssignOwnerInputSchema, TeamViewSchema, organiser),
+    /** The access switch: off pauses the owner's login. Organiser only. Safe to repeat. */
+    setAccess: write(SetTeamAccessInputSchema, TeamViewSchema, organiser),
+    /** Adds a player and sends the WhatsApp invite, within the league's squad limit. Owner: own team. Organiser: any. */
+    addSquadPlayer: write(AddSquadPlayerInputSchema, TeamViewSchema, ownerOrOrganiser, ['squad_limit', 'conflict']),
+    /** Changes a squad player's name, photo or category. Owner: own team. Organiser: any. */
+    updateSquadPlayer: write(UpdateSquadPlayerInputSchema, TeamViewSchema, ownerOrOrganiser),
+    /** Removes a squad player and clears them from a submitted lineup (audit question 32). Owner: own team. Organiser: any. */
+    removeSquadPlayer: write(SquadPlayerRefInputSchema, TeamViewSchema, ownerOrOrganiser, ['squad_limit']),
+    /** The player confirms the invite from its link and becomes eligible for lineups. Anyone with the link. */
+    confirmSquadInvite: write(SquadInviteTokenInputSchema, TeamViewSchema, anyone, ['invalid_state']),
+    /** A league's ties, or one team's fixtures, each with its lineup window as it stands now. */
+    listTies: read(paged(TieFilterSchema.shape), pageOf(TieViewSchema), anyone),
+    /** Makes the round-robin ties once entries are closed. Organiser only. */
+    generateTies: write(TournamentRefInputSchema, z.array(TieViewSchema), organiser, ['invalid_state']),
+    /** Moves a tie; its matches and its lineup window move with it, and both owners are alerted. Organiser only. */
+    moveTie: write(MoveTieInputSchema, TieViewSchema, organiser, ['invalid_state']),
+    /** The owner's "Next tie": the tie, the window state and own lineup. Owner: own team. Organiser: any. */
+    getNextTie: read(TeamRefInputSchema, NextTieSchema, ownerOrOrganiser),
+    /**
+     * A team's lineup for a tie. Until the tie starts only that team's owner and organisers get it; everyone
+     * else gets null (L-13). From the start it is public.
+     */
+    getLineup: read(TieTeamInputSchema, LineupSchema.nullable(), anyone),
+    /** Submits or replaces the lineup while the window is open. Safe to repeat. Owner: own team. */
+    submitLineup: write(SubmitLineupInputSchema, LineupSchema, owner, ['window_closed', 'lineup_invalid']),
+    /** Sends a lineup back while the window is open; the owner is alerted (C-25). Organiser only. */
+    rejectLineup: write(RejectLineupInputSchema, LineupSchema, organiser, ['window_closed']),
+    /** The league table, computed from tie results (C-30). */
+    getTable: read(TournamentRefInputSchema, LeagueTableSchema, anyone),
+  },
+
+  matches: {
+    /** Matches by tournament, category, court, player, tie, day or "following"; live first, then by time. */
+    list: read(paged(MatchFilterSchema.shape), pageOf(MatchViewSchema), anyone),
+    /** One match with its score, players, stream and referee. */
+    get: read(MatchRefInputSchema, MatchViewSchema, anyone),
+    /** The rally feed, newest first: every event with the state after it. */
+    getFeed: read(paged(MatchRefInputSchema.shape), pageOf(FeedItemSchema), anyone),
+    /** Rallies won, points on serve, longest run, timeouts and duration. */
+    getStats: read(MatchRefInputSchema, MatchStatsViewSchema, anyone),
+    /** Courts with their stream link, for the referee login and the Watch view. Never a PIN. */
+    listCourts: read(None, z.array(CourtPublicSchema), anyone),
+    /** Calls a scheduled match to its court; the walkover clock starts. Organiser only. Safe to repeat. */
+    call: write(MatchRefInputSchema, MatchViewSchema, organiser, ['invalid_state']),
+    /** Starts a match with the first server. Organiser: any match. Referee: a match on own court. */
+    start: write(StartMatchInputSchema, MatchViewSchema, scorer, ['invalid_state', 'conflict']),
+    /** Moves a match to a new time or court and alerts players and followers. Clashes are reported, never refused. Organiser only. */
+    move: write(MoveMatchInputSchema, MatchViewSchema, organiser, ['invalid_state', 'match_locked']),
+    /** Awards a walkover with a reason: straight games to the target at nil (C-27). Organiser only. */
+    awardWalkover: write(WalkoverInputSchema, MatchViewSchema, organiser, ['invalid_state', 'match_locked']),
+    /** Corrects the games of a completed match with a reason; standings and bracket follow; the change is logged (L-12). Organiser only. */
+    correctResult: write(CorrectResultInputSchema, MatchViewSchema, organiser, ['invalid_state']),
+  },
+
+  scoring: {
+    /** What the scorer shows for a court: the match on it, the scorer lock and what is next. Referee: own court. Organiser: any. */
+    getCourt: read(CourtRefInputSchema, CourtScorerSchema, scorer),
+    /** Takes the scorer of a live match for this device. Another device holding it is `scorer_locked`. Referee: own court. */
+    claim: write(ClaimScorerInputSchema, ScorerStateSchema, scorer, ['scorer_locked', 'invalid_state']),
+    /** Gives the scorer back. Safe to repeat. Referee: own court. */
+    release: write(ScorerInputSchema, ScorerStateSchema, scorer),
+    /**
+     * Sends rallies, timeouts and undos, online or from the offline queue. Idempotent: an event is stored
+     * once per `clientId`, in `seq` order; the same `clientId` with another body is `idempotency_mismatch`.
+     * Referee: own court. Organiser: any.
+     */
+    submit: write(SubmitScoreInputSchema, ScorerStateSchema, scorer, [
+      'scorer_locked',
+      'match_locked',
+      'invalid_state',
+      'idempotency_mismatch',
+    ]),
+    /** Confirms the result of a finished match and locks it (L-12). Safe to repeat. Referee: own court. */
+    confirm: write(ScorerInputSchema, MatchViewSchema, scorer, ['invalid_state', 'scorer_locked']),
+    /** The scorer's heartbeat with its queue size; the organiser's court board shows the connection from it. Referee: own court. */
+    heartbeat: write(HeartbeatInputSchema, DoneSchema, ['referee']),
+  },
+
+  draw: {
+    /** A category's draw, or null before one is made. Others see it once it is confirmed. */
+    get: read(CategoryRefInputSchema, DrawViewSchema.nullable(), anyone),
+    /** Makes a new draft draw from the confirmed entries and their seeds. Organiser only. */
+    generate: write(GenerateDrawInputSchema, DrawViewSchema, organiser, ['invalid_state']),
+    /** Sets the seeding order used by the next `generate`. Organiser only. Safe to repeat. */
+    setSeeds: write(SetSeedsInputSchema, DrawViewSchema.nullable(), organiser),
+    /** Swaps two entries of a draft draw. Organiser only. */
+    swap: write(SwapDrawInputSchema, DrawViewSchema, organiser, ['invalid_state']),
+    /** Confirms the draw; standings and bracket appear. Organiser only. Safe to repeat. */
+    confirm: write(CategoryRefInputSchema, DrawViewSchema, organiser, ['invalid_state']),
+    /** Group tables computed from confirmed results (C-15). */
+    getStandings: read(CategoryRefInputSchema, StandingsSchema, anyone),
+    /** The organiser's order for entries nothing else separates (audit question 7). Organiser only. */
+    setManualOrder: write(SetManualOrderInputSchema, StandingsSchema, organiser),
+    /** The knockout bracket with names, scores, times and courts. */
+    getBracket: read(CategoryRefInputSchema, BracketViewSchema, anyone),
+    /** Puts an entry into a knockout slot by hand; a result that depended on the slot no longer stands. Organiser only. */
+    setKnockoutSide: write(SetKnockoutSideInputSchema, BracketViewSchema, organiser, ['invalid_state']),
+  },
+
+  schedule: {
+    /** The schedule that is not published yet, with its clashes; null when there is none. Organiser only. */
+    getDraft: read(TournamentRefInputSchema, ScheduleDraftSchema.nullable(), organiser),
+    /** Builds a draft from the confirmed draws. Organiser only. Replaces the draft. */
+    build: write(BuildScheduleInputSchema, ScheduleDraftSchema, organiser, ['invalid_state']),
+    /** Moves one slot of the draft; clashes are reported, never refused. Organiser only. */
+    moveSlot: write(MoveSlotInputSchema, ScheduleDraftSchema, organiser, ['invalid_state']),
+    /** Turns every slot into a match and alerts followers. Organiser only. */
+    publish: write(TournamentRefInputSchema, PublishedScheduleSchema, organiser, ['invalid_state']),
+  },
+
+  alerts: {
+    /** The caller's alerts, newest first. Own alerts only. */
+    list: read(paged(AlertFilterSchema.shape), pageOf(AlertSchema), ['player', 'owner']),
+    /** The number on the bell. Own alerts only. */
+    getUnreadCount: read(AlertFilterSchema.pick({ audience: true }), UnreadCountSchema, ['player', 'owner']),
+    /** Marks alerts read. Safe to repeat. Own alerts only. */
+    markRead: write(MarkReadInputSchema, UnreadCountSchema, ['player', 'owner']),
+    /** What the caller follows: matches, tournaments and categories. */
+    getFollows: read(None, FollowsSchema, player),
+    /**
+     * Follows a match, or a tournament (all of it or chosen categories). Safe to repeat. `isFirstFollow` is
+     * true the first time this person follows anything: ask for notification permission then.
+     */
+    follow: write(FollowInputSchema, FollowResultSchema, player),
+    /** Stops following. Safe to repeat. */
+    unfollow: write(UnfollowInputSchema, FollowsSchema, player),
+    /** Saves this device's browser push subscription, or removes it with null. Safe to repeat. */
+    setPush: write(PushSubscriptionInputSchema, DoneSchema, ['signed_in']),
+    /**
+     * Sends one transactional message again (C-22): receipt, invoice, entry confirmation, partner link,
+     * owner or player invite. Player and owner: for own entries, payments and team. Organiser: any.
+     */
+    notify: write(NotifyInputSchema, OutboxMessageSchema, payer),
+    /** The messages that left, without their bodies. Organiser only. */
+    listOutbox: read(paged({}), pageOf(OutboxMessageSchema), organiser),
+  },
+
+  payments: {
+    /** Makes the order for an unpaid entry. Repeating it returns the open order. Player: own entry. Owner: own team's fee. */
+    createOrder: write(EntryRefInputSchema, OrderSchema, payer, ['invalid_state', 'entries_closed']),
+    /** Pays an order with the chosen method. A paid order answers its payment again. */
+    pay: write(PayInputSchema, PaymentSchema, payer, ['payment_failed', 'payment_cancelled', 'invalid_state']),
+    /** Closes the pay sheet without paying. Safe to repeat. */
+    cancelOrder: write(OrderRefInputSchema, OrderSchema, payer),
+    /** Player and owner: own payments. Organiser: every payment, with filters. */
+    list: read(paged(PaymentFilterSchema.shape), pageOf(PaymentSchema), payer),
+    /** One payment. Player and owner: own. Organiser: any. */
+    get: read(PaymentRefInputSchema, PaymentSchema, payer),
+    /** The receipt of a payment. Player and owner: own. Organiser: any. */
+    getReceipt: read(PaymentRefInputSchema, ReceiptSchema, payer),
+    /** The GST invoice of a payment. Player and owner: own. Organiser: any. */
+    getInvoice: read(PaymentRefInputSchema, GstInvoiceSchema, payer),
+    /** Records a fee taken at the desk. Organiser only. */
+    recordDeskPayment: write(EntryRefInputSchema, PaymentSchema, organiser, ['invalid_state']),
+    /** Player and owner: own refunds. Organiser: every refund, with filters. */
+    listRefunds: read(paged(RefundFilterSchema.shape), pageOf(RefundViewSchema), payer),
+    /** Asks for a refund. Player and owner: own payment, when the refund policy allows. Organiser: any. */
+    requestRefund: write(CreateRefundInputSchema, RefundSchema, payer, ['refund_not_allowed', 'invalid_state']),
+    /** Sends the refund through the gateway. Organiser only. A processed refund answers itself again. */
+    processRefund: write(RefundRefInputSchema, RefundSchema, organiser, ['invalid_state', 'payment_failed']),
+    /** Declines a refund request with a reason. Organiser only. */
+    declineRefund: write(DeclineRefundInputSchema, RefundSchema, organiser, ['invalid_state']),
+  },
+
+  setup: {
+    /** Courts with referee, stream and whether a PIN is set. Never the PIN. Organiser only. */
+    listCourts: read(None, z.array(CourtSchema), organiser),
+    /** Adds a court or changes its referee. Organiser only. Safe to repeat. */
+    upsertCourt: write(UpsertCourtInputSchema, CourtSchema, organiser),
+    /** Removes a court with no match left on it. Organiser only. */
+    removeCourt: write(RemoveCourtInputSchema, DoneSchema, organiser, ['invalid_state']),
+    /** Sets a court's PIN, or makes a new one and sends it to the referee's mobile (C-22). Organiser only. */
+    setPin: write(SetPinInputSchema, CourtSchema, organiser),
+    /** Saves the YouTube link of each court. Organiser only. Safe to repeat. */
+    updateStreams: write(UpdateStreamsInputSchema, z.array(CourtSchema), organiser),
+    /** The login code channels and their costs. Organiser only. */
+    getLoginCodes: read(None, LoginCodeSettingsSchema, organiser),
+    /** Switches player login channels on or off; at least one stays on (C-21). Organiser only. */
+    updateLoginCodes: write(UpdateLoginCodeSettingsInputSchema, LoginCodeSettingsSchema, organiser),
+    /** The payment gateway's state and fee rates. Never a key. Organiser only. */
+    getPayments: read(None, PaymentsSetupSchema, organiser),
+    /** The organiser allow-list (audit question 34). Organiser only. */
+    listOrganisers: read(None, z.array(OrganiserAccountSchema), organiser),
+    /** Adds a work email to the allow-list. Organiser only. */
+    addOrganiser: write(AddOrganiserInputSchema, OrganiserAccountSchema, organiser, ['conflict']),
+    /** Removes an organiser; the last one cannot be removed. Organiser only. */
+    removeOrganiser: write(RemoveOrganiserInputSchema, DoneSchema, organiser, ['invalid_state']),
+  },
+
+  enquiries: {
+    /** Sends an enquiry from Builds, Events or Venues (L-01). Anyone; limited per device. */
+    create: write(CreateEnquiryInputSchema, EnquirySchema, anyone),
+    /** The enquiries received, newest first. Organiser only. */
+    list: read(paged(EnquiryFilterSchema.shape), pageOf(EnquirySchema), organiser),
+  },
+
+  audit: {
+    /** The activity log: every start, move, walkover, correction, approval and refund with who and when. Organiser only. */
+    list: read(paged(AuditFilterSchema.shape), pageOf(AuditEntrySchema), organiser),
+  },
+
+  organiser: {
+    /** The day board: tiles, every court with its state and referee connection, the "up next" queue and "needs you". Organiser only. */
+    getDayBoard: read(DayBoardInputSchema, DayBoardSchema, organiser),
+    /** Only the "needs you" list, for the badge. Organiser only. */
+    listNeedsYou: read(None, z.array(NeedsYouItemSchema), organiser),
+  },
+} as const satisfies Record<string, Record<string, MethodSpec>>;
+
+/** Methods only the mock adapter has. The Supabase adapter never offers them. */
+export const mockOnlySpec = {
+  auth: {
+    /** Questions-log 9: the right login code or court PIN for the labelled demo helper. Mock adapter only. */
+    demoCodeHint: read(DemoCodeHintInputSchema, DemoCodeHintSchema, anyone),
+  },
+} as const satisfies Record<string, Record<string, MethodSpec>>;
+
+type Method<S> = S extends MethodSpec<infer I, infer O>
+  ? (input: z.output<I>) => Promise<Result<z.output<O>>>
+  : never;
+type Namespace<N> = { [K in keyof N]: Method<N[K]> };
+
+export type ApiSpec = typeof apiSpec;
+export type ApiNamespace = keyof ApiSpec;
+
+/** Realtime: the one part of the client that is not request and response. */
+export interface RealtimeApi {
+  /**
+   * Listens to a channel; every event is typed by the channel's name. Build names with `channels` from the
+   * contract. Returns the function that stops listening. Who may listen is in `channelCatalogue`; a channel
+   * the caller may not hear delivers nothing.
+   */
+  subscribe<C extends ChannelName>(channel: C, handler: (event: ChannelEvent<C>) => void): Unsubscribe;
+  /** Reports the connection state now and on every change. */
+  onStatus(handler: (status: RealtimeStatus) => void): Unsubscribe;
+}
+
+export type AuthApi = Namespace<ApiSpec['auth']> & Partial<Namespace<(typeof mockOnlySpec)['auth']>>;
+export type TournamentsApi = Namespace<ApiSpec['tournaments']>;
+export type EntriesApi = Namespace<ApiSpec['entries']>;
+export type PlayersApi = Namespace<ApiSpec['players']>;
+export type TeamsApi = Namespace<ApiSpec['teams']>;
+export type MatchesApi = Namespace<ApiSpec['matches']>;
+export type ScoringApi = Namespace<ApiSpec['scoring']>;
+export type DrawApi = Namespace<ApiSpec['draw']>;
+export type ScheduleApi = Namespace<ApiSpec['schedule']>;
+export type AlertsApi = Namespace<ApiSpec['alerts']>;
+export type PaymentsApi = Namespace<ApiSpec['payments']>;
+export type SetupApi = Namespace<ApiSpec['setup']>;
+export type EnquiriesApi = Namespace<ApiSpec['enquiries']>;
+export type AuditApi = Namespace<ApiSpec['audit']>;
+export type OrganiserApi = Namespace<ApiSpec['organiser']>;
+
+export interface ApiClient {
+  /** Which adapter this is. Views do not branch on it; demo helpers key off `auth.demoCodeHint` being there. */
+  readonly adapter: 'mock' | 'supabase';
+  readonly auth: AuthApi;
+  readonly tournaments: TournamentsApi;
+  readonly entries: EntriesApi;
+  readonly players: PlayersApi;
+  readonly teams: TeamsApi;
+  readonly matches: MatchesApi;
+  readonly scoring: ScoringApi;
+  readonly draw: DrawApi;
+  readonly schedule: ScheduleApi;
+  readonly alerts: AlertsApi;
+  readonly payments: PaymentsApi;
+  readonly setup: SetupApi;
+  readonly enquiries: EnquiriesApi;
+  readonly audit: AuditApi;
+  readonly organiser: OrganiserApi;
+  readonly realtime: RealtimeApi;
+}

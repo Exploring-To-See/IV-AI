@@ -50,14 +50,14 @@
     --page:#0A0B0D; --slab:#15171A; --slab-2:#1D2024;
     --strip:#25282D; --on-strip:#F4F5F6; --on-strip-2:#B6BCC4;
     --ink:#F4F5F6; --ink-2:#C2C7CE; --ink-3:#969DA7;
-    --rule:#2B2F35; --rule-s:#F4F5F6; --outline:#838A94; --edge:#15171A;
+    --rule:#2B2F35; --rule-s:#F4F5F6; --outline:#838A94; --edge:#2B2F35;
     --inv:#F4F5F6; --on-inv:#0B0C0E;
     --action:#2D5EE8; --on-action:#FFFFFF; --link:#8FA8FF; --focus:#DDF33B;
     --live-edge:#DDF33B;
-    --tile:#2C3037; --tile-edge:#2C3037; --tile-ink:#FFFFFF; --tile-dim:#969DA7;
+    --tile:#333842; --tile-edge:#333842; --tile-ink:#FFFFFF; --tile-dim:#969DA7;
     --tile-on-edge:#DDF33B;
     --a:#6C90FF; --b:#F4F5F6;
-    --za:#1F4FD1; --za-ink:#FFFFFF; --za-2:#C9D6FF; --za-tile:#173EA8; --za-edge:#1F4FD1;
+    --za:#1F4FD1; --za-ink:#FFFFFF; --za-2:#C9D6FF; --za-tile:#173EA8; --za-edge:#6C90FF;
     --zb:#25282D; --zb-ink:#FFFFFF; --zb-2:#C2C7CE; --zb-tile:#363A42; --zb-edge:#25282D;
     --ok:#62D69C; --ok-bg:#11301F; --warn:#FF8F85; --warn-bg:#3A1613; --on-warn:#0B0C0E;
     --video:#000000; --video-line:#4A5059;
@@ -68,14 +68,14 @@
   --page:#0A0B0D; --slab:#15171A; --slab-2:#1D2024;
   --strip:#25282D; --on-strip:#F4F5F6; --on-strip-2:#B6BCC4;
   --ink:#F4F5F6; --ink-2:#C2C7CE; --ink-3:#969DA7;
-  --rule:#2B2F35; --rule-s:#F4F5F6; --outline:#838A94; --edge:#15171A;
+  --rule:#2B2F35; --rule-s:#F4F5F6; --outline:#838A94; --edge:#2B2F35;
   --inv:#F4F5F6; --on-inv:#0B0C0E;
   --action:#2D5EE8; --on-action:#FFFFFF; --link:#8FA8FF; --focus:#DDF33B;
   --live-edge:#DDF33B;
-  --tile:#2C3037; --tile-edge:#2C3037; --tile-ink:#FFFFFF; --tile-dim:#969DA7;
+  --tile:#333842; --tile-edge:#333842; --tile-ink:#FFFFFF; --tile-dim:#969DA7;
   --tile-on-edge:#DDF33B;
   --a:#6C90FF; --b:#F4F5F6;
-  --za:#1F4FD1; --za-ink:#FFFFFF; --za-2:#C9D6FF; --za-tile:#173EA8; --za-edge:#1F4FD1;
+  --za:#1F4FD1; --za-ink:#FFFFFF; --za-2:#C9D6FF; --za-tile:#173EA8; --za-edge:#6C90FF;
   --zb:#25282D; --zb-ink:#FFFFFF; --zb-2:#C2C7CE; --zb-tile:#363A42; --zb-edge:#25282D;
   --ok:#62D69C; --ok-bg:#11301F; --warn:#FF8F85; --warn-bg:#3A1613; --on-warn:#0B0C0E;
   --video:#000000; --video-line:#4A5059;
@@ -87,6 +87,7 @@ html{height:100%;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--top
 body{margin:0;min-height:100%;background:var(--page);color:var(--ink);font:400 16px/1.45 var(--f-t);font-variant-numeric:tabular-nums;padding-top:var(--top);overflow-x:hidden}
 html.is-ref,html.is-ref body{height:100%;overflow:hidden}
 html.is-ref body{display:flex;flex-direction:column}
+html.is-ref #app{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
 h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 ul,ol{list-style:none}
 a{color:inherit;text-decoration:none}
@@ -114,8 +115,8 @@ svg{display:block}
 /* ───────────────────────── demo chrome (not the product) ───────────────────────── */
 .demo{position:fixed;z-index:60;top:0;left:0;right:0;height:var(--top);padding:env(safe-area-inset-top,0px) var(--gr) 0 var(--gl);display:flex;align-items:center;gap:8px;background:#E3E3E3;color:#333;border-bottom:1px solid #B5B5B5;font:12px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0}
 .demo-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.demo-t i{font-style:normal}
-.demo select{height:30px;max-width:112px;padding:0 4px;border:1px solid #8A8A8A;background:#F6F6F6;color:#222;font:12px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;border-radius:4px}
+.demo-t i{font-style:normal}.demo-t b{font-weight:400;text-transform:capitalize}
+.demo select{height:30px;max-width:98px;padding:0 4px;border:1px solid #8A8A8A;background:#F6F6F6;color:#222;font:12px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;border-radius:4px}
 .demo a{color:#333;text-decoration:underline;white-space:nowrap;padding:8px 0}
 .demo :focus-visible{outline:2px solid #333;outline-offset:1px}
 @media (max-width:599px){.demo-t i,.demo a i{display:none}}
@@ -137,6 +138,7 @@ svg{display:block}
 .strap--events{background:var(--events);color:var(--on-events)}
 .strap--venues{background:var(--venues);color:var(--on-venues)}
 .bar-sp{flex:1}
+.bar .btn--sm{padding:0 12px;font-size:15px}
 .bar-ctx{display:none;font-weight:600;font-size:15px}
 .ib{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center}
 .ib-n{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 4px;background:var(--live);color:var(--on-live);border:2px solid var(--live-edge);font:600 11px/14px var(--f-t);text-align:center}
@@ -169,10 +171,10 @@ svg{display:block}
    One object, five sizes: card, board, hero, mini, referee. Always: strip on top,
    side A first, numbers on plates, the serving plate is ball yellow. */
 .bug{display:block;background:var(--slab);border:2px solid var(--edge)}
-.bug-h{display:flex;align-items:center;gap:8px;height:30px;padding:0 8px 0 4px;background:var(--strip);color:var(--on-strip)}
+.bug-h{display:flex;align-items:center;gap:6px;height:30px;padding:0 8px 0 4px;background:var(--strip);color:var(--on-strip)}
 .bug-h .tag{border-color:transparent}
 .bug-h .tag--live{border-color:var(--live)}
-.bug-cat{flex:1;min-width:0;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--on-strip-2)}
+.bug-cat{flex:1;min-width:0;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--on-strip-2)}
 .bug-cat b{color:var(--on-strip);font-weight:600}
 .bug-r{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 8px 0 12px}
 .bug-r + .bug-r{border-top:2px solid var(--rule)}
@@ -195,7 +197,9 @@ svg{display:block}
 .bug-f{display:flex;align-items:center;gap:8px;min-height:30px;padding:4px 8px 4px 12px;border-top:2px solid var(--rule);font-size:13px;color:var(--ink-2)}
 .bug-f span{flex:1;min-width:0}
 .bug-f .ic{color:var(--ink)}
-.bug-time{font:900 24px/1 var(--f-d);letter-spacing:.02em;white-space:nowrap}
+.bug-nx{display:flex}.bug-nxr{flex:1;min-width:0}
+.bug-time{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-left:2px solid var(--rule);font:700 14px/1 var(--f-d);letter-spacing:.08em;color:var(--ink-2)}
+.bug-time b{font:900 30px/1 var(--f-d);letter-spacing:.01em;color:var(--ink)}
 .bug--next .bug-n{font-weight:500}
 a.bug{transition:transform var(--t-press) var(--ease)}
 a.bug:active{transform:scale(.99)}
@@ -285,7 +289,7 @@ textarea.in{height:104px;padding:10px 12px;resize:vertical;line-height:1.4}
 .foot{margin-top:48px;padding-top:16px;padding-bottom:40px;border-top:2px solid var(--rule);font-size:13px;color:var(--ink-3)}
 
 /* ───────────────────────── 2. play ───────────────────────── */
-.ev{padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.ev{padding-top:16px;display:flex;flex-direction:column;gap:6px}
 .empty{padding:16px 12px;border:2px dashed var(--outline);font-size:14px;color:var(--ink-2);display:flex;gap:10px;align-items:center}
 .tn{background:var(--slab);border:2px solid var(--edge)}
 .tn-b{padding:12px;display:flex;flex-direction:column;gap:8px}
@@ -322,11 +326,10 @@ textarea.in{height:104px;padding:10px 12px;resize:vertical;line-height:1.4}
 .mini{position:sticky;z-index:30;top:calc(var(--top) + var(--bar-h));height:0}
 .mini-in{position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;gap:8px;padding:0 var(--gr) 0 var(--gl);background:var(--strip);color:var(--on-strip);transform:translateY(-110%);transition:transform var(--t-open) var(--ease);visibility:hidden}
 .mini.on .mini-in{transform:none;visibility:visible}
-.mini-n{flex:1;min-width:0;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini-n.r{text-align:right}
+.mini-n{flex:0 1 auto;min-width:0;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini .tl{width:34px;height:30px;font-size:24px;background:var(--tile);color:var(--tile-ink);border:2px solid var(--tile-edge)}
 .mini .is-srv.tl{background:var(--tile-on);color:var(--tile-on-ink);border-color:var(--tile-on-edge)}
-.mini-c{font:700 18px/1 var(--f-d);letter-spacing:.06em;color:var(--on-strip-2);white-space:nowrap}
+.mini-c{margin-left:auto;font:700 18px/1 var(--f-d);letter-spacing:.06em;color:var(--on-strip-2);white-space:nowrap}
 .hero .bug-h{height:34px}
 .hero-g{display:flex;justify-content:flex-end;gap:8px;padding:8px 12px 0;font:700 14px/1 var(--f-d);letter-spacing:.08em;color:var(--ink-3)}
 .hero-g span{width:44px;text-align:center}
@@ -345,7 +348,8 @@ textarea.in{height:104px;padding:10px 12px;resize:vertical;line-height:1.4}
 .call .tl{width:auto;min-width:22px;height:34px;font:inherit;color:inherit}
 .call em{font-style:normal;color:var(--ink-3)}
 .hero-c p{font-size:14px;line-height:1.35;color:var(--ink-2)}
-.hero-c .lab{color:var(--ink-3);writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px}
+.call-w{display:flex;flex-direction:column;align-items:flex-start;gap:1px;flex:none}
+.call-l{font-size:11.5px;font-weight:500;color:var(--ink-3)}
 .hero-a{display:flex;align-items:center;gap:12px;margin-top:12px}
 .hero-a .lk{margin-left:auto}
 .btn[aria-pressed="true"]{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
@@ -373,11 +377,11 @@ textarea.in{height:104px;padding:10px 12px;resize:vertical;line-height:1.4}
 @keyframes grow{from{transform:scaleY(.2);opacity:.4}to{transform:none;opacity:1}}
 .mo-x{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3)}
 .feed{background:var(--slab);border:2px solid var(--edge)}
-.fd{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px}
+.fd{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px}
 .fd + .fd{border-top:2px solid var(--rule)}
 .fd-c{width:62px;font:900 23px/1 var(--f-d);letter-spacing:.03em;flex:none}
-.fd-t{flex:1;min-width:0;font-size:14px;line-height:1.3;color:var(--ink-2)}
-.fd-t b{color:var(--ink);font-weight:600}
+.fd-t{flex:1;min-width:0;font-size:13px;line-height:1.3;color:var(--ink-2)}
+.fd-t b{display:block;color:var(--ink);font-weight:600;font-size:14.5px}
 .fd time{font-size:12px;color:var(--ink-3);white-space:nowrap}
 .fd .sw{margin:0;width:10px;height:10px}
 .fd.new{animation:fdin var(--t-open) var(--ease)}
@@ -436,7 +440,7 @@ textarea.in{height:104px;padding:10px 12px;resize:vertical;line-height:1.4}
 .rb:active{transform:scale(.97)}
 .rb[disabled]{border-color:var(--rule);color:var(--ink-3);cursor:not-allowed}
 .rb--undo{flex:1;min-width:0}
-.rb--undo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb--undo span{min-width:0}
 .rb.on{background:var(--inv);color:var(--on-inv);border-color:var(--inv)}
 .slide{flex:none;position:relative;height:64px;margin:0 var(--gr) 8px var(--gl);background:var(--inv);color:var(--on-inv);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .slide-l{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:64px;font:700 20px/1 var(--f-d);text-transform:uppercase;letter-spacing:.08em}
@@ -448,33 +452,35 @@ textarea.in{height:104px;padding:10px 12px;resize:vertical;line-height:1.4}
 .locked .ic{stroke-width:3}
 
 /* ───────────────────────── 5. organiser ───────────────────────── */
-.pg-h{padding-top:20px;display:flex;flex-direction:column;gap:4px}
-.sum{display:flex;margin-top:16px;background:var(--slab);border:2px solid var(--edge)}
+.pg-h{padding-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.pg-h .h1{font-size:36px}
+.sum{display:flex;margin-top:10px;background:var(--slab);border:2px solid var(--edge)}
 .sum-c{flex:1;min-width:0;padding:8px 8px 10px}
 .sum-c + .sum-c{border-left:2px solid var(--rule)}
-.sum-c span{display:block;font-size:12px;font-weight:500;color:var(--ink-2);white-space:nowrap}
-.sum-c b{display:flex;align-items:baseline;gap:4px;margin-top:4px;font:900 30px/1 var(--f-d);white-space:nowrap}
-.sum-c b small{font:500 12px/1 var(--f-t);color:var(--ink-2)}
-.sum-c b.ok{color:var(--ok);font-size:24px;line-height:30px;text-transform:uppercase;letter-spacing:.03em}
+.sum-c > span{display:block;font-size:12px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.sum-c b{display:flex;align-items:baseline;gap:3px;margin-top:4px;font:900 27px/1 var(--f-d);white-space:nowrap}
+.sum-c b small{font:500 11.5px/1 var(--f-t);color:var(--ink-2)}
+.sum-c b.ok{color:var(--ok);font-size:22px;line-height:27px;text-transform:uppercase;letter-spacing:.03em}
 .board{display:flex;flex-wrap:wrap;gap:8px}
 .crt{width:calc(50% - 4px);display:flex;flex-direction:column;background:var(--slab);border:2px solid var(--edge)}
 .crt .bug-h{padding-right:6px;gap:6px}
 .crt .bug-h b{font:900 20px/1 var(--f-d);letter-spacing:.04em;text-transform:uppercase;padding-left:6px}
-.crt .bug-r{min-height:38px;padding:0 6px 0 8px;gap:4px}
+.crt .bug-h{height:28px}
+.crt .bug-r{min-height:36px;padding:0 6px 0 8px;gap:4px}
 .crt .bug-n{font-size:14px}
-.crt .tl{width:32px;height:28px;font-size:24px}
-.crt .tl--d{width:22px;font-size:19px}
+.crt .tl{width:28px;height:26px;font-size:23px}
+.crt .tl--d{width:18px;font-size:18px}
 .crt .tls{gap:2px}
 .crt .srv{padding:0 3px;height:18px}
 .crt .srv b{display:none}
-.crt-m{padding:8px;border-top:2px solid var(--rule);display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.3;color:var(--ink-2);flex:1}
+.crt-m{padding:6px 8px 8px;border-top:2px solid var(--rule);display:flex;flex-direction:column;gap:5px;font-size:12.5px;line-height:1.28;color:var(--ink-2);flex:1}
 .crt-m b{color:var(--ink);font-weight:600}
 .crt-rf{display:flex;align-items:flex-start;gap:6px}
 .pip{width:10px;height:10px;margin-top:3px;flex:none;background:var(--ok)}
 .pip.off{background:none;border:2px solid var(--warn);transform:rotate(45deg)}
 .crt-rf.off b{color:var(--warn)}
-.crt-el{display:flex;flex-direction:column;gap:4px}
-.crt-el .meter{height:8px}
+.crt-el{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.crt-el .meter{height:8px;flex:1;min-width:0}
 .crt-a{display:flex;border-top:2px solid var(--rule-s)}
 .crt-a > *{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;font:700 16px/1 var(--f-d);text-transform:uppercase;letter-spacing:.08em}
 .crt-a > * + *{border-left:2px solid var(--rule-s)}
@@ -495,7 +501,7 @@ textarea.in{height:104px;padding:10px 12px;resize:vertical;line-height:1.4}
 .q-b span{color:var(--ink-2)}
 .need{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;text-align:left;font-weight:500;font-size:15px;line-height:1.3}
 .need + .need{border-top:2px solid var(--rule)}
-.need span{flex:1}
+.need > span:not(.tag){flex:1}
 .need .tag{min-width:26px;justify-content:center}
 .log-r{padding:10px 12px;font-size:14px;line-height:1.4}
 .log-r + .log-r{border-top:2px solid var(--rule)}
@@ -554,7 +560,8 @@ textarea.in{height:104px;padding:10px 12px;resize:vertical;line-height:1.4}
 
 /* ───────────────────────── tablet ───────────────────────── */
 @media (min-width:768px){
-  .h1{font-size:60px}.h2{font-size:32px}
+  .h1,.pg-h .h1{font-size:60px}.h2{font-size:32px}
+  .pg-h{padding-top:20px;flex-direction:column;gap:4px}
   .row{display:flex;gap:16px;align-items:flex-start}
   .row > *{flex:1;min-width:0}
   .on-courts{flex-direction:row}.on-courts > *{flex:1;min-width:0}
@@ -575,6 +582,7 @@ textarea.in{height:104px;padding:10px 12px;resize:vertical;line-height:1.4}
   .zone-b{flex-direction:column;align-items:stretch}
   .zone-n{flex:none;font-size:44px}
   .zone .tl{width:auto;flex:1;max-height:none;font-size:200px}
+  .ref-f .rb{white-space:nowrap}
   .ref-call .call{font-size:96px}.ref-call .call .tl{height:88px;min-width:56px}
   .ref-f{justify-content:center}.rb--undo{flex:0 1 420px}
   .slide,.locked{width:560px;max-width:calc(100% - 32px);margin-left:auto;margin-right:auto}
@@ -601,15 +609,17 @@ textarea.in{height:104px;padding:10px 12px;resize:vertical;line-height:1.4}
   .cols .sh:first-child{margin-top:32px}
   .ev{flex-direction:row;align-items:flex-end;justify-content:space-between;padding-top:28px}
   .m-l{flex:1.5;min-width:0}.m-r{flex:1;min-width:0;position:sticky;top:calc(var(--top) + var(--bar-h) + 16px)}
-  .m-r .feed{max-height:404px;overflow-y:auto}
+  .m-r .sh:first-child{margin-top:0}
+  .m-r .feed{max-height:380px;overflow-y:auto}
   .mini{display:none}
   .crt{width:calc(25% - 6px)}
   .crt .bug-n{font-size:16px}.crt .tl{width:38px;height:32px;font-size:27px}.crt .tl--d{width:28px;font-size:22px}
   .crt .bug-r{min-height:44px;padding:0 8px 0 10px}
   .only-d{display:block}
+  .zone .tl{font-size:280px}.zone-n{font-size:56px}
   a.only-d{display:inline-flex}
   .m-only{display:none}
-  .sum-c{padding:12px 16px 14px}.sum-c b{font-size:40px}.sum-c b.ok{font-size:32px;line-height:40px}.sum-c span{font-size:13px}
+  .sum{margin-top:16px}.sum-c{padding:12px 16px 14px}.sum-c b{font-size:40px;gap:5px}.sum-c b small{font-size:13px}.sum-c b.ok{font-size:32px;line-height:40px}.sum-c span{font-size:13px}
   .o-l{flex:.9;min-width:0}.o-r{flex:1.1;min-width:0}
   .o-r .sh:first-child,.o-l .note{margin-top:24px}
 }
@@ -623,7 +633,7 @@ textarea.in{height:104px;padding:10px 12px;resize:vertical;line-height:1.4}
 </head>
 <body>
 <div class="demo" role="region" aria-label="Demo controls, not part of the design">
-  <span class="demo-t"><i>FLEXON redesign demo · </i>A Scorebug</span>
+  <span class="demo-t"><i>FLEXON redesign </i><b>demo</b> · A Scorebug</span>
   <label class="vh" for="dScreen">Screen</label>
   <select id="dScreen">
     <option value="home">1 Home</option><option value="play">2 Play</option><option value="match">3 Match centre</option>
@@ -693,11 +703,11 @@ var following=false;
 /* ── digit roll ── */
 function roll(el,v){
   v=String(v); if(!el||el.getAttribute('data-v')===v)return;
-  $$('.dg-out',el).forEach(function(x){el.removeChild(x)});
+  while(el.children.length>1)el.removeChild(el.firstElementChild);
   var old=el.firstElementChild; el.setAttribute('data-v',v);
   if(still()||!old){el.innerHTML='<span class="dg">'+v+'</span>';return}
   var n=D.createElement('span');n.className='dg dg-in';n.textContent=v;old.className='dg dg-out';el.appendChild(n);
-  setTimeout(function(){if(old.parentNode===el)el.removeChild(old);n.className='dg'},320);
+  setTimeout(function(){if(old.parentNode===el)el.removeChild(old);if(n.className==='dg dg-in')n.className='dg'},320);
 }
 function tl(v,cls,attr){return '<span class="tl '+cls+'"'+(attr||'')+' data-v="'+v+'"><span class="dg">'+v+'</span></span>'}
 function srvTag(n){return '<span class="srv" data-sv>'+TRI+(n?'<b>'+n+'</b>':'')+'<span class="vh"> serving'+(n?', server '+n:'')+'</span></span>'}
@@ -715,9 +725,10 @@ function stateTag(c){return c.fin?'<span class="tag tag--fill">Final</span>':c.l
 function bug(c,o){
   o=o||{}; var link=c.n===1, tagn=link?'a':'div';
   var h='<'+tagn+' class="bug'+(c.next?' bug--next':'')+'"'+(link?' href="#match" aria-label="Court 1, '+esc(c.a)+' v '+esc(c.b)+', open match centre"':'')+(c.dyn?' data-bug':'')+'>'
-   +'<div class="bug-h"><span class="tag">Court '+c.n+'</span>'+stateTag(c)+'<span class="bug-cat"><b>'+esc(c.cat)+'</b> · '+esc(c.rd)+'</span>'+(c.next?'<span class="bug-time">'+c.next+'</span>':'')+'</div>'
-   +bugRows(c)
+   +'<div class="bug-h"><span class="tag">Court '+c.n+'</span>'+stateTag(c)+'<span class="bug-cat"><b>'+esc(c.cat)+'</b> · '+esc(c.rd)+'</span>'+'</div>'
+   +(c.next?'<div class="bug-nx"><div class="bug-nxr">'+bugRows(c)+'</div><p class="bug-time"><b>'+c.next.split(' ')[0]+'</b>'+c.next.split(' ')[1]+'</p></div>':bugRows(c))
    +(c.dyn?'<div class="flag" data-flag><b></b></div>':'');
+  if(c.next&&!o.nofoot) h+='<div class="bug-f"><span>Starts '+c.next+'</span></div>';
   if(!o.nofoot&&!c.next) h+='<div class="bug-f"><span data-foot>'+esc(c.foot)+'</span>'+(link?ic('chev','ic--s'):'')+'</div>';
   return h+'</'+tagn+'>';
 }
@@ -795,7 +806,7 @@ function vPlay(){
   return '<section class="view" data-view="play" hidden>'+c.rail+'<div class="has-rail has-tabs">'+c.bar+'<main class="wrap">'
   +'<div class="ev"><div class="stack" style="gap:10px"><h1 class="h1">Kolkata Open 2026</h1><p class="on-meta"><span class="tag tag--live"><i></i>Live</span><span>Day 3 of 4, quarter-finals on 4 courts</span></p></div><p class="s dim">Flexon Arena, Salt Lake</p></div>'
   +'<div class="cols"><div class="c-w">'
-  +'<div class="sh" style="margin-top:20px"><h2 class="h2">On court now</h2><a class="lk" href="#match">All matches</a></div>'
+  +'<div class="sh" style="margin-top:16px"><h2 class="h2">On court now</h2><a class="lk" href="#match">All matches</a></div>'
   +'<div class="stack courts" data-courts="play"></div>'
   +'<div class="sh"><h2 class="h2">Champions</h2><span class="sh-n">Summer Slam</span></div>'
   +'<div class="tbl"><div class="tbl-h"><h3 class="h3">Summer Slam</h3><span class="s dim">Jun 2026 · 84 entries</span></div>'
@@ -829,12 +840,12 @@ function heroHTML(){
   return '<div class="bug-h"><span class="tag">Court 1</span>'+(m.over?'<span class="tag tag--fill">Final</span>':'<span class="tag tag--live"><i></i>Live</span>')+'<span class="bug-cat"><b>Men’s doubles open</b> · Quarter-final 1</span></div>'
    +'<div class="hero-g" aria-hidden="true">'+gl+'</div>'+row('a')+row('b')
    +'<div class="flag" data-flag="full"><b></b></div>'
-   +'<div class="hero-c">'+(m.over?'':'<span class="call" data-call aria-label="Score call '+c.join(' ')+'">'+tl(c[0],'',' data-c')+'<em>-</em>'+tl(c[1],'',' data-c')+'<em>-</em>'+tl(c[2],'',' data-c')+'</span>')+'<p data-foot>'+footOf(m)+'</p></div>';
+   +'<div class="hero-c">'+(m.over?'<p>Games '+m.g.map(function(x){return x[0]+'-'+x[1]}).join(', ')+'</p>':'<div class="call-w"><span class="call" data-call aria-label="Score call '+c.join(' ')+'">'+tl(c[0],'',' data-c')+'<em>-</em>'+tl(c[1],'',' data-c')+'<em>-</em>'+tl(c[2],'',' data-c')+'</span><span class="call-l">Score call</span></div><p data-foot>'+footOf(m)+'</p>')+'</div>';
 }
 function fdRow(e,isNew){
   if(e.end) return '<li class="fd gm'+(isNew?' new':'')+'">Game '+e.g+' · '+NAME[e.w]+' '+e.score+'</li>';
   var k=e.kind==='point'?'Point':e.kind==='second'?'Second server':'Side out';
-  return '<li class="fd'+(isNew?' new':'')+'"><span class="fd-c">'+e.call+'</span><i class="sw'+(e.w==='b'?' b':'')+'" aria-hidden="true"></i><span class="fd-t">Rally to <b>'+NAME[e.w]+'</b>. '+k+'</span><time>'+(e.t||'')+'</time></li>';
+  return '<li class="fd'+(isNew?' new':'')+'"><span class="fd-c">'+e.call+'</span><i class="sw'+(e.w==='b'?' b':'')+'" aria-hidden="true"></i><span class="fd-t"><b>Rally to '+NAME[e.w]+'<span class="vh">.</span></b> <span>'+k+'</span></span><time>'+(e.t||'')+'</time></li>';
 }
 function feedHTML(){
   var out='',i,e,n=0;
@@ -899,7 +910,7 @@ function crt(c0){
   var ref=c.n===1?'S. Ghosh':c.ref, m='<p><b>'+esc(c.cat)+'</b><br>'+esc(c.rd)+'</p>';
   if(c.next) m='<p><b>Next 12:30 PM</b><br>'+esc(c.cat)+' · '+esc(c.rd)+'</p>';
   if(c.off) m+='<p class="crt-rf off"><i class="pip off" aria-hidden="true"></i><span><b>'+ref+' · offline 2 min</b><br>3 rallies waiting</span></p>';
-  else m+='<p class="crt-rf"><i class="pip" aria-hidden="true"></i><span><b>'+ref+'</b>'+(c.next?'<br>referee':' · online')+(c.n===1?'<br>Stream on':'')+'</span></p>';
+  else m+='<p class="crt-rf"><i class="pip" aria-hidden="true"></i><span><b>'+ref+'</b>'+(c.next?' · referee':' · online')+(c.n===1?'<br>Stream on':'')+'</span></p>';
   if(c.n===1) m+='<div class="crt-el"><div class="meter" role="img" aria-label="24 of 30 minutes"><i style="width:80%"></i></div><span>24 of 30 min</span></div>';
   h+='<div class="crt-m">'+m+'</div>';
   if(c.next) h+='<div class="crt-a"><button type="button" class="go" id="start4">Start match</button></div>';
@@ -912,7 +923,7 @@ function vOrg(){
   return '<section class="view" data-view="org" hidden>'+c.rail+'<div class="has-rail has-tabs">'+c.bar+'<main class="wrap">'
   +'<div class="pg-h"><h1 class="h1">Today</h1><p class="s dim">Kolkata Open 2026, Day 3 of 4</p></div>'
   +'<div class="sum" id="sum"></div>'
-  +'<div class="sh" style="margin-top:28px"><h2 class="h2">Court board</h2><span class="sh-n">4 courts</span></div>'
+  +'<div class="sh" style="margin-top:20px"><h2 class="h2">Court board</h2><span class="sh-n">4 courts</span></div>'
   +'<div class="board" id="board"></div>'
   +'<div class="row cols"><div class="c-n"><div class="sh"><h2 class="h2">Up next</h2></div><ol class="q">'
   +qr('1:15 PM',1,'Men’s doubles open · Quarter-final 3','Banerjee / Malhotra','Das / Jain')
@@ -969,7 +980,7 @@ app.innerHTML=vHome()+vPlay()+vMatch()+vRef()+vOrg()+vOwner();
 function drawCourts(){
   $$('[data-courts]').forEach(function(el){
     var home=el.getAttribute('data-courts')==='home';
-    el.innerHTML=COURTS.filter(function(c){return !home||c.live}).slice(0,home?3:4).map(function(c){return bug(courtView(c),home?{nofoot:c.n!==1}:{})}).join('');
+    el.innerHTML=COURTS.filter(function(c){return !home||c.live}).slice(0,home?3:4).map(function(c){return bug(courtView(c),home?{nofoot:1}:{})}).join('');
   });
   $('#board').innerHTML=COURTS.map(crt).join('');
   $('#sum').innerHTML=sumHTML();
@@ -1078,7 +1089,8 @@ function paintNet(msg){
 }
 function bindSlide(){
   var sl=$('#slide'),k=$('#slideK'),fill=$('.slide-fill',sl),x0=0,dx=0,max=0,drag=false;
-  function set(v){dx=Math.max(0,Math.min(max,v));k.style.transform='translateX('+dx+'px)';fill.style.width=(dx+40)+'px'}
+  var lab=$('.slide-l',sl);
+  function set(v){dx=Math.max(0,Math.min(max,v));k.style.transform='translateX('+dx+'px)';fill.style.width=(dx+40)+'px';lab.style.opacity=String(Math.max(0,1-dx/(max*.45)))}
   function done(){locked=true;paintRef(null)}
   k.addEventListener('pointerdown',function(e){drag=true;sl.classList.remove('rel');x0=e.clientX-dx;max=sl.clientWidth-k.offsetWidth-8;try{k.setPointerCapture(e.pointerId)}catch(_){ }});
   k.addEventListener('pointermove',function(e){if(drag)set(e.clientX-x0)});

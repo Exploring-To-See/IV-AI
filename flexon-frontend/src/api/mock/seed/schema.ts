@@ -1,0 +1,82 @@
+import { z } from 'zod';
+
+import {
+  AlertSchema,
+  AuditEntrySchema,
+  CourtNumberSchema,
+  CourtSchema,
+  DeviceIdSchema,
+  DrawSchema,
+  EnquirySchema,
+  EntrySchema,
+  FollowsSchema,
+  InstantSchema,
+  LineupSchema,
+  LocalDateSchema,
+  LoginCodeSettingsSchema,
+  MatchEventSchema,
+  MatchIdSchema,
+  MatchSchema,
+  OrderSchema,
+  OrganiserAccountSchema,
+  OutboxMessageSchema,
+  PaymentSchema,
+  PaymentsSetupSchema,
+  PlayerContactSchema,
+  PlayerSchema,
+  RefundSchema,
+  RegistrationFormSchema,
+  TeamSchema,
+  TieSchema,
+  TimeZoneSchema,
+  TournamentIdSchema,
+  TournamentSchema,
+  UserSchema,
+} from '../../../contract';
+
+/**
+ * A court as the backend stores it: the read shape without `hasPin`, plus the hash. This is the only place a
+ * PIN lives, and only as a hash; no read schema of the contract has either.
+ */
+export const CourtRecordSchema = CourtSchema.omit({ hasPin: true }).extend({ pinHash: z.string().nullable() });
+export type CourtRecord = z.infer<typeof CourtRecordSchema>;
+
+/** The last heartbeat of a court's scoring device. */
+export const RefereePresenceSchema = z.object({
+  court: CourtNumberSchema,
+  deviceId: DeviceIdSchema,
+  lastSeenAt: InstantSchema,
+  queuedCount: z.number().int().min(0),
+});
+
+/** Everything the mock backend holds: one array per table, in the shapes of the contract. */
+export const SeedSchema = z.object({
+  /** The rolling matchday (D-04): the venue's calendar day, and the instant the snapshot below is true at. */
+  anchor: z.object({ matchday: LocalDateSchema, timeZone: TimeZoneSchema, snapshotAt: InstantSchema }),
+  users: z.array(UserSchema),
+  organisers: z.array(OrganiserAccountSchema),
+  players: z.array(PlayerSchema),
+  contacts: z.array(PlayerContactSchema),
+  tournaments: z.array(TournamentSchema),
+  forms: z.array(z.object({ tournamentId: TournamentIdSchema, form: RegistrationFormSchema })),
+  entries: z.array(EntrySchema),
+  teams: z.array(TeamSchema),
+  ties: z.array(TieSchema),
+  lineups: z.array(LineupSchema),
+  draws: z.array(DrawSchema),
+  matches: z.array(MatchSchema),
+  /** The event log of every match that has started, by match id. The score is its replay. */
+  logs: z.record(MatchIdSchema, z.array(MatchEventSchema)),
+  courts: z.array(CourtRecordSchema),
+  presence: z.array(RefereePresenceSchema),
+  follows: z.array(FollowsSchema),
+  alerts: z.array(AlertSchema),
+  orders: z.array(OrderSchema),
+  payments: z.array(PaymentSchema),
+  refunds: z.array(RefundSchema),
+  outbox: z.array(OutboxMessageSchema),
+  audit: z.array(AuditEntrySchema),
+  enquiries: z.array(EnquirySchema),
+  settings: z.object({ loginCodes: LoginCodeSettingsSchema, payments: PaymentsSetupSchema }),
+});
+export type Seed = z.infer<typeof SeedSchema>;

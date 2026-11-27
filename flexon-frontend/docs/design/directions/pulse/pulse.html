@@ -111,7 +111,7 @@ ul,ol{list-style:none;padding:0}
 
 /* the ball: server marker. It always sits on court blue, where yellow reads in both themes */
 .ball{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--ball);color:var(--on-ball);font:800 11.5px/16px var(--f-num);text-align:center;font-style:normal;flex:none}
-.ball.lg{width:26px;height:26px;font-size:18px;line-height:26px}
+.ball.big{width:24px;height:24px;font-size:17px;line-height:24px}
 
 /* ---------- demo chrome (not part of the design) ---------- */
 .demo{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--demo-h);padding:env(safe-area-inset-top,0px) max(8px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:6px;background:var(--demo-bg);color:var(--demo-fg);border-bottom:1px solid var(--demo-line);font:12px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-variant-numeric:normal}
@@ -147,13 +147,13 @@ ul,ol{list-style:none;padding:0}
 .tabs .on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:2px;background:var(--blue-ink)}
 .tabs .tb{position:absolute;top:6px;left:50%;margin-left:6px;min-width:18px;height:17px;padding:0 4px;border-radius:9px;font:700 12px/15px var(--f-num);text-align:center;border:1px solid transparent}
 .tb.lv{background:var(--ball);color:var(--on-ball);border-color:var(--ball-edge)}
-.tb.ct{background:var(--blue);color:var(--on-blue);border-color:var(--blue-edge)}
+.tb.nb{background:var(--blue);color:var(--on-blue);border-color:var(--blue-edge)}
 .rail{display:none}
 html[data-nav="tabs"] body{padding-bottom:var(--tab-h)}
 html[data-nav="none"] .tabs,html[data-route="ref"] .top{display:none}
 
 /* ---------- the score row ---------- */
-.mr{display:block;width:100%;padding:11px 14px 12px;border:0;background:none;color:inherit;text-align:left;text-decoration:none;font:inherit}
+.mr{display:flex;flex-direction:column;justify-content:flex-start;width:100%;padding:11px 14px 12px;border:0;background:none;color:inherit;text-align:left;text-decoration:none;font:inherit}
 a.mr,button.mr{transition:background-color .14s ease}
 @media (hover:hover){a.mr:hover,button.mr:hover{background:var(--sunken)}}
 .mr-h{display:flex;align-items:center;gap:8px;min-height:22px;margin-bottom:5px}
@@ -191,7 +191,11 @@ a.mr,button.mr{transition:background-color .14s ease}
 .ev-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 14px 12px}
 .ev-h .meta{margin-top:2px}
 .ev-h .meta + .meta{margin-top:0}
-.more{display:flex;align-items:center;justify-content:space-between;min-height:48px;font:600 15px/1 var(--f-text);text-decoration:none}
+.hrows{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hrows > * + *{border-top:1px solid var(--line)}
+.cmp .mr-h{flex-wrap:wrap;margin-bottom:4px}
+.cmp .mr-c{flex:none;max-width:100%;white-space:normal}
+.more{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 10px 0 14px;font:600 15px/1 var(--f-text);text-decoration:none}
 .eo{padding:14px}
 .eo .h2{margin:8px 0 12px}
 .facts{display:flex;flex-wrap:wrap;margin:0 0 12px;border-top:1px solid var(--line)}
@@ -285,6 +289,7 @@ a.mr,button.mr{transition:background-color .14s ease}
 .sb .lc{width:92px;border-radius:var(--r-2)}
 .sb .lc > span{height:60px;padding:0 14px 0 9px}
 .sb .lc b{font:800 44px/1 var(--f-num)}
+.sb .lc .ball{width:24px;height:24px;font-size:17px;line-height:24px}
 .sb-s{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .call{display:flex;flex-direction:column;flex:none}
 .call i{font:500 14px/16px var(--f-num);font-style:normal;letter-spacing:.02em;color:var(--text-2)}
@@ -304,9 +309,9 @@ a.mr,button.mr{transition:background-color .14s ease}
 .hc > span + span{border-left:1px solid var(--court-line)}
 .hc b{font:700 22px/1 var(--f-num)}
 .strm{margin-top:12px;border-radius:var(--r-2);background:var(--stream);color:var(--on-stream);overflow:hidden;position:relative}
-.strm-r{position:relative;padding-top:56.25%}
-.strm-r svg{position:absolute;top:14%;left:17%;width:66%;height:60%}
-.strm-c{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.strm-r{padding:18px 16px 10px;display:flex;justify-content:center}
+.strm-r > svg{width:100%;max-width:230px;height:auto;display:block}
+.strm-c{display:flex;align-items:center;gap:10px;padding:8px 12px 12px}
 .strm-c i{width:34px;height:34px;border-radius:var(--r-1);border:1px solid var(--on-stream-2);display:flex;align-items:center;justify-content:center;flex:none}
 .strm-c b{display:block;font:600 15px/18px var(--f-text)}
 .strm-c span{font:500 14px/16px var(--f-num);letter-spacing:.02em;color:var(--on-stream-2)}
@@ -323,16 +328,17 @@ a.mr,button.mr{transition:background-color .14s ease}
 .mo-k span{display:inline-flex;align-items:center;gap:5px}
 .mo-k u{width:10px;height:10px;border-radius:1px;background:var(--text-3)}
 .mo-k u.s{background:none;border:1.5px solid var(--text-3)}
-.fd li{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 14px}
+.fd li{display:flex;align-items:center;gap:10px;min-height:54px;padding:7px 14px}
 .fd li + li{border-top:1px solid var(--line)}
 .fd .cl{width:58px;flex:none;font:700 19px/1 var(--f-num)}
 .fd .sq{width:10px;height:10px;border-radius:1px;flex:none}
 .fd .sq.a{background:var(--blue-ink)} .fd .sq.b{background:var(--text)}
 .fd .sq.s{background:none;border:1.5px solid var(--text)} .fd .sq.a.s{border-color:var(--blue-ink)}
-.fd .tx{flex:1;min-width:0;font:400 15px/19px var(--f-text)}
+.fd .tx{flex:1;min-width:0;font:400 15.5px/20px var(--f-text)}
 .fd .tx b{font-weight:600}
-.fd .tx i{font-style:normal;color:var(--text-2)}
-.fd .run{display:inline-block;margin-left:4px;font:700 13px/18px var(--f-num);letter-spacing:.02em;padding:0 5px;border:1px solid var(--outline);border-radius:var(--r-1);color:var(--text);white-space:nowrap}
+.fd .tx i{display:block;font:500 15px/19px var(--f-num);font-style:normal;letter-spacing:.012em;color:var(--text-2)}
+.fd .tx i.pt{color:var(--text);font-weight:700}
+.fd .run{display:inline-block;margin-left:7px;font:700 13.5px/17px var(--f-num);letter-spacing:.02em;padding:0 5px;border:1px solid var(--outline);border-radius:var(--r-1);color:var(--text);white-space:nowrap}
 .fd time{font:500 14px/1 var(--f-num);letter-spacing:.02em;color:var(--text-2);white-space:nowrap}
 .fd .gd{background:var(--sunken);font:700 15px/1 var(--f-num);letter-spacing:.02em;min-height:36px}
 .fd .new{animation:flash 1.6s ease-out}
@@ -343,8 +349,9 @@ a.mr,button.mr{transition:background-color .14s ease}
 .stt-r div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .stt-r b{font:700 22px/24px var(--f-num);min-width:44px}
 .stt-r b + span{flex:1;text-align:center;font:500 15px/18px var(--f-num);letter-spacing:.012em;color:var(--text-2)}
+.stt-r b{min-width:74px}
 .stt-r b:last-child{text-align:right}
-.stt-r small{font:500 14px/1 var(--f-num);color:var(--text-2);margin-left:3px}
+.stt-r small{font:500 14px/1 var(--f-num);color:var(--text-2);margin-left:4px}
 .stt-b{display:flex;gap:3px;margin-top:5px}
 .stt-b i{height:4px;border-radius:1px;min-width:2px}
 .stt-b .a{background:var(--blue-ink)} .stt-b .b{background:var(--text)}
@@ -370,7 +377,7 @@ html[data-route="ref"] #view{height:100%}
 .rf-c .call.fin b{font-size:52px}
 .rf-c p{font:500 15px/19px var(--f-num);letter-spacing:.012em;color:var(--text-2);text-align:right;padding-bottom:3px}
 .rf-c p b{display:block;color:var(--text);font-weight:700;font-size:16px}
-.rf-z{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:var(--r-3);overflow:hidden;background:var(--court-line)}
+.rf-z{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:var(--r-3);overflow:hidden;background:var(--court-line);border:1px solid var(--blue-edge)}
 .zone{flex:1;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px 0 18px;border:0;background:var(--court);color:var(--on-court);text-align:left;transition:background-color .12s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .zone + .zone{margin-top:3px}
 .zone:active:not([disabled]){background:var(--court-deep)}
@@ -378,15 +385,17 @@ html[data-route="ref"] #view{height:100%}
 .zone[disabled]{cursor:default}
 .zone .zn b{display:block;font:700 21px/26px var(--f-text)}
 .zone .zs{display:inline-flex;align-items:center;gap:7px;margin-top:10px;min-height:30px;font:700 16px/1 var(--f-num);letter-spacing:.02em;color:var(--on-court-2)}
-.zone .zs.sv{background:var(--ball);color:var(--on-ball);border-radius:15px;padding:0 11px 0 2px}
-.zone .zs.sv .ball{background:var(--on-ball);color:var(--ball)}
+.zone .zs.srv{background:var(--ball);color:var(--on-ball);border-radius:16px;min-height:32px;padding:0 12px 0 4px}
+.zone .zs.srv .ball{background:var(--on-ball);color:var(--ball)}
 .zone .zs.wn{background:var(--on-court);color:var(--court);border-radius:var(--r-1);padding:0 9px 0 6px}
 .zone .zp{font:800 116px/1 var(--f-num);flex:none}
 .rf-hint{flex:none;text-align:center;font:500 16px/20px var(--f-num);letter-spacing:.012em;color:var(--text-2);padding:0 0 8px}
 .rf-b{flex:none;display:flex;gap:8px;margin-top:18px}
 .rf-b .btn{min-height:52px;font-size:16px}
-.rf-b .un{flex:1;min-width:0;justify-content:flex-start;overflow:hidden}
-.rf-b .un span{overflow:hidden;text-overflow:ellipsis}
+.rf-b .btn{min-height:56px}
+.rf-b .un{flex:1;min-width:0;justify-content:flex-start;gap:10px;padding:0 12px}
+.rf-b .un span{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:0;font:700 16px/1 var(--f-text)}
+.rf-b .un span i{font:500 15.5px/1 var(--f-num);font-style:normal;letter-spacing:.012em;white-space:nowrap}
 .slide{flex:none;position:relative;height:60px;margin-top:14px;border-radius:var(--r-3);background:var(--sunken);border:1px solid var(--outline);display:flex;align-items:center;justify-content:center;font:600 16px/1 var(--f-text);color:var(--text-2);padding-left:56px;user-select:none;-webkit-user-select:none;overflow:hidden}
 .sl-f{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue-soft)}
 .sl-k{position:absolute;left:3px;top:3px;width:68px;height:52px;border-radius:var(--r-2);border:1px solid var(--blue-edge);background:var(--blue);color:var(--on-blue);display:flex;align-items:center;justify-content:center;touch-action:none}
@@ -396,18 +405,19 @@ html[data-route="ref"] #view{height:100%}
 .lock b{display:block;font-weight:700}
 
 /* ---------- organiser ---------- */
-.oh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:16px 0 12px}
+.oh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:12px 0 10px}
 .jump{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:var(--r-2);border:1px solid var(--outline);background:var(--surface);font:600 15px/1 var(--f-text);color:var(--text);text-decoration:none}
 .jump b{min-width:20px;height:20px;border-radius:10px;background:var(--bad);color:var(--surface);font:700 14px/20px var(--f-num);text-align:center}
 .sum{display:flex}
-.sum div{flex:1;min-width:0;padding:9px 10px 10px}
-.sum div + div{border-left:1px solid var(--line)}
+.sum > div{flex:1;min-width:0;padding:9px 8px 11px 10px}
+.sum > div + div{border-left:1px solid var(--line)}
 .sum dt{font:500 14px/16px var(--f-num);letter-spacing:.02em;color:var(--text-2);white-space:nowrap}
-.sum dd{font:700 22px/26px var(--f-num);white-space:nowrap}
+.sum dd{font:700 19px/26px var(--f-num);white-space:nowrap}
 .sum dd small{font:500 14px/1 var(--f-num);color:var(--text-2);margin-left:3px}
-.sum dd.ok{color:var(--ok);display:flex;align-items:center;gap:4px}
-.sum .bar{flex:none;margin-top:4px}
-.sum .pips{display:flex;margin-top:4px}
+.sum dd.ok{color:var(--ok);display:flex;align-items:center;gap:3px}
+.sum dd.ok .ic{display:none}
+.sum .bar{flex:none;margin-top:5px}
+.sum .pips{display:flex;margin-top:5px}
 .sum .pips i{flex:1;width:auto}
 .sum .pips .d{background:var(--text)}
 .board{display:flex;flex-wrap:wrap;gap:8px}
@@ -417,7 +427,8 @@ html[data-route="ref"] #view{height:100%}
 .ct.hl{animation:flash 1.6s ease-out}
 .ct-h{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
 .ct-h b{font:800 18px/22px var(--f-num);letter-spacing:.02em}
-.ct .mr-b{gap:6px}
+.ct .mr-b{gap:4px}
+.ct .sc{gap:4px}
 .ct .nm span{height:25px;font:700 16.5px/25px var(--f-num);letter-spacing:.01em}
 .ct .gc{min-width:19px}
 .ct .gc span{height:25px;font-size:18px;line-height:25px}
@@ -425,12 +436,12 @@ html[data-route="ref"] #view{height:100%}
 .ct .lc > span{height:25px;padding:0 6px 0 4px;gap:2px}
 .ct .lc b{font-size:18px}
 .ct .ball{width:15px;height:15px;font-size:11px;line-height:15px}
-.ct-m{margin-top:7px;display:flex;flex-direction:column;gap:3px;font:500 14.5px/18px var(--f-num);letter-spacing:.012em;color:var(--text-2)}
+.ct-m{margin-top:6px;display:flex;flex-direction:column;gap:2px;font:500 14.5px/18px var(--f-num);letter-spacing:.012em;color:var(--text-2)}
 .ct-m > span{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
 .ct-m .bar{max-width:46px}
-.ct-m .on{color:var(--ok);font-weight:700} .ct-m .off{color:var(--bad);font-weight:700}
+.ct-m .on{color:var(--ok);font-weight:700} .ct-m .off{color:var(--bad);font-weight:700} .ct-m .nxt{color:var(--text);font-weight:700;font-size:16px}
 .ct-m .ic{vertical-align:0}
-.ct-a{display:flex;gap:6px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.ct-a{display:flex;gap:6px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
 .ct-a .btn{flex:1;min-width:0;padding:0 6px}
 .ct-a .btn.full{flex:none;width:100%}
 .menu{position:absolute;left:6px;right:6px;bottom:60px;z-index:5;padding:4px;border-radius:var(--r-2);background:var(--raised);border:1px solid var(--outline)}
@@ -442,8 +453,7 @@ html[data-route="ref"] #view{height:100%}
 .ny p{flex:1;min-width:0;font:400 15px/20px var(--f-text)}
 .un li{display:flex;align-items:center;gap:12px;padding:10px 14px}
 .un li + li{border-top:1px solid var(--line)}
-.un .tm{width:58px;flex:none;font:700 18px/20px var(--f-num)}
-.un .tm small{display:block;font:500 14px/16px var(--f-num);color:var(--text-2);letter-spacing:.02em}
+.un .tm{width:64px;flex:none;font:700 18px/20px var(--f-num);white-space:nowrap}
 .un .mt{flex:1;min-width:0}
 .un .mt b{display:block;font:600 16px/21px var(--f-text)}
 .un .mt span{display:block;font:500 15px/19px var(--f-num);letter-spacing:.012em;color:var(--text-2)}
@@ -502,7 +512,7 @@ html[data-route="ref"] #view{height:100%}
 .pk[aria-pressed="true"] i{background:var(--blue);border-color:var(--blue-edge);color:var(--on-blue)}
 .pk[disabled]{background:var(--sunken);border-color:var(--line-2);color:var(--text-3);cursor:not-allowed}
 .pk[disabled] i{border-color:var(--line-2)}
-.sbar{position:sticky;bottom:calc(var(--tab-h) + 8px);z-index:20;display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px 8px 8px 14px;border-radius:var(--r-3);background:var(--raised);border:1px solid var(--outline)}
+.sbar{position:sticky;bottom:var(--tab-h);z-index:20;display:flex;align-items:center;gap:12px;margin:12px calc(-1*var(--gr)) 0 calc(-1*var(--gl));padding:8px var(--gr) 8px var(--gl);background:var(--surface);border-top:1px solid var(--line-2)}
 .sbar p{flex:1;min-width:0;font:500 15px/19px var(--f-num);letter-spacing:.012em;color:var(--text-2)}
 .sbar p b{display:block;font:700 16px/20px var(--f-num);color:var(--text)}
 .subd{margin-top:12px;padding:14px;border-radius:var(--r-2);background:var(--ok-soft);display:flex;gap:10px}
@@ -514,6 +524,8 @@ html[data-route="ref"] #view{height:100%}
 .lus span{font:500 15px/20px var(--f-num);letter-spacing:.012em;color:var(--text-2)}
 .lus b{font:600 16px/21px var(--f-text);text-align:right}
 .fine{margin-top:14px;font:400 14px/20px var(--f-text);color:var(--text-2);display:flex;gap:8px}
+
+@media (max-width:379px){.ct{padding:8px}.ct .lc{width:42px}.ct .nm span{font-size:16px}.sum > div{padding-left:8px;padding-right:6px}.sum dd{font-size:18px}}
 
 /* ---------- tablet ---------- */
 @media (min-width:768px){
@@ -531,15 +543,17 @@ html[data-route="ref"] #view{height:100%}
   .courts > *{width:calc(50% - 5px);border:1px solid var(--line)!important;border-radius:var(--r-2);background:var(--surface)}
   .tns{flex-direction:row} .tns > *{flex:1}
   .ct{width:calc(25% - 6px);padding:12px}
-  .ct .lc{width:50px}
+  .ct .lc{width:46px}
   .sum dd{font-size:26px;line-height:30px}
-  .sum div{padding:11px 14px 12px}
+  .sum dd.ok .ic{display:block;margin-left:-2px}
+  .sum > div{padding:11px 14px 13px}
   .zone .zp{font-size:150px}
   .zone .zn b{font-size:26px;line-height:32px}
   .rf-c .call b{font-size:84px;line-height:70px}
   .pk{width:calc(25% - 6px)}
   .pkc .pk{width:100%}
   .dnote{bottom:20px}
+  .sbar{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}
 }
 @media (min-width:768px) and (max-width:1023px){.dnote{bottom:calc(var(--tab-h) + 12px)}}
 
@@ -557,15 +571,18 @@ html[data-route="ref"] #view{height:100%}
   .rail .pd2{width:10px;height:10px;border-radius:2px;margin:0 5px}
   .rail .rf{margin-top:auto;padding:10px;font:500 14px/18px var(--f-num);letter-spacing:.02em;color:var(--text-2)}
   .top{padding-left:20px;padding-right:16px}
+  .sum dd{font-size:21px;line-height:28px} .sum dd.ok .ic{display:none}
   .top nav{display:flex}
   .wrap{padding-left:32px;padding-right:32px}
   .sh{margin-top:32px}
   .pcols{flex-direction:row;gap:28px;align-items:flex-start}
-  .pmain{display:block;flex:1;min-width:0} .pside{display:block;width:344px;flex:none}
+  .pmain{display:block;flex:1;min-width:0} .pside{display:block;width:300px;flex:none} .sh-a{margin-top:16px}
+  .courts > *{width:100%}
+  .ct{width:calc(50% - 4px)}
   .ph{padding-top:26px}
   .mcols{display:flex;gap:24px;align-items:flex-start}
   .mleft{flex:1;min-width:0;position:sticky;top:calc(var(--demo-h) + var(--top-h) + 16px)}
-  .mright{width:400px;flex:none;display:flex;flex-direction:column}
+  .mright{width:340px;flex:none;display:flex;flex-direction:column}
   .mright .o-st{order:-1} .mright .o-st .sh{margin-top:0}
   .mhead{padding-top:8px}
   .stick{display:none}
@@ -575,21 +592,24 @@ html[data-route="ref"] #view{height:100%}
   .sb .lc{width:112px} .sb .lc > span{height:72px} .sb .lc b{font-size:54px}
   .sb .gh .cur{width:112px}
   .call b{font-size:40px;line-height:40px}
-  .strm-r{padding-top:42%} .strm-r svg{top:10%;height:62%}
+  .strm-r{padding:28px 16px 14px} .strm-r > svg{max-width:420px}
   .ocols{display:flex;gap:24px;align-items:flex-start}
-  .omain{flex:1;min-width:0} .oside{width:336px;flex:none}
+  .omain{flex:1;min-width:0} .oside{width:300px;flex:none}
   .oside .lgs{display:block}
   .oh{padding-top:26px}
-  .ct{padding:14px}
+  .ct{padding:12px}
   .ct .nm span{height:28px;line-height:28px;font-size:18px} .ct .gc span{height:28px;line-height:28px;font-size:20px}
-  .ct .lc{width:54px} .ct .lc > span{height:28px} .ct .lc b{font-size:20px}
+  .ct .lc{width:50px} .ct .lc > span{height:28px} .ct .lc b{font-size:20px}
+  .oh .jump{display:none}
+  .oside .sh{margin-top:0}
+  .oside section + section .sh{margin-top:32px}
   .un li{padding:11px 16px}
   .un .mt{display:flex;align-items:baseline;gap:16px} .un .mt span{width:300px;flex:none;order:-1}
   .wcols{display:flex;gap:28px;align-items:flex-start}
   .wleft{width:420px;flex:none;position:sticky;top:calc(var(--demo-h) + var(--top-h) + 16px)} .wright{flex:1;min-width:0}
   .wright .lu{margin-top:0} .wright .sh{margin-top:0}
   .th{padding-top:26px}
-  .sbar{bottom:16px}
+  .sbar{bottom:16px;margin:12px 0 0;padding:8px 8px 8px 14px;border-radius:var(--r-3);background:var(--raised);border:1px solid var(--outline)}
   .rf-z{flex-direction:row}
   .zone{flex-direction:column;justify-content:center;gap:10px;padding:20px;text-align:center}
   .zone .zn{display:flex;flex-direction:column;align-items:center}
@@ -598,7 +618,14 @@ html[data-route="ref"] #view{height:100%}
   .rf-b{justify-content:center} .rf-b .un{flex:none;width:420px} .slide,.lock{width:520px;align-self:center}
   .rf-h{min-height:64px}
 }
-@media (min-width:1280px){.mright{width:440px}}
+@media (min-width:1280px){
+  .cols > .g2{flex:2.1}
+  .hrows{display:flex}
+  .hrows > *{flex:1;min-width:0;padding:14px 16px 16px}
+  .hrows .mr-c{flex:0 0 100%}
+  .hrows > * + *{border-top:0;border-left:1px solid var(--line)}
+  .sum dd{font-size:26px;line-height:30px} .sum dd.ok .ic{display:block}
+  .mright{width:440px}.pside{width:344px}.oside{width:336px}.courts > *{width:calc(50% - 5px)}.ct{width:calc(25% - 6px)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
@@ -619,23 +646,23 @@ html[data-route="ref"] #view{height:100%}
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 18 0M6 13a8.5 8.5 0 0 1 12 0M9.2 16.4a4 4 0 0 1 5.6 0M12 19.4v.1"/></symbol>
-  <symbol id="i-nowifi" viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 4-2.6M11 6a13 13 0 0 1 10 3.5M6 13a8.500 8.500 0 0 1 3.500-2M9.2 16.4a4 4 0 0 1 5.600 0M12 19.4v.1M4 4l16 16"/></symbol>
+  <symbol id="i-nowifi" viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 4-2.6M11 6a13 13 0 0 1 10 3.5M6 13a8.5 8.5 0 0 1 3.5-2M9.2 16.4a4 4 0 0 1 5.6 0M12 19.4v.1M4 4l16 16"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-.8 6 3.300 3.500h-11L9.800 10zM12 13.500V20"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.500" y="10.500" width="13" height="9.500" rx="1.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.600v.200"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="1.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></symbol>
-  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h10.500M9 12h10.500M9 17h10.500M4.500 7h.500M4.500 12h.500M4.500 17h.500"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-.8 6 3.3 3.500h-11L9.8 10zM12 13.500V20"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="1.5"/><path d="M8.5 10.500V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.500M12 7.600v.200"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="1.5"/><path d="M4 10h16M8.5 3.500v4M15.5 3.500v4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h10.500M9 12h10.500M9 17h10.500M4.5 7h.500M4.5 12h.500M4.5 17h.500"/></symbol>
   <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
-  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4.500 21 19.500H3zM12 10v4.500M12 17v.200"/></symbol>
-  <symbol id="i-place" viewBox="0 0 24 24"><path d="M12 21s6.500-6 6.500-11a6.500 6.500 0 0 0-13 0c0 5 6.500 11 6.500 11z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4.5 21 19.500H3zM12 10v4.500M12 17v.200"/></symbol>
+  <symbol id="i-place" viewBox="0 0 24 24"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
   <symbol id="i-bracket" viewBox="0 0 24 24"><path d="M4 6h6v12H4M10 12h5M15 8v8M15 12h5"/></symbol>
-  <symbol id="i-court" viewBox="0 0 24 24"><rect x="3.500" y="6" width="17" height="12" rx="1"/><path d="M12 6v12M8.500 6v12M15.500 6v12M3.500 12h5M15.500 12h5"/></symbol>
+  <symbol id="i-court" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="1"/><path d="M12 6v12M8.5 6v12M15.5 6v12M3.5 12h5M15.5 12h5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.500" y="6" width="17" height="13" rx="1.500"/><path d="M3.500 10h17M15.500 14.500h2"/></symbol>
-  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.500" y="6" width="12.500" height="12" rx="1.500"/><path d="m16 10.500 4.500-2.500v8L16 13.500"/></symbol>
-  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="14" rx="1.500"/><path d="m3.500 16 4.500-4.500 4 4 3-3 5.500 5.500"/><circle cx="15.500" cy="9.500" r="1.300"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.500"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="1.5"/><path d="M3.5 10h17M15.5 14.500h2"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="6" width="12.5" height="12" rx="1.5"/><path d="m16 10.5 4.5-2.500v8L16 13.5"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="m3.5 16 4.5-4.5 4 4 3-3 5.5 5.5"/><circle cx="15.5" cy="9.5" r="1.3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
 </svg>
 
 <div class="demo" role="region" aria-label="Demo controls">
@@ -716,7 +743,7 @@ var PV={},lastLen=0,tickT=0,noteT=0;
 function live(){return '<span class="tag live"><i class="pd"></i>Live</span>'}
 function ball(n,c){return '<i class="ball'+(c?' '+c:'')+'" aria-hidden="true">'+(n||'')+'</i>'}
 function pips(n,d,cur){var h='';for(var i=1;i<=n;i++)h+='<i class="'+(i<d||(!cur&&i===d)?'d':i===d?'c':'')+'"></i>';return '<span class="pips" aria-hidden="true">'+h+'</span>'}
-function ballSvg(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" aria-hidden="true"><circle class="bl-f" cx="12" cy="12" r="10.500"/><g class="bl-h"><circle cx="12" cy="6.500" r="1.300"/><circle cx="7" cy="10" r="1.300"/><circle cx="17" cy="10" r="1.300"/><circle cx="12" cy="12.500" r="1.300"/><circle cx="8.500" cy="16.500" r="1.300"/><circle cx="15.500" cy="16.500" r="1.300"/></g></svg>'}
+function ballSvg(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" aria-hidden="true"><circle class="bl-f" cx="12" cy="12" r="10.5"/><g class="bl-h"><circle cx="12" cy="6.5" r="1.3"/><circle cx="7" cy="10" r="1.3"/><circle cx="17" cy="10" r="1.3"/><circle cx="12" cy="12.5" r="1.3"/><circle cx="8.5" cy="16.5" r="1.3"/><circle cx="15.5" cy="16.5" r="1.3"/></g></svg>'}
 function courtSvg(bx,by){return '<svg viewBox="0 0 460 220" role="img" aria-label="Drawing of a pickleball court from above"><rect class="c-f" x="10" y="10" width="440" height="200"/><rect class="c-k" x="160" y="10" width="140" height="200"/><rect class="c-l" x="10" y="10" width="440" height="200"/><path class="c-l" d="M160 10v200M300 10v200M10 110h150M300 110h150"/><path class="c-n" d="M230 2v216"/><circle class="c-b" cx="'+bx+'" cy="'+by+'" r="8"/></svg>'}
 
 /* one court as a view model */
@@ -726,7 +753,7 @@ function court(n){
   if(n===2)return {n:2,cat:"Women's doubles",rd:'Quarter-final 2',a:'Kapoor / Bose',b:'Shah / Iyer',games:[],state:'live',pa:7,pb:3,serving:'a',server:0,foot:'Game 1. Kapoor / Bose serving',ref:'P. Dutta',key:'c2'};
   if(n===3)return {n:3,cat:"Men's singles",rd:'Group B',a:'Das',b:'Malhotra',games:[],state:'live',pa:12,pb:7,serving:'b',server:0,foot:'One game to 15, rally scoring. Malhotra serving',ref:'A. Khan',key:'c3'};
   var st=S.org.c4;
-  return {n:4,cat:'Mixed doubles 3.5',rd:'Group A',a:'Jain / Pillai',b:'Qureshi / Gupta',games:[],state:st?'live':'next',pa:0,pb:0,serving:'a',server:2,foot:st?'Game 1. Jain / Pillai serving, second server':'Next on this court',next:'12:30 PM',ref:'R. Sarkar',key:'c4'};
+  return {n:4,cat:'Mixed doubles 3.5',rd:'Group A',a:'Jain / Pillai',b:'Qureshi / Gupta',games:[],state:st?'live':'next',pa:0,pb:0,serving:'a',server:2,foot:st?'Game 1. Jain / Pillai serving, second server':'',next:'12:30 PM',ref:'R. Sarkar',key:'c4'};
 }
 function names(v){
   var fa=v.state==='final',w=v.win;
@@ -736,13 +763,13 @@ function scores(v){
   var h='<div class="sc">';
   v.games.forEach(function(g){h+='<div class="gc"><span class="'+(g.a>g.b?'':'l')+'">'+g.a+'</span><span class="'+(g.b>g.a?'':'l')+'">'+g.b+'</span></div>'});
   if(v.state==='live')h+='<div class="lc"><span>'+(v.serving==='a'?ball(v.server):'')+'<b data-v="'+v.key+'a">'+v.pa+'</b></span><span>'+(v.serving==='b'?ball(v.server):'')+'<b data-v="'+v.key+'b">'+v.pb+'</b></span></div>';
-  if(v.state==='next')h+='<div class="nx"><b>'+v.next+'</b><i>Next</i></div>';
+  if(v.state==='next')h+='<div class="nx"><i>Starts</i><b>'+v.next+'</b></div>';
   return h+'</div>';
 }
 function stateTag(v){return v.state==='live'?live():v.state==='final'?'<span class="tag nt">Final</span>':'<span class="tag nt">Next</span>'}
-function mrow(n,foot){
+function mrow(n,foot,cmp){
   var v=court(n),open=n===1?'a href="#match"':'button type="button" data-act="nomc"',close=n===1?'a':'button';
-  return '<'+open+' class="mr"><div class="mr-h"><b class="ctn">Court '+v.n+'</b><span class="mr-c">'+v.cat+', '+v.rd+'</span>'+stateTag(v)+'</div><div class="mr-b">'+names(v)+scores(v)+'</div>'+(foot?'<div class="mr-f">'+v.foot+'</div>':'<span class="sr">'+v.foot+'</span>')+'</'+close+'>';
+  return '<'+open+' class="mr'+(cmp?' cmp':'')+'"><div class="mr-h"><b class="ctn">Court '+v.n+'</b><span class="mr-c">'+v.cat+', '+v.rd+'</span>'+(cmp&&v.state==='live'?'':stateTag(v))+'</div><div class="mr-b">'+names(v)+scores(v)+'</div>'+(foot&&v.foot?'<div class="mr-f">'+v.foot+'</div>':'<span class="sr">'+v.foot+'</span>')+'</'+close+'>';
 }
 
 /* ---------- chrome per route ---------- */
@@ -760,7 +787,7 @@ function navItems(r){
     {l:'Matches',i:'match',h:'#match',on:r==='match',b:'3',bl:'3 live',bc:'lv'},
     {l:'Tournaments',i:'cup',act:'sec',sec:'sec-t'},
     {l:'Players',i:'people',act:'sec',sec:'sec-p'}];
-  if(r==='org')return [{l:'Today',i:'clock',h:'#org',on:true},{l:'Tournaments',i:'cup',act:'soon'},{l:'Entries',i:'list',act:'soon',b:'4',bl:'4',bc:'ct'},{l:'Setup',i:'set',act:'soon'}];
+  if(r==='org')return [{l:'Today',i:'clock',h:'#org',on:true},{l:'Tournaments',i:'cup',act:'soon'},{l:'Entries',i:'list',act:'soon',b:'4',bl:'4',bc:'nb'},{l:'Setup',i:'set',act:'soon'}];
   if(r==='owner')return [{l:'Next tie',i:'clock',h:'#owner',on:true},{l:'Squad',i:'people',act:'soon'},{l:'Fixtures',i:'cal',act:'soon'},{l:'Payments',i:'wallet',act:'soon'}];
   return [];
 }
@@ -781,8 +808,8 @@ function vHome(){
   return '<div class="wrap">'+
   '<section class="band" aria-labelledby="h-now"><div class="sh" style="margin-top:20px"><h1 class="h1" id="h-now">On now</h1></div><div class="cols">'+
     '<div class="pn g2"><div class="ev-h"><div><h2 class="h2">Kolkata Open 2026</h2><p class="meta">Day 3 of 4 '+pips(4,3,1)+'</p><p class="meta">Flexon Arena, Salt Lake</p></div>'+live()+'</div>'+
-      '<div style="border-top:1px solid var(--line)">'+[1,2,3].map(function(n){return '<div class="rw" style="padding:0">'+mrow(n,false)+'</div>'}).join('')+'</div>'+
-      '<a class="more rw" href="#play">Live matches'+I('right',20)+'</a></div>'+
+      '<div class="hrows">'+[1,2,3].map(function(n){return mrow(n,false,true)}).join('')+'</div>'+
+      '<a class="more" href="#play">Live matches'+I('right',20)+'</a></div>'+
     '<div class="pn g1 eo"><span class="tag open">Entries open</span><h2 class="h2">Diwali Doubles Bash 2026</h2>'+
       '<dl class="facts"><div><dt>Dates</dt><dd>24 to 25 Oct</dd></div><div><dt>Fee</dt><dd>₹1,400 per pair</dd></div><div><dt>Places</dt><dd>30 of 80 left</dd></div><div><dt>Entries close</dt><dd>18 Oct</dd></div></dl>'+
       '<div class="cap" role="img" aria-label="50 of 80 places taken"><div class="bar"><i style="width:62.5%"></i></div></div>'+
@@ -819,7 +846,7 @@ function vPlay(){
     '<section class="o4" aria-labelledby="p-c"><div class="sh"><h2 class="h2" id="p-c">Champions</h2></div><div class="pn"><div class="rw ch-h"><h3 class="h3">Summer Slam</h3><span class="meta">Jun 2026, 84 entries</span></div>'+
       [["Men's doubles open",'Rao / Nair'],["Women's doubles",'Kapoor / Bose'],['Mixed doubles open','Das / Roy']].map(function(c){return '<div class="rw ch"><span>'+c[0]+'</span><b>'+c[1]+'</b></div>'}).join('')+'</div></section>'+
   '</div><aside class="pside">'+
-    '<section class="o2" aria-labelledby="p-f"><div class="sh"><h2 class="h2" id="p-f">Following</h2></div><div class="empty">'+I('pin',20)+'<p>Follow a match or a tournament and it stays pinned here.</p></div></section>'+
+    '<section class="o2" aria-labelledby="p-f"><div class="sh sh-a"><h2 class="h2" id="p-f">Following</h2></div><div class="empty">'+I('pin',20)+'<p>Follow a match or a tournament and it stays pinned here.</p></div></section>'+
     '<section class="o5" id="sec-p" aria-labelledby="p-p"><div class="sh"><h2 class="h2" id="p-p">Top players</h2></div><div class="pn"><div class="tp-h"><span>Player</span><span>Flexon rating</span></div>'+
       '<div class="rw" style="padding:0"><div class="tp" style="padding:8px 14px 4px"><span class="rk">1</span><div class="who2"><b>Aarav Sen</b><span>Salt Lake</span></div><span class="rt">4.21</span></div>'+
         '<div class="tp-x"><div class="st"><span><b>41</b>matches</span><span><b>31</b>won</span><span><b>76%</b>win rate</span></div><div class="form5" role="img" aria-label="Form: won, won, won, lost, won"><i>W</i><i>W</i><i>W</i><i class="L">L</i><i>W</i></div></div></div>'+
@@ -848,7 +875,7 @@ function vMatch(){
     '<div class="sb-a"><button class="btn'+(S.follow?'':' pri')+'" type="button" data-act="follow" aria-pressed="'+S.follow+'">'+I(S.follow?'check':'pin',18)+(S.follow?'Following':'Follow')+'</button><a class="btn quiet" href="#play">Kolkata Open 2026'+I('right',18)+'</a>'+(m.done?'<button class="btn quiet" type="button" data-act="replay">Replay from 6-6-2</button>':'')+'</div>'+
     (S.follow?'<p class="fol">You get an alert for each game and the result. Alerts need notifications to be allowed on this phone.</p>':'')+'</div>';
   var stick='<div class="stick" id="stick" aria-hidden="true"><span>'+T.a.s+'<small>'+gamesWon(m,'a')+'</small></span>'+(live2?'<div class="hc"><span>'+(g.serving==='a'?ball(g.server):'')+'<b>'+g.a+'</b></span><span><b>'+g.b+'</b>'+(g.serving==='b'?ball(g.server):'')+'</span></div>':'<span class="tag nt" style="flex:none">Final</span>')+'<span><small>'+gamesWon(m,'b')+'</small>'+T.b.s+'</span></div>';
-  var strm='<div class="strm"><div class="strm-r">'+courtSvg(128,150)+'<div class="strm-c"><i>'+I('play',18)+'</i><div><b>Court 1 live on YouTube</b><span>Placeholder. The stream plays here, the score stays outside it.</span></div></div></div></div>';
+  var strm='<div class="strm"><div class="strm-r">'+courtSvg(128,150)+'</div><div class="strm-c"><i>'+I('play',18)+'</i><div><b>Court 1 live on YouTube</b><span>Stream placeholder. The score stays outside the video.</span></div></div></div>';
   /* momentum: last 24 rallies, two lanes, filled = point, outline = rally won without a point */
   var last=log.slice(-24),mo='';
   last.forEach(function(e,k){
@@ -861,20 +888,20 @@ function vMatch(){
   for(i=log.length-1;i>=Math.max(0,log.length-n);i--){
     var e=log[i],run=runAt(log,i);
     if(e.end)fd+='<li class="gd">Game '+e.gm+' to '+T[e.end].s+', '+m.games[e.gm-1].a+'-'+m.games[e.gm-1].b+'</li>';
-    fd+='<li'+(i===log.length-1&&log.length!==lastLen?' class="new"':'')+'><b class="cl">'+e.call+'</b><i class="sq '+e.w+(e.out==='Point'?'':' s')+'"></i><span class="tx">Rally to <b>'+T[e.w].s+'</b>. <i>'+e.out+'</i>'+(run>=3?'<span class="run">'+run+' in a row</span>':'')+'</span><time>'+fmt(e.t)+'</time></li>';
+    fd+='<li'+(i===log.length-1&&log.length!==lastLen?' class="new"':'')+'><b class="cl">'+e.call+'</b><i class="sq '+e.w+(e.out==='Point'?'':' s')+'"></i><span class="tx">Rally to <b>'+T[e.w].s+'</b><span class="sr">. </span><i'+(e.out==='Point'?' class="pt"':'')+'>'+e.out+(run>=3&&(i===log.length-1||log[i+1].w!==e.w||log[i+1].gm!==e.gm)?'<span class="run">'+run+' in a row</span>':'')+'</i></span><time>'+fmt(e.t)+'</time></li>';
   }
   var feed='<section aria-labelledby="m-fd"><div class="sh"><h2 class="h2" id="m-fd">Rally feed</h2><span class="cnt">'+log.length+' rallies</span></div><div class="pn"><ol class="fd">'+fd+'</ol><div class="fd-m"><button class="btn quiet" type="button" data-act="all">'+(S.all?'Show fewer':'Show all '+log.length+' rallies')+'</button></div></div></section>';
-  var row=function(l,a,b,sa,sb2){var t=Math.max(1,a+b);return '<div class="stt-r"><div><b>'+a+(sa?'<small>'+sa+'</small>':'')+'</b><span>'+l+'</span><b>'+(sb2?'<small>'+sb2+'</small>':'')+b+'</b></div><div class="stt-b"><i class="a" style="flex:'+Math.max(a,.02*t)+'"></i><i class="b" style="flex:'+Math.max(b,.02*t)+'"></i></div></div>'};
+  var row=function(l,a,b,sa,sb2){var t=Math.max(1,a+b);return '<div class="stt-r"><div><b>'+a+(sa?'<small>'+sa+'</small>':'')+'</b><span>'+l+'</span><b>'+b+(sb2?'<small>'+sb2+'</small>':'')+'</b></div><div class="stt-b"><i class="a" style="flex:'+Math.max(a,.02*t)+'"></i><i class="b" style="flex:'+Math.max(b,.02*t)+'"></i></div></div>'};
   var sts='<section class="o-st" aria-labelledby="m-st"><div class="sh"><h2 class="h2" id="m-st">Stats</h2><span class="cnt">Whole match</span></div><div class="pn stt"><div class="stt-h"><span>'+T.a.s+'</span><span>'+T.b.s+'</span></div>'+
-    row('Points won on serve',st.a.pt,st.b.pt,'of '+st.a.sv,'of '+st.b.sv+' ')+row('Longest run of rallies',st.a.run,st.b.run)+row('Side outs won',st.a.so,st.b.so)+'</div></section>';
+    row('Points won on serve',st.a.pt,st.b.pt,'of '+st.a.sv,'of '+st.b.sv)+row('Longest run of rallies',st.a.run,st.b.run)+row('Side outs won',st.a.so,st.b.so)+'</div></section>';
   return stick+'<div class="wrap"><div class="mhead"><a class="bk" href="#play">'+I('left',20)+'Matches</a></div><div class="mcols"><div class="mleft"><div id="sbx">'+sb+'</div>'+strm+mom+'</div><div class="mright">'+feed+sts+'</div></div></div>';
 }
 
 /* ---------- 4. referee ---------- */
 function undoLabel(){
-  var h=S.ref.hist;if(!h.length)return 'Nothing to undo';
+  var h=S.ref.hist;if(!h.length)return 'Undo<i>Nothing to undo yet</i>';
   var e=h[h.length-1].e;
-  return 'Undo: '+(e.out==='Point'?'point to ':e.out==='Side out'?'side out to ':'rally to ')+T[e.w].s;
+  return 'Undo<span class="sr">: </span><i>'+(e.out==='Point'?'Point to ':e.out==='Side out'?'Side out to ':'Rally to ')+T[e.w].s+'</i>';
 }
 function vRef(){
   var R=S.ref,m=R.m,g=m.g,fin=m.done,last=m.games[m.games.length-1];
@@ -882,7 +909,7 @@ function vRef(){
   var zone=function(s){
     var sv=!fin&&g.serving===s,pts=fin?last[s]:g[s];
     var tag=fin?(m.win===s?'<span class="zs wn">'+I('check',18)+'Won '+gamesWon(m,s)+'-'+gamesWon(m,oth(s))+'</span>':'<span class="zs">Games '+gamesWon(m,s)+'</span>')
-      :sv?'<span class="zs sv">'+ball(g.server,'lg')+'Serving, '+ORD[g.server]+' server</span>':'<span class="zs">Receiving</span>';
+      :sv?'<span class="zs srv">'+ball(g.server,'big')+'Serving, '+ORD[g.server]+' server</span>':'<span class="zs">Receiving</span>';
     return '<button class="zone" type="button" data-act="tap" data-s="'+s+'" data-k="z'+s+'"'+(fin?' disabled':'')+' aria-label="Rally won by '+T[s].p.join(' and ')+'. '+pts+' points'+(sv?', serving':'')+'"><span class="zn"><b>'+T[s].p[0]+'</b><b>'+T[s].p[1]+'</b>'+tag+'</span><span class="zp" data-v="r'+s+'">'+pts+'</span></button>';
   };
   var strip=R.off?'<div class="rf-o" role="status">'+I('nowifi',22)+'<p><b>Offline · '+R.saved+(R.saved===1?' rally':' rallies')+' saved on this phone.</b> '+(R.saved===1?'It sends':'They send')+' when the signal is back.</p></div>'
@@ -895,7 +922,7 @@ function vRef(){
     '<div class="rf-c"><div class="call'+(fin?' fin':'')+'" aria-live="polite"><i>'+(fin?'Match over':'Score call')+'</i><b data-v="rcall">'+(fin?'Final':callOf(m))+'</b></div><p>'+(fin?'<b>'+T[m.win].s+'</b>won '+early:R.to?'<b>Timeout</b><span id="to">'+toText()+'</span>':'<b>Game '+(m.games.length+1)+'</b>to 11, win by 2')+'</p></div>'+
     '<p class="rf-hint">'+(fin?(R.locked?'This court is ready for the next match':'Check the score with both sides, then confirm'):'Tap the side that won the rally')+'</p>'+
     '<div class="rf-z">'+zone('a')+zone('b')+'</div>'+mid+
-    '<div class="rf-b"><button class="btn un" type="button" data-act="undo" data-k="undo"'+(R.hist.length&&!R.locked?'':' disabled')+'>'+I('undo',20)+'<span>'+(R.locked?'Result locked':undoLabel())+'</span></button><button class="btn" type="button" data-act="timeout" data-k="to"'+(fin?' disabled':'')+'>'+I('pause',20)+(R.to?'End timeout':'Timeout')+'</button></div></div>';
+    '<div class="rf-b"><button class="btn un" type="button" data-act="undo" data-k="undo"'+(R.hist.length&&!R.locked?'':' disabled')+'>'+I('undo',20)+'<span>'+(R.locked?'Undo<i>Result locked</i>':undoLabel())+'</span></button><button class="btn" type="button" data-act="timeout" data-k="to"'+(fin?' disabled':'')+'>'+I('pause',20)+(R.to?'End timeout':'Timeout')+'</button></div></div>';
 }
 function toText(){var s=S.ref.to;return Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60+' left'}
 
@@ -904,23 +931,23 @@ function tile(n){
   var v=court(n),o=S.org,liveC=v.state==='live',att=n===3;
   var meta='';
   if(n===1)meta+='<span><div class="bar" role="img" aria-label="24 of 30 minutes"><i style="width:80%"></i></div>24 of 30 min</span>';
-  if(n===4&&!o.c4)meta+='<span>'+v.cat+', '+v.rd+'</span>';
+  if(n===4&&!o.c4)meta+='<span><b class="nxt">Next, 12:30 PM</b></span><span>'+v.cat+', '+v.rd+'</span>';
   meta+='<span>'+I(att?'nowifi':'wifi',15)+v.ref+' <b class="'+(att?'off':'on')+'">'+(att?'offline 2 min':'online')+'</b></span>';
   if(att)meta+='<span>3 rallies waiting to send</span>';
   if(n===1)meta+='<span>'+I('video',15)+'Stream on</span>';
   var acts=n===4&&!o.c4?'<button class="btn pri full" type="button" data-act="start" data-k="start">Start match</button><button class="btn full" type="button" data-act="menu" data-n="4" data-k="mg4" aria-expanded="'+(o.menu===4)+'">Manage</button>'
     :'<a class="btn" href="#ref">Score<span class="sr"> Court '+n+'</span></a><button class="btn" type="button" data-act="menu" data-n="'+n+'" data-k="mg'+n+'" aria-expanded="'+(o.menu===n)+'">Manage<span class="sr"> Court '+n+'</span></button>';
   var menu=o.menu===n?'<div class="menu" role="group" aria-label="Manage Court '+n+'"><button type="button" data-act="mi" data-l="Move match">Move match</button><button type="button" data-act="mi" data-l="Give walkover">Give walkover</button><button type="button" data-act="mi" data-l="Correct score">Correct score</button></div>':'';
-  return '<article class="pn ct'+(att?' att':'')+(liveC?'':' free')+'" id="ct'+n+'" aria-label="Court '+n+'"><div class="ct-h"><b>Court '+n+'</b>'+(liveC?live():v.state==='final'?'<span class="tag nt">Final</span>':'<span class="tag nt">Free</span>')+'</div><div class="mr-b">'+names(v)+scores(v)+'</div><div class="ct-m">'+meta+'</div><div class="ct-a">'+acts+'</div>'+menu+'</article>';
+  return '<article class="pn ct'+(att?' att':'')+(liveC?'':' free')+'" id="ct'+n+'" aria-label="Court '+n+'"><div class="ct-h"><b>Court '+n+'</b>'+(liveC?live():v.state==='final'?'<span class="tag nt">Final</span>':'<span class="tag nt">Free</span>')+'</div><div class="mr-b">'+names(v)+(liveC||v.state==='final'?scores(v):'')+'</div><div class="ct-m">'+meta+'</div><div class="ct-a">'+acts+'</div>'+menu+'</article>';
 }
 function vOrg(){
   var o=S.org,on=o.c4?4:3;
   return '<div class="wrap"><header class="oh"><div><h1 class="h1">Today</h1><p class="meta">Kolkata Open 2026, Day 3 of 4</p></div><a class="jump" href="#org" data-act="sec" data-sec="sec-ny">Needs you<b>3</b></a></header>'+
   '<div class="ocols"><div class="omain">'+
-    '<dl class="pn sum"><div><dt>Played</dt><dd>19<small>of 42</small></dd><div class="bar"><i style="width:45%"></i></div></div><div><dt>On court</dt><dd><span data-v="oncourt">'+on+'</span><small>of 4</small></dd>'+pips(4,on,0)+'</div><div><dt>Next start</dt><dd data-v="nexts">'+(o.c4?'1:15 PM':'12:30 PM')+'</dd></div><div><dt>Schedule</dt><dd class="ok">'+I('check',20)+'On time</dd></div></dl>'+
-    '<section aria-labelledby="o-b"><div class="sh" style="margin-top:20px"><h2 class="h2" id="o-b">Court board</h2><span class="cnt">'+on+' live'+(o.c4?'':', 1 free')+'</span></div><div class="board">'+[1,2,3,4].map(tile).join('')+'</div></section>'+
+    '<dl class="pn sum"><div><dt>Played</dt><dd>19<small>of 42</small></dd><div class="bar"><i style="width:45%"></i></div></div><div><dt>On court</dt><dd><span data-v="oncourt">'+on+'</span><small>of 4</small></dd>'+pips(4,on,0)+'</div><div><dt>Next start</dt><dd data-v="nexts">'+(o.c4?'1:15 PM':'12:30 PM')+'</dd></div><div><dt>Schedule</dt><dd class="ok">'+I('check',18)+'On time</dd></div></dl>'+
+    '<section aria-labelledby="o-b"><div class="sh" style="margin-top:16px"><h2 class="h2" id="o-b">Court board</h2><span class="cnt">'+on+' live'+(o.c4?'':', 1 free')+'</span></div><div class="board">'+[1,2,3,4].map(tile).join('')+'</div></section>'+
     '<section aria-labelledby="o-u"><div class="sh"><h2 class="h2" id="o-u">Up next</h2><span class="cnt">3 matches</span></div><ol class="pn un">'+
-      [['1:15','PM','Court 1',"Men's doubles open, Quarter-final 3",'Banerjee / Malhotra v Das / Jain'],['1:15','PM','Court 2',"Women's doubles, Quarter-final 4",'Roy / Qureshi v Pillai / Gupta'],['2:00','PM','Court 3',"Men's singles, Group B",'Banerjee v Jain']].map(function(u){return '<li><div class="tm">'+u[0]+'<small>'+u[1]+'</small></div><div class="mt"><b>'+u[4]+'</b><span>'+u[2]+' · '+u[3]+'</span></div></li>'}).join('')+'</ol></section>'+
+      [['1:15 PM','','Court 1',"Men's doubles open, Quarter-final 3",'Banerjee / Malhotra v Das / Jain'],['1:15 PM','','Court 2',"Women's doubles, Quarter-final 4",'Roy / Qureshi v Pillai / Gupta'],['2:00 PM','','Court 3',"Men's singles, Group B",'Banerjee v Jain']].map(function(u){return '<li><div class="tm">'+u[0]+'</div><div class="mt"><b>'+u[4]+'</b><span>'+u[2]+' · '+u[3]+'</span></div></li>'}).join('')+'</ol></section>'+
   '</div><aside class="oside">'+
     '<section id="sec-ny" aria-labelledby="o-n"><div class="sh"><h2 class="h2" id="o-n">Needs you</h2><span class="cnt">3 open</span></div><ul class="pn ny">'+
       '<li>'+I('list',20)+'<p>4 entries to review</p><button class="btn quiet" type="button" data-act="soon" data-l="Entries">Review</button></li>'+
@@ -955,7 +982,7 @@ function vOwner(){
     '<button class="btn" style="margin-top:12px" type="button" data-act="change" data-k="chg">Change lineup</button>'
     :'<p class="lu-r">Pick two players for each match. A player can play one doubles match plus the mixed doubles.</p><div class="pn">'+grp('md',"Men's doubles",MEN)+grp('wd',"Women's doubles",WOMEN)+grp('xd','Mixed doubles')+'</div>'+
     '<div class="sbar"><p><b>'+n+' of 6 picked</b>'+(miss.length?'Still to pick: '+miss.join(', '):'Ready to submit')+'</p><button class="btn pri" type="button" data-act="submit" data-k="sub"'+(n===6?'':' disabled')+'>Submit lineup</button></div>';
-  return '<div class="wrap"><header class="th"><span class="crest" aria-hidden="true">SL</span><div><h1 class="h1">Next tie</h1><p class="meta">Salt Lake Smashers, Flexon Team League 2026</p></div></header>'+
+  return '<div class="wrap"><header class="th"><div><h1 class="h1">Next tie</h1><p class="meta">Salt Lake Smashers, Flexon Team League 2026</p></div></header>'+
   '<div class="wcols"><div class="wleft">'+
     '<div class="note" role="note">'+I('info',20)+'<p>The organiser moved this tie from 4:00 PM to 3:00 PM. Your lineup window moved with it.</p></div>'+
     '<div class="pn tie"><div class="tie-t"><div class="sd"><span class="crest" aria-hidden="true">SL</span><b>Salt Lake Smashers</b></div><span class="v">v</span><div class="sd"><span class="crest o" aria-hidden="true">NT</span><b>New Town Dinks</b></div></div>'+
