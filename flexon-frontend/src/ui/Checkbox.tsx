@@ -15,11 +15,13 @@ export type CheckboxProps = {
   detail?: string;
   disabled?: boolean;
   error?: string;
+  /** Box only, for row selection: the label is spoken, not shown. */
+  hideLabel?: boolean;
   testID?: string;
 };
 
 /** A square checkbox with its label; the whole row is the 44 px target. */
-export function Checkbox({ label, checked, onChange, detail, disabled = false, error, testID }: CheckboxProps) {
+export function Checkbox({ label, checked, onChange, detail, disabled = false, error, hideLabel = false, testID }: CheckboxProps) {
   return (
     <View className="gap-1">
       <Pressable
@@ -31,7 +33,7 @@ export function Checkbox({ label, checked, onChange, detail, disabled = false, e
         accessibilityLabel={detail ? `${label}, ${detail}` : label}
         disabled={disabled}
         onPress={() => onChange(!checked)}
-        className={cx('min-h-[44px] flex-row items-center gap-3', disabled && 'opacity-50')}
+        className={cx('min-h-[44px] flex-row items-center gap-3', hideLabel && 'min-w-[44px] justify-center', disabled && 'opacity-50')}
       >
         <View
           className={cx(
@@ -41,14 +43,16 @@ export function Checkbox({ label, checked, onChange, detail, disabled = false, e
         >
           {checked ? <Icon name="tick" size={16} tone="bg" strokeWidth={3} /> : null}
         </View>
-        <View className="min-w-0 flex-1">
-          <Text variant="body">{label}</Text>
-          {detail ? (
-            <Text variant="meta" tone="muted">
-              {detail}
-            </Text>
-          ) : null}
-        </View>
+        {hideLabel ? null : (
+          <View className="min-w-0 flex-1">
+            <Text variant="body">{label}</Text>
+            {detail ? (
+              <Text variant="meta" tone="muted">
+                {detail}
+              </Text>
+            ) : null}
+          </View>
+        )}
       </Pressable>
       {error ? (
         <Text role="alert" variant="label" tone="live" className="text-[13.5px]">

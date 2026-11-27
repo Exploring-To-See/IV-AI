@@ -102,6 +102,7 @@ export const routes: readonly RouteEntry[] = [
   { path: '/organiser/setup/streams', view: 'organiser', title: 'Setup: streams' },
   { path: '/organiser/setup/logins', view: 'organiser', title: 'Setup: logins' },
   { path: '/organiser/setup/payments', view: 'organiser', title: 'Setup: payments' },
+  { path: '/organiser/setup/enquiries', view: 'organiser', title: 'Setup: enquiries' },
   { path: '/ref', view: 'ref', title: 'Referee login (court and PIN)' },
   { path: '/ref/court/[n]', view: 'ref', title: 'Court scoring', example: '/ref/court/1' },
   { path: '/owner', view: 'owner', title: 'Team owner login' },

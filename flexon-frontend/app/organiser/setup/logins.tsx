@@ -1,3 +1,3 @@
-import { OrganiserSetupLoginsScreen } from '@/features/organiser/OrganiserSetupLoginsScreen';
+import { LoginCodesScreen } from '@/features/organiser/ops/setup/LoginCodesScreen';
 
-export default OrganiserSetupLoginsScreen;
+export default LoginCodesScreen;

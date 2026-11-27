@@ -28,6 +28,11 @@ export type SlideToConfirmProps = {
   lockedLabel?: string;
   locked?: boolean;
   disabled?: boolean;
+  /**
+   * Keyboard and screen-reader path: Enter, Space and the activate action call this instead of stepping the
+   * knob, so the screen can ask in a dialog (D-12). Without it they step and confirm at the end.
+   */
+  onKeyboardConfirm?: () => void;
   testID?: string;
 };
 
@@ -36,7 +41,7 @@ export type SlideToConfirmProps = {
  * Keyboard and screen readers: Enter, Space or Right arrow steps it; the
  * activate action confirms at once.
  */
-export function SlideToConfirm({ label, onConfirm, lockedLabel, locked = false, disabled = false, testID }: SlideToConfirmProps) {
+export function SlideToConfirm({ label, onConfirm, lockedLabel, locked = false, disabled = false, onKeyboardConfirm, testID }: SlideToConfirmProps) {
   const reduced = useReducedMotion();
   const [track, setTrack] = useState(0);
   const [fraction, setFraction] = useState(0);
@@ -107,14 +112,20 @@ export function SlideToConfirm({ label, onConfirm, lockedLabel, locked = false, 
         accessibilityActions={[{ name: 'activate' }, { name: 'increment' }]}
         onAccessibilityAction={(e: AccessibilityActionEvent) => {
           if (disabled) return;
-          if (e.nativeEvent.actionName === 'activate') confirm();
+          if (e.nativeEvent.actionName === 'activate') {
+            if (onKeyboardConfirm) onKeyboardConfirm();
+            else confirm();
+          }
           if (e.nativeEvent.actionName === 'increment') step(fraction + 0.34);
         }}
         tabIndex={Platform.OS === 'web' && !disabled ? 0 : undefined}
         onKeyDown={(e) => {
           if (disabled) return;
           const key = e.nativeEvent.key;
-          if (key === 'End') {
+          if (onKeyboardConfirm && (key === 'Enter' || key === ' ')) {
+            e.preventDefault();
+            onKeyboardConfirm();
+          } else if (key === 'End') {
             e.preventDefault();
             step(1);
           } else if (key === 'ArrowRight' || key === 'Enter' || key === ' ') {

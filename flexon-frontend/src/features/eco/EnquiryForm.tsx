@@ -1,0 +1,317 @@
+import { Link, type Href } from 'expo-router';
+import { useRef, useState } from 'react';
+import { View } from 'react-native';
+
+import { ApiFailure, useApiMutation, type OutputOf } from '@/api/hooks';
+import { eco, type ServicePillar } from '@/copy/eco';
+import { formatPhone } from '@/lib/format';
+import { Button, Field, Icon, PhoneInput, PressScale, Text, cx } from '@/ui';
+
+import {
+  emptyEnquiry,
+  enquiryFields,
+  newClientId,
+  toEnquiryInput,
+  validateEnquiry,
+  type EnquiryDraft,
+  type EnquiryErrors,
+  type EnquiryField,
+} from './enquiry';
+
+const services: readonly ServicePillar[] = ['builds', 'events', 'venues'];
+
+type Sent = OutputOf<'enquiries', 'create'>;
+
+/** Builds, Events or Venues as three radio pills on the dark band. */
+function PillarChoice({
+  value,
+  onChange,
+  error,
+}: {
+  value: ServicePillar | null;
+  onChange: (p: ServicePillar) => void;
+  error?: string;
+}) {
+  return (
+    <View className="gap-1.5" testID="enquiry-pillar">
+      <Text
+        nativeID="enquiry-pillar-label"
+        variant="label-strong"
+        tone="on-slab"
+        className="text-[13px]"
+      >
+        {eco.form.pillar}
+      </Text>
+      <View
+        role="radiogroup"
+        aria-labelledby="enquiry-pillar-label"
+        accessibilityLabel={eco.form.pillar}
+        aria-invalid={Boolean(error)}
+        className="flex-row flex-wrap gap-2"
+      >
+        {services.map((p) => {
+          const on = value === p;
+          return (
+            <PressScale
+              key={p}
+              role="radio"
+              aria-checked={on}
+              accessibilityLabel={eco.pillars[p].title}
+              testID={`enquiry-pillar-${p}`}
+              onPress={() => onChange(p)}
+              className={cx(
+                'min-h-[48px] flex-row items-center gap-1.5 rounded-pill border-control px-4',
+                on ? 'border-ball bg-ball' : error ? 'border-live-slab' : 'border-slab-line',
+              )}
+            >
+              {on ? <Icon name="tick" size={16} tone="on-ball" strokeWidth={3} /> : null}
+              <Text variant="label" tone={on ? 'on-ball' : 'on-slab'} className="text-[14px]">
+                {eco.pillars[p].short}
+              </Text>
+            </PressScale>
+          );
+        })}
+      </View>
+      {error ? (
+        <Text
+          role="alert"
+          aria-live="assertive"
+          variant="label"
+          tone="live-slab"
+          className="text-[13.5px]"
+        >
+          {error}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
+function Confirmation({ sent, onAnother }: { sent: Sent; onAnother: () => void }) {
+  return (
+    <View
+      testID="enquiry-sent"
+      role="status"
+      aria-live="polite"
+      className="items-start gap-3 rounded-tile bg-slab-2 p-5 md:p-7"
+    >
+      <View className="flex-row items-center gap-1.5 rounded-pill bg-ball px-3 py-1">
+        <Icon name="tick" size={16} tone="on-ball" strokeWidth={3} />
+        <Text variant="label-strong" tone="on-ball">
+          {eco.form.sent}
+        </Text>
+      </View>
+      <Text variant="display-lg" tone="on-slab" heading={3}>
+        {eco.form.thanks(sent.name)}
+      </Text>
+      <Text variant="body-lg" tone="on-slab-muted" className="max-w-[48ch]">
+        {eco.form.sentBody(formatPhone(sent.mobile), sent.email, eco.pillars[sent.pillar].title)}
+      </Text>
+      <Button
+        label={eco.form.another}
+        variant="outline-light"
+        onPress={onAnother}
+        testID="enquiry-another"
+      />
+    </View>
+  );
+}
+
+/** WhatsApp and call links to Flexon, shown once Flexon's number is set in `src/copy/eco.ts` (ECO-008). */
+function ContactLinks() {
+  const mobile = eco.contactMobile;
+  if (!mobile) return null;
+  return (
+    <View className="flex-row flex-wrap gap-2.5" testID="enquiry-contact">
+      <Link
+        href={`https://wa.me/91${mobile}` as Href}
+        accessibilityLabel={eco.form.whatsapp}
+        className="min-h-touch justify-center rounded-pill border-control border-paper px-5"
+      >
+        <Text variant="label" tone="paper">
+          {eco.form.whatsapp}
+        </Text>
+      </Link>
+      <Link
+        href={`tel:+91${mobile}` as Href}
+        accessibilityLabel={eco.form.call}
+        className="min-h-touch justify-center rounded-pill border-control border-paper px-5"
+      >
+        <Text variant="label" tone="paper">
+          {eco.form.call}
+        </Text>
+      </Link>
+    </View>
+  );
+}
+
+export type EnquiryFormProps = {
+  /** The pillar the form starts on (an information view); null on the home, where it must be chosen. */
+  pillar: ServicePillar | null;
+  testID?: string;
+};
+
+/**
+ * The enquiry form (ECO-007) on the dark band: name, mobile (+91), email, message and what it is about.
+ * Checks every field before sending, sends once through `enquiries.create` (a repeat with the same
+ * `clientId` is saved once), keeps what was typed when sending fails, and confirms what was sent.
+ */
+export function EnquiryForm({ pillar, testID = 'enquiry-form' }: EnquiryFormProps) {
+  const [draft, setDraft] = useState<EnquiryDraft>(() => emptyEnquiry(pillar));
+  const [errors, setErrors] = useState<EnquiryErrors>({});
+  const [tried, setTried] = useState(false);
+  const [clientId, setClientId] = useState(newClientId);
+  const [sent, setSent] = useState<Sent | null>(null);
+  const [failure, setFailure] = useState<ApiFailure | null>(null);
+  const sending = useRef(false);
+  const create = useApiMutation('enquiries', 'create');
+
+  const set = <K extends EnquiryField>(field: K, value: EnquiryDraft[K]) => {
+    setDraft((d) => ({ ...d, [field]: value }));
+    if (errors[field]) setErrors((e) => ({ ...e, [field]: undefined }));
+  };
+
+  const submit = async () => {
+    if (sending.current) return;
+    const found = validateEnquiry(draft);
+    setErrors(found);
+    setTried(true);
+    if (Object.keys(found).length > 0 || !draft.pillar) return;
+    sending.current = true;
+    setFailure(null);
+    try {
+      const saved = await create.mutateAsync(toEnquiryInput(draft, draft.pillar, clientId));
+      setSent(saved);
+      setDraft(emptyEnquiry(pillar));
+      setErrors({});
+      setTried(false);
+      setClientId(newClientId());
+    } catch (err) {
+      const failed =
+        err instanceof ApiFailure
+          ? err
+          : new ApiFailure({ code: 'internal', message: String(err) });
+      const field = enquiryFields.find((f) => f === failed.field);
+      if (failed.code === 'validation' && field) setErrors({ [field]: failed.message });
+      else setFailure(failed);
+    } finally {
+      sending.current = false;
+    }
+  };
+
+  if (sent) {
+    return (
+      <View testID={testID} className="gap-5">
+        <Confirmation
+          sent={sent}
+          onAnother={() => {
+            setSent(null);
+            create.reset();
+          }}
+        />
+        <ContactLinks />
+      </View>
+    );
+  }
+
+  const errorCount = Object.values(errors).filter(Boolean).length;
+
+  return (
+    <View testID={testID} role="form" accessibilityLabel={eco.form.title} className="gap-4">
+      {tried && errorCount > 0 ? (
+        <Text role="alert" variant="label-strong" tone="live-slab" testID="enquiry-error-summary">
+          {eco.form.errors.summary(errorCount)}
+        </Text>
+      ) : null}
+      <View className="gap-4 md:flex-row">
+        <View className="md:flex-1">
+          <Field
+            onSlab
+            label={eco.form.name}
+            value={draft.name}
+            onChangeText={(v) => set('name', v)}
+            error={errors.name}
+            autoComplete="name"
+            textContentType="name"
+            testID="enquiry-name"
+          />
+        </View>
+        <View className="md:flex-1">
+          <PhoneInput
+            onSlab
+            label={eco.form.mobile}
+            value={draft.mobile}
+            onChangeDigits={(v) => set('mobile', v)}
+            error={errors.mobile}
+            testID="enquiry-mobile"
+          />
+        </View>
+      </View>
+      <View className="gap-4 md:flex-row">
+        <View className="md:flex-1">
+          <Field
+            onSlab
+            label={eco.form.email}
+            value={draft.email}
+            onChangeText={(v) => set('email', v)}
+            error={errors.email}
+            placeholder={eco.form.emailPlaceholder}
+            inputMode="email"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoComplete="email"
+            textContentType="emailAddress"
+            testID="enquiry-email"
+          />
+        </View>
+        <View className="md:flex-1">
+          <PillarChoice
+            value={draft.pillar}
+            onChange={(p) => set('pillar', p)}
+            error={errors.pillar}
+          />
+        </View>
+      </View>
+      <Field
+        onSlab
+        multiline
+        label={eco.form.message}
+        value={draft.message}
+        onChangeText={(v) => set('message', v)}
+        error={errors.message}
+        placeholder={eco.form.messagePlaceholder}
+        testID="enquiry-message"
+      />
+      {failure ? (
+        <View
+          role="alert"
+          testID="enquiry-failed"
+          className="flex-row flex-wrap items-center gap-3 border-l-4 border-live-slab bg-slab-2 px-4 py-3"
+        >
+          <Icon name="warn" size={20} tone="live-slab" />
+          <Text variant="body" tone="on-slab" className="min-w-0 flex-1">
+            {failure.code === 'network' ? eco.form.offline : eco.form.failed}
+          </Text>
+          <Button
+            label={eco.form.retry}
+            variant="outline-light"
+            size="sm"
+            onPress={() => void submit()}
+            testID="enquiry-retry"
+          />
+        </View>
+      ) : null}
+      <View className="flex-row flex-wrap items-center gap-2.5 pt-1">
+        <Button
+          label={eco.form.send}
+          variant="yellow"
+          loading={create.isPending}
+          disabled={create.isPending}
+          onPress={() => void submit()}
+          testID="enquiry-send"
+        />
+        <ContactLinks />
+      </View>
+    </View>
+  );
+}

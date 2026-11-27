@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Image, View } from 'react-native';
 
 import { cx } from './cx';
 import { Text } from './Text';
@@ -42,18 +42,42 @@ export type AvatarProps = {
   name: string;
   tone?: AvatarTone;
   size?: AvatarSize;
+  /** A photo in place of the initials (a squad player's). */
+  photoUrl?: string | null;
   testID?: string;
 };
 
-/** A round avatar with initials in display type (blue, green or black). */
-export function Avatar({ name, tone, size = 'md', testID }: AvatarProps) {
+/** A round avatar with initials in display type (blue, green or black), or the person's photo. */
+export function Avatar({ name, tone, size = 'md', photoUrl, testID }: AvatarProps) {
+  if (photoUrl) {
+    return (
+      <View
+        testID={testID}
+        accessible
+        role="img"
+        accessibilityLabel={name}
+        className={cx('overflow-hidden rounded-full bg-sunken', sizes[size].box)}
+      >
+        <Image
+          source={{ uri: photoUrl }}
+          className="h-full w-full"
+          resizeMode="cover"
+          accessibilityIgnoresInvertColors
+        />
+      </View>
+    );
+  }
   return (
     <View
       testID={testID}
       accessible
       role="img"
       accessibilityLabel={name}
-      className={cx('items-center justify-center rounded-full', sizes[size].box, fills[tone ?? avatarToneOf(name)])}
+      className={cx(
+        'items-center justify-center rounded-full',
+        sizes[size].box,
+        fills[tone ?? avatarToneOf(name)],
+      )}
     >
       <Text variant="display-xs" tone="on-court" className={cx('tracking-wide', sizes[size].text)}>
         {initialsOf(name)}
@@ -84,7 +108,10 @@ export function FormSquares({ results, accessibilityLabel, onSlab = false }: For
           <Text
             variant="display-2xs"
             tone={r === 'W' ? 'on-ok' : onSlab ? 'on-slab-muted' : 'inherit'}
-            className={cx('text-[13px] leading-[13px]', r === 'L' && !onSlab ? 'text-bg' : undefined)}
+            className={cx(
+              'text-[13px] leading-[13px]',
+              r === 'L' && !onSlab ? 'text-bg' : undefined,
+            )}
           >
             {r}
           </Text>

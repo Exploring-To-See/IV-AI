@@ -13,12 +13,14 @@ export { Checkbox, Switch, type CheckboxProps, type SwitchProps } from './Checkb
 export { Chip, type ChipProps } from './Chip';
 export { CourtCard, type CourtCardProps, type CourtCardState } from './CourtCard';
 export { cx } from './cx';
+export { DateField, type DateFieldProps } from './DateField';
 export { Empty, type EmptyProps } from './Empty';
 export { Field, OtpInput, PhoneInput, formatIndianMobile, type FieldProps, type OtpInputProps, type PhoneInputProps } from './Field';
 export { Hero, type HeroAction, type HeroProps } from './Hero';
 export { KV, type KVItem, type KVProps } from './KV';
 export { MomentumStrip, type MomentumRally, type MomentumStripProps } from './MomentumStrip';
 export { ConnectionPill, OfflineStrip, type ConnectionPillProps, type OfflineStripProps } from './OfflineStrip';
+export { QrCode, qrModules, qrPath, type QrCodeProps } from './QrCode';
 export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { Rail, railIndex, type RailProps } from './Rail';
 export { RallyFeedRow, type RallyFeedRowProps } from './RallyFeedRow';

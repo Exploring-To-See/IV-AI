@@ -1,3 +1,3 @@
-import { EventsScreen } from '@/features/events/EventsScreen';
+import { EventsScreen } from '@/features/eco/PillarScreen';
 
 export default EventsScreen;

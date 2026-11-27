@@ -1,6 +1,12 @@
 import { Stack } from 'expo-router';
 
-/** A plain Stack for now. Tab bars and side rails arrive with the component kit. */
+import { OwnerShell } from '@/features/owner/OwnerShell';
+
+/** Every owner view sits in the team owner frame: top bar, tab bar on phones, side rail from 1024 px. */
 export default function OwnerLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <OwnerShell>
+      <Stack screenOptions={{ headerShown: false }} />
+    </OwnerShell>
+  );
 }

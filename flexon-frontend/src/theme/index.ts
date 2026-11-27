@@ -1,6 +1,7 @@
 export { fontMap } from './fonts';
 export { ReducedMotionContext, useMotion, useReducedMotion } from './motion';
 export {
+  THEME_PREFERENCE_KEY,
   ThemeProvider,
   ThemeScope,
   useDeviceScheme,

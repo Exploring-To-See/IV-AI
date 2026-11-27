@@ -1,0 +1,108 @@
+/**
+ * Shared steps of the referee specs: log in for a court through /ref, start a match as the organiser, finish
+ * matches through the mock in Node, and read the audit log.
+ */
+import { expect, type Page } from '@playwright/test';
+
+import { backend, peek } from './_play';
+
+export const PIN = '2580';
+
+/** At /ref: choose the court, type the PIN, start; lands on /ref/court/n. */
+export async function refLogin(page: Page, court: number, pin = PIN): Promise<void> {
+  await page.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
+  await page.goto('/ref');
+  await page.getByTestId(`ref-court-${court}`).click();
+  await page.getByTestId('ref-pin-input').fill(pin);
+  await page.getByTestId('ref-start').click();
+  await page.waitForURL(new RegExp(`/ref/court/${court}$`));
+}
+
+/** The organiser starts a match (side A serves first unless told). */
+export async function orgStart(page: Page, matchId: string, firstServer: 0 | 1 = 0): Promise<void> {
+  await backend(page, async (mock) => {
+    await mock.organiser();
+    const r = await mock.api.matches.start({ matchId, firstServer });
+    if (!r.ok) throw new Error(r.error.message);
+  });
+}
+
+/** Audit entries of a match, newest first. */
+export const auditOf = (page: Page, matchId: string) =>
+  peek(page, async (mock) => {
+    await mock.organiser();
+    const r = await mock.api.audit.list({ matchId, limit: 50 } as never);
+    if (!r.ok) throw new Error(r.error.message);
+    return (r.data as { items: { action: string; by?: string; byName?: string; after?: unknown; reason?: string | null }[] }).items;
+  });
+
+/** The match as the API has it now. */
+export const matchOf = (page: Page, matchId: string) =>
+  peek(page, async (mock) => {
+    const r = await mock.api.matches.get({ matchId });
+    if (!r.ok) throw new Error(r.error.message);
+    return r.data;
+  });
+
+/** The score call on the scorer. */
+export const call = (page: Page) => page.getByTestId('ref-call').getAttribute('aria-label');
+
+export async function expectCall(page: Page, text: string): Promise<void> {
+  await expect(page.getByTestId('ref-call')).toHaveAttribute('aria-label', text);
+}
+
+/** Taps a side's zone and waits for the tap to land (the 300 ms double-tap guard). */
+export async function tapSide(page: Page, side: 0 | 1): Promise<void> {
+  await page.getByTestId(`ref-zone-${side}`).click();
+  await page.waitForTimeout(350);
+}
+
+/** Replaces navigator.wakeLock before the web app loads: `grant`, `reject` (refused) or `absent`. Counts in `__wake`. */
+export async function stubWakeLock(page: Page, mode: 'grant' | 'reject' | 'absent' = 'grant'): Promise<void> {
+  await page.addInitScript((m: string) => {
+    const calls = { requests: 0, releases: 0, types: [] as string[] };
+    (globalThis as unknown as { __wake: typeof calls }).__wake = calls;
+    if (m === 'absent') {
+      Object.defineProperty(navigator, 'wakeLock', { value: undefined, configurable: true });
+      return;
+    }
+    Object.defineProperty(navigator, 'wakeLock', {
+      configurable: true,
+      value: {
+        request: async (type: string) => {
+          calls.requests += 1;
+          calls.types.push(type);
+          if (m === 'reject') throw new DOMException('Wake lock refused', 'NotAllowedError');
+          return { released: false, release: async () => void (calls.releases += 1), addEventListener: () => undefined };
+        },
+      },
+    });
+  }, mode);
+}
+
+export const wakeCalls = (page: Page) => page.evaluate(() => (globalThis as unknown as { __wake: { requests: number; releases: number; types: string[] } }).__wake);
+
+/** The organiser takes the scorer of a live match (force) and adds rallies; with `toEnd`, plays one side to the end and confirms. */
+export async function orgScore(page: Page, matchId: string, winners: (0 | 1)[], opts: { toEnd?: 0 | 1; confirm?: boolean } = {}): Promise<void> {
+  await backend(page, async (mock) => {
+    await mock.organiser();
+    const deviceId = 'e2e-organiser-device';
+    const claim = await mock.api.scoring.claim({ matchId, deviceId, force: true });
+    if (!claim.ok) throw new Error(claim.error.message);
+    let seq = (claim.data.lastSeq ?? -1) + 1;
+    let state = claim.data;
+    const send = async (winner: 0 | 1) => {
+      const r = await mock.api.scoring.submit({ matchId, deviceId, events: [{ type: 'rally', winner, clientId: `org-${matchId}-${seq}`, seq, at: await mock.controls.clock.now() }] });
+      seq += 1;
+      if (!r.ok) throw new Error(r.error.message);
+      state = r.data;
+    };
+    for (const w of winners) await send(w);
+    if (opts.toEnd !== undefined) while (!state.score.matchOver) await send(opts.toEnd);
+    if (opts.confirm) {
+      const done = await mock.api.scoring.confirm({ matchId, deviceId });
+      if (!done.ok) throw new Error(done.error.message);
+    }
+    await mock.api.scoring.release({ matchId, deviceId });
+  });
+}

@@ -1,3 +1,3 @@
-import { BuildsScreen } from '@/features/builds/BuildsScreen';
+import { BuildsScreen } from '@/features/eco/PillarScreen';
 
 export default BuildsScreen;

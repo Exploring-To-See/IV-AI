@@ -1,6 +1,12 @@
 import { Stack } from 'expo-router';
 
-/** A plain Stack for now. Tab bars and side rails arrive with the component kit. */
+import { OrganiserShell } from '@/features/organiser/ops/OrganiserShell';
+
+/** Every organiser view sits in the organiser frame (top bar, tab bar on phones, side rail from 1024 px); the login and the venue board do not. */
 export default function OrganiserLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <OrganiserShell>
+      <Stack screenOptions={{ headerShown: false }} />
+    </OrganiserShell>
+  );
 }

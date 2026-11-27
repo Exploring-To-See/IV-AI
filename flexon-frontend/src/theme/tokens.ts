@@ -120,8 +120,17 @@ type StyleTokens = {
   /** Fills that never flip with the theme. */
   staticColors: Record<string, string>;
   /** Court-art fills per pillar (surround, play area, kitchen). */
-  pillarArt: Record<'play' | 'builds' | 'events' | 'venues', { sur: string; play: string; kit: string }>;
-  fonts: { display: string; displayBlack: string; text: string; textSemibold: string; textBold: string };
+  pillarArt: Record<
+    'play' | 'builds' | 'events' | 'venues',
+    { sur: string; play: string; kit: string }
+  >;
+  fonts: {
+    display: string;
+    displayBlack: string;
+    text: string;
+    textSemibold: string;
+    textBold: string;
+  };
   fontFallbacks: { display: readonly string[]; text: readonly string[] };
   typeScale: Record<string, TypeStep>;
   /** The hero headline: `clamp(min, vw, max)` at the given line height. */
@@ -390,7 +399,10 @@ export type TypeSize = keyof typeof typeScale;
 export const hero = active.hero;
 
 /** The hero headline size for a viewport width: CSS `clamp(min, vw, max)`. */
-export function heroFontSize(viewportWidth: number, wide = viewportWidth >= breakpoints.lg): number {
+export function heroFontSize(
+  viewportWidth: number,
+  wide = viewportWidth >= breakpoints.lg,
+): number {
   const step = wide ? hero.wide : hero.phone;
   return Math.round(Math.min(step.max, Math.max(step.min, (viewportWidth * step.vw) / 100)));
 }

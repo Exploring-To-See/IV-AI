@@ -15,4 +15,4 @@ The design tokens and the theme runtime. `tokens.ts` is the single source of tru
 
 ## Theme switching
 
-`useTheme()` returns `{ preference, scheme, colors, setPreference }`. `preference` is `system | light | dark` (default `system`, held in memory until the storage interface lands). On web the stylesheet follows `prefers-color-scheme` and `setPreference` only sets `data-theme` on `<html>`; on native the provider sets the CSS variables with NativeWind `vars()`.
+`useTheme()` returns `{ preference, scheme, colors, setPreference }`. `preference` is `system | light | dark` (default `system`, kept through `src/storage` under `theme/preference`: read after the first render, so the static export renders `system` and touches no storage, then restored; written on every change). On web the stylesheet follows `prefers-color-scheme` and `setPreference` only sets `data-theme` on `<html>`; on native the provider sets the CSS variables with NativeWind `vars()`.

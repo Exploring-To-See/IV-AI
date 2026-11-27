@@ -1,3 +1,3 @@
-import { OrganiserTournamentsScreen } from '@/features/organiser/OrganiserTournamentsScreen';
+import { TournamentsScreen } from '@/features/organiser/create/TournamentsScreen';
 
-export default OrganiserTournamentsScreen;
+export default TournamentsScreen;

@@ -120,7 +120,10 @@ describe('theme tokens', () => {
   it.each(schemes)('has at least 3:1 contrast for control outlines in %s', (scheme) => {
     const palette = colors[scheme];
     const failures = uiPairs
-      .map(([fg, bg]) => ({ pair: `${fg} on ${bg}`, ratio: contrastRatio(palette[fg], palette[bg]) }))
+      .map(([fg, bg]) => ({
+        pair: `${fg} on ${bg}`,
+        ratio: contrastRatio(palette[fg], palette[bg]),
+      }))
       .filter(({ ratio }) => ratio < 3);
     expect(failures).toEqual([]);
   });

@@ -23,6 +23,8 @@ export type AppBarProps = {
   onBell?: () => void;
   onLogin?: () => void;
   onAccount?: () => void;
+  /** Organiser and team owner: a Log out pill beside the account, from md (phones reach it from the account). */
+  onLogout?: () => void;
   testID?: string;
 };
 
@@ -31,13 +33,32 @@ export type AppBarProps = {
  * role name for organiser and team owner), the bell with its badge, and Log in
  * or the account.
  */
-export function AppBar({ variant, user, unread = 0, onHome, onBell, onLogin, onAccount, testID }: AppBarProps) {
+export function AppBar({
+  variant,
+  user,
+  unread = 0,
+  onHome,
+  onBell,
+  onLogin,
+  onAccount,
+  onLogout,
+  testID,
+}: AppBarProps) {
   const isPlay = variant === 'play';
-  const role = variant === 'organiser' ? kit.brand.organiser : variant === 'owner' ? kit.brand.teamOwner : null;
+  const role =
+    variant === 'organiser'
+      ? kit.brand.organiser
+      : variant === 'owner'
+        ? kit.brand.teamOwner
+        : null;
   const brandLabel = isPlay ? `${kit.brand.flexon} ${kit.brand.play}` : kit.brand.flexon;
 
   return (
-    <View testID={testID} role="banner" className="h-14 flex-row items-center gap-2.5 bg-slab px-4 md:px-6 lg:h-[60px] lg:px-8">
+    <View
+      testID={testID}
+      role="banner"
+      className="h-14 flex-row items-center gap-2.5 bg-slab px-4 md:px-6 lg:h-[60px] lg:px-8"
+    >
       <Pressable
         role="link"
         accessibilityLabel={kit.appBar.home(brandLabel)}
@@ -45,10 +66,18 @@ export function AppBar({ variant, user, unread = 0, onHome, onBell, onLogin, onA
         className="min-h-[44px] flex-row items-center gap-2"
       >
         <Ball size={26} />
-        <Text variant="display-lg" tone="on-slab" className="font-display-black text-[27px] leading-[27px] tracking-[0.7px]">
+        <Text
+          variant="display-lg"
+          tone="on-slab"
+          className="font-display-black text-[27px] leading-[27px] tracking-[0.7px]"
+        >
           {kit.brand.flexon}
           {isPlay ? (
-            <Text variant="display-lg" tone="ball" className="font-display-black text-[27px] leading-[27px] tracking-[0.7px]">
+            <Text
+              variant="display-lg"
+              tone="ball"
+              className="font-display-black text-[27px] leading-[27px] tracking-[0.7px]"
+            >
               {` ${kit.brand.play}`}
             </Text>
           ) : null}
@@ -71,10 +100,26 @@ export function AppBar({ variant, user, unread = 0, onHome, onBell, onLogin, onA
             <Text variant="label" tone="on-slab-muted" className="text-[13px]" numberOfLines={1}>
               {user.name}
             </Text>
-            <Avatar name={user.name} tone={user.tone ?? (variant === 'organiser' ? 'black' : 'green')} size="sm" />
+            <Avatar
+              name={user.name}
+              tone={user.tone ?? (variant === 'organiser' ? 'black' : 'green')}
+              size="sm"
+            />
           </Pressable>
         ) : null
-      ) : (
+      ) : null}
+      {role && user && onLogout ? (
+        <View className="hidden md:flex">
+          <Button
+            label={kit.appBar.logOut}
+            variant="outline-light"
+            size="sm"
+            onPress={onLogout}
+            testID={testID ? `${testID}-logout` : undefined}
+          />
+        </View>
+      ) : null}
+      {role ? null : (
         <>
           {isPlay ? (
             <Pressable

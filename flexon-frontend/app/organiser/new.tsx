@@ -1,3 +1,3 @@
-import { OrganiserNewTournamentScreen } from '@/features/organiser/OrganiserNewTournamentScreen';
+import { WizardScreen } from '@/features/organiser/create/WizardScreen';
 
-export default OrganiserNewTournamentScreen;
+export default WizardScreen;

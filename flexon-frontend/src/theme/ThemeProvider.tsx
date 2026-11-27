@@ -10,8 +10,9 @@
  *   - JS values (react-native-svg, charts): `useTheme().colors` holds the hex values
  *     of the resolved scheme.
  *
- * The override is held in memory for now. Persistence arrives with the storage
- * interface: pass `initialPreference` and `onPreferenceChange` from there.
+ * The override is kept through `src/storage` (key `theme/preference`): read after
+ * the first render, so the static export never touches storage, and written on
+ * every change. A choice made before the stored one arrives wins.
  */
 import { vars } from 'nativewind';
 import {
@@ -20,11 +21,15 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
 import { Appearance, Platform, View } from 'react-native';
+import { z } from 'zod';
+
+import { storage as deviceStorage, type Storage } from '@/storage';
 
 import {
   colors,
@@ -73,27 +78,52 @@ export function useDeviceScheme(): ColorScheme {
 
 export type ThemeProviderProps = {
   children: ReactNode;
-  /** Restored override, once storage exists. Defaults to `system`. */
+  /** The override before the stored one is read. Defaults to `system`. */
   initialPreference?: ThemePreference;
-  /** Called when the user changes the override, so storage can persist it. */
+  /** Called when the user changes the override. */
   onPreferenceChange?: (preference: ThemePreference) => void;
+  /** Where the override is kept; the device storage by default, `null` to keep it in memory only. */
+  storage?: Storage | null;
 };
+
+/** Where the theme choice is kept in `src/storage`. */
+export const THEME_PREFERENCE_KEY = 'theme/preference';
+const PreferenceSchema = z.enum(['system', 'light', 'dark']);
 
 export function ThemeProvider({
   children,
   initialPreference = 'system',
   onPreferenceChange,
+  storage = deviceStorage,
 }: ThemeProviderProps) {
   const [preference, setPreferenceState] = useState<ThemePreference>(initialPreference);
   const deviceScheme = useDeviceScheme();
   const scheme: ColorScheme = preference === 'system' ? deviceScheme : preference;
+  const chosen = useRef(false);
+
+  // Restore the kept choice after the first render (never during the static export's server render).
+  useEffect(() => {
+    if (!storage) return;
+    let live = true;
+    void storage
+      .get(THEME_PREFERENCE_KEY, PreferenceSchema)
+      .then((kept) => {
+        if (live && kept && !chosen.current) setPreferenceState(kept);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [storage]);
 
   const setPreference = useCallback(
     (next: ThemePreference) => {
+      chosen.current = true;
       setPreferenceState(next);
       onPreferenceChange?.(next);
+      void storage?.set(THEME_PREFERENCE_KEY, next).catch(() => undefined);
     },
-    [onPreferenceChange],
+    [onPreferenceChange, storage],
   );
 
   // Web: the stylesheet does the work; the override is one attribute on <html>.

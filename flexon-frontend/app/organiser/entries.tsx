@@ -1,3 +1,3 @@
-import { OrganiserEntriesScreen } from '@/features/organiser/OrganiserEntriesScreen';
+import { EntriesScreen } from '@/features/organiser/ops/EntriesScreen';
 
-export default OrganiserEntriesScreen;
+export default EntriesScreen;

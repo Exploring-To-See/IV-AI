@@ -29,7 +29,9 @@ export function watchErrors(page: Page): string[] {
 
 /** Reset to the seed, ticker off, clock frozen at 12:10 PM on the matchday, no latency; then open `to`. */
 export async function start(page: Page, to: string): Promise<void> {
-  await page.route(/youtube(-nocookie)?\.com/, (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }));
+  await page.route(/youtube(-nocookie)?\.com/, (route) =>
+    route.fulfill({ status: 200, contentType: 'text/html', body: '<html></html>' }),
+  );
   await page.goto('/play');
   await page.waitForFunction(() => Boolean(globalThis.__FLEXON_MOCK__));
   await page.evaluate(async () => {
@@ -68,7 +70,12 @@ export async function asOrganiser(mock: TestMock) {
 }
 
 /** Adds rallies to a live match as its court's referee. */
-export async function rallies(page: Page, matchId: string, court: number, winners: (0 | 1)[]): Promise<void> {
+export async function rallies(
+  page: Page,
+  matchId: string,
+  court: number,
+  winners: (0 | 1)[],
+): Promise<void> {
   await backend(page, async (mock) => {
     await mock.referee(court);
     const deviceId = 'e2e-device-1';
@@ -76,7 +83,13 @@ export async function rallies(page: Page, matchId: string, court: number, winner
     if (!claim.ok) throw new Error(claim.error.message);
     let seq = (claim.data.lastSeq ?? -1) + 1;
     const at = await mock.controls.clock.now();
-    const events = winners.map((winner) => ({ type: 'rally' as const, winner, clientId: `e2e-${matchId}-${seq}`, seq: seq++, at }));
+    const events = winners.map((winner) => ({
+      type: 'rally' as const,
+      winner,
+      clientId: `e2e-${matchId}-${seq}`,
+      seq: seq++,
+      at,
+    }));
     const sent = await mock.api.scoring.submit({ matchId, deviceId, events });
     if (!sent.ok) throw new Error(sent.error.message);
     await mock.api.scoring.release({ matchId, deviceId });
@@ -94,7 +107,19 @@ export async function undoLast(page: Page, matchId: string, court: number): Prom
     if (!feed.ok || !feed.data.items[0]) throw new Error('no feed');
     const last = feed.data.items[0].event.clientId;
     const seq = (claim.data.lastSeq ?? -1) + 1;
-    const sent = await mock.api.scoring.submit({ matchId, deviceId, events: [{ type: 'undo', clientId: `e2e-undo-${seq}`, seq, at: await mock.controls.clock.now(), undoes: last }] });
+    const sent = await mock.api.scoring.submit({
+      matchId,
+      deviceId,
+      events: [
+        {
+          type: 'undo',
+          clientId: `e2e-undo-${seq}`,
+          seq,
+          at: await mock.controls.clock.now(),
+          undoes: last,
+        },
+      ],
+    });
     if (!sent.ok) throw new Error(sent.error.message);
     await mock.api.scoring.release({ matchId, deviceId });
   });
@@ -109,7 +134,12 @@ export async function login(page: Page, mobile = AARAV.mobile): Promise<void> {
   await expect(page.getByTestId('demo-helper')).toBeVisible();
   await page.getByTestId('demo-paste').click();
   await page.getByTestId('code-verify').click();
-  await page.waitForURL(/\/play\/me|\/owner|\/organiser/);
+  // NEW-002: a player who also owns a team chooses the role; these helpers log in as the player.
+  const landed = /\/play\/me|\/owner|\/organiser/;
+  const choice = page.getByTestId('role-choice-player');
+  await Promise.race([page.waitForURL(landed), choice.waitFor()]);
+  if (await choice.isVisible()) await choice.click();
+  await page.waitForURL(landed);
 }
 
 /** A new player logs in through the entry's verify step; this does it through Log in with a name. */
@@ -118,14 +148,23 @@ export async function loginNew(page: Page): Promise<void> {
 }
 
 /** Screenshots of the page as it stands, light and dark, into docs/evidence/<feature>/. */
-export async function evidence(page: Page, info: TestInfo, feature: string, name: string, opts: { full?: boolean } = {}): Promise<void> {
+export async function evidence(
+  page: Page,
+  info: TestInfo,
+  feature: string,
+  name: string,
+  opts: { full?: boolean } = {},
+): Promise<void> {
   const dir = path.join(__dirname, '..', '..', 'docs', 'evidence', feature);
   fs.mkdirSync(dir, { recursive: true });
   const width = page.viewportSize()?.width ?? 0;
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await page.waitForTimeout(150);
-    await page.screenshot({ path: path.join(dir, `${name}-${width}-${scheme}.png`), fullPage: opts.full ?? false });
+    await page.screenshot({
+      path: path.join(dir, `${name}-${width}-${scheme}.png`),
+      fullPage: opts.full ?? false,
+    });
   }
   await page.emulateMedia({ colorScheme: 'light' });
   void info;
@@ -160,7 +199,10 @@ export async function chooseCategory(page: Page, categoryId: string): Promise<vo
 }
 
 /** Step 2: the details Diwali asks for. Name and mobile only when they are not pre-filled. */
-export async function fillDetails(page: Page, who?: { name: string; mobile: string }): Promise<void> {
+export async function fillDetails(
+  page: Page,
+  who?: { name: string; mobile: string },
+): Promise<void> {
   await expect(page.getByTestId('details-step')).toBeVisible();
   await expect(page.getByTestId('field-name')).toBeVisible();
   if (who) {
@@ -168,9 +210,13 @@ export async function fillDetails(page: Page, who?: { name: string; mobile: stri
     await page.getByTestId('field-mobile').locator('input').fill(who.mobile);
   }
   const email = page.getByTestId('field-email').locator('input');
-  if ((await email.count()) > 0 && !(await email.inputValue())) await email.fill('player@example.com');
+  if ((await email.count()) > 0 && !(await email.inputValue()))
+    await email.fill('player@example.com');
   const gender = page.getByTestId('field-gender-trigger');
-  if ((await gender.count()) > 0 && (await gender.getAttribute('aria-label'))?.endsWith('Choose one')) {
+  if (
+    (await gender.count()) > 0 &&
+    (await gender.getAttribute('aria-label'))?.endsWith('Choose one')
+  ) {
     await gender.click();
     await page.getByRole('radio', { name: 'Woman', exact: true }).click();
   }
@@ -192,7 +238,10 @@ export async function verifyStep(page: Page): Promise<void> {
 }
 
 /** Step 4: the partner, or "find me a partner". */
-export async function partnerStep(page: Page, partner: { name: string; mobile: string } | 'find'): Promise<void> {
+export async function partnerStep(
+  page: Page,
+  partner: { name: string; mobile: string } | 'find',
+): Promise<void> {
   if (partner === 'find') await page.getByTestId('partner-find').click();
   else {
     await page.getByTestId('partner-name').locator('input').fill(partner.name);
@@ -203,7 +252,14 @@ export async function partnerStep(page: Page, partner: { name: string; mobile: s
 }
 
 /** Steps 1 to 4 for Aarav (logged in) or a new player, ending on Pay. */
-export async function toPay(page: Page, opts: { category?: string; who?: { name: string; mobile: string }; partner?: { name: string; mobile: string } | 'find' } = {}): Promise<void> {
+export async function toPay(
+  page: Page,
+  opts: {
+    category?: string;
+    who?: { name: string; mobile: string };
+    partner?: { name: string; mobile: string } | 'find';
+  } = {},
+): Promise<void> {
   await go(page, '/play/enter/diwali');
   await chooseCategory(page, opts.category ?? XD30);
   await fillDetails(page, opts.who);
@@ -212,7 +268,10 @@ export async function toPay(page: Page, opts: { category?: string; who?: { name:
 }
 
 /** Ticks the box, pays, and in the checkout pays by `method` (UPI on desktop: "I have paid"). */
-export async function pay(page: Page, method: 'upi' | 'card' | 'netbanking' = 'upi'): Promise<void> {
+export async function pay(
+  page: Page,
+  method: 'upi' | 'card' | 'netbanking' = 'upi',
+): Promise<void> {
   const tick = page.getByTestId('pay-accept');
   if ((await tick.getAttribute('aria-checked')) !== 'true') await tick.click();
   await page.getByTestId('enter-pay').click();
@@ -243,13 +302,19 @@ export const placesOf = (page: Page, categoryId: string) =>
   });
 
 /** Changes Diwali's entry controls or form fields as the organiser. */
-export async function diwaliForm(page: Page, change: (form: RegistrationForm) => void): Promise<void> {
+export async function diwaliForm(
+  page: Page,
+  change: (form: RegistrationForm) => void,
+): Promise<void> {
   await backend(page, async (mock) => {
     const api = await asOrganiser(mock);
     const form = await api.tournaments.getForm({ tournamentId: 'diwali' });
     if (!form.ok) throw new Error(form.error.message);
     change(form.data);
-    const r = await api.tournaments.updateForm({ tournamentId: 'diwali', form: form.data as never });
+    const r = await api.tournaments.updateForm({
+      tournamentId: 'diwali',
+      form: form.data as never,
+    });
     if (!r.ok) throw new Error(r.error.message);
   });
 }

@@ -1,0 +1,281 @@
+import { Link, useRouter } from 'expo-router';
+import { Pressable, View } from 'react-native';
+import Svg, { Rect } from 'react-native-svg';
+
+import { eco, type ServicePillar } from '@/copy/eco';
+import { pillarArt } from '@/theme';
+import {
+  CourtPerspective,
+  CourtTopDown,
+  Icon,
+  OutlineNumeral,
+  SectionHead,
+  Text,
+  TextLink,
+  cx,
+} from '@/ui';
+
+import { Column, EcoShell, pillarClass } from './EcoShell';
+import { EnquiryForm } from './EnquiryForm';
+
+/** A solid fill in the pillar's court surround colour (the court art's own token), behind the header. */
+function PillarFill({ pillar }: { pillar: ServicePillar }) {
+  return (
+    <View
+      aria-hidden
+      pointerEvents="none"
+      style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 }}
+    >
+      <Svg width="100%" height="100%">
+        <Rect x={0} y={0} width="100%" height="100%" fill={pillarArt[pillar].sur} />
+      </Svg>
+    </View>
+  );
+}
+
+/** The pillar's header: the title in the big condensed face on the pillar colour, its line, its court art. */
+function PillarHeader({ pillar }: { pillar: ServicePillar }) {
+  const p = eco.pillars[pillar];
+  return (
+    <View testID="pillar-header" className="relative overflow-hidden">
+      <PillarFill pillar={pillar} />
+      <View aria-hidden className="absolute bottom-0 right-0 top-0 hidden w-[36%] lg:flex">
+        <CourtTopDown pillar={pillar} crop="full" margin={2} motif={pillar} />
+      </View>
+      <Column className="pb-8 pt-4 md:pb-12 md:pt-6 lg:pb-20">
+        <Link href="/" asChild>
+          <Pressable
+            role="link"
+            accessibilityLabel={eco.views.backHome}
+            testID="back-home"
+            className="min-h-touch flex-row items-center gap-1.5 self-start"
+          >
+            <Icon name="back" size={18} tone="on-court" />
+            <Text variant="label-strong" tone="on-court">
+              {eco.views.backHome}
+            </Text>
+          </Pressable>
+        </Link>
+        <Text variant="overline" tone="on-court" className="mt-6 md:mt-10">
+          {p.kind}
+        </Text>
+        <Text
+          heading={1}
+          variant="hero"
+          tone="on-court"
+          className="mt-1 text-[64px] leading-[56px] md:text-[104px] md:leading-[90px] lg:max-w-[62%] xl:text-[128px] xl:leading-[110px]"
+        >
+          {p.title}
+        </Text>
+        <Text
+          variant="body-lg"
+          tone="on-court"
+          testID="pillar-line"
+          className="mt-3 max-w-[34ch] text-[18px] leading-[26px] md:text-[22px] md:leading-[31px]"
+        >
+          {p.line}
+        </Text>
+      </Column>
+      <View aria-hidden className="relative h-[110px] md:h-[150px] lg:hidden">
+        <CourtTopDown pillar={pillar} crop="close" motif={pillar} />
+      </View>
+    </View>
+  );
+}
+
+function WhatWeDo({ pillar }: { pillar: ServicePillar }) {
+  const view = eco.views[pillar];
+  const c = pillarClass[pillar];
+  return (
+    <Column className="pt-10 md:pt-14" testID="what-we-do">
+      <SectionHead title={eco.views.whatWeDo} />
+      <Text variant="body-lg" className="mb-5 max-w-[60ch]">
+        {view.intro}
+      </Text>
+      <View
+        role="list"
+        accessibilityLabel={eco.views.whatWeDo}
+        className="-mx-1.5 flex-row flex-wrap"
+      >
+        {view.what.map((item, i) => (
+          <View
+            key={item}
+            role="listitem"
+            className={cx('w-1/2 p-1.5', view.what.length === 5 ? 'md:w-1/3 xl:w-1/5' : 'md:w-1/4')}
+          >
+            <View
+              className={cx(
+                'h-full min-h-[120px] justify-between gap-4 border-t-4 bg-surface p-4',
+                c.border,
+              )}
+            >
+              <OutlineNumeral value={String(i + 1).padStart(2, '0')} height={34} tone="muted" />
+              <Text variant="card" heading={3}>
+                {item}
+              </Text>
+            </View>
+          </View>
+        ))}
+      </View>
+    </Column>
+  );
+}
+
+function HowItWorks({ pillar }: { pillar: ServicePillar }) {
+  const c = pillarClass[pillar];
+  return (
+    <Column className="pt-10 md:pt-14" testID="how-it-works">
+      <SectionHead title={eco.views.howItWorks} />
+      <View
+        role="list"
+        accessibilityLabel={eco.views.howItWorks}
+        className="gap-px bg-line md:flex-row"
+      >
+        {eco.views.steps.map((s, i) => (
+          <View
+            key={s.title}
+            role="listitem"
+            className="flex-row gap-4 bg-bg py-4 md:flex-1 md:flex-col md:gap-2 md:px-5 md:py-2 md:first:pl-0"
+          >
+            <Text
+              variant="score"
+              className={cx('w-10 text-[44px] leading-[44px] md:w-auto', c.text)}
+            >
+              {i + 1}
+            </Text>
+            <View className="min-w-0 flex-1 gap-1">
+              <Text variant="body-strong" heading={3}>
+                {s.title}
+              </Text>
+              <Text variant="body" tone="muted">
+                {s.detail}
+              </Text>
+            </View>
+          </View>
+        ))}
+      </View>
+    </Column>
+  );
+}
+
+/** Pillar notes: Events points players to FLEXON PLAY (C-32); Venues says it is enquiry only (L-01). */
+function PillarNote({ pillar }: { pillar: ServicePillar }) {
+  const router = useRouter();
+  if (pillar === 'builds') return null;
+  const c = pillarClass[pillar];
+  return (
+    <Column className="pt-8" testID="pillar-note">
+      <View className={cx('flex-row flex-wrap items-center gap-x-4 gap-y-2 p-4 md:p-5', c.tint)}>
+        <Icon name={pillar === 'events' ? 'cup' : 'info'} tone={pillar} />
+        <Text variant="body" className="min-w-0 flex-1">
+          {pillar === 'events' ? eco.views.events.playNote : eco.views.venues.note}
+        </Text>
+        {pillar === 'events' ? (
+          <TextLink
+            label={eco.views.events.playLink}
+            onPress={() => router.navigate('/play/tournaments')}
+            testID="events-play-link"
+          />
+        ) : null}
+      </View>
+    </Column>
+  );
+}
+
+/** Where Flexon's own photos go: labelled placeholders in the pillar's court colours. */
+function Photos({ pillar }: { pillar: ServicePillar }) {
+  const c = pillarClass[pillar];
+  return (
+    <Column className="pt-10 md:pt-14" testID="photos">
+      <SectionHead
+        title={eco.views.photos}
+        trailing={
+          <Text variant="meta" tone="muted">
+            {eco.views.photosNote}
+          </Text>
+        }
+      />
+      <View className="-mx-1.5 flex-row flex-wrap">
+        {[0, 1, 2].map((i) => (
+          <View key={i} className={cx('p-1.5', i === 0 ? 'w-full md:w-1/2' : 'w-1/2 md:w-1/4')}>
+            <View
+              role="img"
+              accessibilityLabel={eco.views.photoPlaceholder}
+              testID="photo-placeholder"
+              className={cx(
+                'relative aspect-[4/3] items-center justify-center gap-2 overflow-hidden border border-dashed',
+                c.tint,
+                c.border,
+                i === 0 ? 'md:aspect-auto md:h-full md:min-h-[260px]' : 'md:aspect-[3/4]',
+              )}
+            >
+              <Icon name="grid" size={26} tone={pillar} />
+              <Text variant="label" className={cx('px-3 text-center', c.text)}>
+                {eco.views.photoPlaceholder}
+              </Text>
+            </View>
+          </View>
+        ))}
+      </View>
+    </Column>
+  );
+}
+
+/** The enquiry band: heading on the left from 1024, the form on the right, a muted court at its foot. */
+export function EnquiryBand({
+  pillar,
+  title,
+  sub,
+  testID = 'enquiry-band',
+}: {
+  pillar: ServicePillar | null;
+  title: string;
+  sub: string;
+  testID?: string;
+}) {
+  return (
+    <View
+      testID={testID}
+      className="relative mt-12 overflow-hidden bg-slab pb-[150px] pt-10 md:mt-16 md:pb-[200px] md:pt-14"
+    >
+      <CourtPerspective fit="band" muted />
+      <Column className="gap-6 lg:flex-row lg:gap-12">
+        <View className="lg:w-[40%]">
+          <Text
+            heading={2}
+            variant="hero"
+            tone="on-slab"
+            className="text-[56px] leading-[50px] md:text-[80px] md:leading-[70px] xl:text-[104px] xl:leading-[90px]"
+          >
+            {title}
+          </Text>
+          <Text variant="body-lg" tone="on-slab-muted" className="mt-3 max-w-[40ch]">
+            {sub}
+          </Text>
+        </View>
+        <View className="lg:flex-1">
+          <EnquiryForm pillar={pillar} />
+        </View>
+      </Column>
+    </View>
+  );
+}
+
+/** An information view of FLEXON BUILDS, EVENTS or VENUES (ECO-004 to 006): what, how, photos, enquiry. */
+export function PillarScreen({ pillar }: { pillar: ServicePillar }) {
+  const p = eco.pillars[pillar];
+  return (
+    <EcoShell title={eco.pageTitle[pillar]} testID={`pillar-${pillar}`}>
+      <PillarHeader pillar={pillar} />
+      <WhatWeDo pillar={pillar} />
+      <HowItWorks pillar={pillar} />
+      <PillarNote pillar={pillar} />
+      <Photos pillar={pillar} />
+      <EnquiryBand pillar={pillar} title={eco.views.enquiry} sub={eco.views.enquirySub(p.short)} />
+    </EcoShell>
+  );
+}
+
+export const BuildsScreen = () => <PillarScreen pillar="builds" />;
+export const EventsScreen = () => <PillarScreen pillar="events" />;
+export const VenuesScreen = () => <PillarScreen pillar="venues" />;

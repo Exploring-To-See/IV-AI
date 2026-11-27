@@ -12,6 +12,7 @@ export const kit = {
   },
   appBar: {
     logIn: 'Log in',
+    logOut: 'Log out',
     alerts: (unread: number) => (unread > 0 ? `Alerts, ${unread} unread` : 'Alerts'),
     account: (name: string) => `Account, ${name}`,
     home: (label: string) => `${label}, home`,
@@ -39,6 +40,9 @@ export const kit = {
     mobilePlaceholder: '98300 12345',
     otpLabel: (digits: number) => `${digits}-digit code`,
     otpDigit: (n: number, of: number) => `Digit ${n} of ${of}`,
+  },
+  date: {
+    placeholder: 'YYYY-MM-DD',
   },
   select: {
     placeholder: 'Choose one',

@@ -17,7 +17,14 @@ import {
   type TournamentTileProps,
 } from '@/ui';
 
+import { staticColors } from '@/theme';
+
 import { orgNav, playNav } from '../fixtures';
+
+/** A stand-in photo for the photo avatar: a court-coloured square, as a data URL. */
+const samplePhoto = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><rect width="4" height="4" fill="${staticColors.ink}"/><rect y="2" width="4" height="2" fill="${staticColors.paper}"/></svg>`,
+)}`;
 import { Grid, Section, Specimen, Wrap } from '../parts';
 
 type SectionHook = { onLayoutY: (id: string, y: number) => void };
@@ -36,10 +43,23 @@ export function NavSection({ onLayoutY }: SectionHook) {
       onLayoutY={onLayoutY}
     >
       <View className="gap-4">
-        <Specimen label="AppBar: FLEXON PLAY, logged out (tap Log in, tap the bell)" className="px-4 md:px-6 lg:px-8">
-          <AppBar variant="play" unread={unread} onBell={() => setUnread(0)} onLogin={() => setLogged(true)} user={logged ? { name: 'Aarav Sen' } : undefined} onAccount={() => setLogged(false)} />
+        <Specimen
+          label="AppBar: FLEXON PLAY, logged out (tap Log in, tap the bell)"
+          className="px-4 md:px-6 lg:px-8"
+        >
+          <AppBar
+            variant="play"
+            unread={unread}
+            onBell={() => setUnread(0)}
+            onLogin={() => setLogged(true)}
+            user={logged ? { name: 'Aarav Sen' } : undefined}
+            onAccount={() => setLogged(false)}
+          />
         </Specimen>
-        <Specimen label="AppBar: FLEXON PLAY, logged in, no alerts" className="px-4 md:px-6 lg:px-8">
+        <Specimen
+          label="AppBar: FLEXON PLAY, logged in, no alerts"
+          className="px-4 md:px-6 lg:px-8"
+        >
           <AppBar variant="play" unread={0} user={{ name: 'Aarav Sen' }} />
         </Specimen>
         <Specimen label="AppBar: FLEXON home" className="px-4 md:px-6 lg:px-8">
@@ -51,7 +71,16 @@ export function NavSection({ onLayoutY }: SectionHook) {
         <Specimen label="AppBar: Team owner" className="px-4 md:px-6 lg:px-8">
           <AppBar variant="owner" user={{ name: 'Aarav Sen' }} />
         </Specimen>
-        <Specimen label="TabBar (phone and tablet; hidden from lg)" className="px-4 md:px-6 lg:px-8">
+        <Specimen
+          label="AppBar: Team owner with Log out (the pill shows from 768 px)"
+          className="px-4 md:px-6 lg:px-8"
+        >
+          <AppBar variant="owner" user={{ name: 'Aarav Sen' }} onLogout={() => undefined} />
+        </Specimen>
+        <Specimen
+          label="TabBar (phone and tablet; hidden from lg)"
+          className="px-4 md:px-6 lg:px-8"
+        >
           <TabBar items={playNav} activeKey={tab} onChange={setTab} />
           <View className="mt-3">
             <TabBar items={orgNav} activeKey={orgTab} onChange={setOrgTab} />
@@ -62,13 +91,25 @@ export function NavSection({ onLayoutY }: SectionHook) {
         </Specimen>
         <Specimen label="SideRail (from lg)" className="px-4 md:px-6 lg:px-8">
           <View className="h-[340px] flex-row border border-line">
-            <SideRail items={playNav} activeKey={tab} onChange={setTab} footer={'Kolkata Open 2026\nFlexon Arena, Salt Lake'} />
+            <SideRail
+              items={playNav}
+              activeKey={tab}
+              onChange={setTab}
+              footer={'Kolkata Open 2026\nFlexon Arena, Salt Lake'}
+            />
             <View className="flex-1 items-center justify-center p-4">
-              <Text variant="meta" tone="muted" className="text-center">{`Active: ${tab}. Below 1024 px the rail is hidden.`}</Text>
+              <Text
+                variant="meta"
+                tone="muted"
+                className="text-center"
+              >{`Active: ${tab}. Below 1024 px the rail is hidden.`}</Text>
             </View>
           </View>
         </Specimen>
-        <Specimen label="SideRail with a second group (Play: the pillars)" className="px-4 md:px-6 lg:px-8">
+        <Specimen
+          label="SideRail with a second group (Play: the pillars)"
+          className="px-4 md:px-6 lg:px-8"
+        >
           <View className="h-[520px] flex-row border border-line">
             <SideRail
               items={playNav}
@@ -86,7 +127,11 @@ export function NavSection({ onLayoutY }: SectionHook) {
               }}
             />
             <View className="flex-1 items-center justify-center p-4">
-              <Text variant="meta" tone="muted" className="text-center">{`Last pressed: ${tab}`}</Text>
+              <Text
+                variant="meta"
+                tone="muted"
+                className="text-center"
+              >{`Last pressed: ${tab}`}</Text>
             </View>
           </View>
         </Specimen>
@@ -122,14 +167,20 @@ export function DataSection({ onLayoutY }: SectionHook) {
         <Specimen label="StatTile: page and slab">
           <View className="flex-row gap-2">
             <StatTile label="Collected" value="₹42,000" note="of ₹56,000" />
-            <StatTile label="Flexon rating" value="4.21" note="+0.12 this month" noteTone="ok" highlight />
+            <StatTile
+              label="Flexon rating"
+              value="4.21"
+              note="+0.12 this month"
+              noteTone="ok"
+              highlight
+            />
           </View>
           <View className="mt-2 flex-row gap-2">
             <StatTile label="Matches" value={41} onSlab />
             <StatTile label="Win rate" value="76%" onSlab highlight />
           </View>
         </Specimen>
-        <Specimen label="Avatar: blue, green, black; sizes">
+        <Specimen label="Avatar: blue, green, black; sizes; photo">
           <Wrap>
             <Avatar name="Vikram Rao" tone="blue" />
             <Avatar name="Aarav Sen" tone="green" />
@@ -137,20 +188,39 @@ export function DataSection({ onLayoutY }: SectionHook) {
             <Avatar name="S. Mukherjee" tone="black" size="sm" />
             <Avatar name="Ananya Bose" size="lg" />
             <Avatar name="Pooja Gupta" size="xl" />
+            <Avatar name="Aditya Jain" size="xl" photoUrl={samplePhoto} />
           </Wrap>
         </Specimen>
         <Specimen label="Form squares: page and slab">
           <Wrap>
-            <FormSquares results={['W', 'W', 'W', 'L', 'W']} accessibilityLabel="Form: won, won, won, lost, won" />
+            <FormSquares
+              results={['W', 'W', 'W', 'L', 'W']}
+              accessibilityLabel="Form: won, won, won, lost, won"
+            />
             <View className="bg-slab p-2">
-              <FormSquares results={['W', 'L', 'L', 'W', 'W']} onSlab accessibilityLabel="Form: won, lost, lost, won, won" />
+              <FormSquares
+                results={['W', 'L', 'L', 'W', 'W']}
+                onSlab
+                accessibilityLabel="Form: won, lost, lost, won, won"
+              />
             </View>
           </Wrap>
         </Specimen>
         <Specimen label="CountdownRing: ticking, and closed" slab>
           <Wrap>
-            <CountdownRing secondsLeft={left} totalSeconds={1800} caption="left to submit" accessibilityLabel="Time left to submit" />
-            <CountdownRing secondsLeft={0} totalSeconds={1800} caption="window closed" accessibilityLabel="Time left to submit" size={96} />
+            <CountdownRing
+              secondsLeft={left}
+              totalSeconds={1800}
+              caption="left to submit"
+              accessibilityLabel="Time left to submit"
+            />
+            <CountdownRing
+              secondsLeft={0}
+              totalSeconds={1800}
+              caption="window closed"
+              accessibilityLabel="Time left to submit"
+              size={96}
+            />
           </Wrap>
         </Specimen>
       </Grid>
@@ -192,11 +262,26 @@ export const tiles: (TournamentTileProps & { key: string })[] = [
 
 export function RailSection({ onLayoutY }: SectionHook) {
   return (
-    <Section id="rail" title="Rail" intro="Snaps card by card with a peek of the next card and position dots; dots hide when everything fits." wide onLayoutY={onLayoutY}>
+    <Section
+      id="rail"
+      title="Rail"
+      intro="Snaps card by card with a peek of the next card and position dots; dots hide when everything fits."
+      wide
+      onLayoutY={onLayoutY}
+    >
       <Specimen label="Tournaments rail (scroll it)" inset className="mb-6">
         <Rail
           title="Tournaments"
-          data={[...tiles, { ...tiles[0], key: 'summer', name: 'Summer Slam 2027', status: { label: 'Entries open', tone: 'open' }, stamp: { day: '12', month: 'Jun' } } as (typeof tiles)[number]]}
+          data={[
+            ...tiles,
+            {
+              ...tiles[0],
+              key: 'summer',
+              name: 'Summer Slam 2027',
+              status: { label: 'Entries open', tone: 'open' },
+              stamp: { day: '12', month: 'Jun' },
+            } as (typeof tiles)[number],
+          ]}
           keyExtractor={(t) => t.key}
           itemWidth={272}
           renderItem={(t) => <TournamentTile {...t} />}
@@ -204,7 +289,13 @@ export function RailSection({ onLayoutY }: SectionHook) {
         />
       </Specimen>
       <Specimen label="One card: no dots" inset>
-        <Rail title="Champions" data={[tiles[1]]} keyExtractor={(t) => t?.key ?? 'x'} itemWidth={272} renderItem={(t) => (t ? <TournamentTile {...t} /> : <View />)} />
+        <Rail
+          title="Champions"
+          data={[tiles[1]]}
+          keyExtractor={(t) => t?.key ?? 'x'}
+          itemWidth={272}
+          renderItem={(t) => (t ? <TournamentTile {...t} /> : <View />)}
+        />
       </Specimen>
     </Section>
   );

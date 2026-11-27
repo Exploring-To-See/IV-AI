@@ -10,7 +10,7 @@ import { cx } from './cx';
 import { AnimatedView } from './motion/animated';
 import { cssEasing } from './motion/easing';
 import { ScoreLines, type ScoreLinesProps } from './ScoreLines';
-import { LiveStatus, Tag } from './Tag';
+import { LiveStatus, Tag, type TagTone } from './Tag';
 import { Text } from './Text';
 
 const flash: CSSAnimationKeyframes = { from: { opacity: 1 }, to: { opacity: 0 } };
@@ -37,6 +37,12 @@ export type CourtCardProps = {
   onScore?: () => void;
   onManage?: () => void;
   onStart?: () => void;
+  /** The start button's words ("Start match" by default). */
+  startLabel?: string;
+  /** Replaces Live or Free in the card head: "Called", "Awaiting confirm". */
+  statusLabel?: string;
+  /** Tone of the head tag when `statusLabel` is set (free cards: `open` for a called match). */
+  statusTone?: TagTone;
   /** Change to highlight the card's outline briefly (a match just started). */
   flashKey?: number;
   testID?: string;
@@ -61,6 +67,9 @@ export function CourtCard({
   onScore,
   onManage,
   onStart,
+  startLabel = kit.court.startMatch,
+  statusLabel,
+  statusTone,
   flashKey = 0,
   testID,
 }: CourtCardProps) {
@@ -72,7 +81,7 @@ export function CourtCard({
     <View
       testID={testID}
       role="group"
-      accessibilityLabel={`${title}, ${free ? kit.status.free : kit.status.live}`}
+      accessibilityLabel={`${title}, ${statusLabel ?? (free ? kit.status.free : kit.status.live)}`}
       className={cx(
         'relative min-w-0 flex-1 rounded-tile',
         free ? 'bg-surface' : 'border border-slab-edge bg-slab',
@@ -83,7 +92,13 @@ export function CourtCard({
         <Text variant="card" heading={3} tone={free ? 'default' : 'on-slab'} className="text-[25px] leading-[25px] lg:text-[30px] lg:leading-[30px]">
           {title}
         </Text>
-        {free ? <Tag label={kit.status.free} tone="line" /> : <LiveStatus onSlab />}
+        {statusLabel ? (
+          <Tag label={statusLabel} tone={statusTone ?? (free ? 'line' : 'white')} />
+        ) : free ? (
+          <Tag label={kit.status.free} tone="line" />
+        ) : (
+          <LiveStatus onSlab />
+        )}
       </View>
       <View className="flex-1 px-2.5 pb-2.5">
         {free && next ? (
@@ -135,9 +150,20 @@ export function CourtCard({
         ) : null}
       </View>
       {free ? (
-        <View className="px-3 pb-3">
-          <Button label={kit.court.startMatch} variant="yellow" size="sm" fullWidth onPress={onStart} />
-        </View>
+        onStart || onManage ? (
+          <View className="flex-row gap-2 px-3 pb-3">
+            {onStart ? (
+              <View className="min-w-0 flex-1">
+                <Button label={startLabel} accessibilityLabel={`${startLabel}, ${title}`} variant="yellow" size="sm" fullWidth onPress={onStart} />
+              </View>
+            ) : null}
+            {onManage ? (
+              <View className={onStart ? undefined : 'min-w-0 flex-1'}>
+                <Button label={kit.court.manage} accessibilityLabel={`${kit.court.manage}, ${title}`} variant="outline" size="sm" fullWidth={!onStart} onPress={onManage} />
+              </View>
+            ) : null}
+          </View>
+        ) : null
       ) : (
         <View className="flex-row border-t border-slab-line">
           <Pressable role="button" accessibilityLabel={`${kit.court.score}, ${title}`} onPress={onScore} className="min-h-[46px] flex-1 items-center justify-center active:bg-slab-2">

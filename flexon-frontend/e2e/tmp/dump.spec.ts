@@ -1,0 +1,21 @@
+import { test } from '@playwright/test';
+import { createTestMock } from '../../src/api/mock/__tests__/harness';
+test('dump', async () => {
+  const mock = createTestMock();
+  await mock.organiser();
+  const b = await mock.api.organiser.getDayBoard({});
+  if (!b.ok) throw new Error('x');
+  const d = b.data;
+  console.log(JSON.stringify({ date: d.date, tournaments: d.tournaments, tid: d.tournamentId, summary: d.summary, needs: d.needsYou }, null, 1));
+  for (const c of d.courts) console.log('COURT', c.court, c.refereeName, c.state, c.hasStream, c.elapsedSeconds, JSON.stringify(c.referee), c.match?.id, c.match?.sideNames, c.match?.score.games, c.match?.score.points, c.match?.categoryName, c.match?.round, 'next', c.next?.id, c.next?.scheduledAt);
+  for (const m of d.upNext) console.log('UP', m.id, m.scheduledAt, m.court, m.status, m.sideNames, m.categoryName, m.tournamentName, JSON.stringify(m.round));
+  const s = await mock.api.entries.getSummary({}); console.log(JSON.stringify(s.ok && s.data, null, 0));
+  const r = await mock.api.entries.listReviews({}); console.log(JSON.stringify(r.ok && r.data, null, 0));
+  const rf = await mock.api.payments.listRefunds({}); console.log(JSON.stringify(rf.ok && rf.data, null, 0));
+  const a = await mock.api.audit.list({}); console.log(JSON.stringify(a.ok && a.data.items.slice(0,5), null, 0), a.ok && a.data.total);
+  const m90 = await mock.api.matches.get({ matchId: 'm090' }); console.log(JSON.stringify(m90.ok && m90.data));
+  const c = await mock.api.setup.listCourts(); console.log(JSON.stringify(c.ok && c.data));
+  const lc = await mock.api.setup.getLoginCodes(); console.log(JSON.stringify(lc.ok && lc.data));
+  const pay = await mock.api.setup.getPayments(); console.log(JSON.stringify(pay.ok && pay.data));
+  const t = await mock.api.tournaments.list({}); console.log(JSON.stringify(t.ok && t.data.items.map(x=>({id:x.id,name:x.name,status:x.status}))));
+});

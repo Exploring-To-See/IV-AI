@@ -1,0 +1,40 @@
+import { expect, test } from '@playwright/test';
+
+import { loginOrganiser, open, venueTime } from './_org';
+import { evidence, watchErrors } from './_play';
+
+test('NEW-015 Needs you', async ({ page }, info) => {
+  test.setTimeout(120_000);
+  const errors = watchErrors(page);
+  await loginOrganiser(page);
+  const needs = page.getByTestId('needs-you');
+  // 1. Entries to review, with their count.
+  await expect(needs.getByTestId('needs-reviews')).toContainText('2 entries to review');
+  // 3. A referee offline is listed (the seed's scoring devices stop when the ticker is off).
+  await expect(needs).toContainText(/Referee on Court \d offline/);
+  await evidence(page, info, 'NEW-015', 'list');
+  // 2. Call m104 at 12:10 PM; 12:20 game forfeit available; 12:25 match forfeit; it opens m104.
+  await open(page, '/organiser/match/m104');
+  await page.getByTestId('action-call').click();
+  await expect(page.getByTestId('match-status')).toHaveText('Called at 12:10 PM');
+  await open(page, '/organiser/today');
+  await expect(needs.getByTestId('needs-game_forfeit_available:m104')).toHaveCount(0);
+  await venueTime(page, '12:20:01');
+  await open(page, '/organiser/today');
+  await expect(needs.getByTestId('needs-game_forfeit_available:m104')).toContainText('Game forfeit available');
+  await venueTime(page, '12:25:01');
+  await open(page, '/organiser/today');
+  await expect(needs.getByTestId('needs-match_forfeit_available:m104')).toContainText('Match forfeit available');
+  // A match never called gains no forfeit item.
+  await expect(needs.locator('[data-testid*="forfeit_available:m111"]')).toHaveCount(0);
+  await evidence(page, info, 'NEW-015', 'forfeit');
+  await needs.getByTestId('needs-match_forfeit_available:m104').click();
+  await expect(page).toHaveURL(/\/organiser\/match\/m104$/);
+  // 4. Start m104: its item leaves the list.
+  await page.getByTestId('action-start').click();
+  await page.getByTestId('start-confirm').click();
+  await expect(page).toHaveURL(/\/ref\/court\/4/);
+  await open(page, '/organiser/today');
+  await expect(needs.locator('[data-testid*="m104"]')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

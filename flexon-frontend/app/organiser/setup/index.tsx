@@ -1,3 +1,3 @@
-import { OrganiserSetupScreen } from '@/features/organiser/OrganiserSetupScreen';
+import { SetupScreen } from '@/features/organiser/ops/setup/SetupScreen';
 
-export default OrganiserSetupScreen;
+export default SetupScreen;

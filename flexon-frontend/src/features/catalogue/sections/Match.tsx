@@ -29,6 +29,13 @@ import { boardFrames, bracket, feedSeed, momentumSeed, standings, teamA, teamB }
 import { Grid, Section, Specimen, Wrap } from '../parts';
 import { tiles } from './Data';
 
+import { staticColors } from '@/theme';
+
+/** A stand-in cover photo: a striped court-blue picture, as a data URL. */
+const sampleCover = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><rect width="16" height="9" fill="${staticColors.ink}"/><rect y="5" width="16" height="4" fill="${staticColors.paper}"/></svg>`,
+)}`;
+
 type SectionHook = { onLayoutY: (id: string, y: number) => void };
 
 export function HeroSection({ onLayoutY }: SectionHook) {
@@ -69,6 +76,16 @@ export function TilesSection({ onLayoutY }: SectionHook) {
             </View>
           </Specimen>
         ))}
+        <Specimen label="With a cover photo">
+          <TournamentTile
+            cover={sampleCover}
+            status={{ label: 'Entries open', tone: 'open' }}
+            stamp={{ day: '13', month: 'Dec' }}
+            name="Winter Open 2026"
+            meta="13 to 14 Dec, Flexon Arena, Salt Lake"
+            placesLabel="Next: step 2 of 6, Entries open"
+          />
+        </Specimen>
         <Specimen label="Full, long name, fill width">
           <TournamentTile
             width="fill"
@@ -405,6 +422,32 @@ export function BoardSection({ onLayoutY }: SectionHook) {
               }}
             />
           )}
+        </View>
+        <View className="flex-row gap-2 lg:gap-3">
+          <CourtCard
+            court={5}
+            state="free"
+            statusLabel="Called"
+            statusTone="open"
+            category="Mixed doubles 3.5, Group A"
+            referee="T. Bose"
+            note="Called at 12:10 PM"
+            next={{ time: '12:30 PM', a: 'Jain / Pillai', b: 'Qureshi / Gupta' }}
+            startLabel="Start"
+            onStart={() => setActions('Start, Court 5')}
+            onManage={() => setActions('Manage, Court 5')}
+          />
+          <CourtCard
+            court={6}
+            state="live"
+            statusLabel="Awaiting confirm"
+            category="Men's singles, Group B"
+            referee="A. Paul"
+            score={{ a: 'Das', b: 'Malhotra', points: { a: 15, b: 9 }, state: 'final', winner: 'a' }}
+            onScore={() => setActions('Score, Court 6')}
+            onManage={() => setActions('Manage, Court 6')}
+          />
+          <CourtCard court={7} state="free" category="Free, nothing scheduled" referee="M. Roy" />
         </View>
       </View>
       <Text variant="meta" tone="muted" className="mt-2">

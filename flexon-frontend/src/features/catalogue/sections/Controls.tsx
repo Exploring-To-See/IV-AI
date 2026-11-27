@@ -6,6 +6,7 @@ import {
   Button,
   Checkbox,
   Chip,
+  DateField,
   Empty,
   Field,
   LivePill,
@@ -13,6 +14,7 @@ import {
   OtpInput,
   PhoneInput,
   ProgressBar,
+  QrCode,
   Row,
   Seg,
   Select,
@@ -264,6 +266,7 @@ export function FormsSection({ onLayoutY }: SectionHook) {
   const [about, setAbout] = useState<'builds' | 'events' | 'venues' | null>(null);
   const [agree, setAgree] = useState(false);
   const [alerts, setAlerts] = useState(true);
+  const [date, setDate] = useState('2026-12-13');
   return (
     <Section id="forms" title="Forms" intro="Square fields, 1.5 px outline, 16 px text. Errors sit under the field and are announced." onLayoutY={onLayoutY}>
       <Grid>
@@ -308,8 +311,18 @@ export function FormsSection({ onLayoutY }: SectionHook) {
             <Checkbox label="I agree to the tournament rules" checked={agree} onChange={setAgree} />
             <Checkbox label="Partner confirmed" checked onChange={() => {}} detail="Ananya Bose, 2:10 PM" />
             <Checkbox label="I agree to the refund policy" checked={false} onChange={() => {}} error="Tick this to continue." />
+            <Checkbox label="Select Pooja Gupta and Kavya Pillai" hideLabel checked={agree} onChange={setAgree} />
             <Checkbox label="Mixed doubles (full)" checked={false} onChange={() => {}} disabled />
           </View>
+        </Specimen>
+        <Specimen label="DateField: value, hint">
+          <DateField label="Starts" value={date} onChange={setDate} hint="The first day of play" />
+        </Specimen>
+        <Specimen label="DateField: empty, error">
+          <DateField label="Entries close" value="" onChange={() => {}} error="Entries must close after they open." />
+        </Specimen>
+        <Specimen label="QrCode (always dark on white)">
+          <QrCode value="https://flexon.example/play/enter/diwali" accessibilityLabel="QR code for the entry link" size={152} />
         </Specimen>
         <Specimen label="Switch: on, off, disabled">
           <View>

@@ -1,3 +1,3 @@
-import { OrganiserTodayScreen } from '@/features/organiser/OrganiserTodayScreen';
+import { TodayScreen } from '@/features/organiser/ops/TodayScreen';
 
-export default OrganiserTodayScreen;
+export default TodayScreen;

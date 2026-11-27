@@ -1,3 +1,3 @@
-import { OrganiserSetupStreamsScreen } from '@/features/organiser/OrganiserSetupStreamsScreen';
+import { StreamsScreen } from '@/features/organiser/ops/setup/StreamsScreen';
 
-export default OrganiserSetupStreamsScreen;
+export default StreamsScreen;

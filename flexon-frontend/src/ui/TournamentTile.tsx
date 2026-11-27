@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Image, View } from 'react-native';
 
 import { CourtPerspective } from './art/CourtPerspective';
 import { CourtTopDown } from './art/CourtTopDown';
@@ -21,6 +21,8 @@ export type TournamentTileProps = {
   status: { label: string; tone: Extract<TagTone, 'open' | 'white' | 'live'> };
   stamp: DateStamp;
   art?: TileArt;
+  /** The tournament's cover photo (D-25), cropped to fill; the court art shows when there is none. */
+  cover?: string;
   /** 0 to 1 places taken. */
   places?: number;
   /** The line under the places bar (or the status line when there is no bar). */
@@ -70,6 +72,7 @@ export function TournamentTile({
   status,
   stamp,
   art = 'full',
+  cover,
   places,
   placesLabel,
   cta,
@@ -88,7 +91,13 @@ export function TournamentTile({
         disabled={!onPress}
       >
         <View className={cx('relative h-[124px] overflow-hidden lg:h-[150px]', art === 'perspective' && 'bg-court-deep')}>
-          {art === 'perspective' ? <CourtPerspective fit="tile" bottom={-8} /> : <CourtTopDown crop={art} />}
+          {cover ? (
+            <Image testID={testID ? `${testID}-cover` : undefined} source={{ uri: cover }} resizeMode="cover" className="absolute inset-0 h-full w-full" accessibilityIgnoresInvertColors />
+          ) : art === 'perspective' ? (
+            <CourtPerspective fit="tile" bottom={-8} />
+          ) : (
+            <CourtTopDown crop={art} />
+          )}
           <View className="absolute left-2.5 top-2.5 z-10">
             <Tag label={status.label} tone={status.tone} raised />
           </View>

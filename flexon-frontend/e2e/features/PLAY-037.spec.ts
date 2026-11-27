@@ -1,6 +1,17 @@
 import { expect, test } from '@playwright/test';
 
-import { NEW_PLAYER, XD30, chooseCategory, evidence, fillDetails, go, login, start, verifyStep, watchErrors } from './_play';
+import {
+  NEW_PLAYER,
+  XD30,
+  chooseCategory,
+  evidence,
+  fillDetails,
+  go,
+  login,
+  start,
+  verifyStep,
+  watchErrors,
+} from './_play';
 
 test('PLAY-037 me: name, verified mobile, profile, theme, log out', async ({ page }, info) => {
   test.setTimeout(90_000);
@@ -14,9 +25,10 @@ test('PLAY-037 me: name, verified mobile, profile, theme, log out', async ({ pag
   // 2. My player profile opens /play/p/as.
   await page.getByTestId('me-profile').click();
   await expect(page).toHaveURL(/\/play\/p\/as$/);
-  // 3. Theme: Light, Dark and System; Dark applies now (kept over a reload once the theme is stored).
+  // 3. Theme: Light, Dark and System; Dark applies now (and is kept over a reload: the next test).
   await go(page, '/play/me');
-  for (const name of ['Light', 'Dark', 'System']) await expect(page.getByTestId('me-theme').getByRole('radio', { name })).toBeVisible();
+  for (const name of ['Light', 'Dark', 'System'])
+    await expect(page.getByTestId('me-theme').getByRole('radio', { name })).toBeVisible();
   await page.getByTestId('me-theme').getByRole('radio', { name: 'Dark' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   // 4. Log out: /play/login, and /play/me ends there again.
@@ -38,8 +50,6 @@ test('PLAY-037 me: name, verified mobile, profile, theme, log out', async ({ pag
 
 test('PLAY-037 the theme choice survives a reload', async ({ page }) => {
   test.setTimeout(90_000);
-  // Known gap: ThemeProvider holds the choice in memory until the root layout stores it (src/theme/README.md).
-  test.fail(true, 'theme preference is not persisted yet (root layout, not this view)');
   await start(page, '/play');
   await login(page);
   await page.getByTestId('me-theme').getByRole('radio', { name: 'Dark' }).click();

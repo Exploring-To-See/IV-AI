@@ -1,3 +1,3 @@
-import { VenuesScreen } from '@/features/venues/VenuesScreen';
+import { VenuesScreen } from '@/features/eco/PillarScreen';
 
 export default VenuesScreen;

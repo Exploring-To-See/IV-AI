@@ -1,3 +1,3 @@
-import { OrganiserSetupPaymentsScreen } from '@/features/organiser/OrganiserSetupPaymentsScreen';
+import { PaymentsScreen } from '@/features/organiser/ops/setup/PaymentsScreen';
 
-export default OrganiserSetupPaymentsScreen;
+export default PaymentsScreen;

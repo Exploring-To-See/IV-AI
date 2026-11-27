@@ -1,3 +1,3 @@
-import { OrganiserSetupCourtsScreen } from '@/features/organiser/OrganiserSetupCourtsScreen';
+import { CourtsScreen } from '@/features/organiser/ops/setup/CourtsScreen';
 
-export default OrganiserSetupCourtsScreen;
+export default CourtsScreen;

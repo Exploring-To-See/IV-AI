@@ -58,6 +58,8 @@ export function OfflineStrip({ state, count, testID }: OfflineStripProps) {
 
 export type ConnectionPillProps = {
   online: boolean;
+  /** Text instead of Online or Offline: "Syncing", "Synced". The colours still follow `online`. */
+  label?: string;
   /** Spoken label (what tapping does, if anything). */
   accessibilityLabel?: string;
   onPress?: () => void;
@@ -65,19 +67,19 @@ export type ConnectionPillProps = {
 };
 
 /** Online (green) or Offline (amber, hollow dot) pill for the dark referee header. */
-export function ConnectionPill({ online, accessibilityLabel, onPress, testID }: ConnectionPillProps) {
+export function ConnectionPill({ online, label, accessibilityLabel, onPress, testID }: ConnectionPillProps) {
   return (
     <PressScale
       testID={testID}
       role="button"
-      accessibilityLabel={accessibilityLabel ?? (online ? kit.status.online : kit.status.offline)}
+      accessibilityLabel={accessibilityLabel ?? label ?? (online ? kit.status.online : kit.status.offline)}
       onPress={onPress}
       disabled={!onPress}
       className={cx('min-h-[44px] flex-row items-center gap-[7px] rounded-pill px-3.5', online ? 'bg-online-fill' : 'bg-offline-fill')}
     >
       <View className={cx('h-2 w-2 rounded-full', online ? 'bg-online' : 'border-2 border-ball')} />
       <Text variant="label-strong" tone={online ? 'inherit' : 'ball'} className={cx('text-[13px]', online && 'text-online')}>
-        {online ? kit.status.online : kit.status.offline}
+        {label ?? (online ? kit.status.online : kit.status.offline)}
       </Text>
     </PressScale>
   );

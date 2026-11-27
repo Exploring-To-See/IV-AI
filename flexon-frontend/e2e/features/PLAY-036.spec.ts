@@ -37,7 +37,9 @@ test('PLAY-036 player log in with a code', async ({ page }, info) => {
   for (const left of [3, 2, 1]) {
     await input.fill('');
     await input.fill('000000');
-    await expect(page.getByText(`That code is wrong. ${left} ${left === 1 ? 'try' : 'tries'} left.`)).toBeVisible();
+    await expect(
+      page.getByText(`That code is wrong. ${left} ${left === 1 ? 'try' : 'tries'} left.`),
+    ).toBeVisible();
   }
   await input.fill('');
   await input.fill('000000');
@@ -50,6 +52,8 @@ test('PLAY-036 player log in with a code', async ({ page }, info) => {
   await page.getByTestId('login-send').click();
   await page.getByTestId('demo-paste').click();
   await page.getByTestId('code-verify').click();
+  // NEW-002: Aarav is a player and a team owner; he chooses Player.
+  await page.getByTestId('role-choice-player').click();
   await expect(page).toHaveURL(/\/play\/me$/);
   await expect(page.getByTestId('me-name')).toHaveText('Aarav Sen');
   await go(page, '/play/me');
