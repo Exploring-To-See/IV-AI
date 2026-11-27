@@ -1462,7 +1462,7 @@
     "id": "PLAY-006",
     "view": "play",
     "route": "/play/sports",
-    "title": "Sports: Pickleball live, five sports 'Coming soon'",
+    "title": "Sports: Pickleball live, five sports 'Coming soon' (replaced by the approved structure, D-12: the route redirects to /play/tournaments, whose sport switcher shows pickleball live and the other sports and practice mode as Coming soon)",
     "phase": 4,
     "deps": [
       "PLAY-005"
@@ -1489,7 +1489,7 @@
     "id": "PLAY-007",
     "view": "play",
     "route": "/play/pickleball",
-    "title": "Pickleball: Tournaments, or Practice mode 'Coming soon'",
+    "title": "Pickleball: Tournaments, or Practice mode 'Coming soon' (replaced by the approved structure, D-12: the route redirects to /play/tournaments, whose sport switcher shows pickleball live and the other sports and practice mode as Coming soon)",
     "phase": 4,
     "deps": [
       "PLAY-006"
@@ -1517,7 +1517,7 @@
     "id": "PLAY-008",
     "view": "play",
     "route": "/play/formats",
-    "title": "Format picker: Singles, Doubles, League with tournament counts; 'See all tournaments'",
+    "title": "Format picker: Singles, Doubles, League with tournament counts; 'See all tournaments' (replaced by the approved structure, D-12: the route redirects to /play/tournaments, whose sport switcher shows pickleball live and the other sports and practice mode as Coming soon)",
     "phase": 4,
     "deps": [
       "PLAY-007",
@@ -5327,7 +5327,7 @@
       "research §4.1"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-002",
@@ -5355,7 +5355,7 @@
       "research §4.2"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-003",
@@ -5381,7 +5381,7 @@
       "research §6 #5"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-004",
@@ -5405,7 +5405,7 @@
       "research §6 #5"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-005",
@@ -5430,7 +5430,7 @@
       "research §4.3"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-006",
@@ -5455,7 +5455,7 @@
       "research §4.4"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-007",
@@ -5482,7 +5482,7 @@
       "research §4.4"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-008",
@@ -5507,7 +5507,7 @@
       "research §4.4"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-009",
@@ -5532,7 +5532,7 @@
       "research §4.4"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-010",
@@ -5558,7 +5558,7 @@
       "research §4.5"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-011",
@@ -5586,7 +5586,7 @@
       "research §3"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-012",
@@ -5614,7 +5614,7 @@
       "research §3"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-013",
@@ -5639,7 +5639,7 @@
       "research §4.6"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-014",
@@ -5665,7 +5665,7 @@
       "research §4.6"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-015",
@@ -5692,7 +5692,7 @@
       "research §4.6"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-016",
@@ -5717,7 +5717,7 @@
       "research §6 #9"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-017",
@@ -5744,7 +5744,7 @@
       "research §6 #9"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-018",
@@ -5771,7 +5771,7 @@
       "research §6 #9"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-019",
@@ -5795,7 +5795,7 @@
       "research §6 #9"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-020",
@@ -5821,7 +5821,7 @@
       "research §3"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-021",
@@ -5847,7 +5847,7 @@
       "research §3"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-022",
@@ -5872,7 +5872,7 @@
       "research §4.7"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-023",
@@ -5897,7 +5897,7 @@
       "research §4.7"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-024",
@@ -5920,7 +5920,7 @@
       "research §4.7"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-025",
@@ -5946,7 +5946,7 @@
       "research §3"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-026",
@@ -5972,7 +5972,7 @@
       "research §3"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-027",
@@ -5996,7 +5996,7 @@
       "research §6 #7"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-028",
@@ -6021,7 +6021,7 @@
       "research §6 #7"
     ],
     "prototypeStatus": "missing",
-    "proposed": true
+    "proposed": false
   },
   {
     "id": "NEW-029",
@@ -6049,5 +6049,33 @@
     ],
     "prototypeStatus": "missing",
     "proposed": true
+  },
+  {
+    "id": "PLAY-041",
+    "view": "play",
+    "route": "/play/rules",
+    "title": "Pickleball rules guide: court and equipment, how a rally works, scoring with a worked score-call example, ends and time-outs, line calls and etiquette, common mistakes, glossary, and the rules FLEXON tournaments use, with diagrams and a link to the official rulebook",
+    "phase": 4,
+    "deps": [
+      "SYS-001",
+      "NEW-001"
+    ],
+    "acceptance": [
+      "1. Open /play/rules: the guide shows the sections of docs/rules/pickleball-guide.md in order with a contents list that jumps to each section.",
+      "2. The scoring section shows the worked doubles score-call example step by step (0-0-2 start, side out, second server) and the court diagrams from docs/rules/guide-diagrams.md render in light and dark.",
+      "3. The FLEXON section states the defaults in use (doubles best of 3 to 11 side-out, singles one game to 15 rally, win by 2, official tie-breaks D-21, late arrival D-22) and links to each tournament's Rules tab.",
+      "4. A link opens the official USA Pickleball rulebook in a new tab; rule numbers are cited beside each rule.",
+      "5. A tournament's Rules tab (PLAY-014) links to the matching guide section.",
+      "6. Negative: at 360 px no diagram or table scrolls the page sideways; wide tables scroll inside their own box."
+    ],
+    "status": "todo",
+    "evidence": null,
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-20",
+      "docs/rules/pickleball-guide.md"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
   }
 ]
