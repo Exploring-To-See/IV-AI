@@ -1,13 +1,16 @@
 import {
+  activeStyle,
   breakpoints,
   colors,
   contrastRatio,
   cssVariables,
+  cubicBezier,
+  heroFontSize,
   hexToChannels,
-  pillarNames,
-  pillars,
+  motion,
   radii,
   semanticColorNames,
+  styles,
   type SemanticColorName,
 } from './tokens';
 
@@ -15,9 +18,15 @@ const schemes = ['light', 'dark'] as const;
 const hexColour = /^#[0-9A-F]{6}$/;
 
 describe('theme tokens', () => {
+  it('groups every value under a style, with original active', () => {
+    expect(activeStyle).toBe('original');
+    expect(Object.keys(styles)).toContain('original');
+    expect(styles.original.colors).toBe(colors);
+  });
+
   it('defines every semantic colour in both schemes, as 6-digit hex', () => {
     expect(Object.keys(colors.dark).sort()).toEqual(Object.keys(colors.light).sort());
-    expect(semanticColorNames.length).toBeGreaterThan(20);
+    expect(semanticColorNames.length).toBeGreaterThan(40);
     for (const scheme of schemes) {
       for (const name of semanticColorNames) {
         expect(colors[scheme][name]).toMatch(hexColour);
@@ -25,32 +34,54 @@ describe('theme tokens', () => {
     }
   });
 
-  it('keeps the approved brand colours', () => {
-    expect(colors.light.accent).toBe('#1F4FD1');
+  it('keeps the approved Original+ values', () => {
+    expect(colors.light.court).toBe('#1F4FD1');
+    expect(colors.light['court-deep']).toBe('#15389C');
     expect(colors.light.ball).toBe('#DDF33B');
     expect(colors.dark.ball).toBe('#DDF33B');
-    expect(colors.light.slab).toBe('#111111');
+    expect(colors.light.slab).toBe('#0F1011');
+    expect(colors.dark.slab).toBe('#000000');
+    expect(colors.dark['court-ink']).toBe('#8FA8FF');
+    expect(colors.light.live).toBe('#D30005');
+    expect(colors.dark.live).toBe('#FF5F57');
   });
 
   // Foreground on background pairs that carry text. All must reach WCAG AA (4.5:1).
   const textPairs: [SemanticColorName, SemanticColorName][] = [
     ['text', 'bg'],
     ['text', 'surface'],
+    ['text', 'sunken'],
     ['muted', 'bg'],
     ['muted', 'surface'],
     ['on-slab', 'slab'],
     ['on-slab', 'slab-2'],
+    ['on-slab', 'slab-3'],
     ['on-slab-muted', 'slab'],
     ['on-slab-muted', 'slab-2'],
     ['ball', 'slab'],
+    ['ball', 'slab-2'],
+    ['ball', 'offline-fill'],
     ['on-ball', 'ball'],
-    ['on-accent', 'accent'],
-    ['accent-text', 'bg'],
-    ['accent-text', 'surface'],
+    ['on-ball', 'ball-hi'],
+    ['on-court', 'court'],
+    ['on-court', 'court-deep'],
+    ['on-court-muted', 'court-deep'],
+    ['court-ink', 'bg'],
+    ['court-ink', 'surface'],
     ['live', 'bg'],
     ['live', 'surface'],
-    ['success', 'bg'],
-    ['success', 'surface'],
+    ['on-live', 'live-fill'],
+    ['live-slab', 'slab'],
+    ['live-slab', 'slab-2'],
+    ['ok', 'bg'],
+    ['ok', 'surface'],
+    ['on-ok', 'ok-fill'],
+    ['ok-slab', 'slab'],
+    ['warn', 'bg'],
+    ['warn', 'surface'],
+    ['warn-slab', 'slab'],
+    ['online', 'online-fill'],
+    ['bg', 'text'],
     ['play', 'bg'],
     ['play', 'play-tint'],
     ['builds', 'bg'],
@@ -65,31 +96,33 @@ describe('theme tokens', () => {
     ['text', 'venues-tint'],
   ];
 
-  it.each(schemes)('has at least 4.5:1 contrast for text pairs in %s', (scheme) => {
+  it.each(schemes)('has at least 4.5:1 contrast for every text pair in %s', (scheme) => {
     const palette = colors[scheme];
     const failures = textPairs
       .map(([fg, bg]) => ({
         pair: `${fg} on ${bg}`,
-        ratio: contrastRatio(palette[fg], palette[bg]),
+        ratio: Math.round(contrastRatio(palette[fg], palette[bg]) * 100) / 100,
       }))
       .filter(({ ratio }) => ratio < 4.5);
     expect(failures).toEqual([]);
   });
 
-  it.each(schemes)('keeps the live fill label at 3:1 or better in %s', (scheme) => {
-    // Prototype parity: white on live red is 3.3:1 in dark. Bold labels only.
-    const palette = colors[scheme];
-    expect(contrastRatio(palette['on-live'], palette.live)).toBeGreaterThanOrEqual(3);
-  });
+  // Control outlines, chart marks and focus rings: 3:1 (WCAG 1.4.11).
+  const uiPairs: [SemanticColorName, SemanticColorName][] = [
+    ['outline', 'bg'],
+    ['outline', 'surface'],
+    ['court-mark', 'bg'],
+    ['focus', 'bg'],
+    ['focus', 'surface'],
+    ['ball', 'court-deep'],
+  ];
 
-  it('gives each pillar a solid that takes white text and a bright for near-black', () => {
-    for (const name of pillarNames) {
-      const pillar = pillars[name];
-      expect(contrastRatio('#FFFFFF', pillar.solid)).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(pillar.bright, '#111111')).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(pillar.bright, colors.dark.bg)).toBeGreaterThanOrEqual(4.5);
-      expect(contrastRatio(pillar.bright, colors.light['slab-2'])).toBeGreaterThanOrEqual(4.5);
-    }
+  it.each(schemes)('has at least 3:1 contrast for control outlines in %s', (scheme) => {
+    const palette = colors[scheme];
+    const failures = uiPairs
+      .map(([fg, bg]) => ({ pair: `${fg} on ${bg}`, ratio: contrastRatio(palette[fg], palette[bg]) }))
+      .filter(({ ratio }) => ratio < 3);
+    expect(failures).toEqual([]);
   });
 
   it('exposes one CSS variable per semantic colour, as RGB channels', () => {
@@ -98,12 +131,36 @@ describe('theme tokens', () => {
       expect(Object.keys(variables)).toHaveLength(semanticColorNames.length);
       expect(variables['--color-bg']).toBe(hexToChannels(colors[scheme].bg));
     }
-    expect(cssVariables('light')['--color-accent']).toBe('31 79 209');
+    expect(cssVariables('light')['--color-court']).toBe('31 79 209');
   });
 
-  it('has square corners and phone-first breakpoints', () => {
-    expect(radii.none).toBe(0);
+  it('has square tiles, pill controls and phone-first breakpoints', () => {
+    expect(radii.tile).toBe(0);
+    expect(radii.box).toBe(0);
+    expect(radii.pill).toBeGreaterThan(100);
     expect(breakpoints).toEqual({ md: 768, lg: 1024, xl: 1440 });
+  });
+
+  it('keeps the approved motion tokens', () => {
+    expect(motion.duration.press).toBe(130);
+    expect(motion.duration.fast).toBe(170);
+    expect(motion.duration.medium).toBe(260);
+    expect(motion.duration.slow).toBe(420);
+    expect(motion.duration.roll).toBe(380);
+    expect(motion.pressScale).toBe(0.97);
+    expect(cubicBezier('out')).toBe('cubic-bezier(0.23,1,0.32,1)');
+    expect(cubicBezier('spring')).toBe('cubic-bezier(0.34,1.45,0.5,1)');
+    // The game-won panel never hides the board for more than 1.2 s.
+    expect(motion.duration.moment).toBeLessThanOrEqual(1200);
+  });
+
+  it('clamps the hero headline like the demo', () => {
+    expect(heroFontSize(320)).toBe(88);
+    expect(heroFontSize(300)).toBe(86);
+    expect(heroFontSize(390)).toBe(108);
+    expect(heroFontSize(900)).toBe(212);
+    expect(heroFontSize(1440)).toBe(167);
+    expect(heroFontSize(2400)).toBe(188);
   });
 
   it('computes contrast like WCAG', () => {

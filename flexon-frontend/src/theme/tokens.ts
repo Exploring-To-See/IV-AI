@@ -3,7 +3,7 @@
  *
  * Everything visual derives from this file:
  *   - `tailwind.config.js` reads it to build the semantic colour classes
- *     (`bg-bg text-text border-line bg-accent text-ball text-live` ...), the type
+ *     (`bg-bg text-text border-line bg-court text-ball text-live` ...), the type
  *     scale, radii and breakpoints, and to write the CSS variables for web.
  *   - `ThemeProvider` reads it to set the same variables on native and to give
  *     JS access to hex values (react-native-svg, charts) through `useTheme()`.
@@ -12,100 +12,94 @@
  * Keep this file free of imports and of non-erasable TypeScript (no enums, no
  * namespaces): Node loads it directly from the Tailwind config and build scripts.
  *
- * Colour values come from the approved prototype (`reference/prototype/hub/styles.css`,
- * `:root` and the dark block), decision L-04. Pillar accents are the ecosystem
- * layer added for the FLEXON home (`reference/docs/ecosystem.jpg`).
+ * Values are grouped by style. The approved style is `original` (Original+, D-17):
+ * `docs/design/directions/v2/v2.html` CSS section 2 and the README token table.
+ * To add a style: add a block to `styles` with the same shape and switch
+ * `activeStyle`. Components read the flat exports below and never a style name.
  */
 
 export type ColorScheme = 'light' | 'dark';
 
 export type ThemePreference = 'system' | ColorScheme;
 
-/** Brand constants that never change with the theme. */
-export const brand = {
-  nearBlack: '#111111',
-  court: '#1F4FD1',
-  ball: '#DDF33B',
-  white: '#FFFFFF',
-} as const;
-
-/**
- * Ecosystem pillar accents (L-04): Play blue, Builds green, Events amber, Venues violet.
- *   solid  : fill for white text, and the text colour on the light tint (>= 4.5:1 both ways)
- *   bright : text colour on near-black, on the slab and on the dark tint (>= 4.5:1)
- *   tint   : quiet card background per theme
- */
-export const pillars = {
-  play: {
-    solid: '#1F4FD1',
-    bright: '#8FB1FF',
-    tintLight: '#E6EDFD',
-    tintDark: '#111B38',
-  },
-  builds: {
-    solid: '#15724A',
-    bright: '#4CC38A',
-    tintLight: '#E4F3EA',
-    tintDark: '#0E2A1D',
-  },
-  events: {
-    solid: '#8F4E00',
-    bright: '#F5B544',
-    tintLight: '#FDEFD9',
-    tintDark: '#33230A',
-  },
-  venues: {
-    solid: '#6A3FC0',
-    bright: '#B9A0FF',
-    tintLight: '#F0E9FC',
-    tintDark: '#221A3D',
-  },
-} as const;
-
-export type PillarName = keyof typeof pillars;
-
-export const pillarNames = Object.keys(pillars) as PillarName[];
-
 /** Every semantic colour. Light and dark must define exactly the same keys. */
 export type SemanticColors = {
   /** Page background. */
   bg: string;
-  /** Raised or grouped background: cards, inputs, segmented controls. */
+  /** Raised or grouped background: tiles, cards, segmented controls. */
   surface: string;
+  /** One step below surface: pressed rows, wells, unfilled tracks. */
+  sunken: string;
   /** Primary text. */
   text: string;
   /** Secondary text. */
   muted: string;
-  /** Hairlines and input borders. */
+  /** Hairlines between sections. */
   line: string;
   /** Quieter hairlines between rows. */
   'line-soft': string;
-  /** The near-black panel (scoreboards, hero, tab bar). Dark in both themes. */
+  /** Outline of controls (chips, inputs, outlined tags): 3:1 on bg and surface. */
+  outline: string;
+  /** The dark slab: top bar, scoreboard, bands, court cards, referee. Dark in both themes. */
   slab: string;
   'slab-2': string;
+  'slab-3': string;
   'slab-line': string;
-  /** Primary and secondary text on the slab. */
+  /** Edge of a slab card: invisible in light (same as slab), a hairline in dark. */
+  'slab-edge': string;
   'on-slab': string;
   'on-slab-muted': string;
-  /** Court blue as a fill (buttons, selected states). White text passes on it. */
-  accent: string;
-  /** Hover and pressed state of the accent fill. */
-  'accent-hover': string;
-  /** Court blue as text or icon on `bg` and `surface`. */
-  'accent-text': string;
-  'on-accent': string;
-  /** Ball yellow. Use on the slab or as a fill with `on-ball` text; never as text on `bg` in light. */
+  /** Court blue as a fill. White text passes on it. */
+  court: string;
+  /** The hero's deep blue and the surround of court art. */
+  'court-deep': string;
+  /** The kitchen (non-volley zone) of court art. */
+  'court-kit': string;
+  'court-line': string;
+  'court-net': string;
+  /** The soft shadow of a ball on the court. */
+  'court-shadow': string;
+  /** The ball-hole texture on the hero. */
+  'hero-tex': string;
+  /** Court blue as text or line on bg and surface. */
+  'court-ink': string;
+  /** Court blue as a chart mark on bg (momentum bars, stat bars). */
+  'court-mark': string;
+  'on-court': string;
+  'on-court-muted': string;
+  /** Ball yellow. On the slab or as a fill with `on-ball` text; never as text on bg in light. */
   ball: string;
+  'ball-hi': string;
+  'ball-lo': string;
+  'ball-hole': string;
   'on-ball': string;
-  /** Live red, as text, dot or fill. */
+  /** Live red as text or dot on bg. */
   live: string;
-  /** Text on a live fill. 3.3:1 in dark (prototype parity): bold labels only. */
+  /** Live red as a fill (Live pill, badges). */
+  'live-fill': string;
   'on-live': string;
-  /** Positive state: won, paid, confirmed. */
-  success: string;
+  /** Live red as text on the slab. */
+  'live-slab': string;
+  /** Positive state: won, paid, confirmed, on time. */
+  ok: string;
+  'ok-fill': string;
+  'on-ok': string;
+  'ok-slab': string;
+  /** Warning: offline, needs attention. */
+  warn: string;
+  'warn-slab': string;
+  /** Connection pill on the slab: online and offline. */
+  online: string;
+  'online-fill': string;
+  'offline-fill': string;
+  /** Team colour bars on the scoreboard. */
+  'side-a': string;
+  'side-b': string;
+  /** Referee: the side that is not serving. */
+  'zone-b': string;
   /** Focus ring. */
   focus: string;
-  /** Pillar accents: text or icon colour on `bg` and on the pillar's own tint. */
+  /** Pillar accents: text or icon colour on bg and on the pillar's own tint. */
   play: string;
   'play-tint': string;
   builds: string;
@@ -118,165 +112,312 @@ export type SemanticColors = {
 
 export type SemanticColorName = keyof SemanticColors;
 
-export const colors: Record<ColorScheme, SemanticColors> = {
-  light: {
-    bg: '#FFFFFF',
-    surface: '#F3F4F0',
-    text: '#111111',
-    muted: '#5E605B',
-    line: '#D6D8D1',
-    'line-soft': '#E8E9E4',
-    slab: '#111111',
-    'slab-2': '#1D1F20',
-    'slab-line': '#303334',
-    'on-slab': '#FFFFFF',
-    'on-slab-muted': '#A9ACA5',
-    accent: '#1F4FD1',
-    'accent-hover': '#3C6CF0',
-    'accent-text': '#1F4FD1',
-    'on-accent': '#FFFFFF',
-    ball: '#DDF33B',
-    'on-ball': '#111111',
-    live: '#D30005',
-    'on-live': '#FFFFFF',
-    success: '#15724A',
-    focus: '#1F4FD1',
-    play: pillars.play.solid,
-    'play-tint': pillars.play.tintLight,
-    builds: pillars.builds.solid,
-    'builds-tint': pillars.builds.tintLight,
-    events: pillars.events.solid,
-    'events-tint': pillars.events.tintLight,
-    venues: pillars.venues.solid,
-    'venues-tint': pillars.venues.tintLight,
-  },
-  dark: {
-    bg: '#0C0E0F',
-    surface: '#17191A',
-    text: '#F1F2ED',
-    muted: '#A4A7A0',
-    line: '#2C3031',
-    'line-soft': '#1F2324',
-    slab: '#000000',
-    'slab-2': '#161819',
-    'slab-line': '#2A2D2E',
-    'on-slab': '#FFFFFF',
-    'on-slab-muted': '#A9ACA5',
-    accent: '#3A68E8',
-    'accent-hover': '#4B78F0',
-    'accent-text': '#8FB1FF',
-    'on-accent': '#FFFFFF',
-    ball: '#DDF33B',
-    'on-ball': '#111111',
-    live: '#FF4B4B',
-    'on-live': '#FFFFFF',
-    success: '#34A86F',
-    focus: '#8FB1FF',
-    play: pillars.play.bright,
-    'play-tint': pillars.play.tintDark,
-    builds: pillars.builds.bright,
-    'builds-tint': pillars.builds.tintDark,
-    events: pillars.events.bright,
-    'events-tint': pillars.events.tintDark,
-    venues: pillars.venues.bright,
-    'venues-tint': pillars.venues.tintDark,
-  },
+type TypeStep = readonly [size: number, lineHeight: number];
+
+type StyleTokens = {
+  name: string;
+  colors: Record<ColorScheme, SemanticColors>;
+  /** Fills that never flip with the theme. */
+  staticColors: Record<string, string>;
+  /** Court-art fills per pillar (surround, play area, kitchen). */
+  pillarArt: Record<'play' | 'builds' | 'events' | 'venues', { sur: string; play: string; kit: string }>;
+  fonts: { display: string; displayBlack: string; text: string; textSemibold: string; textBold: string };
+  fontFallbacks: { display: readonly string[]; text: readonly string[] };
+  typeScale: Record<string, TypeStep>;
+  /** The hero headline: `clamp(min, vw, max)` at the given line height. */
+  hero: {
+    lineHeight: number;
+    phone: { min: number; vw: number; max: number };
+    wide: { min: number; vw: number; max: number };
+  };
+  letterSpacing: Record<string, number>;
+  radii: { none: number; pill: number; full: number; tile: number; box: number; field: number };
+  /** Control outline width. */
+  borderWidth: number;
+  motion: {
+    duration: Record<'instant' | 'press' | 'fast' | 'medium' | 'slow' | 'roll' | 'serve' | 'moment', number>;
+    easing: Record<'out' | 'inOut' | 'spring', readonly [number, number, number, number]>;
+    pressScale: number;
+    /** Hero rally flavour: arc height in court units, ms per shot, second bounce (0 to 1). */
+    rally: { peak: number; shot: number; hop: number };
+  };
 };
+
+// ---------------------------------------------------------------------------
+// STYLE: original (Original+), the approved style
+// ---------------------------------------------------------------------------
+
+const originalLight: SemanticColors = {
+  bg: '#FFFFFF',
+  surface: '#F3F4F0',
+  sunken: '#E7E9E3',
+  text: '#111111',
+  muted: '#5A5C57',
+  line: '#D6D8D1',
+  'line-soft': '#E8E9E4',
+  outline: '#80837B',
+  slab: '#0F1011',
+  'slab-2': '#1C1E20',
+  'slab-3': '#2A2D2F',
+  'slab-line': '#34373A',
+  'slab-edge': '#0F1011',
+  'on-slab': '#FFFFFF',
+  'on-slab-muted': '#ADB0A9',
+  court: '#1F4FD1',
+  'court-deep': '#15389C',
+  'court-kit': '#2C60E6',
+  'court-line': '#FFFFFF',
+  'court-net': '#0A0F1E',
+  'court-shadow': '#061B5C',
+  'hero-tex': '#1B45B8',
+  'court-ink': '#1F4FD1',
+  'court-mark': '#1F4FD1',
+  'on-court': '#FFFFFF',
+  'on-court-muted': '#DDE6FF',
+  ball: '#DDF33B',
+  'ball-hi': '#F6FF9C',
+  'ball-lo': '#9FB312',
+  'ball-hole': '#7E8F0B',
+  'on-ball': '#111111',
+  live: '#D30005',
+  'live-fill': '#D30005',
+  'on-live': '#FFFFFF',
+  'live-slab': '#FF6A60',
+  ok: '#15724A',
+  'ok-fill': '#15724A',
+  'on-ok': '#FFFFFF',
+  'ok-slab': '#5FD39A',
+  warn: '#8A4B00',
+  'warn-slab': '#FFB84D',
+  online: '#7DE3A8',
+  'online-fill': '#10301F',
+  'offline-fill': '#3A2A08',
+  'side-a': '#3C6CF0',
+  'side-b': '#FFFFFF',
+  'zone-b': '#2A2D2E',
+  focus: '#1F4FD1',
+  play: '#1F4FD1',
+  'play-tint': '#E6EDFD',
+  builds: '#15724A',
+  'builds-tint': '#E4F3EA',
+  events: '#A05600',
+  'events-tint': '#FDF3E6',
+  venues: '#6638CC',
+  'venues-tint': '#F0E9FC',
+};
+
+const originalDark: SemanticColors = {
+  ...originalLight,
+  bg: '#0C0E0F',
+  surface: '#17191A',
+  sunken: '#212425',
+  text: '#F1F2ED',
+  muted: '#A4A7A0',
+  line: '#2C3031',
+  'line-soft': '#1F2324',
+  outline: '#777B74',
+  slab: '#000000',
+  'slab-2': '#151718',
+  'slab-3': '#232627',
+  'slab-line': '#2D3032',
+  'slab-edge': '#2D3032',
+  'court-ink': '#8FA8FF',
+  'court-mark': '#4B78F0',
+  live: '#FF5F57',
+  ok: '#4CC088',
+  warn: '#F0B35A',
+  focus: '#8FB1FF',
+  play: '#8FA8FF',
+  'play-tint': '#111B38',
+  builds: '#4CCB8C',
+  'builds-tint': '#0E2A1D',
+  events: '#F0B050',
+  'events-tint': '#33230A',
+  venues: '#B69CFF',
+  'venues-tint': '#221A3D',
+};
+
+const original = {
+  name: 'Original+',
+  colors: { light: originalLight, dark: originalDark },
+  staticColors: {
+    paper: '#FFFFFF',
+    ink: '#111111',
+  },
+  pillarArt: {
+    play: { sur: '#15389C', play: '#1F4FD1', kit: '#2C60E6' },
+    builds: { sur: '#0E5236', play: '#15724A', kit: '#1F8A5C' },
+    events: { sur: '#7A4200', play: '#A05600', kit: '#BA6C0C' },
+    venues: { sur: '#472498', play: '#6638CC', kit: '#7B50DE' },
+  },
+  // One family name per weight, as loaded by expo-font (src/theme/fonts.ts).
+  fonts: {
+    display: 'BigShouldersDisplay_700Bold',
+    displayBlack: 'BigShouldersDisplay_900Black',
+    text: 'InstrumentSans_400Regular',
+    textSemibold: 'InstrumentSans_600SemiBold',
+    textBold: 'InstrumentSans_700Bold',
+  },
+  fontFallbacks: {
+    display: ['Arial Narrow', 'Roboto Condensed', 'Impact', 'sans-serif'],
+    text: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+  },
+  // [fontSize, lineHeight] in px. Text sizes are the demo's UI sizes; display
+  // sizes are its Big Shoulders Display sizes (leading about 0.9 to 1).
+  typeScale: {
+    '2xs': [11.5, 15],
+    xs: [12.5, 17],
+    sm: [13.5, 19],
+    base: [14.5, 20],
+    md: [15, 22],
+    lg: [16, 24],
+    xl: [17, 21],
+    'display-2xs': [15, 15],
+    'display-xs': [17, 17],
+    'display-sm': [19, 19],
+    'display-md': [24, 24],
+    /** Card titles, tile headings, stat numbers. */
+    'display-card': [27, 27],
+    /** Section heads (36 from md). */
+    'display-section': [31, 31],
+    'display-section-md': [36, 36],
+    /** Score call. */
+    'display-lg': [34, 34],
+    /** Date stamps, player rating. */
+    'display-stamp': [44, 38],
+    /** View titles (60 from lg). */
+    'display-title': [46, 44],
+    'display-xl': [60, 57],
+    /** The game-won panel. */
+    'display-moment': [64, 58],
+    /** The scoreboard's points. */
+    'display-score': [104, 94],
+    /** The referee's points. */
+    'display-ref': [148, 133],
+    /** The hero headline's smallest size; the Hero computes the clamp. */
+    'display-hero': [86, 72],
+  },
+  hero: {
+    lineHeight: 0.83,
+    phone: { min: 86, vw: 27.6, max: 212 },
+    wide: { min: 132, vw: 11.6, max: 188 },
+  },
+  letterSpacing: {
+    tight: -0.5,
+    normal: 0,
+    display: 0.1,
+    wide: 0.5,
+    wider: 1,
+    widest: 2,
+  },
+  // Pills for every control; tiles, score boxes, inputs and sheets square.
+  radii: { none: 0, pill: 999, full: 9999, tile: 0, box: 0, field: 0 },
+  borderWidth: 1.5,
+  motion: {
+    duration: {
+      instant: 0,
+      press: 130,
+      fast: 170,
+      medium: 260,
+      slow: 420,
+      roll: 380,
+      serve: 520,
+      moment: 1200,
+    },
+    easing: {
+      out: [0.23, 1, 0.32, 1],
+      inOut: [0.77, 0, 0.175, 1],
+      spring: [0.34, 1.45, 0.5, 1],
+    },
+    pressScale: 0.97,
+    rally: { peak: 4.2, shot: 720, hop: 0.3 },
+  },
+} as const satisfies StyleTokens;
+
+/** Every registered style. Add a block with the same shape to add a style. */
+export const styles = { original } as const;
+
+export type StyleName = keyof typeof styles;
+
+/** The style on screen. */
+export const activeStyle: StyleName = 'original';
+
+const active = styles[activeStyle];
+
+// ---------------------------------------------------------------------------
+// Flat exports of the active style: components and Tailwind read these
+// ---------------------------------------------------------------------------
+
+export const colors: Record<ColorScheme, SemanticColors> = active.colors;
 
 export const semanticColorNames = Object.keys(colors.light) as SemanticColorName[];
 
-/**
- * Colours that stay the same in both themes, for fills that must not flip:
- * `bg-play-solid text-on-accent`, `text-venues-bright` on the slab.
- */
-export const staticColors = {
-  'play-solid': pillars.play.solid,
-  'play-bright': pillars.play.bright,
-  'builds-solid': pillars.builds.solid,
-  'builds-bright': pillars.builds.bright,
-  'events-solid': pillars.events.solid,
-  'events-bright': pillars.events.bright,
-  'venues-solid': pillars.venues.solid,
-  'venues-bright': pillars.venues.bright,
+/** Colours that stay the same in both themes: `bg-paper text-ink` (white pill, white tag). */
+export const staticColors = active.staticColors;
+
+export const pillarArt = active.pillarArt;
+
+export type PillarName = keyof typeof pillarArt;
+
+export const pillarNames = Object.keys(pillarArt) as PillarName[];
+
+/** Brand constants that never change with the theme (PWA manifest, icons). */
+export const brand = {
+  nearBlack: '#111111',
+  court: colors.light.court,
+  ball: colors.light.ball,
+  white: '#FFFFFF',
 } as const;
 
 /**
- * Font family names as loaded by expo-font (`src/theme/fonts.ts`). One family
- * name per weight, because Android cannot synthesise weights for a custom font.
- * Pick the weight by picking the family: never combine these with `font-bold`.
+ * Font family names as loaded by expo-font. One family per weight, because
+ * Android cannot synthesise weights for a custom font. Pick the weight by
+ * picking the family: never combine these with `font-bold`.
  */
-export const fonts = {
-  display: 'BigShoulders_700Bold',
-  displayHeavy: 'BigShoulders_800ExtraBold',
-  displayBlack: 'BigShoulders_900Black',
-  text: 'InstrumentSans_400Regular',
-  textMedium: 'InstrumentSans_500Medium',
-  textSemibold: 'InstrumentSans_600SemiBold',
-  textBold: 'InstrumentSans_700Bold',
-} as const;
+export const fonts = active.fonts;
 
-/** Web fallback stacks, from the prototype. Native uses the first family only. */
-export const fontFallbacks = {
-  display: ['Arial Narrow', 'Impact', 'sans-serif'],
-  text: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-} as const;
+export const fontFallbacks = active.fontFallbacks;
 
-/**
- * Type scale in px: `[fontSize, lineHeight]`. Text sizes are the prototype's UI
- * sizes; display sizes are its Big Shoulders sizes (tight leading, about 0.95-1).
- * Tailwind classes: `text-sm`, `text-display-lg` ...
- */
-export const typeScale = {
-  '2xs': [11, 14],
-  xs: [12, 16],
-  sm: [13, 18],
-  base: [14, 20],
-  md: [15, 22],
-  lg: [16, 24],
-  xl: [18, 26],
-  'display-xs': [16, 18],
-  'display-sm': [20, 20],
-  'display-md': [24, 24],
-  'display-lg': [28, 28],
-  'display-xl': [40, 38],
-  'display-2xl': [60, 54],
-  'display-hero': [96, 82],
-} as const satisfies Record<string, readonly [number, number]>;
+/** Tabular lining figures for every number. */
+export const numericFontVariant = ['tabular-nums', 'lining-nums'] as const;
+
+export const typeScale = active.typeScale;
 
 export type TypeSize = keyof typeof typeScale;
 
-/** Letter spacing in px (prototype values). Tailwind classes: `tracking-wide` ... */
-export const letterSpacing = {
-  tight: -0.5,
-  normal: 0,
-  wide: 0.5,
-  wider: 1,
-  widest: 2,
-} as const;
+export const hero = active.hero;
 
-/** Spacing follows a 4px grid; Tailwind's default scale (`p-4` = 16px) is kept. */
+/** The hero headline size for a viewport width: CSS `clamp(min, vw, max)`. */
+export function heroFontSize(viewportWidth: number, wide = viewportWidth >= breakpoints.lg): number {
+  const step = wide ? hero.wide : hero.phone;
+  return Math.round(Math.min(step.max, Math.max(step.min, (viewportWidth * step.vw) / 100)));
+}
+
+export const letterSpacing = active.letterSpacing;
+
+/** Spacing follows a 4 px grid; Tailwind's default scale (`p-4` = 16 px) is kept. */
 export const spacing = {
   unit: 4,
+  steps: [8, 12, 16, 24, 40],
   /** Horizontal page gutter per breakpoint. */
   gutter: { base: 16, md: 24, lg: 32 },
   /** Smallest comfortable touch target. */
   touchTarget: 44,
-  /** Prototype control heights. */
-  controlHeight: { sm: 36, md: 48, lg: 56 },
+  /** Control heights: small pill, pill, slide to confirm. */
+  controlHeight: { sm: 44, md: 48, lg: 60 },
+  /** Top bar height (60 from lg) and phone tab bar height. */
+  barHeight: { base: 56, lg: 60 },
+  tabBarHeight: 60,
+  /** Side rail width from lg. */
+  sideRailWidth: 216,
   /** Readable maximum content width on wide screens. */
-  maxContentWidth: 1200,
+  maxContentWidth: 1160,
 } as const;
 
-/**
- * Square corners everywhere (L-04). The only exceptions, as in the prototype:
- * true circles (avatars, dots, the ball) and pill-shaped controls (buttons,
- * chips, tags, segmented controls, search, switches, badges, toasts).
- */
-export const radii = {
-  none: 0,
-  pill: 9999,
-  full: 9999,
-} as const;
+/** Square corners for tiles, boxes and fields; pills for controls; circles. */
+export const radii = active.radii;
+
+export const borderWidth = active.borderWidth;
 
 /** Phone-first breakpoints (min-width, px). */
 export const breakpoints = {
@@ -287,14 +428,12 @@ export const breakpoints = {
 
 export type Breakpoint = keyof typeof breakpoints;
 
-/** Motion: durations in ms. All of it collapses under "reduce motion". */
-export const motion = {
-  duration: { instant: 0, fast: 120, base: 150, slow: 400 },
-  easing: {
-    standard: [0.2, 0, 0, 1],
-    exit: [0.4, 0, 1, 1],
-  },
-} as const;
+/** Motion: durations in ms and cubic-bezier easings. All of it collapses under "reduce motion". */
+export const motion = active.motion;
+
+export type DurationName = keyof typeof motion.duration;
+
+export type EasingName = keyof typeof motion.easing;
 
 // ---------------------------------------------------------------------------
 // Helpers (pure, dependency-free)
@@ -335,6 +474,11 @@ export function cssVariables(scheme: ColorScheme): Record<string, string> {
     out[colorVarName(name)] = hexToChannels(palette[name]);
   }
   return out;
+}
+
+/** CSS `cubic-bezier(...)` string of an easing token (web transitions). */
+export function cubicBezier(name: EasingName): string {
+  return `cubic-bezier(${motion.easing[name].join(',')})`;
 }
 
 /** WCAG 2 relative luminance of a hex colour. */

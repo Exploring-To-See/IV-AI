@@ -17,6 +17,7 @@ const jiti = require('jiti')(__filename);
 const tokens = jiti('./src/theme/tokens.ts');
 
 const {
+  borderWidth,
   breakpoints,
   cssVariables,
   fontFallbacks,
@@ -24,6 +25,7 @@ const {
   letterSpacing,
   radii,
   semanticColorNames,
+  spacing,
   staticColors,
   typeScale,
 } = tokens;
@@ -54,6 +56,9 @@ module.exports = {
     borderRadius: {
       none: px(radii.none),
       DEFAULT: px(radii.none),
+      tile: px(radii.tile),
+      box: px(radii.box),
+      field: px(radii.field),
       pill: px(radii.pill),
       full: px(radii.full),
     },
@@ -62,10 +67,8 @@ module.exports = {
     fontFamily: {
       // One family per weight: choose the weight by choosing the family.
       display: displayStack(fonts.display),
-      'display-heavy': displayStack(fonts.displayHeavy),
       'display-black': displayStack(fonts.displayBlack),
       sans: textStack(fonts.text),
-      'sans-medium': textStack(fonts.textMedium),
       'sans-semibold': textStack(fonts.textSemibold),
       'sans-bold': textStack(fonts.textBold),
     },
@@ -78,14 +81,20 @@ module.exports = {
       ...staticColors,
     },
     extend: {
+      borderWidth: {
+        control: px(borderWidth),
+      },
       maxWidth: {
-        content: px(tokens.spacing.maxContentWidth),
+        content: px(spacing.maxContentWidth),
       },
       minHeight: {
-        touch: px(tokens.spacing.touchTarget),
+        touch: px(spacing.touchTarget),
       },
       minWidth: {
-        touch: px(tokens.spacing.touchTarget),
+        touch: px(spacing.touchTarget),
+      },
+      width: {
+        rail: px(spacing.sideRailWidth),
       },
     },
   },

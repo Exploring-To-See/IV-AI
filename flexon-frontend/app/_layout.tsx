@@ -23,7 +23,7 @@ function Navigation({ children }: { children: ReactNode }) {
       dark: scheme === 'dark',
       colors: {
         ...DefaultTheme.colors,
-        primary: colors.accent,
+        primary: colors.court,
         // Transparent: the page background comes from the theme classes, so the
         // static HTML carries no hard-coded light colour.
         background: 'transparent',
@@ -34,9 +34,9 @@ function Navigation({ children }: { children: ReactNode }) {
       },
       fonts: {
         regular: { fontFamily: fonts.text, fontWeight: '400' as const },
-        medium: { fontFamily: fonts.textMedium, fontWeight: '400' as const },
+        medium: { fontFamily: fonts.textSemibold, fontWeight: '400' as const },
         bold: { fontFamily: fonts.textBold, fontWeight: '400' as const },
-        heavy: { fontFamily: fonts.display, fontWeight: '400' as const },
+        heavy: { fontFamily: fonts.displayBlack, fontWeight: '400' as const },
       },
     }),
     [scheme, colors],

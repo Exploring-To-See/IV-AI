@@ -3,6 +3,9 @@ module.exports = {
   preset: 'jest-expo',
   roots: ['<rootDir>/src', '<rootDir>/app'],
   testMatch: ['**/*.test.ts', '**/*.test.tsx'],
+  // Reanimated 4 and Worklets run their web implementation under Jest.
+  resolver: 'react-native-reanimated/jest/resolver',
+  setupFilesAfterEnv: ['<rootDir>/src/test/setup.ts'],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
   },

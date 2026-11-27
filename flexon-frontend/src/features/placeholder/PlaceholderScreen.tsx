@@ -54,10 +54,10 @@ function ThemeSwitch() {
             onPress={() => setPreference(option)}
             className={cx(
               'min-h-touch justify-center rounded-pill border px-4',
-              selected ? 'border-accent bg-accent' : 'border-line bg-surface',
+              selected ? 'border-court bg-court' : 'border-line bg-surface',
             )}
           >
-            <Text variant="label" tone={selected ? 'on-accent' : 'default'}>
+            <Text variant="label" tone={selected ? 'on-court' : 'default'}>
               {option}
             </Text>
           </Pressable>

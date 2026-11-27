@@ -1,34 +1,78 @@
 import { Text as RNText, type TextProps as RNTextProps } from 'react-native';
 
+import { numericFontVariant } from '@/theme';
+
 import { cx } from './cx';
 
-/** Each variant fixes family (which is also the weight), size and leading. */
+/**
+ * Each variant fixes family (which is also the weight), size and leading.
+ * Display variants are Big Shoulders Display and always use tabular lining figures.
+ */
 const variants = {
-  hero: 'font-display-black text-display-2xl md:text-display-hero uppercase tracking-tight',
-  'display-2xl': 'font-display text-display-2xl',
+  /** The hero headline at its phone size; `Hero` sets the fluid size. */
+  hero: 'font-display-black text-display-hero uppercase',
+  /** View titles: 46, 60 from lg. */
+  title: 'font-display text-display-title lg:text-display-xl',
+  /** Section heads: 31, 36 from md. */
+  section: 'font-display text-display-section md:text-display-section-md',
+  /** Card and tile headings. */
+  card: 'font-display text-display-card',
   'display-xl': 'font-display text-display-xl',
   'display-lg': 'font-display text-display-lg',
   'display-md': 'font-display text-display-md',
   'display-sm': 'font-display text-display-sm',
   'display-xs': 'font-display text-display-xs',
+  'display-2xs': 'font-display text-display-2xs',
+  stamp: 'font-display-black text-display-stamp',
+  score: 'font-display-black text-display-score',
   'body-lg': 'font-sans text-lg',
-  body: 'font-sans text-base',
-  'body-strong': 'font-sans-semibold text-base',
+  body: 'font-sans text-md',
+  'body-sm': 'font-sans text-sm',
+  'body-strong': 'font-sans-bold text-md',
   label: 'font-sans-semibold text-sm',
-  caption: 'font-sans text-xs',
+  'label-strong': 'font-sans-bold text-sm',
+  meta: 'font-sans text-xs',
+  'meta-strong': 'font-sans-bold text-xs',
+  caption: 'font-sans text-2xs',
   overline: 'font-sans-bold text-2xs uppercase tracking-wider',
 } as const;
+
+const displayVariants = new Set<TextVariant>([
+  'hero',
+  'title',
+  'section',
+  'card',
+  'display-xl',
+  'display-lg',
+  'display-md',
+  'display-sm',
+  'display-xs',
+  'display-2xs',
+  'stamp',
+  'score',
+]);
 
 const tones = {
   default: 'text-text',
   muted: 'text-muted',
-  accent: 'text-accent-text',
+  court: 'text-court-ink',
+  /** Alias of `court`: blue as text on the page. */
+  accent: 'text-court-ink',
   live: 'text-live',
-  success: 'text-success',
+  ok: 'text-ok',
+  warn: 'text-warn',
   ball: 'text-ball',
   'on-slab': 'text-on-slab',
   'on-slab-muted': 'text-on-slab-muted',
-  'on-accent': 'text-on-accent',
+  'live-slab': 'text-live-slab',
+  'ok-slab': 'text-ok-slab',
+  'warn-slab': 'text-warn-slab',
+  'on-court': 'text-on-court',
+  'on-court-muted': 'text-on-court-muted',
+  'on-ball': 'text-on-ball',
+  'on-live': 'text-on-live',
+  ink: 'text-ink',
+  inherit: '',
   play: 'text-play',
   builds: 'text-builds',
   events: 'text-events',
@@ -43,8 +87,12 @@ export type TextProps = RNTextProps & {
   tone?: TextTone;
   /** Marks the text as a heading for assistive technology (h1-h6 on web). */
   heading?: 1 | 2 | 3 | 4 | 5 | 6;
+  /** Tabular lining figures for a text variant that shows numbers. Display variants always have them. */
+  numeric?: boolean;
   className?: string;
 };
+
+const numericStyle = { fontVariant: [...numericFontVariant] };
 
 /**
  * The only Text the web app uses: it guarantees a token font, size and colour.
@@ -55,14 +103,18 @@ export function Text({
   variant = 'body',
   tone = 'default',
   heading,
+  numeric,
   className,
+  style,
   ...rest
 }: TextProps) {
+  const tabular = numeric || displayVariants.has(variant);
   return (
     <RNText
       role={heading ? 'heading' : undefined}
       aria-level={heading}
       className={cx(variants[variant], tones[tone], className)}
+      style={tabular ? [numericStyle, style] : style}
       {...rest}
     />
   );
