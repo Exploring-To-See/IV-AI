@@ -1,4 +1,4 @@
-import { ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { kit } from '@/copy/en';
 
@@ -19,7 +19,12 @@ export type BracketMatch = {
 
 export type BracketRound = { name: string; matches: readonly BracketMatch[] };
 
-export type BracketProps = { rounds: readonly BracketRound[]; testID?: string };
+export type BracketProps = {
+  rounds: readonly BracketRound[];
+  /** Makes each match a link (to the match view). The match's `id` is passed. */
+  onPressMatch?: (id: string) => void;
+  testID?: string;
+};
 
 function Entry({ entry, decided }: { entry: BracketEntry | null; decided: boolean }) {
   const lost = decided && entry !== null && !entry.won;
@@ -43,7 +48,7 @@ function Entry({ entry, decided }: { entry: BracketEntry | null; decided: boolea
 }
 
 /** A knockout draw: rounds side by side (scrolls sideways on phones), each match a square card. */
-export function Bracket({ rounds, testID }: BracketProps) {
+export function Bracket({ rounds, onPressMatch, testID }: BracketProps) {
   return (
     <ScrollView testID={testID} horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-6 pb-2">
       {rounds.map((round, r) => (
@@ -55,11 +60,14 @@ export function Bracket({ rounds, testID }: BracketProps) {
             {round.matches.map((m) => {
               const decided = Boolean(m.a?.won || m.b?.won);
               return (
-                <View
+                <Pressable
                   key={m.id}
-                  role="listitem"
-                  accessibilityLabel={`${m.a?.name ?? kit.bracket.tbd} v ${m.b?.name ?? kit.bracket.tbd}${m.when ? `, ${m.when}` : ''}`}
-                  className={cx('relative rounded-tile bg-surface py-1', m.live && 'border-2 border-ball')}
+                  role={onPressMatch ? 'link' : 'listitem'}
+                  disabled={!onPressMatch}
+                  onPress={onPressMatch ? () => onPressMatch(m.id) : undefined}
+                  testID={testID ? `${testID}-${m.id}` : undefined}
+                  accessibilityLabel={`${m.a?.name ?? kit.bracket.tbd} v ${m.b?.name ?? kit.bracket.tbd}${m.live ? `, ${kit.status.live}` : ''}${m.when ? `, ${m.when}` : ''}`}
+                  className={cx('relative rounded-tile bg-surface py-1', m.live && 'border-2 border-ball', onPressMatch && 'min-h-touch')}
                 >
                   <Entry entry={m.a} decided={decided} />
                   <View className="mx-3 h-px bg-line" />
@@ -74,7 +82,7 @@ export function Bracket({ rounds, testID }: BracketProps) {
                     </Text>
                   ) : null}
                   {r < rounds.length - 1 ? <View aria-hidden className="absolute -right-6 top-1/2 h-px w-6 bg-line" /> : null}
-                </View>
+                </Pressable>
               );
             })}
           </View>

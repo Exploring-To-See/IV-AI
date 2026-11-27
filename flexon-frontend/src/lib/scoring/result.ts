@@ -5,10 +5,17 @@ import { gamesNeeded } from './replay';
 
 /** The result of a finished match, or null while it is live. This is what "Confirm result" stores. */
 export function resultOf(
-  state: Pick<MatchState, 'winner' | 'games' | 'gamesWon'>,
+  state: Pick<MatchState, 'winner' | 'games' | 'gamesWon'> & Partial<Pick<MatchState, 'outcome' | 'outcomeReason'>>,
 ): MatchResult | null {
   if (state.winner === null) return null;
-  return { winner: state.winner, games: state.games, gamesWon: state.gamesWon, walkover: false };
+  return {
+    winner: state.winner,
+    games: state.games,
+    gamesWon: state.gamesWon,
+    walkover: false,
+    outcome: state.outcome ?? 'played',
+    reason: state.outcomeReason ?? null,
+  };
 }
 
 /**
@@ -27,6 +34,28 @@ export function walkoverResult(
     games: Array.from({ length: needed }, (): Pair => [game[0], game[1]]),
     gamesWon: winner === 0 ? [needed, 0] : [0, needed],
     walkover: true,
+    outcome: 'walkover',
+    reason: null,
+  };
+}
+
+/**
+ * A withdrawal from the bracket (23.B.4): every game of a match not played is
+ * written 0–0 and the opponent goes through. In a round robin the withdrawn
+ * side's results leave the table (15.B.4.a, `standings`).
+ */
+export function withdrawalResult(
+  winner: Side,
+  rules: Pick<ScoringRules, 'bestOf'>,
+  reason: string,
+): MatchResult {
+  return {
+    winner,
+    games: Array.from({ length: gamesNeeded(rules) }, (): Pair => [0, 0]),
+    gamesWon: [0, 0],
+    walkover: true,
+    outcome: 'withdrawn',
+    reason,
   };
 }
 
@@ -35,6 +64,7 @@ interface Summarised {
   games: readonly Pair[];
   gamesWon: Pair;
   walkover?: boolean;
+  outcome?: MatchResult['outcome'] | null;
 }
 
 /**
@@ -44,18 +74,29 @@ interface Summarised {
 export function summary(result: Summarised, names: readonly [string, string]): string | null {
   const { winner } = result;
   if (winner === null) return null;
-  if (result.walkover) return `${names[winner]} won by walkover`;
   const loser: Side = winner === 0 ? 1 : 0;
+  if (result.outcome === 'withdrawn') return `${names[winner]} won, ${names[loser]} withdrew`;
+  if (result.outcome === 'match_forfeit') return `${names[winner]} won by forfeit`;
+  if (result.walkover) return `${names[winner]} won by walkover`;
   const scores = [result.gamesWon, ...result.games].map(
     (pair) => `${pair[winner]}${SCORE_DASH}${pair[loser]}`,
   );
-  return `${names[winner]} won ${scores.join(', ')}`;
+  const retired = result.outcome === 'retired' ? `, ${names[loser]} retired` : '';
+  return `${names[winner]} won ${scores.join(', ')}${retired}`;
 }
 
-/** True when a game can end on this score: at the target, or exactly the winning lead past it. */
-function isFinalScore(score: Pair, rules: Pick<ScoringRules, 'target' | 'winBy'>): boolean {
+type FinalRules = Pick<ScoringRules, 'target' | 'winBy' | 'goldenPointAt'>;
+
+/**
+ * True when a game can end on this score: at the target, or exactly the
+ * winning lead past it; with a golden point, one point past the golden score
+ * (IPA FAQ Q16).
+ */
+function isFinalScore(score: Pair, rules: FinalRules): boolean {
   const [high, low] = score[0] > score[1] ? score : [score[1], score[0]];
   const lead = high - low;
+  const golden = rules.goldenPointAt;
+  if (golden !== undefined && low >= golden) return low === golden && high === golden + 1 && high >= rules.target;
   if (high < rules.target || lead < rules.winBy) return false;
   return high === rules.target || (lead === rules.winBy && rules.winBy > 1);
 }
@@ -68,7 +109,7 @@ function isFinalScore(score: Pair, rules: Pick<ScoringRules, 'target' | 'winBy'>
  */
 export function resultFromGames(
   games: readonly Pair[],
-  rules: Pick<ScoringRules, 'target' | 'winBy' | 'bestOf'>,
+  rules: FinalRules & Pick<ScoringRules, 'bestOf'>,
 ): GamesCheck {
   const needed = gamesNeeded(rules);
   const gamesWon: Pair = [0, 0];
@@ -89,6 +130,8 @@ export function resultFromGames(
       games: games.map((g): Pair => [g[0], g[1]]),
       gamesWon,
       walkover: false,
+      outcome: 'played',
+      reason: null,
     },
   };
 }

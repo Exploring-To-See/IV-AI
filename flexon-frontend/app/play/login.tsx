@@ -1,3 +1,3 @@
-import { PlayLoginScreen } from '@/features/play/PlayLoginScreen';
+import { LoginScreen } from '@/features/play/account/LoginScreen';
 
-export default PlayLoginScreen;
+export default LoginScreen;

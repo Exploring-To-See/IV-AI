@@ -1,3 +1,3 @@
-import { PlayMatchesScreen } from '@/features/play/PlayMatchesScreen';
+import { MatchesScreen } from '@/features/play/match/MatchesScreen';
 
-export default PlayMatchesScreen;
+export default MatchesScreen;

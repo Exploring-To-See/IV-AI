@@ -9,14 +9,7 @@ import type {
 } from '@/contract/rules';
 
 import { sumGames } from './standings';
-import { buildTable, type Criterion } from './table';
-
-const LEAGUE_CRITERIA: readonly Criterion[] = [
-  ['matchDiff', 'match_difference'],
-  ['gameDiff', 'game_difference'],
-  ['pointDiff', 'point_difference'],
-  ['pointsFor', 'points_scored'],
-];
+import { buildTable } from './table';
 
 const leader = (pair: Pair): Side | null => (pair[0] === pair[1] ? null : pair[0] > pair[1] ? 0 : 1);
 
@@ -42,8 +35,9 @@ export function tieResult(matches: readonly MatchResult[]): TieResult {
 
 /**
  * The league table from finished ties (C-30). Two points a tie win by default.
- * Level teams: head to head when exactly two are level, then match difference,
- * game difference, point difference, points scored, the organiser's order.
+ * Level teams follow the same official order as a group (15.B.4, D-21): head
+ * to head in ties among all the level teams, then rally points over every
+ * game of every tie; match and game difference are shown but not used.
  */
 export function leagueStandings(
   teamIds: readonly string[],
@@ -60,5 +54,5 @@ export function leagueStandings(
       points: result.points,
     };
   });
-  return buildTable(teamIds, contests, LEAGUE_CRITERIA, options);
+  return buildTable(teamIds, contests, options);
 }

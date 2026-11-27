@@ -1,3 +1,3 @@
-import { PlayMeScreen } from '@/features/play/PlayMeScreen';
+import { MeScreen } from '@/features/play/account/MeScreen';
 
-export default PlayMeScreen;
+export default MeScreen;

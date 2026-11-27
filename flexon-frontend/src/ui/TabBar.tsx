@@ -66,7 +66,7 @@ export function TabBar({ items, activeKey, onChange, testID }: NavProps) {
           index={index}
           count={items.length}
           trackClassName="left-0 right-0 -top-px h-[3px]"
-          className="mx-[30%] bg-text"
+          innerClassName="mx-[30%] bg-text"
         />
       </View>
     </View>
@@ -76,10 +76,12 @@ export function TabBar({ items, activeKey, onChange, testID }: NavProps) {
 export type SideRailProps = NavProps & {
   /** Two short lines at the foot: the event and the place. */
   footer?: string;
+  /** A second group under the destinations, with its own small heading (the FLEXON pillars on Play). */
+  secondary?: { label: string; items: readonly NavItem[]; onChange: (key: string) => void };
 };
 
 /** The side rail from lg: the same destinations as pills; the active one is solid. */
-export function SideRail({ items, activeKey, onChange, footer, testID }: SideRailProps) {
+export function SideRail({ items, activeKey, onChange, footer, secondary, testID }: SideRailProps) {
   return (
     <View
       testID={testID}
@@ -106,6 +108,27 @@ export function SideRail({ items, activeKey, onChange, footer, testID }: SideRai
           </Pressable>
         );
       })}
+      {secondary ? (
+        <View role="group" accessibilityLabel={secondary.label} className="mt-4 border-t border-line pt-4">
+          <Text variant="overline" tone="muted" className="mb-1.5 px-3.5">
+            {secondary.label}
+          </Text>
+          {secondary.items.map((item) => (
+            <Pressable
+              key={item.key}
+              role="link"
+              accessibilityLabel={item.label}
+              onPress={() => secondary.onChange(item.key)}
+              className="h-11 w-full flex-row items-center gap-3 rounded-pill px-3.5"
+            >
+              <Icon name={item.icon} size={18} tone="muted" />
+              <Text variant="label" tone="muted" className="flex-1">
+                {item.label}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
       <View className="flex-1" />
       {footer ? (
         <Text variant="meta" tone="muted" className="px-3.5 leading-[19px]">

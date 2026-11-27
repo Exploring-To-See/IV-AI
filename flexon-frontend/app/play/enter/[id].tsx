@@ -1,12 +1,11 @@
-import { tournamentIds } from '@/features/placeholder';
-import { PlayEnterScreen } from '@/features/play/PlayEnterScreen';
+import { EnterScreen } from '@/features/play/entry/EnterScreen';
 
 /**
- * Pre-rendered ids. Any other id still works on a hard refresh: the server
- * falls back to this route's `[id].html` shell (see scripts/serve-dist.mjs).
+ * Pre-rendered ids. Any other id still works on a hard refresh: the server falls back to this route's
+ * `[id].html` shell (see scripts/serve-dist.mjs). `?partner=<token>` opens the partner's confirmation.
  */
 export function generateStaticParams(): { id: string }[] {
-  return tournamentIds.map((id) => ({ id }));
+  return ['diwali', 'kol26', 'league1'].map((id) => ({ id }));
 }
 
-export default PlayEnterScreen;
+export default EnterScreen;

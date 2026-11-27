@@ -8,6 +8,8 @@ export interface Contest {
   matches: Pair;
   games: Pair;
   points: Pair;
+  /** The side that withdrew from the event in this contest (23.B), if any. */
+  withdrew?: Side | null;
 }
 
 export interface Tally {
@@ -28,13 +30,56 @@ export interface Tally {
   tablePoints: number;
 }
 
-export type Ranked = Tally & { rank: number; qualifies: boolean; decidedBy: TieBreak | null };
+export type Ranked = Tally & { rank: number; qualifies: boolean; decidedBy: TieBreak | null; removed: boolean };
 
-/** A column that splits level rows (higher is better) and the name it is reported under. */
-export type Criterion = readonly [
-  column: 'matchDiff' | 'gameDiff' | 'pointDiff' | 'pointsFor',
-  name: TieBreak,
-];
+/**
+ * A tie-break: its name and, for a group of tied entries, the value of each
+ * entry (higher is better). It breaks the tie when the values are not all equal.
+ */
+export type Criterion<T> = readonly [name: TieBreak, value: (group: readonly T[]) => (item: T) => number];
+
+export interface Placed<T> {
+  item: T;
+  /** What put this entry below the one above it inside the tied group; null for the first. */
+  by: TieBreak | null;
+}
+
+/**
+ * Ranks entries level on matches won (15.B.4): the first criterion that
+ * separates any of them ranks all of them; entries still level after it are
+ * ranked again from the first criterion, among themselves only. What nothing
+ * separates goes to the organiser's order, then by id (`unresolved`).
+ */
+export function rankTied<T extends { id: string }>(
+  group: readonly T[],
+  criteria: readonly Criterion<T>[],
+  manualOrder: readonly string[],
+): Placed<T>[] {
+  if (group.length <= 1) return group.map((item) => ({ item, by: null }));
+  for (const [name, valueIn] of criteria) {
+    const value = valueIn(group);
+    const levels = [...new Set(group.map(value))].sort((a, b) => b - a);
+    if (levels.length === 1) continue;
+    return levels.flatMap((level, i) =>
+      rankTied(
+        group.filter((item) => value(item) === level),
+        criteria,
+        manualOrder,
+      ).map((placed, k) => (k === 0 ? { item: placed.item, by: i === 0 ? null : name } : placed)),
+    );
+  }
+  const manual = (item: T) => {
+    const at = manualOrder.indexOf(item.id);
+    return at === -1 ? Number.POSITIVE_INFINITY : at;
+  };
+  const sorted = [...group].sort((x, y) => manual(x) - manual(y) || (x.id < y.id ? -1 : 1));
+  return sorted.map((item, i) => {
+    const above = sorted[i - 1];
+    if (!above) return { item, by: null };
+    const both = Number.isFinite(manual(above)) && Number.isFinite(manual(item));
+    return { item, by: both ? 'manual' : 'unresolved' };
+  });
+}
 
 const blank = (id: string): Tally => ({
   id,
@@ -54,30 +99,32 @@ const blank = (id: string): Tally => ({
   tablePoints: 0,
 });
 
-const pairKey = (winner: string, loser: string) => JSON.stringify([winner, loser]);
-
 /**
- * Builds a ranked table. Order: table points; head to head when exactly two
- * rows are level (audit question 7); then each criterion in turn; then the
- * organiser's order; rows nothing separates are listed by id and marked
- * `unresolved`. The result does not depend on the order of the inputs.
+ * Builds a ranked table (D-21). Order: table points (matches won); then the
+ * official tie-breaks of 15.B.4.b to f among the level entries (`rankTied`);
+ * then the organiser's order. Entries withdrawn, retired or forfeited from the
+ * event (15.B.4.a) are listed last, with none of their results counted for
+ * anyone, and never qualify. The result does not depend on the order of the inputs.
  */
 export function buildTable(
   ids: readonly string[],
   contests: readonly Contest[],
-  criteria: readonly Criterion[],
   options: StandingsOptions = {},
 ): Ranked[] {
-  const { pointsPerWin = 2, pointsPerDraw = 1, qualifiers = 2, manualOrder = [] } = options;
-  const tallies = new Map(ids.map((id) => [id, blank(id)]));
-  const beat = new Map<string, number>();
-
+  const { pointsPerWin = 2, pointsPerDraw = 1, qualifiers = 2, manualOrder = [], removed = [] } = options;
+  const known = new Set(ids);
+  const out = new Set(removed.filter((id) => known.has(id)));
   for (const contest of contests) {
-    const rows = [tallies.get(contest.sides[0]), tallies.get(contest.sides[1])] as const;
-    // A contest against an entry outside this table does not count.
-    if (!rows[0] || !rows[1]) continue;
+    const quitter = contest.withdrew === undefined || contest.withdrew === null ? null : contest.sides[contest.withdrew];
+    if (quitter !== null && known.has(quitter)) out.add(quitter);
+  }
+  const tallies = new Map(ids.filter((id) => !out.has(id)).map((id) => [id, blank(id)]));
+  // A contest against an entry outside this table, or a removed one, does not count.
+  const counted = contests.filter((c) => tallies.has(c.sides[0]) && tallies.has(c.sides[1]));
+
+  for (const contest of counted) {
     ([0, 1] as const).forEach((side) => {
-      const row = rows[side] as Tally;
+      const row = tallies.get(contest.sides[side]) as Tally;
       const other: Side = side === 0 ? 1 : 0;
       row.played += 1;
       if (contest.winner === null) row.drawn += 1;
@@ -90,13 +137,7 @@ export function buildTable(
       row.pointsFor += contest.points[side];
       row.pointsAgainst += contest.points[other];
     });
-    if (contest.winner !== null) {
-      const loser: Side = contest.winner === 0 ? 1 : 0;
-      const key = pairKey(contest.sides[contest.winner], contest.sides[loser]);
-      beat.set(key, (beat.get(key) ?? 0) + 1);
-    }
   }
-
   for (const row of tallies.values()) {
     row.matchDiff = row.matchesFor - row.matchesAgainst;
     row.gameDiff = row.gamesFor - row.gamesAgainst;
@@ -104,42 +145,51 @@ export function buildTable(
     row.tablePoints = row.won * pointsPerWin + row.drawn * pointsPerDraw;
   }
 
-  const wins = (x: Tally, y: Tally) => beat.get(pairKey(x.id, y.id)) ?? 0;
-  const manualRank = (row: Tally) => {
-    const at = manualOrder.indexOf(row.id);
-    return at === -1 ? Number.POSITIVE_INFINITY : at;
+  /** Sums, for each entry, `score` over its contests against the entries `against` names. */
+  const against = (scoreOf: (contest: Contest, side: Side) => number, opponents: (id: string) => boolean) => {
+    const totals = new Map<string, number>();
+    for (const contest of counted) {
+      ([0, 1] as const).forEach((side) => {
+        const [me, them] = [contest.sides[side], contest.sides[side === 0 ? 1 : 0]];
+        if (opponents(them)) totals.set(me, (totals.get(me) ?? 0) + scoreOf(contest, side));
+      });
+    }
+    return (row: Tally) => totals.get(row.id) ?? 0;
+  };
+  const record = (contest: Contest, side: Side) => (contest.winner === null ? 0 : contest.winner === side ? 1 : -1);
+  const margin = (contest: Contest, side: Side) => contest.points[side] - contest.points[side === 0 ? 1 : 0];
+  const among = (group: readonly Tally[]) => {
+    const members = new Set(group.map((row) => row.id));
+    return (id: string) => members.has(id);
+  };
+  /** The entries with the next-highest number of wins above the group (15.B.4.e); none for the top group. */
+  const nextHighest = (group: readonly Tally[]) => {
+    const level = (group[0] as Tally).tablePoints;
+    const above = [...tallies.values()].map((r) => r.tablePoints).filter((p) => p > level);
+    const next = Math.min(...above);
+    return (id: string) => (tallies.get(id) as Tally).tablePoints === next;
   };
 
-  /** Negative when `x` goes above `y`, and the reason. Never zero: ids are unique. */
-  const compare = (x: Tally, y: Tally, level: number): [number, TieBreak] => {
-    if (level === 2 && wins(x, y) !== wins(y, x)) return [wins(y, x) - wins(x, y), 'head_to_head'];
-    for (const [column, name] of criteria) {
-      if (x[column] !== y[column]) return [y[column] - x[column], name];
-    }
-    const [mx, my] = [manualRank(x), manualRank(y)];
-    if (Number.isFinite(mx) && Number.isFinite(my)) return [mx - my, 'manual'];
-    if (mx !== my) return [mx < my ? -1 : 1, 'unresolved'];
-    return [x.id < y.id ? -1 : 1, 'unresolved'];
-  };
+  const criteria: readonly Criterion<Tally>[] = [
+    ['head_to_head', (group) => against(record, among(group))],
+    ['point_difference', () => (row) => row.pointDiff],
+    ['head_to_head_point_difference', (group) => against(margin, among(group))],
+    ['next_highest_point_difference', (group) => against(margin, nextHighest(group))],
+    ['points_scored', () => (row) => row.pointsFor],
+  ];
 
   const byPoints = new Map<number, Tally[]>();
   for (const row of tallies.values()) {
     byPoints.set(row.tablePoints, [...(byPoints.get(row.tablePoints) ?? []), row]);
   }
-
   const ranked: Ranked[] = [];
   for (const points of [...byPoints.keys()].sort((a, b) => b - a)) {
-    const level = byPoints.get(points) as Tally[];
-    const sorted = [...level].sort((x, y) => compare(x, y, level.length)[0]);
-    sorted.forEach((row, i) => {
-      const above = sorted[i - 1];
-      ranked.push({
-        ...row,
-        rank: ranked.length + 1,
-        qualifies: ranked.length < qualifiers,
-        decidedBy: above ? compare(above, row, level.length)[1] : null,
-      });
-    });
+    for (const { item, by } of rankTied(byPoints.get(points) as Tally[], criteria, manualOrder)) {
+      ranked.push({ ...item, rank: ranked.length + 1, qualifies: ranked.length < qualifiers, decidedBy: by, removed: false });
+    }
+  }
+  for (const id of [...out].sort()) {
+    ranked.push({ ...blank(id), rank: ranked.length + 1, qualifies: false, decidedBy: null, removed: true });
   }
   return ranked;
 }

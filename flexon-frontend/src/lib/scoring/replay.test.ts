@@ -25,6 +25,42 @@ describe('replay: start of a match', () => {
       timeoutsLeft: [2, 2],
       counted: 0,
       note: null,
+      gameFirstServer: 0,
+      startingServers: [0, 0],
+      servingPlayer: 0,
+      receivingPlayer: 0,
+      courtSides: [
+        ['right', 'left'],
+        ['right', 'left'],
+      ],
+      offCourt: [[], []],
+      setup: null,
+      ends: 0,
+      endChangeAt: null,
+      endChangeDue: false,
+      endChangePassed: false,
+      gameRallies: 0,
+      timeoutsUsed: {
+        standard: [0, 0],
+        medical: [0, 0],
+        referee: [0, 0],
+        equipment: [0, 0],
+        end_change: [0, 0],
+        between_games: [0, 0],
+      },
+      medicalTimeoutsLeft: [
+        [1, 1],
+        [1, 1],
+      ],
+      activeTimeout: null,
+      penalties: [],
+      conduct: [
+        { verbal: 0, technicalWarnings: 0, technicalFouls: 0, gameForfeit: false },
+        { verbal: 0, technicalWarnings: 0, technicalFouls: 0, gameForfeit: false },
+      ],
+      forfeits: [],
+      outcome: null,
+      outcomeReason: null,
     });
   });
 
@@ -168,11 +204,11 @@ describe('replay: which court the server serves from', () => {
     expect(courts('111000')).toEqual(['right', 'left', 'right', 'left', 'right', 'left']);
   });
 
-  it('doubles, rally scoring: by the parity of the serving side', () => {
+  it('doubles, rally scoring: right after a side out, swapping on each point (14.A.4; the prototype used parity, D-E15)', () => {
     expect(courts('0110', rules({ scoring: 'rally', target: 21 }))).toEqual([
       'left',
-      'left',
       'right',
+      'left',
       'right',
     ]);
   });
@@ -186,7 +222,7 @@ describe('replay: timeouts', () => {
   it('logs a timeout with its side, game and length and changes nothing else', () => {
     const { final } = replay(log('00a'), DOUBLES);
     expect(final.timeouts).toEqual([
-      { side: 0, at: '2026-09-30T05:31:12.000Z', game: 1, seconds: 60 },
+      { side: 0, at: '2026-09-30T05:31:12.000Z', game: 1, seconds: 60, kind: 'standard', player: null },
     ]);
     expect(final.timeoutsLeft).toEqual([1, 2]);
     expect(final.note).toBe('timeout');
@@ -211,7 +247,7 @@ describe('replay: timeouts', () => {
   it('uses the allowance and length from the rules', () => {
     const { final } = replay(log('bb'), rules({ timeoutsPerGame: 1, timeoutSeconds: 90 }));
     expect(final.timeouts).toEqual([
-      { side: 1, at: '2026-09-30T05:30:00.000Z', game: 1, seconds: 90 },
+      { side: 1, at: '2026-09-30T05:30:00.000Z', game: 1, seconds: 90, kind: 'standard', player: null },
     ]);
     expect(final.note).toBe('timeout_refused');
   });

@@ -1,6 +1,12 @@
 import { Stack } from 'expo-router';
 
-/** A plain Stack for now. Tab bars and side rails arrive with the component kit. */
+import { PlayShell } from '@/features/play/shell/PlayShell';
+
+/** Every Play view sits in the FLEXON PLAY frame: top bar, tab bar on phones, side rail from 1024 px. */
 export default function PlayLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <PlayShell>
+      <Stack screenOptions={{ headerShown: false }} />
+    </PlayShell>
+  );
 }

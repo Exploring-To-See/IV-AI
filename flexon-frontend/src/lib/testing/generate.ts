@@ -51,3 +51,41 @@ export function deepFreeze<T>(value: T): T {
   }
   return value;
 }
+
+/**
+ * A random log with every kind of event: rallies most of the time, then
+ * time-outs of every kind, penalties, end changes, starting-server changes, a
+ * setup at the start, and now and then a retirement or forfeit.
+ */
+export function randomRichLog(g: Gen, length: number): MatchEvent[] {
+  const bias = 0.3 + g.next() * 0.4;
+  const start = Date.UTC(2026, 8, 30, 5, 30, 0);
+  const side = () => g.pick([0, 1] as const);
+  const player = () => g.pick([0, 1] as const);
+  return Array.from({ length }, (_, i): MatchEvent => {
+    const base = { clientId: `x${i}`, seq: i, at: new Date(start + i * 20_000).toISOString() };
+    const roll = g.next();
+    if (i === 0 && roll < 0.5) {
+      const tossWinner = side();
+      const choice = g.pick(['serve', 'receive', 'end', 'defer'] as const);
+      const firstServer = choice === 'serve' ? tossWinner : choice === 'receive' ? (tossWinner === 0 ? 1 : 0) : side();
+      return { type: 'setup', tossWinner, choice, firstServer, ends: side(), startingServers: [player(), player()], ...base };
+    }
+    if (roll < 0.8) return { type: 'rally', winner: g.next() < bias ? 0 : 1, ...base };
+    if (roll < 0.86) {
+      const kind = g.pick(['standard', 'standard', 'medical', 'referee', 'equipment', 'end_change', 'between_games'] as const);
+      return { type: 'timeout', side: side(), kind, ...(kind === 'medical' ? { player: player() } : {}), ...base };
+    }
+    if (roll < 0.92) {
+      const level = g.pick(['verbal', 'technical_warning', 'technical_foul'] as const);
+      return { type: 'penalty', side: side(), level, reason: 'Conduct', ...base };
+    }
+    if (roll < 0.96) return { type: 'end_change', ...base };
+    if (roll < 0.985) return { type: 'game_setup', startingServers: [player(), player()], ...base };
+    const end = g.pick(['retirement', 'game_forfeit', 'game_forfeit', 'match_forfeit'] as const);
+    if (end === 'retirement') {
+      return { type: 'retirement', side: side(), reason: 'Injury', player: player(), partnerContinues: g.next() < 0.5, ...base };
+    }
+    return { type: end, side: side(), cause: g.pick(['late_arrival', 'conduct', 'other'] as const), reason: 'Forfeit', ...base };
+  });
+}

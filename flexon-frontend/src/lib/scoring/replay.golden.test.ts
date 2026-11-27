@@ -49,7 +49,7 @@ function goldenNote(state: MatchState): string | null {
   if (state.note === 'ignored') return NOTE_TEXT.ignored;
   if (state.gameEnded) return `Game ${state.gameEnded.number} to side ${'AB'[state.gameEnded.winner]}`;
   if (state.note === 'timeout' || state.note === 'timeout_refused') return state.note;
-  return NOTE_TEXT[state.note];
+  return NOTE_TEXT[state.note as keyof typeof NOTE_TEXT];
 }
 
 function asGolden(state: MatchState): GoldenState {

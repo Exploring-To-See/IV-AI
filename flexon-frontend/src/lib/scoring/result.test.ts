@@ -37,6 +37,8 @@ describe('resultOf', () => {
       games: [[15, 0]],
       gamesWon: [1, 0],
       walkover: false,
+      outcome: 'played',
+      reason: null,
     });
   });
 });
@@ -51,6 +53,8 @@ describe('walkoverResult (C-27)', () => {
       ],
       gamesWon: [0, 2],
       walkover: true,
+      outcome: 'walkover',
+      reason: null,
     });
   });
 
@@ -60,6 +64,8 @@ describe('walkoverResult (C-27)', () => {
       games: [[15, 0]],
       gamesWon: [1, 0],
       walkover: true,
+      outcome: 'walkover',
+      reason: null,
     });
   });
 
@@ -110,14 +116,14 @@ describe('resultFromGames: a corrected result from its game scores (audit questi
   it('builds the result of a best of 3 won 2–1', () => {
     expect(resultFromGames([[11, 5], [9, 11], [12, 10]], DOUBLES)).toEqual({
       ok: true,
-      result: { winner: 0, games: [[11, 5], [9, 11], [12, 10]], gamesWon: [2, 1], walkover: false },
+      result: { winner: 0, games: [[11, 5], [9, 11], [12, 10]], gamesWon: [2, 1], walkover: false, outcome: 'played', reason: null },
     });
   });
 
   it('builds the result of one game to 15 won by side B', () => {
     expect(resultFromGames([[13, 15]], SINGLES)).toEqual({
       ok: true,
-      result: { winner: 1, games: [[13, 15]], gamesWon: [0, 1], walkover: false },
+      result: { winner: 1, games: [[13, 15]], gamesWon: [0, 1], walkover: false, outcome: 'played', reason: null },
     });
   });
 

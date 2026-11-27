@@ -316,14 +316,21 @@ export function FeedSection({ onLayoutY }: SectionHook) {
 }
 
 export function TablesSection({ onLayoutY }: SectionHook) {
+  const [pressedMatch, setPressedMatch] = useState('');
   return (
     <Section id="tables" title="Standings and bracket" onLayoutY={onLayoutY}>
       <Grid cols={2}>
         <Specimen label="StandingsTable (green edge: qualifies; bold: your team)">
           <StandingsTable title="Group A, Men's doubles open" rows={standings} />
         </Specimen>
+        <Specimen label="Standings with point difference">
+          <StandingsTable title="Group B, Men's singles" showPointDiff rows={standings.map((r, i) => ({ ...r, pointDiff: 12 - i * 9 }))} />
+        </Specimen>
         <Specimen label="Bracket (scrolls sideways)">
           <Bracket rounds={bracket} />
+        </Specimen>
+        <Specimen label={`Bracket, matches as links${pressedMatch ? `: ${pressedMatch}` : ''}`}>
+          <Bracket rounds={bracket} onPressMatch={setPressedMatch} testID="catalogue-bracket-links" />
         </Specimen>
       </Grid>
     </Section>

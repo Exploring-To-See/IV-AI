@@ -51,6 +51,17 @@ export const ScoringRulesSchema = z.object({
   timeoutsPerGame: count.default(2),
   /** Length of a timeout in seconds (audit question 12: 60). */
   timeoutSeconds: count.default(60),
+  /**
+   * Score at which the ends change in a one-game match or the deciding game
+   * (21.B). Absent: from the target (4 for 7, 6 for 11, 8 for 15, 11 for 21).
+   * Null: never during a game.
+   */
+  endChangeAt: z.number().int().min(1).nullable().optional(),
+  /**
+   * Golden point (IPA FAQ Q16): at this score each, the next point wins the
+   * game whatever the lead. 14 in a game to 15 is win by 1 from 14–14.
+   */
+  goldenPointAt: count.optional(),
 });
 export type ScoringRules = z.infer<typeof ScoringRulesSchema>;
 export type ScoringRulesInput = z.input<typeof ScoringRulesSchema>;
@@ -71,16 +82,136 @@ export const RallyEventSchema = z.object({
 });
 export type RallyEvent = z.infer<typeof RallyEventSchema>;
 
+/** A player of a side: the index in the side's `playerIds` (0 in singles). */
+export const PlayerIndexSchema = z.union([z.literal(0), z.literal(1)]);
+export type PlayerIndex = z.infer<typeof PlayerIndexSchema>;
+
+/** Right or left half of a side's end, seen from that side (5.A.1, 5.B.3). */
+export const CourtSideSchema = z.enum(['right', 'left']);
+export type CourtSide = z.infer<typeof CourtSideSchema>;
+
+/**
+ * Kinds of time-out (section 21). Only `standard` counts against the
+ * allowance of a game; `medical` is once per player per match.
+ */
+export const TimeoutKindSchema = z.enum([
+  'standard',
+  'medical',
+  'referee',
+  'equipment',
+  'end_change',
+  'between_games',
+]);
+export type TimeoutKind = z.infer<typeof TimeoutKindSchema>;
+
 export const TimeoutEventSchema = z.object({
   type: z.literal('timeout'),
-  /** The side that called the timeout. */
+  /** The side that called the timeout (for referee, end-change and between-game time-outs: the side it concerns). */
   side: SideSchema,
+  /** Absent means `standard`. */
+  kind: TimeoutKindSchema.optional(),
+  /** The player who needs medical help (medical time-outs). */
+  player: PlayerIndexSchema.optional(),
   ...eventBase,
 });
 export type TimeoutEvent = z.infer<typeof TimeoutEventSchema>;
 
-/** One entry of a match's log. The log is the only thing stored while a match is live. */
-export const MatchEventSchema = z.discriminatedUnion('type', [RallyEventSchema, TimeoutEventSchema]);
+/** What the toss winner chose (17.C.4). */
+export const TossChoiceSchema = z.enum(['serve', 'receive', 'end', 'defer']);
+export type TossChoice = z.infer<typeof TossChoiceSchema>;
+
+const startingServers = z.tuple([PlayerIndexSchema, PlayerIndexSchema]);
+
+/** The pre-match check (17.C.4, 17.C.5): logged before the first rally of the match. */
+export const SetupEventSchema = z.object({
+  type: z.literal('setup'),
+  tossWinner: SideSchema,
+  choice: TossChoiceSchema,
+  /** The side that serves first. With `serve` it is the toss winner, with `receive` the other side. */
+  firstServer: SideSchema,
+  /** The side at the referee's left at the start. */
+  ends: SideSchema,
+  /** Each side's starting server (16.H, 18.C). */
+  startingServers,
+  ...eventBase,
+});
+export type SetupEvent = z.infer<typeof SetupEventSchema>;
+
+/** A change of starting server for the coming game (21.F.3, Case 3-24): before its first rally. */
+export const GameSetupEventSchema = z.object({
+  type: z.literal('game_setup'),
+  startingServers,
+  ...eventBase,
+});
+export type GameSetupEvent = z.infer<typeof GameSetupEventSchema>;
+
+/** The referee confirms the players changed ends (21.B, 21.F.2); a missed change is made when noticed (21.B.7). */
+export const EndChangeEventSchema = z.object({ type: z.literal('end_change'), ...eventBase });
+export type EndChangeEvent = z.infer<typeof EndChangeEventSchema>;
+
+/** Levels a referee assesses (22.B, 22.D). Forfeits that follow from them are worked out by `replay`. */
+export const PenaltyLevelSchema = z.enum(['verbal', 'technical_warning', 'technical_foul']);
+export type PenaltyLevel = z.infer<typeof PenaltyLevelSchema>;
+
+const reason = z.string().min(1).max(200);
+
+export const PenaltyEventSchema = z.object({
+  type: z.literal('penalty'),
+  /** The offending side: penalties apply to the player or the team (22.A). */
+  side: SideSchema,
+  level: PenaltyLevelSchema,
+  /** The brief explanation the referee gives (22.C, 22.E). */
+  reason,
+  player: PlayerIndexSchema.optional(),
+  ...eventBase,
+});
+export type PenaltyEvent = z.infer<typeof PenaltyEventSchema>;
+
+export const RetirementEventSchema = z.object({
+  type: z.literal('retirement'),
+  /** The side that retires. */
+  side: SideSchema,
+  reason,
+  /** The player who cannot go on. */
+  player: PlayerIndexSchema.optional(),
+  /** Doubles: the partner plays on alone and the player leaves the court (21.C.9, CD 17). */
+  partnerContinues: z.boolean().optional(),
+  ...eventBase,
+});
+export type RetirementEvent = z.infer<typeof RetirementEventSchema>;
+
+/** Why a game or match was forfeited (18.F, 18.A.2, 22.F, 22.I, 22.J). */
+export const ForfeitCauseSchema = z.enum(['late_arrival', 'conduct', 'equipment', 'other']);
+export type ForfeitCause = z.infer<typeof ForfeitCauseSchema>;
+
+const forfeitFields = {
+  /** The side that forfeits. */
+  side: SideSchema,
+  cause: ForfeitCauseSchema,
+  reason,
+};
+
+export const GameForfeitEventSchema = z.object({ type: z.literal('game_forfeit'), ...forfeitFields, ...eventBase });
+export type GameForfeitEvent = z.infer<typeof GameForfeitEventSchema>;
+
+export const MatchForfeitEventSchema = z.object({ type: z.literal('match_forfeit'), ...forfeitFields, ...eventBase });
+export type MatchForfeitEvent = z.infer<typeof MatchForfeitEventSchema>;
+
+/**
+ * One entry of a match's log. The log is the only thing stored while a match
+ * is live. Every kind is queued offline and undone like a rally (state machine 6).
+ */
+export const MatchEventSchema = z.discriminatedUnion('type', [
+  RallyEventSchema,
+  TimeoutEventSchema,
+  SetupEventSchema,
+  GameSetupEventSchema,
+  EndChangeEventSchema,
+  PenaltyEventSchema,
+  RetirementEventSchema,
+  GameForfeitEventSchema,
+  MatchForfeitEventSchema,
+]);
 export type MatchEvent = z.infer<typeof MatchEventSchema>;
 
 export const ReplayOptionsSchema = z.object({
@@ -95,7 +226,16 @@ export type ReplayOptions = z.infer<typeof ReplayOptionsSchema>;
  * - `second_server`: side-out doubles, server 1 lost the rally; server 2 serves.
  * - `side_out`: the serve passed to the other side, no point.
  * - `side_out_point`: rally scoring, the receiver won: a point and the serve.
- * - `timeout`: a timeout was logged. `timeout_refused`: none were left.
+ * - `timeout`: a timeout was logged. `timeout_refused`: none of that kind were left.
+ * - `setup`, `game_setup`, `end_change`: the toss and starting servers, a new
+ *   starting server for the game, or the change of ends, were recorded.
+ * - `penalty`: a verbal or technical warning (no score change).
+ *   `technical_foul`: a foul and its point (22.E.1).
+ * - `game_forfeit`, `match_forfeit`: a forfeit, logged or reached by escalation.
+ * - `retired`: a side retired and the match is over. `player_retired`: one
+ *   doubles player retired and the partner plays on.
+ * - `refused`: the event cannot apply now (a setup after the first rally, an
+ *   end change that is not due); nothing changed.
  * - `ignored`: the match was already over.
  */
 export const EventNoteSchema = z.enum([
@@ -105,9 +245,34 @@ export const EventNoteSchema = z.enum([
   'side_out_point',
   'timeout',
   'timeout_refused',
+  'setup',
+  'game_setup',
+  'end_change',
+  'penalty',
+  'technical_foul',
+  'game_forfeit',
+  'match_forfeit',
+  'retired',
+  'player_retired',
+  'refused',
   'ignored',
 ]);
 export type EventNote = z.infer<typeof EventNoteSchema>;
+
+/**
+ * How a match was decided (22.H, 22.K, 23.A.4, 23.B.4). The losing side is the
+ * one that retired, forfeited or withdrew. `walkover` is FLEXON's word for a
+ * match awarded without play before D-22.
+ */
+export const OutcomeSchema = z.enum([
+  'played',
+  'retired',
+  'game_forfeit',
+  'match_forfeit',
+  'walkover',
+  'withdrawn',
+]);
+export type Outcome = z.infer<typeof OutcomeSchema>;
 
 export const GameEndSchema = z.object({
   /** 1-based number of the game that ended. */
@@ -120,11 +285,67 @@ export type GameEnd = z.infer<typeof GameEndSchema>;
 export const TimeoutRecordSchema = z.object({
   side: SideSchema,
   at: IsoDateTimeSchema,
-  /** 1-based number of the game it was taken in. */
+  /** 1-based number of the game it was taken in (between games: the next game, 21.A.3). */
   game: z.number().int().min(1),
-  seconds: count,
+  /** Longest it may last; null when the referee decides (referee and equipment time-outs). */
+  seconds: count.nullable(),
+  kind: TimeoutKindSchema,
+  /** The player, for a medical time-out. */
+  player: PlayerIndexSchema.nullable(),
 });
 export type TimeoutRecord = z.infer<typeof TimeoutRecordSchema>;
+
+/** What a penalty became after the escalations of 22.B, 22.D.7, 22.F.1 and 22.I.7. */
+export const PenaltyAppliedSchema = z.enum([
+  'verbal',
+  'technical_warning',
+  'technical_foul',
+  'game_forfeit',
+  'match_forfeit',
+]);
+export type PenaltyApplied = z.infer<typeof PenaltyAppliedSchema>;
+
+export const PenaltyRecordSchema = z.object({
+  side: SideSchema,
+  /** What the referee assessed. */
+  level: PenaltyLevelSchema,
+  /** What it counts as. */
+  applied: PenaltyAppliedSchema,
+  reason: z.string(),
+  player: PlayerIndexSchema.nullable(),
+  game: z.number().int().min(1),
+  at: IsoDateTimeSchema,
+});
+export type PenaltyRecord = z.infer<typeof PenaltyRecordSchema>;
+
+/** A side's warnings and fouls in the match (the scoresheet's "TW / TF" boxes). */
+export const ConductSchema = z.object({
+  verbal: count,
+  /** Technical warnings assessed, including one that became a foul (22.D.7). */
+  technicalWarnings: count,
+  technicalFouls: count,
+  /** True after a game forfeit for conduct: any further warning or foul forfeits the match (22.I.7). */
+  gameForfeit: z.boolean(),
+});
+export type Conduct = z.infer<typeof ConductSchema>;
+
+export const ForfeitRecordSchema = z.object({
+  /** 1-based number of the game forfeited. */
+  game: z.number().int().min(1),
+  side: SideSchema,
+  cause: ForfeitCauseSchema,
+  reason: z.string(),
+});
+export type ForfeitRecord = z.infer<typeof ForfeitRecordSchema>;
+
+const perKind = z.object({
+  standard: PairSchema,
+  medical: PairSchema,
+  referee: PairSchema,
+  equipment: PairSchema,
+  end_change: PairSchema,
+  between_games: PairSchema,
+});
 
 /** The whole state of a match after some events. Derived by `replay`, never stored. */
 export const MatchStateSchema = z.object({
@@ -162,6 +383,51 @@ export const MatchStateSchema = z.object({
   counted: count,
   /** What the last event did; null before the first event. */
   note: EventNoteSchema.nullable(),
+
+  // ---- players and positions (5.A.1, 5.B.2, 5.B.3, 14.A.4) ----
+  /** The side that served first in the current game; the next game starts with the other (21.F.2). */
+  gameFirstServer: SideSchema,
+  /** Each side's starting server in the current game (player index). */
+  startingServers: z.tuple([PlayerIndexSchema, PlayerIndexSchema]),
+  /** Who serves next: a player of `server`. */
+  servingPlayer: PlayerIndexSchema,
+  /** Who receives next: the player of the other side diagonally opposite. */
+  receivingPlayer: PlayerIndexSchema,
+  /** Where each player stands for the next serve: `courtSides[side][player]`. One entry a side in singles. */
+  courtSides: z.tuple([z.array(CourtSideSchema), z.array(CourtSideSchema)]),
+  /** Doubles players who retired while the partner plays on; they may not return (CD 17). */
+  offCourt: z.tuple([z.array(PlayerIndexSchema), z.array(PlayerIndexSchema)]),
+  /** The toss, once the setup is logged. */
+  setup: z.object({ tossWinner: SideSchema, choice: TossChoiceSchema }).nullable(),
+
+  // ---- ends (21.B, 21.F.2) ----
+  /** The side at the referee's left now. */
+  ends: SideSchema,
+  /** The score at which the ends change in this game, or null when they do not (games before the deciding one). */
+  endChangeAt: z.number().int().min(1).nullable(),
+  /** The players should change ends and have not yet (also between games; 21.B.7: made when noticed). */
+  endChangeDue: z.boolean(),
+  /** The end-change point of this game has been reached; a foul that takes it away changes nothing (21.B.6). */
+  endChangePassed: z.boolean(),
+  /** Rallies played in the current game. */
+  gameRallies: count,
+
+  // ---- time-outs (section 21) ----
+  /** Time-outs of each kind taken by each side over the match. */
+  timeoutsUsed: perKind,
+  /** Medical time-outs left: `medicalTimeoutsLeft[side][player]`, 1 or 0 (21.C.3). */
+  medicalTimeoutsLeft: z.tuple([z.array(count), z.array(count)]),
+  /** The time-out in progress: the last one allowed, until the next rally. The clock runs from `at`. */
+  activeTimeout: TimeoutRecordSchema.nullable(),
+
+  // ---- conduct and outcome (sections 22, 23) ----
+  penalties: z.array(PenaltyRecordSchema),
+  conduct: z.tuple([ConductSchema, ConductSchema]),
+  /** Games forfeited, in order. */
+  forfeits: z.array(ForfeitRecordSchema),
+  /** How the match was decided, once it is over. */
+  outcome: OutcomeSchema.nullable(),
+  outcomeReason: z.string().nullable(),
 });
 export type MatchState = z.infer<typeof MatchStateSchema>;
 
@@ -173,6 +439,7 @@ export const ReplayResultSchema = z.object({
 });
 export type ReplayResult = z.infer<typeof ReplayResultSchema>;
 
+
 /** The result of a finished match: what "Confirm result" stores (L-12). */
 export const MatchResultSchema = z.object({
   winner: SideSchema,
@@ -180,6 +447,10 @@ export const MatchResultSchema = z.object({
   gamesWon: PairSchema,
   /** True when the match was awarded without play (C-27). */
   walkover: z.boolean().default(false),
+  /** Absent on results stored before D-23: read it as `played`. */
+  outcome: OutcomeSchema.optional(),
+  /** Why, for anything but `played`. */
+  reason: z.string().max(200).nullable().optional(),
 });
 export type MatchResult = z.infer<typeof MatchResultSchema>;
 
@@ -215,19 +486,28 @@ export const StandingsOptionsSchema = z.object({
   qualifiers: count.default(2),
   /** The organiser's order for entries nothing else separates (audit question 7). */
   manualOrder: z.array(z.string()).default([]),
+  /**
+   * Entries withdrawn, retired or forfeited from the event (15.B.4.a): their
+   * results leave the table and they cannot qualify. A side that withdrew
+   * from a match (`outcome: 'withdrawn'`) is removed without being listed.
+   */
+  removed: z.array(z.string()).default([]),
 });
 export type StandingsOptions = z.input<typeof StandingsOptionsSchema>;
 
 /**
- * What put a row below the row above it when the two were level on table
- * points. `unresolved`: nothing separates them and the organiser has not
- * decided; they are listed by id until then.
+ * What put a row below the row above it when the two were level on matches
+ * won (D-21, 15.B.4.b to f): head to head among all the tied entries; point
+ * difference over all games; point difference in the head-to-head games;
+ * point difference against the entries with the next-highest number of wins;
+ * points scored. `manual`: the organiser's order. `unresolved`: nothing
+ * separates them and the organiser has not decided; listed by id until then.
  */
 export const TieBreakSchema = z.enum([
   'head_to_head',
-  'match_difference',
-  'game_difference',
   'point_difference',
+  'head_to_head_point_difference',
+  'next_highest_point_difference',
   'points_scored',
   'manual',
   'unresolved',
@@ -253,6 +533,8 @@ export const StandingRowSchema = z.object({
   qualifies: z.boolean(),
   /** Null unless this row is level on table points with the row above. */
   decidedBy: TieBreakSchema.nullable(),
+  /** Withdrawn, retired or forfeited from the event (15.B.4.a): listed last, results not counted, never qualifies. */
+  removed: z.boolean(),
 });
 export type StandingRow = z.infer<typeof StandingRowSchema>;
 

@@ -15,6 +15,8 @@ export type SlidingIndicatorProps = {
   trackClassName?: string;
   /** Classes of the moving piece (colour, radius, shadow). */
   className?: string;
+  /** Classes of a bar inside the moving piece, for an indicator narrower than its slot (`mx-[30%]` is a share of the slot). */
+  innerClassName?: string;
   testID?: string;
 };
 
@@ -24,7 +26,7 @@ export type SlidingIndicatorProps = {
  * It sizes itself in percentages, so it needs no measuring and renders
  * correctly in the static export.
  */
-export function SlidingIndicator({ index, count, trackClassName, className, testID }: SlidingIndicatorProps) {
+export function SlidingIndicator({ index, count, trackClassName, className, innerClassName, testID }: SlidingIndicatorProps) {
   const reduced = useReducedMotion();
   const slots = Math.max(1, count);
   return (
@@ -39,7 +41,9 @@ export function SlidingIndicator({ index, count, trackClassName, className, test
           transitionDuration: reduced ? 0 : motion.duration.medium,
           transitionTimingFunction: cssEasing.out,
         }}
-      />
+      >
+        {innerClassName ? <View className={cx('h-full', innerClassName)} /> : null}
+      </AnimatedView>
     </View>
   );
 }

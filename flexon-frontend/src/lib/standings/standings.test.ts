@@ -32,13 +32,13 @@ describe('standings: one row per entry', () => {
         id: 'A', rank: 1, played: 1, won: 1, lost: 0,
         gamesFor: 2, gamesAgainst: 0, gameDiff: 2,
         pointsFor: 22, pointsAgainst: 13, pointDiff: 9,
-        tablePoints: 2, qualifies: true, decidedBy: null,
+        tablePoints: 2, qualifies: true, decidedBy: null, removed: false,
       },
       {
         id: 'B', rank: 2, played: 1, won: 0, lost: 1,
         gamesFor: 0, gamesAgainst: 2, gameDiff: -2,
         pointsFor: 13, pointsAgainst: 22, pointDiff: -9,
-        tablePoints: 0, qualifies: true, decidedBy: null,
+        tablePoints: 0, qualifies: true, decidedBy: null, removed: false,
       },
     ]);
   });
@@ -60,7 +60,7 @@ describe('standings: one row per entry', () => {
     expect(rows.find((r) => r.id === 'C')).toMatchObject({
       played: 0, won: 0, lost: 0, gameDiff: 0, pointDiff: 0, tablePoints: 0,
     });
-    // C has lost nothing, so it sits above B on game difference.
+    // C has lost nothing, so it sits above B on point difference (15.B.4.c).
     expect(order(rows)).toEqual(['A', 'C', 'B']);
   });
 
@@ -113,42 +113,42 @@ describe('standings: two entries level on table points', () => {
     match('m6', 'D', 'C', WIN20),
   ];
 
-  it('are split by head to head before game difference', () => {
+  it('are split by head to head before point difference (15.B.4.b)', () => {
     const rows = standings(['A', 'B', 'C', 'D'], played);
     expect(order(rows)).toEqual(['A', 'B', 'D', 'C']);
     expect(rows.map((r) => r.gameDiff)).toEqual([0, 3, -1, -2]);
     expect(rows.map((r) => r.decidedBy)).toEqual([null, 'head_to_head', null, 'head_to_head']);
   });
 
-  it('fall to game difference when they have not met yet (C-15)', () => {
+  it('fall to point difference when they have not met yet (C-15, 15.B.4.c)', () => {
     const rows = standings(
       ['J', 'Q', 'X', 'Y'],
       [match('m1', 'J', 'X', WIN21), match('m2', 'Q', 'Y', WIN20)],
     );
     expect(order(rows).slice(0, 2)).toEqual(['Q', 'J']);
-    expect(rows[1]?.decidedBy).toBe('game_difference');
+    expect(rows[1]?.decidedBy).toBe('point_difference');
   });
 
-  it('fall to game difference when they met twice and won one each', () => {
+  it('fall to point difference when they met twice and won one each', () => {
     const rows = standings(
       ['A', 'B'],
       [match('m1', 'A', 'B', WIN21), match('m2', 'B', 'A', WIN20)],
     );
     expect(order(rows)).toEqual(['B', 'A']);
-    expect(rows[1]?.decidedBy).toBe('game_difference');
+    expect(rows[1]?.decidedBy).toBe('point_difference');
   });
 });
 
-describe('standings: three entries level on table points (audit question 7)', () => {
-  it('skips head to head and uses game difference', () => {
-    // A beat B 2–0, B beat C 2–1, C beat A 2–1: game differences A +1, C 0, B −1.
+describe('standings: three entries level on table points (15.B.4)', () => {
+  it('a cycle in head to head falls to point difference over all games', () => {
+    // A beat B 2–0, B beat C 2–1, C beat A 2–1: point differences A +6, C 0, B −6.
     const rows = standings(
       ['A', 'B', 'C'],
       [match('m1', 'A', 'B', WIN20), match('m2', 'B', 'C', WIN21), match('m3', 'C', 'A', WIN21)],
     );
-    // B beat C, yet C is above B: head to head is not used among three.
+    // Each won one of the three meetings, so head to head breaks nothing.
     expect(order(rows)).toEqual(['A', 'C', 'B']);
-    expect(rows.map((r) => r.decidedBy)).toEqual([null, 'game_difference', 'game_difference']);
+    expect(rows.map((r) => r.decidedBy)).toEqual([null, 'point_difference', 'point_difference']);
   });
 
   it('then uses point difference', () => {

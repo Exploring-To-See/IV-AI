@@ -332,7 +332,7 @@ describe('seed: rally logs replay to the seeded scores', () => {
     for (const m of completed) {
       const { final } = replay(logOf(m.id), m.rules, { firstServer: m.firstServer });
       expect(final.matchOver).toBe(true);
-      expect(resultOf(final)).toEqual({ winner: m.result?.winner, games: m.result?.games, gamesWon: m.result?.gamesWon, walkover: false });
+      expect(resultOf(final)).toEqual({ winner: m.result?.winner, games: m.result?.games, gamesWon: m.result?.gamesWon, walkover: false, outcome: 'played', reason: null });
     }
     expect(completed).toHaveLength(started.length - 3);
   });

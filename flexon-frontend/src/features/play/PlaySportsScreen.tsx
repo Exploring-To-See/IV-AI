@@ -1,5 +1,6 @@
-import { PlaceholderScreen } from '@/features/placeholder';
+import { Redirect } from 'expo-router';
 
+/** D-24: the sport and format funnel is folded into the Tournaments list (NEW-001); the old address goes there. */
 export function PlaySportsScreen() {
-  return <PlaceholderScreen path="/play/sports" />;
+  return <Redirect href="/play/tournaments" />;
 }

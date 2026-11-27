@@ -89,6 +89,7 @@ export const kit = {
     lost: 'L',
     points: 'Pts',
     gameDiff: 'GD',
+    pointDiff: 'PD',
     qualifies: 'Qualifies',
   },
   bracket: {

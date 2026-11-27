@@ -80,7 +80,7 @@ describe('leagueStandings', () => {
       matchesFor: 2, matchesAgainst: 1, matchDiff: 1,
       gamesFor: 4, gamesAgainst: 3, gameDiff: 1,
       pointsFor: 66, pointsAgainst: 62, pointDiff: 4,
-      tablePoints: 2, qualifies: true, decidedBy: null,
+      tablePoints: 2, qualifies: true, decidedBy: null, removed: false,
     });
     expect(rows[1]).toMatchObject({ id: 'H', played: 1, won: 0, lost: 1, matchDiff: -1, tablePoints: 0 });
   });
@@ -99,22 +99,22 @@ describe('leagueStandings', () => {
       ['Smashers', 2, 2, 0, 4],
       ['Blasters', 2, 1, 1, 2],
       ['Dinks', 1, 1, 0, 2],
-      // Level on 0 and not met yet: Picklers (matches −1) sit above Heat (matches −4).
+      // Level on 0 and not met yet: Picklers (points −12) sit above Heat (points −48).
       ['Picklers', 1, 0, 1, 0],
       ['Heat', 2, 0, 2, 0],
     ]);
   });
 
-  it('splits two level teams by head to head', () => {
-    // A and B both win one tie; B has the better match difference but lost to A.
+  it('splits level teams by head to head among all of them, then point difference (15.B.4, D-21)', () => {
+    // A, B and C each win one tie: a cycle, so head to head breaks nothing.
     const rows = leagueStandings(
       ['A', 'B', 'C'],
       [tie('t1', 'A', 'B', [W, L, W]), tie('t2', 'B', 'C', [W, W, W]), tie('t3', 'C', 'A', [W, W, W])],
     );
     expect(rows.map((r) => r.tablePoints)).toEqual([2, 2, 2]);
-    // Three level: match difference decides. A −2, B +2, C 0.
+    // Point difference over every game: B +24, C 0, A −24.
     expect(rows.map((r) => r.id)).toEqual(['B', 'C', 'A']);
-    expect(rows.map((r) => r.decidedBy)).toEqual([null, 'match_difference', 'match_difference']);
+    expect(rows.map((r) => r.decidedBy)).toEqual([null, 'point_difference', 'point_difference']);
 
     const two = leagueStandings(
       ['A', 'B', 'C'],
@@ -124,7 +124,7 @@ describe('leagueStandings', () => {
     expect(two[1]?.decidedBy).toBe('head_to_head');
   });
 
-  it('falls to game difference when match difference is level', () => {
+  it('no longer uses match or game difference: point difference decides (D-21)', () => {
     // A beat X 2–1 dropping a game; B beat Y 2–1 in straight games.
     const rows = leagueStandings(
       ['A', 'B', 'X', 'Y'],
@@ -133,11 +133,11 @@ describe('leagueStandings', () => {
         tie('t2', 'B', 'Y', [W, L, W]),
       ],
     );
-    expect(rows.slice(0, 2).map((r) => [r.id, r.matchDiff, r.gameDiff])).toEqual([
-      ['B', 1, 2],
-      ['A', 1, 1],
+    expect(rows.slice(0, 2).map((r) => [r.id, r.matchDiff, r.gameDiff, r.pointDiff])).toEqual([
+      ['B', 1, 2, 12],
+      ['A', 1, 1, 6],
     ]);
-    expect(rows[1]?.decidedBy).toBe('game_difference');
+    expect(rows[1]?.decidedBy).toBe('point_difference');
   });
 
   it('gives each team 1 point for a drawn tie, or what the league sets', () => {

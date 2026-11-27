@@ -68,6 +68,28 @@ export function NavSection({ onLayoutY }: SectionHook) {
             </View>
           </View>
         </Specimen>
+        <Specimen label="SideRail with a second group (Play: the pillars)" className="px-4 md:px-6 lg:px-8">
+          <View className="h-[520px] flex-row border border-line">
+            <SideRail
+              items={playNav}
+              activeKey={tab}
+              onChange={setTab}
+              secondary={{
+                label: 'FLEXON',
+                items: [
+                  { key: 'home', label: 'FLEXON home', icon: 'home' },
+                  { key: 'builds', label: 'Builds', icon: 'grid' },
+                  { key: 'events', label: 'Events', icon: 'cal' },
+                  { key: 'venues', label: 'Venues', icon: 'arrow' },
+                ],
+                onChange: setTab,
+              }}
+            />
+            <View className="flex-1 items-center justify-center p-4">
+              <Text variant="meta" tone="muted" className="text-center">{`Last pressed: ${tab}`}</Text>
+            </View>
+          </View>
+        </Specimen>
       </View>
     </Section>
   );

@@ -18,11 +18,15 @@ export type StandingsRow = {
   qualifies?: boolean;
   /** The viewer's own team, in bold. */
   mine?: boolean;
+  /** Point difference, signed: shown when the table has `showPointDiff`. */
+  pointDiff?: number;
 };
 
 export type StandingsTableProps = {
   title: string;
   rows: readonly StandingsRow[];
+  /** Adds the point difference column before the points (a tie-break the table states). */
+  showPointDiff?: boolean;
   testID?: string;
 };
 
@@ -37,7 +41,8 @@ const cols = [
 ] as const;
 
 /** A group table: rank, team, played, won, lost, game difference, points; qualifiers have a green edge. */
-export function StandingsTable({ title, rows, testID }: StandingsTableProps) {
+export function StandingsTable({ title, rows, showPointDiff = false, testID }: StandingsTableProps) {
+  const shown = showPointDiff ? [...cols.slice(0, 4), { key: 'pointDiff', label: kit.standings.pointDiff } as const, cols[4]] : cols;
   return (
     <View testID={testID} role="table" accessibilityLabel={title} className="border-t border-line">
       <View role="row" className="h-9 flex-row items-center border-b border-line pl-3">
@@ -47,7 +52,7 @@ export function StandingsTable({ title, rows, testID }: StandingsTableProps) {
         <Text role="columnheader" variant="meta" tone="muted" className="flex-1">
           {kit.standings.team}
         </Text>
-        {cols.map((c) => (
+        {shown.map((c) => (
           <Text key={c.key} role="columnheader" variant="meta-strong" tone="muted" className="w-9 text-right md:w-12">
             {c.label}
           </Text>
@@ -67,9 +72,9 @@ export function StandingsTable({ title, rows, testID }: StandingsTableProps) {
           <Text role="cell" variant="body" numberOfLines={1} className={cx('min-w-0 flex-1 text-[14.5px]', row.mine && 'font-sans-bold')}>
             {row.team}
           </Text>
-          {cols.map((c) => (
+          {shown.map((c) => (
             <Text key={c.key} role="cell" variant={c.key === 'points' ? 'display-md' : 'display-xs'} className="w-9 text-right md:w-12">
-              {c.key === 'gameDiff' ? signed(row.gameDiff) : row[c.key]}
+              {c.key === 'gameDiff' ? signed(row.gameDiff) : c.key === 'pointDiff' ? signed(row.pointDiff ?? 0) : row[c.key]}
             </Text>
           ))}
         </View>
