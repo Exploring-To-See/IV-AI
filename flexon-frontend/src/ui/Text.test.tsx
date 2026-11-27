@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react-native';
 
-import { Text } from './Text';
+import { Text, variantClasses } from './Text';
 
 describe('Text', () => {
   it('renders its children', async () => {
@@ -25,5 +25,15 @@ describe('Text', () => {
       </Text>,
     );
     expect(screen.getByTestId('score').props.numberOfLines).toBe(1);
+  });
+});
+
+describe('Text size overrides', () => {
+  it('drops the variant size when className sets one, keeps it otherwise', () => {
+    expect(variantClasses('label', 'text-[15px]')).not.toContain('text-sm');
+    expect(variantClasses('label', 'text-md')).not.toContain('text-sm');
+    expect(variantClasses('label', 'md:text-lg')).toContain('text-sm');
+    expect(variantClasses('title', 'mt-1')).toContain('lg:text-display-xl');
+    expect(variantClasses('card', 'text-[25px] lg:text-[30px]')).toBe('font-display');
   });
 });

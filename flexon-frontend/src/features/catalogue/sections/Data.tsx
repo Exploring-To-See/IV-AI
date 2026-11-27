@@ -31,7 +31,7 @@ export function NavSection({ onLayoutY }: SectionHook) {
     <Section
       id="nav"
       title="Top bar and navigation"
-      intro="Tab bar on phones and tablets; the side rail takes over from 1024 px. The logo ball spins once on the first open."
+      intro="Tab bar on phones and tablets; the side rail takes over from 1024 px."
       wide
       onLayoutY={onLayoutY}
     >

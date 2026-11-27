@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import type { CSSAnimationKeyframes } from 'react-native-reanimated';
 
-import { useReducedMotion, useTheme } from '@/theme';
+import { motion, useReducedMotion, useTheme } from '@/theme';
 
 import { cx } from './cx';
 import { AnimatedView } from './motion/animated';
@@ -19,7 +19,7 @@ export type RallyFeedRowProps = {
   time: string;
   /** A game row is tinted and bold. */
   kind?: 'rally' | 'game';
-  /** The newest row drops in with a yellow flash. */
+  /** The newest row slides in with a short yellow highlight (260 ms). */
   isNew?: boolean;
   testID?: string;
 };
@@ -40,7 +40,7 @@ export function RallyFeedRow({ call, text, outcome, time, kind = 'rally', isNew 
       accessible
       accessibilityLabel={`${call}. ${text}${outcome ? ` ${outcome}` : ''}. ${time}`}
       className={cx('flex-row items-baseline gap-2.5 border-b border-line-soft py-[11px]', game && '-mx-4 bg-surface px-4 md:-mx-6 md:px-6')}
-      style={isNew && !reduced ? { animationName: drop, animationDuration: 520, animationTimingFunction: cssEasing.out } : undefined}
+      style={isNew && !reduced ? { animationName: drop, animationDuration: motion.duration.medium, animationTimingFunction: cssEasing.out } : undefined}
     >
       <Text variant="display-md" className="w-[66px] text-[22px] leading-[22px] tracking-[0.9px]">
         {call}

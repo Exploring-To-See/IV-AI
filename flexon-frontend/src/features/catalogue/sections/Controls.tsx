@@ -392,7 +392,7 @@ export function ProgressSection({ onLayoutY }: SectionHook) {
         <Specimen label="Steps: all done">
           <Steps steps={steps} current={3} />
         </Specimen>
-        <Specimen label="ProgressBar: places (fills on load)">
+        <Specimen label="ProgressBar: places">
           <ProgressBar value={50 / 80} label="50 of 80 places taken, closes 18 Oct" />
         </Specimen>
         <Specimen label="ProgressBar: empty, full, green">

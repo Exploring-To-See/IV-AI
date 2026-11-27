@@ -2,7 +2,7 @@ import { Pressable, View } from 'react-native';
 import type { CSSAnimationKeyframes } from 'react-native-reanimated';
 
 import { kit } from '@/copy/en';
-import { useReducedMotion } from '@/theme';
+import { motion, useReducedMotion } from '@/theme';
 
 import { Icon } from './art/Icon';
 import { Button } from './Button';
@@ -37,7 +37,7 @@ export type CourtCardProps = {
   onScore?: () => void;
   onManage?: () => void;
   onStart?: () => void;
-  /** Change to flash the card's outline (a match just started). */
+  /** Change to highlight the card's outline briefly (a match just started). */
   flashKey?: number;
   testID?: string;
 };
@@ -111,9 +111,12 @@ export function CourtCard({
             {referee}
           </Text>
           {free ? null : (
-            <Text variant="meta" tone={refereeOnline ? 'ok-slab' : 'warn-slab'} className="text-[12px] lg:text-[13px]">
-              {refereeOnline ? ` \u25CF\u00A0${kit.status.online.toLowerCase()}` : ` \u25CB\u00A0${kit.status.offline.toLowerCase()}`}
-            </Text>
+            <>
+              <Text variant="meta" tone={refereeOnline ? 'ok-slab' : 'warn-slab'} className="text-[12px] lg:text-[13px]">
+                {refereeOnline ? ' \u25CF\u00A0' : ' \u25CB\u00A0'}
+              </Text>
+              {refereeOnline ? kit.status.online.toLowerCase() : kit.status.offline.toLowerCase()}
+            </>
           )}
           {note ? `\n${note}` : ''}
         </Text>
@@ -160,7 +163,7 @@ export function CourtCard({
           pointerEvents="none"
           aria-hidden
           className="absolute inset-0 border-[3px] border-ball"
-          style={{ animationName: flash, animationDuration: 900, animationTimingFunction: cssEasing.out, animationFillMode: 'both' }}
+          style={{ animationName: flash, animationDuration: motion.duration.serve, animationTimingFunction: cssEasing.out, animationFillMode: 'both' }}
         />
       ) : null}
     </View>

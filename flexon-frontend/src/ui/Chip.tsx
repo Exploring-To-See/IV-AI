@@ -11,7 +11,7 @@ import { PressScale } from './motion/PressScale';
 import { Text } from './Text';
 
 const popIn: CSSAnimationKeyframes = {
-  from: { transform: [{ scale: 0.6 }], opacity: 0 },
+  from: { transform: [{ scale: 0.8 }], opacity: 0 },
   to: { transform: [{ scale: 1 }], opacity: 1 },
 };
 
@@ -51,7 +51,7 @@ export function Chip({ label, selected = false, onPress, disabled = false, tick 
           style={
             reduced
               ? undefined
-              : { animationName: popIn, animationDuration: motion.duration.slow, animationTimingFunction: cssEasing.spring }
+              : { animationName: popIn, animationDuration: motion.duration.fast, animationTimingFunction: cssEasing.out }
           }
         >
           <Icon name="tick" size={16} tone="bg" strokeWidth={3} />

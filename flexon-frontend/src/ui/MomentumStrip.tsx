@@ -59,7 +59,7 @@ export function MomentumStrip({ rallies, a, b, animateLast = false, testID }: Mo
                   { height: r.point ? '46%' : '19%', transformOrigin: r.winner === 'a' ? 'bottom' : 'top' },
                   r.winner === 'a' ? { bottom: '54%' } : { top: '54%' },
                   isNew
-                    ? { animationName: grow, animationDuration: motion.duration.slow, animationTimingFunction: cssEasing.spring }
+                    ? { animationName: grow, animationDuration: motion.duration.medium, animationTimingFunction: cssEasing.out }
                     : null,
                 ]}
               />

@@ -1,26 +1,13 @@
-import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import type { CSSAnimationKeyframes } from 'react-native-reanimated';
 
 import { kit } from '@/copy/en';
-import { useReducedMotion } from '@/theme';
 
 import { Ball } from './art/Ball';
 import { Icon } from './art/Icon';
 import { Avatar, type AvatarTone } from './Avatar';
 import { Button } from './Button';
-import { AnimatedView } from './motion/animated';
-import { cssEasing } from './motion/easing';
 import { Badge } from './Tag';
 import { Text } from './Text';
-
-const spin: CSSAnimationKeyframes = {
-  from: { transform: [{ rotate: '0deg' }] },
-  to: { transform: [{ rotate: '360deg' }] },
-};
-
-// The logo ball spins once per visit, on the first bar that mounts.
-let logoSpun = false;
 
 export type AppBarVariant = 'home' | 'play' | 'organiser' | 'owner';
 
@@ -45,12 +32,6 @@ export type AppBarProps = {
  * or the account.
  */
 export function AppBar({ variant, user, unread = 0, onHome, onBell, onLogin, onAccount, testID }: AppBarProps) {
-  const reduced = useReducedMotion();
-  const [spinNow] = useState(() => {
-    const first = !logoSpun;
-    logoSpun = true;
-    return first;
-  });
   const isPlay = variant === 'play';
   const role = variant === 'organiser' ? kit.brand.organiser : variant === 'owner' ? kit.brand.teamOwner : null;
   const brandLabel = isPlay ? `${kit.brand.flexon} ${kit.brand.play}` : kit.brand.flexon;
@@ -63,15 +44,7 @@ export function AppBar({ variant, user, unread = 0, onHome, onBell, onLogin, onA
         onPress={onHome}
         className="min-h-[44px] flex-row items-center gap-2"
       >
-        <AnimatedView
-          style={
-            spinNow && !reduced
-              ? { animationName: spin, animationDuration: 900, animationTimingFunction: cssEasing.out }
-              : undefined
-          }
-        >
-          <Ball size={26} />
-        </AnimatedView>
+        <Ball size={26} />
         <Text variant="display-lg" tone="on-slab" className="font-display-black text-[27px] leading-[27px] tracking-[0.7px]">
           {kit.brand.flexon}
           {isPlay ? (

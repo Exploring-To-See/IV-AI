@@ -15,7 +15,7 @@ export { CourtCard, type CourtCardProps, type CourtCardState } from './CourtCard
 export { cx } from './cx';
 export { Empty, type EmptyProps } from './Empty';
 export { Field, OtpInput, PhoneInput, formatIndianMobile, type FieldProps, type OtpInputProps, type PhoneInputProps } from './Field';
-export { Hero, type HeroAction, type HeroProps, type HeroRallyEvent } from './Hero';
+export { Hero, type HeroAction, type HeroProps } from './Hero';
 export { KV, type KVItem, type KVProps } from './KV';
 export { MomentumStrip, type MomentumRally, type MomentumStripProps } from './MomentumStrip';
 export { ConnectionPill, OfflineStrip, type ConnectionPillProps, type OfflineStripProps } from './OfflineStrip';
@@ -23,7 +23,7 @@ export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { Rail, railIndex, type RailProps } from './Rail';
 export { RallyFeedRow, type RallyFeedRowProps } from './RallyFeedRow';
 export { Row, type RowProps } from './Row';
-export { Scoreboard, GamePointFlag, type ScoreboardProps, type ScoreboardTeam, type ScoreMoment } from './Scoreboard';
+export { Scoreboard, GamePointFlag, type ScoreboardProps, type ScoreboardTeam } from './Scoreboard';
 export { ScoreLines, scoreSummary, type GameScore, type ScoreLinesProps, type ScoreLinesSize, type ScoreState, type Side } from './ScoreLines';
 export { Screen, type ScreenProps } from './Screen';
 export { Band, SectionHead, type BandProps, type SectionHeadProps } from './SectionHead';

@@ -32,6 +32,7 @@ export function OfflineStrip({ state, count, testID }: OfflineStripProps) {
     <View className="overflow-hidden">
       <AnimatedView
         testID={testID}
+        accessible
         role="status"
         aria-live="polite"
         className={cx('flex-row items-center gap-2.5 px-4 py-[9px]', offline ? 'bg-ball' : 'bg-ok-fill')}

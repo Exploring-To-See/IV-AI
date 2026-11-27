@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { View } from 'react-native';
 
 import {
@@ -18,11 +18,9 @@ import {
   SlideToConfirm,
   StandingsTable,
   StripCard,
-  Switch,
   Text,
   TextLink,
   TournamentTile,
-  type HeroRallyEvent,
   type MomentumRally,
   type StripCardProps,
 } from '@/ui';
@@ -34,37 +32,26 @@ import { tiles } from './Data';
 type SectionHook = { onLayoutY: (id: string, y: number) => void };
 
 export function HeroSection({ onLayoutY }: SectionHook) {
-  const [rally, setRally] = useState<HeroRallyEvent>({ key: 0, loser: 'b', point: false });
-  const [auto, setAuto] = useState(false);
-  const next = () => setRally((r) => ({ key: r.key + 1, loser: r.loser === 'a' ? 'b' : 'a', point: r.key % 2 === 0 }));
-  useEffect(() => {
-    if (!auto) return;
-    const id = setInterval(() => setRally((r) => ({ key: r.key + 1, loser: r.loser === 'a' ? 'b' : 'a', point: r.key % 2 === 0 })), 4000);
-    return () => clearInterval(id);
-  }, [auto]);
+  const [pressed, setPressed] = useState('');
   return (
     <Section
       id="hero"
       title="Hero"
-      intro="The brand moment plays on the first open of the visit. Play a rally: the small ball plays it on the court with its trace and landing mark; a point makes the brand ball hop. Tap the ball too."
+      intro="Static by decision D-19: the headline, the holed ball and the perspective court with a ball at rest. The Live dot is the only motion."
       wide
       onLayoutY={onLayoutY}
     >
-      <View className="mb-4 flex-row flex-wrap items-center gap-3 px-4 md:px-6 lg:px-8">
-        <Button label="Play a rally" onPress={next} testID="hero-rally" />
-        <View className="min-w-[260px]">
-          <Switch label="Court 1 plays itself" value={auto} onChange={setAuto} />
-        </View>
-      </View>
+      <Text variant="meta" tone="muted" className="mb-3 px-4 md:px-6 lg:px-8">
+        {pressed ? `Pressed: ${pressed}` : 'Both pills report here when pressed.'}
+      </Text>
       <View testID="cmp-hero">
         <Hero
           lines={['Kolkata', 'Open']}
           title="Kolkata Open 2026"
           kicker="Day 3 of 4, quarter-finals on 4 courts"
           body="Follow every rally from Flexon Arena, Salt Lake. Scores update the moment the referee taps."
-          primary={{ label: 'Live matches', onPress: next }}
-          secondary={{ label: 'Tournament page', onPress: () => {} }}
-          rally={rally}
+          primary={{ label: 'Live matches', onPress: () => setPressed('Live matches') }}
+          secondary={{ label: 'Tournament page', onPress: () => setPressed('Tournament page') }}
         />
       </View>
     </Section>
@@ -214,17 +201,15 @@ export function ScoreSection({ onLayoutY }: SectionHook) {
 export function ScoreboardSection({ onLayoutY }: SectionHook) {
   const [i, setI] = useState(0);
   const [dir, setDir] = useState<'up' | 'down'>('up');
-  const [momentKey, setMomentKey] = useState(0);
   const frame = boardFrames[i] ?? boardFrames[0];
   if (!frame) return null;
   const last = boardFrames.length - 1;
   const step = (to: number) => {
     const next = Math.max(0, Math.min(last, to));
     setDir(next < i ? 'down' : 'up');
-    if (next === last && i !== last) setMomentKey((k) => k + 1);
     setI(next);
   };
-  const board = (f: typeof frame, extra: { moment?: boolean; testID?: string } = {}) => (
+  const board = (f: typeof frame, extra: { fresh?: boolean; testID?: string } = {}) => (
     <Scoreboard
       a={teamA}
       b={teamB}
@@ -237,9 +222,9 @@ export function ScoreboardSection({ onLayoutY }: SectionHook) {
       gamePoint={f.gamePoint}
       matchPoint={f.matchPoint}
       winner={f.winner ?? null}
-      newGame={extra.moment}
+      newGame={extra.fresh}
       direction={dir}
-      moment={extra.moment && f.moment ? { key: momentKey, ...f.moment } : null}
+      result={f.result ?? null}
       testID={extra.testID}
     />
   );
@@ -247,12 +232,12 @@ export function ScoreboardSection({ onLayoutY }: SectionHook) {
     <Section
       id="scoreboard"
       title="Scoreboard"
-      intro="Step through game 2: points roll (down on undo), the serving ball slides and turns on a side out, game point raises the flag and sweeps the bands, the last rally wipes the yellow panel across."
+      intro="Step through game 2: points roll (down on undo), the serving ball slides and turns on a side out, game point shows the flag and a yellow outline, the last rally leaves a static result line."
       onLayoutY={onLayoutY}
     >
       <Grid cols={2}>
         <Specimen label={`Interactive: frame ${i + 1} of ${last + 1}`} slab>
-          <View testID="cmp-scoreboard">{board(frame, { moment: true, testID: 'sb-live' })}</View>
+          <View testID="cmp-scoreboard">{board(frame, { fresh: true, testID: 'sb-live' })}</View>
           <View className="mt-3.5 flex-row flex-wrap gap-2.5">
             <Button label="Undo" variant="slab" size="sm" icon="undo" onPress={() => step(i - 1)} disabled={i === 0} />
             <Button label="Next rally" variant="slab" size="sm" onPress={() => step(i + 1)} disabled={i === last} />
@@ -266,8 +251,21 @@ export function ScoreboardSection({ onLayoutY }: SectionHook) {
         <Specimen label="Match point" slab>
           {board(boardFrames[last - 1] ?? frame)}
         </Specimen>
-        <Specimen label="Won (final)" slab>
+        <Specimen label="Won (final), with the result line" slab>
           {board(boardFrames[last] ?? frame)}
+        </Specimen>
+        <Specimen label="Game won: result line until the next rally" slab>
+          <Scoreboard
+            a={teamA}
+            b={teamB}
+            games={[{ a: 11, b: 8 }]}
+            points={{ a: 0, b: 0 }}
+            serving="b"
+            server={2}
+            call="0-0-2"
+            status="Game 2. Rao / Nair serving, second server"
+            result="Game 1 to Sen / Mehta, 11-8"
+          />
         </Specimen>
         <Specimen label="Singles, no server dots, long names" slab>
           <Scoreboard

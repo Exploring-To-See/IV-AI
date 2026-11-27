@@ -157,8 +157,8 @@ export function ScoreLines(props: ScoreLinesProps) {
             style={{
               transform: [{ translateY: serving === 'b' ? '100%' : '0%' }],
               transitionProperty: 'transform',
-              transitionDuration: reduced ? 0 : motion.duration.slow,
-              transitionTimingFunction: cssEasing.spring,
+              transitionDuration: reduced ? 0 : motion.duration.serve,
+              transitionTimingFunction: cssEasing.out,
             }}
           >
             <ServeDot size={s.dotPx} />

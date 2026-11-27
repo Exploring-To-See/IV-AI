@@ -64,7 +64,6 @@ export const kit = {
     position: (n: number, of: number) => `${n} of ${of}`,
   },
   hero: {
-    courtLive: (court: number) => `Court ${court}, live`,
     ball: 'Pickleball',
   },
   score: {

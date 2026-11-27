@@ -19,7 +19,8 @@ export type BoardFrame = {
   winner?: Side | null;
   /** Rally that led here (for the feed and momentum). */
   rally?: { winner: Side; outcome: 'Point' | 'Side out' | 'Second server' };
-  moment?: { small: string; big: string; sub: string };
+  /** Static result line after a game or the match. */
+  result?: string;
 };
 
 const g1: GameScore = { a: 11, b: 5 };
@@ -44,7 +45,7 @@ export const boardFrames: BoardFrame[] = [
     gamePoint: null,
     winner: 'a',
     rally: { winner: 'a', outcome: 'Point' },
-    moment: { small: 'Final', big: 'Sen / Mehta', sub: 'won 2-0' },
+    result: 'Match to Sen / Mehta, 2-0',
   },
 ];
 

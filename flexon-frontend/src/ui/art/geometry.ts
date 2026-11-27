@@ -51,16 +51,3 @@ export function courtPoints(points: readonly (readonly [number, number])[]): str
     })
     .join(' ');
 }
-
-/** Length of a polyline in drawing units (for the lines' draw-in). */
-export function polylineLength(points: readonly (readonly [number, number])[], closed = false): number {
-  const pts = points.map(([x, d]) => courtPoint(x, d));
-  if (closed && pts[0]) pts.push(pts[0]);
-  let total = 0;
-  for (let i = 1; i < pts.length; i++) {
-    const a = pts[i - 1];
-    const b = pts[i];
-    if (a && b) total += Math.hypot(b[0] - a[0], b[1] - a[1]);
-  }
-  return Math.ceil(total);
-}

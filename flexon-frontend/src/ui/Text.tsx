@@ -98,6 +98,21 @@ export type TextProps = RNTextProps & {
 
 const numericStyle = { fontVariant: [...numericFontVariant] };
 
+const sizeClass = /^text-(?:\[\d|2xs$|xs$|sm$|base$|md$|lg$|xl$|display-)/;
+
+/**
+ * Variant classes, minus the variant's own size when `className` sets an
+ * unprefixed size: in the generated CSS the variant's size would otherwise win.
+ */
+export function variantClasses(variant: TextVariant, className: string | undefined): string {
+  const base = variants[variant];
+  if (!className || !className.split(/\s+/).some((c) => sizeClass.test(c))) return base;
+  return base
+    .split(' ')
+    .filter((c) => !sizeClass.test(c))
+    .join(' ');
+}
+
 /**
  * The only Text the web app uses: it guarantees a token font, size and colour.
  * Pass `className` for layout (margins, alignment); add a variant or tone rather
@@ -117,7 +132,7 @@ export function Text({
     <RNText
       role={heading ? 'heading' : undefined}
       aria-level={heading}
-      className={cx(variants[variant], tones[tone], className)}
+      className={cx(variantClasses(variant, className), tones[tone], className)}
       style={tabular ? [numericStyle, style] : style}
       {...rest}
     />

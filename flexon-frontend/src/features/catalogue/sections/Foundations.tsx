@@ -134,7 +134,7 @@ export function MotionSection({ onLayoutY }: SectionHook) {
     <Section
       id="motion"
       title="Motion"
-      intro="Reanimated: press 130 ms to 0.97, fast 170, medium 260, slow 420, roll 380. Everything is instant under reduced motion (switch at the top)."
+      intro="D-19: motion only where it carries information or answers a touch. Press 130 ms to 0.97, fast 170, medium 260, roll 280, serve 300. Everything is instant under reduced motion (switch at the top)."
       onLayoutY={onLayoutY}
     >
       <Grid>

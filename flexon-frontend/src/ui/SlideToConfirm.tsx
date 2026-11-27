@@ -61,7 +61,7 @@ export function SlideToConfirm({ label, onConfirm, lockedLabel, locked = false, 
         testID={testID}
         role="status"
         className="h-[60px] flex-1 flex-row items-center justify-center gap-2.5 rounded-pill bg-ok-fill"
-        style={reduced ? undefined : { animationName: lockIn, animationDuration: motion.duration.slow, animationTimingFunction: cssEasing.spring }}
+        style={reduced ? undefined : { animationName: lockIn, animationDuration: motion.duration.fast, animationTimingFunction: cssEasing.out }}
       >
         <Icon name="lock" tone="on-ok" />
         <Text variant="body-strong" tone="on-ok" className="text-[16px]">

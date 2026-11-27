@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 import type { CSSAnimationKeyframes } from 'react-native-reanimated';
-import Svg, { Defs, Pattern, Rect } from 'react-native-svg';
 
 import { kit } from '@/copy/en';
-import { motion, useReducedMotion, useTheme } from '@/theme';
+import { motion, useReducedMotion } from '@/theme';
 
 import { Ball } from './art/Ball';
-import { useSvgId } from './art/useSvgId';
 import { cx } from './cx';
 import { AnimatedView } from './motion/animated';
 import { cssEasing } from './motion/easing';
@@ -20,17 +18,6 @@ export type ScoreboardTeam = {
   players: readonly string[];
   /** Short name for calls and flags: "Sen / Mehta". */
   short: string;
-};
-
-export type ScoreMoment = {
-  /** Change to replay the panel. */
-  key: number;
-  /** "Game 2 to" or "Final". */
-  small: string;
-  /** The team: "Sen / Mehta". */
-  big: string;
-  /** "11-9" or "won 2-0". */
-  sub: string;
 };
 
 export type ScoreboardProps = {
@@ -52,35 +39,25 @@ export type ScoreboardProps = {
   matchPoint?: boolean;
   /** Set when the match is over. */
   winner?: Side | null;
-  /** The newest game chip pops in. */
+  /** The newest game chip appears with a short highlight. */
   newGame?: boolean;
-  /** The ball-yellow panel that wipes across when a game or the match is won. */
-  moment?: ScoreMoment | null;
+  /**
+   * A static ball-yellow line on the board after a game or the match is won:
+   * "Game 2 to Sen / Mehta, 11-8". The screen clears it on the next rally.
+   */
+  result?: string | null;
   /** Undo rolls numbers down. */
   direction?: RollDirection;
   testID?: string;
 };
 
 const chipIn: CSSAnimationKeyframes = {
-  from: { transform: [{ scale: 0.6 }], opacity: 0 },
+  from: { transform: [{ scale: 0.8 }], opacity: 0 },
   to: { transform: [{ scale: 1 }], opacity: 1 },
 };
-const flagIn: CSSAnimationKeyframes = {
-  from: { transform: [{ translateX: -14 }, { skewX: '-12deg' }], opacity: 0 },
-  to: { transform: [{ translateX: 0 }, { skewX: '-12deg' }], opacity: 1 },
-};
-const bandsSweep: CSSAnimationKeyframes = {
-  from: { transform: [{ translateX: '-100%' }] },
-  to: { transform: [{ translateX: '100%' }] },
-};
-const wipe: CSSAnimationKeyframes = {
-  '0%': { transform: [{ translateX: '-101%' }] },
-  '18%': { transform: [{ translateX: '0%' }] },
-  '80%': { transform: [{ translateX: '0%' }] },
-  '100%': { transform: [{ translateX: '101%' }] },
-};
+const flagIn: CSSAnimationKeyframes = { from: { opacity: 0 }, to: { opacity: 1 } };
 
-/** The game-point flag: a slanted yellow label. */
+/** The game-point flag: a slanted yellow label. It fades in once (170 ms); nothing else moves. */
 export function GamePointFlag({ match = false }: { match?: boolean }) {
   const reduced = useReducedMotion();
   return (
@@ -88,7 +65,7 @@ export function GamePointFlag({ match = false }: { match?: boolean }) {
       className="h-[22px] justify-center bg-ball pl-2 pr-[9px]"
       style={[
         { transform: [{ skewX: '-12deg' }] },
-        reduced ? null : { animationName: flagIn, animationDuration: motion.duration.slow, animationTimingFunction: cssEasing.spring },
+        reduced ? null : { animationName: flagIn, animationDuration: motion.duration.fast, animationTimingFunction: cssEasing.out },
       ]}
     >
       <View style={{ transform: [{ skewX: '12deg' }] }}>
@@ -100,26 +77,12 @@ export function GamePointFlag({ match = false }: { match?: boolean }) {
   );
 }
 
-function Bands() {
-  const { colors } = useTheme();
-  const id = useSvgId('bands');
-  return (
-    <Svg width="100%" height="100%" aria-hidden>
-      <Defs>
-        <Pattern id={id} width={26} height={26} patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
-          <Rect x={16} y={0} width={10} height={26} fill={colors.ball} />
-        </Pattern>
-      </Defs>
-      <Rect x={0} y={0} width="100%" height="100%" fill={`url(#${id})`} />
-    </Svg>
-  );
-}
-
 /**
  * The match centre scoreboard on the dark slab: team bars, game chips, huge
  * rolling points, the serving ball that slides to the other side on a side out,
- * the score call, the game-point flag with one sweep of yellow bands, and the
- * game-won panel.
+ * the score call, the game-point flag with a yellow outline, and a static
+ * result line when a game or the match is won. Motion only where it tells
+ * something (D-19).
  */
 export function Scoreboard({
   a,
@@ -134,7 +97,7 @@ export function Scoreboard({
   matchPoint = false,
   winner = null,
   newGame = false,
-  moment = null,
+  result = null,
   direction,
   testID,
 }: ScoreboardProps) {
@@ -148,20 +111,8 @@ export function Scoreboard({
     const team = s === 'a' ? a : b;
     const value = s === 'a' ? points.a : points.b;
     const lost = done && winner !== s;
-    const bandsOn = gamePoint === s && !reduced;
     return (
       <View className={cx('relative h-[112px] flex-row items-center gap-3 overflow-hidden px-3.5 md:h-[124px]', s === 'b' && 'border-t border-slab-line')}>
-        {bandsOn ? (
-          <AnimatedView
-            key={`bands-${value}`}
-            aria-hidden
-            pointerEvents="none"
-            className="absolute inset-0 opacity-50"
-            style={{ animationName: bandsSweep, animationDuration: 700, animationTimingFunction: cssEasing.out, animationFillMode: 'both' }}
-          >
-            <Bands />
-          </AnimatedView>
-        ) : null}
         <View className={cx('my-4 w-1 self-stretch', s === 'a' ? 'bg-side-a' : 'bg-side-b')} />
         <View className="min-w-0 flex-1">
           <Text variant="body-strong" tone={lost ? 'on-slab-muted' : 'on-slab'} className="text-[17px] leading-[21px]">
@@ -177,7 +128,7 @@ export function Scoreboard({
                 <AnimatedView
                   key={i}
                   className={cx('rounded-box px-2 pb-1 pt-[5px]', won ? 'bg-paper' : 'bg-slab-2')}
-                  style={pop ? { animationName: chipIn, animationDuration: motion.duration.slow, animationTimingFunction: cssEasing.spring } : undefined}
+                  style={pop ? { animationName: chipIn, animationDuration: motion.duration.fast, animationTimingFunction: cssEasing.out } : undefined}
                 >
                   <Text variant="display-2xs" tone={won ? 'ink' : 'on-slab-muted'}>
                     {mine}
@@ -224,7 +175,7 @@ export function Scoreboard({
               transform: [{ translateY: serving === 'b' ? '100%' : '0%' }],
               transitionProperty: 'transform',
               transitionDuration: reduced ? 0 : motion.duration.serve,
-              transitionTimingFunction: cssEasing.spring,
+              transitionTimingFunction: cssEasing.out,
             }}
           >
             <AnimatedView
@@ -247,28 +198,13 @@ export function Scoreboard({
             </View>
           </AnimatedView>
         ) : null}
-        {moment && !reduced ? (
-          <AnimatedView
-            key={moment.key}
-            aria-hidden
-            pointerEvents="none"
-            testID={testID ? `${testID}-moment` : undefined}
-            className="absolute inset-0 z-10 justify-center overflow-hidden bg-ball px-[18px]"
-            style={{ animationName: wipe, animationDuration: motion.duration.moment, animationTimingFunction: cssEasing.inOut, animationFillMode: 'both' }}
-          >
-            <View className="absolute -right-[84px] top-1/2 -mt-[120px] opacity-[0.55]">
-              <Ball size={240} bright />
-            </View>
-            <Text variant="label-strong" tone="on-ball" className="text-[13px]">
-              {moment.small}
+        {result ? (
+          <View testID={testID ? `${testID}-result` : undefined} className="flex-row items-center gap-2.5 bg-ball px-3.5 py-2.5">
+            <Ball size={20} />
+            <Text variant="display-md" tone="on-ball" className="min-w-0 flex-1 text-[20px] leading-[22px]">
+              {result}
             </Text>
-            <Text variant="display-xl" tone="on-ball" className="mt-1.5 font-display-black uppercase text-[56px] leading-[52px] md:text-[64px] md:leading-[58px]">
-              {moment.big}
-            </Text>
-            <Text variant="display-md" tone="on-ball" className="mt-2">
-              {moment.sub}
-            </Text>
-          </AnimatedView>
+          </View>
         ) : null}
       </View>
       <View className="mt-3 min-h-[36px] flex-row items-center justify-between gap-2.5">

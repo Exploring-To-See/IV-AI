@@ -24,5 +24,7 @@ Every multiple-choice question asked during the build, with the answer. Target: 
 | 18 | design gate | Does Original+ (round 2) feel like your design, made better? | "Yes, build this": Original+ approved as the look |
 | 19 | 6 | What happens to a paid entry whose partner never confirmed within the 48-hour hold, while it blocks the waitlist | "Didn't understand": asked again in plainer words (question 20) |
 | 20 | 6 | Question 19 in plainer words: an incomplete paid entry (partner not confirmed in 48 hours) is first in the waiting line when a place opens | Give the place to the next complete pair; the incomplete entry keeps its spot and gets the next place once its partner confirms; player and organiser are alerted |
+| 21 | 3 | Round-robin tie-breaks: official order (USA Pickleball 2026 15.B.4, adopted by IPA) or ours (L-10) | Official only, no setting |
+| 22 | 3 | Late arrival: official game forfeit at 10 minutes and match forfeit at 15 after the call, or our match walkover at 10 | Official: game at 10, match at 15, counted from the call |
 
-Unprompted instructions from Ishan (not questions): 26 Nov, "you have the permission to redesign the entire platform ... get it approved by me via photo or artifact demo" → decision L-16.
+Unprompted instructions from Ishan (not questions): 27 Nov, "download official pickleball rules … make a pickleball guide" and "don't add meaningless motion graphics" → D-19, D-20. 26 Nov, "you have the permission to redesign the entire platform ... get it approved by me via photo or artifact demo" → decision L-16.
