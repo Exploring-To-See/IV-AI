@@ -1,0 +1,200 @@
+<title>FLEXON Redesign Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one calm reading column; each direction is a full-width band with its own shots. The page stays neutral so no direction is favoured. */
+:root {
+  --bg: #f4f5f2; --surface: #ffffff; --ink: #14161a; --ink-2: #51565e; --line: #d5d8d2;
+  --blue: #1f4fd1; --blue-ink: #1f4fd1; --on-blue: #ffffff; --ball: #ddf33b; --on-ball: #14161a;
+  --good: #116b3a; --warn: #8a4b00; --frame: #e7e9e4;
+  --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1012; --surface: #181b1e; --ink: #f1f2ee; --ink-2: #a9aea8; --line: #2e3336;
+    --blue: #1f4fd1; --blue-ink: #9db4ff; --on-blue: #ffffff; --ball: #ddf33b; --on-ball: #14161a;
+    --good: #6fd39b; --warn: #f0b35a; --frame: #24282b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1012; --surface: #181b1e; --ink: #f1f2ee; --ink-2: #a9aea8; --line: #2e3336;
+  --blue: #1f4fd1; --blue-ink: #9db4ff; --on-blue: #ffffff; --ball: #ddf33b; --on-ball: #14161a;
+  --good: #6fd39b; --warn: #f0b35a; --frame: #24282b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; }
+h2 { font-size: clamp(24px, 4.4vw, 32px); line-height: 1.1; letter-spacing: -0.015em; font-weight: 700; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+p { max-width: 65ch; }
+.lede { font-size: 18px; color: var(--ink-2); }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ball); border: 1px solid var(--on-ball); }
+header.top { display: flex; flex-direction: column; gap: 14px; }
+.cols { display: flex; flex-wrap: wrap; gap: 16px; }
+.cols > * { flex: 1 1 300px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+ul.plain, ol.plain { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.jump { display: flex; flex-wrap: wrap; gap: 10px; }
+.jump a { flex: 1 1 200px; min-height: 64px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.jump a b { font-size: 18px; color: var(--blue-ink); }
+.jump a span { font-size: 14px; color: var(--ink-2); }
+.jump a:hover, .jump a:focus-visible { border-color: var(--blue-ink); }
+section.dir { display: flex; flex-direction: column; gap: 20px; padding-top: 32px; border-top: 3px solid var(--ink); }
+.dir-head { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; }
+.dir-head > div { display: flex; flex-direction: column; gap: 10px; flex: 1 1 420px; min-width: 0; }
+.letter { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 20px; }
+.name { display: flex; align-items: center; gap: 12px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: 13px; font-weight: 600; padding: 4px 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+a.open { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; background: var(--blue); color: var(--on-blue); font-weight: 700; font-size: 17px; text-decoration: none; flex: 0 0 auto; }
+a.open:hover { filter: brightness(1.08); }
+a.open:focus-visible, .jump a:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 3px; }
+.shots { display: flex; flex-wrap: wrap; gap: 12px; }
+.shots figure { flex: 1 1 150px; min-width: 0; max-width: 240px; display: flex; flex-direction: column; gap: 6px; }
+.shots.wide figure { flex: 1 1 320px; max-width: none; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--frame); }
+figcaption { font-size: 13px; color: var(--ink-2); }
+.verdict { display: flex; flex-wrap: wrap; gap: 16px; }
+.verdict > div { flex: 1 1 280px; min-width: 0; background: var(--surface); border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.verdict .good h3 { color: var(--good); }
+.verdict .warn h3 { color: var(--warn); }
+.note { font-size: 14px; color: var(--ink-2); }
+.answer { background: var(--ink); color: var(--bg); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.answer h2 { color: var(--bg); }
+.answer p { color: var(--bg); opacity: 0.86; }
+@media (prefers-reduced-motion: no-preference) { a.open, .jump a { transition: filter 120ms ease-out, border-color 120ms ease-out; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>FLEXON redesign · for Ishan's approval</span>
+    <h1>Three directions for the new FLEXON. Pick one, or mix.</h1>
+    <p class="lede">Each direction is a working demo of the same six screens with the same Kolkata Open data: FLEXON home, Play home, match centre, referee scorer, organiser Today and team owner next tie. Open each one on your phone and use it. Desktop layouts are shown here as pictures.</p>
+    <nav class="jump" aria-label="Open a demo">
+      <a href="scorebug.html"><b>Open A. Scorebug</b><span>Broadcast scoreboard</span></a>
+      <a href="pulse.html"><b>Open B. Pulse</b><span>Live-score product, clean utility</span></a>
+      <a href="courtlines.html"><b>Open C. Court Lines</b><span>The court is the design</span></a>
+    </nav>
+  </header>
+
+  <div class="cols">
+    <div class="panel">
+      <h3>New in all three</h3>
+      <ul class="plain">
+        <li>Play has four tabs: Home, Matches, Tournaments, Players. The bell and Log in sit in the top bar.</li>
+        <li>No splash screen and no sport and format funnel. Tournaments is one list with filters.</li>
+        <li>FLEXON home leads with what is on now, then the four pillars, then the enquiry form.</li>
+        <li>Match centre is one scroll on a phone and two panes on a desktop.</li>
+        <li>The organiser's day is a court board with all four courts, an Up next queue and a Needs you list.</li>
+        <li>Referee: Undo says what it removes, Confirm is a slide, and a full-width strip shows when the phone is offline.</li>
+        <li>Team owner: the lineup window shows three clear states, and there are four tabs including Payments.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Not changed</h3>
+      <ul class="plain">
+        <li>Scope, roles, rules and prices from the proposal.</li>
+        <li>Court blue and ball yellow stay as FLEXON's colours.</li>
+        <li>Everything is demo data. Nothing is sent or paid.</li>
+      </ul>
+      <h3>Try these in each demo</h3>
+      <ol class="plain">
+        <li><b>Referee:</b> tap a side until the match ends, then slide to confirm. Tap "Online" to lose signal and tap again to send the saved rallies.</li>
+        <li><b>Organiser:</b> press Start match on Court 4.</li>
+        <li><b>Team owner:</b> pick two players for each match and submit the lineup.</li>
+        <li><b>Match centre:</b> wait a few seconds. The score updates by itself.</li>
+        <li>Switch Light and Dark from the grey strip at the top.</li>
+      </ol>
+    </div>
+  </div>
+
+  <section class="dir" id="direction-a" aria-labelledby="a-name">
+    <div class="dir-head">
+      <div>
+        <div class="name"><span class="letter" aria-hidden="true">A</span><h2 id="a-name">Scorebug</h2></div>
+        <p>The whole product behaves like a TV score graphic. Flat slabs of type and colour, and the score is always the largest thing on the screen. It keeps the condensed capitals of the first demo and makes them stricter.</p>
+        <div class="tags"><span class="tag">Broadcast and pro tours</span><span class="tag">Loudest of the three</span><span class="tag">Closest to the first demo</span></div>
+      </div>
+      <a class="open" href="scorebug.html">Open demo A</a>
+    </div>
+    <div class="shots">
+      <figure><img src="img/scorebug-home-light.jpg" alt="Scorebug: FLEXON home on a phone, light" loading="lazy"><figcaption>Home</figcaption></figure>
+      <figure><img src="img/scorebug-play-light.jpg" alt="Scorebug: Play home on a phone, light" loading="lazy"><figcaption>Play</figcaption></figure>
+      <figure><img src="img/scorebug-match-light.jpg" alt="Scorebug: match centre on a phone, light" loading="lazy"><figcaption>Match centre</figcaption></figure>
+      <figure><img src="img/scorebug-ref-dark.jpg" alt="Scorebug: referee scorer on a phone, dark" loading="lazy"><figcaption>Referee, dark</figcaption></figure>
+      <figure><img src="img/scorebug-org-dark.jpg" alt="Scorebug: organiser Today on a phone, dark" loading="lazy"><figcaption>Organiser, dark</figcaption></figure>
+      <figure><img src="img/scorebug-owner-light.jpg" alt="Scorebug: team owner next tie on a phone, light" loading="lazy"><figcaption>Team owner</figcaption></figure>
+    </div>
+    <div class="shots wide">
+      <figure><img src="img/scorebug-desktop-play.jpg" alt="Scorebug: Play home on a desktop" loading="lazy"><figcaption>Desktop: Play</figcaption></figure>
+      <figure><img src="img/scorebug-desktop-org.jpg" alt="Scorebug: organiser Today on a desktop" loading="lazy"><figcaption>Desktop: organiser</figcaption></figure>
+    </div>
+    <div class="verdict">
+      <div class="good"><h3>Strong at</h3><ul class="plain"><li>Match day energy. Scores read from across a court.</li><li>One scoreboard slab used everywhere, so the product is instantly recognisable.</li><li>Highest contrast in sunlight and on a venue TV.</li></ul></div>
+      <div class="warn"><h3>Watch out for</h3><ul class="plain"><li>Heavy capitals can feel aggressive on Builds, Events and Venues, where the reader is a club owner, not a player.</li><li>It is the smallest step away from the first demo.</li><li>Dense admin screens get tiring in all capitals.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="dir" id="direction-b" aria-labelledby="b-name">
+    <div class="dir-head">
+      <div>
+        <div class="name"><span class="letter" aria-hidden="true">B</span><h2 id="b-name">Pulse</h2></div>
+        <p>A live-score product crossed with a precise work tool. Compact rows, numbers first, quiet surfaces. Blue means "press this". Yellow means one thing only: live, or serving. The live score is a small blue court with the ball on the serving side.</p>
+        <div class="tags"><span class="tag">Live-score products</span><span class="tag">Clean modern utility</span><span class="tag">Calmest of the three</span></div>
+      </div>
+      <a class="open" href="pulse.html">Open demo B</a>
+    </div>
+    <div class="shots">
+      <figure><img src="img/pulse-home-light.jpg" alt="Pulse: FLEXON home on a phone, light" loading="lazy"><figcaption>Home</figcaption></figure>
+      <figure><img src="img/pulse-play-light.jpg" alt="Pulse: Play home on a phone, light" loading="lazy"><figcaption>Play</figcaption></figure>
+      <figure><img src="img/pulse-match-light.jpg" alt="Pulse: match centre on a phone, light" loading="lazy"><figcaption>Match centre</figcaption></figure>
+      <figure><img src="img/pulse-ref-dark.jpg" alt="Pulse: referee scorer on a phone, dark" loading="lazy"><figcaption>Referee, dark</figcaption></figure>
+      <figure><img src="img/pulse-org-dark.jpg" alt="Pulse: organiser Today on a phone, dark" loading="lazy"><figcaption>Organiser, dark</figcaption></figure>
+      <figure><img src="img/pulse-owner-light.jpg" alt="Pulse: team owner next tie on a phone, light" loading="lazy"><figcaption>Team owner</figcaption></figure>
+    </div>
+    <div class="shots wide">
+      <figure><img src="img/pulse-desktop-play.jpg" alt="Pulse: Play home on a desktop" loading="lazy"><figcaption>Desktop: Play</figcaption></figure>
+      <figure><img src="img/pulse-desktop-org.jpg" alt="Pulse: organiser Today on a desktop" loading="lazy"><figcaption>Desktop: organiser</figcaption></figure>
+    </div>
+    <div class="verdict">
+      <div class="good"><h3>Strong at</h3><ul class="plain"><li>Organiser and owner screens. It reads like a professional operations tool.</li><li>The most information per screen without feeling crowded.</li><li>Fastest and cheapest to build well, and the easiest to extend to other sports.</li></ul></div>
+      <div class="warn"><h3>Watch out for</h3><ul class="plain"><li>The quietest of the three. Away from live scores it can look plain.</li><li>Less big-event drama on the home page.</li><li>Small details, such as the server number inside the ball, are tiny in list rows.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="dir" id="direction-c" aria-labelledby="c-name">
+    <div class="dir-head">
+      <div>
+        <div class="name"><span class="letter" aria-hidden="true">C</span><h2 id="c-name">Court Lines</h2></div>
+        <p>The court is the design system. Every live score is a top-down court with the players in their boxes and the score at the net. The four pillars are four court surfaces. The ball is the only round thing and the only yellow thing, and it marks who is serving and where you are.</p>
+        <div class="tags"><span class="tag">Most ownable look</span><span class="tag">Boldest idea</span><span class="tag">Most work to build</span></div>
+      </div>
+      <a class="open" href="courtlines.html">Open demo C</a>
+    </div>
+    <div class="shots">
+      <figure><img src="img/courtlines-home-light.jpg" alt="Court Lines: FLEXON home on a phone, light" loading="lazy"><figcaption>Home</figcaption></figure>
+      <figure><img src="img/courtlines-play-light.jpg" alt="Court Lines: Play home on a phone, light" loading="lazy"><figcaption>Play</figcaption></figure>
+      <figure><img src="img/courtlines-match-light.jpg" alt="Court Lines: match centre on a phone, light" loading="lazy"><figcaption>Match centre</figcaption></figure>
+      <figure><img src="img/courtlines-ref-dark.jpg" alt="Court Lines: referee scorer on a phone, dark" loading="lazy"><figcaption>Referee, dark</figcaption></figure>
+      <figure><img src="img/courtlines-org-dark.jpg" alt="Court Lines: organiser Today on a phone, dark" loading="lazy"><figcaption>Organiser, dark</figcaption></figure>
+      <figure><img src="img/courtlines-owner-light.jpg" alt="Court Lines: team owner next tie on a phone, light" loading="lazy"><figcaption>Team owner</figcaption></figure>
+    </div>
+    <div class="shots wide">
+      <figure><img src="img/courtlines-desktop-play.jpg" alt="Court Lines: Play home on a desktop" loading="lazy"><figcaption>Desktop: Play</figcaption></figure>
+      <figure><img src="img/courtlines-desktop-org.jpg" alt="Court Lines: organiser Today on a desktop" loading="lazy"><figcaption>Desktop: organiser</figcaption></figure>
+    </div>
+    <div class="verdict">
+      <div class="good"><h3>Strong at</h3><ul class="plain"><li>Nobody else looks like this. A screenshot is recognisably FLEXON with the logo covered.</li><li>The referee taps a real court, and the organiser sees the venue as a plan.</li><li>The four pillars get a clear visual system for Builds, Events and Venues.</li></ul></div>
+      <div class="warn"><h3>Watch out for</h3><ul class="plain"><li>A court takes more room than a score row, so fewer matches fit on one screen.</li><li>The motif needs discipline, or dense admin screens get busy.</li><li>The most drawing and animation work of the three.</li></ul></div>
+    </div>
+  </section>
+
+  <div class="answer">
+    <h2>How to answer</h2>
+    <p>Reply in the chat with A, B or C. A mix is fine too, for example "B everywhere, with A's scoreboard" or "C for the public views and B for organiser". Tell me anything you dislike, however small. Nothing more gets built until you approve.</p>
+  </div>
+  <p class="note">The demos are plain web pages made for this review. The real build uses the same looks in the Expo codebase, with the full feature set from the proposal.</p>
+</div>
