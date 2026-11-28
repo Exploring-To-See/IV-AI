@@ -11,3 +11,6 @@
 - 2026-11-27: attribution words ("Einstein's torch", "Einstein's proof") are claims; drop them unless a FACT-CHECK row backs them.
 - 2026-11-27: keep caption lines after the first identical between A and B so the test changes one idea; question vs statement gets its own test.
 - 2026-11-27: run the generator round trip (gen, then git status) before editing a template.
+- 2026-11-29: a title claim must hold for every case in the fact row: Hafele-Keating's west clocks gained, so "differently", never "slower" on a plane (F13).
+- 2026-11-29: read the pinned comment against the Part's own ending: Part 3 answers its "Kyun?" at 3.08, so "Part 2 mein jawaab hai" pointed the wrong way.
+- 2026-11-29: put both covers' accent phrases on the same title line (line 2) so one Ishu eye-line serves A and B.

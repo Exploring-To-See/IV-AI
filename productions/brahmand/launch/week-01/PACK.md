@@ -25,7 +25,7 @@ Written 2026-11-07 IST, social strategist desk (nightly run); bridge lines and S
 |---|---|---|---|---|---|
 | Part 1: Hawking's party that nobody came to | Sunday | Evening, 19:00 IST (proposed) | 109.98 s | The party nobody came to | Built: cover A and B (parts/ep01-part1/cover/), safe box passes |
 | Part 2: A moving clock runs slow | Monday | Evening, 19:00 IST (proposed) | 117.13 s | A moving clock runs slow | Built: cover A and B (parts/ep01-part2/cover/), safe box: see build-report.json |
-| Part 3: The proof: planes, clocks and muons | Tuesday | Evening, 19:00 IST (proposed) | 114.89 s | Clocks that flew and changed | To build (designer): same cover.html template, same safe box |
+| Part 3: The proof: planes, clocks and muons | Tuesday | Evening, 19:00 IST (proposed) | 114.89 s | Clocks flew. Time changed. | Built: cover A and B (parts/ep01-part3/cover/), safe box: see build-report.json |
 | Part 4: Gravity slows time too | Wednesday | Evening, 19:00 IST (proposed) | 107.95 s | Your head ages faster | To build (designer): same cover.html template, same safe box |
 | Part 5: Your phone runs on Einstein | Thursday | Evening, 19:00 IST (proposed) | 113.56 s | Your phone runs on Einstein | To build (designer): same cover.html template, same safe box |
 | Part 6: A ticket to the future | Friday | Evening, 19:00 IST (proposed) | 117.67 s | A ticket to the future | To build (designer): same cover.html template, same safe box |
@@ -85,7 +85,7 @@ Pinned comment: Agar aapko Hawking ki party ka invitation milta, toh kis saal se
 | Post | Sunday, Evening, 19:00 IST (proposed) |
 | File | the same 1080x1920 master, 109.98 s |
 | Cover | Default pending Ishan's answer to the Trial Reels question (IMPROVE.md section 6): cover B with caption B (TITLES.md fallback and tie winner). If he says yes (option a, recommended), post A and B as two trials instead (TITLES.md section 2) |
-| Trial variant A | cover "THE PARTY NOBODY CAME TO"; caption first line "Stephen Hawking threw a party in 2009. Nobody came, and that was the point." |
+| Trial variant (the other cover) | cover "THE PARTY NOBODY CAME TO"; caption first line "Stephen Hawking threw a party in 2009. Nobody came, and that was the point." |
 | Hashtags (5 of 5) | #timetravel #hawking #einstein #scienceinhindi #ivaibrahmand |
 | Link | No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set |
 | AI info label | AI info: On (see section 3) |
@@ -169,7 +169,7 @@ Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne sh
 | Post | Monday, Evening, 19:00 IST (proposed) |
 | File | the same 1080x1920 master, 117.13 s |
 | Cover | Default pending Ishan's answer to the Trial Reels question (IMPROVE.md section 6): cover A with caption A (mechanism named, the Part 1 tie style). If he says yes, post A and B as two trials (parts/ep01-part2/cover/TITLES.md section 2); if Part 1's test has run, its winning style sets the default |
-| Trial variant A | cover "TIME IS NOT THE SAME FOR EVERYONE"; caption first line "Time isn't the same for everyone. You'll see why with just a train and a torch." |
+| Trial variant (the other cover) | cover "TIME IS NOT THE SAME FOR EVERYONE"; caption first line "Time isn't the same for everyone. You'll see why with just a train and a torch." |
 | Hashtags (5 of 5) | #einstein #timedilation #physics #scienceinhindi #ivaibrahmand |
 | Link | No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set |
 | AI info label | AI info: On (see section 3) |
@@ -221,17 +221,18 @@ Pinned comment: Train mein torch jalao: light ki speed badhti kyun nahi? Apne sh
 | Post | Tuesday, Evening, 19:00 IST (proposed) |
 | File | 1080x1920, 114.89 s (113.89 s + 1 s cover) |
 | Cover / last frame | This Part's cover as the last frame |
-| Title (72 chars) | In 1971, Four Clocks Flew Around the World and Came Back Changed \| Hindi |
+| Title (85 chars) | Time Runs Differently on a Plane: Atomic Clocks Flew Around the World in 1971 \| Hindi |
 | Hashtags (3, max 3 shown) | #Einstein #Physics #Shorts |
 | Related video | Part 1 Short (public by then). Saturday evening, once the long video is public: switch to the long video. |
 | AI disclosure | No (see section 3) |
 | Made for kids | No |
 | Comment keyword | None (no DM text exists in the script for Parts; SAMAY belongs to the week-1 carousel) |
 
-Description (1047 chars):
+Description (1165 chars):
 ```
-October 1971: Hafele and Keating flew four atomic clocks around the world on ordinary airliners, east and then west. Eastward the flying clocks lost about 59 nanoseconds; westward they gained about 273, close to Einstein's predictions. And muons made high in the atmosphere should die out after about 660 m, yet they reach the ground. Part 3 of 7.
+Time runs differently on a plane, and atomic clocks have measured it. October 1971: Hafele and Keating flew four atomic clocks around the world on ordinary airliners, east and then west. Eastward the flying clocks lost about 59 nanoseconds; westward they gained about 273, close to Einstein's predictions. And muons made high in the atmosphere should die out after about 660 m, yet they reach the ground. Part 3 of 7.
 
+Part 4 tomorrow: why the top floor ages faster.
 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Sources:
@@ -245,7 +246,7 @@ Characters are fictional; voices are AI-generated.
 #Einstein #Physics #Shorts
 ```
 
-Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
+Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Jawaab video ke end mein hai; chalti ghadi dheemi kyun hoti hai, woh Part 2 mein 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Instagram Reel
 
@@ -253,16 +254,17 @@ Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs
 |---|---|
 | Post | Tuesday, Evening, 19:00 IST (proposed) |
 | File | the same 1080x1920 master, 114.89 s |
-| Cover | This Part's cover PNG, custom upload |
+| Cover | Default pending Ishan's answer to the Trial Reels question (IMPROVE.md section 6): cover A with caption A (the Part's frame-0 hook words). If he says yes, post A and B as two trials (parts/ep01-part3/cover/TITLES.md section 2); if an earlier Part's test has run, its winning style sets the default |
+| Trial variant (the other cover) | cover "TIME RUNS DIFFERENTLY ON A PLANE"; caption first line "Time runs differently on a plane. You can't feel it, but in 1971 four atomic clocks went around the world and caught it." |
 | Hashtags (5 of 5) | #einstein #physics #space #scienceinhindi #ivaibrahmand |
 | Link | No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set |
 | AI info label | AI info: On (see section 3) |
 | Share to Facebook toggle | Off (Facebook gets its own native upload) |
 | Comment keyword | None |
 
-Caption (402 chars):
+Caption (441 chars):
 ```
-In 1971, four atomic clocks flew around the world. They came back changed.
+Clocks flew. Time changed. You can't feel it, but in 1971 four atomic clocks went around the world and caught it.
 East: about 59 billionths of a second behind. West: about 273 ahead.
 And tiny particles that should decay within about 660 m reach the ground anyway.
 Part 3 of 7. Part 4 tomorrow: why the top floor ages faster.
@@ -270,7 +272,7 @@ Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #einstein #physics #space #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
+Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Jawaab video ke end mein hai; chalti ghadi dheemi kyun hoti hai, woh Part 2 mein 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ### Facebook Reel (cross-post)
 
@@ -284,9 +286,9 @@ Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs
 | AI info label | AI info: On (see section 3) |
 | Income | None claimed or planned |
 
-Caption (402 chars):
+Caption (441 chars):
 ```
-In 1971, four atomic clocks flew around the world. They came back changed.
+Clocks flew. Time changed. You can't feel it, but in 1971 four atomic clocks went around the world and caught it.
 East: about 59 billionths of a second behind. West: about 273 ahead.
 And tiny particles that should decay within about 660 m reach the ground anyway.
 Part 3 of 7. Part 4 tomorrow: why the top floor ages faster.
@@ -294,7 +296,7 @@ Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #einstein #physics #space #scienceinhindi #ivaibrahmand
 ```
 
-Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
+Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Jawaab video ke end mein hai; chalti ghadi dheemi kyun hoti hai, woh Part 2 mein 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 ## Part 4: Gravity slows time too (Wednesday, 107.95 s)
 

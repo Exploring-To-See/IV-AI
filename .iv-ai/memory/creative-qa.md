@@ -58,3 +58,6 @@
 - 2026-11-27: a geometric eye-line check is not a gaze check; look at the pupils.
 - 2026-11-27: when a checker gains a skip rule, test a stray file, an empty folder and a built Part stripped to the skipped shape.
 - 2026-11-27: when a title leads with a search term, find the second the term is first said and shown.
+- 2026-11-29: gen_parts.py ignores probe flags (`--help`) and writes in place; run it only in scratch, never to "check" it in the repo.
+- 2026-11-29: a cover's shared title size is set by its longest line, punctuation included ("TIME CHANGED." = 13 chars shrank A and B to 107 px).
+- 2026-11-29: a scratch cover rebuild needs productions/brahmand/brand/ (fonts) too; without it build.mjs hangs to its 60 s timeout.

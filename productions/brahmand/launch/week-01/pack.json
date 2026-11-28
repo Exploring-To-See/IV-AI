@@ -245,17 +245,17 @@
       "length_s": 114.89,
       "day": "Tuesday",
       "slot": "Evening, 19:00 IST (proposed)",
-      "cover_text": "Clocks that flew and changed",
-      "cover_status": "To build (designer): same cover.html template, same safe box",
+      "cover_text": "Clocks flew. Time changed.",
+      "cover_status": "Built: cover A and B (parts/ep01-part3/cover/), safe box: see build-report.json",
       "youtube_short": {
-        "title": "In 1971, Four Clocks Flew Around the World and Came Back Changed | Hindi",
-        "description": "October 1971: Hafele and Keating flew four atomic clocks around the world on ordinary airliners, east and then west. Eastward the flying clocks lost about 59 nanoseconds; westward they gained about 273, close to Einstein's predictions. And muons made high in the atmosphere should die out after about 660 m, yet they reach the ground. Part 3 of 7.\n\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n\nSources:\n- Hafele–Keating experiment (HyperPhysics, Georgia State University): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html\n- Hafele–Keating experiment (overview): https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment\n- Rossi and Hall, muon decay and moving clocks, Phys. Rev. 59, 223 (1941) (NASA ADS): https://ui.adsabs.harvard.edu/abs/1941PhRv...59..223R/abstract\n- Muon mean life, 2.197 microseconds (Particle Data Group, 2026): https://pdglive.lbl.gov/view/S004T\n- Speed of light (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c\n\nCharacters are fictional; voices are AI-generated.\n#Einstein #Physics #Shorts",
+        "title": "Time Runs Differently on a Plane: Atomic Clocks Flew Around the World in 1971 | Hindi",
+        "description": "Time runs differently on a plane, and atomic clocks have measured it. October 1971: Hafele and Keating flew four atomic clocks around the world on ordinary airliners, east and then west. Eastward the flying clocks lost about 59 nanoseconds; westward they gained about 273, close to Einstein's predictions. And muons made high in the atmosphere should die out after about 660 m, yet they reach the ground. Part 3 of 7.\n\nPart 4 tomorrow: why the top floor ages faster.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n\nSources:\n- Hafele–Keating experiment (HyperPhysics, Georgia State University): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html\n- Hafele–Keating experiment (overview): https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment\n- Rossi and Hall, muon decay and moving clocks, Phys. Rev. 59, 223 (1941) (NASA ADS): https://ui.adsabs.harvard.edu/abs/1941PhRv...59..223R/abstract\n- Muon mean life, 2.197 microseconds (Particle Data Group, 2026): https://pdglive.lbl.gov/view/S004T\n- Speed of light (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c\n\nCharacters are fictional; voices are AI-generated.\n#Einstein #Physics #Shorts",
         "hashtags": [
           "#Einstein",
           "#Physics",
           "#Shorts"
         ],
-        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
+        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Jawaab video ke end mein hai; chalti ghadi dheemi kyun hoti hai, woh Part 2 mein 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
         "related_video": "Part 1 Short (public by then). Saturday evening, once the long video is public: switch to the long video.",
         "ai_disclosure": {
           "value": "No",
@@ -273,7 +273,7 @@
         "cover": "This Part's cover as the last frame"
       },
       "instagram_reel": {
-        "caption": "In 1971, four atomic clocks flew around the world. They came back changed.\nEast: about 59 billionths of a second behind. West: about 273 ahead.\nAnd tiny particles that should decay within about 660 m reach the ground anyway.\nPart 3 of 7. Part 4 tomorrow: why the top floor ages faster.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#einstein #physics #space #scienceinhindi #ivaibrahmand",
+        "caption": "Clocks flew. Time changed. You can't feel it, but in 1971 four atomic clocks went around the world and caught it.\nEast: about 59 billionths of a second behind. West: about 273 ahead.\nAnd tiny particles that should decay within about 660 m reach the ground anyway.\nPart 3 of 7. Part 4 tomorrow: why the top floor ages faster.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#einstein #physics #space #scienceinhindi #ivaibrahmand",
         "hashtags": [
           "#einstein",
           "#physics",
@@ -281,9 +281,12 @@
           "#scienceinhindi",
           "#ivaibrahmand"
         ],
-        "cover": "This Part's cover PNG, custom upload",
-        "trial_variant": null,
-        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
+        "cover": "Default pending Ishan's answer to the Trial Reels question (IMPROVE.md section 6): cover A with caption A (the Part's frame-0 hook words). If he says yes, post A and B as two trials (parts/ep01-part3/cover/TITLES.md section 2); if an earlier Part's test has run, its winning style sets the default",
+        "trial_variant": {
+          "cover": "TIME RUNS DIFFERENTLY ON A PLANE",
+          "caption_first_line": "Time runs differently on a plane. You can't feel it, but in 1971 four atomic clocks went around the world and caught it."
+        },
+        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Jawaab video ke end mein hai; chalti ghadi dheemi kyun hoti hai, woh Part 2 mein 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
         "link": "No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set",
         "ai_disclosure": {
           "value": "AI info: On",
@@ -297,7 +300,7 @@
         "share_to_facebook_toggle": "Off (Facebook gets its own native upload)"
       },
       "facebook_reel": {
-        "caption": "In 1971, four atomic clocks flew around the world. They came back changed.\nEast: about 59 billionths of a second behind. West: about 273 ahead.\nAnd tiny particles that should decay within about 660 m reach the ground anyway.\nPart 3 of 7. Part 4 tomorrow: why the top floor ages faster.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#einstein #physics #space #scienceinhindi #ivaibrahmand",
+        "caption": "Clocks flew. Time changed. You can't feel it, but in 1971 four atomic clocks went around the world and caught it.\nEast: about 59 billionths of a second behind. West: about 273 ahead.\nAnd tiny particles that should decay within about 660 m reach the ground anyway.\nPart 3 of 7. Part 4 tomorrow: why the top floor ages faster.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#einstein #physics #space #scienceinhindi #ivaibrahmand",
         "hashtags": [
           "#einstein",
           "#physics",
@@ -306,7 +309,7 @@
           "#ivaibrahmand"
         ],
         "adapted_from": "Instagram caption, word for word",
-        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
+        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Jawaab video ke end mein hai; chalti ghadi dheemi kyun hoti hai, woh Part 2 mein 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
         "link": "Saturday evening, once the long video is public: reply under the pinned comment with the switch line and paste the long video's URL after it (section 'Saturday 19:00 switch'; Facebook comments allow links; check in app)",
         "ai_disclosure": {
           "value": "AI info: On",
