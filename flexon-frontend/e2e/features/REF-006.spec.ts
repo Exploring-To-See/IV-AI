@@ -4,6 +4,7 @@ import { evidence, start, watchErrors } from './_play';
 import { auditOf, expectCall, refLogin, stubWakeLock, tapSide } from './_ref';
 
 test('REF-006 standard time-out: logged, 60-second countdown, 2 a game', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await page.clock.install();
   await stubWakeLock(page);

@@ -73,7 +73,7 @@ test('ORG-032 Players tab: waitlist and promotion when a place frees (D-18)', as
   await expect(page.getByTestId(`entry-status-${w1}`)).not.toHaveText('Waiting for payment');
   await expect(page.getByTestId('places-count')).toHaveText('20 of 20');
   await expect(page.getByTestId(`entry-status-${w2}`)).toHaveText('Waitlist, position 1');
-  await expect(page.getByTestId('entries-list')).toContainText('Ali / Ali');
+  await expect(page.getByTestId('entries-list').getByTestId(`entry-name-${w1}`)).toHaveText('Ali / Ali');
   await expect(waitlist).not.toContainText('Ali / Ali');
 
   const facts = await peek(page, async (mock) => {

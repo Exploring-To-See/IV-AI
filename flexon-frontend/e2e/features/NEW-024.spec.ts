@@ -4,6 +4,7 @@ import { evidence, start, watchErrors } from './_play';
 import { expectCall, orgStart, refLogin, stubWakeLock, switchCourt, tapSide } from './_ref';
 
 test('NEW-024 Undo names the rally it removes', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');

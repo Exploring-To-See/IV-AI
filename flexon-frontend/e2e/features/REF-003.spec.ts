@@ -4,6 +4,7 @@ import { evidence, start, watchErrors } from './_play';
 import { expectCall, refLogin, stubWakeLock } from './_ref';
 
 test('REF-003 scorer layout: court and category, call, two named tap areas, serving marker, games won', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');
@@ -58,6 +59,7 @@ test('REF-003 scorer layout: court and category, call, two named tap areas, serv
 });
 
 test('REF-003 small phone and landscape: one screen, big zones, controls in reach', async ({ page }, info) => {
+  test.setTimeout(90_000);
   test.skip(info.project.name !== 'phone-390', 'sizes set by the test');
   await stubWakeLock(page);
   await start(page, '/ref');

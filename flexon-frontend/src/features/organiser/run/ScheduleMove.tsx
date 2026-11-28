@@ -131,6 +131,8 @@ export function MoveMatchSheet({ tournament, match, onClose, onDone }: { tournam
   const preview = useApiQuery('matches', 'previewMove', input, { live: false });
   const move = useApiMutation('matches', 'move');
   const clash = preview.data?.clash ?? null;
+  const other = useApiQuery('matches', 'get', { matchId: clash?.matchId ?? '' }, { enabled: clash !== null, live: false });
+  const otherName = other.data ? sides(other.data) : (clash?.matchId ?? '');
   const go = () =>
     move.mutate(input, {
       onSuccess: (m) => {
@@ -161,7 +163,7 @@ export function MoveMatchSheet({ tournament, match, onClose, onDone }: { tournam
           </Note>
         ) : clash ? (
           <Note tone="warn" testID="move-clash">
-            {clash.reason === 'court' ? run.move.clashCourt(clash.matchId) : run.move.clashPlayer(sides(match), clash.matchId)}
+            {clash.reason === 'court' ? run.move.clashCourt(otherName) : run.move.clashPlayer(sides(match), otherName)}
           </Note>
         ) : preview.data && !preview.data.isChange ? (
           <Text variant="meta" tone="muted">

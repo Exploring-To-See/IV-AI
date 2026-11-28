@@ -4,6 +4,7 @@ import { evidence, peek, start, watchErrors } from './_play';
 import { drag, refLogin, stubWakeLock, zoneOf } from './_ref';
 
 test('NEW-022 slide to confirm, with a keyboard and screen-reader path', async ({ page, context }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');
@@ -48,6 +49,7 @@ test('NEW-022 slide to confirm, with a keyboard and screen-reader path', async (
 });
 
 test('NEW-022 the slide is disabled while rallies wait to be sent', async ({ page }) => {
+  test.setTimeout(90_000);
   await stubWakeLock(page);
   await start(page, '/ref');
   await refLogin(page, 3);

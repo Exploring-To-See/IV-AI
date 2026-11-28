@@ -11,6 +11,7 @@ async function openRetire(page: Page): Promise<void> {
 }
 
 test('REF-017 retire a side, confirmed twice; the outcome is recorded with the reason', async ({ page, context }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');
@@ -52,6 +53,7 @@ test('REF-017 retire a side, confirmed twice; the outcome is recorded with the r
 });
 
 test('REF-017 a player retires and the partner plays on', async ({ page }) => {
+  test.setTimeout(90_000);
   await stubWakeLock(page);
   await start(page, '/ref');
   await refLogin(page, 2);

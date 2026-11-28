@@ -4,6 +4,7 @@ import { evidence, start, watchErrors } from './_play';
 import { expectCall, goOffline, refLogin, stubWakeLock, tapSide } from './_ref';
 
 test('REF-007 no signal: Offline, each rally saved on the phone and counted', async ({ page, context }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');

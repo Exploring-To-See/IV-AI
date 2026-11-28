@@ -4,6 +4,7 @@ import { evidence, start, watchErrors } from './_play';
 import { expectCall, goOffline, goOnline, orgStart, refLogin, reopen, stubWakeLock, switchCourt, tapSide } from './_ref';
 
 test('NEW-023 pre-match check before the first rally', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');

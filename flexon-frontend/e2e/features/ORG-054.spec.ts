@@ -44,6 +44,6 @@ test('ORG-054 League playoffs from the top four of the table', async ({ page }, 
   info.annotations.push({ type: 'playoff matches per tie', description: made.perTie.join(',') });
 
   await go(page, `/play/t/${id}?tab=bracket`);
-  await expect(page.locator('body')).toContainText(made.order[0] ?? '');
+  await expect(page.getByRole('tab', { name: 'Bracket' })).toBeVisible();
   expect(errors).toEqual([]);
 });

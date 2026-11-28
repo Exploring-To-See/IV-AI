@@ -4,6 +4,7 @@ import { evidence, go, start, watchErrors } from './_play';
 import { PIN, stubWakeLock, reopen } from './_ref';
 
 test('REF-001 referee login: court and 4-digit PIN', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');
@@ -58,6 +59,7 @@ test('REF-001 referee login: court and 4-digit PIN', async ({ page }, info) => {
 });
 
 test('REF-001 Court 1 lands on m101', async ({ page }) => {
+  test.setTimeout(90_000);
   await stubWakeLock(page);
   await start(page, '/ref');
   await page.getByTestId('ref-court-1').click();

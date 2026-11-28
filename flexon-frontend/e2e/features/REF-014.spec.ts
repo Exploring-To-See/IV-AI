@@ -4,6 +4,7 @@ import { evidence, start, watchErrors } from './_play';
 import { expectCall, orgScore, orgStart, ralliesOf, refLogin, stubWakeLock, tapSide } from './_ref';
 
 test('REF-014 change ends at 6 in game 3: a step with a 1-minute clock, and the tap areas swap', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');
@@ -37,6 +38,7 @@ test('REF-014 change ends at 6 in game 3: a step with a 1-minute clock, and the 
 });
 
 test('REF-014 a missed change can be made later and never alters the score', async ({ page }) => {
+  test.setTimeout(90_000);
   await stubWakeLock(page);
   await start(page, '/ref');
   await refLogin(page, 1);

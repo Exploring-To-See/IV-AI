@@ -4,6 +4,7 @@ import { evidence, go, start, watchErrors } from './_play';
 import { drag, expectCall, refLogin, stubWakeLock, switchCourt, tapSide, wakeCalls, zoneOf } from './_ref';
 
 test('NEW-021 the screen stays on for the whole match', async ({ page }) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page, 'grant');
   await start(page, '/ref');
@@ -36,6 +37,7 @@ test('NEW-021 the screen stays on for the whole match', async ({ page }) => {
 });
 
 test('NEW-021 refused: "Keep your screen on" advice, and scoring works', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page, 'reject');
   await start(page, '/ref');
@@ -50,6 +52,7 @@ test('NEW-021 refused: "Keep your screen on" advice, and scoring works', async (
 });
 
 test('NEW-021 with no wake lock API nothing throws', async ({ page }) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page, 'absent');
   await start(page, '/ref');

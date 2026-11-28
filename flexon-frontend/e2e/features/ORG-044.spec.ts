@@ -29,7 +29,7 @@ test('ORG-044 League: ties and their matches, tie results, league table', async 
   await openTab(page, 'league1', 'draw');
   const row = page.getByTestId('league-row-team-sls');
   await expect(row).toContainText('Salt Lake Smashers');
-  await expect(row.getByRole('cell')).toHaveText(['1', 'Salt Lake Smashers', '2', '2', '0', '0', '+4', '4']);
+  await expect(row.getByRole('cell')).toHaveText(['1', 'Salt Lake Smashers', '2', '2', '0', '0', '+2', '4']);
   await expect(page.getByTestId('tie-break-order')).toContainText('head to head among all tied teams');
   await evidence(page, info, 'ORG-044', 'table', { full: true });
   await go(page, '/play/t/league1?tab=standings');

@@ -67,6 +67,16 @@ export async function tapSide(page: Page, side: 0 | 1): Promise<void> {
 
 /** Replaces navigator.wakeLock before the web app loads: `grant`, `reject` (refused) or `absent`. Counts in `__wake`. */
 export async function stubWakeLock(page: Page, mode: 'grant' | 'reject' | 'absent' = 'grant'): Promise<void> {
+  // The mock's network switch lives in the page: after a reload "no signal" is set again as soon as the mock is there.
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('e2e-offline') !== '1') return;
+    const timer = setInterval(() => {
+      const mock = (globalThis as unknown as { __FLEXON_MOCK__?: { network: { setOffline: (v: boolean) => void } } }).__FLEXON_MOCK__;
+      if (!mock) return;
+      mock.network.setOffline(true);
+      clearInterval(timer);
+    }, 1);
+  });
   await page.addInitScript((m: string) => {
     const calls = { requests: 0, releases: 0, types: [] as string[] };
     (globalThis as unknown as { __wake: typeof calls }).__wake = calls;
@@ -154,11 +164,17 @@ export async function drag(page: Page, fraction: number): Promise<void> {
 
 /** No signal: the mock refuses every call from this tab and the browser says it is offline. */
 export async function goOffline(page: Page): Promise<void> {
-  await page.evaluate(() => globalThis.__FLEXON_MOCK__?.network.setOffline(true));
+  await page.evaluate(() => {
+    sessionStorage.setItem('e2e-offline', '1');
+    globalThis.__FLEXON_MOCK__?.network.setOffline(true);
+  });
   await page.context().setOffline(true);
 }
 export async function goOnline(page: Page): Promise<void> {
-  await page.evaluate(() => globalThis.__FLEXON_MOCK__?.network.setOffline(false));
+  await page.evaluate(() => {
+    sessionStorage.removeItem('e2e-offline');
+    globalThis.__FLEXON_MOCK__?.network.setOffline(false);
+  });
   await page.context().setOffline(false);
 }
 

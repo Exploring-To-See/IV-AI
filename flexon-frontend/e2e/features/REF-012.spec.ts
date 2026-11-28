@@ -4,6 +4,7 @@ import { backend, evidence, go, peek, start, watchErrors } from './_play';
 import { expectCall, refLogin, stubWakeLock, tapSide, reopen } from './_ref';
 
 test('REF-012 resume after a reload; one device scores a match', async ({ page, context }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');

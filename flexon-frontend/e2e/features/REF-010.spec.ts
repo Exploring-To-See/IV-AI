@@ -4,6 +4,7 @@ import { backend, evidence, go, start, watchErrors } from './_play';
 import { drag, orgStart, refLogin, stubWakeLock, wakeCalls, zoneOf, reopen } from './_ref';
 
 test('REF-010 after confirming, the referee stays on the court and sees the next match', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');

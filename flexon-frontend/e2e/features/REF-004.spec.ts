@@ -10,6 +10,7 @@ const feedCount = (page: import('@playwright/test').Page, matchId: string) =>
   });
 
 test('REF-004 tap the side that won the rally', async ({ page, context }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');

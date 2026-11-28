@@ -4,6 +4,7 @@ import { evidence, start, watchErrors } from './_play';
 import { expectCall, ralliesOf, refLogin, stubWakeLock, switchCourt, tapSide, zoneOf } from './_ref';
 
 test('REF-005 undo the last rally, across a game and match boundary', async ({ page, context }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');

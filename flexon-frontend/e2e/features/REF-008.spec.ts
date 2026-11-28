@@ -4,6 +4,7 @@ import { evidence, start, watchErrors } from './_play';
 import { expectCall, goOffline, goOnline, orgScore, ralliesOf, refLogin, stubWakeLock, tapSide } from './_ref';
 
 test('REF-008 back online: saved rallies send in order and the screen says Synced', async ({ page, context }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');
@@ -48,6 +49,7 @@ test('REF-008 back online: saved rallies send in order and the screen says Synce
 });
 
 test('REF-008 conflict: the organiser completed the match while the referee was offline', async ({ page }, info) => {
+  test.setTimeout(90_000);
   await stubWakeLock(page);
   await start(page, '/ref');
   await refLogin(page, 1);

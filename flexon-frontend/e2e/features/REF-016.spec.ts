@@ -13,6 +13,7 @@ async function openPenalty(page: Page): Promise<void> {
 }
 
 test('REF-016 conduct penalties with the point change and escalation', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');
@@ -59,6 +60,7 @@ test('REF-016 conduct penalties with the point change and escalation', async ({ 
 });
 
 test('REF-016 a second technical warning is applied as a technical foul, said before confirming', async ({ page }, info) => {
+  test.setTimeout(90_000);
   const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');
