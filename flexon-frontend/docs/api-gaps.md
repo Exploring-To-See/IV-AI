@@ -46,7 +46,7 @@ Collected by the conductor from each builder's report. A contract-keeper pass fi
 - [ ] ORG-036 step 5 (lineup marked incomplete, owner alerted when a squad player is removed) unchecked.
 
 ## Referee
-- [ ] **Bug, P0:** `rally-queue.ts` `deviceIdOf` races and makes two device ids on a fresh device; after a reload the referee's own phone reads "scored on another device", saved rallies are dropped and the lock is never released. Specs work around it with `keepDeviceId` in `e2e/features/_ref.ts`; remove the workaround after the fix.
+- [x] (`deviceIdOf` single flight, saved before first use; regression tests in `hooks.test.tsx`) **Bug, P0:** `rally-queue.ts` `deviceIdOf` races and makes two device ids on a fresh device; after a reload the referee's own phone reads "scored on another device", saved rallies are dropped and the lock is never released. Specs work around it with `keepDeviceId` in `e2e/features/_ref.ts`; remove the workaround after the fix.
 - [ ] `useRallyQueue` should expose the saved (unsent) log so "Undo to…" can name queued rallies after an offline reload.
 - [ ] Penalty preview calls the engine's `applyEvent` from `src/features/ref/model.ts`: expose a preview through the hook or contract instead.
 - [ ] Cache the match for offline reloads in the API layer; then drop the local copy in `src/features/ref/device.ts`.

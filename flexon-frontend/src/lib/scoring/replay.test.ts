@@ -274,15 +274,6 @@ describe('undo', () => {
     expect(undo([])).toEqual([]);
   });
 
-  it('removes the last rally and keeps a timeout taken after it', () => {
-    const events = log('01a');
-    expect(undo(events)).toEqual([events[0], events[2]]);
-  });
-
-  it('leaves a log with only timeouts alone', () => {
-    expect(undo(log('ab'))).toEqual(log('ab'));
-  });
-
   it('does not change the log it was given', () => {
     const events = log('01');
     undo(events);

@@ -131,7 +131,8 @@ describe('replay properties with every kind of event', () => {
 
   it('undo to a rally keeps every other event, and names exactly the rallies it removes', () => {
     forAll(({ rules, opts, events }) => {
-      const index = Math.floor(events.length / 3);
+      const index = events.findIndex((e, i) => i >= Math.floor(events.length / 3) && e.type === 'rally');
+      if (index === -1) return;
       const kept = undoTo(events, index);
       const removed = events.length - kept.length;
       expect(kept.filter((e) => e.type !== 'rally')).toEqual(events.filter((e) => e.type !== 'rally'));
@@ -139,11 +140,27 @@ describe('replay properties with every kind of event', () => {
     });
   });
 
-  it('undo to the last rally is undo', () => {
+  it('undo to any other event removes that event and every rally after it, nothing else', () => {
     forAll(({ events }) => {
-      const last = events.map((e) => e.type).lastIndexOf('rally');
-      if (last === -1) return;
-      expect(undoTo(events, last)).toEqual(undo(events));
+      const index = events.findIndex((e, i) => i >= Math.floor(events.length / 3) && e.type !== 'rally');
+      if (index === -1) return;
+      const keep = events.filter((e, i) => i < index || (i > index && e.type !== 'rally'));
+      expect(undoTo(events, index)).toEqual(keep);
+    });
+  });
+
+  it('undo to the last event is undo, whatever its kind', () => {
+    forAll(({ events }) => {
+      if (events.length === 0) return;
+      expect(undoTo(events, events.length - 1)).toEqual(undo(events));
+    });
+  });
+
+  it('undo of the last event of any kind equals the replay of the log without it', () => {
+    forAll(({ rules, opts, events }) => {
+      const { initial, states } = replay(events, rules, opts);
+      const expected = events.length < 2 ? initial : states[events.length - 2];
+      expect(replay(undo(events), rules, opts).final).toEqual(expected);
     });
   });
 });

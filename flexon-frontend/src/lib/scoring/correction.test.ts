@@ -1,6 +1,6 @@
 import { DOUBLES, log, penalty, script, timeout } from '../testing/events';
 
-import { describeUndoTo, replay, undoTo, withoutEvent } from './index';
+import { describeUndoTo, replay, undo, undoTo, withoutEvent } from './index';
 
 /**
  * Case 3-26 on the scorer: A serves at 3–2–2 and loses the rally, but the
@@ -27,6 +27,7 @@ describe('undo to a rally (Case 3-26, 6.F.4)', () => {
     expect(describeUndoTo(wrong, FIRST_WRONG, DOUBLES)).toEqual({
       rallies: 2,
       calls: ['4–2–2', '5–2–2'],
+      removed: null,
       text: 'Remove 2 rallies: 4–2–2, 5–2–2',
     });
   });
@@ -36,7 +37,7 @@ describe('undo to a rally (Case 3-26, 6.F.4)', () => {
   });
 
   it('says when there is nothing to remove', () => {
-    expect(describeUndoTo(log('01'), 2, DOUBLES)).toEqual({ rallies: 0, calls: [], text: 'Nothing to remove' });
+    expect(describeUndoTo(log('01'), 2, DOUBLES)).toEqual({ rallies: 0, calls: [], removed: null, text: 'Nothing to remove' });
     expect(undoTo(log('01'), 2)).toEqual(log('01'));
   });
 
@@ -44,9 +45,10 @@ describe('undo to a rally (Case 3-26, 6.F.4)', () => {
     expect(() => undoTo(log('01'), -1)).toThrow(RangeError);
   });
 
-  it('undo to the last rally is the same as undo', () => {
+  it('undo to the last rally keeps a time-out taken after it, where undo takes the time-out', () => {
     const events = log('0110a');
     expect(undoTo(events, 3)).toEqual([...events.slice(0, 3), events[4]]);
+    expect(undo(events)).toEqual(events.slice(0, 4));
   });
 });
 
