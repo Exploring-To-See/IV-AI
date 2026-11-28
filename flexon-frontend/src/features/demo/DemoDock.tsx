@@ -6,7 +6,7 @@
  */
 import { usePathname, useRouter, type Href } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { type ApiFailure, useApi, useApiQuery, useSession } from '@/api/hooks';
@@ -14,7 +14,8 @@ import { useDemoControls } from '@/api/hooks/demo';
 import type { RequestCodeInput } from '@/contract';
 import { demo } from '@/copy/demo';
 import { formatTime } from '@/lib/format';
-import { Button, Seg, Sheet, Text, useHydrated } from '@/ui';
+import { breakpoints } from '@/theme';
+import { Button, Icon, PressScale, Seg, Sheet, Text, useHydrated } from '@/ui';
 
 import { dockPlacement } from './visibility';
 
@@ -432,6 +433,7 @@ export function DemoDock({ where }: DemoDockProps) {
   const demoCodeHint = client.auth.demoCodeHint;
   const hydrated = useHydrated();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const [open, setOpen] = useState(false);
   if (
     !hydrated ||
@@ -443,17 +445,30 @@ export function DemoDock({ where }: DemoDockProps) {
   )
     return null;
 
-  const button = (
-    <Button
-      label={demo.open}
-      accessibilityLabel={demo.openLabel}
-      variant={where === 'header' ? 'slab' : 'primary'}
-      size="sm"
-      icon={where === 'header' ? 'gear' : undefined}
-      onPress={() => setOpen(true)}
-      testID="demo-dock"
-    />
-  );
+  // A phone's scorer header holds the close control, the court and category, and the connection pill: there the
+  // dock is the gear alone (44 px), so the referee's title is not squeezed by a demo-only control (REF-003).
+  const button =
+    where === 'header' && width < breakpoints.md ? (
+      <PressScale
+        role="button"
+        accessibilityLabel={demo.openLabel}
+        onPress={() => setOpen(true)}
+        testID="demo-dock"
+        className="h-11 w-11 items-center justify-center rounded-full bg-slab-2"
+      >
+        <Icon name="gear" size={18} tone="on-slab" />
+      </PressScale>
+    ) : (
+      <Button
+        label={demo.open}
+        accessibilityLabel={demo.openLabel}
+        variant={where === 'header' ? 'slab' : 'primary'}
+        size="sm"
+        icon={where === 'header' ? 'gear' : undefined}
+        onPress={() => setOpen(true)}
+        testID="demo-dock"
+      />
+    );
   return (
     <>
       {where === 'float' ? (

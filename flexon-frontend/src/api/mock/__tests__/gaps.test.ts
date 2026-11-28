@@ -315,7 +315,7 @@ describe('team owner', () => {
     expect(heard).toContain('owner:tie_moved');
   });
 
-  it('a tie move alerts its followers and players too, and an owner who also follows hears it once (state machine 2, Move)', async () => {
+  it('a tie move alerts its followers and players too, and an owner who also follows hears it once per view (state machine 2, Move)', async () => {
     const mock = createTestMock();
     const { api } = mock;
     // The clock is frozen: this move's alerts are the ones made now (the seed has an older tie_moved alert).
@@ -334,12 +334,14 @@ describe('team owner', () => {
     expect((await moves('player')).map((a) => a.body)).toEqual([expect.objectContaining({ kind: 'tie_moved', to: { startsAt: '2026-09-30T13:00:00.000Z', court: 2 } })]);
     await mock.as('owner');
     expect(await moves('owner')).toHaveLength(1);
-    // The same person as a follower: no second alert.
-    expect(await moves('player')).toHaveLength(0);
-    // Kabir owns New Town Dinks and is in the Smashers' squad: one alert, as owner.
+    // The same person as a follower: one alert in the Play view too, and only one.
+    await mock.player(AARAV);
+    expect(await moves('player')).toHaveLength(1);
+    // Kabir owns New Town Dinks and is in the Smashers' squad: one alert in each view.
     await mock.owner(KABIR);
     expect(await moves('owner')).toHaveLength(1);
-    expect(await moves('player')).toHaveLength(0);
+    await mock.player(KABIR);
+    expect(await moves('player')).toHaveLength(1);
   });
 });
 

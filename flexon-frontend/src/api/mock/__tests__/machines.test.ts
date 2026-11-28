@@ -534,7 +534,7 @@ describe('state machine 4: lineup window', () => {
     expect(await codeOf(api.teams.moveTie({ tieId: 'tie-03', startsAt: '2026-09-30T11:30:00.000Z', court: 4 }))).toBe('forbidden');
     await mock.as('organiser');
     const preview = await must(api.matches.previewMove({ matchId: 'l07', scheduledAt: '2026-09-30T11:30:00.000Z', court: 4 }));
-    // Both owners, and the players of both squads and the followers (state machine 2, Move): 2 + 14 accounts.
+    // Both owners, the players of both squads and the followers (state machine 2, Move): 16 accounts.
     expect([preview.tie?.window.opensAt, preview.alertCount]).toEqual(['2026-09-30T11:00:00.000Z', 16]);
     const moved = await must(api.matches.move({ matchId: 'l07', scheduledAt: '2026-09-30T11:30:00.000Z', court: 4, reason: 'Rain' }));
     expect(moved.scheduledAt).toBe('2026-09-30T11:30:00.000Z');

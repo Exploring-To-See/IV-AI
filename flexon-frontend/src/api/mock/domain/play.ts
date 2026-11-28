@@ -380,14 +380,14 @@ function tieClash(db: Db, tie: Tie, to: { startsAt: string; court: number }) {
 const tieOwners = (db: Db, tie: Tie): string[] => [ownerOf(db, tie.teamAId), ownerOf(db, tie.teamBId)].flatMap((id) => id ?? []);
 /**
  * Who else hears of a tie move (state machine 2, Move): the players in it (picked for its matches, or confirmed in
- * either squad) and the followers of its matches, their categories or the league. An owner hears once, as owner.
+ * either squad) and the followers of its matches, their categories or the league, in the Play view. An owner who
+ * is also one of them hears it once in each view, so each view's alert list is complete.
  */
 function tiePeople(db: Db, tie: Tie): string[] {
   const matches = db.matches.filter((m) => m.tieId === tie.id);
   const squads = db.teams.filter((t) => t.id === tie.teamAId || t.id === tie.teamBId).flatMap((t) => t.squad.filter((m) => m.inviteStatus === 'confirmed').map((m) => m.playerId));
-  const owners = new Set(tieOwners(db, tie));
   const people = [...usersOfPlayers(db, [...squads, ...matches.flatMap((m) => m.sides.flatMap((s) => s.playerIds))]), ...matches.flatMap((m) => followersOf(db, m))];
-  return [...new Set(people)].filter((id) => !owners.has(id));
+  return [...new Set(people)];
 }
 
 /** Moves a tie: its matches and its lineup window move with it; both owners, its players and its followers are alerted (L-10, C-26). */
@@ -479,7 +479,7 @@ export function previewMove(ctx: Ctx, match: Match, to: { scheduledAt: string; c
     return {
       isChange,
       clash: isChange ? tieClash(db, tie, target) : null,
-      alertCount: isChange ? new Set(tieOwners(db, tie)).size + tiePeople(db, tie).length : 0,
+      alertCount: isChange ? new Set([...tieOwners(db, tie), ...tiePeople(db, tie)]).size : 0,
       tie: { tieId: tie.id, startsAt: target.startsAt, window: windowOf(ctx, { ...tie, startsAt: target.startsAt }) },
     };
   }

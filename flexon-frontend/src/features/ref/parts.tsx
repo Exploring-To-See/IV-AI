@@ -28,10 +28,10 @@ export function Header({ title, sub, status, onMenu, menuLabel, extra }: HeaderP
         <Icon name="x" size={22} tone="on-slab" />
       </Pressable>
       <View className="min-w-0 flex-1">
-        <Text variant="body-strong" tone="on-slab" numberOfLines={1} className="text-[14.5px]" heading={1} testID="ref-title">
+        <Text variant="body-strong" tone="on-slab" numberOfLines={2} className="text-[14.5px]" heading={1} testID="ref-title">
           {title}
         </Text>
-        <Text variant="meta" tone="on-slab-muted" numberOfLines={1} className="text-[12.5px]" testID="ref-sub">
+        <Text variant="meta" tone="on-slab-muted" numberOfLines={2} className="text-[12.5px]" testID="ref-sub">
           {sub}
         </Text>
       </View>

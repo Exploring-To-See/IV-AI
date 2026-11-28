@@ -58,17 +58,16 @@
     },
     {
       "step": "5. The organiser moves the tie: the window moves with it; the owner and a follower see the alert",
-      "status": "FAIL",
+      "status": "PASS",
       "checks": [
         "Aarav (player tab) follows l07, the tie's first match: \"Following\"",
         "Move sheet: \"The lineup window moves to 3:00 PM to 3:30 PM.\"",
         "Match control: \"Moved from 3:00 PM, Court 4\"",
         "Owner tab, no reload: \"Today, 3:30 PM, Court 4\", the moved notice, \"Lineup window opens at 3:00 PM\", lineup kept",
         "Owner's alert list holds tie_moved (API read)",
-        "Follower's /play/alerts, newest: \"Kolkata Open 2026, Men's doubles open Quarter-final 3 moved from 1:15 PM on Court 1 to 3:00 PM on Court 2 28 Nov, 12:05 PM\"",
+        "Follower's /play/alerts, newest: \"Flexon Team League 2026 Tie moved from 3:00 PM on Court 4 to 3:30 PM on Court 4 28 Nov, 2:35 PM\"",
         "3:30 PM: lineup locked; New Town Dinks lineup now shown (\"Arnab Ghosh and Sourav Dutta\")"
-      ],
-      "error": "Error: follower of l07 has an alert about the tie move\n\nexpect(locator).toContainText(expected) failed\n\nLocator: getByTestId('alerts-list').locator('[data-testid^=\"alert-a\"]').first()\nExpected substring: \"3:30 PM\"\nReceived string:    \"Kolkata Open 2026, Men's doubles openQuarter-final 3 moved from 1:15 PM on Court 1 to 3:00 PM on Court 228 Nov, 12:05 PM\"\nTimeout: 5000ms\n\nCall log:\n  - follower of l07 has an alert about the tie move getByTestId('alerts-list').locator('[data-testid^=\"alert-a\"]').first() with timeout 5000ms\n  - waiting for getByTestId('alerts-list').locator('[data-testid^=\"alert-a\"]').first()\n    14 × locator resolved to <div role=\"link\" tabindex=\"0\" data-testid=\"alert-alert-002\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 min-h-[72px] flex-row items-start gap-3 border-b border-lin"
+      ]
     },
     {
       "step": "6. Matchday: the organiser calls and starts a match; the referee scores, goes offline, keeps scoring, syncs in order",
