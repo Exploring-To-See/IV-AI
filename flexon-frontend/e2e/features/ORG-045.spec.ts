@@ -41,7 +41,7 @@ test('ORG-045 money tiles and places', async ({ page }, info) => {
   // 3. A new Diwali entry of ₹1,400 paid online: collected +₹1,400, fees +₹33.04, no reload.
   await backend(page, async (mock) => {
     await mock.player(`+91${NEW_PLAYER.mobile}`, NEW_PLAYER.name);
-    const made = await mock.api.entries.create({ tournamentId: 'diwali', categoryId: 'diwali-xd30', answers: {}, partner: { name: 'Test Partner', mobile: '+919876500001' }, wantsPartner: false, team: null, acceptsRules: true });
+    const made = await mock.api.entries.create({ tournamentId: 'diwali', categoryId: 'diwali-xd30', answers: { email: 'test.player@example.com', gender: 'M' }, partner: { name: 'Test Partner', mobile: '+919876500001' }, wantsPartner: false, team: null, acceptsRules: true });
     if (!made.ok) throw new Error(made.error.message);
     const paid = await mock.api.payments.pay({ orderId: made.data.order?.id ?? '', method: 'upi' });
     if (!paid.ok) throw new Error(paid.error.message);

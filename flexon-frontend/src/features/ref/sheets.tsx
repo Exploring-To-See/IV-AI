@@ -371,7 +371,7 @@ export function RetireSheet({ visible, onClose, match, send, onDone }: { visible
           <ErrorLine text={error} testID="retire-error" />
         </View>
       ) : (
-        <View className="gap-3 pt-1" testID={`retire-${step}`}>
+        <View className="gap-3 pt-1" testID={`retire-step-${step}`}>
           <Text variant="body-strong">{continues ? copy.retireConfirm1Partner(who, why) : copy.retireConfirm1(who, why)}</Text>
           {step === 'final' ? (
             <Text variant="body-strong" tone="live">

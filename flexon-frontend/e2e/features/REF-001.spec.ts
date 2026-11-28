@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { evidence, go, start, watchErrors } from './_play';
-import { PIN, stubWakeLock } from './_ref';
+import { PIN, stubWakeLock, reopen } from './_ref';
 
 test('REF-001 referee login: court and 4-digit PIN', async ({ page }, info) => {
   const errors = watchErrors(page);
@@ -47,7 +47,7 @@ test('REF-001 referee login: court and 4-digit PIN', async ({ page }, info) => {
   await expect(page.getByTestId('ref-title')).toHaveText("Court 2: Women's doubles");
 
   // 6. Reload: the session is kept and the scorer shows again.
-  await go(page, '/ref/court/2');
+  await reopen(page, '/ref/court/2');
   await expect(page.getByTestId('ref-title')).toHaveText("Court 2: Women's doubles");
 
   // 5. The organiser link opens /organiser.

@@ -34,7 +34,9 @@ export function tabOf(pathname: string): OrganiserTab | '' {
 }
 
 /** Views drawn without the frame: the login, the venue board, the printable court QR. */
-export const isBare = (pathname: string) => /^\/organiser\/?$/.test(pathname) || /^\/organiser\/(board|setup\/qr)(\/|$)/.test(pathname);
+export const isBare = (pathname: string) =>
+  // A layout stays mounted under a view of another part of the web app (the Stack keeps it): it must not guard that view.
+  !/^\/organiser(\/|$)/.test(pathname) || /^\/organiser\/?$/.test(pathname) || /^\/organiser\/(board|setup\/qr)(\/|$)/.test(pathname);
 
 function Framed({ children }: { children: ReactNode }) {
   const router = useRouter();

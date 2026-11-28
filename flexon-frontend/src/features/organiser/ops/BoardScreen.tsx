@@ -57,9 +57,9 @@ function CourtTile({ court }: { court: number }) {
               {categoryLine(now)}
             </Text>
           </View>
-        ) : (
+        ) : next ? null : (
           <Text variant="body" tone="on-slab-muted">
-            {next ? orgOps.board.free : orgOps.board.nothing}
+            {orgOps.board.nothing}
           </Text>
         )}
       </View>

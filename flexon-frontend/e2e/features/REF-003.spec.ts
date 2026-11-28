@@ -56,3 +56,27 @@ test('REF-003 scorer layout: court and category, call, two named tap areas, serv
   await evidence(page, info, 'REF-003', 'scorer');
   expect(errors).toEqual([]);
 });
+
+test('REF-003 small phone and landscape: one screen, big zones, controls in reach', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone-390', 'sizes set by the test');
+  await stubWakeLock(page);
+  await start(page, '/ref');
+  await refLogin(page, 1);
+  for (const size of [
+    { width: 360, height: 640 },
+    { width: 844, height: 390 },
+    { width: 640, height: 360 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.waitForTimeout(300);
+    const scroll = await page.evaluate(() => document.scrollingElement?.scrollHeight ?? 0);
+    expect(scroll).toBeLessThanOrEqual(size.height);
+    for (const id of ['ref-zone-0', 'ref-zone-1', 'ref-undo']) {
+      const box = await page.getByTestId(id).boundingBox();
+      expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+      expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(size.height);
+    }
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.screenshot({ path: `docs/evidence/REF-003/scorer-${size.width}x${size.height}.png` });
+  }
+});

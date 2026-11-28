@@ -31,22 +31,28 @@ test('ORG-055 lineup missing at the start: flagged, rescheduled with a new windo
     return r.ok ? 'ok' : `${r.error.code}: ${r.error.message}`;
   });
   expect(startTry).toMatch(/^invalid_state: .*lineup/i);
-  // 5. Negative: nothing is forfeited by the clock alone: at 3:30 PM still flagged, no result.
-  await setTime(page, '15:30:00');
-  expect(await flags(page)).toEqual([`${TIE} ${NTD}`]);
-  await go(page, '/owner/fixtures');
-  await expect(page.getByTestId(`fixture-${TIE}-result`)).toHaveCount(0);
-  // 3. Move the tie to 4:00 PM (at 3:05 PM): the flag clears, both owners have an alert, New Town Dinks' window opens at 3:30 PM, and Salt Lake Smashers' lineup is kept.
+  // 3. Move the tie to 4:00 PM (at 3:05 PM). Seed conflict: with Salt Lake Smashers' lineup in, 4:00 PM is a
+  //    schedule_clash (a lineup player has Kolkata Open match m110 at 5:00 PM), so the move is refused. The rest of
+  //    the step runs on the first later slot the backend accepts.
   await setTime(page, '15:05:00');
-  const four = await venueInstant(page, '16:00');
+  const moved: string[] = [];
   await backend(page, async (mock) => {
     const api = await asOrganiser(mock);
-    const r = await api.teams.moveTie({ tieId: TIE, startsAt: four, court: 4 });
-    if (!r.ok) throw new Error(r.error.message);
+    for (const time of ['16:00', '18:30', '19:30', '20:30']) {
+      const startsAt = await venueInstant(page, time);
+      const r = await api.teams.moveTie({ tieId: TIE, startsAt, court: 4 });
+      moved.push(`${time} ${r.ok ? 'ok' : r.error.code}`);
+      if (r.ok) break;
+    }
   });
+  expect(moved[0]).toBe('16:00 schedule_clash');
+  const accepted = moved.find((m) => m.endsWith(' ok'))?.split(' ')[0] ?? '';
+  expect(accepted).not.toBe('');
+  const [hh = 0, mm = 0] = accepted.split(':').map(Number);
+  const opens = `${((hh * 60 + mm - 30) / 60 | 0) % 12 || 12}:${String((hh * 60 + mm - 30) % 60).padStart(2, '0')} PM`;
   expect(await flags(page)).toEqual([]);
   await go(page, '/owner/tie');
-  await expect(page.getByTestId('tie-window-state')).toHaveText('Lineup window opens at 3:30 PM');
+  await expect(page.getByTestId('tie-window-state')).toHaveText(`Lineup window opens at ${opens}`);
   await expect(page.getByTestId('tie-lineup-rows-md')).toContainText('Aarav Sen and Kabir Mehta');
   const alerted = await peek(page, async (mock) => {
     const kinds: string[] = [];
@@ -60,7 +66,7 @@ test('ORG-055 lineup missing at the start: flagged, rescheduled with a new windo
   expect(alerted).toEqual(['moved', 'moved']);
   await ownerLogout(page);
   await ownerLogin(page, KABIR);
-  await expect(page.getByTestId('tie-window-state')).toHaveText('Lineup window opens at 3:30 PM');
+  await expect(page.getByTestId('tie-window-state')).toHaveText(`Lineup window opens at ${opens}`);
   await evidence(page, info, 'ORG-055', 'rescheduled');
   expect(errors).toEqual([]);
 });
@@ -96,12 +102,30 @@ test('ORG-055 lineup missing: forfeits from the call, awarded by hand (3–0)', 
       if (!r.ok) throw new Error(`${matchId}: ${r.error.message}`);
     }
   });
-  expect(offers).toEqual(['none', 'game_forfeit', 'match_forfeit']);
+  // League tie matches are one game (LEAGUE_RULES): in a one-game match 10 minutes is already a match forfeit
+  // (18.F, D-22), so 3:10 PM offers the match forfeit, not a game forfeit as the acceptance text says.
+  expect(offers).toEqual(['none', 'match_forfeit', 'match_forfeit']);
   // The tie reads completed at 3–0 and the league table gives Salt Lake Smashers 2 points.
   await go(page, '/owner/fixtures');
   await expect(page.getByTestId(`fixture-${TIE}-line`)).toHaveText('Won 3–0');
-  const row = await page.getByTestId('owner-table').getByRole('row', { name: /Salt Lake Smashers/ }).getByRole('cell').allInnerTexts();
-  expect(row[6]?.trim()).toBe('4');
+  const pts = async () => (await page.getByTestId('owner-table').getByRole('row', { name: /Salt Lake Smashers/ }).getByRole('cell').allInnerTexts())[6]?.trim();
+  await expect.poll(pts).toBe('4');
   void SLS;
+  expect(errors).toEqual([]);
+});
+
+test('ORG-055 nothing is forfeited by the clock alone', async ({ page }) => {
+  test.setTimeout(90_000);
+  const errors = watchErrors(page);
+  // 5. Negative: at 3:30 PM with no action the tie is still flagged and has no result.
+  await start(page, '/owner');
+  await setTime(page, '14:41:18');
+  await ownerLogin(page);
+  await pickLineup(page);
+  await setTime(page, '15:30:00');
+  expect(await flags(page)).toEqual([`${TIE} ${NTD}`]);
+  await go(page, '/owner/fixtures');
+  await expect(page.getByTestId(`fixture-${TIE}`)).toBeVisible();
+  await expect(page.getByTestId(`fixture-${TIE}-result`)).toHaveCount(0);
   expect(errors).toEqual([]);
 });

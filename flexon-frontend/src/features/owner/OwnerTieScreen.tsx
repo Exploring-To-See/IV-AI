@@ -15,6 +15,7 @@ import { formatTime, formatWhen } from '@/lib/format';
 import { formatInr } from '@/lib/money';
 import { Button, CountdownRing, Crest, Empty, Row, Screen, Tag, Text, cx } from '@/ui';
 
+import { OwnerGate } from './OwnerShell';
 import { Failed, Loading, Notice, PageTitle } from './parts';
 import { nowFrom, useLiveWindow, useOwnerTeam, type LiveWindow } from './useOwner';
 
@@ -415,6 +416,14 @@ function Started({
 }
 
 export function OwnerTieScreen() {
+  return (
+    <OwnerGate>
+      <NextTieView />
+    </OwnerGate>
+  );
+}
+
+function NextTieView() {
   const router = useRouter();
   const { teamId, team, tournament, next } = useOwnerTeam();
   const refetchNext = next.refetch;

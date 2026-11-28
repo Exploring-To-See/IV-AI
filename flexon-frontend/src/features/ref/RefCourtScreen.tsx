@@ -112,7 +112,8 @@ function CourtView({ court, session }: { court: number; session: Session }) {
     if (current) rememberCourtMatch(court, current);
   }, [court, current]);
   // No signal: the match this device was scoring, so its saved rallies still show (REF-007).
-  const offline = query.error && query.error.code !== 'unauthenticated' && query.error.code !== 'forbidden' ? rememberedCourtMatch(court) : null;
+  const failed = query.error ?? (query.failureCount > 0 ? query.failureReason : null);
+  const offline = !current && failed && failed.code !== 'unauthenticated' && failed.code !== 'forbidden' ? rememberedCourtMatch(court) : null;
   const currentId = current?.id ?? offline?.id ?? null;
   // The match the scorer is on stays on screen after it is confirmed, until a new one goes live here.
   const [shown, setShown] = useState<{ id: string; gen: number } | null>(null);

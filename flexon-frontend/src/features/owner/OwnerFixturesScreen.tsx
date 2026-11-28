@@ -12,6 +12,7 @@ import type { TieView } from '@/contract';
 import { formatDate, formatWhen } from '@/lib/format';
 import { Button, Empty, Rail, Screen, SectionHead, StandingsTable, Tag, Text, cx } from '@/ui';
 
+import { OwnerGate } from './OwnerShell';
 import { Failed, Loading, PageTitle } from './parts';
 import { nowFrom, useOwnerTeam } from './useOwner';
 
@@ -168,6 +169,14 @@ function LeagueTable({ tournamentId, teamId }: { tournamentId: string; teamId: s
 }
 
 export function OwnerFixturesScreen() {
+  return (
+    <OwnerGate>
+      <FixturesView />
+    </OwnerGate>
+  );
+}
+
+function FixturesView() {
   const router = useRouter();
   const { logout } = useSession();
   const { teamId, team, next } = useOwnerTeam();

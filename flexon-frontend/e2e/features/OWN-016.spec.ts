@@ -11,7 +11,7 @@ test('OWN-016 receipts and the GST invoice for the team fee', async ({ page }, i
   const payment = await peek(page, async (mock) => {
     const api = await asOrganiser(mock);
     const team = await api.teams.get({ teamId: SLS });
-    const list = await api.payments.list({ limit: 100 });
+    const list = await api.payments.list({ tournamentId: 'league1', limit: 100 });
     const entryId = team.ok ? team.data.entryId : '';
     return list.ok ? list.data.items.find((p) => p.entryId === entryId) : undefined;
   });

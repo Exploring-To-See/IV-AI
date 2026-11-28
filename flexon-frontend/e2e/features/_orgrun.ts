@@ -90,3 +90,49 @@ export async function confirmDiwaliDraws(page: Page): Promise<void> {
   ]);
 }
 type Api = Awaited<ReturnType<typeof import('../../src/api/mock/__tests__/harness').createTestMock>>['api'];
+
+const TIE_MATCHES = [
+  { id: 'md', category: 'mens', players: 2, name: "Men's doubles" },
+  { id: 'wd', category: 'womens', players: 2, name: "Women's doubles" },
+  { id: 'xd', category: 'mixed', players: 2, name: 'Mixed doubles' },
+];
+
+/** Publishes a test league of `teams` teams (test hook), with entries closed; answers its id. */
+export async function testLeague(page: Page, clientId: string, teams: number, stage: 'rr' | 'rr_playoffs' = 'rr'): Promise<string> {
+  const id = await testTournament(page, (now) => ({
+    clientId,
+    name: `Test League ${clientId}`,
+    type: 'league',
+    startsOn: dayFrom(now, 10),
+    endsOn: dayFrom(now, 16),
+    courtCount: 2,
+    format: { stage, groupCount: 1, qualifiersPerGroup: 4, matchMinutes: 30, pointsPerWin: 2, firstMatchTime: '17:00', walkoverAfterMinutes: 10 },
+    league: { teamCount: 8, squadMin: 6, squadMax: 10, tieMatches: TIE_MATCHES, lineupWindowMinutes: 30, playoffTeamCount: stage === 'rr_playoffs' ? 4 : 0 },
+    categories: [{ name: 'Team league', discipline: 'team', eligibility: 'open', maxEntries: 8, feePaise: 0, feeUnit: 'team' }],
+  }));
+  await asOrganiserDo(page, [
+    ...['Alpha Aces', 'Bravo Blasters', 'Charlie Chargers', 'Delta Dinks', 'Echo Eagles'].slice(0, teams).map((name) => (api: Api) => api.teams.create({ tournamentId: id, name, owner: null })),
+    (api: Api) => api.tournaments.setEntriesClosed({ tournamentId: id, isClosed: true }),
+  ]);
+  return id;
+}
+
+/** Awards every match of these ties to `winner(match)` by walkover, with the clock moved past the ties (test hook). */
+export async function finishTies(page: Page, tieIds: string[], winner: (tieMatchId: string) => 0 | 1): Promise<void> {
+  await backend(page, async (mock) => {
+    await mock.organiser();
+    const ties = [];
+    for (const tieId of tieIds) {
+      const r = await mock.api.matches.list({ tieId, limit: 20 });
+      if (!r.ok) throw new Error(r.error.message);
+      ties.push(...r.data.items);
+    }
+    const last = Math.max(...ties.map((m) => Date.parse(m.scheduledAt)));
+    const now = Date.parse(await mock.controls.clock.now());
+    if (last + 3 * 3_600_000 > now) await mock.controls.clock.set(new Date(last + 3 * 3_600_000).toISOString());
+    for (const m of ties) {
+      const r = await mock.api.matches.awardWalkover({ matchId: m.id, winner: winner(m.tieMatchId ?? ''), reason: 'Test hook result' });
+      if (!r.ok) throw new Error(`${m.id}: ${r.error.message}`);
+    }
+  });
+}

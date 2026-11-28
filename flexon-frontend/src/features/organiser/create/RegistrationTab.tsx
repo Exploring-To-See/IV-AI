@@ -143,14 +143,14 @@ export function RegistrationTab({ t }: { t: TournamentView }) {
           <Button
             testID="reg-preview"
             label={r.previewForm}
-            variant="secondary"
+            variant="outline"
             disabled={!formQ.data}
             onPress={() => setPreviewing(true)}
           />
           <Button
             testID="reg-copy"
             label={r.copyEntry}
-            variant="secondary"
+            variant="outline"
             onPress={() =>
               void copyText(`${origin()}${t.links.entry}`).then((ok) =>
                 setCopied(ok ? oc.published.copied : oc.published.copyFailed),

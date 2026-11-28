@@ -15,6 +15,7 @@ import { formatTime } from '@/lib/format';
 import { Button, Chip, Icon, Screen, Text, cx } from '@/ui';
 
 import { TieCard } from './OwnerTieScreen';
+import { OwnerGate } from './OwnerShell';
 import { Failed, Loading, Notice, PageTitle } from './parts';
 import { nowFrom, useLiveWindow, useOwnerTeam } from './useOwner';
 
@@ -132,6 +133,14 @@ function Block({
 }
 
 export function OwnerLineupScreen() {
+  return (
+    <OwnerGate>
+      <LineupView />
+    </OwnerGate>
+  );
+}
+
+function LineupView() {
   const router = useRouter();
   const { teamId, team, tournament, next } = useOwnerTeam();
   const submit = useApiMutation('teams', 'submitLineup');

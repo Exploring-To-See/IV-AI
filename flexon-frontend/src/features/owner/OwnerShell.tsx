@@ -58,6 +58,22 @@ export function Paused() {
   );
 }
 
+/**
+ * Wraps each of the four views: the paused message in place of the team (OWN-017), a loading state until an
+ * owner session is known. Gating inside the screens keeps the navigator mounted.
+ */
+export function OwnerGate({ children }: { children: ReactNode }) {
+  const { isOwner, paused } = useOwnerTeam();
+  if (!isOwner) {
+    return (
+      <Screen className="pt-8">
+        <Loading rows={2} />
+      </Screen>
+    );
+  }
+  return paused ? <Paused /> : <>{children}</>;
+}
+
 export function OwnerShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -103,33 +119,14 @@ export function OwnerShell({ children }: { children: ReactNode }) {
         onAccount={() => setAccount(true)}
         onLogout={() => void out()}
       />
-      {isLogin ? (
-        <View className="flex-1">{children}</View>
-      ) : (
-        <>
-          <View className="flex-1 flex-row">
-            <SideRail
-              testID="owner-siderail"
-              items={items}
-              activeKey={active}
-              onChange={go}
-              footer={footer}
-            />
-            <View className="min-w-0 flex-1">
-              {!isOwner ? (
-                <Screen className="pt-8">
-                  <Loading rows={2} />
-                </Screen>
-              ) : paused ? (
-                <Paused />
-              ) : (
-                children
-              )}
-            </View>
-          </View>
-          <TabBar testID="owner-tabbar" items={items} activeKey={active} onChange={go} />
-        </>
-      )}
+      {/* One tree for every route, so the navigator below is never remounted (a remount resets the URL). */}
+      <View className="flex-1 flex-row">
+        {isLogin ? null : (
+          <SideRail testID="owner-siderail" items={items} activeKey={active} onChange={go} footer={footer} />
+        )}
+        <View className="min-w-0 flex-1">{children}</View>
+      </View>
+      {isLogin ? null : <TabBar testID="owner-tabbar" items={items} activeKey={active} onChange={go} />}
       {account && isOwner && session ? (
         <Sheet
           visible

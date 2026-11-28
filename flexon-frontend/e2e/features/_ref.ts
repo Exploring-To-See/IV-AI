@@ -16,6 +16,13 @@ export async function refLogin(page: Page, court: number, pin = PIN): Promise<vo
   await page.getByTestId('ref-pin-input').fill(pin);
   await page.getByTestId('ref-start').click();
   await page.waitForURL(new RegExp(`/ref/court/${court}$`));
+  await scorerReady(page);
+}
+
+/** The court view has loaded what it shows: the zones, the check, or a court state. */
+export async function scorerReady(page: Page): Promise<void> {
+  const shown = ['ref-zones', 'ref-check', 'ref-locked-state', 'ref-empty', 'ref-not-yours', 'ref-gate'].map((id) => page.getByTestId(id));
+  await expect(shown.reduce((a, b) => a.or(b))).toBeVisible({ timeout: 15_000 });
 }
 
 /** The organiser starts a match (side A serves first unless told). */
@@ -140,4 +147,22 @@ export async function drag(page: Page, fraction: number): Promise<void> {
   await page.mouse.down();
   for (let i = 1; i <= 10; i += 1) await page.mouse.move(x0 + ((x1 - x0) * i) / 10, y);
   await page.mouse.up();
+}
+
+/** No signal: the mock refuses every call from this tab and the browser says it is offline. */
+export async function goOffline(page: Page): Promise<void> {
+  await page.evaluate(() => globalThis.__FLEXON_MOCK__?.network.setOffline(true));
+  await page.context().setOffline(true);
+}
+export async function goOnline(page: Page): Promise<void> {
+  await page.evaluate(() => globalThis.__FLEXON_MOCK__?.network.setOffline(false));
+  await page.context().setOffline(false);
+}
+
+/** Reloads a court view: waits for the mock to save its store (its known limit), opens `url`, waits until it shows. */
+export async function reopen(page: Page, url: string): Promise<void> {
+  await page.waitForTimeout(800);
+  await page.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
+  await page.goto(url);
+  await scorerReady(page);
 }

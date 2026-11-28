@@ -1,0 +1,54 @@
+import { expect, test } from '@playwright/test';
+
+import { backend, evidence, go, peek, start, watchErrors } from './_play';
+import { expectCall, refLogin, stubWakeLock, tapSide, reopen } from './_ref';
+
+test('REF-012 resume after a reload; one device scores a match', async ({ page, context }, info) => {
+  const errors = watchErrors(page);
+  await stubWakeLock(page);
+  await start(page, '/ref');
+  await refLogin(page, 1);
+
+  // 1. 7–6, reload: the same score, call and server.
+  await tapSide(page, 0);
+  await expectCall(page, 'Score call 7–6–2, game 2');
+  await reopen(page, '/ref/court/1');
+  await expectCall(page, 'Score call 7–6–2, game 2');
+  await expect(page.getByTestId('ref-zone-0-status')).toHaveText('Serving, second server');
+
+  // 3. A second tab of the scorer only shows the match; its tap areas do nothing.
+  const second = await context.newPage();
+  await second.goto('/ref/court/1');
+  await expect(second.getByTestId('ref-readonly')).toBeVisible();
+  await expect(second.getByTestId('ref-zone-0')).toBeDisabled();
+  await evidence(second, info, 'REF-012', 'read-only');
+  await second.close();
+
+  // 5. Another device holding the scorer: a submit from it is refused with scorer_locked; the score is unchanged.
+  const code = await peek(page, async (mock) => {
+    await mock.referee(1);
+    const r = await mock.api.scoring.submit({ matchId: 'm101', deviceId: 'other-phone', events: [{ type: 'rally', winner: 1, clientId: 'other:1', seq: 99, at: await mock.controls.clock.now() }] });
+    return r.ok ? 'ok' : r.error.code;
+  });
+  expect(code).toBe('scorer_locked');
+
+  // 4. The first device closes the scorer; another device takes it up and continues from the same score.
+  await go(page, '/ref');
+  await backend(page, async (mock) => {
+    await mock.referee(1);
+    const held = await mock.api.scoring.getCourt({ court: 1 });
+    const lockedBy = held.ok ? held.data.scorer?.lockedBy : null;
+    if (lockedBy) await mock.api.scoring.release({ matchId: 'm101', deviceId: lockedBy });
+    const claim = await mock.api.scoring.claim({ matchId: 'm101', deviceId: 'other-phone' });
+    if (!claim.ok) throw new Error(claim.error.message);
+    const seq = (claim.data.lastSeq ?? -1) + 1;
+    const r = await mock.api.scoring.submit({ matchId: 'm101', deviceId: 'other-phone', events: [{ type: 'rally', winner: 0, clientId: `other:${seq}`, seq, at: await mock.controls.clock.now() }] });
+    if (!r.ok) throw new Error(r.error.message);
+  });
+  // This device now opens read-only, at the other device's score.
+  await reopen(page, '/ref/court/1');
+  await expectCall(page, 'Score call 8–6–2, game 2');
+  await expect(page.getByTestId('ref-readonly')).toContainText('being scored on another device');
+  void refLogin;
+  expect(errors).toEqual([]);
+});

@@ -25,6 +25,7 @@ import {
   Toast,
 } from '@/ui';
 
+import { OwnerGate } from './OwnerShell';
 import { Failed, Loading, PageTitle } from './parts';
 import { useOwnerTeam } from './useOwner';
 
@@ -465,6 +466,14 @@ function AddSheet({
 }
 
 export function OwnerSquadScreen() {
+  return (
+    <OwnerGate>
+      <SquadView />
+    </OwnerGate>
+  );
+}
+
+function SquadView() {
   const { teamId, team } = useOwnerTeam();
   const [editing, setEditing] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);

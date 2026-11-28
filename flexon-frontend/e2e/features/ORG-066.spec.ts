@@ -41,6 +41,7 @@ test('ORG-066 call to court and late-arrival forfeits', async ({ page }, info) =
   await venueTime(page, '14:00:00');
   await open(page, '/organiser/match/m107');
   await page.getByTestId('action-call').click();
+  await expect(page.getByTestId('match-status')).toHaveText('Called at 2:00 PM');
   await venueTime(page, '14:10:01');
   await open(page, '/organiser/match/m107');
   await expect(page.getByTestId('forfeit-available')).toHaveText('Match forfeit available');

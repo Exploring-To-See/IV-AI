@@ -469,6 +469,11 @@ export function RefereeSection({ onLayoutY }: SectionHook) {
           </View>
           {locked ? <Button label="Unlock (demo)" variant="slab" size="sm" className="mt-2" onPress={() => setLocked(false)} /> : null}
         </Specimen>
+        <Specimen label="SlideToConfirm: Enter asks in a dialog (onKeyboardConfirm)" slab>
+          <View className="flex-row gap-2">
+            <SlideToConfirm label="Slide to confirm result" onConfirm={() => setLocked(true)} onKeyboardConfirm={() => setLocked(true)} />
+          </View>
+        </Specimen>
         <Specimen label="SlideToConfirm: disabled" slab>
           <View className="flex-row opacity-50">
             <SlideToConfirm label="Slide to confirm result" onConfirm={() => {}} disabled />
@@ -477,6 +482,8 @@ export function RefereeSection({ onLayoutY }: SectionHook) {
         <Specimen label="Connection pill (tap to toggle) and offline strip" slab>
           <Wrap>
             <ConnectionPill online={online} onPress={() => setOnline((o) => !o)} accessibilityLabel={`Connection: ${online ? 'online' : 'offline'}. Tap to simulate the other state`} />
+            <ConnectionPill online={false} label="Syncing" />
+            <ConnectionPill online label="Synced" />
           </Wrap>
           <View className="-mx-3 mt-3">{online ? <OfflineStrip state="sent" count={2} /> : <OfflineStrip state="offline" count={2} />}</View>
         </Specimen>

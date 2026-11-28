@@ -16,10 +16,19 @@ import { formatDate } from '@/lib/format';
 import { formatInr } from '@/lib/money';
 import { Button, Empty, Screen, SectionHead, Tag, Text, Toast, useHydrated } from '@/ui';
 
+import { OwnerGate } from './OwnerShell';
 import { Failed, Loading, PageTitle } from './parts';
 import { useOwnerTeam } from './useOwner';
 
 export function OwnerPaymentsScreen() {
+  return (
+    <OwnerGate>
+      <PaymentsView />
+    </OwnerGate>
+  );
+}
+
+function PaymentsView() {
   const router = useRouter();
   const hydrated = useHydrated();
   const params = useLocalSearchParams<{ receipt?: string; invoice?: string }>();

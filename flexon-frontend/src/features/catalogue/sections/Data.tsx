@@ -16,16 +16,15 @@ import {
   TournamentTile,
   type TournamentTileProps,
 } from '@/ui';
-
 import { staticColors } from '@/theme';
 
 import { orgNav, playNav } from '../fixtures';
+import { Grid, Section, Specimen, Wrap } from '../parts';
 
-/** A stand-in photo for the photo avatar: a court-coloured square, as a data URL. */
+/** A stand-in photo for the photo avatar: an ink and paper square, as a data URL. */
 const samplePhoto = `data:image/svg+xml;utf8,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><rect width="4" height="4" fill="${staticColors.ink}"/><rect y="2" width="4" height="2" fill="${staticColors.paper}"/></svg>`,
 )}`;
-import { Grid, Section, Specimen, Wrap } from '../parts';
 
 type SectionHook = { onLayoutY: (id: string, y: number) => void };
 
