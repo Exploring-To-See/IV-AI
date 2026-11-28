@@ -11,7 +11,7 @@ module.exports = defineConfig([
     'playwright-report/**',
     // Read-only source material and its tooling, owned by other work streams.
     'reference/**',
-    'scripts/reference/**', 'e2e/tmp/**', 'dist-*/**',
+    'scripts/reference/**', 'e2e/tmp/**', 'dist-*/**', 'docs/**',
     'expo-env.d.ts',
     'nativewind-env.d.ts',
   ]),
