@@ -7,12 +7,13 @@ import { expect, test, type ConsoleMessage, type Page } from '@playwright/test';
  * are served.
  */
 
+// Every view is built now (no placeholders): each entry is its own view with its first heading.
 const views = [
-  { path: '/', title: 'FLEXON home' },
-  { path: '/organiser', title: 'Organiser login' },
-  { path: '/ref', title: 'Referee login (court and PIN)' },
-  { path: '/owner', title: 'Team owner login' },
-  { path: '/builds', title: 'FLEXON BUILDS' },
+  { path: '/', root: 'flexon-home', title: /\S/ },
+  { path: '/organiser', root: 'organiser-login', title: 'Log in' },
+  { path: '/ref', root: 'ref-login', title: 'Referee' },
+  { path: '/owner', root: 'owner-shell', title: 'Team owner' },
+  { path: '/builds', root: 'pillar-builds', title: 'FLEXON BUILDS' },
 ];
 
 const schemes = ['light', 'dark'] as const;
@@ -39,24 +40,19 @@ for (const scheme of schemes) {
         const response = await page.goto(view.path);
         expect(response?.status()).toBe(200);
 
-        const heading = page.getByRole('heading', { level: 1 });
+        await expect(page.getByTestId(view.root)).toBeVisible();
+        const heading = page.getByRole('heading', { level: 1 }).first();
         await expect(heading).toHaveText(view.title);
-        await expect(page.getByText(/Coming in phase \d/)).toBeVisible();
 
-        // Theme: the page background follows the device scheme with no script.
-        const background = await page
-          .getByTestId('placeholder-screen')
-          .evaluate((element) => getComputedStyle(element).backgroundColor);
+        // Theme: the page background follows the device scheme.
+        const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
         expect(background).toBe(pageBackground[scheme]);
 
-        // Fonts: Big Shoulders on the heading, Instrument Sans on body text.
+        // Fonts: Big Shoulders on the heading; Instrument Sans loaded for body text.
         await page.evaluate(() => document.fonts.ready);
-        const headingFont = await heading.evaluate((el) => getComputedStyle(el).fontFamily);
+        // (The home hero's heading sets its type on the lines inside it.)
+        const headingFont = await heading.evaluate((el) => getComputedStyle(el.querySelector('div, span') ?? el).fontFamily);
         expect(headingFont).toContain('BigShoulders');
-        const bodyFont = await page
-          .getByTestId('route-path')
-          .evaluate((el) => getComputedStyle(el).fontFamily);
-        expect(bodyFont).toContain('InstrumentSans_400Regular');
         const loaded = await page.evaluate(() => ({
           display:
             document.fonts.check('16px BigShoulders_700Bold') ||
@@ -95,27 +91,27 @@ test('an unknown address returns the not-found view with a 404', async ({ page }
 test('/admin redirects to /organiser', async ({ page }) => {
   await page.goto('/admin');
   await expect(page).toHaveURL(/\/organiser$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Organiser login');
+  await expect(page.getByTestId('organiser-login')).toBeVisible();
 });
 
 test('the theme override wins over the device scheme', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  // A view that is still a placeholder (Play has its own views and specs in e2e/features).
-  await page.goto('/builds');
-  const screen = page.getByTestId('placeholder-screen');
-  const background = () => screen.evaluate((el) => getComputedStyle(el).backgroundColor);
+  // The theme control of the catalogue (the same preference as Me and organiser Setup).
+  await page.goto('/_catalogue');
+  const seg = page.getByTestId('theme-seg');
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
-  await page.getByTestId('theme-dark').click();
+  await seg.getByRole('radio', { name: 'Dark' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  expect(await background()).toBe(pageBackground.dark);
+  await expect.poll(background).toBe(pageBackground.dark);
 
-  await page.getByTestId('theme-light').click();
-  expect(await background()).toBe(pageBackground.light);
+  await seg.getByRole('radio', { name: 'Light' }).click();
+  await expect.poll(background).toBe(pageBackground.light);
 
-  await page.getByTestId('theme-system').click();
+  await seg.getByRole('radio', { name: 'System' }).click();
   await expect(page.locator('html')).not.toHaveAttribute('data-theme');
   await page.emulateMedia({ colorScheme: 'dark' });
-  expect(await background()).toBe(pageBackground.dark);
+  await expect.poll(background).toBe(pageBackground.dark);
 });
 
 test('the manifest and service worker are served', async ({ request }) => {

@@ -32,8 +32,8 @@ test('PLAY-031 entry step 5, pay', async ({ page }, info) => {
   await diwaliForm(page, (form) => {
     form.controls.refundPolicy = 'none';
   });
+  // (Women's doubles 3.5 is greyed for Aarav Sen since ORG-077, so the fresh visit goes straight to Mixed doubles open.)
   await go(page, '/play/me');
-  await toPay(page, { category: 'diwali-wd35' }).catch(() => undefined);
   await go(page, '/play/enter/diwali');
   await toPay(page, { category: 'diwali-xdo' });
   await expect(page.getByTestId('pay-refund')).toHaveText('No refunds.');
