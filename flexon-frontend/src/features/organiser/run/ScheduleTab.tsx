@@ -79,7 +79,9 @@ function List({ items }: { items: Item[] }) {
 function Grid({ items, courts }: { items: Item[]; courts: number }) {
   const days = useMemo(() => groupBy(items, (i) => venueDate(i.startsAt)), [items]);
   const [day, setDay] = useState<string | null>(null);
-  const current = days.find(([d]) => d === day) ?? days[0];
+  // The day with a match on court opens first: on a matchday that is today.
+  const liveDay = days.find(([, list]) => list.some((i) => i.status === 'live' || i.status === 'called'))?.[0];
+  const current = days.find(([d]) => d === (day ?? liveDay)) ?? days[0];
   if (!current) return null;
   const times = groupBy(current[1], (i) => i.startsAt);
   return (

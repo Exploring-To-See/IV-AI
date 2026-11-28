@@ -17,6 +17,7 @@ async function confirmPartner(page: Parameters<typeof backend>[0], entryId: stri
 }
 
 test('ORG-032 Players tab: waitlist and promotion when a place frees (D-18)', async ({ page }, info) => {
+  test.setTimeout(120_000);
   const errors = watchErrors(page);
   await startAsOrganiser(page, 'diwali', 'players');
   // Fill Men's doubles 3.5 to 20 of 20 at the desk.

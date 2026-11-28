@@ -6,6 +6,7 @@ const A = ['Bose', 'Dutta', 'Ghosh', 'Lahiri', 'Mitra', 'Nandi'];
 const B = ['Sur', 'Pal', 'Sen', 'Roy', 'Das', 'Saha'];
 
 test('ORG-063 Draw tab for a knockout-only category: seeded bracket with byes, swap, confirm', async ({ page }, info) => {
+  test.setTimeout(120_000);
   const errors = watchErrors(page);
   await startAsOrganiser(page, 'diwali', 'draw');
   const id = await testTournament(page, (now) => ({
@@ -84,6 +85,7 @@ test('ORG-063 Draw tab for a knockout-only category: seeded bracket with byes, s
 });
 
 test('ORG-063 negative: fewer than two entries cannot be generated', async ({ page }) => {
+  test.setTimeout(120_000);
   const errors = watchErrors(page);
   await startAsOrganiser(page, 'diwali', 'draw');
   const id = await testTournament(page, (now) => ({

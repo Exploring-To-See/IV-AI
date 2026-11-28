@@ -32,6 +32,7 @@ test('ORG-078 Printable sheets: draw, schedule by court, match scoresheet', asyn
 
   // The scoresheet of a completed match.
   // From xl the schedule is a grid of one day: find the day of m090.
+  await expect(page.locator('[data-testid^="slot-"], [data-testid^="cell-"]').first()).toBeVisible();
   for (const day of await page.locator('[data-testid^="grid-day-"]').all()) {
     if ((await page.getByTestId('sheet-m090').count()) > 0) break;
     await day.click();

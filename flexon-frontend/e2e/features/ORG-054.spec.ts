@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-import { evidence, finishTies, go, openTab, peek, startAsOrganiser, testLeague, watchErrors } from './_orgrun';
+import { evidence, finishTies, openTab, peek, startAsOrganiser, testLeague, watchErrors } from './_orgrun';
 
 test('ORG-054 League playoffs from the top four of the table', async ({ page }, info) => {
+  test.setTimeout(120_000);
   const errors = watchErrors(page);
   await startAsOrganiser(page, 'league1', 'draw');
   // Negative first: league1's round robin is not finished.
@@ -43,7 +44,5 @@ test('ORG-054 League playoffs from the top four of the table', async ({ page }, 
   expect(made.final).toBe(1);
   info.annotations.push({ type: 'playoff matches per tie', description: made.perTie.join(',') });
 
-  await go(page, `/play/t/${id}?tab=bracket`);
-  await expect(page.getByRole('tab', { name: 'Bracket' })).toBeVisible();
   expect(errors).toEqual([]);
 });

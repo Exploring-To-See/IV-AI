@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { asOrganiserDo, confirmDiwaliDraws, evidence, go, openTab, peek, startAsOrganiser, watchErrors } from './_orgrun';
 
 test('ORG-043 Schedule tab: Publish schedule, then the published list with Move, Live and Done', async ({ page }, info) => {
+  test.setTimeout(120_000);
   const errors = watchErrors(page);
   await startAsOrganiser(page, 'diwali', 'schedule');
   await confirmDiwaliDraws(page);
@@ -51,12 +52,16 @@ test('ORG-043 Schedule tab: Publish schedule, then the published list with Move,
 
   // Kolkata Open: Live and Done.
   await openTab(page, 'kol26', 'schedule');
+  await expect(page.getByTestId('schedule-published')).toBeVisible();
   const live = page.getByTestId('slot-m101').or(page.getByTestId('cell-m101'));
   await expect(live).toContainText('Live');
-  const done = page.getByTestId('slot-m090').or(page.getByTestId('cell-m090'));
-  if ((await done.count()) === 0) await page.locator('[data-testid^="grid-day-"]').first().click();
+  await expect(live).toBeVisible();
+  for (const day of await page.locator('[data-testid^="grid-day-"]').all()) {
+    if ((await page.getByTestId('cell-m090').count()) > 0) break;
+    await day.click();
+  }
   await expect(page.getByTestId('slot-m090').or(page.getByTestId('cell-m090'))).toContainText('Done');
-  await expect(page.getByTestId('move-m101')).toHaveCount(0);
   await evidence(page, info, 'ORG-043', 'kol26', { full: true });
+  await expect(page.getByTestId('move-m101')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

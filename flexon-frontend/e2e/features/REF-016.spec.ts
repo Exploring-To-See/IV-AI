@@ -4,6 +4,7 @@ import { evidence, start, watchErrors } from './_play';
 import { auditOf, expectCall, orgStart, refLogin, stubWakeLock, switchCourt } from './_ref';
 
 async function openPenalty(page: Page): Promise<void> {
+  await expect(page.getByTestId('ref-zones')).toBeVisible();
   const more = page.getByTestId('ref-more');
   if (await more.isVisible()) {
     await more.click();

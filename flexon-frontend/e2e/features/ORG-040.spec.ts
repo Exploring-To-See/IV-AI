@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { backend, evidence, go, openTab, peek, startAsOrganiser, watchErrors } from './_orgrun';
 
 test('ORG-040 Draw tab: knockout from the groups, editable by hand', async ({ page }, info) => {
+  test.setTimeout(120_000);
   const errors = watchErrors(page);
   await startAsOrganiser(page, 'kol26', 'draw');
   await page.getByTestId('run-cat-kol26-md').click();

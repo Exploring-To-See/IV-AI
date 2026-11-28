@@ -144,9 +144,11 @@ export function SlideToConfirm({ label, onConfirm, lockedLabel, locked = false, 
           const f = start.current.f + (e.nativeEvent.pageX - start.current.x) / max;
           setFraction(Math.min(1, Math.max(0, f)));
         }}
-        onResponderRelease={() => {
+        onResponderRelease={(e: GestureResponderEvent) => {
           setDragging(false);
-          if (fraction >= CONFIRM_AT) confirm();
+          // Read from the release itself: a fast swipe can end before the last move has re-rendered.
+          const f = start.current.f + (e.nativeEvent.pageX - start.current.x) / max;
+          if (f >= CONFIRM_AT) confirm();
           else setFraction(0);
         }}
         onResponderTerminate={() => {

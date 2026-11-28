@@ -4,6 +4,7 @@ import { evidence, start, watchErrors } from './_play';
 import { auditOf, drag, refLogin, stubWakeLock } from './_ref';
 
 async function openRetire(page: Page): Promise<void> {
+  await expect(page.getByTestId('ref-zones')).toBeVisible();
   const more = page.getByTestId('ref-more');
   if (await more.isVisible()) await more.click();
   await page.getByTestId('ref-retire').click();

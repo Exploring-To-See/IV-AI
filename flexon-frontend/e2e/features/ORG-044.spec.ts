@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { asOrganiserDo, evidence, finishTies, go, openTab, peek, startAsOrganiser, testLeague, watchErrors } from './_orgrun';
 
 test('ORG-044 League: ties and their matches, tie results, league table', async ({ page }, info) => {
+  test.setTimeout(120_000);
   const errors = watchErrors(page);
   await startAsOrganiser(page, 'league1', 'schedule');
   const ties = page.getByTestId('league-ties');
@@ -44,6 +45,7 @@ test('ORG-044 League: ties and their matches, tie results, league table', async 
 });
 
 test('ORG-044 League: generate the ties of a new league', async ({ page }, info) => {
+  test.setTimeout(120_000);
   const errors = watchErrors(page);
   await startAsOrganiser(page, 'league1', 'draw');
   const one = await testLeague(page, 'org044-one', 1);

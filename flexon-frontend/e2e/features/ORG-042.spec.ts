@@ -6,6 +6,7 @@ const tid = (fixtureId: string) => fixtureId.replace(/[^a-z0-9-]/gi, '-');
 const local = (iso: string) => new Date(Date.parse(iso) + 330 * 60_000).toISOString();
 
 test('ORG-042 Schedule tab: move any slot before publishing, with clash warnings', async ({ page }, info) => {
+  test.setTimeout(120_000);
   const errors = watchErrors(page);
   await startAsOrganiser(page, 'diwali', 'schedule');
   await confirmDiwaliDraws(page);

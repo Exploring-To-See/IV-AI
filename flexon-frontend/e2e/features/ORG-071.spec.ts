@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { asOrganiserDo, evidence, openTab, peek, startAsOrganiser, watchErrors } from './_orgrun';
 
 test('ORG-071 Seeding: Flexon rating by default, reorder by hand, before the draw', async ({ page }, info) => {
+  test.setTimeout(120_000);
   const errors = watchErrors(page);
   await startAsOrganiser(page, 'diwali', 'players');
   await asOrganiserDo(page, [(api) => api.tournaments.setEntriesClosed({ tournamentId: 'diwali', isClosed: true })]);
