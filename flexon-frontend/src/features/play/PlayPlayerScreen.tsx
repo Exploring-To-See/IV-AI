@@ -144,7 +144,7 @@ function Profile({ p }: { p: PlayerView }) {
           <Crumb label={play.player.crumb} onSlab onPress={() => router.navigate('/play/players')} />
           <View className="mt-2 flex-row flex-wrap items-end justify-between gap-4">
             <View className="min-w-0 flex-shrink flex-row items-center gap-4">
-              <Avatar name={p.name} size="xl" />
+              <Avatar name={p.name} size="xl" photoUrl={p.photoUrl} testID="player-photo" />
               <View className="min-w-0 flex-shrink">
                 <Text variant="title" tone="on-slab" heading={1} testID="player-name">
                   {p.name}

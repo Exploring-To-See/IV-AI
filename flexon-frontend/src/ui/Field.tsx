@@ -1,11 +1,13 @@
-import { useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Pressable, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 
 import { kit } from '@/copy/en';
 import { useTheme } from '@/theme';
 
+import { Button } from './Button';
 import { cx } from './cx';
 import { Text } from './Text';
+import { useHydrated } from './useHydrated';
 
 type InputBase = Omit<TextInputProps, 'style' | 'className' | 'value' | 'onChangeText' | 'placeholderTextColor'>;
 
@@ -135,67 +137,136 @@ export type OtpInputProps = {
   error?: string;
   hint?: string;
   autoFocus?: boolean;
+  /** Reads a code sent by SMS where the browser has WebOTP (NEW-020). On by default for 6-digit codes. */
+  webOtp?: boolean;
   testID?: string;
 };
 
 /**
- * A one-time code in one input (so paste and the phone's code suggestion work),
- * drawn as one square box per digit.
+ * The code in any text: a run of exactly `digits` digits ("Your FLEXON code is 482913" -> 482913), else the
+ * digits in order, cut to the length (typing, or "48-21 97").
  */
-export function OtpInput({ label, value, onChange, onComplete, digits = 6, error, hint, autoFocus, testID }: OtpInputProps) {
+export function codeFrom(text: string, digits: number): string {
+  const run = new RegExp(`(?:^|\\D)(\\d{${digits}})(?!\\d)`).exec(text);
+  return run?.[1] ?? text.replace(/\D/g, '').slice(0, digits);
+}
+
+type ClipboardReader = { readText: () => Promise<string> };
+type OtpCredentials = { get: (options: { otp: { transport: string[] }; signal: AbortSignal }) => Promise<{ code?: string } | null> };
+
+/** The browser's clipboard reader, when it has one (a web feature: absent on native and in old browsers). */
+function clipboardReader(): ClipboardReader | null {
+  const clipboard = (globalThis as { navigator?: { clipboard?: Partial<ClipboardReader> } }).navigator?.clipboard;
+  return typeof clipboard?.readText === 'function' ? (clipboard as ClipboardReader) : null;
+}
+
+/** WebOTP (`navigator.credentials.get({ otp })`), only where the browser has `OTPCredential`. */
+function otpCredentials(): OtpCredentials | null {
+  const g = globalThis as { OTPCredential?: unknown; navigator?: { credentials?: Partial<OtpCredentials> } };
+  const credentials = g.navigator?.credentials;
+  return g.OTPCredential !== undefined && typeof credentials?.get === 'function' ? (credentials as OtpCredentials) : null;
+}
+
+/**
+ * A one-time code in one input (so paste and the phone's code suggestion work), drawn as one square box per
+ * digit, with a Paste control where the browser can read the clipboard and WebOTP where it has it.
+ */
+export function OtpInput({ label, value, onChange, onComplete, digits = 6, error, hint, autoFocus, webOtp = digits === 6, testID }: OtpInputProps) {
   const ref = useRef<TextInputInstance>(null);
   const [focused, setFocused] = useState(false);
+  // Read after hydration: the static export renders with no clipboard, so the first pass must match it.
+  const reader = useHydrated() ? clipboardReader() : null;
   const code = value.replace(/\D/g, '').slice(0, digits);
   const active = Math.min(code.length, digits - 1);
+
+  const take = (text: string) => {
+    const next = codeFrom(text, digits);
+    onChange(next);
+    if (next.length === digits) onComplete?.(next);
+  };
+  const fromBrowser = useEffectEvent((text: string) => take(text));
+
+  // WebOTP: the browser offers the code of the SMS; asked once, and given up when the field goes.
+  useEffect(() => {
+    const credentials = webOtp ? otpCredentials() : null;
+    if (!credentials) return undefined;
+    const abort = new AbortController();
+    credentials
+      .get({ otp: { transport: ['sms'] }, signal: abort.signal })
+      .then((found) => {
+        if (!abort.signal.aborted && typeof found?.code === 'string') fromBrowser(found.code);
+      })
+      .catch(() => undefined);
+    return () => abort.abort();
+  }, [webOtp]);
+
+  const paste = async () => {
+    try {
+      const text = reader ? await reader.readText() : '';
+      if (codeFrom(text, digits) !== '') return take(text);
+    } catch {
+      // Refused by the browser: the field takes a long-press paste instead.
+    }
+    ref.current?.focus();
+  };
+
   return (
     <View testID={testID} className="gap-1.5">
       <Text variant="label-strong" className="text-[13px]">
         {label}
       </Text>
-      <Pressable
-        onPress={() => ref.current?.focus()}
-        accessible={false}
-        className="relative flex-row gap-2 self-start"
-      >
-        {Array.from({ length: digits }, (_, i) => (
-          <View
-            key={i}
-            aria-hidden
-            className={cx(
-              'h-14 w-12 items-center justify-center rounded-field border-control bg-bg',
-              error ? 'border-live' : focused && i === active ? 'border-focus' : 'border-outline',
-            )}
-          >
-            <Text variant="display-md" className="text-[28px] leading-[28px]">
-              {code[i] ?? ''}
-            </Text>
-          </View>
-        ))}
-        <TextInput
-          ref={ref}
-          testID={testID ? `${testID}-input` : undefined}
-          value={code}
-          onChangeText={(text) => {
-            const next = text.replace(/\D/g, '').slice(0, digits);
-            onChange(next);
-            if (next.length === digits) onComplete?.(next);
-          }}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
-          autoFocus={autoFocus}
-          maxLength={digits}
-          inputMode="numeric"
-          keyboardType="number-pad"
-          autoComplete="one-time-code"
-          textContentType="oneTimeCode"
-          accessibilityLabel={`${label}, ${kit.field.otpLabel(digits)}`}
-          aria-invalid={Boolean(error)}
-          accessibilityHint={error ?? hint}
-          caretHidden
-          className="absolute inset-0 text-transparent"
-          style={{ opacity: 0.011, fontSize: 16 }}
-        />
-      </Pressable>
+      <View className="flex-row flex-wrap items-center gap-x-3 gap-y-2">
+        <Pressable
+          onPress={() => ref.current?.focus()}
+          accessible={false}
+          className="relative flex-row gap-2 self-start"
+        >
+          {Array.from({ length: digits }, (_, i) => (
+            <View
+              key={i}
+              aria-hidden
+              className={cx(
+                'h-14 w-12 items-center justify-center rounded-field border-control bg-bg',
+                error ? 'border-live' : focused && i === active ? 'border-focus' : 'border-outline',
+              )}
+            >
+              <Text variant="display-md" className="text-[28px] leading-[28px]">
+                {code[i] ?? ''}
+              </Text>
+            </View>
+          ))}
+          <TextInput
+            ref={ref}
+            testID={testID ? `${testID}-input` : undefined}
+            value={code}
+            onChangeText={take}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            autoFocus={autoFocus}
+            maxLength={digits}
+            inputMode="numeric"
+            keyboardType="number-pad"
+            autoComplete="one-time-code"
+            textContentType="oneTimeCode"
+            accessibilityLabel={`${label}, ${kit.field.otpLabel(digits)}`}
+            aria-invalid={Boolean(error)}
+            accessibilityHint={error ?? hint}
+            caretHidden
+            className="absolute inset-0 text-transparent"
+            style={{ opacity: 0.011, fontSize: 16 }}
+          />
+        </Pressable>
+        {reader ? (
+          <Button
+            label={kit.field.paste}
+            variant="outline"
+            size="sm"
+            onPress={() => void paste()}
+            accessibilityLabel={kit.field.pasteLabel(label)}
+            testID={testID ? `${testID}-paste` : undefined}
+          />
+        ) : null}
+      </View>
       {error ? (
         <Text role="alert" aria-live="assertive" variant="label" tone="live" className="text-[13.5px]">
           {error}

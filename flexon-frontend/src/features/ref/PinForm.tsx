@@ -13,7 +13,8 @@ import { Button, Chip, OtpInput, Text } from '@/ui';
 
 const FALLBACK_COURTS = [1, 2, 3, 4];
 
-function errorText(error: ApiFailure): string {
+/** A wrong PIN names the tries left and how long the lock will be (`params.lockSeconds`); a lock names its end. */
+export function pinErrorText(error: ApiFailure): string {
   if (error.code === 'pin_invalid') return copy.pinInvalid(Number(error.params?.attemptsLeft ?? 0), typeof error.params?.lockSeconds === 'number' ? error.params.lockSeconds : null);
   if (error.code === 'too_many_attempts') {
     const at = typeof error.params?.retryAt === 'string' ? error.params.retryAt : null;
@@ -27,11 +28,15 @@ export type PinFormProps = {
   court?: number;
   /** Court chosen first, from `/ref?court=3`. */
   initialCourt?: number | null;
-  onLoggedIn: (session: Session) => void;
+  onLoggedIn?: (session: Session) => void;
+  /** Checks the PIN another way ("Score on this phone instead": the scorer takeover); throws its `ApiFailure`. */
+  check?: (pin: string) => Promise<void>;
+  submitLabel?: string;
 };
 
-export function PinForm({ court: fixed, initialCourt = null, onLoggedIn }: PinFormProps) {
+export function PinForm({ court: fixed, initialCourt = null, onLoggedIn, check, submitLabel }: PinFormProps) {
   const { loginReferee, demoCodeHint } = useSession();
+  const [checking, setChecking] = useState(false);
   const courts = useApiQuery('matches', 'listCourts', undefined, { live: false, enabled: fixed === undefined });
   const numbers = courts.data?.map((c) => c.number) ?? FALLBACK_COURTS;
   const [picked, setPicked] = useState<number | null>(fixed ?? initialCourt);
@@ -44,10 +49,12 @@ export function PinForm({ court: fixed, initialCourt = null, onLoggedIn }: PinFo
     if (value.length !== CODE_POLICY.pinLength) return setError(copy.pinShort);
     setError(null);
     try {
-      const session = await loginReferee.mutateAsync({ court, pin: value });
-      onLoggedIn(session);
+      if (check) {
+        setChecking(true);
+        await check(value).finally(() => setChecking(false));
+      } else onLoggedIn?.(await loginReferee.mutateAsync({ court, pin: value }));
     } catch (e) {
-      setError(errorText(e as ApiFailure));
+      setError(pinErrorText(e as ApiFailure));
       setPin('');
     }
   };
@@ -94,12 +101,12 @@ export function PinForm({ court: fixed, initialCourt = null, onLoggedIn }: PinFo
         </View>
       ) : null}
       <Button
-        label={copy.start}
+        label={submitLabel ?? copy.start}
         variant="yellow"
         size="lg"
         fullWidth
         onPress={() => void submit()}
-        loading={loginReferee.isPending}
+        loading={check ? checking : loginReferee.isPending}
         disabled={court === null || pin.length !== CODE_POLICY.pinLength}
         className="md:self-start md:w-auto md:min-w-[280px]"
         testID="ref-start"

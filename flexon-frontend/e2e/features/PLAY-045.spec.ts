@@ -1,6 +1,10 @@
+import path from 'node:path';
+
 import { expect, test } from '@playwright/test';
 
-import { evidence, go, login, peek, start, watchErrors } from './_play';
+import { AARAV, TANVI, evidence, go, login, peek, start, watchErrors } from './_play';
+
+const PHOTO = 'gallery-1.jpg';
 
 test('PLAY-045 Me: edit my details', async ({ page }, info) => {
   const errors = watchErrors(page);
@@ -39,8 +43,77 @@ test('PLAY-045 Me: edit my details', async ({ page }, info) => {
   expect(errors).toEqual([]);
 });
 
-// 2 and 4: a player changing their own mobile with a new code needs an API method (`players.changeMobile`
-// is organiser only, and `updateMe` says the mobile is not editable). Reported in docs/api-gaps.md.
-test('PLAY-045 change my mobile with a new code', async () => {
-  test.fixme(true, 'No player method to change the own mobile (api-gaps, Play)');
+test('PLAY-045 change my mobile with a new code', async ({ page }, info) => {
+  test.setTimeout(90_000);
+  const errors = watchErrors(page);
+  await start(page, '/play');
+  await login(page);
+  await go(page, '/play/me');
+  await expect(page.getByTestId('me-mobile')).toHaveText('+91 98300 12345');
+  const entries = await page.locator('[data-testid^="entry-number-"]').count();
+  const follows = await page.getByTestId('me-following').innerText();
+
+  // 4. Negative: a mobile another player uses (Tanvi Shah) is refused, and so is his own.
+  await page.getByTestId('me-change-mobile').click();
+  await expect(page.getByTestId('mobile-change-sheet')).toBeVisible();
+  const number = page.getByTestId('mobile-change-number').locator('input');
+  await number.fill(TANVI.mobile);
+  await page.getByTestId('mobile-change-send').click();
+  await expect(page.getByTestId('mobile-change-number')).toContainText('Another player uses this mobile.');
+  await number.fill(AARAV.mobile);
+  await page.getByTestId('mobile-change-send').click();
+  await expect(page.getByTestId('mobile-change-number')).toContainText('This is your mobile number already.');
+
+  // 2. 98765 43219: a code goes to the new number.
+  await number.fill('9876543219');
+  await page.getByTestId('mobile-change-send').click();
+  await expect(page.getByTestId('code-sent')).toHaveText('We sent a 6-digit code to +91 98765 43219 on WhatsApp. Enter it to make this your login.');
+  // 4. Negative: a wrong code changes nothing.
+  await page.getByTestId('code-input-input').fill('000000');
+  await expect(page.getByTestId('code-step')).toContainText('That code is wrong. 4 tries left.');
+  const unchanged = await peek(page, async (mock) => {
+    await mock.player(`+91${AARAV.mobile}`);
+    const me = await mock.api.players.getMe();
+    return me.ok ? me.data.contact.mobile : '';
+  });
+  expect(unchanged).toBe(`+91${AARAV.mobile}`);
+  await evidence(page, info, 'PLAY-045', 'mobile-code');
+  // The demo code: the new number is the verified mobile.
+  await page.getByTestId('code-input-input').fill('');
+  await page.getByTestId('demo-paste').click();
+  await page.getByTestId('code-verify').click();
+  await expect(page.getByTestId('mobile-change-sheet')).toHaveCount(0);
+  await expect(page.getByTestId('me-mobile')).toHaveText('+91 98765 43219');
+  await expect(page.getByTestId('me-mobile-changed')).toHaveText('Your mobile is now +91 98765 43219.');
+  await evidence(page, info, 'PLAY-045', 'mobile-changed');
+
+  // 3. His entries and follows are all still listed, also after a reload.
+  await go(page, '/play/me');
+  await expect(page.getByTestId('me-mobile')).toHaveText('+91 98765 43219');
+  await expect(page.locator('[data-testid^="entry-number-"]')).toHaveCount(entries);
+  await expect(page.getByTestId('me-following')).toHaveText(follows);
+  expect(errors).toEqual([]);
+});
+
+test('PLAY-045 my profile photo', async ({ page }, info) => {
+  const errors = watchErrors(page);
+  await start(page, '/play');
+  await login(page);
+  await go(page, '/play/me');
+  // A photo chosen on the device is resized, uploaded and set; the public profile shows it.
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByTestId('me-photo-choose').click();
+  await (await chooser).setFiles(path.join(__dirname, '..', 'fixtures', PHOTO));
+  await expect(page.getByTestId('me-photo-message')).toHaveText('Your photo is saved.');
+  await expect(page.getByTestId('me-photo-avatar').locator('img')).toHaveCount(1);
+  await expect(page.getByTestId('me-photo-choose')).toHaveText('Change photo');
+  await evidence(page, info, 'PLAY-045', 'photo');
+  await go(page, '/play/p/as');
+  await expect(page.getByTestId('player-photo').locator('img')).toHaveCount(1);
+  // Remove takes it off again.
+  await go(page, '/play/me');
+  await page.getByTestId('me-photo-remove').click();
+  await expect(page.getByTestId('me-photo-message')).toHaveText('Your photo is removed.');
+  await expect(page.getByTestId('me-photo-choose')).toHaveText('Add photo');
+  expect(errors).toEqual([]);
 });

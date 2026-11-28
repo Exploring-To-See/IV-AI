@@ -4,7 +4,7 @@ import { Text as RNText } from 'react-native';
 
 import { renderKit } from '@/test/render';
 
-import { OtpInput } from './Field';
+import { OtpInput, codeFrom } from './Field';
 import { Rail, railIndex } from './Rail';
 import { Seg } from './Seg';
 import { Select } from './Select';
@@ -80,6 +80,63 @@ describe('OtpInput', () => {
     await fireEvent.changeText(screen.getByTestId('otp-input'), '987654');
     expect(onComplete).toHaveBeenCalledWith('9876');
     expect(screen.getByTestId('otp-input').props.value).toBe('9876');
+  });
+
+  it('finds the code in a pasted message', () => {
+    expect(codeFrom('Your FLEXON code is 482913', 6)).toBe('482913');
+    expect(codeFrom('482913 is your code. It ends in 10 minutes', 6)).toBe('482913');
+    expect(codeFrom('48-21 97', 6)).toBe('482197');
+    expect(codeFrom('abc', 6)).toBe('');
+    expect(codeFrom('PIN 2580 for Court 1', 4)).toBe('2580');
+  });
+
+  describe('with browser features', () => {
+    const g = globalThis as unknown as { navigator: Record<string, unknown>; OTPCredential?: unknown };
+    const saved = { clipboard: g.navigator.clipboard, credentials: g.navigator.credentials };
+    afterEach(() => {
+      g.navigator.clipboard = saved.clipboard;
+      g.navigator.credentials = saved.credentials;
+      delete g.OTPCredential;
+    });
+
+    it('has no Paste control and asks for no WebOTP where the browser has neither', async () => {
+      await renderKit(<Demo digits={6} onComplete={() => {}} />);
+      expect(screen.queryByTestId('otp-paste')).toBeNull();
+    });
+
+    it('fills from the clipboard with the Paste control', async () => {
+      g.navigator.clipboard = { readText: jest.fn(async () => 'Your FLEXON code is 482913') };
+      const onComplete = jest.fn();
+      await renderKit(<Demo digits={6} onComplete={onComplete} />);
+      await fireEvent.press(screen.getByRole('button', { name: 'Paste from the clipboard into Code' }));
+      expect(onComplete).toHaveBeenCalledWith('482913');
+      expect(screen.getByTestId('otp-input').props.value).toBe('482913');
+    });
+
+    it('fills from WebOTP, and stops asking when it goes', async () => {
+      let signal: AbortSignal | null = null;
+      const get = jest.fn(async (options: { otp: { transport: string[] }; signal: AbortSignal }) => {
+        signal = options.signal;
+        return { code: '482913' };
+      });
+      g.OTPCredential = function OTPCredential() {};
+      g.navigator.credentials = { get };
+      const onComplete = jest.fn();
+      const view = await renderKit(<Demo digits={6} onComplete={onComplete} />);
+      await screen.findByDisplayValue('482913');
+      expect(get).toHaveBeenCalledWith(expect.objectContaining({ otp: { transport: ['sms'] } }));
+      expect(onComplete).toHaveBeenCalledWith('482913');
+      await view.unmount();
+      expect((signal as AbortSignal | null)?.aborted).toBe(true);
+    });
+
+    it('does not ask WebOTP for a 4-digit PIN', async () => {
+      const get = jest.fn(async () => null);
+      g.OTPCredential = function OTPCredential() {};
+      g.navigator.credentials = { get };
+      await renderKit(<Demo digits={4} onComplete={() => {}} />);
+      expect(get).not.toHaveBeenCalled();
+    });
   });
 
   it('announces an error', async () => {

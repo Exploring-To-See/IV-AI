@@ -8,8 +8,10 @@ import { View } from 'react-native';
 import { useApiInfiniteQuery, useApiMutation, useApiQuery } from '@/api/hooks';
 import { orgOps } from '@/copy/organiser-ops';
 import { run } from '@/copy/organiser-run';
+import { formatPhone, formatTime } from '@/lib/format';
 import { Button, Checkbox, Empty, Tag, Text, cx, type TagTone } from '@/ui';
 
+import { useServerNow } from '../../play/shared/clock';
 import { CheckInSheet } from '../ops/CheckInSheet';
 
 import { AddEntrySheet, EditEntrySheet, SeedingSheet } from './PlayersSheets';
@@ -37,7 +39,7 @@ export function statusLine(e: EntryView): string {
   return `${base}, ${e.isPaidAtDesk ? run.players.paidDesk : e.paidAt ? run.players.paid : run.players.unpaid}`;
 }
 
-function EntryRow({ entry, index, onEdit, trailing }: { entry: EntryView; index: number | null; onEdit?: () => void; trailing?: React.ReactNode }) {
+function EntryRow({ entry, index, onEdit, trailing, below }: { entry: EntryView; index: number | null; onEdit?: () => void; trailing?: React.ReactNode; below?: React.ReactNode }) {
   const name = entryName(entry);
   return (
     <View testID={`entry-${entry.id}`} role="listitem" className="min-h-[64px] flex-row items-center gap-3 border-b border-line-soft py-2.5">
@@ -56,10 +58,33 @@ function EntryRow({ entry, index, onEdit, trailing }: { entry: EntryView; index:
             {entry.status === 'waitlist' && waitsForPartner(entry) ? `, ${run.players.waitingPartner}` : ''}
           </Text>
         </View>
+        {below ? <View className="mt-2 self-start">{below}</View> : null}
       </View>
       {trailing}
       {onEdit ? <Button label={run.players.edit} size="sm" variant="secondary" accessibilityLabel={run.players.editLabel(name)} onPress={onEdit} testID={`entry-edit-${entry.id}`} /> : null}
     </View>
+  );
+}
+
+/** PLAY-046 step 3: the organiser sends a paid entry's partner link again; then it waits 10 minutes (`resendAvailableAt`). */
+function ResendLink({ entry, show }: { entry: EntryView; show: (message: string, tone?: 'ok' | 'live') => void }) {
+  const resend = useApiMutation('entries', 'resendPartnerLink');
+  const now = useServerNow(15_000);
+  const invite = entry.partnerInvite;
+  if (!invite) return null;
+  const at = invite.resendAvailableAt ?? null;
+  const waiting = at !== null && (now === null || Date.parse(at) > now);
+  return (
+    <Button
+      label={waiting && at ? run.players.resendAfter(formatTime(at)) : run.players.resendLink}
+      size="sm"
+      variant="outline"
+      disabled={waiting}
+      loading={resend.isPending}
+      accessibilityLabel={run.players.resendLinkLabel(invite.name)}
+      onPress={() => resend.mutate({ entryId: entry.id }, { onSuccess: () => show(run.players.resent(invite.name, formatPhone(invite.mobile))), onError: (error) => show(reasonOf(error), 'live') })}
+      testID={`entry-resend-${entry.id}`}
+    />
   );
 }
 
@@ -195,7 +220,13 @@ export default function PlayersTab({ tournamentId }: { tournamentId: string }) {
           ) : (
             <View role="list" testID="entries-list" className="mt-2 md:grid md:grid-cols-2 md:gap-x-8 xl:grid-cols-3">
               {lists.held.map((e) => (
-                <EntryRow key={e.id} entry={e} index={e.seed} onEdit={() => setSheet({ kind: 'edit', entry: e })} />
+                <EntryRow
+                  key={e.id}
+                  entry={e}
+                  index={e.seed}
+                  onEdit={() => setSheet({ kind: 'edit', entry: e })}
+                  below={e.status === 'pending_partner' && waitsForPartner(e) && e.paymentId ? <ResendLink entry={e} show={show} /> : null}
+                />
               ))}
             </View>
           )}

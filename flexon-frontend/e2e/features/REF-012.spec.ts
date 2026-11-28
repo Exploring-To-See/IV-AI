@@ -54,6 +54,42 @@ test('REF-012 resume after a reload; one device scores a match', async ({ page, 
   await reopen(page, '/ref/court/1');
   await expectCall(page, 'Score call 8–6–2, game 2');
   await expect(page.getByTestId('ref-readonly')).toContainText('being scored on another device');
+
+  // "Score on this phone instead" asks for the court PIN (SEC-04, D-C41). A wrong one changes nothing and says
+  // how long the lock will be; the right one moves scoring here, at the same score, with the next sequence number.
+  await expect(page.getByTestId('ref-readonly-action')).toHaveText('Score on this phone instead');
+  await page.getByTestId('ref-readonly-action').click();
+  const sheet = page.getByTestId('ref-takeover-sheet');
+  await expect(sheet).toContainText('Enter the PIN for Court 1.');
+  await sheet.getByTestId('ref-pin-input').fill('1111');
+  await sheet.getByTestId('ref-start').click();
+  await expect(sheet.getByRole('alert')).toHaveText("That PIN is not right for this court. 4 tries left before this court's login locks on this phone for 1 minute.");
+  await expect(page.getByTestId('ref-zone-0')).toBeDisabled();
+  await evidence(page, info, 'REF-012', 'takeover-pin');
+  await sheet.getByTestId('ref-pin-input').fill(PIN);
+  await sheet.getByTestId('ref-start').click();
+  await expect(sheet).toBeHidden();
+  await expect(page.getByTestId('ref-readonly')).toHaveCount(0);
+  await expectCall(page, 'Score call 8–6–2, game 2');
+  await tapSide(page, 0);
+  await expectCall(page, 'Score call 9–6–2, game 2');
+  await expect
+    .poll(async () => {
+      const m = await peek(page, async (mock) => {
+        const r = await mock.api.matches.get({ matchId: 'm101' });
+        return r.ok ? r.data.score.points.join('-') : '';
+      });
+      return m;
+    })
+    .toBe('9-6');
+  // The other phone's next write meets the new lock.
+  const refused = await peek(page, async (mock) => {
+    await mock.referee(1);
+    const claim = await mock.api.scoring.claim({ matchId: 'm101', deviceId: 'other-phone' });
+    return claim.ok ? 'claimed' : claim.error.code;
+  });
+  expect(refused).toBe('scorer_locked');
+  await evidence(page, info, 'REF-012', 'taken-over');
   void refLogin;
   expect(errors).toEqual([]);
 });

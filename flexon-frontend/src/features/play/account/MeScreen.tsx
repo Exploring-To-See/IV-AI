@@ -7,9 +7,9 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
-import { useApiQuery, useChannel, useFollows, useSession } from '@/api/hooks';
+import { useApiMutation, useApiQuery, useChannel, useFollows, useSession, type ApiFailure } from '@/api/hooks';
 import { entryStatusCopy, matchCopy, meCopy } from '@/copy/play-match';
-import type { EntryView, Session } from '@/contract';
+import { PARTNER_LINK_RESEND_MINUTES, type EntryView, type Session } from '@/contract';
 import { formatCountdown, formatDate, formatPhone, formatTime } from '@/lib/format';
 import { formatInr } from '@/lib/money';
 import { useTheme, type ThemePreference } from '@/theme';
@@ -19,7 +19,9 @@ import { categoryLine, clockOf } from '../match/model';
 import { useServerNow } from '../shared/clock';
 
 import { EditDetailsSheet } from './EditDetailsSheet';
+import { MobileChangeSheet } from './MobileChangeSheet';
 import { InvoiceSheet, ReceiptSheet } from './PaperSheets';
+import { ProfilePhoto } from './ProfilePhoto';
 import { WithdrawSheet } from './WithdrawSheet';
 
 const ACTIVE = new Set(['pending_payment', 'pending_partner', 'pending_review', 'confirmed', 'waitlist']);
@@ -84,6 +86,8 @@ function Me({ session }: { session: Session }) {
   const refunds = useApiQuery('payments', 'listRefunds', { limit: 100 });
   const [withdrawing, setWithdrawing] = useState<EntryView | null>(null);
   const [editing, setEditing] = useState(false);
+  const [changingMobile, setChangingMobile] = useState(false);
+  const [mobileChanged, setMobileChanged] = useState<string | null>(null);
 
   // Entry and refund changes reach the player as alerts: read again when one arrives.
   const { refetch: refetchEntries } = entries;
@@ -124,9 +128,27 @@ function Me({ session }: { session: Session }) {
               </Text>
             </View>
           ) : null}
+          {mobileChanged ? (
+            <Text role="status" variant="label" tone="ok" className="mt-2 text-[13.5px]" testID="me-mobile-changed">
+              {meCopy.mobile.done(formatPhone(mobileChanged))}
+            </Text>
+          ) : null}
+          {profile ? <ProfilePhoto playerId={profile.player.id} name={profile.player.name} photoUrl={profile.player.photoUrl} /> : null}
           <View className="mt-5 flex-row flex-wrap gap-2.5">
             {session.playerId ? <Button label={meCopy.profile} icon="user" variant="primary" size="sm" onPress={() => router.push(`/play/p/${session.playerId}`)} testID="me-profile" /> : null}
             {profile ? <Button label={meCopy.editDetails} variant="outline" size="sm" onPress={() => setEditing(true)} testID="me-edit" /> : null}
+            {profile ? (
+              <Button
+                label={meCopy.mobile.action}
+                variant="outline"
+                size="sm"
+                onPress={() => {
+                  setMobileChanged(null);
+                  setChangingMobile(true);
+                }}
+                testID="me-change-mobile"
+              />
+            ) : null}
             <Button label={meCopy.logOut} variant="outline" size="sm" loading={logout.isPending} onPress={() => void out()} testID="me-logout" />
           </View>
           <ThemeChoice />
@@ -170,6 +192,16 @@ function Me({ session }: { session: Session }) {
       {invoice ? <InvoiceSheet paymentId={invoice} onClose={close} /> : null}
       {withdrawing ? <WithdrawSheet entry={withdrawing} onClose={() => setWithdrawing(null)} /> : null}
       {editing && profile ? <EditDetailsSheet name={profile.player.name} area={profile.player.area} onClose={() => setEditing(false)} /> : null}
+      {changingMobile && profile ? (
+        <MobileChangeSheet
+          current={profile.contact.mobile ?? ''}
+          onClose={() => setChangingMobile(false)}
+          onChanged={(mobile) => {
+            setChangingMobile(false);
+            setMobileChanged(mobile);
+          }}
+        />
+      ) : null}
     </Screen>
   );
 }
@@ -218,6 +250,9 @@ function EntryCard({ entry, refund, canWithdraw, onWithdraw }: { entry: EntryVie
       <View className="mt-2.5 flex-row flex-wrap items-center gap-2">
         <Tag label={status} tone={tone[entry.status]} testID={`entry-status-${entry.number}`} />
         {entry.status === 'pending_partner' && entry.partnerInvite && !entry.partnerInvite.confirmedAt ? <PartnerHold holdUntil={entry.partnerInvite.holdUntil} testID={`entry-hold-${entry.number}`} /> : null}
+        {entry.status === 'pending_partner' && entry.partnerInvite && !entry.partnerInvite.confirmedAt && entry.paymentId ? (
+          <ResendPartnerLink entryId={entry.id} invite={entry.partnerInvite} testID={`entry-resend-${entry.number}`} />
+        ) : null}
         {refund ? (
           <Text variant="meta-strong" tone={refund.status === 'processed' ? 'ok' : 'muted'} testID={`entry-refund-${entry.number}`}>
             {refund.amountPaise > 0 || refund.status !== 'requested' ? meCopy.refundLine(formatInr(refund.amountPaise), refund.status) : meCopy.refundAsked}
@@ -250,6 +285,57 @@ function PartnerHold({ holdUntil, testID }: { holdUntil: string; testID: string 
       {left !== null && left > 0 ? (
         <Text variant="meta" tone="muted">
           {`(${meCopy.hold.until(`${formatDate(holdUntil)}, ${formatTime(holdUntil)}`)})`}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
+type Invite = NonNullable<EntryView['partnerInvite']>;
+
+/**
+ * PLAY-046 steps 2 and 3: send the partner link again (`entries.resendPartnerLink`), to the same mobile with
+ * the same hold; then it waits `PARTNER_LINK_RESEND_MINUTES`, counted on the backend's clock.
+ */
+function ResendPartnerLink({ entryId, invite, testID }: { entryId: string; invite: Invite; testID: string }) {
+  const resend = useApiMutation('entries', 'resendPartnerLink');
+  const now = useServerNow(1000);
+  const [note, setNote] = useState<{ text: string; tone: 'ok' | 'live' } | null>(null);
+  const availableAt = invite.resendAvailableAt ? Date.parse(invite.resendAvailableAt) : null;
+  const wait = availableAt !== null && now !== null ? availableAt - now : 0;
+  const waiting = availableAt !== null && (now === null || wait > 0);
+  const label = waiting ? meCopy.hold.resendIn(formatCountdown(Math.max(wait, 0))) : meCopy.hold.resend;
+
+  const send = async () => {
+    setNote(null);
+    try {
+      await resend.mutateAsync({ entryId });
+      setNote({ text: meCopy.hold.resent(formatPhone(invite.mobile), PARTNER_LINK_RESEND_MINUTES), tone: 'ok' });
+    } catch (e) {
+      const f = e as ApiFailure;
+      const retryAt = typeof f.params?.retryAt === 'string' ? f.params.retryAt : null;
+      setNote({ text: f.code === 'rate_limited' && retryAt ? meCopy.hold.resendWait(formatTime(retryAt)) : f.code === 'network' ? meCopy.hold.resendOffline : meCopy.hold.resendFailed, tone: 'live' });
+    }
+  };
+
+  return (
+    <View className="w-full gap-1.5 pt-1" testID={testID}>
+      <View className="self-start">
+        <Button
+          label={label}
+          icon="arrow"
+          variant="secondary"
+          size="sm"
+          disabled={waiting}
+          loading={resend.isPending}
+          onPress={() => void send()}
+          accessibilityLabel={waiting ? meCopy.hold.resendWaitLabel(formatCountdown(Math.max(wait, 0))) : meCopy.hold.resendLabel(invite.name)}
+          testID={`${testID}-button`}
+        />
+      </View>
+      {note ? (
+        <Text role={note.tone === 'live' ? 'alert' : 'status'} variant="meta-strong" tone={note.tone} testID={`${testID}-note`}>
+          {note.text}
         </Text>
       ) : null}
     </View>

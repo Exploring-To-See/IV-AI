@@ -133,12 +133,17 @@ export function BracketTab({ t, category, onCategory }: { t: TournamentView; cat
   const hasDraw = t.categories.find((c) => c.id === categoryId)?.hasDraw ?? false;
   const q = useApiQuery('draw', 'getBracket', { categoryId: categoryId ?? '' }, { enabled: categoryId !== null && hasDraw });
   const live = useApiQuery('matches', 'list', { tournamentId: t.id, status: 'live', limit: 20 });
+  // ORG-054: a league's playoff boxes are ties; each names its matches and the matches won.
+  const isLeague = t.type === 'league';
+  const ties = useApiQuery('teams', 'listTies', { tournamentId: t.id, limit: 100 }, { enabled: isLeague && hasDraw });
   const refetch = q.refetch;
   const refetchLive = live.refetch;
+  const refetchTies = ties.refetch;
   const onChange = useCallback(() => {
     void refetch();
     void refetchLive();
-  }, [refetch, refetchLive]);
+    if (isLeague) void refetchTies();
+  }, [refetch, refetchLive, refetchTies, isLeague]);
   const now = middayOf(venueToday(t) ?? t.startsOn);
 
   let body;
@@ -149,9 +154,16 @@ export function BracketTab({ t, category, onCategory }: { t: TournamentView; cat
   else {
     const total = q.data.rounds.length;
     const liveById = new Map((live.data?.items ?? []).map((m) => [m.id as string, m]));
+    const tieById = new Map((ties.data?.items ?? []).map((x) => [x.id as string, x]));
     const rounds: BracketRound[] = q.data.rounds.map((round, r) => ({
       name: roundTitle(r + 1, total),
       matches: round.map((m) => {
+        const tie = m.tieId ? tieById.get(m.tieId) : undefined;
+        if (tie) {
+          const entry = (s: 0 | 1): BracketEntry => ({ name: m.names[s] ?? sourceLabel(m.slots[s].source, total), score: tie.result ? String(tie.result.matchesWon[s]) : undefined, won: tie.result?.winner === s });
+          const when = tie.status === 'scheduled' ? formatWhen(tie.startsAt, now, { court: tie.court }) : null;
+          return { id: m.id, a: entry(0), b: entry(1), live: tie.status === 'live', when: play.tournament.tieMatches(tie.matchIds.length, when) };
+        }
         const playing = m.matchId ? liveById.get(m.matchId) : undefined;
         return {
           id: m.id,
@@ -162,7 +174,8 @@ export function BracketTab({ t, category, onCategory }: { t: TournamentView; cat
         };
       }),
     }));
-    const matchIdOf = new Map(q.data.rounds.flat().map((m) => [m.id, m.matchId]));
+    // A tie opens its first match; the match view lists the rest of the tie.
+    const matchIdOf = new Map(q.data.rounds.flat().map((m) => [m.id, m.matchId ?? (m.tieId ? (tieById.get(m.tieId)?.matchIds[0] ?? null) : null)]));
     body = (
       <Bracket
         testID="bracket"

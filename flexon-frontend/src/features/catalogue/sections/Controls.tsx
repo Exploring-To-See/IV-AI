@@ -287,6 +287,8 @@ export function FormsSection({ onLayoutY }: SectionHook) {
   const [otp4, setOtp4] = useState('');
   const [otp6, setOtp6] = useState('4821');
   const [done, setDone] = useState('');
+  const [login, setLogin] = useState('');
+  const [loginDone, setLoginDone] = useState('');
   const [about, setAbout] = useState<'builds' | 'events' | 'venues' | null>(null);
   const [agree, setAgree] = useState(false);
   const [alerts, setAlerts] = useState(true);
@@ -307,10 +309,13 @@ export function FormsSection({ onLayoutY }: SectionHook) {
           <PhoneInput label="Mobile" value="98300" onChangeDigits={() => {}} error="Enter a 10-digit mobile number, for example 98300 12345." />
         </Specimen>
         <Specimen label="OtpInput: 4 digits (referee PIN)">
-          <OtpInput label="Court PIN" digits={4} value={otp4} onChange={setOtp4} onComplete={(c) => setDone(`PIN ${c} complete`)} hint={done || 'Paste works too'} />
+          <OtpInput label="Court PIN" digits={4} value={otp4} onChange={setOtp4} onComplete={(c) => setDone(`PIN ${c} complete`)} hint={done || 'Paste works too'} testID="catalogue-pin" />
+        </Specimen>
+        <Specimen label="OtpInput: 6-digit login code (Paste control, WebOTP where the browser has it)">
+          <OtpInput label="Login code" value={login} onChange={setLogin} onComplete={(c) => setLoginDone(`Code ${c} submitted`)} hint={loginDone || 'Paste, or let the browser fill it from the SMS'} testID="catalogue-login-code" />
         </Specimen>
         <Specimen label="OtpInput: 6 digits, error">
-          <OtpInput label="Code" value={otp6} onChange={setOtp6} error="That code is not right. 2 tries left." />
+          <OtpInput label="Code" value={otp6} onChange={setOtp6} webOtp={false} error="That code is not right. 2 tries left." />
         </Specimen>
         <Specimen label="Field: multiline, and on the slab" slab>
           <Field label="Message" value="" onChangeText={() => {}} multiline onSlab placeholder="Tell Flexon what you need" />

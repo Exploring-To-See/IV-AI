@@ -8,9 +8,9 @@ import { Button, Text, cx } from '@/ui';
 
 export type PickedPhoto = { image: ResizedImage; preview: string; mediaId?: string };
 
-const canPick = Platform.OS === 'web' && typeof document !== 'undefined';
+export const canPick = Platform.OS === 'web' && typeof document !== 'undefined';
 
-function chooseFile(): Promise<File | null> {
+export function chooseFile(): Promise<File | null> {
   return new Promise((resolve) => {
     const input = document.createElement('input');
     input.type = 'file';

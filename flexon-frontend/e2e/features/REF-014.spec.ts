@@ -37,14 +37,28 @@ test('REF-014 change ends at 6 in game 3: a step with a 1-minute clock, and the 
   expect(errors).toEqual([]);
 });
 
-test('REF-014 a missed change can be made later and never alters the score', async ({ page }) => {
+test('REF-014 a missed change can be made later and never alters the score', async ({ page }, info) => {
   test.setTimeout(90_000);
+  const errors = watchErrors(page);
   await stubWakeLock(page);
   await start(page, '/ref');
-  await refLogin(page, 1);
-  // The seed never confirmed the change between games 1 and 2 of m101.
+  // An end change made due in the test (D-C42: the seed misses none): m104 to 6–0 in game 3 through the mock, with
+  // no end change sent, so the scorer opens at the change-of-ends point.
+  await orgStart(page, 'm104');
+  await orgScore(page, 'm104', [...Array(11).fill(0), ...Array(11).fill(1), ...Array(6).fill(0)]);
+  await refLogin(page, 4);
+  await expect(page.getByTestId('ref-change-ends')).toBeVisible();
+  // Later: the step goes, a reminder stays, and play goes on.
+  await page.getByTestId('ref-ends-later').click();
   await expect(page.getByTestId('ref-ends-due')).toContainText('Ends change due');
+  await tapSide(page, 0);
+  await expectCall(page, 'Score call 7–0–2, game 3');
+  await evidence(page, info, 'REF-014', 'missed');
+  // 5. "Change ends now" makes the change and leaves the score as it was.
   await page.getByTestId('ref-ends-due-action').click();
   await expect(page.getByTestId('ref-ends-due')).toHaveCount(0);
-  await expectCall(page, 'Score call 6–6–2, game 2');
+  await expectCall(page, 'Score call 7–0–2, game 3');
+  const kinds = await ralliesOf(page, 'm104');
+  expect(kinds[0]).toBe('7–0–2');
+  expect(errors).toEqual([]);
 });

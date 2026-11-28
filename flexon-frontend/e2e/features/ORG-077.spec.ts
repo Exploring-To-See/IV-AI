@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { cont, expectStep, input, restOfWizard, seg, typeAndDetails, winterOpen } from './_create';
 import { loginOrganiser } from './_org';
 import { openTab } from './_orgrun';
-import { AARAV, evidence, go, peek, watchErrors } from './_play';
+import { AARAV, evidence, go, login, peek, watchErrors } from './_play';
 
 test('ORG-077 category eligibility: gender, rating ceiling and age group, checked on entry', async ({ page }, info) => {
   test.setTimeout(150_000);
@@ -86,5 +86,20 @@ test('ORG-077 category eligibility: gender, rating ceiling and age group, checke
     return log.data.items.filter((e) => e.action === 'entry_add').map((e) => JSON.stringify(e).includes('xception'));
   });
   expect(logged).toEqual([true]);
+
+  // 2. In the entry flow, Aarav Sen (4.21) sees Men's doubles greyed with the reason; the other categories are open.
+  await go(page, '/organiser/setup');
+  await page.getByTestId('setup-logout').click();
+  await page.waitForURL(/\/organiser$/);
+  await login(page);
+  await go(page, '/play/enter/winter-open');
+  const md = page.getByTestId(`category-${mdId}`);
+  await expect(md).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.getByTestId(`category-ineligible-${mdId}`)).toHaveText('Not eligible');
+  await expect(page.getByTestId(`category-reason-${mdId}`)).toHaveText('For Flexon ratings up to 3.50. Yours is higher.');
+  await expect(md).toHaveAccessibleName(/Not eligible: For Flexon ratings up to 3\.50\. Yours is higher\.$/);
+  await md.click({ force: true });
+  await expect(md).toHaveAttribute('aria-checked', 'false');
+  await evidence(page, info, 'ORG-077', 'greyed');
   expect(errors).toEqual([]);
 });

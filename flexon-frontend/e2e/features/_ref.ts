@@ -21,7 +21,7 @@ export async function refLogin(page: Page, court: number, pin = PIN): Promise<vo
 
 /** The court view has loaded what it shows: the zones, the check, or a court state. */
 export async function scorerReady(page: Page): Promise<void> {
-  const shown = ['ref-zones', 'ref-check', 'ref-locked-state', 'ref-empty', 'ref-not-yours', 'ref-gate'].map((id) => page.getByTestId(id));
+  const shown = ['ref-zones', 'ref-change-ends', 'ref-between', 'ref-check', 'ref-locked-state', 'ref-empty', 'ref-not-yours', 'ref-gate'].map((id) => page.getByTestId(id));
   await expect(shown.reduce((a, b) => a.or(b))).toBeVisible({ timeout: 15_000 });
 }
 

@@ -141,6 +141,13 @@ export const scorerCopy = {
   readOnly: 'This match is being scored on another device. The tap areas do nothing here.',
   readOnlyTab: 'The scorer is open in another tab of this browser. Close it there to score here.',
   takeUp: 'Take up scoring',
+  /** SEC-04, D-C41: claim the scorer from the other device with the court PIN (an organiser needs none). */
+  takeOver: 'Score on this phone instead',
+  takeOverLead: (court: number) => `Enter the PIN for Court ${court}. Scoring moves to this phone; taps the other device has not sent yet are set aside there.`,
+  takeOverStart: 'Score on this phone',
+  takeOverDone: 'You are scoring on this phone now.',
+  takeOverTab: 'Another tab of this browser is scoring this match. Close it there first.',
+  takeOverFailed: 'Scoring did not move to this phone. Check the signal and try again.',
   conflict: (n: number) => `The organiser changed this match. ${plural(n, 'rally', 'rallies')} saved on this phone ${n === 1 ? 'was' : 'were'} not sent.`,
   conflictNone: 'The organiser changed this match.',
   organiserResult: (line: string) => `The organiser's result: ${line}`,

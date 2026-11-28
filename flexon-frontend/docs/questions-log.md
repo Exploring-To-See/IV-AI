@@ -28,5 +28,9 @@ Every multiple-choice question asked during the build, with the answer. Target: 
 | 22 | 3 | Late arrival: official game forfeit at 10 minutes and match forfeit at 15 after the call, or our match walkover at 10 | Official: game at 10, match at 15, counted from the call |
 | 23 | 6 | Which of the ten extras a real tournament director needs (check-in, seeding, duplicate, export, announcements, suspend match, postpone or cancel, eligibility, printable sheets, resend partner link) | All ten |
 | 24 | 8 | Flexon's WhatsApp and phone number beside the enquiry form | Ishan will send it later; the buttons appear when `contactMobile` is set in `src/copy/eco.ts`; open item for handover |
+| 25 | 11 | How to review the built web app before handover | "As a clickable frontend artifact: every page, feature and function, real feel. We then push it to GitHub and the engineer starts connecting it to the backend" |
+| 26 | 11 | Delete the stale ORG-028 screenshots | Yes |
+| 27 | 6 | A new player's starting Flexon rating | No rating shown until 5 matches; calculated quietly from the start |
+| 28 | 11 | Handover format | HANDOVER.md + PDF. It is prototype 1: the engineer studies the backend demo, answers the engineer questions at the end, then expands the document and its questionnaire for a founder demo, so the founder approves and supplies the missing data |
 
 Unprompted instructions from Ishan (not questions): 27 Nov, "when a tournament is created it will have a photo upload section … a registration page with a link" → D-25; "read the documents carefully" → `docs/coverage-check.md`. 27 Nov, "download official pickleball rules … make a pickleball guide" and "don't add meaningless motion graphics" → D-19, D-20. 26 Nov, "you have the permission to redesign the entire platform ... get it approved by me via photo or artifact demo" → decision L-16.

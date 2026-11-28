@@ -172,6 +172,8 @@ export const play = {
     noKnockout: 'This category has no knockout. The group table decides it.',
     bracketNotYet: 'The knockout shows here once the draw is made.',
     winnerOf: (match: string) => `Winner of ${match}`,
+    /** A league playoff box: the tie's matches, then when and where. */
+    tieMatches: (n: number, when: string | null) => `${n} ${n === 1 ? 'match' : 'matches'}${when ? `, ${when}` : ''}`,
     loserOf: (match: string) => `Loser of ${match}`,
     groupPlace: (group: string, position: number) => `${group}, ${position === 1 ? 'winner' : position === 2 ? 'runner-up' : `place ${position}`}`,
     seed: (n: number) => `Seed ${n}`,

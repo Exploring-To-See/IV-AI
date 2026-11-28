@@ -16,7 +16,7 @@ export { CourtCard, type CourtCardProps, type CourtCardState } from './CourtCard
 export { cx } from './cx';
 export { DateField, type DateFieldProps } from './DateField';
 export { Empty, type EmptyProps } from './Empty';
-export { Field, OtpInput, PhoneInput, formatIndianMobile, type FieldProps, type OtpInputProps, type PhoneInputProps } from './Field';
+export { Field, OtpInput, PhoneInput, codeFrom, formatIndianMobile, type FieldProps, type OtpInputProps, type PhoneInputProps } from './Field';
 export { Hero, type HeroAction, type HeroProps } from './Hero';
 export { KV, type KVItem, type KVProps } from './KV';
 export { MomentumStrip, type MomentumRally, type MomentumStripProps } from './MomentumStrip';

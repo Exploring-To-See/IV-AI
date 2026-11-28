@@ -41,6 +41,11 @@ export const run = {
     waitlistPos: (n: number | null) => (n ? `Waitlist, position ${n}` : 'Waitlist'),
     waitingPartner: 'waiting for its partner, skipped for now',
     promote: 'Promote',
+    /** PLAY-046 step 3: the partner link of a paid entry, sent again. */
+    resendLink: 'Resend link',
+    resendLinkLabel: (partner: string) => `Send the partner link to ${partner} again`,
+    resendAfter: (time: string) => `Resend after ${time}`,
+    resent: (partner: string, mobile: string) => `Partner link sent again to ${partner}, ${mobile}.`,
     promoteLabel: (names: string) => `Promote ${names} to a place`,
     offered: 'A place is free: offered to this entry',
     promoted: (names: string) => `${names} now holds a place`,

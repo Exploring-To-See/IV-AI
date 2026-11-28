@@ -40,6 +40,8 @@ export const kit = {
     mobilePlaceholder: '98300 12345',
     otpLabel: (digits: number) => `${digits}-digit code`,
     otpDigit: (n: number, of: number) => `Digit ${n} of ${of}`,
+    paste: 'Paste',
+    pasteLabel: (label: string) => `Paste from the clipboard into ${label}`,
   },
   date: {
     /** Indian order everywhere (D/M/Y). */

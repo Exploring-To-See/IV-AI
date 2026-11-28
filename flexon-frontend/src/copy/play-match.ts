@@ -2,7 +2,7 @@
  * Copy for the FLEXON PLAY match, entry and account views: Matches, the match centre, the entry flow,
  * Log in and Me. Sentence case, "web app" never "app", Indian formats (₹1,400, +91, 12-hour times).
  */
-import type { EntryState } from '@/contract';
+import type { EntryState, IneligibleReason } from '@/contract';
 
 const DASH = '–';
 const pair = (a: number, b: number) => `${a}${DASH}${b}`;
@@ -243,6 +243,26 @@ export const entryCopy = {
   duplicate: 'You already have an entry in this category.',
   categoryFull: 'This category is full.',
   alreadyIn: 'Entered',
+  notEligible: 'Not eligible',
+  /** ORG-077: why the logged-in player cannot enter a category (`ineligibleReason`). */
+  ineligible: (reason: IneligibleReason, rule: { ratingCeiling?: number | null; minAge?: number | null; maxAge?: number | null }): string => {
+    switch (reason) {
+      case 'men_only':
+        return 'This category is for men.';
+      case 'women_only':
+        return 'This category is for women.';
+      case 'mixed_needs_man_and_woman':
+        return 'A mixed pair is a man and a woman.';
+      case 'rating_above_ceiling':
+        return typeof rule.ratingCeiling === 'number' ? `For Flexon ratings up to ${rule.ratingCeiling.toFixed(2)}. Yours is higher.` : 'Your Flexon rating is above the limit of this category.';
+      case 'age_below_minimum':
+        return typeof rule.minAge === 'number' ? `For ages ${rule.minAge} and over.` : 'You are under the age group of this category.';
+      case 'age_above_maximum':
+        return typeof rule.maxAge === 'number' ? `For ages up to ${rule.maxAge}.` : 'You are over the age group of this category.';
+      case 'date_of_birth_missing':
+        return 'This category has an age group. Ask the organiser at the desk to add your date of birth.';
+    }
+  },
   // step 2
   detailsTitle: 'Your details',
   detailsHint: 'The organiser asks for these.',
@@ -449,17 +469,53 @@ export const meCopy = {
     areaHint: 'Shown on your public profile, for example Salt Lake',
     nameMissing: 'Enter your name.',
     areaMissing: 'Enter your area.',
-    mobileNote: 'Your mobile number is your login. To change it, ask the organiser at the desk.',
+    mobileNote: 'Your mobile number is your login. To change it, choose Change mobile: a code goes to the new number.',
     save: 'Save',
     cancel: 'Cancel',
     saved: 'Your details are saved.',
     failed: 'Your details were not saved. Try again.',
     offline: 'You are offline. Your details were not saved.',
   },
+  mobile: {
+    action: 'Change mobile',
+    title: 'Change your mobile',
+    lead: 'Your new number becomes your login once you enter the code we send to it. Your entries, follows and receipts stay.',
+    label: 'New mobile',
+    send: 'Send code',
+    invalid: 'Enter a 10-digit mobile number.',
+    same: 'This is your mobile number already.',
+    taken: 'Another player uses this mobile. If it is yours, ask the organiser at the desk.',
+    tooMany: (time: string | null) => (time ? `Too many codes asked for. Ask again after ${time}.` : 'Too many codes asked for. Ask again later.'),
+    failed: 'The code was not sent. Try again.',
+    sent: (mobile: string, channel: string) => `We sent a 6-digit code to ${mobile} on ${channel}. Enter it to make this your login.`,
+    verify: 'Verify and change',
+    otherNumber: 'Use another number',
+    cancel: 'Cancel',
+    done: (mobile: string) => `Your mobile is now ${mobile}.`,
+  },
+  photo: {
+    label: 'Profile photo',
+    add: 'Add photo',
+    change: 'Change photo',
+    remove: 'Remove',
+    removeLabel: 'Remove the profile photo',
+    hint: 'JPEG, PNG or WebP, up to 8 MB. Shown on your public profile.',
+    saved: 'Your photo is saved.',
+    removed: 'Your photo is removed.',
+    failed: 'Your photo was not saved. Try again.',
+  },
   hold: {
     left: (time: string) => `Partner has ${time} to confirm`,
     until: (when: string) => `Place held until ${when}`,
     over: 'The partner hold has ended',
+    resend: 'Resend link',
+    resendLabel: (name: string) => `Send the partner link to ${name} again`,
+    resendIn: (time: string) => `Resend in ${time}`,
+    resendWaitLabel: (time: string) => `Resend link, available in ${time}`,
+    resent: (mobile: string, minutes: number) => `Link sent again to ${mobile}. You can send it again in ${minutes} minutes.`,
+    resendWait: (time: string) => `The link was just sent. You can send it again at ${time}.`,
+    resendFailed: 'The link was not sent. Try again.',
+    resendOffline: 'You are offline. The link was not sent.',
   },
   loading: 'Loading your account',
   error: 'Your account could not be loaded.',

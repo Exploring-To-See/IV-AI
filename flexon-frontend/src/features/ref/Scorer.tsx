@@ -15,6 +15,8 @@ import { gamesNeeded } from '@/lib/scoring';
 import { breakpoints } from '@/theme';
 import { Button, OfflineStrip, Sheet, SlideToConfirm, Text, cx, type RollDirection, type TextTone, type ToastTone } from '@/ui';
 
+import { useServerNow } from '../play/shared/clock';
+
 import { markShown, shownAtOf, useTicker, useWakeLock } from './device';
 import { clockText, earlierGames, fullLine, fullNames, leaderOf, other, phaseOf, playerName, resultLine, roundText, servingText, sideName, standardUsed, timeoutClock } from './model';
 import { Call, Header, Panel, SlabButton, Strip, UndoButton, Zone, Zones, slabEdge, type ZoneLayout } from './parts';
@@ -26,7 +28,7 @@ const TAP_GAP_MS = 300;
 const TOAST_MS = 3500;
 /** Feedback shows in the hint line between the zones and the controls, never over a tap zone (critique P0). */
 const toastTone: Record<ToastTone, TextTone> = { default: 'on-slab', ok: 'ok-slab', live: 'live-slab' };
-type SheetName = 'timeout' | 'penalty' | 'retire' | 'undoto' | 'menu' | 'confirm' | 'pin' | 'more' | null;
+type SheetName = 'timeout' | 'penalty' | 'retire' | 'undoto' | 'menu' | 'confirm' | 'pin' | 'takeover' | 'more' | null;
 
 export type ScorerProps = {
   matchId: string;
@@ -97,6 +99,9 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
   const phase = score ? phaseOf(score) : 'play';
   const stepKey = score && (phase === 'between_games' || phase === 'end_change') ? `${matchId}:${phase}:${score.gameNumber}:${score.gameRallies}` : null;
   const now = useTicker(Boolean(active && !score?.matchOver) || stepKey !== null);
+  // A time-out is stamped on the backend's clock (D-C41): its clock counts on that clock too (read when the scorer
+  // opens, so it is there before a time-out starts; the device's until then). It ticks only while a time-out runs.
+  const backendNow = useServerNow(active && !score?.matchOver ? 1000 : 0);
   useEffect(() => markShown(stepKey), [stepKey]);
   const shownAt = shownAtOf(stepKey);
 
@@ -191,6 +196,20 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
     setConfirmed(true);
     say(copy.confirmed(line ?? ''), 'ok');
   };
+  /** Throws the refusal, so the PIN form can show it (`pin_invalid` with the lock to come, `too_many_attempts`). */
+  const claimHere = async (pin?: string) => {
+    const r = await q.takeOver(pin);
+    if (!r.ok) throw r.error;
+    setSheet(null);
+    say(copy.takeOverDone, 'ok');
+  };
+  const takeOver = async (pin?: string) => {
+    try {
+      await claimHere(pin);
+    } catch (e) {
+      say((e as { code?: string }).code === 'invalid_state' ? copy.takeOverTab : copy.takeOverFailed, 'live');
+    }
+  };
   const endChange = async () => {
     const refused = await send({ type: 'end_change' });
     if (refused) say(refused, 'live');
@@ -233,7 +252,21 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
         ) : null}
       </Strip>,
     );
-  if (q.isReadOnly) strips.push(<Strip key="ro" tone="ball" icon="lock" text={q.error?.code === 'scorer_locked' ? copy.readOnly : copy.readOnlyTab} action={copy.takeUp} onAction={onRetake} testID="ref-readonly" />);
+  // Another device holds the scorer: "Score on this phone instead" takes it, with the court PIN for a referee.
+  // Another tab of this browser: take it up once that tab closes.
+  const otherDevice = q.error?.code === 'scorer_locked';
+  if (q.isReadOnly)
+    strips.push(
+      <Strip
+        key="ro"
+        tone="ball"
+        icon="lock"
+        text={otherDevice ? copy.readOnly : copy.readOnlyTab}
+        action={otherDevice ? copy.takeOver : copy.takeUp}
+        onAction={otherDevice ? (isReferee ? () => setSheet('takeover') : () => void takeOver()) : onRetake}
+        testID="ref-readonly"
+      />,
+    );
   if (q.error?.code === 'unauthenticated') strips.push(<Strip key="pin" tone="ball" icon="lock" text={copy.pinAgain} action={copy.pinAgainAction} onAction={() => setSheet('pin')} testID="ref-pin-again" />);
   if (q.error?.code === 'idempotency_mismatch') strips.push(<Strip key="idem" tone="live" icon="warn" text={copy.reportError} testID="ref-report" />);
   if (!q.isDurable && !locked) strips.push(<Strip key="durable" tone="ball" icon="warn" text={copy.notDurable} testID="ref-not-durable" />);
@@ -252,7 +285,7 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
   // ---- the time-out bar ----
   let timeoutBar: React.ReactNode = null;
   if (active && !over && !locked) {
-    const clock = timeoutClock(active, now);
+    const clock = timeoutClock(active, backendNow ?? now);
     const kind = timeoutKindText[active.kind];
     const who = active.kind === 'medical' ? playerName(match, active.side, active.player) : sideName(match, active.side);
     const used = standardUsed(score, rules, active.side);
@@ -530,6 +563,14 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
       <UndoToSheet visible={sheet === 'undoto'} onClose={() => setSheet(null)} match={match} log={q.log} savedCount={q.savedCount} describe={q.describeUndoTo} undoTo={doUndoTo} />
       <MoreSheet visible={sheet === 'more'} onClose={() => setSheet(null)} items={moreItems} />
       <ConfirmDialog visible={sheet === 'confirm'} onClose={() => setSheet(null)} line={line ?? ''} onConfirm={() => void doConfirm()} busy={confirming} />
+      <Sheet visible={sheet === 'takeover'} onClose={() => setSheet(null)} title={copy.takeOver} variant="dialog" testID="ref-takeover-sheet">
+        <View className="gap-4">
+          <Text variant="body" tone="muted">
+            {copy.takeOverLead(court)}
+          </Text>
+          <PinForm court={court} check={(pin) => claimHere(pin)} submitLabel={copy.takeOverStart} />
+        </View>
+      </Sheet>
       <Sheet visible={sheet === 'pin'} onClose={() => setSheet(null)} title={copy.pinAgainAction} variant="dialog" testID="ref-pin-sheet">
         <PinForm
           court={court}

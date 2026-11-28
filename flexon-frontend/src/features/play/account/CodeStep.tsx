@@ -54,7 +54,11 @@ export type CodeStepProps = {
   /** Called instead of checking the code when `needsName` and the name is empty (the name field shows the message). */
   onMissingName?: () => void;
   onRequest: (request: CodeRequest) => void;
-  onVerified: (session: Session) => void;
+  onVerified?: (session: Session) => void;
+  /** Checks the code another way (PLAY-045, a new mobile): used instead of the login's `verifyCode`; throws its `ApiFailure`. */
+  check?: (code: string) => Promise<void>;
+  /** The message for a failure the login does not have (a mobile another player took meanwhile); else the login's. */
+  errorFor?: (error: ApiFailure) => string | null;
   submitLabel: string;
   /** Replaces the masked "We sent a code to" line (the entry flow names the number the person typed). */
   sentLine?: string;
@@ -62,8 +66,9 @@ export type CodeStepProps = {
   onRenew?: () => void;
 };
 
-export function CodeStep({ request, receivedAt, channelName, name, needsName = false, onMissingName, onRequest, onVerified, submitLabel, sentLine, onRenew }: CodeStepProps) {
+export function CodeStep({ request, receivedAt, channelName, name, needsName = false, onMissingName, onRequest, onVerified, check, errorFor, submitLabel, sentLine, onRenew }: CodeStepProps) {
   const { verifyCode, resendCode, demoCodeHint } = useSession();
+  const [checking, setChecking] = useState(false);
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [blocked, setBlocked] = useState(false);
@@ -75,13 +80,19 @@ export function CodeStep({ request, receivedAt, channelName, name, needsName = f
     if (needsName && !name) return onMissingName ? onMissingName() : setError(loginCopy.newNameMissing);
     setError(null);
     try {
-      const session = await verifyCode.mutateAsync({ requestId: request.id, code: value, ...(name ? { name } : {}) });
-      onVerified(session);
+      if (check) {
+        if (checking) return;
+        setChecking(true);
+        await check(value).finally(() => setChecking(false));
+      } else {
+        const session = await verifyCode.mutateAsync({ requestId: request.id, code: value, ...(name ? { name } : {}) });
+        onVerified?.(session);
+      }
     } catch (e) {
       const failure = e as ApiFailure;
       if (failure.code === 'too_many_attempts') setBlocked(true);
       if (failure.code === 'code_expired') setExpired(true);
-      setError(errorText(failure));
+      setError(errorFor?.(failure) ?? errorText(failure));
     }
   };
 
@@ -120,7 +131,7 @@ export function CodeStep({ request, receivedAt, channelName, name, needsName = f
         </View>
       ) : null}
       <View className="flex-row flex-wrap items-center gap-3">
-        <Button label={submitLabel} variant="primary" onPress={() => void verify(code)} loading={verifyCode.isPending} disabled={blocked || code.length !== CODE_POLICY.codeLength} testID="code-verify" />
+        <Button label={submitLabel} variant="primary" onPress={() => void verify(code)} loading={check ? checking : verifyCode.isPending} disabled={blocked || code.length !== CODE_POLICY.codeLength} testID="code-verify" />
         <Button
           label={expired ? loginCopy.newCode : request.resendsLeft === 0 ? loginCopy.noResends : wait > 0 ? loginCopy.resendIn(wait) : loginCopy.resend}
           variant={expired ? 'outline' : 'ghost'}

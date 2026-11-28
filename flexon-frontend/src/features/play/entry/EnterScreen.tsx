@@ -131,6 +131,7 @@ function Flow({ tournament: t, form }: { tournament: TournamentView; form: Regis
       if (!category) return setErrors({ category: entryCopy.chooseCategory });
       if (category.discipline !== 'team' && active.has(category.id)) return setErrors({ category: entryCopy.duplicate });
       if (category.offer === 'full' || category.offer === 'closed') return setErrors({ category: entryCopy.categoryFull });
+      if (category.ineligibleReason) return setErrors({ category: entryCopy.ineligible(category.ineligibleReason, { ratingCeiling: category.ratingCeiling, ...category.ageGroup }) });
       return go(1);
     }
     if (step === 1) {
@@ -310,18 +311,21 @@ function CategoryStep({ categories, chosen, entered, onChoose, error }: { catego
         {categories.map((c) => {
           const selected = c.id === chosen;
           const full = c.offer === 'full' || c.offer === 'closed';
+          // ORG-077: a category the player may not enter is greyed, with the reason.
+          const why = c.ineligibleReason ? entryCopy.ineligible(c.ineligibleReason, { ratingCeiling: c.ratingCeiling, ...c.ageGroup }) : null;
+          const off = full || why !== null;
           return (
             <View key={c.id} className="mb-3 md:w-1/2 md:px-1.5">
               <PressScale
                 role="radio"
                 aria-checked={selected}
-                aria-disabled={full}
-                disabled={full}
-                accessibilityLabel={`${c.name}, ${formatInr(c.feePaise)}, ${entryCopy.placesLabel(c.places.taken, c.places.max)}${full ? `, ${entryCopy.full}` : ''}`}
+                aria-disabled={off}
+                disabled={off}
+                accessibilityLabel={`${c.name}, ${formatInr(c.feePaise)}, ${entryCopy.placesLabel(c.places.taken, c.places.max)}${full ? `, ${entryCopy.full}` : ''}${why ? `, ${entryCopy.notEligible}: ${why}` : ''}`}
                 onPress={() => onChoose(c.id)}
                 scaleTo={0.98}
                 testID={`category-${c.id}`}
-                className={cx('min-h-[132px] border-2 p-4', selected ? 'border-text bg-surface' : 'border-line', full && 'opacity-60')}
+                className={cx('min-h-[132px] border-2 p-4', selected ? 'border-text bg-surface' : 'border-line', off && 'opacity-60')}
               >
                 <View className="flex-row items-start justify-between gap-3">
                   <Text variant="body-strong" className="flex-1">
@@ -347,7 +351,13 @@ function CategoryStep({ categories, chosen, entered, onChoose, error }: { catego
                   {full ? <Tag label={entryCopy.full} tone="line" testID={`category-full-${c.id}`} /> : null}
                   {c.offer === 'waitlist' ? <Tag label={entryCopy.joinWaitlist} tone="open" testID={`category-waitlist-${c.id}`} /> : null}
                   {entered.has(c.id) ? <Tag label={entryCopy.alreadyIn} tone="ok" /> : null}
+                  {why ? <Tag label={entryCopy.notEligible} tone="line" testID={`category-ineligible-${c.id}`} /> : null}
                 </View>
+                {why ? (
+                  <Text variant="meta-strong" className="mt-1.5" testID={`category-reason-${c.id}`}>
+                    {why}
+                  </Text>
+                ) : null}
               </PressScale>
             </View>
           );

@@ -45,8 +45,8 @@ test('ORG-054 League playoffs from the top four of the table', async ({ page }, 
   expect(made.final).toBe(1);
   // Each playoff tie holds the league's three tie matches.
   expect(made.perTie).toEqual([3, 3, 3]);
-  // 3. The public view of the league has its bracket: the API now says so (`hasDraw`, D-C32). The Play view
-  // does not show a Bracket tab for a league yet: reported to the Play fixer, not asserted here.
+  // 3. The public view of the league has its bracket: the API says so (`hasDraw`, D-C32), and Play shows a Bracket
+  // tab with the semi-finals and the final, each tie naming its three matches.
   const publicView = await peek(page, async (mock) => {
     await mock.controls.session.actAs(null);
     const t = await mock.api.tournaments.get({ tournamentId: id });
@@ -54,7 +54,26 @@ test('ORG-054 League playoffs from the top four of the table', async ({ page }, 
   });
   expect(publicView).toEqual([true]);
   await page.goto(`/play/t/${id}`);
-  info.annotations.push({ type: 'Play gap', description: `Bracket tab shown: ${await page.getByRole('tab', { name: 'Bracket' }).count()}` });
+  await page.getByRole('tab', { name: 'Bracket' }).click();
+  const bracket = page.getByTestId('bracket');
+  await expect(bracket.getByRole('list', { name: 'Semi-finals', exact: true })).toBeVisible();
+  await expect(bracket.getByRole('list', { name: 'Final', exact: true })).toBeVisible();
+  await expect(bracket.getByRole('link')).toHaveCount(3);
+  const semisBox = bracket.getByRole('list', { name: 'Semi-finals', exact: true });
+  for (const name of made.semis.flat()) await expect(semisBox).toContainText(name ?? '');
+  await expect(bracket.getByText(/^3 matches/)).toHaveCount(3);
+  await evidence(page, info, 'ORG-054', 'public-bracket');
+
+  // 4. The matches of the first semi-final confirmed (test hook): its winner is named in the final.
+  const firstSemi = await peek(page, async (mock) => {
+    await mock.organiser();
+    const ties = await mock.api.teams.listTies({ tournamentId: id, limit: 50 });
+    return ties.ok ? (ties.data.items.find((t) => t.stage === 'semi_final')?.id ?? '') : '';
+  });
+  await finishTies(page, [firstSemi], () => 0);
+  await page.goto(`/play/t/${id}?tab=bracket`);
+  await expect(page.getByTestId('bracket').getByRole('list', { name: 'Final', exact: true })).toContainText(made.semis[0]?.[0] ?? '-');
+  await expect(semisBox).toContainText('3');
 
   expect(errors).toEqual([]);
 });
