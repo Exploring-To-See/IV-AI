@@ -320,10 +320,14 @@ export function PlayersDirectory() {
         ) : players.length === 0 ? (
           <Empty icon="search" message={run.directory.empty} />
         ) : (
-          players.map((p) => <PlayerRow key={p.player.id} profile={p} selected={p.player.id === chosen} onPress={() => choose(p)} />)
+          players.map((p) => (
+            <View key={p.player.id} role="listitem">
+              <PlayerRow profile={p} selected={p.player.id === chosen} onPress={() => choose(p)} />
+            </View>
+          ))
         )}
-        {list.hasNextPage ? <Button label={run.directory.more} variant="ghost" onPress={() => void list.fetchNextPage()} loading={list.isFetchingNextPage} /> : null}
       </View>
+      {list.hasNextPage ? <Button label={run.directory.more} variant="ghost" onPress={() => void list.fetchNextPage()} loading={list.isFetchingNextPage} /> : null}
     </View>
   );
 

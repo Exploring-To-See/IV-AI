@@ -65,8 +65,9 @@ function Block({
   onToggle: (spec: Spec, member: Member) => void;
 }) {
   const full = picks.length === spec.players;
+  // Only the locked chips dim: the counts and labels stay readable (4.5:1) while the window is shut.
   const chips = (members: readonly Member[]) => (
-    <View className="flex-row flex-wrap gap-2">
+    <View className={cx('flex-row flex-wrap gap-2', disabled && 'opacity-60')}>
       {members.map((m) => (
         <PickChip
           key={m.playerId}
@@ -86,7 +87,7 @@ function Block({
       testID={`lineup-block-${spec.id}`}
       role="group"
       accessibilityLabel={spec.name}
-      className={cx('border-b border-line-soft pb-[18px] pt-4', disabled && 'opacity-60')}
+      className="border-b border-line-soft pb-[18px] pt-4"
     >
       <View className="mb-2.5 flex-row items-center justify-between gap-2.5">
         <Text variant="card" heading={2} className="text-[25px] leading-[25px]">

@@ -164,7 +164,7 @@ export function BoardScreen() {
           {orgOps.board.title}
         </Text>
       </View>
-      <ScrollView className="flex-1" contentContainerClassName="grow gap-3 px-5 pb-5 lg:gap-4 lg:px-10 lg:pb-6">
+      <ScrollView tabIndex={0} className="flex-1" contentContainerClassName="grow gap-3 px-5 pb-5 lg:gap-4 lg:px-10 lg:pb-6">
         {courts.error ? (
           <Text variant="body" tone="on-slab-muted" role="alert">
             {orgOps.board.error}

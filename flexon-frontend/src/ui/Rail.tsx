@@ -18,6 +18,8 @@ export type RailProps<T> = {
   gap?: number;
   /** Spoken name: the section title. */
   title: string;
+  /** Cards that are not controls: the rail itself takes keyboard focus so arrow keys can scroll it. */
+  keyboardScroll?: boolean;
   /** Dots on the dark band: slab line and ball yellow. */
   onSlab?: boolean;
   /** Left and right padding, so the first card lines up with the page gutter. */
@@ -43,6 +45,7 @@ export function Rail<T>({
   itemWidth,
   gap = 10,
   title,
+  keyboardScroll = false,
   onSlab = false,
   inset = spacing.gutter.base,
   testID,
@@ -66,12 +69,13 @@ export function Rail<T>({
         data={data}
         keyExtractor={keyExtractor}
         renderItem={({ item, index: i }) => (
-          <View style={[{ width: itemWidth, marginRight: i === data.length - 1 ? 0 : gap }, webStyle({ scrollSnapAlign: 'start' })]}>
+          <View role="listitem" style={[{ width: itemWidth, marginRight: i === data.length - 1 ? 0 : gap }, webStyle({ scrollSnapAlign: 'start' })]}>
             {renderItem(item, i)}
           </View>
         )}
         accessibilityLabel={kit.rail.swipe(title)}
         role="list"
+        tabIndex={keyboardScroll ? 0 : undefined}
         showsHorizontalScrollIndicator={false}
         snapToInterval={interval}
         snapToAlignment="start"

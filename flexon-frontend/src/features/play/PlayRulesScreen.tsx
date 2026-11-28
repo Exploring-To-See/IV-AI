@@ -70,7 +70,7 @@ function Block({ block, testID }: { block: GuideBlock; testID?: string }) {
     const cols = block.head.length;
     return (
       <View testID={testID} className="mb-4 border border-line">
-        <ScrollView horizontal showsHorizontalScrollIndicator contentContainerClassName="min-w-full">
+        <ScrollView horizontal tabIndex={0} showsHorizontalScrollIndicator contentContainerClassName="min-w-full">
           <View role="table" className="min-w-full" style={{ width: cols > 2 ? 820 : undefined }}>
             <View role="row" className="flex-row border-b border-line bg-sunken">
               {block.head.map((h, i) => (

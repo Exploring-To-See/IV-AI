@@ -37,8 +37,8 @@ export function SetupScreen() {
       <View className="mt-4 gap-10 lg:flex-row">
         <View role="list" className="border-t border-line lg:flex-1">
           {ITEMS.map((item) => (
+            <View key={item.key} role="listitem">
             <Row
-              key={item.key}
               title={item.title}
               meta={item.key === 'enquiries' && fresh > 0 ? `${item.meta}. ${orgOps.setup.enquiriesNew(fresh)}` : item.meta}
               icon={item.icon}
@@ -47,6 +47,7 @@ export function SetupScreen() {
               onPress={() => router.navigate(item.href)}
               testID={`setup-${item.key}`}
             />
+            </View>
           ))}
         </View>
         <View className="gap-6 lg:w-[340px]">

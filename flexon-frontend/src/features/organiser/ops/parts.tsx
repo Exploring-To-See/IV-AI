@@ -76,8 +76,8 @@ export function AuditRows({ items, onOpen, empty, testID }: { items: readonly Au
           </>
         );
         return onOpen && entry.matchId ? (
+          <View key={entry.id} role="listitem">
           <Pressable
-            key={entry.id}
             role="link"
             accessibilityLabel={`${formatTime(entry.at)}, ${auditSentence(entry)}, ${entry.actor.name}`}
             onPress={() => onOpen(entry)}
@@ -86,6 +86,7 @@ export function AuditRows({ items, onOpen, empty, testID }: { items: readonly Au
           >
             {body}
           </Pressable>
+          </View>
         ) : (
           <View key={entry.id} role="listitem" className="min-h-[48px] flex-row gap-2 border-b border-line py-2.5" testID={`audit-${entry.id}`}>
             {body}

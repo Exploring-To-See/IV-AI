@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { View } from 'react-native';
 import type { CSSAnimationKeyframes } from 'react-native-reanimated';
 
@@ -25,7 +26,7 @@ export type RallyFeedRowProps = {
 };
 
 /** One line of the rally feed: call in display type, what happened, the time. */
-export function RallyFeedRow({ call, text, outcome, time, kind = 'rally', isNew = false, testID }: RallyFeedRowProps) {
+function RallyFeedRowView({ call, text, outcome, time, kind = 'rally', isNew = false, testID }: RallyFeedRowProps) {
   const reduced = useReducedMotion();
   const { colors } = useTheme();
   const game = kind === 'game';
@@ -61,3 +62,6 @@ export function RallyFeedRow({ call, text, outcome, time, kind = 'rally', isNew 
     </AnimatedView>
   );
 }
+
+/** Memoised: every prop is a string or flag, so a new rally re-renders only the new row, not the whole feed. */
+export const RallyFeedRow = memo(RallyFeedRowView);

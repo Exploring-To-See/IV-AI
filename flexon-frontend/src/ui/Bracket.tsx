@@ -59,7 +59,7 @@ export function Bracket({ rounds, onPressMatch, testID }: BracketProps) {
           <View className="flex-1 justify-around gap-3">
             {round.matches.map((m) => {
               const decided = Boolean(m.a?.won || m.b?.won);
-              return (
+              const card = (
                 <Pressable
                   key={m.id}
                   role={onPressMatch ? 'link' : 'listitem'}
@@ -83,6 +83,14 @@ export function Bracket({ rounds, onPressMatch, testID }: BracketProps) {
                   ) : null}
                   {r < rounds.length - 1 ? <View aria-hidden className="absolute -right-6 top-1/2 h-px w-6 bg-line" /> : null}
                 </Pressable>
+              );
+              // A match that opens is a link inside its list item; one that does not is the list item itself.
+              return onPressMatch ? (
+                <View key={m.id} role="listitem">
+                  {card}
+                </View>
+              ) : (
+                card
               );
             })}
           </View>

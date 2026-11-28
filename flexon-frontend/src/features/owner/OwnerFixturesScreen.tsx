@@ -230,6 +230,7 @@ function FixturesView() {
         <Rail
           testID="fixtures-rail"
           title={owner.fixtures.season}
+          keyboardScroll
           data={cards}
           keyExtractor={(c) => c.tie.id}
           itemWidth={220}

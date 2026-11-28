@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import type { CSSAnimationKeyframes } from 'react-native-reanimated';
 
 import { motion, useReducedMotion } from '@/theme';
@@ -84,6 +84,9 @@ export function RollingNumber({
   return (
     <View
       accessible
+      // Web: a name on a plain div is prohibited and ignored by screen readers; `img` is the role for one value
+      // drawn from parts (the digits below are hidden). Native reads the label from `accessible` alone.
+      role={Platform.OS === 'web' ? 'img' : undefined}
       accessibilityLabel={accessibilityLabel ?? cur}
       testID={testID}
       className={className}

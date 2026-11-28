@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import type { ReactNode } from 'react';
+import { memo, type ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { useApiQuery } from '@/api/hooks';
@@ -10,9 +10,10 @@ import type { MatchView, TournamentView } from './types';
 
 /**
  * A match card that keeps itself current: it reads the match (seeded with the list's copy), so the
- * match's channel patches the score in place, with no reload.
+ * match's channel patches the score in place, with no reload. Memoised, so a list that re-renders for one
+ * match does not re-render the other cards (the query keeps an unchanged match's object as it was).
  */
-export function LiveMatchCard({ match, testID }: { match: MatchView; testID?: string }) {
+export const LiveMatchCard = memo(function LiveMatchCard({ match, testID }: { match: MatchView; testID?: string }) {
   const router = useRouter();
   const q = useApiQuery('matches', 'get', { matchId: match.id }, { initialData: match });
   const m = q.data ?? match;
@@ -26,10 +27,10 @@ export function LiveMatchCard({ match, testID }: { match: MatchView; testID?: st
       {...scoreProps(m)}
     />
   );
-}
+});
 
 /** A match row on a light page (lists, Following, schedule), current through the match's channel. */
-export function LiveMatchRow({ match, testID }: { match: MatchView; testID?: string }) {
+export const LiveMatchRow = memo(function LiveMatchRow({ match, testID }: { match: MatchView; testID?: string }) {
   const router = useRouter();
   const q = useApiQuery('matches', 'get', { matchId: match.id }, { initialData: match });
   const m = q.data ?? match;
@@ -43,7 +44,7 @@ export function LiveMatchRow({ match, testID }: { match: MatchView; testID?: str
       size="row"
     />
   );
-}
+});
 
 /** A tournament tile that keeps its places current through the tournament's channel. */
 export function LiveTournamentTile({ tournament, width = 'rail', testID }: { tournament: TournamentView; width?: 'rail' | 'fill'; testID?: string }) {

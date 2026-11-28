@@ -64,9 +64,14 @@ export function DateField({ label, value, onChange, min, max, hint, error, testI
   const shown = displayDate(value);
   return (
     <View testID={testID} className="gap-1.5">
-      <Text variant="label-strong" className="text-[13px]" nativeID={`${id}-label`}>
-        {label}
-      </Text>
+      {/* A real <label> (layout-free) so every reader, axe included, ties the name to the date input. */}
+      {createElement(
+        'label',
+        { htmlFor: id, style: { display: 'contents' } },
+        <Text variant="label-strong" className="text-[13px]" nativeID={`${id}-label`}>
+          {label}
+        </Text>,
+      )}
       <View
         className={cx(
           'relative min-h-[48px] w-full min-w-0 flex-row items-center rounded-field border-control bg-bg px-3',
