@@ -11,7 +11,8 @@ test('NEW-028 summary lines in the feed and the whole game in the strip', async 
   const names = await rows.evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? ''));
   const at = names.findIndex((n) => n.includes('Game 1 to Sen / Mehta, 11–5'));
   expect(at).toBeGreaterThan(0);
-  expect(names[at - 1]).toMatch(/^\d+–\d+–\d\. Rally/); // the first rally of game 2 is just above (newest first)
+  // Just above (newest first): the change of ends after game 1 (D-C42), then the first rally of game 2.
+  expect(names[at - 1]).toMatch(/^\d+–\d+–\d\. (Rally|Change of ends\. \d)/);
   expect(names[at + 1]).toMatch(/^Final\.|^0–0–|^\d+–\d+–\d\. Rally/);
   // 2. The strip can show the whole of game 1.
   await page.getByTestId('momentum-scope').getByText('Game 1').click();

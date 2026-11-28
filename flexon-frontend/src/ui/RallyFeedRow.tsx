@@ -38,7 +38,7 @@ export function RallyFeedRow({ call, text, outcome, time, kind = 'rally', isNew 
     <AnimatedView
       testID={testID}
       accessible
-      accessibilityLabel={`${call}. ${text}${outcome ? ` ${outcome}` : ''}. ${time}`}
+      accessibilityLabel={`${call}. ${text}${outcome ? ` ${outcome}.` : text.endsWith('.') ? '' : '.'} ${time}`}
       className={cx('flex-row items-baseline gap-2.5 border-b border-line-soft py-[11px]', game && '-mx-4 bg-surface px-4 md:-mx-6 md:px-6')}
       style={isNew && !reduced ? { animationName: drop, animationDuration: motion.duration.medium, animationTimingFunction: cssEasing.out } : undefined}
     >
