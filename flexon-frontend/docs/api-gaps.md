@@ -36,9 +36,19 @@ Collected by the conductor from each builder's report. A contract-keeper pass fi
 - [ ] Enquiries have no "new" flag (Setup row counts all received).
 - [ ] With the ticker off, the seed shows referees as offline (seed heartbeat).
 
+## Referee
+- [ ] **Bug, P0:** `rally-queue.ts` `deviceIdOf` races and makes two device ids on a fresh device; after a reload the referee's own phone reads "scored on another device", saved rallies are dropped and the lock is never released. Specs work around it with `keepDeviceId` in `e2e/features/_ref.ts`; remove the workaround after the fix.
+- [ ] `useRallyQueue` should expose the saved (unsent) log so "Undo to…" can name queued rallies after an offline reload.
+- [ ] Penalty preview calls the engine's `applyEvent` from `src/features/ref/model.ts`: expose a preview through the hook or contract instead.
+- [ ] Cache the match for offline reloads in the API layer; then drop the local copy in `src/features/ref/device.ts`.
+- [ ] Undo cannot remove a penalty or time-out (REF-016 step 5); decide with the engine whether `undo` covers them (rulebook: penalties can be rescinded by the referee).
+- [ ] Seed has no category played to 21 (REF-015 step 5 untested).
+
 ## UI follow-ups (not API)
 - [ ] Play tiles and the tournament header should pass `cover` to `TournamentTile` (ORG-060 step 4).
 - [ ] Play shell: link to the FLEXON home below 1024 px (ECO-003 step 3).
 - [ ] Editing categories after publishing is not built.
 - [ ] Home live band shows its loading block for about 100 ms after a reload (ECO-001 step 2).
 - [ ] Theme: the default theme shows briefly before the saved one on reload.
+- [ ] Referee: the named Undo label truncates at 768.
+- [ ] REF-011: return to organiser match control on closing the scorer opened from there (`?from=`).

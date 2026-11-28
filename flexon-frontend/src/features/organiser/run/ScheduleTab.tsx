@@ -55,17 +55,20 @@ function List({ items }: { items: Item[] }) {
           </Text>
           <View role="list">
             {list.map((item) => (
-              <View key={item.id} role="listitem" testID={`slot-${item.id}`} className="min-h-[64px] flex-row items-center gap-3 border-b border-line-soft py-2.5">
+              <View key={item.id} role="listitem" testID={`slot-${item.id}`} className="min-h-[64px] flex-row flex-wrap items-center gap-x-3 gap-y-1 border-b border-line-soft py-2.5">
                 <Text variant="display-sm" className="w-[68px]" testID={`slot-time-${item.id}`}>
                   {formatTime(item.startsAt)}
                 </Text>
                 <View className="min-w-0 flex-1">
                   <Text variant="body-strong" numberOfLines={2} testID={`slot-sides-${item.id}`}>{`${item.a} v ${item.b}`}</Text>
-                  <Text variant="meta" tone="muted" numberOfLines={1} testID={`slot-meta-${item.id}`}>
+                  <Text variant="meta" tone="muted" numberOfLines={2} testID={`slot-meta-${item.id}`}>
                     {`${run.schedule.court(item.court)}, ${item.meta}`}
                   </Text>
                 </View>
-                <Controls item={item} />
+                {/* Phones: the controls go under the sides, so names and the court are never cut. */}
+                <View className="w-full flex-row justify-end md:w-auto">
+                  <Controls item={item} />
+                </View>
               </View>
             ))}
           </View>
