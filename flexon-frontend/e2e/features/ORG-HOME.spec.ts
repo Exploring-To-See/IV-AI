@@ -26,6 +26,7 @@ test('ORG-HOME The organiser edits the FLEXON home and an open home updates with
   await expect(home.getByTestId('pillar-play')).toContainText('Tournaments, player profiles, registrations, live scores and rankings.');
   await expect(home.getByTestId('pillar-play')).toContainText('Enter PLAY');
   await expect(home.getByTestId('pillar-venues')).toContainText('Enquire');
+  await expect(home.getByTestId('enquiry-pillar-venues')).toBeVisible();
   expect(await homeOrder(home)).toEqual(['play', 'builds', 'events', 'venues']);
 
   // 2. Set-up, FLEXON home: the four businesses in order, each with its picture.
@@ -35,23 +36,35 @@ test('ORG-HOME The organiser edits the FLEXON home and an open home updates with
   await expect(page.getByTestId('home-businesses')).toBeVisible();
   expect(await editorOrder(page)).toEqual(['play', 'builds', 'events', 'venues']);
   await expect(page.getByTestId('home-business-builds').getByRole('img', { name: 'Picture of FLEXON BUILDS' })).toBeVisible();
+  // The editor speaks the home's words (D-33): Open now, Taking enquiries, Coming soon.
+  await expect(page.getByTestId('home-status-play')).toHaveText('Open now');
+  await expect(page.getByTestId('home-status-builds')).toHaveText('Taking enquiries');
+  // PLAY always leads the home: its arrows are off with the reason, and nothing moves above it.
+  await expect(page.getByTestId('home-play-first')).toHaveText('FLEXON PLAY always leads the home, so it stays first.');
+  await expect(page.getByTestId('home-up-play')).toBeDisabled();
+  await expect(page.getByTestId('home-down-play')).toBeDisabled();
+  await expect(page.getByTestId('home-up-builds')).toBeDisabled();
   await evidence(page, info, 'ORG-HOME', 'editor');
 
-  // 3. PLAY's status is locked to Active, with the reason.
+  // 3. PLAY's status is locked to Open now, with the reason.
   await page.getByTestId('home-edit-play').click();
-  await expect(page.getByTestId('business-status-locked')).toContainText('FLEXON PLAY is the live product, so it always stays Active.');
+  await expect(page.getByTestId('business-status-locked')).toContainText('FLEXON PLAY is the live product, so it is always Open now. Visitors tap Enter PLAY.');
   await expect(page.getByTestId('business-status')).toHaveCount(0);
   await page.getByTestId('business-cancel').click();
   await expect(page.getByTestId('business-sheet')).toHaveCount(0);
 
   // 4. EVENTS: a new line, counted as it is typed and shown in the preview; an over-long line is refused and announced.
   await page.getByTestId('home-edit-events').click();
+  await expect(page.getByTestId('business-status').getByRole('radio')).toHaveText(['Open now', 'Taking enquiries', 'Coming soon']);
+  await expect(page.getByTestId('business-sheet')).toContainText('Visitors tap Enquire and get the enquiry form on the home, with this business chosen.');
   const line = page.getByTestId('business-line').locator('textarea');
   await line.fill('x'.repeat(150));
   await expect(page.getByTestId('business-line-count')).toHaveText('150 of 140 characters, 10 too many');
   await page.getByTestId('business-save').click();
   await expect(page.getByTestId('business-line').getByRole('alert')).toHaveText('Keep it to 140 characters.');
   await line.fill(EVENTS_LINE);
+  // The error goes the moment the line is fixed.
+  await expect(page.getByTestId('business-line').getByRole('alert')).toHaveCount(0);
   await expect(page.getByTestId('business-line-count')).toHaveText(`${EVENTS_LINE.length} of 140 characters`);
   await expect(page.getByTestId('business-preview')).toContainText(EVENTS_LINE);
   await evidence(page, info, 'ORG-HOME', 'sheet');
@@ -73,18 +86,39 @@ test('ORG-HOME The organiser edits the FLEXON home and an open home updates with
   await expect(home.getByRole('link', { name: /^FLEXON VENUES\./ })).toHaveCount(0);
   await expect(home.getByRole('button', { name: /^FLEXON VENUES\./ })).toHaveCount(0);
   await expect(home.getByTestId('pillar-venues').locator('a, button')).toHaveCount(0);
+  // The edits reach every place a business appears (D-32): the enquiry form no longer offers VENUES ...
+  await expect(home.getByTestId('enquiry-pillar-venues')).toHaveCount(0);
+  await expect(home.getByTestId('enquiry-pillar-events')).toBeVisible();
+  // ... /venues says Coming soon with no form, /events has the new line, and the Play side rail drops VENUES.
+  const visitor = await context.newPage();
+  const visitorErrors = watchErrors(visitor);
+  await visitor.goto('/venues');
+  await expect(visitor.getByTestId('pillar-coming-soon')).toContainText('FLEXON VENUES is coming soon');
+  await expect(visitor.getByTestId('enquiry-form')).toHaveCount(0);
+  await expect(visitor.getByTestId('enquiry-band')).toHaveCount(0);
+  await evidence(visitor, info, 'ORG-HOME', 'venues-coming-soon');
+  await visitor.goto('/events');
+  await expect(visitor.getByTestId('pillar-line')).toHaveText(EVENTS_LINE);
+  await expect(visitor.getByTestId('enquiry-pillar-venues')).toHaveCount(0);
+  await visitor.goto('/play');
+  await expect(visitor.getByTestId('play-shell')).toBeVisible();
+  const rail = (page.viewportSize()?.width ?? 0) >= 1024 ? visitor.getByTestId('play-siderail') : visitor.getByTestId('play-pillars');
+  await expect(rail.getByText('FLEXON EVENTS', { exact: true })).toBeVisible();
+  await expect(rail.getByText('FLEXON VENUES', { exact: true })).toHaveCount(0);
+  expect(visitorErrors).toEqual([]);
+  await visitor.close();
 
-  // 6. BUILDS moves up: first in the editor; on the home PLAY keeps the big tile and BUILDS leads the others.
-  await page.getByTestId('home-up-builds').click();
-  await expect(page.getByTestId('org-toast')).toContainText('FLEXON BUILDS moved to place 1');
-  await expect.poll(() => editorOrder(page)).toEqual(['builds', 'play', 'events', 'venues']);
-  await expect(page.getByTestId('home-up-builds')).toBeDisabled();
-  await expect.poll(() => homeOrder(home)).toEqual(['play', 'builds', 'events', 'venues']);
-  // VENUES moves up past EVENTS: the open home follows without a reload.
+  // 6. BUILDS moves down past EVENTS: on the home PLAY keeps the big tile and EVENTS now leads the others.
+  await page.getByTestId('home-down-builds').click();
+  await expect(page.getByTestId('org-toast')).toContainText('FLEXON BUILDS moved to place 3');
+  await expect.poll(() => editorOrder(page)).toEqual(['play', 'events', 'builds', 'venues']);
+  await expect(page.getByTestId('home-up-events')).toBeDisabled();
+  await expect.poll(() => homeOrder(home)).toEqual(['play', 'events', 'builds', 'venues']);
+  // VENUES moves up past BUILDS: the open home follows without a reload.
   await page.getByTestId('home-up-venues').click();
   await expect(page.getByTestId('org-toast')).toContainText('FLEXON VENUES moved to place 3');
-  await expect.poll(() => editorOrder(page)).toEqual(['builds', 'play', 'venues', 'events']);
-  await expect.poll(() => homeOrder(home)).toEqual(['play', 'builds', 'venues', 'events']);
+  await expect.poll(() => editorOrder(page)).toEqual(['play', 'events', 'venues', 'builds']);
+  await expect.poll(() => homeOrder(home)).toEqual(['play', 'events', 'venues', 'builds']);
 
   // 7. Every change is in the activity log, newest first.
   await expect(page.getByTestId('home-history')).toContainText('FLEXON home changed: new order');
@@ -93,7 +127,7 @@ test('ORG-HOME The organiser edits the FLEXON home and an open home updates with
   const org = await actor(page, 'organiser');
   const log = await org.call<{ items: { action: string; after: Record<string, unknown> }[] }>('audit', 'list', { action: 'site_edit' });
   await org.close();
-  expect(log.items.map((a) => a.after.order ?? a.after.key)).toEqual([['builds', 'play', 'venues', 'events'], ['builds', 'play', 'events', 'venues'], 'venues', 'events']);
+  expect(log.items.map((a) => a.after.order ?? a.after.key)).toEqual([['play', 'events', 'venues', 'builds'], ['play', 'events', 'builds', 'venues'], 'venues', 'events']);
   await evidence(page, info, 'ORG-HOME', 'saved');
 
   // The home as visitors now see it.
@@ -101,7 +135,7 @@ test('ORG-HOME The organiser edits the FLEXON home and an open home updates with
   await evidence(home, info, 'ORG-HOME', 'home');
   await home.reload();
   await settleHome(home);
-  await expect.poll(() => homeOrder(home)).toEqual(['play', 'builds', 'venues', 'events']);
+  await expect.poll(() => homeOrder(home)).toEqual(['play', 'events', 'venues', 'builds']);
 
   // 8. Negative: a visitor, a player, an owner and a referee may not change the home.
   const refused: string[] = [];

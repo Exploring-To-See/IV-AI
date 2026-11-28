@@ -16,8 +16,13 @@ export type StepsProps = {
   testID?: string;
 };
 
-/** A wizard or window progress: one bar per step, green done, blue now (yellow on the slab), grey to come. */
+/**
+ * A wizard or window progress: one bar per step, green done, blue now (yellow on the slab), grey to come. With more
+ * than four steps a phone shows the bars only, so no title breaks mid-word in a narrow cell ("Categori / es"); the
+ * screen names the current step and "Step n of N" itself (the wizard, the entry flow). Titles show from 768 px.
+ */
 export function Steps({ steps, current, onSlab = false, testID }: StepsProps) {
+  const compact = steps.length > 4;
   return (
     <View
       testID={testID}
@@ -44,19 +49,33 @@ export function Steps({ steps, current, onSlab = false, testID }: StepsProps) {
             key={step.title}
             role="listitem"
             accessibilityLabel={`${step.title}, ${kit.steps[state]}${step.detail ? `. ${step.detail}` : ''}`}
-            className={cx('min-w-0 flex-1 border-t-4 pt-[9px]', bar)}
+            className={cx('min-w-0 flex-1 border-t-4', compact ? 'md:pt-[9px]' : 'pt-[9px]', bar)}
           >
-            <Text
-              variant="meta-strong"
-              tone={onSlab ? (state === 'current' ? 'on-slab' : 'on-slab-muted') : state === 'todo' ? 'muted' : 'default'}
-            >
-              {step.title}
-            </Text>
-            {step.detail ? (
-              <Text variant="caption" tone={onSlab ? 'on-slab-muted' : 'muted'} className="text-[12px] leading-[16px]">
-                {step.detail}
+            <View className={compact ? 'hidden md:flex' : undefined}>
+              <Text
+                variant="meta-strong"
+                tone={
+                  onSlab
+                    ? state === 'current'
+                      ? 'on-slab'
+                      : 'on-slab-muted'
+                    : state === 'todo'
+                      ? 'muted'
+                      : 'default'
+                }
+              >
+                {step.title}
               </Text>
-            ) : null}
+              {step.detail ? (
+                <Text
+                  variant="caption"
+                  tone={onSlab ? 'on-slab-muted' : 'muted'}
+                  className="text-[12px] leading-[16px]"
+                >
+                  {step.detail}
+                </Text>
+              ) : null}
+            </View>
           </View>
         );
       })}

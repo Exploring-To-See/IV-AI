@@ -14,8 +14,18 @@ export type SegProps<T extends string> = {
   testID?: string;
 };
 
-/** A segmented pill control: equal segments on a surface track, a thumb with a control outline (3:1 on the track in both themes) slides to the choice. */
-export function Seg<T extends string>({ options, value, onChange, accessibilityLabel, testID }: SegProps<T>) {
+/**
+ * A segmented pill control: equal segments on a surface track, a thumb with a control outline (3:1 on the track in
+ * both themes) slides to the choice. A label too long for its segment wraps at a word onto a second line; it is never
+ * cut off ("Mixed pair" at 390).
+ */
+export function Seg<T extends string>({
+  options,
+  value,
+  onChange,
+  accessibilityLabel,
+  testID,
+}: SegProps<T>) {
   const index = Math.max(
     0,
     options.findIndex((o) => o.value === value),
@@ -45,9 +55,13 @@ export function Seg<T extends string>({ options, value, onChange, accessibilityL
             onPress={() => {
               if (!selected) onChange(option.value);
             }}
-            className="min-h-[44px] flex-1 items-center justify-center rounded-pill px-3"
+            className="min-h-[44px] min-w-0 flex-1 items-center justify-center rounded-pill px-2 py-1"
           >
-            <Text variant="label" tone={selected ? 'default' : 'muted'} numberOfLines={1} className="text-[14px]">
+            <Text
+              variant="label"
+              tone={selected ? 'default' : 'muted'}
+              className="text-center text-[14px] leading-[17px]"
+            >
               {option.label}
             </Text>
           </Pressable>
@@ -56,4 +70,3 @@ export function Seg<T extends string>({ options, value, onChange, accessibilityL
     </View>
   );
 }
-

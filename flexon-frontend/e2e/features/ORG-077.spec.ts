@@ -16,6 +16,9 @@ test('ORG-077 category eligibility: gender, rating ceiling and age group, checke
   await expectStep(page, 3);
   // 1. Who may enter: gender, a rating ceiling for the higher-rated player, and an age group.
   await expect(page.getByTestId('cat-xd-who').getByRole('radio')).toHaveText(['Men', 'Women', 'Mixed pair', 'Open']);
+  // No segment label is cut off: a long one wraps at a word instead (design critique, "Mixed …").
+  const clipped = await page.getByTestId('cat-xd-who').evaluate((el) => Array.from(el.querySelectorAll('[role="radio"] *')).filter((n) => n.scrollWidth > (n as HTMLElement).clientWidth + 1 || getComputedStyle(n).textOverflow === 'ellipsis').length);
+  expect(clipped).toBe(0);
   await expect(page.getByTestId('cat-xd-who').getByRole('radio', { name: 'Mixed pair' })).toHaveAttribute('aria-checked', 'true');
   await seg(page, 'cat-wd-who', 'Open');
   await seg(page, 'cat-wd-who', 'Women');

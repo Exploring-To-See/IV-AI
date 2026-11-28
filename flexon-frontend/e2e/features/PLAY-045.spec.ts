@@ -20,7 +20,10 @@ test('PLAY-045 Me: edit my details', async ({ page }, info) => {
   await page.getByTestId('edit-area').locator('input').fill('');
   await page.getByTestId('edit-save').click();
   await expect(page.getByText('Enter your area.')).toBeVisible();
+  await evidence(page, info, 'PLAY-045', 'edit-error');
   await page.getByTestId('edit-area').locator('input').fill('New Town');
+  // The error goes the moment the area is filled in: none stays under a fixed value.
+  await expect(page.getByText('Enter your area.')).toHaveCount(0);
   await evidence(page, info, 'PLAY-045', 'edit');
   await page.getByTestId('edit-save').click();
   await expect(page.getByTestId('edit-details-sheet')).toHaveCount(0);
@@ -51,6 +54,8 @@ test('PLAY-045 change my mobile with a new code', async ({ page }, info) => {
   await go(page, '/play/me');
   await expect(page.getByTestId('me-mobile')).toHaveText('+91 98300 12345');
   const entries = await page.locator('[data-testid^="entry-number-"]').count();
+  // Read the follows once they are listed (Aarav follows Kolkata Open and Diwali in the seed).
+  await expect(page.getByTestId('me-following')).toContainText('Unfollow');
   const follows = await page.getByTestId('me-following').innerText();
 
   // 4. Negative: a mobile another player uses (Tanvi Shah) is refused, and so is his own.
@@ -91,7 +96,7 @@ test('PLAY-045 change my mobile with a new code', async ({ page }, info) => {
   await go(page, '/play/me');
   await expect(page.getByTestId('me-mobile')).toHaveText('+91 98765 43219');
   await expect(page.locator('[data-testid^="entry-number-"]')).toHaveCount(entries);
-  await expect(page.getByTestId('me-following')).toHaveText(follows);
+  await expect(page.getByTestId('me-following')).toHaveText(follows, { useInnerText: true });
   expect(errors).toEqual([]);
 });
 

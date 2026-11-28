@@ -36,21 +36,21 @@ function Table({ table }: { table: LeagueTable }) {
           {run.teams.title}
         </Text>
         {cols.map((label, i) => (
-          <Text key={label} role="columnheader" variant="meta-strong" tone="muted" className={cx('w-9 text-right md:w-12', phoneHidden(i))}>
+          <Text key={label} role="columnheader" variant="meta-strong" tone="muted" accessibilityLabel={i === 4 ? run.league.diffName : undefined} className={cx('w-9 text-right md:w-12', phoneHidden(i))}>
             {label}
           </Text>
         ))}
       </View>
       {table.rows.map((row) => (
         <View key={row.id} role="row" testID={`league-row-${row.id}`} className={cx('min-h-touch flex-row items-center border-b border-line-soft border-l-4 pl-2', row.qualifies ? 'border-l-ok' : 'border-l-transparent')}>
-          <Text role="cell" variant="display-xs" className="w-6">
+          <Text role="cell" variant="figure-xs" className="w-6">
             {row.removed ? '–' : String(row.rank)}
           </Text>
           <Text role="cell" variant="body-strong" numberOfLines={2} tone={row.removed ? 'muted' : 'default'} className="flex-1 py-1 pr-1 text-[14px]">
             {row.team.name}
             {row.removed ? `, ${run.league.removed}` : ''}
           </Text>
-          {[row.played, row.won, row.drawn, row.lost, row.matchDiff > 0 ? `+${row.matchDiff}` : row.matchDiff, row.tablePoints].map((v, i) => (
+          {[row.played, row.won, row.drawn, row.lost, row.pointDiff > 0 ? `+${row.pointDiff}` : row.pointDiff, row.tablePoints].map((v, i) => (
             <Text key={i} role="cell" variant={i === 5 ? 'label-strong' : 'body-sm'} numeric className={cx('w-9 text-right md:w-12', phoneHidden(i))}>
               {String(v)}
             </Text>

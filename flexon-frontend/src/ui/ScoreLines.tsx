@@ -111,7 +111,7 @@ export function ScoreLines(props: ScoreLinesProps) {
         </Text>
         {next ? (
           side === 'a' && nextTime ? (
-            <Text variant="display-sm" tone={onSlab ? 'on-slab' : 'default'}>
+            <Text variant="figure-sm" tone={onSlab ? 'on-slab' : 'default'}>
               {nextTime}
             </Text>
           ) : null
@@ -124,7 +124,7 @@ export function ScoreLines(props: ScoreLinesProps) {
                 return (
                   <Text
                     key={i}
-                    variant="display-xs"
+                    variant="figure-xs"
                     tone={mine > theirs ? (onSlab ? 'on-slab' : 'default') : onSlab ? 'on-slab-muted' : 'muted'}
                     className={cx('min-w-[13px] text-right', s.games)}
                   >
@@ -136,7 +136,7 @@ export function ScoreLines(props: ScoreLinesProps) {
             <RollingNumber
               value={side === 'a' ? points.a : points.b}
               direction={direction}
-              variant="display-sm"
+              variant="figure-sm"
               tone="on-ball"
               textClassName={s.num}
               className={cx('items-center justify-center rounded-box bg-ball', s.box)}

@@ -343,7 +343,7 @@ export function TablesSection({ onLayoutY }: SectionHook) {
           <StandingsTable title="Group A, Men's doubles open" rows={standings} />
         </Specimen>
         <Specimen label="Standings with point difference">
-          <StandingsTable title="Group B, Men's singles" showPointDiff rows={standings.map((r, i) => ({ ...r, pointDiff: 12 - i * 9 }))} />
+          <StandingsTable title="Group B, Men's singles" rows={standings.map((r, i) => ({ ...r, pointDiff: 12 - i * 9 }))} />
         </Specimen>
         <Specimen label="Bracket (scrolls sideways)">
           <Bracket rounds={bracket} />

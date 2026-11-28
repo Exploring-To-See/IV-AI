@@ -155,6 +155,7 @@ export function ChoiceSection({ onLayoutY }: SectionHook) {
   const [fmt, setFmt] = useState('All');
   const [picks, setPicks] = useState<string[]>(['Aarav Sen']);
   const [seg, setSeg] = useState<'live' | 'upcoming'>('live');
+  const [who, setWho] = useState<'men' | 'women' | 'mixed' | 'open'>('mixed');
   const [tab, setTab] = useState<'next' | 'squad' | 'fixtures' | 'payments'>('next');
   const [slabTab, setSlabTab] = useState<'live' | 'scorecard'>('live');
   const [longTab, setLongTab] = useState<'overview' | 'schedule' | 'standings' | 'bracket' | 'rules'>('overview');
@@ -195,6 +196,19 @@ export function ChoiceSection({ onLayoutY }: SectionHook) {
             options={[
               { value: 'live', label: 'Live (3)' },
               { value: 'upcoming', label: 'Upcoming (4)' },
+            ]}
+          />
+        </Specimen>
+        <Specimen label="Seg: a long label wraps at a word, never cut off">
+          <Seg
+            accessibilityLabel="Who may enter"
+            value={who}
+            onChange={setWho}
+            options={[
+              { value: 'men', label: 'Men' },
+              { value: 'women', label: 'Women' },
+              { value: 'mixed', label: 'Mixed pair' },
+              { value: 'open', label: 'Open' },
             ]}
           />
         </Specimen>
@@ -433,6 +447,9 @@ export function ProgressSection({ onLayoutY }: SectionHook) {
         </Specimen>
         <Specimen label="Steps: all done">
           <Steps steps={steps} current={3} />
+        </Specimen>
+        <Specimen label="Steps: six steps, bars only below 768 px, titles from 768">
+          <Steps steps={['Type', 'Details', 'Categories', 'Format and scoring', 'Registration form', 'Review'].map((title) => ({ title }))} current={2} />
         </Specimen>
         <Specimen label="ProgressBar: places">
           <ProgressBar value={50 / 80} label="50 of 80 places taken, closes 18 Oct" />

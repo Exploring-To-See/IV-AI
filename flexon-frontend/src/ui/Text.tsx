@@ -25,6 +25,13 @@ const variants = {
   'display-2xs': 'font-display text-display-2xs',
   stamp: 'font-display-black text-display-stamp',
   score: 'font-display-black text-display-score',
+  /**
+   * Small figures (scores in game columns, table cells, ranks) at the display-2xs to display-sm sizes, in the text
+   * face: under 24 px Big Shoulders' "11" reads as "II", so figures that small are Instrument Sans 700, tabular.
+   */
+  'figure-sm': 'font-sans-bold text-display-sm',
+  'figure-xs': 'font-sans-bold text-display-xs',
+  'figure-2xs': 'font-sans-bold text-display-2xs',
   'body-lg': 'font-sans text-lg',
   body: 'font-sans text-md',
   'body-sm': 'font-sans text-sm',
@@ -50,6 +57,9 @@ const displayVariants = new Set<TextVariant>([
   'display-2xs',
   'stamp',
   'score',
+  'figure-sm',
+  'figure-xs',
+  'figure-2xs',
 ]);
 
 const tones = {

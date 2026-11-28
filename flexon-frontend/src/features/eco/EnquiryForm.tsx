@@ -8,6 +8,7 @@ import { PrivacyNotice } from '@/features/privacy/PrivacyNotice';
 import { formatPhone } from '@/lib/format';
 import { Button, Field, Icon, PhoneInput, PressScale, Text, cx } from '@/ui';
 
+import { enquirable, useBusinesses, type BusinessInfo, type BusinessKey } from './businesses';
 import {
   emptyEnquiry,
   enquiryFields,
@@ -19,19 +20,21 @@ import {
   type EnquiryField,
 } from './enquiry';
 
-const services: readonly ServicePillar[] = ['builds', 'events', 'venues'];
-
 type Sent = OutputOf<'enquiries', 'create'>;
 
-/** Builds, Events or Venues as three radio pills on the dark band. */
+/** Builds, Events or Venues as radio pills on the dark band: the ones taking enquiries, named as on the home. */
 function PillarChoice({
   value,
   onChange,
   error,
+  services,
+  all,
 }: {
   value: ServicePillar | null;
   onChange: (p: ServicePillar) => void;
   error?: string;
+  services: readonly ServicePillar[];
+  all: Record<BusinessKey, BusinessInfo>;
 }) {
   return (
     <View className="gap-1.5" testID="enquiry-pillar">
@@ -57,7 +60,7 @@ function PillarChoice({
               key={p}
               role="radio"
               aria-checked={on}
-              accessibilityLabel={eco.pillars[p].title}
+              accessibilityLabel={all[p].title}
               testID={`enquiry-pillar-${p}`}
               onPress={() => onChange(p)}
               className={cx(
@@ -67,7 +70,7 @@ function PillarChoice({
             >
               {on ? <Icon name="tick" size={16} tone="on-ball" strokeWidth={3} /> : null}
               <Text variant="label" tone={on ? 'on-ball' : 'on-slab'} className="text-[14px]">
-                {eco.pillars[p].short}
+                {all[p].short}
               </Text>
             </PressScale>
           );
@@ -88,7 +91,7 @@ function PillarChoice({
   );
 }
 
-function Confirmation({ sent, onAnother }: { sent: Sent; onAnother: () => void }) {
+function Confirmation({ sent, title, onAnother }: { sent: Sent; title: string; onAnother: () => void }) {
   return (
     <View
       testID="enquiry-sent"
@@ -106,7 +109,7 @@ function Confirmation({ sent, onAnother }: { sent: Sent; onAnother: () => void }
         {eco.form.thanks(sent.name)}
       </Text>
       <Text variant="body-lg" tone="on-slab-muted" className="max-w-[48ch]">
-        {eco.form.sentBody(formatPhone(sent.mobile), sent.email, eco.pillars[sent.pillar].title)}
+        {eco.form.sentBody(formatPhone(sent.mobile), sent.email, title)}
       </Text>
       <Button
         label={eco.form.another}
@@ -173,6 +176,10 @@ export function EnquiryForm({ pillar, choose = null, testID = 'enquiry-form' }: 
   const create = useApiMutation('enquiries', 'create');
   const nameInput = useRef<TextInputInstance>(null);
   const resetSent = create.reset;
+  const { all } = useBusinesses();
+  const services = enquirable(all);
+  // A business the organiser set to Coming soon since it was chosen is no longer a choice.
+  const chosen = draft.pillar && services.includes(draft.pillar) ? draft.pillar : null;
   // A business chosen from outside: take it, and show the form again if it was sent.
   const [taken, setTaken] = useState(0);
   if (choose && choose.n !== taken) {
@@ -195,14 +202,14 @@ export function EnquiryForm({ pillar, choose = null, testID = 'enquiry-form' }: 
 
   const submit = async () => {
     if (sending.current) return;
-    const found = validateEnquiry(draft);
+    const found = validateEnquiry({ ...draft, pillar: chosen });
     setErrors(found);
     setTried(true);
-    if (Object.keys(found).length > 0 || !draft.pillar) return;
+    if (Object.keys(found).length > 0 || !chosen) return;
     sending.current = true;
     setFailure(null);
     try {
-      const saved = await create.mutateAsync(toEnquiryInput(draft, draft.pillar, clientId));
+      const saved = await create.mutateAsync(toEnquiryInput(draft, chosen, clientId));
       setSent(saved);
       setDraft(emptyEnquiry(pillar));
       setErrors({});
@@ -226,6 +233,7 @@ export function EnquiryForm({ pillar, choose = null, testID = 'enquiry-form' }: 
       <View testID={testID} className="gap-5">
         <Confirmation
           sent={sent}
+          title={all[sent.pillar].title}
           onAnother={() => {
             setSent(null);
             create.reset();
@@ -289,7 +297,9 @@ export function EnquiryForm({ pillar, choose = null, testID = 'enquiry-form' }: 
         </View>
         <View className="md:flex-1">
           <PillarChoice
-            value={draft.pillar}
+            value={chosen}
+            services={services}
+            all={all}
             onChange={(p) => set('pillar', p)}
             error={errors.pillar}
           />

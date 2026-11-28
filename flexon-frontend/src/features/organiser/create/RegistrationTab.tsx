@@ -10,6 +10,8 @@ import { oc } from '@/copy/organiser-create';
 import { formatDate } from '@/lib/format';
 import { Button, ProgressBar, RollingNumber, Tag, Text } from '@/ui';
 
+import { useFormErrors } from '../errors';
+
 import { formItemOf, toForm, type FormItem } from './draft';
 import { FormBuilder } from './FormBuilder';
 import { FormPreview } from './FormPreview';
@@ -48,7 +50,7 @@ function Editor({ t, stored }: { t: TournamentView; stored: StoredForm }) {
   const { notice, show } = useNotice();
   const [form, setForm] = useState<FormItem>(() => formItemOf(stored));
   const [dirty, setDirty] = useState(false);
-  const [errors, setErrors] = useState<{ closesOn?: string; api?: string }>({});
+  const [errors, setErrors, clearError] = useFormErrors<'closesOn' | 'api'>();
   const fee = t.categories.find((c) => c.isOffered)?.feePaise ?? 0;
 
   const submit = async () => {
@@ -81,6 +83,9 @@ function Editor({ t, stored }: { t: TournamentView; stored: StoredForm }) {
         type={t.type}
         value={form}
         onChange={(next) => {
+          // A date error goes once either date changes; a save error once anything changes.
+          if (next.controls.opensOn !== form.controls.opensOn || next.controls.closesOn !== form.controls.closesOn) clearError('closesOn', 'api');
+          else clearError('api');
           setForm(next);
           setDirty(true);
         }}

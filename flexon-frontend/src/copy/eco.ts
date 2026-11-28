@@ -89,6 +89,11 @@ export const eco = {
   /** The three information views. `what` splits each pillar's line into the services it names. */
   views: {
     backHome: 'FLEXON home',
+    /** A business the organiser set to Coming soon (D-32): its view says so and offers no form. */
+    comingSoon: {
+      title: (title: string) => `${title} is coming soon`,
+      body: 'It is not open for enquiries yet. The other FLEXON businesses are on the FLEXON home.',
+    },
     whatWeDo: 'What we do',
     howItWorks: 'How it works',
     photos: 'Our work',

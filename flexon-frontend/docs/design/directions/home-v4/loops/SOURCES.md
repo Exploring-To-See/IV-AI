@@ -10,3 +10,5 @@ Made on 28 Nov 2026 with HeyGen at Ishan's request ("moving photos", night match
 | venues-night-web.mp4 | FLEXON VENUES | Slow dolly into the lit courts, haze under the roof lights |
 
 Web copies: 720 px wide, H.264, CRF 27, no audio, fast start (410 to 645 KB each). The 1024x768 originals with sound are not in the repository. Check HeyGen's terms for commercial use before public launch.
+
+`<name>-night-loop.mp4` (4.5 s, the files the web app ships in `assets/video/home`) were re-cut on 28 Nov 2026 from the `-web.mp4` files with a 125 ms crossfade at the seam instead of the first 0.75 s dissolve, which showed every player twice for most of a second (`recut.py`; see `assets/video/home/SOURCES.md`).

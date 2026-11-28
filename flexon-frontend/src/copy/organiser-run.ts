@@ -227,6 +227,8 @@ export const run = {
     unscheduled: (n: number) => `${n} ${n === 1 ? 'match does' : 'matches do'} not fit the tournament's days.`,
     clashes: (n: number) => `${n} ${n === 1 ? 'clash' : 'clashes'} to look at`,
     noClash: 'No clashes',
+    /** On a grid cell that holds two matches at once. */
+    clashTag: 'Clash',
     move: 'Move',
     moveLabel: (names: string) => `Move ${names}`,
     publish: 'Publish schedule',
@@ -291,7 +293,9 @@ export const run = {
     removed: 'Withdrawn',
     cols: { p: 'P', w: 'W', d: 'D', l: 'L', md: '+/-', pts: 'Pts' },
     legendPlayoffs: 'Goes through to the playoffs',
-    legendDiff: '+/-: matches won minus matches lost',
+    legendDiff: '+/-: point difference',
+    /** The spoken name of the +/- column, the same in every table. */
+    diffName: 'Point difference',
   },
 
   directory: {

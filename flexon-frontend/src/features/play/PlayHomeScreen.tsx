@@ -6,6 +6,7 @@ import { useApiQuery, useChannel, useFollows } from '@/api/hooks';
 import { isRated } from '@/contract';
 import { kit } from '@/copy/en';
 import { play } from '@/copy/play';
+import { useBusinesses } from '@/features/eco/businesses';
 import { pairName } from '@/lib/format';
 import {
   Avatar,
@@ -362,6 +363,7 @@ function TopPlayers() {
 /** FLEXON PLAY home: the live event, what is on court, what you follow, tournaments, champions, top players. */
 export function PlayHomeScreen() {
   const router = useRouter();
+  const { all: businesses } = useBusinesses();
   const tournaments = useApiQuery('tournaments', 'list', { limit: 50 });
   const list = tournaments.data?.items ?? [];
   const liveIds = list.filter((t) => t.status === 'live').map((t) => t.id);
@@ -398,9 +400,11 @@ export function PlayHomeScreen() {
           </Text>
           <View className="flex-row flex-wrap justify-center gap-2">
             <Button label={play.shell.pillarNames.home} icon="home" variant="outline" size="sm" onPress={() => router.navigate('/')} testID="play-flexon-home" />
-            <Button label={play.shell.pillarNames.builds} variant="secondary" size="sm" onPress={() => router.navigate('/builds')} />
-            <Button label={play.shell.pillarNames.events} variant="secondary" size="sm" onPress={() => router.navigate('/events')} />
-            <Button label={play.shell.pillarNames.venues} variant="secondary" size="sm" onPress={() => router.navigate('/venues')} />
+            {(['builds', 'events', 'venues'] as const)
+              .filter((key) => businesses[key].status !== 'coming_soon')
+              .map((key) => (
+                <Button key={key} label={businesses[key].title} variant="secondary" size="sm" onPress={() => router.navigate(`/${key}`)} />
+              ))}
           </View>
         </View>
       </Wrap>

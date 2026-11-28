@@ -33,8 +33,16 @@ test('ORG-044 League: ties and their matches, tie results, league table', async 
   await expect(row).toContainText('Salt Lake Smashers');
   // Phones drop P and D so the team name has room (design critique).
   const phone = (page.viewportSize()?.width ?? 0) < 768;
-  await expect(row.getByRole('cell')).toHaveText(phone ? ['1', 'Salt Lake Smashers', '2', '0', '+2', '4'] : ['1', 'Salt Lake Smashers', '2', '2', '0', '0', '+2', '4']);
-  await expect(page.getByTestId('league-legend')).toContainText('+/-: matches won minus matches lost');
+  // +/- is point difference, the one difference column of every table (D-34), as the API reads it.
+  const pointDiff = await peek(page, async (mock) => {
+    const r = await mock.api.teams.getTable({ tournamentId: 'league1' });
+    return r.ok ? (r.data.rows.find((x) => x.team.name === 'Salt Lake Smashers')?.pointDiff ?? null) : null;
+  });
+  expect(pointDiff).toBeGreaterThan(0);
+  const diff = `+${pointDiff}`;
+  await expect(row.getByRole('cell')).toHaveText(phone ? ['1', 'Salt Lake Smashers', '2', '0', diff, '4'] : ['1', 'Salt Lake Smashers', '2', '2', '0', '0', diff, '4']);
+  await expect(page.getByTestId('league-legend')).toContainText('+/-: point difference');
+  await expect(page.getByTestId('league-table').getByRole('columnheader', { name: 'Point difference' })).toHaveText('+/-');
   await expect(page.getByTestId('tie-break-order')).toContainText('head to head among all tied teams');
   await evidence(page, info, 'ORG-044', 'table', { full: true });
   await go(page, '/play/t/league1?tab=standings');

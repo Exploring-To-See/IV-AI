@@ -47,7 +47,7 @@ export const owner = {
     organiser: 'Organiser or referee?',
     organiserLink: 'Open the organiser view',
     hub: 'Looking for scores?',
-    hubLink: 'Flexon Sports Hub',
+    hubLink: 'FLEXON PLAY',
     asOther: (name: string) => `You are logged in as ${name}, as a player.`,
     continueAsOwner: 'Continue as team owner',
   },

@@ -12,9 +12,23 @@ test('ORG-012 wizard shell: six steps, Back and Continue, checks, the draft surv
   // 1. Six steps; step 1 of 6.
   await go(page, '/organiser/new');
   await expect(page.getByTestId('wizard-steps')).toHaveAccessibleName('Step 1 of 6');
-  for (const name of ['Type', 'Details', 'Categories', 'Format and scoring', 'Registration form', 'Review']) {
-    await expect(page.getByTestId('wizard-steps').getByText(name, { exact: true })).toBeVisible();
+  // Every step is named to assistive technology; the titles show from 768 px, and a phone shows the bars only, so no
+  // title breaks mid-word in a narrow cell (the heading and "Step 1 of 6" name the current step).
+  const names = ['Type', 'Details', 'Categories', 'Format and scoring', 'Registration form', 'Review'];
+  const items = page.getByTestId('wizard-steps').getByRole('listitem');
+  for (const [i, name] of names.entries()) await expect(items.nth(i)).toHaveAccessibleName(new RegExp(`^${name}, `));
+  const wide = (page.viewportSize()?.width ?? 0) >= 768;
+  for (const name of names) {
+    const title = page.getByTestId('wizard-steps').getByText(name, { exact: true });
+    if (wide) await expect(title).toBeVisible();
+    else await expect(title).toBeHidden();
   }
+  if (wide) {
+    // No title is wider than its cell (a word cut in two would overflow or wrap inside the word).
+    const cut = await page.getByTestId('wizard-steps').evaluate((el) => Array.from(el.querySelectorAll('[role="listitem"]')).filter((li) => li.scrollWidth > li.clientWidth + 1).length);
+    expect(cut).toBe(0);
+  }
+  await expect(page.getByTestId('wizard-title')).toHaveText('Type');
   await expectStep(page, 1);
   await evidence(page, info, 'ORG-012', 'step1');
   // 2. Continue to step 2 and back: the type is still chosen.

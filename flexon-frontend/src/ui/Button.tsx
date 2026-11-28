@@ -1,7 +1,7 @@
 import { ActivityIndicator, View } from 'react-native';
 
 import { kit } from '@/copy/en';
-import { motion, useTheme, type SemanticColorName } from '@/theme';
+import { motion, staticColors, useTheme, type SemanticColorName } from '@/theme';
 
 import { Icon, type IconName } from './art/Icon';
 import { cx } from './cx';
@@ -114,7 +114,7 @@ export function Button({
       )}
     >
       {loading ? (
-        <ActivityIndicator size="small" color={on ? '#111111' : colors[tone.icon]} accessibilityLabel={kit.button.loading} />
+        <ActivityIndicator size="small" color={on ? staticColors.ink : colors[tone.icon]} accessibilityLabel={kit.button.loading} />
       ) : icon ? (
         <Icon name={icon} size={sizes[size].icon} tone={tone.icon} />
       ) : null}

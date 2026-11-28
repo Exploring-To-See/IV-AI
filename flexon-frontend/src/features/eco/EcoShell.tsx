@@ -7,6 +7,8 @@ import { useSession } from '@/api/hooks';
 import { eco, type PillarKey } from '@/copy/eco';
 import { AppBar, Ball, Text, TextLink, cx } from '@/ui';
 
+import { useBusinesses } from './businesses';
+
 /** Where each pillar lives. */
 export const pillarHref: Record<PillarKey, Href> = {
   play: '/play',
@@ -67,7 +69,9 @@ const roleHome: Record<string, Href> = {
 
 function Footer() {
   const router = useRouter();
-  const keys: PillarKey[] = ['play', 'builds', 'events', 'venues'];
+  // As the organiser set them on the home: their names, and no link to a Coming soon business (D-32).
+  const { all } = useBusinesses();
+  const keys = (['play', 'builds', 'events', 'venues'] as const).filter((k) => all[k].status !== 'coming_soon');
   return (
     <View testID="eco-footer" role="contentinfo" className="border-t border-slab-line bg-slab py-8">
       <Column className="gap-5 md:flex-row md:items-center md:justify-between">
@@ -91,7 +95,7 @@ function Footer() {
           {keys.map((k) => (
             <TextLink
               key={k}
-              label={eco.pillars[k].title}
+              label={all[k].title}
               tone="on-slab"
               onPress={() => router.navigate(pillarHref[k])}
               testID={`footer-${k}`}

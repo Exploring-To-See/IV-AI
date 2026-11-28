@@ -21,6 +21,7 @@ const U6 = family(fonts.textSemibold, fontFallbacks.text);
 const U7 = family(fonts.textBold, fontFallbacks.text);
 const EO = cubicBezier('out');
 const { press, fast, medium } = motion.duration;
+const PRESS_SCALE = motion.pressScale;
 const MD = `(min-width:${breakpoints.md}px)`;
 const LG = `(min-width:${breakpoints.lg}px)`;
 const PAPER = staticColors.paper;
@@ -70,8 +71,8 @@ ${DARK}{background:${B.night}}
 .fx-tile{position:relative;flex:1;min-width:0;display:flex;overflow:hidden;isolation:isolate;background:${B.tile};color:${PAPER};transition:transform ${press}ms ${EO};--a:17deg;--x1:50%;--x2:-400%;--x3:-400%}
 ${pillars}
 .fx-media{position:absolute;inset:0;z-index:0;overflow:hidden;background:${B.tile}}
-.fx-media img,.fx-media video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transition:transform ${medium}ms ${EO}}
-.fx-media video{opacity:0;transition:opacity .6s ease,transform ${medium}ms ${EO}}
+.fx-media img,.fx-media video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.fx-media video{opacity:0;transition:opacity .6s ease}
 .fx-media video.fx-on{opacity:1}
 .fx-dark{position:absolute;inset:0;z-index:1;background:${B.arena};opacity:${broadcast.dark.lit};pointer-events:none}
 .fx-rig{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.86;transition:opacity 220ms ease}
@@ -126,11 +127,10 @@ ${pillars}
 @media (hover:hover) and (pointer:fine){
   .fx-tile[data-act]:hover .fx-pill{background:${c('ball')};color:${c('on-ball')}}
   .fx-tile[data-act]:hover .fx-pill svg{transform:translateX(3px)}
-  .fx-tile[data-act]:hover :is(.fx-media img,.fx-media video){transform:scale(1.035)}
   .fx-tile[data-act]:hover .fx-rig{opacity:1}
 }
 .fx-tile[data-act]{cursor:pointer}
-.fx-tile[data-act]:active{transform:scale(.985)}
+.fx-tile[data-act]:active{transform:scale(${PRESS_SCALE})}
 
 .fx-tile--hero{flex-direction:column;justify-content:flex-end;--cut:14px;--x1:16%;--x2:50%;--x3:84%}
 .fx-tile--hero .fx-body{padding:10px 16px 16px;gap:9px}
@@ -203,6 +203,7 @@ ${WAIT} :is(.fx-rig){opacity:0}
   .fx-tile--svc .fx-chips{left:12px;right:auto;top:14px}
   .fx-tile--svc .fx-pill{top:12px;bottom:auto;width:44px;padding:0;justify-content:center;font-size:0;gap:0}
   .fx-tile--svc .fx-bloom{--bx:50%;--by:40%}
+  .fx-tile--svc .fx-line{min-height:calc(3em * 1.38)}
   .fx-pause-t{display:inline}
 }
 @media ${LG}{
@@ -229,7 +230,7 @@ ${WAIT} :is(.fx-rig){opacity:0}
   .fx-tile--svc .fx-name{flex-direction:column;align-items:flex-start;gap:7px}
   .fx-tile--svc .fx-tag{height:20px;font-size:14px}
   .fx-tile--svc .fx-nm{font-size:clamp(54px,5vw,76px)}
-  .fx-tile--svc .fx-line{font-size:15px;line-height:1.45}
+  .fx-tile--svc .fx-line{font-size:15px;line-height:1.45;min-height:0}
   .fx-tile--svc .fx-pill{top:auto;right:20px;bottom:20px;width:auto;height:44px;padding:0 16px 0 18px;font-size:15px;gap:8px}
   .fx-tile--svc .fx-bloom{--bx:76%;--by:58%}
   .fx-tick-list li{font-size:14px}
@@ -240,7 +241,7 @@ ${WAIT} :is(.fx-rig){opacity:0}
   .fx :is(.fx-lamp,.fx-cones){animation:none!important}
   .fx :is(.fx-tile,.fx-media img,.fx-media video,.fx-pill,.fx-pill svg,.fx-rig){transition:none!important}
   .fx-tile[data-act]:active{transform:none}
-  .fx-tile[data-act]:hover :is(.fx-media img,.fx-pill svg){transform:none!important}
+  .fx-tile[data-act]:hover .fx-pill svg{transform:none!important}
   .fx-tick-view{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
   .fx-pause{display:none}
 }

@@ -295,6 +295,8 @@ export const play = {
     title: (n: number) => `Court ${n}`,
     nothing: 'Nothing is on this court today.',
     next: 'Next on this court',
+    later: (n: number) => `Later on Court ${n}`,
+    nothingLater: 'Nothing else is scheduled on this court.',
     follow: 'Follow match',
     opening: 'Opening the match on this court',
   },

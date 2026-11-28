@@ -11,38 +11,37 @@ export type StandingsRow = {
   played: number;
   won: number;
   lost: number;
-  /** Game difference, signed. */
-  gameDiff: number;
+  /** Point difference, signed: the official tie-break after head to head (D-21). */
+  pointDiff: number;
   points: number;
   /** Goes through to the knockout: a green edge on the left. */
   qualifies?: boolean;
   /** The viewer's own team, in bold. */
   mine?: boolean;
-  /** Point difference, signed: shown when the table has `showPointDiff`. */
-  pointDiff?: number;
 };
 
 export type StandingsTableProps = {
   title: string;
   rows: readonly StandingsRow[];
-  /** Adds the point difference column before the points (a tie-break the table states). */
-  showPointDiff?: boolean;
   testID?: string;
 };
 
 const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 
-const cols = [
+const cols: readonly { key: 'played' | 'won' | 'lost' | 'pointDiff' | 'points'; label: string; name?: string }[] = [
   { key: 'played', label: kit.standings.played },
   { key: 'won', label: kit.standings.won },
   { key: 'lost', label: kit.standings.lost },
-  { key: 'gameDiff', label: kit.standings.gameDiff },
+  { key: 'pointDiff', label: kit.standings.pointDiff, name: kit.standings.pointDiffName },
   { key: 'points', label: kit.standings.points },
-] as const;
+];
 
-/** A group table: rank, team, played, won, lost, game difference, points; qualifiers have a green edge. */
-export function StandingsTable({ title, rows, showPointDiff = false, testID }: StandingsTableProps) {
-  const shown = showPointDiff ? [...cols.slice(0, 4), { key: 'pointDiff', label: kit.standings.pointDiff } as const, cols[4]] : cols;
+/**
+ * A group or league table: rank, team, played, won, lost, point difference ("+/-", spoken "Point difference", the
+ * same label in every table), points; qualifiers have a green edge. Small figures are in the text face.
+ */
+export function StandingsTable({ title, rows, testID }: StandingsTableProps) {
+  const shown = cols;
   return (
     <View testID={testID} role="table" accessibilityLabel={title} className="border-t border-line">
       <View role="row" className="h-9 flex-row items-center border-b border-line pl-3">
@@ -53,7 +52,7 @@ export function StandingsTable({ title, rows, showPointDiff = false, testID }: S
           {kit.standings.team}
         </Text>
         {shown.map((c) => (
-          <Text key={c.key} role="columnheader" variant="meta-strong" tone="muted" className="w-9 text-right md:w-12">
+          <Text key={c.key} role="columnheader" variant="meta-strong" tone="muted" accessibilityLabel={c.name} className="w-9 text-right md:w-12">
             {c.label}
           </Text>
         ))}
@@ -66,15 +65,15 @@ export function StandingsTable({ title, rows, showPointDiff = false, testID }: S
           className="min-h-[48px] flex-row items-center border-b border-line-soft pl-3"
         >
           <View className={cx('absolute bottom-0 left-0 top-0 w-1', row.qualifies ? 'bg-ok-fill' : undefined)} />
-          <Text role="cell" variant="display-xs" tone="muted" className="w-6">
+          <Text role="cell" variant="figure-xs" tone="muted" className="w-6">
             {row.rank}
           </Text>
           <Text role="cell" variant="body" numberOfLines={2} className={cx('min-w-0 flex-1 text-[14.5px]', row.mine && 'font-sans-bold')}>
             {row.team}
           </Text>
           {shown.map((c) => (
-            <Text key={c.key} role="cell" variant={c.key === 'points' ? 'display-md' : 'display-xs'} className="w-9 text-right md:w-12">
-              {c.key === 'gameDiff' ? signed(row.gameDiff) : c.key === 'pointDiff' ? signed(row.pointDiff ?? 0) : row[c.key]}
+            <Text key={c.key} role="cell" variant={c.key === 'points' ? 'display-md' : 'figure-xs'} className="w-9 text-right md:w-12">
+              {c.key === 'pointDiff' ? signed(row.pointDiff) : row[c.key]}
             </Text>
           ))}
         </View>

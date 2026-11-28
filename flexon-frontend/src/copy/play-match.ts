@@ -357,7 +357,8 @@ export const entryCopy = {
   methods: { upi: 'UPI', card: 'Card', netbanking: 'Net banking' } as const,
   upiApps: ['Google Pay', 'PhonePe', 'Paytm', 'BHIM'] as const,
   upiHandOff: (name: string) => `Pay with ${name}`,
-  upiQr: 'Scan to pay with any UPI payment choice',
+  // Google Pay, PhonePe, Paytm and BHIM are native apps, so "UPI app" is right here; the "web app" rule is about FLEXON.
+  upiQr: 'Scan with any UPI app: Google Pay, PhonePe, Paytm or BHIM',
   upiQrLabel: (amount: string) => `UPI QR code for ${amount}`,
   upiPaid: 'I have paid',
   cardNumber: 'Card number',

@@ -10,7 +10,7 @@ test('PLAY-012 Standings tab', async ({ page }, info) => {
   await start(page, '/play/t/kol26?tab=standings');
   await page.getByTestId('cat-kol26-xd35').click();
   const groupA = page.getByTestId('standings-group-0');
-  await expect(groupA.getByRole('columnheader')).toHaveText(['#', 'Team', 'P', 'W', 'L', 'GD', 'PD', 'Pts']);
+  await expect(groupA.getByRole('columnheader')).toHaveText(['#', 'Team', 'P', 'W', 'L', '+/-', 'Pts']);
   const dasRoy = groupA.getByRole('row', { name: /Das \/ Roy/ });
   await expect(dasRoy).toBeVisible();
   const [, name, played, won] = await cells(dasRoy);

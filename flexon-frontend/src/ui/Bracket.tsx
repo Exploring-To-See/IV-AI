@@ -39,7 +39,7 @@ function Entry({ entry, decided }: { entry: BracketEntry | null; decided: boolea
         {entry?.name ?? kit.bracket.tbd}
       </Text>
       {entry?.score ? (
-        <Text variant="display-xs" tone={entry.won ? 'default' : 'muted'}>
+        <Text variant="figure-xs" tone={entry.won ? 'default' : 'muted'}>
           {entry.score}
         </Text>
       ) : null}

@@ -15,7 +15,11 @@ test('ORG-035 Teams tab: Assign owner by name and mobile, with a WhatsApp invite
   await expect(sheet).toContainText('Enter a 10-digit mobile number');
   await evidence(page, info, 'ORG-035', 'errors');
   await page.getByTestId('assign-owner-name').locator('input').fill('Riya Kapoor');
+  // Each error goes the moment its field is fixed; the other stays until its own field is.
+  await expect(sheet).not.toContainText('Enter the name');
+  await expect(sheet).toContainText('Enter a 10-digit mobile number');
   await page.getByTestId('assign-owner-mobile').locator('input').fill('9830055512');
+  await expect(sheet).not.toContainText('Enter a 10-digit mobile number');
   await evidence(page, info, 'ORG-035', 'sheet');
   await page.getByTestId('assign-owner-submit').click();
   await expect(page.getByTestId('run-notice')).toContainText('Riya Kapoor owns Park Street Picklers. A WhatsApp invite is on its way.');

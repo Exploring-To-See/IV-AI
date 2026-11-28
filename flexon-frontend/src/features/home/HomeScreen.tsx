@@ -21,7 +21,7 @@ export function HomeScreen() {
   return (
     <EcoShell scrollRef={scroll} title={eco.pageTitle.home} testID="flexon-home" bare>
       <Broadcast onEnquire={onEnquire} scrollRef={scroll}>
-        <EnquiryBand pillar={null} choose={choose} title={eco.home.enquiryTitle} sub={eco.home.enquirySub} />
+        <EnquiryBand pillar={null} choose={choose} flush title={eco.home.enquiryTitle} sub={eco.home.enquirySub} />
       </Broadcast>
     </EcoShell>
   );

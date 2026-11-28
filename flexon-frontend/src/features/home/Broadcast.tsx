@@ -40,7 +40,8 @@ function Tile({ b, hero, onEnquire }: { b: Business; hero: boolean; onEnquire: (
           </Text>
         </View>
       </View>
-      <View className="flex-1 gap-2 border-l-4 border-ball p-4">
+      {/* The yellow edge where the picture meets the panel, as on the web (top on the hero, left beside the picture). */}
+      <View className={cx('flex-1 gap-2 border-ball p-4', hero ? 'border-t-4' : 'border-l-4')}>
         {tag ? (
           <View className="self-start bg-ball px-1.5">
             <Text variant="display-xs" tone="on-ball" className="tracking-[2px]">

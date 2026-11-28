@@ -1,7 +1,7 @@
 import { Platform, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle, Ellipse, G, Line, Polygon, Polyline } from 'react-native-svg';
 
-import { useTheme } from '@/theme';
+import { staticColors, useTheme } from '@/theme';
 
 import { cx } from '../cx';
 import { courtPoint, courtPoints, heroCourt } from './geometry';
@@ -97,10 +97,10 @@ export function CourtPerspective({
 }: CourtPerspectiveProps) {
   const { colors } = useTheme();
   const { width: vw } = useWindowDimensions();
-  const play = muted ? '#24272A' : colors.court;
-  const kit = muted ? '#2E3235' : colors['court-kit'];
-  const line = muted ? '#6C7074' : colors['court-line'];
-  const net = muted ? '#000000' : colors['court-net'];
+  const play = muted ? staticColors['court-muted-play'] : colors.court;
+  const kit = muted ? staticColors['court-muted-kit'] : colors['court-kit'];
+  const line = muted ? staticColors['court-muted-line'] : colors['court-line'];
+  const net = muted ? staticColors['court-muted-net'] : colors['court-net'];
 
   const web = Platform.OS === 'web';
   const width = web ? undefined : nativeWidth(fit, vw, parentWidth);

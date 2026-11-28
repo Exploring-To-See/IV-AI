@@ -130,7 +130,7 @@ export function Scoreboard({
                   className={cx('rounded-box px-2 pb-1 pt-[5px]', won ? 'bg-paper' : 'bg-slab-2')}
                   style={pop ? { animationName: chipIn, animationDuration: motion.duration.fast, animationTimingFunction: cssEasing.out } : undefined}
                 >
-                  <Text variant="display-2xs" tone={won ? 'ink' : 'on-slab-muted'}>
+                  <Text variant="figure-2xs" tone={won ? 'ink' : 'on-slab-muted'}>
                     {mine}
                   </Text>
                 </AnimatedView>

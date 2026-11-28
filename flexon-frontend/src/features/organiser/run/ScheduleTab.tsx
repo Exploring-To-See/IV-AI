@@ -10,7 +10,7 @@ import { useApiInfiniteQuery, useApiMutation, useApiQuery } from '@/api/hooks';
 import { run } from '@/copy/organiser-run';
 import { formatDate, formatTime } from '@/lib/format';
 import { breakpoints } from '@/theme';
-import { Button, Chip, Seg, Sheet, Tag, Text, cx } from '@/ui';
+import { Button, Chip, Seg, Sheet, Tag, Text } from '@/ui';
 
 import { LeagueTies } from './League';
 import { PrintSchedule, PrintScoresheet } from './print';
@@ -111,7 +111,8 @@ function Grid({ items, courts }: { items: Item[]; courts: number }) {
             {Array.from({ length: courts }, (_, c) => {
               const here = list.filter((i) => i.court === c + 1);
               return (
-                <View key={c} role="cell" className={cx('flex-1 gap-1 p-1', here.length > 1 && 'border-l-4 border-live')}>
+                <View key={c} role="cell" className="flex-1 gap-1 p-1">
+                  {here.length > 1 ? <Tag label={run.schedule.clashTag} tone="live" /> : null}
                   {here.map((item) => (
                     <View key={item.id} testID={`cell-${item.id}`} className="gap-1 bg-surface p-2">
                       <Text variant="label-strong" numberOfLines={2}>{`${item.a} v ${item.b}`}</Text>

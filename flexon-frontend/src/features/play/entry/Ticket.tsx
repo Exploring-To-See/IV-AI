@@ -35,7 +35,7 @@ export function Ticket({ tournament: t, entry: made, payment }: { tournament: To
             </Text>
             <Ball size={28} />
           </View>
-          <Text variant="overline" tone="on-court-muted" className="mt-4">
+          <Text variant="meta-strong" tone="on-court-muted" className="mt-4">
             {entryCopy.entryNumber}
           </Text>
           <Text variant="display-xl" tone="on-court" testID="ticket-number">

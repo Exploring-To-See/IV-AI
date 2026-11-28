@@ -4155,10 +4155,10 @@
     "acceptance": [
       "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the labelled demo helper). Open / in another tab of the same browser (the home tab): FLEXON PLAY, BUILDS, EVENTS and VENUES in that order; PLAY says Enter PLAY, the other three Enquire.",
       "2. Setup offers FLEXON home; it opens /organiser/setup/home with the four businesses in order, each with its picture, status, line, Edit and move up and move down buttons of at least 44 px.",
-      "3. Edit FLEXON PLAY: the status shows Active, locked, with the note that PLAY is the live product; no other status can be chosen.",
+      "3. Edit FLEXON PLAY: the status shows Open now, locked, with the note that PLAY is the live product; no other status can be chosen. The editor uses the home's words for every status (Open now, Taking enquiries, Coming soon), and PLAY's move buttons are unavailable with the note that PLAY always leads the home.",
       "4. Edit FLEXON EVENTS: type a line of 150 characters; the count reads \"150 of 140 characters, 10 too many\" and Save announces \"Keep it to 140 characters.\". Type a new line under 140: the count follows and the tile preview shows it. Save: \"Saved\" shows, the list has the new line, and the home tab shows it without a reload.",
-      "5. Edit FLEXON VENUES, choose Coming soon: the preview's button says Coming soon. Save: the home tab's VENUES tile says Coming soon and is no longer a link.",
-      "6. Move FLEXON BUILDS up: it leads the list (its move up button is unavailable) and leads the businesses on the home tab without a reload.",
+      "5. Edit FLEXON VENUES, choose Coming soon: the preview's button says Coming soon. Save: the home tab's VENUES tile says Coming soon and is no longer a link, and the enquiry form no longer offers VENUES; /venues says Coming soon with no enquiry form, /events shows the new EVENTS line, and the Play side rail (or the More from FLEXON links below 1024 px) no longer lists VENUES.",
+      "6. BUILDS cannot move above PLAY (its move up button is unavailable). Move FLEXON BUILDS down past EVENTS, then VENUES up past BUILDS: the list and the home tab follow without a reload, PLAY keeping the big tile.",
       "7. Recent changes lists the three changes newest first, and the activity log (test hook audit.list, action site_edit) holds the new order, VENUES and EVENTS with before and after.",
       "8. Negative: a visitor, a player, a team owner and a referee are refused site.updateBusiness and site.reorderBusinesses (unauthenticated or forbidden, test hook), and site.updateBusiness with PLAY set to Enquire or Coming soon answers play_status_locked."
     ],
@@ -5432,7 +5432,7 @@
     ],
     "acceptance": [
       "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /play/court/1: the browser ends on /play/match/m101, the live match on Court 1.",
-      "2. Open /play/court/4: with nothing live there, the next match m104 is shown with its 12:30 PM start and a Follow control.",
+      "2. Open /play/court/4: with nothing live there, the next match m104 is shown with its 12:30 PM start and a Follow control, and the court's later matches are listed beside it from 1024 px (under it on phones), so 1440 is two panes, not a stretched row.",
       "3. Through the test hook finish and confirm m101, then start the next match on Court 1: /play/court/1 now opens that match.",
       "4. Negative: /play/court/9 shows the not-found state."
     ],

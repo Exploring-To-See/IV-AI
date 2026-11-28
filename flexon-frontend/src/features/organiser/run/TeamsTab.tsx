@@ -9,6 +9,7 @@ import { useApiInfiniteQuery, useApiMutation } from '@/api/hooks';
 import { run } from '@/copy/organiser-run';
 import { Button, Crest, Empty, Field, PhoneInput, PressScale, Seg, Sheet, Switch, Tag, Text } from '@/ui';
 
+import { useFormErrors } from '../errors';
 import { Failed, Loading, Note, TabHead, mobileOf, phoneText, reasonOf, useAll, useNotice, useTournament, type TeamView } from './shared';
 
 type Show = (message: string, tone?: 'ok' | 'live') => void;
@@ -46,8 +47,9 @@ function TeamRow({ team, onOpen, onAssign, show }: { team: TeamView; onOpen: () 
 
 function AddTeamSheet({ tournamentId, onClose, show }: { tournamentId: string; onClose: () => void; show: Show }) {
   const [name, setName] = useState('');
-  const [error, setError] = useState<string | undefined>();
+  const [errors, setErrors, clearError] = useFormErrors<'name'>();
   const create = useApiMutation('teams', 'create');
+  const setError = (message?: string) => setErrors(message ? { name: message } : {});
   const submit = () => {
     if (name.trim().length < 2) return setError(run.addTeam.nameNeeded);
     create.mutate(
@@ -63,7 +65,16 @@ function AddTeamSheet({ tournamentId, onClose, show }: { tournamentId: string; o
   };
   return (
     <Sheet visible onClose={onClose} title={run.addTeam.title} testID="add-team-sheet" footer={<Button label={run.addTeam.submit} variant="primary" fullWidth loading={create.isPending} onPress={submit} testID="add-team-submit" />}>
-      <Field label={run.addTeam.name} value={name} onChangeText={setName} error={error} testID="add-team-name" />
+      <Field
+        label={run.addTeam.name}
+        value={name}
+        onChangeText={(v) => {
+          setName(v);
+          clearError('name');
+        }}
+        error={errors.name}
+        testID="add-team-name"
+      />
     </Sheet>
   );
 }
@@ -71,7 +82,7 @@ function AddTeamSheet({ tournamentId, onClose, show }: { tournamentId: string; o
 function AssignOwnerSheet({ team, onClose, show }: { team: TeamView; onClose: () => void; show: Show }) {
   const [name, setName] = useState('');
   const [digits, setDigits] = useState('');
-  const [errors, setErrors] = useState<{ name?: string; mobile?: string; form?: string }>({});
+  const [errors, setErrors, clearError] = useFormErrors<'name' | 'mobile' | 'form'>();
   const assign = useApiMutation('teams', 'assignOwner');
   const submit = () => {
     const mobile = mobileOf(digits);
@@ -95,8 +106,22 @@ function AssignOwnerSheet({ team, onClose, show }: { team: TeamView; onClose: ()
         {team.name}
       </Text>
       <View className="gap-3">
-        <Field label={run.assignOwner.name} value={name} onChangeText={setName} error={errors.name} autoComplete="name" testID="assign-owner-name" />
-        <PhoneInput label={run.assignOwner.mobile} value={digits} onChangeDigits={setDigits} error={errors.mobile} testID="assign-owner-mobile" />
+        <Field
+          label={run.assignOwner.name}
+          value={name}
+          onChangeText={(v) => {
+            setName(v);
+            clearError('name', 'form');
+          }}
+          error={errors.name} autoComplete="name" testID="assign-owner-name" />
+        <PhoneInput
+          label={run.assignOwner.mobile}
+          value={digits}
+          onChangeDigits={(v) => {
+            setDigits(v);
+            clearError('mobile', 'form');
+          }}
+          error={errors.mobile} testID="assign-owner-mobile" />
       </View>
       <Text variant="body-sm" tone="muted" className="mt-3">
         {run.assignOwner.hint}
@@ -181,7 +206,8 @@ function SquadRow({ team, member, show }: { team: TeamView; member: Member; show
 
 function TeamSheet({ team, onClose, onAssign, show }: { team: TeamView; onClose: () => void; onAssign: () => void; show: Show }) {
   const [name, setName] = useState(team.name);
-  const [error, setError] = useState<string | undefined>();
+  const [errors, setErrors, clearError] = useFormErrors<'name'>();
+  const setError = (message?: string) => setErrors(message ? { name: message } : {});
   const rename = useApiMutation('teams', 'update');
   const save = () => {
     if (name.trim().length < 2) return setError(run.addTeam.nameNeeded);
@@ -192,7 +218,16 @@ function TeamSheet({ team, onClose, onAssign, show }: { team: TeamView; onClose:
     <Sheet visible onClose={onClose} title={team.name} testID="team-sheet">
       <View className="flex-row items-end gap-2">
         <View className="flex-1">
-          <Field label={run.team.rename} value={name} onChangeText={setName} error={error} testID="team-rename" />
+          <Field
+            label={run.team.rename}
+            value={name}
+            onChangeText={(v) => {
+              setName(v);
+              clearError('name');
+            }}
+            error={errors.name}
+            testID="team-rename"
+          />
         </View>
         <Button label={run.team.save} size="md" variant="primary" loading={rename.isPending} onPress={save} testID="team-rename-save" />
       </View>

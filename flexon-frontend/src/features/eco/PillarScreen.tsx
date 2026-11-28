@@ -6,16 +6,19 @@ import { useSession } from '@/api/hooks';
 import { eco, type ServicePillar } from '@/copy/eco';
 import { pillarArt } from '@/theme';
 import {
+  Button,
   CourtPerspective,
   CourtTopDown,
   Icon,
   OutlineNumeral,
   SectionHead,
+  Tag,
   Text,
   TextLink,
   cx,
 } from '@/ui';
 
+import { enquirable, useBusinesses, type BusinessInfo } from './businesses';
 import { Column, EcoShell, pillarClass } from './EcoShell';
 import { EnquiryForm, type EnquiryChoice } from './EnquiryForm';
 
@@ -35,8 +38,7 @@ function PillarFill({ pillar }: { pillar: ServicePillar }) {
 }
 
 /** The pillar's header: the title in the big condensed face on the pillar colour, its line, its court art. */
-function PillarHeader({ pillar }: { pillar: ServicePillar }) {
-  const p = eco.pillars[pillar];
+function PillarHeader({ pillar, business }: { pillar: ServicePillar; business: BusinessInfo }) {
   return (
     <View testID="pillar-header" className="relative overflow-hidden">
       <PillarFill pillar={pillar} />
@@ -57,16 +59,13 @@ function PillarHeader({ pillar }: { pillar: ServicePillar }) {
             </Text>
           </Pressable>
         </Link>
-        <Text variant="overline" tone="on-court" className="mt-6 md:mt-10">
-          {p.kind}
-        </Text>
         <Text
           heading={1}
           variant="hero"
           tone="on-court"
-          className="mt-1 text-[64px] leading-[56px] md:text-[104px] md:leading-[90px] lg:max-w-[62%] xl:text-[128px] xl:leading-[110px]"
+          className="mt-6 text-[64px] leading-[56px] md:mt-10 md:text-[104px] md:leading-[90px] lg:max-w-[62%] xl:text-[128px] xl:leading-[110px]"
         >
-          {p.title}
+          {business.title}
         </Text>
         <Text
           variant="body-lg"
@@ -74,7 +73,7 @@ function PillarHeader({ pillar }: { pillar: ServicePillar }) {
           testID="pillar-line"
           className="mt-3 max-w-[34ch] text-[18px] leading-[26px] md:text-[22px] md:leading-[31px]"
         >
-          {p.line}
+          {business.line}
         </Text>
       </Column>
       <View aria-hidden className="relative h-[110px] md:h-[150px] lg:hidden">
@@ -235,6 +234,7 @@ export function EnquiryBand({
   choose,
   title,
   sub,
+  flush = false,
   testID = 'enquiry-band',
 }: {
   pillar: ServicePillar | null;
@@ -242,12 +242,17 @@ export function EnquiryBand({
   choose?: EnquiryChoice | null;
   title: string;
   sub: string;
+  /** Flush under what is above it (the home's ticker), with no light gap. */
+  flush?: boolean;
   testID?: string;
 }) {
+  const { all, ready } = useBusinesses();
+  // No business takes enquiries (all three Coming soon): no form to offer.
+  if (ready && enquirable(all).length === 0) return null;
   return (
     <View
       testID={testID}
-      className="relative mt-12 overflow-hidden bg-slab pb-[150px] pt-10 md:mt-16 md:pb-[200px] md:pt-14"
+      className={cx('relative overflow-hidden bg-slab pb-[150px] pt-10 md:pb-[200px] md:pt-14', !flush && 'mt-12 md:mt-16')}
     >
       <CourtPerspective fit="band" muted />
       <Column className="gap-6 lg:flex-row lg:gap-12">
@@ -272,17 +277,47 @@ export function EnquiryBand({
   );
 }
 
-/** An information view of FLEXON BUILDS, EVENTS or VENUES (ECO-004 to 006): what, how, photos, enquiry. */
+/** A business the organiser set to Coming soon: it says so and offers nothing, no enquiry form (rule 5, D-32). */
+function ComingSoon({ business }: { business: BusinessInfo }) {
+  const router = useRouter();
+  return (
+    <Column className="pb-16 pt-10 md:pb-24 md:pt-14" testID="pillar-coming-soon">
+      <View className="max-w-[640px] items-start gap-4">
+        <Tag label={eco.home.status.coming_soon} tone="line" />
+        <Text variant="display-lg" heading={2}>
+          {eco.views.comingSoon.title(business.title)}
+        </Text>
+        <Text variant="body-lg" tone="muted">
+          {eco.views.comingSoon.body}
+        </Text>
+        <Button label={eco.views.backHome} icon="back" variant="outline" onPress={() => router.navigate('/')} testID="coming-soon-home" />
+      </View>
+    </Column>
+  );
+}
+
+/**
+ * An information view of FLEXON BUILDS, EVENTS or VENUES (ECO-004 to 006): what, how, photos, enquiry. Its name,
+ * line and status are the organiser's from the home (D-32); the body waits until they are read, so a Coming soon
+ * business never flashes a form.
+ */
 export function PillarScreen({ pillar }: { pillar: ServicePillar }) {
-  const p = eco.pillars[pillar];
+  const { all, ready } = useBusinesses();
+  const business = all[pillar];
   return (
     <EcoShell title={eco.pageTitle[pillar]} testID={`pillar-${pillar}`}>
-      <PillarHeader pillar={pillar} />
-      <WhatWeDo pillar={pillar} />
-      <HowItWorks pillar={pillar} />
-      <PillarNote pillar={pillar} />
-      <Photos pillar={pillar} />
-      <EnquiryBand pillar={pillar} title={eco.views.enquiry} sub={eco.views.enquirySub(p.short)} />
+      <PillarHeader pillar={pillar} business={business} />
+      {!ready ? null : business.status === 'coming_soon' ? (
+        <ComingSoon business={business} />
+      ) : (
+        <>
+          <WhatWeDo pillar={pillar} />
+          <HowItWorks pillar={pillar} />
+          <PillarNote pillar={pillar} />
+          <Photos pillar={pillar} />
+          <EnquiryBand pillar={pillar} title={eco.views.enquiry} sub={eco.views.enquirySub(business.short)} />
+        </>
+      )}
     </EcoShell>
   );
 }

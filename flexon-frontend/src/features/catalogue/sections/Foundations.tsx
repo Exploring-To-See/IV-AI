@@ -67,6 +67,11 @@ export function TokensSection({ onLayoutY }: SectionHook) {
         <Text variant="score" tone="court">
           104
         </Text>
+        <View className="flex-row flex-wrap items-baseline gap-4">
+          <Text variant="figure-sm">Figure 19: 11 11 4</Text>
+          <Text variant="figure-xs">Figure 17: 11-9 +12</Text>
+          <Text variant="figure-2xs">Figure 15: 11 7</Text>
+        </View>
         <Text variant="body-lg">Body large 16: Follow every rally from Flexon Arena, Salt Lake.</Text>
         <Text variant="body">Body 15: Scores update the moment the referee taps.</Text>
         <Text variant="label">Label 13.5 semibold: 50 of 80 places taken</Text>

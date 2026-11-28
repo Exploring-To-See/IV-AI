@@ -281,7 +281,7 @@ describe('data and people', () => {
   it('StandingsTable and Bracket', async () => {
     await renderKit(
       <>
-        <StandingsTable title="Group A" rows={[{ rank: 1, team: 'Sen / Mehta', played: 3, won: 3, lost: 0, gameDiff: 5, points: 6, qualifies: true }]} />
+        <StandingsTable title="Group A" rows={[{ rank: 1, team: 'Sen / Mehta', played: 3, won: 3, lost: 0, pointDiff: 5, points: 6, qualifies: true }]} />
         <Bracket rounds={[{ name: 'Final', matches: [{ id: 'f', a: null, b: { name: 'Kapoor / Bose' }, when: '11:00 AM' }] }]} />
       </>,
     );

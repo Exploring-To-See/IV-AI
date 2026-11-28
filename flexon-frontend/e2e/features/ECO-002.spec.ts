@@ -91,6 +91,9 @@ test('ECO-002 A Coming soon tile is dark, says so and opens nothing', async ({ p
   await page.waitForTimeout(300);
   expect(new URL(page.url()).pathname).toBe('/');
   expect((await enquiryState(page)).chosen).toEqual([]);
+  // And the enquiry form below no longer offers it (D-32): only the businesses taking enquiries.
+  await expect(page.getByTestId('enquiry-pillar-venues')).toHaveCount(0);
+  await expect(page.getByTestId('enquiry-pillar-builds')).toBeVisible();
   // Lights off: a grey still, no loop.
   await expect(venues).toHaveClass(/fx-tile--soon/);
   await expect(venues.locator('video')).toHaveCount(0);

@@ -103,8 +103,9 @@ export const kit = {
     won: 'W',
     lost: 'L',
     points: 'Pts',
-    gameDiff: 'GD',
-    pointDiff: 'PD',
+    /** The one difference column of every table: point difference (D-21's tie-break). */
+    pointDiff: '+/-',
+    pointDiffName: 'Point difference',
     qualifies: 'Qualifies',
   },
   bracket: {

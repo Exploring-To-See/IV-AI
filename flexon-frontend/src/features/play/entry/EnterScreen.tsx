@@ -220,7 +220,7 @@ function Flow({ tournament: t, form }: { tournament: TournamentView; form: Regis
     <Screen testID="enter-screen" className="pb-16 pt-6">
       <View className="lg:flex-row lg:gap-12">
         <View className="min-w-0 lg:w-[340px]">
-          <Text variant="overline" tone="muted">
+          <Text variant="meta-strong" tone="muted">
             {formatDateRange(t.startsOn, t.endsOn)}
           </Text>
           <Text variant="title" heading={1} className="mt-1">

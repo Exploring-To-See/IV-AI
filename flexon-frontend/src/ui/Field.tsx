@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Pressable, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 
 import { kit } from '@/copy/en';
-import { useTheme } from '@/theme';
+import { staticColors, useTheme } from '@/theme';
 
 import { Button } from './Button';
 import { cx } from './cx';
@@ -60,7 +60,7 @@ export function Field({
           accessibilityLabel={label}
           aria-invalid={Boolean(error)}
           accessibilityHint={error ?? hint}
-          placeholderTextColor={onSlab ? '#80837B' : colors.muted}
+          placeholderTextColor={onSlab ? staticColors['placeholder-slab'] : colors.muted}
           onFocus={(e) => {
             setFocused(true);
             input.onFocus?.(e);

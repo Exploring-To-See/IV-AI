@@ -5,6 +5,7 @@ import { View } from 'react-native';
 
 import { useApiQuery, useAppUpdate, useChannel, useSession } from '@/api/hooks';
 import { play } from '@/copy/play';
+import { useBusinesses } from '@/features/eco/businesses';
 import { AppBar, SideRail, TabBar, UpdateBanner, type NavItem } from '@/ui';
 
 import { NotificationBridge } from '../notifications';
@@ -59,6 +60,7 @@ export function PlayShell({ children }: { children: ReactNode }) {
   const refetchLive = live.refetch;
   const onLiveChange = useCallback(() => void refetchLive(), [refetchLive]);
 
+  const { all: businesses } = useBusinesses();
   const liveCount = live.data?.total ?? 0;
   const items: NavItem[] = [
     { key: 'home', label: play.shell.tabs.home, icon: 'home' },
@@ -66,11 +68,16 @@ export function PlayShell({ children }: { children: ReactNode }) {
     { key: 'tournaments', label: play.shell.tabs.tournaments, icon: 'cup' },
     { key: 'players', label: play.shell.tabs.players, icon: 'users' },
   ];
+  // The businesses as the organiser named them on the home; a Coming soon one opens nothing, so it has no link (D-32).
   const pillars: NavItem[] = [
     { key: 'home', label: play.shell.pillarNames.home, icon: 'home' },
-    { key: 'builds', label: play.shell.pillarNames.builds, icon: 'grid' },
-    { key: 'events', label: play.shell.pillarNames.events, icon: 'cal' },
-    { key: 'venues', label: play.shell.pillarNames.venues, icon: 'arrow' },
+    ...([
+      ['builds', 'grid'],
+      ['events', 'cal'],
+      ['venues', 'arrow'],
+    ] as const)
+      .filter(([key]) => businesses[key].status !== 'coming_soon')
+      .map(([key, icon]): NavItem => ({ key, label: businesses[key].title, icon })),
   ];
   const active = tabOf(pathname) ?? '';
   const go = (key: string) => router.navigate(tabHref[key as PlayTab]);

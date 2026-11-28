@@ -7,7 +7,7 @@ import { View } from 'react-native';
 
 import { useSession } from '@/api/hooks';
 import { refLoginCopy as copy } from '@/copy/ref';
-import { Button, Screen, Text, TextLink, useHydrated } from '@/ui';
+import { Ball, Button, Screen, Text, TextLink, useHydrated } from '@/ui';
 
 import { PinForm } from './PinForm';
 
@@ -24,9 +24,13 @@ export function RefLoginScreen() {
     <Screen testID="ref-login">
       <View className="w-full max-w-[560px] gap-6 self-center pb-10 pt-8 lg:pt-16">
         <View className="gap-2">
-          <Text variant="overline" tone="muted">
-            FLEXON
-          </Text>
+          {/* The referee view has no top bar, so the FLEXON mark sits here (not an uppercase kicker). */}
+          <View aria-hidden className="mb-2 flex-row items-center gap-2">
+            <Ball size={22} />
+            <Text variant="display-md" className="font-display-black tracking-[0.6px]">
+              FLEXON
+            </Text>
+          </View>
           <Text variant="title" heading={1}>
             {copy.title}
           </Text>

@@ -282,6 +282,13 @@ const original = {
   staticColors: {
     paper: '#FFFFFF',
     ink: '#111111',
+    /** A field's placeholder on the dark slab (the enquiry band). */
+    'placeholder-slab': '#80837B',
+    /** The muted court behind a dark band (`CourtPerspective muted`): play area, kitchen, lines, net. */
+    'court-muted-play': '#24272A',
+    'court-muted-kit': '#2E3235',
+    'court-muted-line': '#6C7074',
+    'court-muted-net': '#000000',
   },
   pillarArt: {
     play: { sur: '#15389C', play: '#1F4FD1', kit: '#2C60E6' },

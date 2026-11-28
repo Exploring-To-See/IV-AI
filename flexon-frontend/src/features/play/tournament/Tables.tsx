@@ -27,7 +27,7 @@ function LeagueTable({ t }: { t: TournamentView }) {
     <View testID="league-table">
       <StandingsTable
         title={play.tournament.leagueTable}
-        rows={q.data.rows.map((r) => ({ rank: r.rank, team: r.team.name, played: r.played, won: r.won, lost: r.lost, gameDiff: r.gameDiff, points: r.tablePoints, qualifies: r.qualifies }))}
+        rows={q.data.rows.map((r) => ({ rank: r.rank, team: r.team.name, played: r.played, won: r.won, lost: r.lost, pointDiff: r.pointDiff, points: r.tablePoints, qualifies: r.qualifies }))}
       />
       <Note>{play.tournament.leagueNote(q.data.pointsPerWin, q.data.playoffTeamCount)}</Note>
     </View>
@@ -67,14 +67,12 @@ export function Standings({ t, category, onCategory }: { t: TournamentView; cate
                 <SectionHead title={groupLabel(g.group)} level={3} />
                 <StandingsTable
                   title={groupLabel(g.group)}
-                  showPointDiff
                   rows={g.rows.map((r) => ({
                     rank: r.rank,
                     team: r.name,
                     played: r.played,
                     won: r.won,
                     lost: r.lost,
-                    gameDiff: r.gameDiff,
                     pointDiff: r.pointDiff,
                     points: r.tablePoints,
                     qualifies: r.qualifies,

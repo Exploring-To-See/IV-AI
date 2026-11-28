@@ -88,14 +88,14 @@ export function ScorecardTable({ match, names }: { match: MatchView; names: read
             const won = g !== undefined && !inPlay && g[s] > g[s === 0 ? 1 : 0];
             return (
               <View key={i} role="cell" className={cx('h-11 w-[52px] items-center justify-center md:w-[64px]', inPlay && 'bg-ball')} testID={`scorecard-${s}-${i}`}>
-                <Text variant="display-sm" tone={inPlay ? 'on-ball' : won ? 'default' : 'muted'}>
+                <Text variant="figure-sm" tone={inPlay ? 'on-ball' : won ? 'default' : 'muted'}>
                   {g === undefined ? '' : String(g[s])}
                 </Text>
               </View>
             );
           })}
           <View role="cell" className="h-11 w-[52px] items-center justify-center md:w-[64px]">
-            <Text variant="display-sm">{String(score.gamesWon[s])}</Text>
+            <Text variant="figure-sm">{String(score.gamesWon[s])}</Text>
           </View>
         </View>
       ))}
@@ -211,10 +211,10 @@ export function StickyScore({ visible, names, points, serving, call, direction }
           </Text>
         </View>
         <View className="h-[26px] min-w-[30px] items-center justify-center bg-ball px-1">
-          <RollingNumber value={points[0]} direction={direction} variant="display-sm" tone="on-ball" />
+          <RollingNumber value={points[0]} direction={direction} variant="figure-sm" tone="on-ball" />
         </View>
         <View className="h-[26px] min-w-[30px] items-center justify-center bg-ball px-1">
-          <RollingNumber value={points[1]} direction={direction} variant="display-sm" tone="on-ball" />
+          <RollingNumber value={points[1]} direction={direction} variant="figure-sm" tone="on-ball" />
         </View>
         <View className="min-w-0 flex-shrink flex-row items-center gap-1.5">
           <Text variant="label-strong" tone="on-slab" numberOfLines={1}>
@@ -225,7 +225,7 @@ export function StickyScore({ visible, names, points, serving, call, direction }
           </View>
         </View>
         <View className="ml-auto pl-2">
-          <RollingNumber value={call} direction={direction} variant="display-sm" tone="on-slab-muted" textClassName="text-[20px] tracking-[0.8px]" />
+          <RollingNumber value={call} direction={direction} variant="figure-sm" tone="on-slab-muted" textClassName="text-[20px] tracking-[0.8px]" />
         </View>
       </View>
     </AnimatedView>

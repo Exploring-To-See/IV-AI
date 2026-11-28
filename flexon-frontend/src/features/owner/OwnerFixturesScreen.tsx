@@ -125,7 +125,7 @@ function LeagueTable({ tournamentId, teamId }: { tournamentId: string; teamId: s
             played: r.played,
             won: r.won,
             lost: r.lost,
-            gameDiff: r.gameDiff,
+            pointDiff: r.pointDiff,
             points: r.tablePoints,
             qualifies: r.qualifies,
             mine: r.team.id === teamId,

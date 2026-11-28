@@ -10,6 +10,8 @@ import type { TournamentType } from '@/contract';
 import { oc } from '@/copy/organiser-create';
 import { Button, Checkbox, DateField, Field, Seg, Select, Sheet, Tag, Text } from '@/ui';
 
+import { useFormErrors } from '../errors';
+
 import type { FormItem, QuestionItem } from './draft';
 import { FormPreview } from './FormPreview';
 import { Heading, Note } from './parts';
@@ -29,7 +31,7 @@ function QuestionSheet({
   const [answerType, setAnswerType] = useState<'short' | 'list'>('short');
   const [options, setOptions] = useState<string[]>(['', '']);
   const [isRequired, setRequired] = useState(false);
-  const [errors, setErrors] = useState<{ label?: string; options?: string }>({});
+  const [errors, setErrors, clearError] = useFormErrors<'label' | 'options'>();
 
   const reset = () => {
     setLabel('');
@@ -76,7 +78,10 @@ function QuestionSheet({
           testID="question-label"
           label={oc.form.question}
           value={label}
-          onChangeText={setLabel}
+          onChangeText={(text) => {
+            setLabel(text);
+            clearError('label');
+          }}
           error={errors.label}
           placeholder={oc.form.questionPlaceholder}
         />
@@ -88,7 +93,10 @@ function QuestionSheet({
             testID="question-type"
             accessibilityLabel={oc.form.answerType}
             value={answerType}
-            onChange={setAnswerType}
+            onChange={(type) => {
+              setAnswerType(type);
+              clearError('options');
+            }}
             options={[
               { value: 'short', label: oc.form.answerTypes.short },
               { value: 'list', label: oc.form.answerTypes.list },
@@ -103,9 +111,10 @@ function QuestionSheet({
                 testID={`question-option-${i}`}
                 label={oc.form.option(i + 1)}
                 value={option}
-                onChangeText={(text) =>
-                  setOptions((list) => list.map((o, j) => (j === i ? text : o)))
-                }
+                onChangeText={(text) => {
+                  setOptions((list) => list.map((o, j) => (j === i ? text : o)));
+                  clearError('options');
+                }}
               />
             ))}
             {errors.options ? (

@@ -74,10 +74,10 @@ export const orgNav: NavItem[] = [
 ];
 
 export const standings: StandingsRow[] = [
-  { rank: 1, team: 'Sen / Mehta', played: 3, won: 3, lost: 0, gameDiff: 5, points: 6, qualifies: true, mine: true },
-  { rank: 2, team: 'Banerjee / Malhotra', played: 3, won: 2, lost: 1, gameDiff: 2, points: 4, qualifies: true },
-  { rank: 3, team: 'Das / Jain', played: 3, won: 1, lost: 2, gameDiff: -2, points: 2 },
-  { rank: 4, team: 'Qureshi / Gupta-Chattopadhyay', played: 3, won: 0, lost: 3, gameDiff: -5, points: 0 },
+  { rank: 1, team: 'Sen / Mehta', played: 3, won: 3, lost: 0, pointDiff: 5, points: 6, qualifies: true, mine: true },
+  { rank: 2, team: 'Banerjee / Malhotra', played: 3, won: 2, lost: 1, pointDiff: 2, points: 4, qualifies: true },
+  { rank: 3, team: 'Das / Jain', played: 3, won: 1, lost: 2, pointDiff: -2, points: 2 },
+  { rank: 4, team: 'Qureshi / Gupta-Chattopadhyay', played: 3, won: 0, lost: 3, pointDiff: -5, points: 0 },
 ];
 
 export const bracket: BracketRound[] = [

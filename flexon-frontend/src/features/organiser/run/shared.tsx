@@ -9,7 +9,7 @@ import { useApiInfiniteQuery, useApiQuery, type ApiFailure, type OutputOf } from
 import { isRated } from '@/contract';
 import { run } from '@/copy/organiser-run';
 import { pairName } from '@/lib/format';
-import { Chip, Empty, Text, Toast, cx, useHydrated, webStyle, type ToastTone } from '@/ui';
+import { Chip, Empty, Icon, Text, Toast, cx, useHydrated, webStyle, type ToastTone } from '@/ui';
 
 export type TournamentView = OutputOf<'tournaments', 'get'>;
 export type CategoryView = TournamentView['categories'][number];
@@ -135,7 +135,12 @@ export function TabHead({ title, count, trailing, testID }: { title: string; cou
 /** A muted note on a sunken block, for gates and rules of the step ("The draw opens once entries close"). */
 export function Note({ children, tone = 'muted', testID, className }: { children: ReactNode; tone?: 'muted' | 'warn'; testID?: string; className?: string }) {
   return (
-    <View testID={testID} role={tone === 'warn' ? 'alert' : undefined} className={cx('flex-row gap-2 bg-sunken px-4 py-3', tone === 'warn' && 'border-l-4 border-warn', className)}>
+    <View testID={testID} role={tone === 'warn' ? 'alert' : undefined} className={cx('flex-row gap-3 bg-sunken px-4 py-3', tone === 'warn' && 'items-start', className)}>
+      {tone === 'warn' ? (
+        <View aria-hidden className="h-7 w-7 items-center justify-center bg-bg">
+          <Icon name="warn" size={18} tone="warn" />
+        </View>
+      ) : null}
       <Text variant="body-sm" tone={tone === 'warn' ? 'default' : 'muted'} className="flex-1 text-[14px]">
         {children}
       </Text>

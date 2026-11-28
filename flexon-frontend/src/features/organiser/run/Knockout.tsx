@@ -57,7 +57,7 @@ export function KnockoutBoard({ view, editing, selected, onPick, testID = 'knock
                     {label}
                   </Text>
                   {card.games.length > 0 ? (
-                    <Text variant="display-xs" tone={winner ? 'default' : 'muted'}>
+                    <Text variant="figure-xs" tone={winner ? 'default' : 'muted'}>
                       {card.games.map((g) => g[side]).join(' ')}
                     </Text>
                   ) : null}

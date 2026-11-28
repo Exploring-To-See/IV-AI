@@ -12,6 +12,14 @@ test('NEW-004 court QR link', async ({ page }, info) => {
   await page.goto('/play/court/4');
   await expect(page.getByTestId('court-next-m104')).toContainText('12:30 PM');
   await expect(page.getByTestId('court-follow')).toHaveAccessibleName('Follow match');
+  // The rest of the court's day is listed: beside the next match from 1024 px, under it on phones (never one stretched row).
+  await expect(page.getByTestId('court-later')).toContainText('Later on Court 4');
+  const nextBox = await page.getByTestId('court-next').boundingBox();
+  const laterBox = await page.getByTestId('court-later').boundingBox();
+  if ((page.viewportSize()?.width ?? 0) >= 1024) {
+    expect(laterBox && nextBox && laterBox.x > nextBox.x + nextBox.width - 1).toBe(true);
+    expect(nextBox && nextBox.width <= 720).toBe(true);
+  } else expect(laterBox && nextBox && laterBox.y >= nextBox.y + nextBox.height - 1).toBe(true);
   await evidence(page, info, 'NEW-004', 'court-4');
 
   // 3. m101 finished and confirmed, the next Court 1 match started: Court 1 opens that match.

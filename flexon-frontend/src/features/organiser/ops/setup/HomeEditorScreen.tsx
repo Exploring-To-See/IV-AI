@@ -21,7 +21,6 @@ import {
 import { BUSINESS_ACTION_MAX, BUSINESS_LINE_MAX, BUSINESS_TITLE_MAX, MEDIA_MAX_BYTES, MediaMimeSchema, type BusinessStatus, type MediaRef } from '@/contract';
 import { eco } from '@/copy/eco';
 import { orgOps } from '@/copy/organiser-ops';
-import { pillarClass } from '@/features/eco/EcoShell';
 import { CropSheet, type Picked } from '@/features/organiser/create/PhotosEditor';
 import { imageSize, pickFiles } from '@/features/organiser/create/web';
 import { Button, CourtTopDown, Field, Icon, Screen, Seg, Sheet, Tag, Text, cx, type TagTone } from '@/ui';
@@ -59,9 +58,6 @@ function TilePreview({ draft }: { draft: Draft }) {
     <View testID="business-preview" accessibilityLabel={copy.previewLabel(draft.title)} className={cx('overflow-hidden md:flex-row', isPlay ? 'bg-court' : 'bg-surface')}>
       <Thumb business={draft} photo={draft.photo} className="aspect-video w-full md:aspect-auto md:min-h-[180px] md:w-[44%]" />
       <View className="flex-1 gap-2 p-4">
-        <Text variant="overline" tone={isPlay ? 'ball' : undefined} className={isPlay ? undefined : pillarClass[draft.key].text}>
-          {eco.pillars[draft.key].kind}
-        </Text>
         <Text variant="display-lg" tone={isPlay ? 'on-court' : 'default'}>
           {draft.title}
         </Text>
@@ -258,11 +254,12 @@ function BusinessSheet({ business, onClose, onSaved }: { business: Business; onC
 }
 
 /** A round 44 px button that moves a business one place. */
-function MoveButton({ up, label, disabled, onPress, testID }: { up: boolean; label: string; disabled: boolean; onPress: () => void; testID: string }) {
+function MoveButton({ up, label, disabled, describedBy, onPress, testID }: { up: boolean; label: string; disabled: boolean; describedBy?: string; onPress: () => void; testID: string }) {
   return (
     <Pressable
       role="button"
       accessibilityLabel={label}
+      aria-describedby={describedBy}
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
@@ -277,6 +274,8 @@ function MoveButton({ up, label, disabled, onPress, testID }: { up: boolean; lab
 }
 
 function BusinessCard({ b, index, count, moving, onMove, onEdit }: { b: Business; index: number; count: number; moving: boolean; onMove: (by: -1 | 1) => void; onEdit: () => void }) {
+  // PLAY always leads the home (D-33): it never moves, and nothing moves above it.
+  const isPlay = b.key === 'play';
   return (
     <View testID={`home-business-${b.key}`} className="flex-row gap-3 border border-line bg-surface p-3 md:gap-4 md:p-4">
       <Thumb business={b} photo={b.photo} className="aspect-[4/3] w-[92px] self-start md:w-[200px]" />
@@ -293,13 +292,18 @@ function BusinessCard({ b, index, count, moving, onMove, onEdit }: { b: Business
         <Text variant="body-sm" tone="muted" testID={`home-line-${b.key}`}>
           {b.line}
         </Text>
+        {isPlay ? (
+          <Text variant="meta" tone="muted" nativeID="home-play-first" testID="home-play-first">
+            {copy.playFirst}
+          </Text>
+        ) : null}
         <View className="mt-1 flex-row">
           <Button label={copy.edit} variant="outline" size="sm" onPress={onEdit} accessibilityLabel={copy.editLabel(b.title)} testID={`home-edit-${b.key}`} />
         </View>
       </View>
       <View className="gap-2">
-        <MoveButton up label={copy.up(b.title)} disabled={moving || index === 0} onPress={() => onMove(-1)} testID={`home-up-${b.key}`} />
-        <MoveButton up={false} label={copy.down(b.title)} disabled={moving || index === count - 1} onPress={() => onMove(1)} testID={`home-down-${b.key}`} />
+        <MoveButton up label={copy.up(b.title)} disabled={moving || isPlay || index <= 1} describedBy={isPlay ? 'home-play-first' : undefined} onPress={() => onMove(-1)} testID={`home-up-${b.key}`} />
+        <MoveButton up={false} label={copy.down(b.title)} disabled={moving || isPlay || index === count - 1} describedBy={isPlay ? 'home-play-first' : undefined} onPress={() => onMove(1)} testID={`home-down-${b.key}`} />
       </View>
     </View>
   );
@@ -308,7 +312,7 @@ function BusinessCard({ b, index, count, moving, onMove, onEdit }: { b: Business
 function Pane({ title, children, className, testID }: { title: string; children: ReactNode; className?: string; testID?: string }) {
   return (
     <View className={className} testID={testID}>
-      <Text variant="label-strong" heading={2} className="mb-2 text-[13px] uppercase tracking-wider">
+      <Text variant="label-strong" heading={2} className="mb-2 text-[15px]">
         {title}
       </Text>
       {children}
@@ -324,7 +328,9 @@ export function HomeEditorScreen() {
   const [editing, setEditing] = useState<Business['key'] | null>(null);
   const [orderError, setOrderError] = useState<string | null>(null);
   const notice = useNotice();
-  const list = home.data?.businesses ?? [];
+  // PLAY first, then the other three in the organiser's order: the order the home shows.
+  const saved = home.data?.businesses ?? [];
+  const list = [...saved.filter((b) => b.key === 'play'), ...saved.filter((b) => b.key !== 'play')];
   const open = list.find((b) => b.key === editing) ?? null;
 
   const move = async (index: number, by: -1 | 1) => {
