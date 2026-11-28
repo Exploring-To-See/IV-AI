@@ -77,7 +77,9 @@ function Framed({ children }: { children: ReactNode }) {
 
   const summary = useApiQuery('entries', 'getSummary', {}, { enabled: isOrganiser });
   const board = useApiQuery('organiser', 'getDayBoard', {}, { enabled: isOrganiser });
-  const reviews = summary.data?.reviewCount ?? 0;
+  // The badge counts every item waiting for review: entries, league teams and lineups.
+  const waiting = useApiQuery('entries', 'listReviews', { limit: 100 }, { enabled: isOrganiser });
+  const reviews = waiting.data?.items.length ?? summary.data?.reviewCount ?? 0;
   const first = board.data?.tournaments[0];
 
   const items: NavItem[] = [

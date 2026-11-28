@@ -465,6 +465,9 @@ export function EntriesScreen() {
   const tournaments = useApiQuery('tournaments', 'list', {}, { live: false });
   const notice = useNotice();
   const s = summary.data;
+  // The To review count is every item waiting: entries, league teams and lineups (the summary counts entries only).
+  const reviews = useApiQuery('entries', 'listReviews', { tournamentId, limit: 100 });
+  const reviewCount = reviews.data?.items.length ?? s?.reviewCount;
   const open = (tournaments.data?.items ?? []).filter((t) => t.status === 'live' || t.status === 'upcoming');
   const { width } = useWindowDimensions();
   const wide = hydrated && width >= breakpoints.lg;
@@ -530,7 +533,7 @@ export function EntriesScreen() {
         <View className="mt-8">
           <Tabs<Tab>
             items={[
-              { value: 'review', label: `${orgOps.entries.tabs.review}${s ? ` (${s.reviewCount})` : ''}`, accessibilityLabel: orgOps.entries.reviewTab(s?.reviewCount ?? 0) },
+              { value: 'review', label: `${orgOps.entries.tabs.review}${reviewCount !== undefined ? ` (${reviewCount})` : ''}`, accessibilityLabel: orgOps.entries.reviewTab(reviewCount ?? 0) },
               { value: 'confirmed', label: orgOps.entries.tabs.confirmed },
               { value: 'refunds', label: orgOps.entries.tabs.refunds },
             ]}
