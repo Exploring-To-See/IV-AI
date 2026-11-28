@@ -3,10 +3,11 @@ import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { useApiInfiniteQuery } from '@/api/hooks';
+import { isRated } from '@/contract';
 import { play } from '@/copy/play';
 import { Avatar, Empty, Field, Icon, Text, cx } from '@/ui';
 
-import { playerHref, winRate } from './shared/format';
+import { playerHref, ratingText, winRate } from './shared/format';
 import type { PlayerView } from './shared/types';
 import { ErrorState, PageTitle, Skeleton, Wrap } from './shared/ui';
 
@@ -23,11 +24,12 @@ function useSettled(value: string, ms = 200): string {
 function PlayerRow({ p, rank }: { p: PlayerView; rank: number }) {
   const router = useRouter();
   const rate = winRate(p.stats);
+  const rated = isRated(p);
   return (
     <Pressable
       role="link"
       testID={`player-${p.id}`}
-      accessibilityLabel={play.players.row(rank, p.name, p.area, p.rating.toFixed(2), rate, p.stats.titles)}
+      accessibilityLabel={play.players.row(rank, p.name, p.area, ratingText(p), rate, p.stats.titles)}
       onPress={() => router.push(playerHref(p.id))}
       className="min-h-[64px] flex-row items-center gap-3 border-b border-line py-2.5"
     >
@@ -42,11 +44,15 @@ function PlayerRow({ p, rank }: { p: PlayerView; rank: number }) {
         {/* Only the words may be cut; the numbers have their own columns (never truncate a number). */}
         <Text variant="meta" tone="muted" numberOfLines={1}>
           {`${p.area}`}
+          {rated ? null : <Text variant="meta" tone="muted" testID={`player-unrated-${p.id}`}>{`, ${play.player.unrated}`}</Text>}
           <Text variant="meta" tone="muted" className="md:hidden">{`, ${play.players.titles(p.stats.titles)}`}</Text>
         </Text>
       </View>
       <View className="w-12 items-end md:w-24">
-        <Text variant="display-sm">{p.rating.toFixed(2)}</Text>
+        {/* Not rated yet: the words are in the line under the name; a dash keeps the column. */}
+        <Text variant="display-sm" aria-hidden={!rated}>
+          {rated ? p.rating.toFixed(2) : '–'}
+        </Text>
         <Text variant="caption" tone="muted" className="md:hidden">
           {play.players.ratingShort}
         </Text>

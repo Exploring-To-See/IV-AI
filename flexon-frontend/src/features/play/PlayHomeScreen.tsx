@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { useApiQuery, useChannel, useFollows } from '@/api/hooks';
+import { isRated } from '@/contract';
 import { kit } from '@/copy/en';
 import { play } from '@/copy/play';
 import { pairName } from '@/lib/format';
@@ -25,7 +26,7 @@ import {
 } from '@/ui';
 
 import { LiveMatchCard, LiveMatchRow, LiveTournamentTile, RailOrGrid } from './shared/cards';
-import { firstLiveCourt, formatDate, formatDateRange, heroLines, matchHref, pickHeroTournament, placesLine, playerHref, tournamentHref, winRate } from './shared/format';
+import { firstLiveCourt, formatDate, formatDateRange, heroLines, matchHref, pickHeroTournament, placesLine, playerHref, ratingText, tournamentHref, winRate } from './shared/format';
 import type { PlayerView, TournamentView } from './shared/types';
 import { ErrorState, Skeleton, Wrap } from './shared/ui';
 
@@ -237,7 +238,7 @@ function FeaturePlayer({ p }: { p: PlayerView }) {
     <Pressable
       role="link"
       testID={`top-player-${p.id}`}
-      accessibilityLabel={`1. ${p.name}, ${p.area}. ${play.home.flexonRating} ${p.rating.toFixed(2)}, ${play.home.winRateLabel} ${rate}%`}
+      accessibilityLabel={`1. ${p.name}, ${p.area}. ${play.home.flexonRating} ${ratingText(p)}, ${play.home.winRateLabel} ${rate}%`}
       onPress={() => router.push(playerHref(p.id))}
       className="h-full rounded-tile bg-slab p-4"
     >
@@ -254,9 +255,15 @@ function FeaturePlayer({ p }: { p: PlayerView }) {
           </View>
         </View>
         <View className="items-end">
-          <Text variant="score" tone="ball" className="text-[44px] leading-[44px]">
-            {p.rating.toFixed(2)}
-          </Text>
+          {isRated(p) ? (
+            <Text variant="score" tone="ball" className="text-[44px] leading-[44px]">
+              {p.rating.toFixed(2)}
+            </Text>
+          ) : (
+            <Text variant="card" tone="ball">
+              {play.player.unrated}
+            </Text>
+          )}
           <Text variant="caption" tone="on-slab-muted">
             {play.home.flexonRating}
           </Text>
@@ -289,7 +296,7 @@ function PlayerCard({ p, rank }: { p: PlayerView; rank: number }) {
     <Pressable
       role="link"
       testID={`top-player-${p.id}`}
-      accessibilityLabel={`${rank}. ${p.name}. ${play.home.flexonRating} ${p.rating.toFixed(2)}, ${play.home.winRateLabel} ${winRate(p.stats)}%`}
+      accessibilityLabel={`${rank}. ${p.name}. ${play.home.flexonRating} ${ratingText(p)}, ${play.home.winRateLabel} ${winRate(p.stats)}%`}
       onPress={() => router.push(playerHref(p.id))}
       className="h-full items-start rounded-tile bg-surface p-4"
     >
@@ -302,7 +309,7 @@ function PlayerCard({ p, rank }: { p: PlayerView; rank: number }) {
       </Text>
       <Text variant="display-md">{`${winRate(p.stats)}%`}</Text>
       <Text variant="caption" tone="muted">
-        {`${play.home.winRateLabel}, ${play.home.flexonRating} ${p.rating.toFixed(2)}`}
+        {`${play.home.winRateLabel}, ${play.home.flexonRating} ${ratingText(p)}`}
       </Text>
     </Pressable>
   );

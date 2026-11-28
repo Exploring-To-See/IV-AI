@@ -303,8 +303,9 @@ export function SeedingSheet({ category, entries, locked, onClose, onDone }: { c
   const ratings = useRatings();
   const pairRating = useMemo(
     () => (e: EntryView) => {
+      // D-28: a pair with a player not rated yet has no pair rating, so it is unseeded.
       const known = e.players.map((p) => ratings.get(p.id)).filter((r): r is number => r !== undefined);
-      return known.length > 0 ? Math.round((known.reduce((a, b) => a + b, 0) / known.length) * 100) / 100 : null;
+      return known.length > 0 && known.length === e.players.length ? Math.round((known.reduce((a, b) => a + b, 0) / known.length) * 100) / 100 : null;
     },
     [ratings],
   );
@@ -322,7 +323,12 @@ export function SeedingSheet({ category, entries, locked, onClose, onDone }: { c
     [next[i], next[j]] = [next[j] as string, next[i] as string];
     setOrder(next);
   };
-  const byRating = () => setOrder([...entries].sort((a, b) => (pairRating(b) ?? 0) - (pairRating(a) ?? 0)).map((e) => e.id));
+  // Rated pairs by rating; unseeded pairs (not rated yet) after them, in the organiser's order as it stands.
+  const byRating = () => {
+    const rated = ids.filter((id) => byId.has(id) && pairRating(byId.get(id) as EntryView) !== null);
+    rated.sort((a, b) => (pairRating(byId.get(b) as EntryView) ?? 0) - (pairRating(byId.get(a) as EntryView) ?? 0));
+    setOrder([...rated, ...ids.filter((id) => !rated.includes(id))]);
+  };
   const submit = () =>
     save.mutate(
       { categoryId: category.id, entryIds: ids },

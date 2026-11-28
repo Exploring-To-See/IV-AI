@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ScrollView, View } from 'react-native';
 
 import { useApiInfiniteQuery, useApiQuery, type ApiFailure, type OutputOf } from '@/api/hooks';
+import { isRated } from '@/contract';
 import { run } from '@/copy/organiser-run';
 import { pairName } from '@/lib/format';
 import { Chip, Empty, Text, Toast, cx, useHydrated, webStyle, type ToastTone } from '@/ui';
@@ -41,11 +42,11 @@ export function useAll<T>(pages: { data?: { pages: { items: T[] }[] }; hasNextPa
   return useMemo(() => pages.data?.pages.flatMap((p) => p.items) ?? [], [pages.data]);
 }
 
-/** Every player's Flexon rating by id, for seeding and pairing. */
+/** Every rated player's Flexon rating by id, for seeding and pairing. A player not rated yet (D-28) is not in it. */
 export function useRatings(enabled = true): Map<string, number> {
   const list = useApiInfiniteQuery('players', 'list', { limit: 100, sort: 'rating' }, { enabled, live: false });
   const players = useAll(list);
-  return useMemo(() => new Map(players.map((p) => [p.id as string, p.rating])), [players]);
+  return useMemo(() => new Map(players.filter(isRated).map((p) => [p.id as string, p.rating])), [players]);
 }
 
 /** Grey blocks in the shape of what is loading; announced once. */

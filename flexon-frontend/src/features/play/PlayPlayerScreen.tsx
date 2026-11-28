@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { useApiQuery } from '@/api/hooks';
+import { RATING_POLICY, isRated } from '@/contract';
 import { play } from '@/copy/play';
 import { formatDate, pairName } from '@/lib/format';
 import { Avatar, FormSquares, Icon, KV, LivePill, SectionHead, Tag, Text, useHydrated } from '@/ui';
@@ -154,14 +155,30 @@ function Profile({ p }: { p: PlayerView }) {
                 </Text>
               </View>
             </View>
-            <View className="items-start md:items-end" testID="player-rating" accessible accessibilityLabel={`${play.player.rating} ${p.rating.toFixed(2)}`}>
-              <Text variant="score" tone="ball" className="text-[56px] leading-[56px]">
-                {p.rating.toFixed(2)}
-              </Text>
-              <Text variant="meta" tone="on-slab-muted">
-                {play.player.rating}
-              </Text>
-            </View>
+            {isRated(p) ? (
+              <View className="items-start md:items-end" testID="player-rating" accessible accessibilityLabel={`${play.player.rating} ${p.rating.toFixed(2)}`}>
+                <Text variant="score" tone="ball" className="text-[56px] leading-[56px]">
+                  {p.rating.toFixed(2)}
+                </Text>
+                <Text variant="meta" tone="on-slab-muted">
+                  {play.player.rating}
+                </Text>
+              </View>
+            ) : (
+              <View
+                className="items-start md:items-end"
+                testID="player-rating"
+                accessible
+                accessibilityLabel={`${play.player.rating}: ${play.player.unrated}. ${play.player.unratedNote(p.stats.played, RATING_POLICY.ratedAfterMatches)}`}
+              >
+                <Text variant="display-md" tone="ball" testID="player-unrated">
+                  {play.player.unrated}
+                </Text>
+                <Text variant="meta" tone="on-slab-muted">
+                  {play.player.unratedNote(p.stats.played, RATING_POLICY.ratedAfterMatches)}
+                </Text>
+              </View>
+            )}
           </View>
           {p.form.length > 0 ? (
             <View className="mt-4 flex-row items-center gap-3">

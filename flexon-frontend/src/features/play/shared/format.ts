@@ -1,5 +1,6 @@
 import type { Href } from 'expo-router';
 
+import { isRated } from '@/contract';
 import { play } from '@/copy/play';
 import { formatDate, formatDateRange, formatTime, groupLabel } from '@/lib/format';
 import { formatInr } from '@/lib/money';
@@ -33,6 +34,8 @@ export function venueDateOf(instant: string, offsetMinutes = 330): string {
 export const fee = (paise: number, unit: 'player' | 'pair' | 'team') => play.money.perUnit(formatInr(paise, { wholeRupees: true }), unit);
 
 export const winRate = (stats: { played: number; won: number }) => (stats.played > 0 ? Math.round((stats.won / stats.played) * 100) : 0);
+/** D-28: the Flexon rating as shown, or "Not rated yet" before 5 completed matches. */
+export const ratingText = (p: { rating: number; stats: { played: number } }) => (isRated(p) ? p.rating.toFixed(2) : play.player.unrated);
 
 /** "Quarter-final 3", "Group A", "Final", "Round 2". */
 export function roundName(round: Round): string {

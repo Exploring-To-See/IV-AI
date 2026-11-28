@@ -8,7 +8,7 @@ import { Pressable, View } from 'react-native';
 
 import { useApiQuery } from '@/api/hooks';
 import { matchCopy } from '@/copy/play-match';
-import type { MatchView, PlayerRef } from '@/contract';
+import { type MatchView, type PlayerRef, isRated } from '@/contract';
 import { Avatar, FormSquares, Icon, Text, cx } from '@/ui';
 
 import { playerHref, winRate } from '../shared/format';
@@ -61,7 +61,7 @@ function PlayerLine({ player }: { player: PlayerRef }) {
   return (
     <Pressable
       role="link"
-      accessibilityLabel={p ? `${p.name}. ${matchCopy.playerLine(p.rating.toFixed(2), winRate(p.stats))}` : player.name}
+      accessibilityLabel={p ? `${p.name}. ${matchCopy.playerLine(isRated(p) ? p.rating.toFixed(2) : null, winRate(p.stats))}` : player.name}
       onPress={() => router.push(playerHref(player.id))}
       className="min-h-[64px] flex-row items-center gap-3 border-b border-line-soft py-2.5"
       testID={`before-player-${player.id}`}
@@ -72,7 +72,7 @@ function PlayerLine({ player }: { player: PlayerRef }) {
           {player.name}
         </Text>
         <Text variant="meta" tone="muted">
-          {p ? matchCopy.playerLine(p.rating.toFixed(2), winRate(p.stats)) : ' '}
+          {p ? matchCopy.playerLine(isRated(p) ? p.rating.toFixed(2) : null, winRate(p.stats)) : ' '}
         </Text>
         {p && p.form.length > 0 ? (
           <View className="mt-1.5">

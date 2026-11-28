@@ -29,6 +29,14 @@ export const PlayerSchema = z.object({
 });
 export type Player = z.infer<typeof PlayerSchema>;
 
+/**
+ * D-28: the Flexon rating is calculated from a player's first match but shown only from `ratedAfterMatches`
+ * completed matches (`stats.played`). Until then views say "Not rated yet", ranking lists put the player after
+ * every rated one, and seeding treats them as unseeded (the organiser's order).
+ */
+export const RATING_POLICY = { ratedAfterMatches: 5 } as const;
+export const isRated = (player: { stats: { played: number } }): boolean => player.stats.played >= RATING_POLICY.ratedAfterMatches;
+
 export const TshirtSizeSchema = z.enum(['S', 'M', 'L', 'XL']);
 
 /** Private details: readable by the player and by organisers only. */

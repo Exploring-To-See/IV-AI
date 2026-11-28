@@ -101,14 +101,14 @@ export const run = {
 
   seeding: {
     title: 'Seeding',
-    intro: 'Seed 1 first. Generate draw spreads the seeds in this order.',
+    intro: 'Seed 1 first. Generate draw spreads the seeds in this order. Seed by rating puts pairs not rated yet last, in your order.',
     byRating: 'Seed by rating',
     up: (names: string) => `Move ${names} up`,
     down: (names: string) => `Move ${names} down`,
     save: 'Save seeding',
     saved: 'Seeding saved',
     locked: 'The draw is confirmed: the seed order can no longer change.',
-    pairRating: (r: number | null) => (r === null ? 'No rating' : r.toFixed(2)),
+    pairRating: (r: number | null) => (r === null ? 'Not rated yet' : r.toFixed(2)),
   },
 
   teams: {
@@ -301,6 +301,7 @@ export const run = {
     empty: 'No player matches this search.',
     area: (a: string) => a || 'No area',
     rating: (r: number) => r.toFixed(2),
+    unrated: 'Not rated yet',
     entries: 'Entries',
     payments: 'Payments',
     teams: 'Teams',

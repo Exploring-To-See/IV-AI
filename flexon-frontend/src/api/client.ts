@@ -368,7 +368,10 @@ export const apiSpec = {
   },
 
   players: {
-    /** Public profiles, searchable by name and area. */
+    /**
+     * Public profiles, searchable by name and area. By rating or win rate, players with fewer than
+     * `RATING_POLICY.ratedAfterMatches` completed matches (`stats.played`) come after every rated one (D-28).
+     */
     list: read(paged(PlayerFilterSchema.shape), pageOf(PlayerViewSchema), anyone),
     /** One public profile with form and live match. Never mobile, email or date of birth. */
     get: read(PlayerRefInputSchema, PlayerViewSchema, anyone),

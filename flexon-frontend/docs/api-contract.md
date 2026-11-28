@@ -171,7 +171,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `players.update` | write | organiser | UpdatePlayerInput | MyProfile |  |
 | `players.changeMobile` | write | organiser | ChangeMobileInput | MyProfile | `conflict` |
 
-- **`players.list`** Public profiles, searchable by name and area.
+- **`players.list`** Public profiles, searchable by name and area. By rating or win rate, players with fewer than `RATING_POLICY.ratedAfterMatches` completed matches (`stats.played`) come after every rated one (D-28).
   - Backend: Tables: `players`. View `player_views` adds form and the live match. Access: RLS select for anyone; contact columns live in `player_contacts`, never here. Realtime: none.
 - **`players.get`** One public profile with form and live match. Never mobile, email or date of birth.
   - Backend: Tables: `players`. View `player_views`. Access: RLS select for anyone. Realtime: none.

@@ -96,6 +96,12 @@ export function buildPeople(clock: SeedClock): { players: Player[]; contacts: Pl
       };
     }),
   ];
+  // D-28: three players new to Flexon, not rated yet (fewer than 5 matches). Set after the draws above, so every
+  // other player's numbers stay as they were. Rajat Bagchi and Soham Kundu are a Diwali men's doubles pair.
+  for (const [id, played, won] of [['rajat-bagchi', 3, 2], ['soham-kundu', 2, 1], ['megha-paul', 0, 0]] as const) {
+    const row = rows.find((r) => r.id === id);
+    if (row) Object.assign(row, { played, won, ...(played === 0 ? { rating: 3 } : {}) });
+  }
   const players = rows.map((row): Player => ({
     id: pid(row.id),
     name: row.name,

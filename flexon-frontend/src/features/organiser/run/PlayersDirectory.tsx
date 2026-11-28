@@ -8,6 +8,7 @@ import { useMemo, useState } from 'react';
 import { ScrollView, View, useWindowDimensions } from 'react-native';
 
 import { useApiInfiniteQuery, useApiMutation, useApiQuery, type ApiFailure, type OutputOf } from '@/api/hooks';
+import { isRated } from '@/contract';
 import { run } from '@/copy/organiser-run';
 import { formatDate } from '@/lib/format';
 import { formatInr } from '@/lib/money';
@@ -273,9 +274,15 @@ function PlayerRow({ profile, selected, onPress }: { profile: Profile; selected:
           {[mobile, run.directory.area(player.area)].filter(Boolean).join(', ')}
         </Text>
       </View>
-      <Text variant="display-sm" numeric>
-        {run.directory.rating(player.rating)}
-      </Text>
+      {isRated(player) ? (
+        <Text variant="display-sm" numeric>
+          {run.directory.rating(player.rating)}
+        </Text>
+      ) : (
+        <Text variant="meta" tone="muted" testID={`dir-unrated-${player.id}`}>
+          {run.directory.unrated}
+        </Text>
+      )}
     </PressScale>
   );
 }

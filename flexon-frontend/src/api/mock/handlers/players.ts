@@ -1,5 +1,5 @@
 /** Public profiles (never a mobile, email or date of birth) and the logged-in player's own profile. */
-import type { MediaId, Player, PlayerContact } from '../../../contract';
+import { type MediaId, type Player, type PlayerContact, isRated } from '../../../contract';
 import { type Ctx, audit, categoryOf, contactOf, fail, includesText, need, notify, page, playerName, playerOf, tournamentOf } from '../ctx';
 import { isOver } from '../domain/entries';
 import { photoUrlOf, profilePhoto } from '../domain/media';
@@ -72,7 +72,8 @@ export const players: Handlers<'players'> = {
     const sort = input.sort ?? 'win_rate';
     const found = ctx.db.players
       .filter((p) => includesText(`${p.name} ${p.area}`, input.query))
-      .sort((a, b) => (sort === 'name' ? 0 : sort === 'rating' ? b.rating - a.rating : winRate(b) - winRate(a)) || (a.name < b.name ? -1 : 1));
+      // D-28: a ranking (by rating or win rate) puts players not rated yet after every rated one.
+      .sort((a, b) => (sort === 'name' ? 0 : Number(isRated(b)) - Number(isRated(a)) || (sort === 'rating' ? b.rating - a.rating : winRate(b) - winRate(a))) || (a.name < b.name ? -1 : 1));
     const { items, ...rest } = page(found, input);
     return { items: items.map((p) => playerView(ctx.db, p)), ...rest };
   },

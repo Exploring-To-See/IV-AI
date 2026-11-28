@@ -233,6 +233,9 @@ export const play = {
     toPlayers: 'All players',
     crumb: 'Players',
     rating: 'Flexon rating',
+    /** D-28: fewer than 5 completed matches. */
+    unrated: 'Not rated yet',
+    unratedNote: (played: number, after: number) => `Rated after ${after} matches, ${played} played`,
     stats: { matches: 'Matches', won: 'Won', winRate: 'Win rate', titles: 'Titles' },
     onCourtNow: 'On court now',
     onCourtLine: (court: number, category: string) => `Court ${court}, ${category}`,

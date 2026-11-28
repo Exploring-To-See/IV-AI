@@ -199,7 +199,8 @@ export const matchCopy = {
   // before the match (lg right pane)
   before: 'Before the match',
   players: 'Players',
-  playerLine: (rating: string, rate: number) => `Flexon rating ${rating}, win rate ${rate}%`,
+  /** `rating` null: not rated yet (D-28, fewer than 5 matches). */
+  playerLine: (rating: string | null, rate: number) => (rating === null ? `Not rated yet, win rate ${rate}%` : `Flexon rating ${rating}, win rate ${rate}%`),
   form: 'Last five results',
 };
 
