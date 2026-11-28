@@ -39,3 +39,6 @@ Unprompted instructions from Ishan (not questions): 27 Nov, "when a tournament i
 | 30 | How should the first-screen animation behave? | Once per visit, skippable (recommended). → D-31 |
 | 31 | Who edits the four businesses? | Organiser login, in Set-up (recommended). → D-31 |
 | 32 | Code-drawn art only, or also paid image generators? | Also generate images (paid). → D-31 |
+| 33 | Round 2 of the home (night match broadcast): build it? | Yes, build it (recommended). → D-33 |
+| 34 | Which motion stays on the settled home? | Picture loops, live ticker, floodlight flicker; not the live pulse. → D-33 |
+| 35 | Which status words? | Open now / Taking enquiries (recommended), plus Coming soon. → D-33 |
