@@ -1,26 +1,33 @@
 import { expect, test } from '@playwright/test';
 
 import { isWide, shown, start, watchErrors } from './_browse';
-import { shoot } from './_eco';
+import { settleHome, shoot } from './_eco';
 
-test('ECO-003 Home links to the role logins and to live scores', async ({ page }, info) => {
+// D-31: the home is for players and visitors. It carries no role logins (referees, captains and organisers have their
+// own links: /ref, /owner, /organiser), and live scores live inside PLAY, which the home opens.
+test('ECO-003 Home has no role logins; live scores are one tap away, inside PLAY', async ({ page }, info) => {
   const errors = watchErrors(page);
-  // 1. Log in leads to /play/login, which reaches the player, team owner and organiser or referee logins.
+  // 1. No Log in and no role login on /: no link or button to /play/login, /ref, /owner or /organiser.
   await start(page, '/');
-  await page.getByTestId('eco-appbar').getByRole('button', { name: 'Log in' }).click();
-  await expect(page).toHaveURL(/\/play\/login$/);
+  await settleHome(page);
+  await expect(page.getByRole('button', { name: /log ?in|sign ?in/i })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /log ?in|sign ?in|referee|organiser|captain|team owner/i })).toHaveCount(0);
+  expect(await page.locator('a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href')).filter((h) => /^\/(play\/login|ref|owner|organiser)/.test(h ?? '')))).toEqual([]);
+  // The role logins are their own links.
+  await page.goto('/play/login');
   await expect(page.getByTestId('role-player')).toBeVisible();
   await page.getByTestId('role-owner').click();
   await expect(page).toHaveURL(/\/owner$/);
-  await page.goto('/play/login');
-  await page.getByTestId('role-staff').click();
-  await expect(page).toHaveURL(/\/organiser$/);
 
-  // 2. Live scores: /play/matches with the three live matches of Kolkata Open 2026.
+  // 2. Live scores: the home's ticker names the live courts, and PLAY opens the live matches of Kolkata Open 2026.
   await page.goto('/');
-  await shoot(page, info, 'ECO-003', 'live-scores', page.getByTestId('on-court-now'));
-  await page.getByTestId('home-live-scores').click();
-  await expect(page).toHaveURL(/\/play\/matches$/);
+  await settleHome(page);
+  const ticker = page.getByTestId('home-ticker');
+  for (const court of ['Court 1', 'Court 2', 'Court 3']) await expect(ticker).toContainText(court);
+  await shoot(page, info, 'ECO-003', 'live-ticker', ticker);
+  await page.getByTestId('pillar-play').click();
+  await expect(page).toHaveURL(/\/play$/);
+  await page.goto('/play/matches');
   for (const side of ['Sen / Mehta', 'Kapoor / Bose', 'Malhotra']) await expect(shown(page.getByText(side))).toBeVisible();
 
   // 3. The FLEXON home link returns to / from each information view and from /play.
@@ -40,6 +47,7 @@ test('ECO-003 Home links to the role logins and to live scores', async ({ page }
 
   // 4. Negative: no demo role picker and no text about demo data on /.
   await page.goto('/');
+  await settleHome(page);
   await expect(page.getByTestId('pillars-list')).toBeVisible();
   // The mock-only Demo dock (D-27; the Supabase build has none) is not part of the page: hide it before reading.
   await page.getByTestId('demo-dock').evaluateAll((els) => els.forEach((el) => ((el as HTMLElement).style.display = 'none')));

@@ -1,6 +1,6 @@
 import { Link, type Href } from 'expo-router';
-import { useRef, useState } from 'react';
-import { View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { View, type TextInputInstance } from 'react-native';
 
 import { ApiFailure, useApiMutation, type OutputOf } from '@/api/hooks';
 import { eco, type ServicePillar } from '@/copy/eco';
@@ -146,9 +146,14 @@ function ContactLinks() {
   );
 }
 
+/** A business chosen from outside the form (an Enquire tile on the home): `n` counts the choices, so the same one again counts. */
+export type EnquiryChoice = { pillar: ServicePillar; n: number };
+
 export type EnquiryFormProps = {
   /** The pillar the form starts on (an information view); null on the home, where it must be chosen. */
   pillar: ServicePillar | null;
+  /** Sets the pillar, shows the form again if it was sent, and puts the cursor in Name (D-33). */
+  choose?: EnquiryChoice | null;
   testID?: string;
 };
 
@@ -157,7 +162,7 @@ export type EnquiryFormProps = {
  * Checks every field before sending, sends once through `enquiries.create` (a repeat with the same
  * `clientId` is saved once), keeps what was typed when sending fails, and confirms what was sent.
  */
-export function EnquiryForm({ pillar, testID = 'enquiry-form' }: EnquiryFormProps) {
+export function EnquiryForm({ pillar, choose = null, testID = 'enquiry-form' }: EnquiryFormProps) {
   const [draft, setDraft] = useState<EnquiryDraft>(() => emptyEnquiry(pillar));
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [tried, setTried] = useState(false);
@@ -166,6 +171,22 @@ export function EnquiryForm({ pillar, testID = 'enquiry-form' }: EnquiryFormProp
   const [failure, setFailure] = useState<ApiFailure | null>(null);
   const sending = useRef(false);
   const create = useApiMutation('enquiries', 'create');
+  const nameInput = useRef<TextInputInstance>(null);
+  const resetSent = create.reset;
+  // A business chosen from outside: take it, and show the form again if it was sent.
+  const [taken, setTaken] = useState(0);
+  if (choose && choose.n !== taken) {
+    setTaken(choose.n);
+    setSent(null);
+    setDraft((d) => ({ ...d, pillar: choose.pillar }));
+    setErrors((e) => ({ ...e, pillar: undefined }));
+  }
+  useEffect(() => {
+    if (!choose) return;
+    resetSent();
+    const focus = setTimeout(() => nameInput.current?.focus(), 0);
+    return () => clearTimeout(focus);
+  }, [choose, resetSent]);
 
   const set = <K extends EnquiryField>(field: K, value: EnquiryDraft[K]) => {
     setDraft((d) => ({ ...d, [field]: value }));
@@ -235,6 +256,7 @@ export function EnquiryForm({ pillar, testID = 'enquiry-form' }: EnquiryFormProp
             autoComplete="name"
             textContentType="name"
             testID="enquiry-name"
+            inputRef={nameInput}
           />
         </View>
         <View className="md:flex-1">

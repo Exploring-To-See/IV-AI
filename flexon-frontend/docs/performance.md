@@ -73,3 +73,31 @@ The slim entry imports the package's internal files by path (`lib/module/...`). 
 | react-native-svg, TanStack Query | 15 KiB each | Needed |
 
 Also: TBT (about 1.3 to 1.8 s at 4x CPU) and LCP on `/play` (about 8.3 s on Fast 3G) both come from running the JavaScript before the live view can draw. Less JavaScript on the first load (the mock and Reanimated rows above) is the lever for both.
+
+## The new FLEXON home (D-33, 28 Nov)
+
+The home became the night match broadcast: four businesses, the Serve intro, picture loops and the ticker. Measured the same way as above (first-load JavaScript: the `<script src>` of the exported `index.html`, gzip level 9 and brotli 11; LCP and CLS: 390x844, DPR 2, 4x CPU, Fast 3G, cold, service worker blocked, gzip level 6 proxy, median of 3 cold loads, one round each). "Before" is the working tree just before this change (`dist-home2base*`), "after" is this change (`dist-home2*`, the builds of `DIST_DIR=dist-home2 npm run verify`).
+
+### First-load JavaScript of `/`
+
+| Build | Files | gzip | brotli |
+|---|---|---|---|
+| Before, Supabase | 19 | 608.9 KiB | 499.8 KiB |
+| **After, Supabase (production)** | 18 | **618.6 KiB** | 508.6 KiB |
+| Before, mock | 16 | 683.7 KiB | 558.9 KiB |
+| After, mock | 15 | 700.2 KiB | 566.9 KiB |
+
+The home's own route chunk grew from 3.5 to 13.9 KiB gzip (the stylesheet, the intro, the tiles, the ticker); the shared chunks moved by under 1 KiB. No animation library was added: the intro and the crawl use the Web Animations API, the flicker is CSS. One intermediate Supabase build of nearly the same code measured 624.6 KiB because its entry chunk came out 5 KiB larger (298.0 against 292.9 KiB); the final build's entry is the same as before, so treat about 5 KiB as build-to-build noise. The production build is inside the budget of about 620 KiB.
+
+Not in the first load: the four stills (539 KiB, loaded as the businesses arrive; PLAY's is also in the static page, below) and the four loops (1.8 MiB, `assets/video/home`), which load only after the intro, only on screen (20% visible), never under reduced motion or Save-Data, never for a Coming soon tile. The service worker no longer precaches `.mp4` files and leaves range requests to the network (a cache cannot store a 206), so the loops cost nothing until they play (`scripts/postexport-pwa.mjs`, `scripts/lib/sw-template.js`).
+
+### LCP and CLS at 390 (mock builds)
+
+| Route | Build | Load event | FCP | LCP | LCP element | CLS |
+|---|---|---|---|---|---|---|
+| `/` | before | 6,497 ms | 1,596 ms | 1,596 ms | the "FLEXON, the sports ecosystem" heading in the static page | 0.420 |
+| `/` | after | 7,244 ms | 1,612 ms | 3,428 ms | PLAY's still in the static page | **0.000** |
+
+- **CLS 0.420 to 0.000.** The first pass (the static export and hydration) is the final layout: the bar, four tile slots and the ticker have their sizes before any data is in, so nothing moves when the businesses and the ticker's facts arrive.
+- **LCP.** The new first screen is pictures, which come from `site.getHome` after hydration and the first read: with nothing in the static page, LCP was PLAY's picture at about 11.6 s (median of 3, measured during this change). The static page now draws the shipped PLAY still in the big tile under the unlit arena (96% dark, as the intro's first frame), which brings LCP to about 3.4 s; the tile shows the organiser's picture once the businesses are read. The cost is that still's 103 KiB downloading beside the scripts, which moves the load event by about 0.7 s.
+- The intro waits for the businesses, the fonts and the tile pictures (at most 900 ms after the data), then runs about 2.1 s.

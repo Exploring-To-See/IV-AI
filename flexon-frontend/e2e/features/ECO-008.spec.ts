@@ -1,16 +1,19 @@
 import { expect, test } from '@playwright/test';
 
 import { start, watchErrors } from './_browse';
-import { enquiriesAsOrganiser, fieldErrors, fillEnquiry, form, shoot, TEST_PERSON } from './_eco';
+import { enquiriesAsOrganiser, fieldErrors, fillEnquiry, form, settleHome, shoot, TEST_PERSON } from './_eco';
 
 test('ECO-008 The home enquiry band', async ({ page }, info) => {
   const errors = watchErrors(page);
-  // 1. Three bands in order: on now, the pillars, the enquiry band with the form.
+  // 1. In order (D-33): the four businesses, the ticker of what is on now, and below the fold the enquiry band with the form.
   await start(page, '/');
+  await settleHome(page);
   const ys: number[] = [];
-  for (const id of ['on-now', 'pillars', 'enquiry-band']) ys.push((await page.getByTestId(id).boundingBox())?.y ?? -1);
+  for (const id of ['pillars-list', 'home-ticker', 'enquiry-band']) ys.push((await page.getByTestId(id).boundingBox())?.y ?? -1);
   expect([...ys].sort((a, b) => a - b)).toEqual(ys);
   expect(new Set(ys).size).toBe(3);
+  // The first screen is the businesses and the ticker; the enquiry is below the fold.
+  expect(ys[2] ?? 0).toBeGreaterThanOrEqual(page.viewportSize()?.height ?? Infinity);
   await expect(page.getByTestId('enquiry-band').getByTestId('enquiry-form')).toBeVisible();
 
   // 4. Negative: the empty form shows an error on each required field, the pillar too, and saves nothing.

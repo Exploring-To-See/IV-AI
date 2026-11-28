@@ -24,6 +24,8 @@ export type FieldProps = InputBase & {
   /** Something fixed before the input (the +91 block). */
   prefix?: React.ReactNode;
   testID?: string;
+  /** The input itself, to focus it from outside (the home's Enquire tiles focus the enquiry's name). */
+  inputRef?: React.Ref<TextInputInstance>;
 };
 
 /** Label over a square input with a 1.5 px outline; hint or error under it. */
@@ -37,6 +39,7 @@ export function Field({
   multiline = false,
   prefix,
   testID,
+  inputRef,
   ...input
 }: FieldProps) {
   const { colors } = useTheme();
@@ -50,6 +53,7 @@ export function Field({
         {prefix}
         <TextInput
           {...input}
+          ref={inputRef}
           value={value}
           onChangeText={onChangeText}
           multiline={multiline}

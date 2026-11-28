@@ -94,8 +94,10 @@ for (const file of files.filter((name) => name.endsWith('.html'))) {
 // 4. Service worker ----------------------------------------------------------
 files = listFiles(distDir);
 const shells = findDynamicShells(files);
+// The home's picture loops (D-33) are not precached: they load only on screen, never under Save-Data.
 const precache = files.filter(
-  (file) => file !== '/sw.js' && !file.endsWith('.map') && file !== '/metadata.json',
+  (file) =>
+    file !== '/sw.js' && !file.endsWith('.map') && !file.endsWith('.mp4') && file !== '/metadata.json',
 );
 
 const hash = createHash('sha256');

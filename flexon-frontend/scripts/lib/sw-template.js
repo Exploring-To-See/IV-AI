@@ -138,6 +138,8 @@ async function networkFirst(request) {
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
+  // Video asks for byte ranges (the home's loops): the network answers those; a cache cannot store a 206.
+  if (request.headers.has('range')) return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 

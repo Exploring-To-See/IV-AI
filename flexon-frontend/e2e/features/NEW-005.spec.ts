@@ -1,37 +1,46 @@
 import { expect, test } from '@playwright/test';
 
-import { actor, flush, start, watchErrors } from './_browse';
-import { shoot } from './_eco';
+import { actor, start, watchErrors } from './_browse';
+import { settleHome, shoot } from './_eco';
 
-test('NEW-005 The home shows what is on now', async ({ page }, info) => {
+/** The ticker's facts in order, as [tag, text]: read from its first copy (the second is the crawl's repeat, hidden). */
+const facts = (page: import('@playwright/test').Page) =>
+  page
+    .getByTestId('home-ticker')
+    .locator('.fx-tick-list:not([aria-hidden]) li')
+    .evaluateAll((lis) => lis.map((li) => Array.from(li.children).map((c) => c.textContent ?? '')));
+
+// D-33: what is on now is the home's ticker, built from FLEXON PLAY's API (no invented numbers): the live tournament,
+// its live courts, today's matches played, and what is next with its entries.
+test('NEW-005 The home shows what is on now, from the live API', async ({ page }, info) => {
   const errors = watchErrors(page);
-  // 1. Before the pillars, Kolkata Open 2026 as live, with a link to /play/matches.
+  // 1. Kolkata Open 2026 is live: its day and venue, then its three live courts, then today's matches played.
   await start(page, '/');
-  const hero = page.getByTestId('home-hero');
-  await expect(hero.getByRole('heading', { name: 'Kolkata Open 2026' })).toBeVisible();
-  await expect(hero.getByText('Live', { exact: true })).toBeVisible();
-  const onNow = await page.getByTestId('on-now').boundingBox();
-  const pillars = await page.getByTestId('pillars').boundingBox();
-  expect(onNow && pillars && onNow.y < pillars.y).toBe(true);
-  await shoot(page, info, 'NEW-005', 'live');
-  await hero.getByRole('button', { name: 'Live matches' }).click();
-  await expect(page).toHaveURL(/\/play\/matches$/);
+  await settleHome(page);
+  const ticker = page.getByTestId('home-ticker');
+  await expect(ticker).toHaveAccessibleName('Live at FLEXON PLAY');
+  await expect.poll(() => facts(page).then((f) => f.some(([t]) => t === 'Today') && f.some(([t]) => t === 'Entries open'))).toBe(true);
+  const list = await facts(page);
+  const at = (tag: string) => list.findIndex(([t]) => t === tag);
+  expect(list[0]).toEqual(['Kolkata Open 2026', 'Day 3 of 4 · Flexon Arena, Salt Lake']);
+  expect(list.slice(1, 4).map(([t, s]) => [t, s?.split(' · ')[0]])).toEqual([
+    ['Live', 'Court 1'],
+    ['Live', 'Court 2'],
+    ['Live', 'Court 3'],
+  ]);
+  expect(list[4]?.[0]).toBe('Today');
+  expect(list[4]?.[1]).toMatch(/^\d+ of \d+ matches played$/);
+  // The ticker sits under the businesses, on the first screen.
+  const tick = await ticker.boundingBox();
+  const tiles = await page.getByTestId('pillars-list').boundingBox();
+  expect(tick && tiles && tick.y >= tiles.y + tiles.height - 1 && tick.y + tick.height <= (page.viewportSize()?.height ?? 0) + 1).toBe(true);
+  await shoot(page, info, 'NEW-005', 'ticker', ticker);
 
-  // 2. Diwali Doubles Bash 2026: Entries open, ₹1,400 per pair, 30 places left, linking to /play/t/diwali.
-  await page.goto('/');
-  const diwali = page.getByTestId('open-diwali');
-  await expect(diwali).toContainText('Diwali Doubles Bash 2026');
-  await expect(diwali).toContainText('Entries open');
-  await expect(page.getByTestId('open-diwali-fee')).toHaveText('₹1,400 per pair');
-  await expect(page.getByTestId('open-diwali-places')).toContainText('30 places left');
-  await shoot(page, info, 'NEW-005', 'entries-open', diwali);
-  await page.getByTestId('open-diwali-page').click();
-  await expect(page).toHaveURL(/\/play\/t\/diwali$/);
-  await page.goto('/');
-  await page.getByTestId('open-diwali-enter').click();
-  await expect(page).toHaveURL(/\/play\/enter\/diwali$/);
+  // 2. Next up: Diwali Doubles Bash 2026, with entries open: ₹1,400 per pair and 30 places left.
+  expect(list[at('Next up')]?.[1]).toMatch(/^Diwali Doubles Bash 2026 · in \d+ days$/);
+  expect(list[at('Entries open')]).toEqual(['Entries open', '₹1,400 per pair · 30 places left']);
 
-  // 3. A desk entry to Diwali: 29 places left after a reload.
+  // 3. A desk entry to Diwali: the ticker reads 29 places left, without a reload.
   const org = await actor(page, 'organiser');
   await org.call('entries', 'addAtDesk', {
     tournamentId: 'diwali',
@@ -44,9 +53,7 @@ test('NEW-005 The home shows what is on now', async ({ page }, info) => {
     isPaidAtDesk: true,
   });
   await org.close();
-  await flush(page);
-  await page.goto('/');
-  await expect(page.getByTestId('open-diwali-places')).toContainText('29 places left');
-  // 4. Nothing live and no entries open: covered by src/features/home/onNow.test.ts.
+  await expect.poll(async () => (await facts(page)).find(([t]) => t === 'Entries open')?.[1], { timeout: 10_000 }).toBe('₹1,400 per pair · 29 places left');
+  // 4. Nothing live and nothing next: covered by src/features/home/broadcast.test.ts (tickerOf).
   expect(errors).toEqual([]);
 });

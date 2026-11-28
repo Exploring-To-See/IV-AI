@@ -56,6 +56,7 @@ const fileOf = (url) => join(spaDir, decodeURIComponent(url.replace(/^\//, '')))
 // 2. The bundle, made safe to sit inside an inline <script>: no "</script", "<!--" or "<script" (they only occur
 //    in strings and regular expressions, where \x3C and <\/ mean the same), and ASCII only, so the page does not
 //    depend on the host declaring UTF-8. Asset URLs (/assets/...) become data URLs: the frame has no such path.
+//    That includes the home's four picture loops (D-33), which the page plays through blob URLs made from them.
 const mime = {
   png: 'image/png',
   jpg: 'image/jpeg',
@@ -64,10 +65,11 @@ const mime = {
   webp: 'image/webp',
   svg: 'image/svg+xml',
   ttf: 'font/ttf',
+  mp4: 'video/mp4',
 };
 let inlinedAssets = 0;
 let js = readFileSync(fileOf(scripts[0]), 'utf8').replace(
-  /"(\/assets\/[^"]+\.(png|jpe?g|gif|webp|svg))"/g,
+  /"(\/assets\/[^"]+\.(png|jpe?g|gif|webp|svg|mp4))"/g,
   (whole, url, ext) => {
     const file = fileOf(url);
     if (!existsSync(file)) return whole;
@@ -183,7 +185,7 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'index.html'), page);
 if (!process.argv.includes('--keep')) rmSync(spaDir, { recursive: true, force: true });
 console.log(
-  `build-artifact: ${join(outDir, 'index.html')} ${mb(statSync(join(outDir, 'index.html')).size)} (${inlinedAssets} images and ${FONTS.length} fonts inlined)`,
+  `build-artifact: ${join(outDir, 'index.html')} ${mb(statSync(join(outDir, 'index.html')).size)} (${inlinedAssets} images and loops, and ${FONTS.length} fonts inlined)`,
 );
 
 function asciiOnly(text) {

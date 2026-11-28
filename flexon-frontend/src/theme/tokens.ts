@@ -152,6 +152,32 @@ type StyleTokens = {
     easing: Record<'out' | 'inOut' | 'spring', readonly [number, number, number, number]>;
     pressScale: number;
   };
+  /**
+   * The FLEXON home as a night match broadcast (D-33, `docs/design/directions/home-v4`): the unlit arena, the
+   * floodlights, and the Serve intro's timings. Fixed in both themes, like `pillarArt`.
+   */
+  broadcast: {
+    colors: Record<'arena' | 'tile' | 'night' | 'flood' | 'hot' | 'shade' | 'bulbOff', string>;
+    /** How dark a tile's picture stays once settled: lit, or a coming-soon tile with its lights off. */
+    dark: { unlit: number; lit: number; soon: number };
+    /** The intro, in ms from its start (the README's table). */
+    intro: {
+      pop: number;
+      rise: number;
+      bug: number;
+      sweepLogo: number;
+      serve: number;
+      dock: number;
+      docked: number;
+      land: readonly [number, number, number, number];
+      arena: number;
+      ticker: number;
+    };
+    /** The ball's gravity curves (up out of a bounce, down into the next). */
+    gravity: { up: readonly [number, number, number, number]; down: readonly [number, number, number, number] };
+    /** The ticker's crawl, px per second. */
+    crawl: number;
+  };
 };
 
 // ---------------------------------------------------------------------------
@@ -349,6 +375,39 @@ const original = {
     },
     pressScale: 0.97,
   },
+  broadcast: {
+    colors: {
+      /** The dark arena of the intro and the darkness over an unlit picture. */
+      arena: '#03050A',
+      /** A tile before its picture is in. */
+      tile: '#070A12',
+      /** The home's canvas at night (dark theme). */
+      night: '#06080C',
+      /** Cool LED floodlight white. */
+      flood: '#F0F4FF',
+      /** The hot copy of the type under a light sweep. */
+      hot: '#FFFFF4',
+      /** Shadows, the vignette and the coming-soon chip's glass. */
+      shade: '#000000',
+      /** A floodlight that is off (coming soon). */
+      bulbOff: '#4B5059',
+    },
+    dark: { unlit: 0.96, lit: 0.12, soon: 0.46 },
+    intro: {
+      pop: 0,
+      rise: 80,
+      bug: 200,
+      sweepLogo: 400,
+      serve: 620,
+      dock: 640,
+      docked: 940,
+      land: [880, 1050, 1220, 1390],
+      arena: 1440,
+      ticker: 1520,
+    },
+    gravity: { up: [0.33, 1, 0.68, 1], down: [0.32, 0, 0.67, 0] },
+    crawl: 46,
+  },
 } as const satisfies StyleTokens;
 
 /** Every registered style. Add a block with the same shape to add a style. */
@@ -373,6 +432,9 @@ export const semanticColorNames = Object.keys(colors.light) as SemanticColorName
 export const staticColors = active.staticColors;
 
 export const pillarArt = active.pillarArt;
+
+/** The FLEXON home's night broadcast: arena colours, floodlights, intro timings (D-33). */
+export const broadcast = active.broadcast;
 
 export type PillarName = keyof typeof pillarArt;
 

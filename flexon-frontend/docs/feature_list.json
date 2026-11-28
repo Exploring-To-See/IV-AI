@@ -1124,11 +1124,12 @@
       "SYS-008"
     ],
     "acceptance": [
-      "1. In a new browser session open /: there is no splash (D-12, D-19, APPROVED rule 2); the FLEXON home loads straight into its content, the what is on now band, the four pillars and the enquiry band (NEW-005, ECO-002, ECO-008), with no intro screen and no action needed.",
-      "2. Nothing animates on first open: read document.getAnimations() and take a screenshot at 100, 500 and 1500 ms after load: the screenshots show the same content, and no animation runs except the Live dot pulse that D-19 keeps; no bouncing ball, brand moment, hero rally, line draw-in or band sweep appears.",
-      "3. Go to /play and back to / in the same session, then reload /: the home content is shown at once each time, as on the first open.",
-      "4. Negative: with reduced motion emulated, a new session shows the same home content at once and nothing moves.",
-      "5. Negative: opening /play first in a new session shows the Sports Hub home at once, with no splash or brand moment over it (C-10, D-12)."
+      "0. Superseded by D-31 and D-33: Intro: the night match broadcast Serve intro, about 2 seconds, once per visit, skippable (D-31, D-33). The title is the prototype's (feature inventory); these steps are what is built.",
+      "1. In a new browser session open /: the intro plays (dark arena, the ball served from the FLEXON mark bounces into each business tile and that tile's floodlights come on) and the settled screen shows within about 2.5 seconds.",
+      "2. Reload in the same session: the intro does not play again; the settled screen shows at once.",
+      "3. In a new session, tap the page or press a key (or the Skip intro control) during the intro: it ends at once on the settled screen and no tile is opened.",
+      "4. With reduced motion on: no intro, nothing moves, and no picture loop is loaded.",
+      "5. Screenshots of an intro frame and the settled screen at 390, 768 and 1440 px, light and dark."
     ],
     "status": "todo",
     "evidence": null,
@@ -1189,10 +1190,11 @@
       "OWN-001"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /: a log-in entry leads to /play/login, and from there the player, team owner (/owner) and organiser or referee (/organiser) logins are reached.",
-      "2. A live-scores link on / opens /play/matches with the three live matches of Kolkata Open 2026.",
-      "3. From /builds, /events, /venues and /play, the FLEXON home link returns to /.",
-      "4. Negative: / offers no demo role picker and no text about demo data."
+      "0. Superseded by D-31 and D-33: Home carries no role logins; Play links back to FLEXON home (D-31). The title is the prototype's (feature inventory); these steps are what is built.",
+      "1. Open /: there is no log-in entry and no link to /owner, /organiser or /ref; referees, captains and organisers use their own links.",
+      "2. Enter PLAY on / opens /play.",
+      "3. From /play (side rail from 1024 px, or the menu below it), FLEXON home returns to /.",
+      "4. Nothing on / mentions demo data (the mock-only Demo dock aside)."
     ],
     "status": "todo",
     "evidence": null,
@@ -5447,17 +5449,18 @@
     "id": "NEW-005",
     "view": "home",
     "route": "/",
-    "title": "FLEXON home shows what is on now: the live tournament, or entries open with fee and places left",
+    "title": "Home ticker of real facts: live courts, matches played, entries open with fee and places left; Pause stops all motion (D-33)",
     "phase": 8,
     "deps": [
       "ECO-002",
       "PLAY-003"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /: before the pillars, a band names Kolkata Open 2026 as live with a link to /play/matches.",
-      "2. The same band names Diwali Doubles Bash 2026 with \"Entries open\", ₹1,400 per pair and 30 places left, linking to /play/t/diwali.",
-      "3. Through the test hook add a desk entry to Diwali: the band reads 29 places left after a reload.",
-      "4. Edge (component test): with nothing live and no entries open, the band is not shown and the pillars come first."
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday. Open /: the ticker names Kolkata Open 2026, Day 3 of 4, each live court with its match, and '19 of 42 matches played'.",
+      "2. The ticker names Diwali Doubles Bash 2026 with 'Entries open', ₹1,400 per pair and 30 places left.",
+      "3. Through the test hook add a desk entry to Diwali: the ticker shows 29 places left without a reload.",
+      "4. Press Pause: the crawl, the picture loops and the floodlight flicker stop; press Play: they resume.",
+      "5. Every fact comes from the API; nothing is invented."
     ],
     "status": "todo",
     "evidence": null,
@@ -6806,7 +6809,7 @@
     "id": "ECO-008",
     "view": "home",
     "route": "/",
-    "title": "FLEXON home third band: enquiry with WhatsApp and call links (D-12 three-band home)",
+    "title": "FLEXON home enquiry band below the four businesses, with WhatsApp and call links",
     "phase": 8,
     "deps": [
       "ECO-002",
@@ -6814,10 +6817,10 @@
       "NEW-005"
     ],
     "acceptance": [
-      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Open /: the page has three bands: what is on now, the four pillars, and an enquiry band with the enquiry form, a WhatsApp link and a call link.",
-      "2. The pillar has no preset on / and must be chosen; send a valid enquiry with the pillar Venues: a confirmation is shown and the organiser's enquiry list (test hook) holds it with the pillar Venues.",
-      "3. The WhatsApp link is a wa.me link and the call link a tel: link to the number set for Flexon, each with an accessible name.",
-      "4. Negative: sending the empty form shows an error on each required field and saves nothing."
+      "1. Open / and scroll below the four tiles: the only band is the enquiry band with the enquiry form, a WhatsApp link and a call link.",
+      "2. Enquire on a business tile scrolls to the form with that business chosen.",
+      "3. Send a valid enquiry for Venues: a confirmation shows and the organiser's enquiry list has it.",
+      "4. The WhatsApp link waits for the number from Ishan (fixme until then)."
     ],
     "status": "todo",
     "evidence": null,

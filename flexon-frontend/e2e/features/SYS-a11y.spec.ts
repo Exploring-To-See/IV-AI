@@ -11,6 +11,7 @@ import path from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
+import { settleHome } from './_eco';
 import { loginOrganiser } from './_org';
 import { ownerLogin } from './_owner';
 import { go, start } from './_play';
@@ -60,6 +61,8 @@ async function sweep(page: Page, role: string, routes: readonly string[], width:
   const all: Found[] = [];
   for (const route of routes) {
     if (page.url() !== new URL(route, page.url()).href) await go(page, route);
+    // The home's intro (D-33) plays once per visit: scan the settled screen.
+    if (route === '/') await settleHome(page);
     all.push(...(await scan(page, route)));
   }
   if (process.env.A11Y_OUT) {

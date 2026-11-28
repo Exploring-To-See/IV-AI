@@ -17,7 +17,7 @@ import {
 } from '@/ui';
 
 import { Column, EcoShell, pillarClass } from './EcoShell';
-import { EnquiryForm } from './EnquiryForm';
+import { EnquiryForm, type EnquiryChoice } from './EnquiryForm';
 
 /** A solid fill in the pillar's court surround colour (the court art's own token), behind the header. */
 function PillarFill({ pillar }: { pillar: ServicePillar }) {
@@ -232,11 +232,14 @@ function Photos({ pillar }: { pillar: ServicePillar }) {
 /** The enquiry band: heading on the left from 1024, the form on the right, a muted court at its foot. */
 export function EnquiryBand({
   pillar,
+  choose,
   title,
   sub,
   testID = 'enquiry-band',
 }: {
   pillar: ServicePillar | null;
+  /** The home's Enquire tiles: the business chosen (D-33). */
+  choose?: EnquiryChoice | null;
   title: string;
   sub: string;
   testID?: string;
@@ -262,7 +265,7 @@ export function EnquiryBand({
           </Text>
         </View>
         <View className="lg:flex-1">
-          <EnquiryForm pillar={pillar} />
+          <EnquiryForm pillar={pillar} choose={choose} />
         </View>
       </Column>
     </View>

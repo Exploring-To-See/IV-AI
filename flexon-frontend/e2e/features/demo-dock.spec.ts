@@ -5,6 +5,7 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 
+import { settleHome } from './_eco';
 import { evidence, start, watchErrors } from './_play';
 
 async function dock(page: Page, testID: string): Promise<void> {
@@ -18,6 +19,8 @@ test('Demo dock: one-tap roles, each lands in its own view', async ({ page }, in
   test.setTimeout(120_000);
   const errors = watchErrors(page);
   await start(page, '/');
+  // The home's intro (D-33) skips on a tap without opening anything: let it settle before tapping the dock.
+  await settleHome(page);
   await expect(page.getByTestId('demo-dock')).toBeVisible();
   await page.getByTestId('demo-dock').click();
   await expect(page.getByTestId('demo-intro')).toContainText('Nothing is sent to anyone');
@@ -61,6 +64,8 @@ test('Demo dock: Go to jumps to views', async ({ page }) => {
   test.setTimeout(120_000);
   const errors = watchErrors(page);
   await start(page, '/');
+  // The home's intro (D-33) skips on a tap without opening anything: let it settle before tapping the dock.
+  await settleHome(page);
   // Organiser and owner views ask a visitor to log in, so the role comes first.
   const jumps: [string, RegExp][] = [
     ['demo-go-play-kolkata', /\/play\/t\/kol26$/],

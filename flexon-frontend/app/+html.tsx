@@ -31,6 +31,16 @@ try {
   if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
 } catch (e) {}`;
 
+// The FLEXON home's intro (D-33) plays once per visit: until the script decides, a first visit's home keeps the
+// mark, the plates and the ticker hidden, so the static page does not flash the settled screen before the intro.
+// Keep the key in step with INTRO_KEY in src/features/home/Broadcast.web.tsx.
+const holdHomeIntro = `
+try {
+  if (location.pathname === '/' && window.sessionStorage.getItem('flexon/home-intro') !== '1' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.documentElement.setAttribute('data-fx-intro', 'pending');
+} catch (e) {}`;
+
 export default function Root({ children }: PropsWithChildren) {
   const { htmlAttributes, bodyAttributes, headNodes, bodyNodes } = useServerDocumentContext();
   return (
@@ -49,6 +59,7 @@ export default function Root({ children }: PropsWithChildren) {
         />
         <title>FLEXON</title>
         <script dangerouslySetInnerHTML={{ __html: applySavedTheme }} />
+        <script dangerouslySetInnerHTML={{ __html: holdHomeIntro }} />
         <ScrollViewStyleReset />
         {process.env.NODE_ENV === 'production' ? (
           <script dangerouslySetInnerHTML={{ __html: registerServiceWorker }} />

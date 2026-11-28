@@ -21,9 +21,9 @@ Sources gathered:
 | A. Flexon sign-off on values the build chose | 14 | 11 |
 | B. Behaviour defaults from the state machines | 10 | 5 |
 | C. Rules not modelled | 11 | 0 |
-| D. Backend engineer | 15 | 13 |
+| D. Backend engineer | 16 | 13 |
 | E. UI follow-ups (for the UI builders, not the backend) | 9 | 0 |
-| **Total open** | **59** | **29** |
+| **Total open** | **60** | **29** |
 
 Section F lists the 37 audit questions of `docs/00-audit.md` section 11. 33 are answered, by a decision or by a built default. 3 are open and carried into A: 11 as A-01, 28 (half answered) as A-12, and 30 as A-14. Question 20 is built as its default and only waits for Flexon to confirm it. Of the 24 questions in `docs/questions-log.md`, 23 are answered and 1 is open (24, carried into A as A-13). Two of the twelve state machine open points are answered (8 and 10); the other ten are in B.
 
@@ -102,6 +102,7 @@ From the Supabase stub, the schema draft and the security review. These are deci
 | D-13 | The `system.now` stub reads `app_settings.time_zone`, every other stub reads `settings` | One `settings` table with a `venue` key | schema TODO | later |
 | D-14 | Both adapters are in the bundle (`src/api/index.ts`, "shortcut", HRD-002) | Split them with a build-time import once the mock's size shows in the performance budget | `src/api/index.ts` | later |
 | D-15 | Supabase auth shares one session across tabs by default; decide whether the referee court login should be per tab | The mock keeps one session per tab (`src/api/mock/README.md`, matchday D2 and D3), so one browser can be organiser, referee, owner and player at once. On Supabase a referee who logs in on a shared laptop replaces the organiser's session in every tab: either keep it (one person per browser) or keep the referee's court session per tab (session storage) | matchday report D2, D3 | before launch |
+| D-16 | Loop upload: the FLEXON home's picture loops (D-33) are fixed files per business (`assets/video/home`), shown only while the business still has its shipped still; an organiser's new picture switches its loop off | A `loop` field on each business: a `site_video` media purpose (short muted MP4, an upload size and length limit, a poster from the picture), `site.updateBusiness` taking a `loopId`, logged as a `site_edit` like the other fields. Until then the loops are web app assets | `docs/design/directions/home-v4/README.md` ("Loop (future field)"), `src/features/home/loops.web.ts` | later |
 
 ## E. UI follow-ups (for the UI builders, not the backend)
 

@@ -7,14 +7,14 @@ import type { BusinessRecord } from './schema';
 /**
  * The FLEXON home (D-31): the four businesses of `reference/docs/ecosystem.jpg`, in its order, with its lines.
  * PLAY's line drops the image's "App" (L-15) and names live scores. PLAY is active; BUILDS, EVENTS and VENUES
- * take enquiries (L-01). Each has its picture (`docs/design/directions/home-v3/photos`, copied into
- * `assets/images/home`) as a seed photo of the organiser.
+ * take enquiries (L-01). Each has its picture (the night stills of `docs/design/directions/home-v3/photos`, D-33, copied
+ * into `assets/images/home`) as a seed photo of the organiser.
  */
 const BUSINESSES: { key: BusinessKey; title: string; line: string; status: BusinessRecord['status']; bytes: number }[] = [
-  { key: 'play', title: 'FLEXON PLAY', line: 'Tournaments, player profiles, registrations, live scores and rankings.', status: 'active', bytes: 72_796 },
-  { key: 'builds', title: 'FLEXON BUILDS', line: 'Sports court construction, design, flooring, lighting and infrastructure.', status: 'enquire', bytes: 152_514 },
-  { key: 'events', title: 'FLEXON EVENTS', line: 'Tournament planning, leagues, competitions and sports events.', status: 'enquire', bytes: 137_020 },
-  { key: 'venues', title: 'FLEXON VENUES', line: 'Venue listings, court discovery, bookings and venue partnerships.', status: 'enquire', bytes: 108_154 },
+  { key: 'play', title: 'FLEXON PLAY', line: 'Tournaments, player profiles, registrations, live scores and rankings.', status: 'active', bytes: 105_184 },
+  { key: 'builds', title: 'FLEXON BUILDS', line: 'Sports court construction, design, flooring, lighting and infrastructure.', status: 'enquire', bytes: 168_018 },
+  { key: 'events', title: 'FLEXON EVENTS', line: 'Tournament planning, leagues, competitions and sports events.', status: 'enquire', bytes: 143_216 },
+  { key: 'venues', title: 'FLEXON VENUES', line: 'Venue listings, court discovery, bookings and venue partnerships.', status: 'enquire', bytes: 122_376 },
 ];
 
 /** The seed picture of a business is the photo with this id; its URL comes from `site-photos` (the file where it is served). */

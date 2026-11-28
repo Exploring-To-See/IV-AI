@@ -19,6 +19,19 @@ export async function shoot(page: Page, info: TestInfo, feature: string, name: s
   await evidence(page, info, feature, name);
 }
 
+/**
+ * The FLEXON home's intro (D-33) plays once per visit (per tab). Waits for the home to decide, skips a running
+ * intro with its Skip control, and waits for the settled screen. A tab that has seen it, or reduced motion, is
+ * settled at once.
+ */
+export async function settleHome(page: Page): Promise<void> {
+  const fx = page.getByTestId('home-broadcast');
+  await expect(fx).toHaveAttribute('data-phase', /^(waiting|intro|settled)$/, { timeout: 15_000 });
+  if ((await fx.getAttribute('data-phase')) !== 'settled') await page.getByTestId('intro-skip').click({ timeout: 5000 }).catch(() => undefined);
+  await expect(fx).toHaveAttribute('data-phase', 'settled', { timeout: 5000 });
+  await expect(page.getByTestId('pillar-play')).toBeVisible({ timeout: 10_000 });
+}
+
 export const form = (page: Page) => page.getByTestId('enquiry-form');
 
 export async function fillEnquiry(page: Page, v: Partial<EnquiryValues>): Promise<void> {

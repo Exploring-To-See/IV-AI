@@ -59,6 +59,14 @@ test('the one-file artifact runs from a deep path under the artifact CSP', async
   await page.goto('/x/y/z/index.html#tools');
   await expect(page.getByTestId('flexon-home')).toBeVisible({ timeout: 20_000 });
   expect(new URL(page.url()).pathname).toBe('/');
+  // The home's intro (D-33) plays once per visit: skip it with its control; the loops then play from the inlined files.
+  const fx = page.getByTestId('home-broadcast');
+  await expect(fx).toHaveAttribute('data-phase', /^(waiting|intro|settled)$/, { timeout: 20_000 });
+  if ((await fx.getAttribute('data-phase')) !== 'settled') await page.getByTestId('intro-skip').click({ timeout: 5000 }).catch(() => undefined);
+  await expect(fx).toHaveAttribute('data-phase', 'settled');
+  await expect
+    .poll(() => page.evaluate(() => Array.from(document.querySelectorAll('video')).filter((v) => !v.paused && v.readyState >= 2).length), { timeout: 15_000 })
+    .toBeGreaterThan(0);
   const family = await page
     .getByTestId('flexon-home')
     .evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family));

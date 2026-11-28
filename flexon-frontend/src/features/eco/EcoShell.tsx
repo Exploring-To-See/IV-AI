@@ -108,13 +108,15 @@ export type EcoShellProps = {
   children: ReactNode;
   scrollRef?: Ref<ScrollViewInstance>;
   testID?: string;
+  /** No top bar and no footer: the view draws its own (the FLEXON home's broadcast bar, D-33). */
+  bare?: boolean;
 };
 
 /**
  * The frame of the FLEXON home and the three information views: the black top bar with FLEXON (home) and
  * Log in or the account, one scrolling page, and a footer that links every pillar.
  */
-export function EcoShell({ title, children, scrollRef, testID }: EcoShellProps) {
+export function EcoShell({ title, children, scrollRef, testID, bare = false }: EcoShellProps) {
   const router = useRouter();
   const { session } = useSession();
   return (
@@ -122,21 +124,23 @@ export function EcoShell({ title, children, scrollRef, testID }: EcoShellProps) 
       <Head>
         <title>{title}</title>
       </Head>
-      <AppBar
-        variant="home"
-        testID="eco-appbar"
-        user={session ? { name: session.displayName } : undefined}
-        onHome={() => router.navigate('/')}
-        onLogin={() => router.navigate('/play/login')}
-        onAccount={() =>
-          router.navigate(session ? (roleHome[session.role] ?? '/play/me') : '/play/login')
-        }
-      />
+      {bare ? null : (
+        <AppBar
+          variant="home"
+          testID="eco-appbar"
+          user={session ? { name: session.displayName } : undefined}
+          onHome={() => router.navigate('/')}
+          onLogin={() => router.navigate('/play/login')}
+          onAccount={() =>
+            router.navigate(session ? (roleHome[session.role] ?? '/play/me') : '/play/login')
+          }
+        />
+      )}
       <ScrollView ref={scrollRef} className="flex-1" contentContainerClassName="min-h-full">
         <View role="main" className="flex-1">
           {children}
         </View>
-        <Footer />
+        {bare ? null : <Footer />}
       </ScrollView>
     </View>
   );
