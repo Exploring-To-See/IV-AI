@@ -2,7 +2,7 @@
 
 The conductor (main session) keeps this file current. A fresh session reads it first, then `CLAUDE.md`, then `docs/decisions.md`.
 
-Last update: 28 Nov 2026, all views built; matchday simulation run; fixing its defects; hardening running.
+Last update: 28 Nov 2026, late: prototype 1 frontend complete. 243 of 247 features verified, matchday simulation 8 of 8, hardening done, handover refreshed.
 
 ## Where we are
 
@@ -13,14 +13,14 @@ Last update: 28 Nov 2026, all views built; matchday simulation run; fixing its d
 | 2 Harness | done | `CLAUDE.md`, five agents in `.claude/agents/flexon-*.md`, Stop hook, `scripts/verify.sh`, `docs/feature_list.json` (209 features, 29 of them proposed; `node scripts/check-feature-list.mjs`), `docs/feature-graph.md`, `docs/state-machines.md`. |
 | 3 Foundation | done | Scaffold, engines with the official rules (637 tests), contract and mock (137 methods), media API, hooks, tokens and kit with `/_catalogue`. verify 962 tests. |
 | Design gate (L-16) | done | Approved: round 2 style Original+ (D-17). Law: `docs/design/APPROVED.md`. Review page: https://claude.ai/artifact/EZJ9x3yg3aUZTMvCVgkSZw. Unfinished alternative styles parked in `docs/design/directions/v2/v2-styles-wip.html`. |
-| 4 Play | built, final QA pending | Browse views and match, entry and account views built with evidence in `docs/evidence/`. Open: PLAY-032 step 5 (no message for an entry waiting for a partner), PLAY-037 step 3 (theme persistence, being fixed by the owner builder), re-run of PLAY-012, PLAY-013, PLAY-014, PLAY-041 and NEW-007 after the D-21 wording. Design critique not run yet. |
-| 5 Referee | building | Referee builder (DIST_DIR=dist-ref). |
-| 6 Organiser | building | Three builders: ops (shell, Today, match control, entries, setup), create (list, wizard with photos, registration page, overview), run (players, teams, draw, schedule, league). |
-| 7 Team owner | building | Owner builder, plus the theme persistence fix. |
-| 8 Ecosystem | building | FLEXON home, Builds, Events, Venues, enquiries. |
-| 9 Matchday simulation | run, fixes in progress | `e2e/matchday/`, report `docs/evidence/_matchday/report.md`: 7 of 8 steps pass at 390 and 1440. Fixing D1 (tie move alerts followers), D2/D3 (one role's tab must not sign out another: per-tab session in the mock), D4 (schedule date), D5 (hydration error). |
-| 10 Hardening | running | Accessibility (axe), performance budget, native readiness (DIST_DIR=dist-hard). |
-| 11 Handover | drafted | `HANDOVER.md`, PDF `docs/handover/FLEXON-handover-prototype-1.pdf`; review artifact with a link per role (D-30), `docs/handover/artifact.md`. To regenerate after phases 9 and 10. |
+| 4 Play | done | 56 of 56 `play` features verified (browse, tournament, match centre, entry and checkout, log in, alerts, Me, rules guide). D-28 "Not rated yet" built. Final critique fix: form errors clear on change in Me (D-34). |
+| 5 Referee | done | 23 of 23 `referee` features verified: PIN login with escalating lockout, pre-match check, scoring with the official rules, time-outs, penalties, end changes, Undo and Undo to, offline queue and sync, takeover with the PIN, slide to confirm. |
+| 6 Organiser | done | 84 of 84 `organiser` features verified, including the home editor ORG-HOME (`/organiser/setup/home`). Final critique fixes: wizard step labels and segments at 390, errors clear in Teams and the form builder, court view at 1440, one point-difference column (D-34). |
+| 7 Team owner | done | 17 of 17 `owner` features verified: next tie, lineup window, lineup, squad, fixtures and table, team fee and receipts, own team only. |
+| 8 Ecosystem | done | New FLEXON home built and approved (D-31 to D-33): four businesses first, night match broadcast intro, 5-second picture loops (re-cut to a 125 ms seam, D-34), live ticker of real facts, organiser-edited businesses that reach Builds, Events, Venues, the Play rail and the enquiry form. Pictures and loops made with HeyGen, 24 credits. `home` 5 of 5 and `builds`, `events`, `venues` 1 of 1 each verified. CLS on `/` 0.42 to 0. ECO-008's WhatsApp number still pending from Ishan. |
+| 9 Matchday simulation | done | 8 of 8 steps pass at 390 and 1440 (`docs/evidence/_matchday/results-*.json`) after fixing D1 (a tie move alerts players and followers), D2 and D3 (one session per tab in the mock), D4 (schedule day labels), D5 (hydration error). MD-001 to MD-006 verified. |
+| 10 Hardening | done | Accessibility: axe on 22 routes at 390 and 1440, light and dark, 0 serious or critical (`docs/accessibility.md`). Performance: Supabase first load 619 KiB gz against about 620, CLS 0 on `/`, LCP 3.4 s at 390 on Fast 3G with 4x CPU (`docs/performance.md`). Native readiness: iOS and Android bundles build, not run on a device (`docs/native-readiness.md`). Final full suite: 703 passed, 6 failed against the pre-fix build, 17 skipped; the 6 passed on the fixed build (targeted run, 92 passed, 0 failed). Unit tests: 1,203 in 77 suites. Final design critique: no P0, 9 P1s, all fixed (D-34). |
+| 11 Handover | done | `HANDOVER.md` and `docs/handover/FLEXON-handover-prototype-1.pdf` refreshed to the final state: features per view, final results, review links, the new home, part 2 with the `site` namespace and the deploy and Supabase steps, part 3 with the home questions. Review web app with a link per role (D-30): https://claude.ai/artifact/DkDv23Rq3abqymZwkL6paA (`docs/handover/artifact.md`). Not built: NEW-011, NEW-012, NEW-029; HRD-004 at three sizes (A-14). Next: the engineer answers part 2. |
 
 ## Skills (IV-AI kits)
 Installed and used: superpowers set (`brainstorming`, `writing-plans`, `test-driven-development`, `systematic-debugging`, `requesting-code-review`, `verification-before-completion`, `subagent-driven-development`), `frontend-design`, `ui-ux-pro-max`, `design-dna`, `impeccable`, `emil-design-eng` (Emil Kowalski), agent-skills (`api-and-interface-design`, `performance-optimization`), `diagram-design`, `security-best-practices`, `ponytail`.
@@ -42,3 +42,4 @@ Asked so far: see `docs/questions-log.md` (target at least 50). Open questions w
 - 27 Nov, evening: Original+ approved (D-17); waitlist rule answered (D-18). Mock backend done (`bbdbcd8`).
 - 28 Nov: official rulebooks and analysis (D-20); motion rule (D-19); tie-breaks and late arrival official (D-21, D-22); rules gaps in scope (D-23); photos and registration link (D-25); coverage check, 246 features; ten extras (D-26). Play built. DIST_DIR for parallel builds. Six builders running.
 - 28 Nov, later: review artifact published (D-27). Ishan asked for a separate link per role with no demo feel: one artifact, a plain-hash link per role, no dock on them, `#tools` for the dock (D-30). Matchday simulation reported; defects being fixed.
+- 28 Nov, late: matchday fixes D1 to D5, simulation 8 of 8; hardening done (axe 0 serious or critical, Supabase first load 619 KiB gz, native bundles build); new FLEXON home approved and built (D-31 to D-33), with organiser editing and HeyGen pictures and loops (24 credits); final full suite and final design critique, fixes D-34; 243 of 247 features verified. Handover and its PDF refreshed to the final state.

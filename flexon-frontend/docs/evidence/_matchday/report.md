@@ -35,3 +35,6 @@ Setup: one browser context, five tabs sharing one mock store: organiser, players
 
 ## Scope
 Steps 4 and 5 use the seed league tie `tie-03`. Not covered here: keyboard checks, touch-target measurement, 768 width. Screenshots: 148 PNGs (37 states × 2 widths × light and dark) as `<step>-<role>__<390|1440>-<light|dark>.png` in this folder.
+
+## Final run (after the fixes)
+After D1 to D5 were fixed (one session per tab, tie-move alerts to players and followers once per view, schedule day labels, hydration error), `PORT=4991 DIST_DIR=dist-fix npx playwright test e2e/matchday --project=phone-390 --project=desktop-1440 --workers=1 --trace off` passed 2 of 2: **8 of 8 steps at 390 and 1440**, no console errors, no landings on the wrong page. Raw results: `results-390.json`, `results-1440.json`. D6 (Demo dock covering content) is closed by D-30 (no dock on the role links) and the phone header dock (gear only).

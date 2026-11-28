@@ -48,3 +48,6 @@ D-30: the role links show **no Demo dock**; each role signs in by its real flow,
 ## What the demo keeps
 
 The demo backend keeps its data in the browser (IndexedDB, else memory). A reload starts again from where the reviewer left off; **Reset the demo** goes back to the start. Nothing is sent to anyone and no money moves.
+
+## Limits of the artifact viewer
+The claude.ai artifact viewer gives pages no download permission, so exports (CSV, calendar files, receipts) do nothing inside it; they work in the real deploy. A reload starts again at the link's view (the data is kept). Separate artifacts do not share data; all role links are the same page so they do.
