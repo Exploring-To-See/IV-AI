@@ -2,12 +2,14 @@
  * The hooks views use, over the mock: typed reads and failures, realtime patching the cache, optimistic
  * writes, the session kept on the device, follows before and after login, and the scorer's queue.
  */
+import { z } from 'zod';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 
 import { MergeFollowsInputSchema, SessionSchema } from '../../../contract';
 import { createMemoryStorage } from '../../../storage/memory';
 import { AARAV, type TestMock, createTestMock, must } from '../../mock/__tests__/harness';
+import { deviceIdOf } from '../rally-queue';
 import { ApiFailure, ApiProvider, createQueryClient, queryKeys, useApiInfiniteQuery, useApiMutation, useApiQuery, useFollows, useRallyQueue, useSession } from '..';
 
 const made: ReturnType<typeof createQueryClient>[] = [];
@@ -173,5 +175,36 @@ describe('useRallyQueue', () => {
     await waitFor(() => expect(scorer.result.current).toMatchObject({ status: 'synced', savedCount: 0, sentCount: 2 }));
     expect((await must(mock.api.matches.get({ matchId: 'm101' }))).eventCount).toBe(57);
     await scorer.unmount();
+  });
+
+  it('makes one device id on a fresh device, so a reload keeps the saved rallies and the scorer (P0 regression)', async () => {
+    const mock = createTestMock();
+    await mock.referee(1);
+    const { wrapper, storage } = setUp(mock);
+    const claims = jest.spyOn(mock.client.scoring, 'claim');
+    const first = await renderHook(() => useRallyQueue({ matchId: 'm101', court: 1 }), { wrapper });
+    await waitFor(() => expect(first.result.current).toMatchObject({ isReady: true, status: 'online' }));
+    await act(async () => mock.controls.network.setOffline(true));
+    await waitFor(() => expect(first.result.current.status).toBe('offline'));
+    await act(async () => void (await first.result.current.tap({ type: 'rally', winner: 0 })));
+    await act(async () => void (await first.result.current.tap({ type: 'rally', winner: 1 })));
+    await first.unmount();
+
+    // The reload: the same device storage, a new scorer. Same id, so the queue is read back and the lock is its own.
+    const kept = await storage.get('api/device-id', z.string());
+    const second = await renderHook(() => useRallyQueue({ matchId: 'm101', court: 1 }), { wrapper });
+    await waitFor(() => expect(second.result.current).toMatchObject({ isReady: true, status: 'offline', savedCount: 2, isReadOnly: false }));
+    await act(async () => mock.controls.network.setOffline(false));
+    await waitFor(() => expect(second.result.current).toMatchObject({ status: 'synced', savedCount: 0, isReadOnly: false }));
+    expect(new Set(claims.mock.calls.map(([input]) => input.deviceId))).toEqual(new Set([kept]));
+    await second.unmount();
+  });
+
+  it('answers every concurrent caller with the one id it saved first', async () => {
+    const storage = createMemoryStorage();
+    const slow: typeof storage = { ...storage, get: async (key, schema) => (await new Promise((resolve) => setTimeout(resolve, 5)), storage.get(key, schema)) };
+    const ids = await Promise.all([deviceIdOf(slow), deviceIdOf(slow), deviceIdOf(slow)]);
+    expect(new Set(ids).size).toBe(1);
+    expect(await storage.get('api/device-id', z.string())).toBe(ids[0]);
   });
 });

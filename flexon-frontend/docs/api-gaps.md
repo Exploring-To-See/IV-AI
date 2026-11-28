@@ -36,6 +36,15 @@ Collected by the conductor from each builder's report. A contract-keeper pass fi
 - [ ] Enquiries have no "new" flag (Setup row counts all received).
 - [ ] With the ticker off, the seed shows referees as offline (seed heartbeat).
 
+## Organiser: running tabs
+- [ ] Organiser methods to list players with mobiles, edit a player and change a player's mobile (ORG-064 editing failed).
+- [ ] Teams by owner read (the directory matches owners by name today).
+- [ ] Desk entries: honour "close when full", and send confirmations to both players' mobiles (ORG-029 step 3 failed).
+- [ ] Withdrawing an entry in play must withdraw its remaining matches (ORG-067 steps 2 and 4 failed).
+- [ ] `draw.setSeeds` writes no history and does not refresh entry reads (ORG-071).
+- [ ] New league's public Bracket tab missing (ORG-054 step 3 failed).
+- [ ] ORG-036 step 5 (lineup marked incomplete, owner alerted when a squad player is removed) unchecked.
+
 ## Referee
 - [ ] **Bug, P0:** `rally-queue.ts` `deviceIdOf` races and makes two device ids on a fresh device; after a reload the referee's own phone reads "scored on another device", saved rallies are dropped and the lock is never released. Specs work around it with `keepDeviceId` in `e2e/features/_ref.ts`; remove the workaround after the fix.
 - [ ] `useRallyQueue` should expose the saved (unsent) log so "Undo to…" can name queued rallies after an offline reload.

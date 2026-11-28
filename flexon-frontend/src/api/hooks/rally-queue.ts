@@ -327,6 +327,7 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
   }
 
   return {
+    deviceId,
     start,
     tap,
     undo,
@@ -348,13 +349,30 @@ export type RallyQueue = ReturnType<typeof createRallyQueue>;
 const DEVICE_KEY = 'api/device-id';
 const HEARTBEAT_MS = 5000;
 
-/** This device's id for scoring: made once and kept, so a reload is the same device to the backend. */
-async function deviceIdOf(storage: Storage): Promise<string> {
-  const kept = await storage.get(DEVICE_KEY, z.string().min(8)).catch(() => null);
-  if (kept) return kept;
-  const made = `device-${globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`}`;
-  await storage.set(DEVICE_KEY, made).catch(() => undefined);
-  return made;
+type DeviceLocks = { request<T>(name: string, held: () => Promise<T>): Promise<T> };
+const deviceIds = new WeakMap<Storage, Promise<string>>();
+
+/**
+ * This device's id for scoring: made once and kept, so a reload is the same device to the backend.
+ * Single flight: every caller on a storage shares one promise, and a new id is on the device before anyone
+ * gets it, so the claim, the heartbeat and the release always carry the same id (api-gaps P0). Across tabs
+ * the Web Locks API makes the read-or-make step exclusive where the browser has it.
+ */
+export function deviceIdOf(storage: Storage): Promise<string> {
+  const pending = deviceIds.get(storage);
+  if (pending) return pending;
+  const make = async (): Promise<string> => {
+    const kept = await storage.get(DEVICE_KEY, z.string().min(8)).catch(() => null);
+    if (kept) return kept;
+    const made = `device-${globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`}`;
+    // A device that cannot save (private browsing) keeps the id for this page: the shared promise holds it.
+    await storage.set(DEVICE_KEY, made).catch(() => undefined);
+    return made;
+  };
+  const locks = (globalThis.navigator as { locks?: DeviceLocks } | undefined)?.locks;
+  const id = locks ? locks.request('flexon-device-id', make).catch(make) : make();
+  deviceIds.set(storage, id);
+  return id;
 }
 
 type Locks = { request(name: string, options: { ifAvailable: boolean }, held: (lock: unknown) => Promise<void> | void): Promise<void> };
@@ -407,10 +425,8 @@ export function useRallyQueue({ matchId, court }: { matchId: string | null; cour
     let deviceId = '';
     void scorer.ready.then((made) => {
       queue = made;
+      deviceId = made.deviceId;
       void made.start();
-    });
-    void deviceIdOf(storage).then((id) => {
-      deviceId = id;
     });
     const retry = () => void queue?.retry();
     const offline = () => queue?.wentOffline();
@@ -442,7 +458,7 @@ export function useRallyQueue({ matchId, court }: { matchId: string | null; cour
       // Closing the scorer gives it back (open point 8); what is saved stays on the device.
       if (deviceId) void client.scoring.release({ matchId, deviceId } as Parameters<ApiClient['scoring']['release']>[0]);
     };
-  }, [client, storage, scorer, matchId, court]);
+  }, [client, scorer, matchId, court]);
 
   const state = useSyncExternalStore(scorer?.subscribe ?? noSubscription, scorer?.getState ?? idle, idle);
   return useMemo(
