@@ -220,6 +220,8 @@ add(
   '',
   '`realtime.subscribe(channel, handler, onError?)` returns the function that stops listening; `realtime.onStatus(handler)` reports `connected`, `reconnecting` or `offline`. Build channel names with `channels` from `src/contract/realtime.ts`. A channel the caller may not hear delivers nothing and reports `forbidden` to `onError`. Every event has a `type`.',
   '',
+  '**Clients only listen (SEC-05).** Every channel, the public ones too, is a private Supabase Realtime channel (`config: { private: true }`). RLS on `realtime.messages` gives `select` by topic as "Who may listen" says, and has no `insert` policy for `anon` or `authenticated`, so no client can send on any topic. Events come only from the backend: database changes (`postgres_changes`, `realtime.broadcast_changes` in triggers) and broadcasts that Edge Functions send with `realtime.send`. Presence is not trusted for anything. The web app still checks every payload against `channelEventSchemas`. No payload carries a device id, a scorer token, a PIN or a code (SEC-04).',
+  '',
 );
 for (const prefix of prefixes) {
   const { pattern, access, backend } = contract.channelCatalogue[prefix];

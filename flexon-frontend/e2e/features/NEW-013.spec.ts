@@ -17,7 +17,9 @@ test('NEW-013 court board with every court and its state', async ({ page }, info
   }
   expect(await board.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy();
   // 2. Courts 1 to 3 live with minutes against the planned 30; Court 4 free with m104 next.
-  for (const n of [1, 2, 3]) await expect(page.getByTestId(`court-${n}`)).toContainText(/\d+ of 30 min/);
+  for (const n of [2, 3]) await expect(page.getByTestId(`court-${n}`)).toContainText(/\d+ of 30 min/);
+  // Court 1 has run past its 30 minutes: the over-run in words, not "38 of 30 min".
+  await expect(page.getByTestId('court-1')).toContainText(/Over by \d+ min/);
   await expect(page.getByTestId('court-4')).toContainText('Free');
   await expect(page.getByTestId('court-4')).toContainText('Jain / Pillai');
   await evidence(page, info, 'NEW-013', 'board');
@@ -33,6 +35,6 @@ test('NEW-013 court board with every court and its state', async ({ page }, info
   // 5. m101 run past 40 minutes: over its planned length. Heartbeats stopped: offline.
   await venueTime(page, '12:13:00');
   await page.reload();
-  await expect(page.getByTestId('court-1')).toContainText(/Over planned length: 4\d of 30 min|Referee offline/);
+  await expect(page.getByTestId('court-1')).toContainText(/Over by 1\d min|Referee offline/);
   expect(errors).toEqual([]);
 });

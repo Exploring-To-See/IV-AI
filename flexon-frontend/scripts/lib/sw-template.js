@@ -12,7 +12,9 @@
 //   - everything else: left to the network.
 //
 // Updates are controllable. A new worker waits until the page tells it to take
-// over; nothing changes under a referee mid-match:
+// over; nothing changes under a referee mid-match. `useAppUpdate()`
+// (src/api/hooks/app-update.ts) sees the waiting worker and sends SKIP_WAITING
+// when the person presses Reload, then reloads on `controllerchange` (SEC-21):
 //   registration.waiting.postMessage({ type: 'SKIP_WAITING' })   activate the new build
 //   navigator.serviceWorker.controller.postMessage({ type: 'CLIENTS_CLAIM' })
 //                                                                control open pages now

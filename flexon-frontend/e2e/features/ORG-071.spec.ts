@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { asOrganiserDo, evidence, openTab, peek, startAsOrganiser, watchErrors } from './_orgrun';
+import { asOrganiserDo, evidence, go, openTab, peek, startAsOrganiser, watchErrors } from './_orgrun';
 
 test('ORG-071 Seeding: Flexon rating by default, reorder by hand, before the draw', async ({ page }, info) => {
   test.setTimeout(120_000);
@@ -54,7 +54,13 @@ test('ORG-071 Seeding: Flexon rating by default, reorder by hand, before the dra
     const r = await mock.api.audit.list({ tournamentId: 'diwali', limit: 30 });
     return r.ok ? r.data.items.some((x) => x.actor.name === 'S. Mukherjee' && JSON.stringify(x.after ?? '').includes('seed')) : false;
   });
-  // Reported gap: draw.setSeeds writes no history entry.
-  info.annotations.push({ type: 'seed history', description: String(named) });
+  expect(named).toBe(true);
+  // The tournament history names the seed change and who made it.
+  await go(page, '/organiser/t/diwali');
+  await page.getByTestId('history-open').click();
+  await expect(page.getByTestId('history-rows')).toContainText('Seed order, ');
+  await expect(page.getByTestId('history-rows')).toContainText(`Seed 1: `);
+  await expect(page.getByTestId('history-rows')).toContainText('S. Mukherjee');
+  await evidence(page, info, 'ORG-071', 'history');
   expect(errors).toEqual([]);
 });

@@ -85,13 +85,15 @@ describe('idempotent scoring', () => {
   it('lets one device score at a time, frees a silent device after a minute, and logs an organiser taking over', async () => {
     const mock = await scorer();
     const { api, controls, send } = mock;
+    const mine = (await must(api.scoring.getCourt({ court: 1 }))).scorer?.lockedBy;
+    expect(mine).toMatch(/^lock-/);
     expect((await refusal(api.scoring.claim({ matchId: MATCH, deviceId: 'ref-phone-2' }))).code).toBe('scorer_locked');
     expect(await codeOf(api.scoring.submit({ matchId: MATCH, deviceId: 'ref-phone-2', events: [{ ...rally(54), clientId: 'second' }] }))).toBe('scorer_locked');
     // A heartbeat keeps the lock; a minute of silence lets it go (open point 8).
     await controls.clock.advance(50_000);
     await must(api.scoring.heartbeat({ court: 1, deviceId: DEVICE, queuedCount: 2 }));
     await controls.clock.advance(50_000);
-    expect((await must(api.scoring.getCourt({ court: 1 }))).scorer?.lockedBy).toBe(DEVICE);
+    expect((await must(api.scoring.getCourt({ court: 1 }))).scorer?.lockedBy).toBe(mine);
     await controls.clock.advance(MINUTE + 1000);
     expect((await must(api.scoring.getCourt({ court: 1 }))).scorer?.lockedBy).toBeNull();
     await must(api.scoring.claim({ matchId: MATCH, deviceId: DEVICE }));
@@ -99,7 +101,8 @@ describe('idempotent scoring', () => {
     // The organiser takes over: the referee's saved rallies are refused, not applied (the organiser's change wins).
     await mock.organiser();
     expect(await codeOf(api.scoring.claim({ matchId: MATCH, deviceId: 'desk-laptop' }))).toBe('scorer_locked');
-    expect((await must(api.scoring.claim({ matchId: MATCH, deviceId: 'desk-laptop', force: true }))).lockedBy).toBe('desk-laptop');
+    const taken = await must(api.scoring.claim({ matchId: MATCH, deviceId: 'desk-laptop', force: true }));
+    expect(taken.lockedBy).not.toBe(mine);
     expect((await must(api.audit.list({ matchId: MATCH, action: 'scorer_takeover' }))).total).toBe(1);
     await mock.as('referee');
     expect((await refusal(send(rally(54)))).code).toBe('scorer_locked');

@@ -182,6 +182,7 @@ export const play = {
       `${bestOf === 1 ? '1 game' : `Best of ${bestOf} games`} to ${target}, win by ${winBy}, ${scoring} scoring`,
     singlesLine: (bestOf: number, target: number, winBy: number, scoring: string) =>
       `${bestOf === 1 ? '1 game' : `Best of ${bestOf} games`} to ${target}, ${scoring} scoring, win by ${winBy}`,
+    goldenPoint: (at: number) => `golden point at ${at}–${at}`,
     scoringWord: { sideout: 'side-out', rally: 'rally' } as Record<string, string>,
     rulesFormats: { doubles: 'Doubles', singles: 'Singles' } as Record<string, string>,
     appliesTo: (names: string) => names,

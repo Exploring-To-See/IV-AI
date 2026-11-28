@@ -6,8 +6,11 @@ import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import { useApiInfiniteQuery, useApiMutation, useApiQuery } from '@/api/hooks';
+import { orgOps } from '@/copy/organiser-ops';
 import { run } from '@/copy/organiser-run';
 import { Button, Checkbox, Empty, Tag, Text, cx, type TagTone } from '@/ui';
+
+import { CheckInSheet } from '../ops/CheckInSheet';
 
 import { AddEntrySheet, EditEntrySheet, SeedingSheet } from './PlayersSheets';
 import { CategoryPicker, Failed, Loading, TabHead, entryName, reasonOf, useAll, useCategory, useNotice, useTournament, type CategoryView, type EntryView } from './shared';
@@ -130,7 +133,7 @@ export default function PlayersTab({ tournamentId }: { tournamentId: string }) {
   const drawQ = useApiQuery('draw', 'get', { categoryId: categoryId ?? '' }, { enabled: categoryId !== null });
   const promote = useApiMutation('entries', 'promote');
   const { notice, show } = useNotice();
-  const [sheet, setSheet] = useState<{ kind: 'add' } | { kind: 'edit'; entry: EntryView } | { kind: 'seeding' } | null>(null);
+  const [sheet, setSheet] = useState<{ kind: 'add' } | { kind: 'edit'; entry: EntryView } | { kind: 'seeding' } | { kind: 'checkin' } | null>(null);
 
   const lists = useMemo(() => {
     const bySeed = (a: EntryView, b: EntryView) => (a.seed ?? 999) - (b.seed ?? 999) || a.createdAt.localeCompare(b.createdAt);
@@ -161,6 +164,7 @@ export default function PlayersTab({ tournamentId }: { tournamentId: string }) {
         title={run.players.title}
         trailing={
           <>
+            {tournament.status === 'live' ? <Button label={orgOps.checkIn.open} size="sm" variant="outline" icon="tick" onPress={() => setSheet({ kind: 'checkin' })} testID="players-checkin" /> : null}
             {tournament.type !== 'league' ? <Button label={run.players.seeding} size="sm" variant="outline" onPress={() => setSheet({ kind: 'seeding' })} disabled={!category} testID="seeding-open" /> : null}
             <Button label={run.players.add} size="sm" variant="primary" icon="plus" onPress={() => setSheet({ kind: 'add' })} testID="entry-add" />
           </>
@@ -237,6 +241,7 @@ export default function PlayersTab({ tournamentId }: { tournamentId: string }) {
         </>
       )}
 
+      {sheet?.kind === 'checkin' ? <CheckInSheet tournamentId={tournament.id} visible onClose={() => setSheet(null)} /> : null}
       {sheet?.kind === 'add' ? <AddEntrySheet tournament={tournament} categoryId={categoryId} onClose={() => setSheet(null)} onDone={(m) => show(m)} /> : null}
       {sheet?.kind === 'edit' ? <EditEntrySheet entry={sheet.entry} category={category} drawConfirmed={drawConfirmed} onClose={() => setSheet(null)} onDone={(m) => show(m)} /> : null}
       {sheet?.kind === 'seeding' && category ? <SeedingSheet category={category} entries={entries.filter((e) => e.status === 'confirmed')} locked={drawConfirmed} onClose={() => setSheet(null)} onDone={(m) => (show(m), void entriesQ.refetch())} /> : null}

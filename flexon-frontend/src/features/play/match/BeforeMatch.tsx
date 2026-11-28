@@ -49,9 +49,6 @@ export function BeforeMatch({ match, names }: { match: MatchView; names: readonl
             <Text variant="label">{match.refereeName ?? matchCopy.noReferee}</Text>
           </View>
         </View>
-        <Text variant="body-sm" tone="muted" className="mt-4 max-w-[52ch]">
-          {matchCopy.startsNote}
-        </Text>
       </Section>
     </View>
   );
@@ -77,8 +74,12 @@ function PlayerLine({ player }: { player: PlayerRef }) {
         <Text variant="meta" tone="muted">
           {p ? matchCopy.playerLine(p.rating.toFixed(2), winRate(p.stats)) : ' '}
         </Text>
+        {p && p.form.length > 0 ? (
+          <View className="mt-1.5">
+            <FormSquares results={[...p.form].reverse()} accessibilityLabel={matchCopy.form} />
+          </View>
+        ) : null}
       </View>
-      {p && p.form.length > 0 ? <FormSquares results={[...p.form].reverse()} accessibilityLabel={matchCopy.form} /> : null}
       <Icon name="chev" size={18} tone="muted" />
     </Pressable>
   );

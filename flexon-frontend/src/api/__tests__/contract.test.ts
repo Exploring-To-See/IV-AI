@@ -196,9 +196,15 @@ describe('the Supabase stub', () => {
 
 describe('the adapter switch', () => {
   it('is the mock unless EXPO_PUBLIC_API_ADAPTER says supabase, and refuses a name it does not know', () => {
-    expect([adapterName(undefined), adapterName(''), adapterName('mock'), adapterName('supabase')]).toEqual(['mock', 'mock', 'mock', 'supabase']);
+    expect([adapterName(undefined, false), adapterName('', false), adapterName('mock'), adapterName('supabase')]).toEqual(['mock', 'mock', 'mock', 'supabase']);
     expect(() => adapterName('supabse')).toThrow();
     expect(api.adapter).toBe('mock');
+  });
+
+  it('SEC-07: never falls back to the mock in a release build with no adapter named', () => {
+    expect(() => adapterName(undefined, true)).toThrow(/EXPO_PUBLIC_API_ADAPTER/);
+    expect(() => adapterName('', true)).toThrow();
+    expect([adapterName('mock', true), adapterName('supabase', true)]).toEqual(['mock', 'supabase']);
   });
 });
 

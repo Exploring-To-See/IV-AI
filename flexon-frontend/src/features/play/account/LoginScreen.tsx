@@ -59,6 +59,7 @@ export function LoginScreen() {
   const [request, setRequest] = useState<{ request: CodeRequest; at: number } | null>(null);
   // A new mobile or email: the name for the profile is asked before the code is checked (D-C30).
   const [newName, setNewName] = useState('');
+  const [nameError, setNameError] = useState<string | null>(null);
   // NEW-002: a player who also owns a team chooses the role to act in.
   const [choosing, setChoosing] = useState<Session | null>(null);
   const channel =
@@ -141,7 +142,11 @@ export function LoginScreen() {
                   label={loginCopy.newName}
                   hint={loginCopy.newNameHint}
                   value={newName}
-                  onChangeText={setNewName}
+                  onChangeText={(v) => {
+                    setNewName(v);
+                    setNameError(null);
+                  }}
+                  error={nameError ?? undefined}
                   autoComplete="name"
                   testID="login-name"
                 />
@@ -153,6 +158,7 @@ export function LoginScreen() {
               receivedAt={request.at}
               name={request.request.isNewAccount ? newName.trim() : undefined}
               needsName={request.request.isNewAccount}
+              onMissingName={() => setNameError(loginCopy.newNameMissing)}
               channelName={loginCopy.channels[request.request.channel]}
               onRequest={(r) => setRequest({ request: r, at: Date.now() })}
               onVerified={done}

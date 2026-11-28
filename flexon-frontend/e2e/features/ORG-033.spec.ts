@@ -1,13 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-import { evidence, peek, startAsOrganiser, watchErrors } from './_orgrun';
+import { evidence, ownerLoginOutcome, peek, startAsOrganiser, watchErrors } from './_orgrun';
 
-const ownerLogin = (page: Parameters<typeof peek>[0], mobile: string) =>
-  peek(page, async (mock) => {
-    await mock.controls.session.actAs(null);
-    const r = await mock.api.auth.requestCode({ channel: 'whatsapp', role: 'owner', mobile });
-    return r.ok ? 'ok' : r.error.code;
-  });
+const ownerLogin = ownerLoginOutcome;
 
 test('ORG-033 Teams tab: league teams with owner, mobile and an access switch', async ({ page }, info) => {
   const errors = watchErrors(page);

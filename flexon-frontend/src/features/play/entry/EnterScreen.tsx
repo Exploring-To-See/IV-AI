@@ -18,7 +18,8 @@ import { Button, Checkbox, Empty, Field, Icon, PhoneInput, PressScale, ProgressB
 import { CodeStep } from '../account/CodeStep';
 
 import { Checkout } from './Checkout';
-import { MOBILE, detailErrors, prefill, shownFields, type Details } from './fields';
+import { MOBILE, detailErrors, emergencyOf, emergencyText, prefill, shownFields, type Details } from './fields';
+import { PhotoField, type PickedPhoto } from './PhotoField';
 import { PartnerConfirm } from './PartnerConfirm';
 import { Ticket } from './Ticket';
 
@@ -89,6 +90,10 @@ function Flow({ tournament: t, form }: { tournament: TournamentView; form: Regis
   const mine = useApiQuery('entries', 'list', { tournamentId: t.id, limit: 100 }, { enabled: isPlayer });
   const create = useApiMutation('entries', 'create');
   const createOrder = useApiMutation('payments', 'createOrder');
+  const upload = useApiMutation('media', 'upload');
+  // PLAY-043: the photo is resized on the device in step 2 and uploaded once the mobile is verified (an
+  // entry photo belongs to the logged-in player), just before the entry is made.
+  const [photo, setPhoto] = useState<PickedPhoto | null>(null);
 
   const categories = t.categories.filter((c) => c.isOffered);
   const fields = shownFields(form);
@@ -158,10 +163,18 @@ function Flow({ tournament: t, form }: { tournament: TournamentView; form: Regis
         setOrder(await createOrder.mutateAsync({ entryId: entry.id }));
         return;
       }
+      const answers = Object.fromEntries(Object.entries(draft.answers).filter(([k, v]) => v.trim() !== '' && k !== 'photo'));
+      if (photo) {
+        const playerId = session?.playerId;
+        if (!playerId) return setErrors({ submit: entryCopy.photoFailed });
+        const media = photo.mediaId ? { id: photo.mediaId } : await upload.mutateAsync({ purpose: 'entry_photo', ownerId: playerId, ...photo.image });
+        setPhoto({ ...photo, mediaId: media.id });
+        answers.photo = media.id;
+      }
       const made = await create.mutateAsync({
         tournamentId: t.id,
         categoryId: draft.categoryId ?? '',
-        answers: Object.fromEntries(Object.entries(draft.answers).filter(([, v]) => v.trim() !== '')),
+        answers,
         partner: isPair && !draft.wantsPartner ? { name: draft.partnerName.trim(), mobile: `+91${draft.partnerMobile}` } : null,
         wantsPartner: isPair && draft.wantsPartner,
         team: isTeam ? { name: draft.teamName.trim() } : null,
@@ -240,7 +253,7 @@ function Flow({ tournament: t, form }: { tournament: TournamentView; form: Regis
             {step === 0 ? (
               <CategoryStep categories={categories} chosen={draft.categoryId} entered={active} onChoose={(id) => { set({ categoryId: id }); setErrors({}); }} error={errors.category} />
             ) : step === 1 ? (
-              <DetailsStep draft={draft} set={set} fields={fields} errors={errors} mobileLocked={verifiedMobile !== null} />
+              <DetailsStep draft={draft} set={set} fields={fields} errors={errors} mobileLocked={verifiedMobile !== null} photo={photo} onPhoto={setPhoto} />
             ) : step === 2 ? (
               <VerifyStep draft={draft} verifiedMobile={verifiedMobile} onVerified={() => go(3)} />
             ) : step === payIndex ? (
@@ -353,7 +366,7 @@ function CategoryStep({ categories, chosen, entered, onChoose, error }: { catego
   );
 }
 
-function DetailsStep({ draft, set, fields, errors, mobileLocked }: { draft: Draft; set: (p: Partial<Draft>) => void; fields: ReturnType<typeof shownFields>; errors: Record<string, string>; mobileLocked: boolean }) {
+function DetailsStep({ draft, set, fields, errors, mobileLocked, photo, onPhoto }: { draft: Draft; set: (p: Partial<Draft>) => void; fields: ReturnType<typeof shownFields>; errors: Record<string, string>; mobileLocked: boolean; photo: PickedPhoto | null; onPhoto: (p: PickedPhoto | null) => void }) {
   const answer = (key: string, value: string) => set({ answers: { ...draft.answers, [key]: value } });
   return (
     <View className="gap-4" testID="details-step">
@@ -368,6 +381,16 @@ function DetailsStep({ draft, set, fields, errors, mobileLocked }: { draft: Draf
         const value = draft.answers[f.key] ?? '';
         if (f.kind === 'gender') return <Select key={f.key} label={label} options={entryCopy.genders} value={value === 'M' || value === 'F' ? value : null} onChange={(v) => answer(f.key, v)} error={errors[f.key]} testID={`field-${f.key}`} />;
         if (f.kind === 'tshirt') return <Select key={f.key} label={label} options={entryCopy.sizes.map((s) => ({ value: s, label: s }))} value={entryCopy.sizes.find((s) => s === value) ?? null} onChange={(v) => answer(f.key, v)} error={errors[f.key]} testID={`field-${f.key}`} />;
+        if (f.kind === 'photo') return <PhotoField key={f.key} label={label} photo={photo} onPhoto={(p) => { onPhoto(p); answer('photo', p ? 'chosen' : ''); }} error={errors[f.key]} />;
+        if (f.kind === 'emergency') {
+          const parts = emergencyOf(value);
+          return (
+            <View key={f.key} className="gap-3" testID="field-emergency">
+              <Field label={f.required ? entryCopy.emergencyName : `${entryCopy.emergencyName} (${entryCopy.optional.toLowerCase()})`} value={parts.name} onChangeText={(v) => answer(f.key, emergencyText(v, parts.mobile))} autoComplete="off" testID="field-emergency-name" />
+              <PhoneInput label={entryCopy.emergencyMobile} value={parts.mobile} onChangeDigits={(v) => answer(f.key, emergencyText(parts.name, v))} error={errors[f.key]} testID="field-emergency-mobile" />
+            </View>
+          );
+        }
         if (f.options.length > 0) return <Select key={f.key} label={label} options={f.options.map((o) => ({ value: o, label: o }))} value={f.options.find((o) => o === value) ?? null} onChange={(v) => answer(f.key, v)} error={errors[f.key]} testID={`field-${f.key}`} />;
         return (
           <Field

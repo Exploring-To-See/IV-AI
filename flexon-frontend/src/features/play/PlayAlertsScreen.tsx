@@ -5,7 +5,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { useApiMutation, useApiQuery, useSession } from '@/api/hooks';
 import { play } from '@/copy/play';
 import { formatDate, formatTime } from '@/lib/format';
-import { Button, Empty, Icon, Tag, Text, cx } from '@/ui';
+import { Button, Empty, Icon, Text, cx } from '@/ui';
 
 import { alertHref, alertText } from './alerts/alertText';
 import type { AlertItem } from './shared/types';
@@ -26,10 +26,10 @@ function AlertRow({ alert, isNew }: { alert: AlertItem; isNew: boolean }) {
       onPress={href ? () => router.push(href) : undefined}
       className={cx('min-h-[72px] flex-row items-start gap-3 border-b border-line py-3 pl-3 pr-2', isNew && 'bg-play-tint')}
     >
-      <View className={cx('mt-2 h-2.5 w-2.5 rounded-full', isNew ? 'bg-live' : 'bg-transparent')} />
+      {/* One unread marker in court blue (red means Live); "New" is in the row's spoken label. */}
+      <View testID={isNew ? 'alert-new' : undefined} className={cx('mt-2 h-2.5 w-2.5 rounded-full', isNew ? 'bg-court' : 'bg-transparent')} />
       <View className="min-w-0 flex-1">
         <View className="flex-row flex-wrap items-center gap-2">
-          {isNew ? <Tag label={play.alerts.unread} tone="live" testID="alert-new" /> : null}
           <Text variant="meta" tone="muted" numberOfLines={1} className="min-w-0 flex-shrink">
             {where}
           </Text>

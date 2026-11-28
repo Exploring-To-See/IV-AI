@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { loginOrganiser, open, venueTime } from './_org';
+import { heartbeat, loginOrganiser, open, venueTime } from './_org';
 import { evidence, watchErrors } from './_play';
 
 test('NEW-015 Needs you', async ({ page }, info) => {
@@ -10,8 +10,14 @@ test('NEW-015 Needs you', async ({ page }, info) => {
   const needs = page.getByTestId('needs-you');
   // 1. Entries to review, with their count.
   await expect(needs.getByTestId('needs-reviews')).toContainText('2 entries to review');
-  // 3. A referee offline is listed (the seed's scoring devices stop when the ticker is off).
-  await expect(needs).toContainText(/Referee on Court \d offline/);
+  // 3. A referee offline is listed: a phone takes Court 2 over and then goes quiet (D-C31: the seed's own
+  // devices keep their heartbeat).
+  await heartbeat(page, 2);
+  await venueTime(page, '12:11:00');
+  await open(page, '/organiser/today');
+  await expect(needs).toContainText(/Referee on Court 2 offline/);
+  // Back to 12:10 PM for the late-arrival steps.
+  await venueTime(page, '12:10:00');
   await evidence(page, info, 'NEW-015', 'list');
   // 2. Call m104 at 12:10 PM; 12:20 game forfeit available; 12:25 match forfeit; it opens m104.
   await open(page, '/organiser/match/m104');

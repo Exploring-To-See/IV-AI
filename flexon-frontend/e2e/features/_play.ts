@@ -126,12 +126,15 @@ export async function undoLast(page: Page, matchId: string, court: number): Prom
 }
 
 /** Log in at /play/login with a mobile and the demo paste helper. */
-export async function login(page: Page, mobile = AARAV.mobile): Promise<void> {
+export async function login(page: Page, mobile = AARAV.mobile, name = NEW_PLAYER.name): Promise<void> {
   await page.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
   await page.goto('/play/login');
   await page.getByTestId('login-mobile').locator('input').fill(mobile);
   await page.getByTestId('login-send').click();
   await expect(page.getByTestId('demo-helper')).toBeVisible();
+  // A new mobile is asked for a name before the code is checked (D-C30).
+  const asked = page.getByTestId('login-name');
+  if (await asked.isVisible()) await asked.locator('input').fill(name);
   await page.getByTestId('demo-paste').click();
   await page.getByTestId('code-verify').click();
   // NEW-002: a player who also owns a team chooses the role; these helpers log in as the player.

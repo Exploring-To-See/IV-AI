@@ -1,18 +1,18 @@
 import { expect, test } from '@playwright/test';
 
-import { AARAV, HOWRAH, NTD, TIE, ownerLogin } from './_owner';
+import { AARAV, HOWRAH, NTD, TIE, ownerLogin, ownerLogout } from './_owner';
 import { asOrganiser, backend, evidence, go, peek, start, watchErrors } from './_play';
 
 test('OWN-017 own team only: access paused, mobile not registered', async ({ page }, info) => {
   test.setTimeout(120_000);
   const errors = watchErrors(page);
-  // 1. 98311 77788 (Howrah Heat, access off): the paused message, no team data.
+  // 1. 98311 77788 (Howrah Heat, access off): after the code (D-C33: the login itself tells nobody), the paused
+  // message and no team data.
   await start(page, '/owner');
-  await page.getByTestId('owner-mobile').locator('input').fill(HOWRAH);
-  await page.getByTestId('owner-send').click();
-  await expect(page.getByText('The organiser has paused access for this team. Ask them to switch it on again.')).toBeVisible();
-  await expect(page.getByTestId('code-step')).toHaveCount(0);
+  await ownerLogin(page, HOWRAH);
+  await expect(page.getByTestId('owner-paused')).toBeVisible();
   await expect(page.getByText('Howrah Heat')).toHaveCount(0);
+  await ownerLogout(page);
   // 2. Aarav Sen logged in; the organiser switches Salt Lake Smashers off: the paused message, no team data.
   await ownerLogin(page);
   await expect(page.getByTestId('tie-card')).toBeVisible();

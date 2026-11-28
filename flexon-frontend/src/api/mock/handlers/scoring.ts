@@ -1,22 +1,50 @@
-/** The referee's scorer (L-12, state machine 6): one device at a time, idempotent events, confirm locks the result. */
-import { type DeviceId, type Match, channels } from '../../../contract';
+/**
+ * The referee's scorer (L-12, state machine 6): one device at a time, idempotent events, confirm locks the result.
+ * SEC-04: the lock is a server-made token bound to the session that claimed it. Everyone sees only an opaque lock
+ * id; the device id is a label for the organiser and never leaves on a channel.
+ */
+import { type DeviceId, type Match, ScorerLockIdSchema, ScorerTokenSchema, channels } from '../../../contract';
 import { describeUndoTo, resultOf } from '../../../lib/scoring';
-import { type Ctx, audit, emit, fail, isOnCourt, logOf, matchOf, need, requireCourt } from '../ctx';
-import { applyScore, completeMatch, courtState, holderOf, scorerState } from '../domain/play';
+import { type Ctx, audit, emit, fail, isOnCourt, logOf, matchOf, need, randomHex, requireCourt } from '../ctx';
+import { applyScore, completeMatch, courtState, liveLock, scorerState } from '../domain/play';
 import { matchView, refereeConnection, scoreOf } from '../views';
 
+import { checkPin } from './auth';
 import type { Handlers } from './types';
 
-function hold(ctx: Ctx, match: Match, deviceId: DeviceId): void {
-  const held = holderOf(ctx, match.id);
-  ctx.db.runtime.scorers[match.id] = { deviceId, at: ctx.at };
-  if (held !== deviceId) emit(ctx, channels.match(match.id), { type: 'scorer', matchId: match.id, lockedBy: deviceId });
+/** The calling session's secret, as the backend reads it from the session's token. */
+const sessionKeyOf = (ctx: Ctx): string => (ctx.session ? ctx.db.runtime.sessionKeys[ctx.session.role] : undefined) ?? fail('unauthenticated', 'Log in first');
+
+/** Gives the scorer of `match` to this device and session; a new device gets a new lock id, which is all the channel says. */
+function hold(ctx: Ctx, match: Match, deviceId: DeviceId) {
+  const sessionKey = sessionKeyOf(ctx);
+  const before = ctx.db.runtime.scorers[match.id];
+  const isSame = before !== undefined && before.deviceId === deviceId && before.sessionKey === sessionKey;
+  const lock = {
+    deviceId,
+    at: ctx.at,
+    lockId: before?.deviceId === deviceId ? before.lockId : ScorerLockIdSchema.parse(`lock-${randomHex(8)}`),
+    token: isSame ? before.token : `scorer-${randomHex(16)}`,
+    sessionKey,
+  };
+  ctx.db.runtime.scorers[match.id] = lock;
+  if (liveLock(ctx, match.id) !== before || before?.lockId !== lock.lockId) emit(ctx, channels.match(match.id), { type: 'scorer', matchId: match.id, lockedBy: lock.lockId });
+  return lock;
 }
-/** The device must hold the scorer, or take it when nobody does; another device holding it is `scorer_locked`. */
-function requireScorer(ctx: Ctx, match: Match, deviceId: DeviceId): void {
-  const held = holderOf(ctx, match.id);
-  if (held !== null && held !== deviceId) fail('scorer_locked', 'Another device is scoring this match', undefined, { matchId: match.id });
-  hold(ctx, match, deviceId);
+
+/**
+ * A write to the scorer of `match`. With a token: it must be the lock's and the caller the session that claimed
+ * it; a lock that went quiet is taken up again if nobody claimed it since. Without one: only while nobody holds it.
+ */
+function requireScorer(ctx: Ctx, match: Match, token: string | undefined): void {
+  const lock = ctx.db.runtime.scorers[match.id];
+  const locked = () => fail('scorer_locked', 'Another device is scoring this match', undefined, { matchId: match.id });
+  if (token === undefined) {
+    if (liveLock(ctx, match.id)) locked();
+    return;
+  }
+  if (!lock || lock.token !== token || lock.sessionKey !== sessionKeyOf(ctx)) locked();
+  else lock.at = ctx.at;
 }
 
 export const scoring: Handlers<'scoring'> = {
@@ -41,20 +69,24 @@ export const scoring: Handlers<'scoring'> = {
     const match = matchOf(ctx.db, input.matchId);
     requireCourt(ctx, match.court);
     if (!isOnCourt(match)) fail('invalid_state', 'Only a live match can be scored');
-    const held = holderOf(ctx, match.id);
-    if (held !== null && held !== input.deviceId) {
-      // Only an organiser takes the scorer from a device that holds it; the referee's device is told.
-      if (!input.force || ctx.session?.role !== 'organiser') fail('scorer_locked', 'Another device is scoring this match', undefined, { matchId: match.id });
-      audit(ctx, 'scorer_takeover', { tournamentId: match.tournamentId, matchId: match.id, before: { deviceId: held }, after: { deviceId: input.deviceId } });
+    const held = liveLock(ctx, match.id);
+    // The same device takes its own lock up again, also after a new PIN login on it (the PIN was proven again).
+    if (held && held.deviceId !== input.deviceId) {
+      const isOrganiser = ctx.session?.role === 'organiser';
+      // A takeover: an organiser may; a referee must enter the court's PIN again, which counts like a login.
+      if (!input.force || (!isOrganiser && input.pin === undefined)) fail('scorer_locked', 'Another device is scoring this match', undefined, { matchId: match.id });
+      if (!isOrganiser) checkPin(ctx, need(ctx.db.courts.find((c) => c.number === match.court), `court ${match.court}`), input.pin ?? '');
+      audit(ctx, 'scorer_takeover', { tournamentId: match.tournamentId, matchId: match.id, before: { device: held.deviceId }, after: { device: input.deviceId } });
     }
-    hold(ctx, match, input.deviceId);
-    return scorerState(ctx, match);
+    const lock = hold(ctx, match, input.deviceId);
+    return { ...scorerState(ctx, match), scorerToken: ScorerTokenSchema.parse(lock.token) };
   },
 
   release: (input, ctx) => {
     const match = matchOf(ctx.db, input.matchId);
     requireCourt(ctx, match.court);
-    if (holderOf(ctx, match.id) === input.deviceId) {
+    const lock = ctx.db.runtime.scorers[match.id];
+    if (lock && input.scorerToken !== undefined && lock.token === input.scorerToken && lock.sessionKey === sessionKeyOf(ctx)) {
       delete ctx.db.runtime.scorers[match.id];
       emit(ctx, channels.match(match.id), { type: 'scorer', matchId: match.id, lockedBy: null });
     }
@@ -76,7 +108,7 @@ export const scoring: Handlers<'scoring'> = {
     const match = matchOf(ctx.db, input.matchId);
     requireCourt(ctx, match.court);
     if (match.status === 'completed') fail('match_locked', 'The result is confirmed: only an organiser can correct it');
-    requireScorer(ctx, match, input.deviceId);
+    requireScorer(ctx, match, input.scorerToken);
     applyScore(ctx, match, input.events);
     return scorerState(ctx, match);
   },
@@ -88,7 +120,7 @@ export const scoring: Handlers<'scoring'> = {
     if (match.status === 'suspended') fail('invalid_state', 'Play is suspended: the organiser resumes it first', undefined, { reason: 'suspended' });
     if (match.status !== 'live') fail('invalid_state', 'Only a live match can be confirmed');
     const result = resultOf(scoreOf(ctx.db, match)) ?? fail('invalid_state', 'The match is not over yet');
-    requireScorer(ctx, match, input.deviceId);
+    requireScorer(ctx, match, input.scorerToken);
     completeMatch(ctx, match, result, { action: 'confirm', by: ctx.session?.displayName ?? '' });
     return matchView(ctx, match);
   },
@@ -97,7 +129,9 @@ export const scoring: Handlers<'scoring'> = {
     requireCourt(ctx, input.court);
     const { db } = ctx;
     db.presence = [...db.presence.filter((p) => p.court !== input.court), { court: input.court, deviceId: input.deviceId, lastSeenAt: ctx.at, queuedCount: input.queuedCount }];
-    for (const lock of Object.values(db.runtime.scorers)) if (lock.deviceId === input.deviceId) lock.at = ctx.at;
+    // Only the locks this device took in this session are kept alive (SEC-04).
+    const sessionKey = sessionKeyOf(ctx);
+    for (const lock of Object.values(db.runtime.scorers)) if (lock.deviceId === input.deviceId && lock.sessionKey === sessionKey) lock.at = ctx.at;
     emit(ctx, channels.organiserToday, { type: 'referee', court: input.court, referee: refereeConnection(ctx, input.court) });
     return { done: true };
   },

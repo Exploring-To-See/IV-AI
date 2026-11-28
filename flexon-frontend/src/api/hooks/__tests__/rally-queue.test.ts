@@ -2,11 +2,14 @@
  * State machine 6 on the referee's device: storage first, in order, once; Online, Offline with N saved,
  * Syncing, Synced; a conflict sets the saved rallies aside; confirm waits for an empty queue.
  */
+import { z } from 'zod';
+
 import type { Result } from '../../../contract';
 import { createMemoryStorage } from '../../../storage/memory';
 import type { ApiClient } from '../../client';
 import { NOON, createHub, createTestMock, must } from '../../mock/__tests__/harness';
 import { createRallyQueue } from '../rally-queue';
+import { clearRefereeDevice } from '../session';
 
 const MATCH = 'm101';
 const DEVICE = 'ref-phone-1';
@@ -144,13 +147,13 @@ describe('the offline rally queue', () => {
     await queue.tap({ type: 'rally', winner: 0 });
     await until(() => state().status === 'offline');
     await desk.organiser();
-    await must(desk.api.setup.setPin({ court: 1, pin: '4321' }));
+    await must(desk.api.setup.setPin({ court: 1, pin: '4826' }));
     mock.controls.network.setOffline(false);
     await mock.as('referee');
     await queue.retry();
     expect(state()).toMatchObject({ status: 'offline', savedCount: 1 });
     expect(state().error?.code).toBe('unauthenticated');
-    await must(mock.api.auth.loginReferee({ court: 1, pin: '4321' }));
+    await must(mock.api.auth.loginReferee({ court: 1, pin: '4826' }));
     await queue.retry();
     expect(state()).toMatchObject({ status: 'synced', savedCount: 0, sentCount: 1, error: null });
   });
@@ -206,5 +209,43 @@ describe('the offline rally queue', () => {
     const foul = queue.preview({ type: 'penalty', side: 1, level: 'technical_foul', reason: 'Abuse of equipment' });
     expect(foul?.penalties.length).toBe((shown?.penalties.length ?? 0) + 1);
     expect([state().savedCount, state().score]).toEqual([0, shown]);
+  });
+});
+
+describe('SEC-04, SEC-20, SEC-23: the queue on a shared or tampered phone', () => {
+  it('numbers events with a random key, never the device id, and writes with the token its claim gave', async () => {
+    const { mock, queue, state } = await setUp();
+    await queue.tap({ type: 'rally', winner: 0 });
+    await until(() => state().savedCount === 0);
+    const [latest] = (await must(mock.api.matches.getFeed({ matchId: MATCH, limit: 1 }))).items;
+    expect(latest?.event.clientId).toMatch(/^[0-9a-z]{8,}:54$/);
+    expect(latest?.event.clientId).not.toContain(DEVICE);
+    expect(queue.lockId()).toMatch(/^lock-/);
+  });
+
+  it('sets aside, and never sends, a saved queue that was edited on the device', async () => {
+    const { mock, device, open } = await setUp();
+    mock.controls.network.setOffline(true);
+    const first = open();
+    await first.start();
+    for (const winner of [0, 1] as const) await first.tap({ type: 'rally', winner });
+    // Someone with the phone swaps the order of the saved rallies.
+    const saved = await device.get('rally-queue/m101', z.object({ events: z.array(z.object({ seq: z.number() }).passthrough()) }).passthrough());
+    await device.set('rally-queue/m101', { ...saved, events: [...(saved?.events ?? [])].reverse() });
+    mock.controls.network.setOffline(false);
+    const reopened = open();
+    await reopened.start();
+    expect(reopened.getState()).toMatchObject({ status: 'conflict', savedCount: 0, setAsideCount: 2, error: { code: 'invalid_state' } });
+  });
+
+  it('clears the court from the device at logout, but keeps a queue that holds unsent rallies', async () => {
+    const device = createMemoryStorage();
+    await device.set('rally-queue/m101', { events: [], setAside: [] });
+    await device.set('rally-queue/m102', { events: [{ seq: 1 }], setAside: [] });
+    await device.set('rally-queue/m103', { events: [], setAside: [{ seq: 2 }] });
+    await device.set('api/court-match/1', { id: 'm101' });
+    await device.set('api/device-id', 'device-kept');
+    await clearRefereeDevice(device);
+    expect(await device.keys()).toEqual(['api/device-id', 'rally-queue/m102', 'rally-queue/m103']);
   });
 });

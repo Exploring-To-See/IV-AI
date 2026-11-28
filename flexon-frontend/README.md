@@ -176,9 +176,10 @@ cd /var/www/flexon/releases/$STAMP
 find . -type f | wc -l                                   # same count as on the build machine
 ls assets/node_modules/@expo-google-fonts                # big-shoulders-display, instrument-sans
 ls .nginx                                                # routes.conf, security-headers.conf
-# Put the Supabase project URL into the headers file: replace the placeholder that the
-# file's header comment names (CSP connect-src and img-src). For example, if it is <supabase-project>:
-sed -i 's/<supabase-project>/YOUR-PROJECT-REF/g' .nginx/security-headers.conf
+# Put the Supabase project URL into the headers file: replace YOUR-PROJECT in the placeholder
+# https://YOUR-PROJECT.supabase.co (CSP connect-src, img-src and the wss:// socket) with the project ref.
+# A build made with EXPO_PUBLIC_SUPABASE_URL set already has it, and the file's header comment says so.
+sed -i 's/YOUR-PROJECT/abcdefghijklmnop/g' .nginx/security-headers.conf   # your project ref
 ln -sfn /var/www/flexon/releases/$STAMP /var/www/flexon/current
 sudo nginx -t && sudo systemctl reload nginx
 ```

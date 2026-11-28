@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { evidence, peek, startAsOrganiser, watchErrors } from './_orgrun';
+import { evidence, ownerLoginOutcome, peek, startAsOrganiser, watchErrors } from './_orgrun';
 
 test('ORG-035 Teams tab: Assign owner by name and mobile, with a WhatsApp invite', async ({ page }, info) => {
   const errors = watchErrors(page);
@@ -45,11 +45,7 @@ test('ORG-035 Teams tab: Assign owner by name and mobile, with a WhatsApp invite
   await page.getByTestId('assign-owner-mobile').locator('input').fill('9830055599');
   await page.getByTestId('assign-owner-submit').click();
   await expect(page.getByTestId('team-owner-team-hh')).toContainText('Sana Iqbal');
-  const old = await peek(page, async (mock) => {
-    await mock.controls.session.actAs(null);
-    const r = await mock.api.auth.requestCode({ channel: 'whatsapp', role: 'owner', mobile: '+919831177788' });
-    return r.ok ? 'ok' : r.error.code;
-  });
+  const old = await ownerLoginOutcome(page, '+919831177788');
   expect(old).not.toBe('ok');
   // C-06: no text says "app" on its own.
   expect(await page.locator('body').innerText()).not.toMatch(/\bapp\b/i);

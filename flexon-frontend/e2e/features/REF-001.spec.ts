@@ -21,11 +21,11 @@ test('REF-001 referee login: court and 4-digit PIN', async ({ page }, info) => {
   await expect(page.getByTestId('ref-start')).toBeDisabled();
   await page.getByTestId('ref-pin-input').fill('0000');
   await page.getByTestId('ref-start').click();
-  await expect(page.getByRole('alert')).toContainText('That PIN is not right for this court. 4 tries left');
+  await expect(page.getByRole('alert')).toContainText("That PIN is not right for this court. 4 tries left before this court's login locks on this phone for 1 minute.");
   await expect(page).toHaveURL(/\/ref$/);
   await evidence(page, info, 'REF-001', 'wrong-pin');
 
-  // 4. Five wrong PINs lock the court's login for 5 minutes; the right PIN is refused until then.
+  // 4. Five wrong PINs lock the court's login on this phone (SEC-02: 1 minute first, then longer); the right PIN is refused until then.
   for (const left of ['3 tries', '2 tries', '1 try']) {
     await page.getByTestId('ref-pin-input').fill('0000');
     await page.getByTestId('ref-start').click();
@@ -33,10 +33,10 @@ test('REF-001 referee login: court and 4-digit PIN', async ({ page }, info) => {
   }
   await page.getByTestId('ref-pin-input').fill('0000');
   await page.getByTestId('ref-start').click();
-  await expect(page.getByRole('alert')).toContainText("Too many wrong PINs. This court's login is locked until 12:15 PM.");
+  await expect(page.getByRole('alert')).toContainText("Too many wrong PINs. This court's login is locked until 12:11 PM.");
   await page.getByTestId('ref-pin-input').fill(PIN);
   await page.getByTestId('ref-start').click();
-  await expect(page.getByRole('alert')).toContainText('locked until 12:15 PM');
+  await expect(page.getByRole('alert')).toContainText('locked until 12:11 PM');
   await expect(page).toHaveURL(/\/ref$/);
   await evidence(page, info, 'REF-001', 'locked');
 

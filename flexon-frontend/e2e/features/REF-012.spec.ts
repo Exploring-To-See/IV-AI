@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { backend, evidence, go, peek, start, watchErrors } from './_play';
-import { expectCall, refLogin, stubWakeLock, tapSide, reopen } from './_ref';
+import { PIN, expectCall, refLogin, stubWakeLock, tapSide, reopen } from './_ref';
 
 test('REF-012 resume after a reload; one device scores a match', async ({ page, context }, info) => {
   test.setTimeout(90_000);
@@ -30,7 +30,10 @@ test('REF-012 resume after a reload; one device scores a match', async ({ page, 
   // 5. Another device holding the scorer: a submit from it is refused with scorer_locked; the score is unchanged.
   const code = await peek(page, async (mock) => {
     await mock.referee(1);
-    const r = await mock.api.scoring.submit({ matchId: 'm101', deviceId: 'other-phone', events: [{ type: 'rally', winner: 1, clientId: 'other:1', seq: 99, at: await mock.controls.clock.now() }] });
+    // Another phone without the holder's token (SEC-04): its claim, or a write after it, is refused.
+    const claim = await mock.api.scoring.claim({ matchId: 'm101', deviceId: 'other-phone' });
+    if (!claim.ok) return claim.error.code;
+    const r = await mock.api.scoring.submit({ matchId: 'm101', scorerToken: claim.data.scorerToken, events: [{ type: 'rally', winner: 1, clientId: 'other:1', seq: 99, at: await mock.controls.clock.now() }] });
     return r.ok ? 'ok' : r.error.code;
   });
   expect(code).toBe('scorer_locked');
@@ -39,13 +42,12 @@ test('REF-012 resume after a reload; one device scores a match', async ({ page, 
   await go(page, '/ref');
   await backend(page, async (mock) => {
     await mock.referee(1);
-    const held = await mock.api.scoring.getCourt({ court: 1 });
-    const lockedBy = held.ok ? held.data.scorer?.lockedBy : null;
-    if (lockedBy) await mock.api.scoring.release({ matchId: 'm101', deviceId: lockedBy });
-    const claim = await mock.api.scoring.claim({ matchId: 'm101', deviceId: 'other-phone' });
+    // Leaving the scorer gave it back; the other phone takes it up (with the court PIN, in case the release is still on its way).
+    let claim = await mock.api.scoring.claim({ matchId: 'm101', deviceId: 'other-phone' });
+    if (!claim.ok) claim = await mock.api.scoring.claim({ matchId: 'm101', deviceId: 'other-phone', force: true, pin: PIN });
     if (!claim.ok) throw new Error(claim.error.message);
     const seq = (claim.data.lastSeq ?? -1) + 1;
-    const r = await mock.api.scoring.submit({ matchId: 'm101', deviceId: 'other-phone', events: [{ type: 'rally', winner: 0, clientId: `other:${seq}`, seq, at: await mock.controls.clock.now() }] });
+    const r = await mock.api.scoring.submit({ matchId: 'm101', scorerToken: claim.data.scorerToken, events: [{ type: 'rally', winner: 0, clientId: `other:${seq}`, seq, at: await mock.controls.clock.now() }] });
     if (!r.ok) throw new Error(r.error.message);
   });
   // This device now opens read-only, at the other device's score.

@@ -31,6 +31,14 @@ test('ECO-004 FLEXON BUILDS information view with enquiry form', async ({ page }
   const saved = await enquiriesAsOrganiser(page);
   expect(saved.map((e) => [e.name, e.mobile, e.email, e.pillar])).toEqual([['Test Person', '+919830000000', 'test@example.com', 'builds']]);
 
+  // SEC-12: the form says what it collects and why, and links to the Privacy view.
+  await page.goto('/builds');
+  await expect(page.getByTestId('privacy-notice-enquiry')).toContainText('Flexon uses these details only to answer your enquiry.');
+  await page.getByTestId('privacy-link-enquiry').click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(page.getByTestId('privacy-draft')).toContainText('legal review');
+  await shoot(page, info, 'ECO-004', 'privacy');
+
   // The FLEXON home link returns to /.
   await page.goto('/builds');
   await page.getByTestId('back-home').click();

@@ -4,7 +4,7 @@
 
 Every view of the web app reads and writes through one typed client, `ApiClient` (`src/api/client.ts`), with two adapters: the mock (in memory, seeded with the Kolkata data) and Supabase (a stub: every method signed and documented, none written yet). This file lists every method and realtime channel with its request and response shapes. The Zod schemas in `src/contract` are the source of truth; this file is generated from them, and a test fails when it is out of date.
 
-150 methods in 17 namespaces, 1 mock-only method, 6 realtime channel families, 335 schemas, 34 error codes.
+150 methods in 17 namespaces, 1 mock-only method, 6 realtime channel families, 338 schemas, 34 error codes.
 
 ## Conventions
 
@@ -29,7 +29,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 |---|---|---|---|---|---|
 | `auth.getSession` | read | anyone | nothing | Session \| null |  |
 | `auth.getLoginChannels` | read | anyone | nothing | PlayerLoginChannels |  |
-| `auth.requestCode` | write | anyone | RequestCodeInput | CodeRequest | `not_registered`, `access_paused` |
+| `auth.requestCode` | write | anyone | RequestCodeInput | CodeRequest | `not_registered`, `access_paused`, `too_many_attempts` |
 | `auth.resendCode` | write | anyone | ResendCodeInput | CodeRequest | `code_expired`, `too_many_attempts` |
 | `auth.verifyCode` | write | anyone | VerifyCodeInput | Session | `code_invalid`, `code_expired`, `too_many_attempts` |
 | `auth.loginReferee` | write | anyone | RefereeLoginInput | Session | `pin_invalid`, `too_many_attempts` |
@@ -37,21 +37,21 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `auth.logout` | write | anyone | nothing | Done |  |
 
 - **`auth.getSession`** The current session, or null. Safe to call on every start: it reads what the adapter kept.
-  - Backend: Tables: `users`, `teams` (owner mobile), `organisers`. Supabase Auth `getSession()` plus one select for roles and teams; a referee session is the court token kept in storage. Access: the caller's own row (`id = auth.uid()`). Realtime: none.
+  - Backend: Tables: `users`, `teams` (owner mobile), `organisers`. Supabase Auth `getSession()` plus one select for roles and teams; a referee session is the court token kept in session storage, with `exp` at venue midnight. A token past `exp`, or past `SESSION_POLICY` for its role, answers null. Access: the caller's own row (`id = auth.uid()`). Realtime: none.
 - **`auth.getLoginChannels`** The login channels the organiser left on for players (C-21). Owners always use WhatsApp, organisers email.
   - Backend: Tables: `settings` (key `login_codes`). Access: RLS select for anyone, through the view `player_login_channels` that shows only the channels that are on. Realtime: none.
-- **`auth.requestCode`** Sends a six-digit code. Owner: the mobile must be registered for a team with access on. Organiser: the email must be on the allow-list. Asking again within the resend timer answers `rate_limited` with `params.retryAt`.
-  - Backend: Edge Function: `request-code` (Supabase Auth OTP by SMS or email; WhatsApp through the provider). Checks `teams.owner_mobile` and `is_access_on` for owners, `organisers.email` for organisers, `settings.login_codes` for players; rate limit in `code_requests`. Access: anyone; the function decides. Realtime: none.
+- **`auth.requestCode`** Sends a six-digit code. Owner: the mobile must be registered for a team. Organiser: the email must be on the allow-list. A mobile or email that is not answers the same shape and is sent nothing (SEC-06), so the view says "if this is registered, a code is on its way"; a paused team's owner gets a code and the session says paused. Asking again within the resend timer, or past `CODE_POLICY`'s limits per destination or device, answers `rate_limited` with `params.retryAt`; a destination locked after too many wrong codes is `too_many_attempts`. `not_registered` and `access_paused` are no longer answered (kept in the list for old callers).
+  - Backend: Edge Function: `request-code` (Supabase Auth OTP by SMS or email; WhatsApp through the provider). Checks `teams.owner_mobile` for owners, `organisers.email` for organisers, `settings.login_codes` for players. SEC-06: an unregistered owner mobile or organiser email answers the same `CodeRequest` (same fields, same timing: do the lookup and a dummy insert either way) and nothing is sent; `isNewAccount` is only ever true for a player login. SEC-01, rate limits in `code_requests` (one row per request: `destination_hash`, `ip`, `requested_at`, `verified_at`, `failed`; the code only as a hash): per destination at most `CODE_POLICY.requestsPerHour` and `requestsPerDay` requests not followed by a login; the wait before the next doubles from 30 s up to 15 minutes; an unverified request blocks the next until its resend time even with no attempts left; per IP at most `requestsPerDevicePerHour` (and a bot challenge, Cloudflare Turnstile or hCaptcha, after 3 from one IP); a destination in `code_locks` answers `too_many_attempts`. Supabase Auth's own OTP rate limits stay on as well. Access: anyone; the function decides. Realtime: none.
 - **`auth.resendCode`** Sends a new code for the same request, after the resend timer and at most three times.
-  - Backend: Edge Function: `request-code` with the request id; counts resends in `code_requests`. Access: anyone holding the request id. Realtime: none.
-- **`auth.verifyCode`** Checks the code and starts the session. A wrong code answers `code_invalid` with `params.attemptsLeft`; the fifth wrong code ends the request (`too_many_attempts`).
-  - Backend: Edge Function: `verify-code` (Supabase Auth `verifyOtp`), counts attempts in `code_requests`, creates `users` and `players` rows on a first login. Access: anyone holding the request id. Realtime: none.
-- **`auth.loginReferee`** Referee login: court and four-digit PIN. The session is tied to that court for the day (C-33).
-  - Backend: Edge Function: `referee-login`. Compares the PIN with `court_pins.pin_hash` (pgcrypto), counts failures in `court_pin_attempts`, signs a JWT with the claim `court` that lasts the venue day. Access: anyone; five wrong PINs lock the court for five minutes. Realtime: none.
+  - Backend: Edge Function: `request-code` with the request id; counts resends in `code_requests`, each doubling the wait (SEC-01). Request ids are UUID v4 (SEC-18). Access: anyone holding the request id. Realtime: none.
+- **`auth.verifyCode`** Checks the code and starts the session. A wrong code answers `code_invalid` with `params.attemptsLeft`; the request's last attempt ends it (`too_many_attempts`), and ten wrong codes to one destination in an hour, over all its requests, lock it for an hour (`too_many_attempts` with `params.retryAt`). The session ends after `SESSION_POLICY`'s idle and absolute limits for the role.
+  - Backend: Edge Function: `verify-code` (Supabase Auth `verifyOtp`), compares the code hash in constant time, counts failures per request and per destination across requests (SEC-01: a new request gets only what is left of `CODE_POLICY.failuresPerHour`; reaching it writes `code_locks` for `destinationLockSeconds`); a right code sets `verified_at`, which clears the destination's history. Creates `users` and `players` rows on a first login. Access: anyone holding the request id. Realtime: none.
+- **`auth.loginReferee`** Referee login: court and four-digit PIN. The session is tied to that court for the day (C-33). Every five wrong PINs from one device lock the court on that device for 1, 5, 15, then 60 minutes, for the venue day; organisers get `pin_lockout` on `organiser:today`.
+  - Backend: Edge Function: `referee-login`. Compares the PIN with `court_pins.pin_hash` (pgcrypto `crypt(pin, gen_salt('bf'))`), counts failures in `court_pin_attempts` (court, IP, venue day, failed, locked_until) and signs a JWT with the claims `court` and `jti` (the session id a scorer lock binds to) that lasts the venue day. SEC-02, SEC-03, server-side rate limit: every `CODE_POLICY.pinMaxAttempts` misses from one IP lock that court for that IP for `pinLockSteps` (1, 5, 15, then 60 minutes); the count is kept for the venue day and a lock never resets it; a right PIN resets that IP's count. Other IPs and live sessions are untouched, so a stranger cannot lock the referee out. Every lock, and every `pinAlertEvery` misses on a court from all IPs, sends `pin_lockout` on `organiser:today`. `court_pins` is readable by no role. Access: anyone. Realtime: `organiser:today` (`pin_lockout`).
 - **`auth.switchRole`** Changes the role the session acts in, to another one in `availableRoles`.
   - Backend: Tables: `users.active_role`. Update, then refresh the session so the JWT carries the role. Access: own row, and only to a role the user holds. Realtime: none.
 - **`auth.logout`** Ends the session. Safe to repeat.
-  - Backend: Supabase Auth `signOut()`; for a referee, the court token is dropped and `scorer_locks` released. Access: anyone. Realtime: none.
+  - Backend: Supabase Auth `signOut()`; for a referee, the court token is dropped and the session's `scorer_locks` deleted (SEC-23; the web app clears the device's court data once its queue is empty). Access: anyone. Realtime: `match:{matchId}` (`scorer`, null) for each lock released.
 
 ### tournaments
 
@@ -183,7 +183,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 - **`players.update`** Changes a player's details; only the fields sent change; the old and new values are logged. Organiser only.
   - Backend: Tables: `players`, `player_contacts` (only the fields sent), `users.name`; writes `audit_log` (`player_edit`) with before and after. Access: organiser role (`is_organiser()`). Realtime: none.
 - **`players.changeMobile`** Gives a player a new login mobile with a reason (ORG-064 step 4): the old number no longer logs in, and the change is logged. A mobile another player has is `conflict`. Safe to repeat. Organiser only.
-  - Backend: Edge Function: `change-mobile` checks no other `player_contacts.mobile` has the number (`conflict`), updates `player_contacts.mobile`, `users.mobile` and the auth identity, ends that user's sessions, writes `audit_log` (`player_edit`, reason). Access: organiser role (`is_organiser()`). Realtime: none.
+  - Backend: Edge Function: `change-mobile` checks no other `player_contacts.mobile` has the number (`conflict`), updates `player_contacts.mobile`, `users.mobile` and the auth identity, ends that user's sessions, writes `audit_log` (`player_edit`, reason), and queues `login_changed` in `outbox` to the old and the new number and the profile email (SEC-17). Needs a fresh email code from the organiser first (SEC-11). Access: organiser role (`is_organiser()`). Realtime: none.
 
 ### teams
 
@@ -319,7 +319,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | Method | Kind | Who | Input | Output | Adds errors |
 |---|---|---|---|---|---|
 | `scoring.getCourt` | read | referee, organiser | CourtRefInput | CourtScorer |  |
-| `scoring.claim` | write | referee, organiser | ClaimScorerInput | ScorerState | `scorer_locked`, `invalid_state` |
+| `scoring.claim` | write | referee, organiser | ClaimScorerInput | ScorerState | `scorer_locked`, `invalid_state`, `pin_invalid`, `too_many_attempts` |
 | `scoring.release` | write | referee, organiser | ScorerInput | ScorerState |  |
 | `scoring.describeUndoTo` | read | referee, organiser | UndoToInput | UndoToPreview |  |
 | `scoring.submit` | write | referee, organiser | SubmitScoreInput | ScorerState | `scorer_locked`, `match_locked`, `invalid_state`, `idempotency_mismatch`, `sequence_gap` |
@@ -328,18 +328,18 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 
 - **`scoring.getCourt`** What the scorer shows for a court: the match on it, the scorer lock and what is next. Referee: own court. Organiser: any.
   - Backend: Tables: `matches`, `scorer_locks`, `courts`. RPC `court_scorer(court)`. Access: a referee whose `court` claim equals the court, or the organiser role. Realtime: `court:{courtNumber}`.
-- **`scoring.claim`** Takes the scorer of a live match for this device. Another device holding it is `scorer_locked`. Referee: own court.
-  - Backend: RPC: `claim_scorer(match_id, device_id, force)` inserts into `scorer_locks` (primary key `match_id`); `force` needs the organiser role and writes `audit_log` (`scorer_takeover`). Access: the court's referee, or the organiser role. Realtime: `match:{matchId}` (`scorer`).
-- **`scoring.release`** Gives the scorer back. Safe to repeat. Referee: own court.
-  - Backend: Tables: `scorer_locks` (delete where `device_id` matches). Access: the court's referee, or the organiser role. Realtime: `match:{matchId}` (`scorer`).
+- **`scoring.claim`** Takes the scorer of a live match for this device and answers `scorerToken`, which the device sends with `submit`, `confirm` and `release` and keeps in memory only (SEC-04). The token is bound to this session; the same device claiming again gets its lock back. Another device holding it is `scorer_locked`; `force` takes it over for an organiser, and for a referee with the court's `pin` (a wrong one counts as at login). Referee: own court.
+  - Backend: Edge Function: `claim-scorer` upserts `scorer_locks`: a free lock (or one quiet for a minute), or the caller's own device, gets a token (`gen_random_bytes(16)`, stored hashed, answered once in `scorerToken`) bound to the session. Another device's live lock is `scorer_locked` unless `force`: the organiser role may; a referee must send `pin`, checked and counted exactly as `referee-login` does. A takeover writes `audit_log` (`scorer_takeover`). Access: the court's referee, or the organiser role. Realtime: `match:{matchId}` (`scorer`).
+- **`scoring.release`** Gives the scorer back, when `scorerToken` is the lock's. Safe to repeat. Referee: own court.
+  - Backend: Tables: `scorer_locks` (delete where `token_hash` matches `scorerToken` and `session_id` is the caller's). Access: the court's referee, or the organiser role. Realtime: `match:{matchId}` (`scorer`).
 - **`scoring.describeUndoTo`** What "Undo to" the rally `from` would remove (Case 3-26): the score calls that go and the sentence for the confirm step. The scorer works the same out offline. Referee: own court. Organiser: any.
   - Backend: Edge Function: `describe-undo` (the scoring engine's `describeUndoTo` over `match_events`); writes nothing. Access: the court's referee, or the organiser role. Realtime: none.
 - **`scoring.submit`** Sends every event of the log (rallies, time-outs of any kind, setup, game setup, end change, penalty, retirement, game and match forfeit) and undos, online or from the offline queue. Only standard time-outs count against a game's allowance; an event the rules do not allow now is `invalid_state`. Idempotent: an event is stored once per `clientId`, in `seq` order; the same `clientId` with another body is `idempotency_mismatch`. A batch that skips a number is `sequence_gap` with the server's `params.lastSeq`: send again from the event after it. Referee: own court. Organiser: any.
-  - Backend: Edge Function: `submit-score`. Checks the lock, inserts `match_events` with the unique key `(match_id, client_id)` and a body hash, refuses a gap in `seq`, replays the log with the scoring engine and stores `matches.score_cache`; every event kind of the scoring engine is accepted, an event the replay refuses is `invalid_state`, only standard time-outs count against a game's allowance, `undo_to` removes the rallies from `from` on; undo, time-outs, penalties, retirements and forfeits write `audit_log`. Access: the court's referee, or the organiser role; the device must hold the lock. Realtime: `match:{matchId}` (`score`); `court:{courtNumber}`; `tournament:{tournamentId}` (`match`).
+  - Backend: Edge Function: `submit-score`. Checks the lock (SEC-04: `scorerToken` must hash to the lock's and the session be the lock's; without a token only while nobody holds it), inserts `match_events` with the unique key `(match_id, client_id)` and a body hash, refuses a gap in `seq`, replays the log with the scoring engine and stores `matches.score_cache`; every event kind of the scoring engine is accepted, an event the replay refuses is `invalid_state`, only standard time-outs count against a game's allowance, `undo_to` removes the rallies from `from` on; undo, time-outs, penalties, retirements and forfeits write `audit_log`. SEC-20: every event is replayed through the scoring engine and refused if the rules do not allow it, `client_id` is at most 120 characters, and the device's `at` decides nothing. Access: the court's referee, or the organiser role; the device must hold the lock. Realtime: `match:{matchId}` (`score`); `court:{courtNumber}`; `tournament:{tournamentId}` (`match`).
 - **`scoring.confirm`** Confirms the result of a finished match and locks it (L-12). Safe to repeat. Referee: own court.
-  - Backend: Edge Function: `confirm-result` (the scoring, standings, draw and rating engines) stores the result once, advances the winner, completes a tie, updates ratings; writes `audit_log`; alerts players and followers. Access: the court's referee, or the organiser role; the device must hold the lock. Realtime: `match:{matchId}` (`result`, `status`); `court:{courtNumber}` (`assignment`); `tournament:{tournamentId}` (`standings`, `match`); `alerts:{userId}`.
+  - Backend: Edge Function: `confirm-result` (the scoring, standings, draw and rating engines) stores the result once, advances the winner, completes a tie, updates ratings; writes `audit_log`; alerts players and followers. Access: the court's referee, or the organiser role; the caller must hold the lock as `submit` checks it. Realtime: `match:{matchId}` (`result`, `status`); `court:{courtNumber}` (`assignment`); `tournament:{tournamentId}` (`standings`, `match`); `alerts:{userId}`.
 - **`scoring.heartbeat`** The scorer's heartbeat with its queue size; the organiser's court board shows the connection from it. Referee: own court.
-  - Backend: Realtime presence on `court:{courtNumber}` with `queued_count`; a database webhook mirrors it to `referee_presence` for the day board. Access: a referee whose `court` claim equals the court. Realtime: `organiser:today` (`referee`).
+  - Backend: Edge Function: `heartbeat` updates `referee_presence` (court, device label, queued_count, last_seen_at) and `scorer_locks.heard_at` only for locks of the caller's session and device (SEC-04). Not Realtime presence: a client could write presence for any court (SEC-05). Access: a referee whose `court` claim equals the court. Realtime: `organiser:today` (`referee`).
 
 ### draw
 
@@ -499,7 +499,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 - **`setup.removeCourt`** Removes a court with no match left on it. Organiser only.
   - Backend: RPC: `remove_court(court)` refuses a court with a match that is not completed; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `organiser:today` (`board`).
 - **`setup.setPin`** Sets a court's PIN, or makes a new one and sends it to the referee's mobile (C-22). Organiser only.
-  - Backend: Edge Function: `set-court-pin` stores the pgcrypto hash in `court_pins`, ends the court's referee sessions, queues the PIN message in `outbox`; writes `audit_log` without the PIN. Access: organiser role (`is_organiser()`). Realtime: none.
+  - Backend: Edge Function: `set-court-pin` refuses a guessable PIN with `validation` on `pin` (`isGuessablePin`: one digit four times, a run up or down, two digits in turn, a year; SEC-02) and makes only strong ones itself, stores the bcrypt hash (`crypt(pin, gen_salt('bf'))`) in `court_pins`, ends the court's referee sessions, deletes the court's `court_pin_attempts` (the organiser's "unlock court", SEC-03), queues the PIN message in `outbox` with no body kept; writes `audit_log` without the PIN. Access: organiser role (`is_organiser()`). Realtime: none.
 - **`setup.updateStreams`** Saves the YouTube link of each court. Organiser only. Safe to repeat.
   - Backend: Tables: `courts.stream_url` (update); `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `organiser:today` (`board`).
 - **`setup.getLoginCodes`** The login code channels and their costs. Organiser only.
@@ -524,7 +524,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `enquiries.markRead` | write | organiser | MarkEnquiriesReadInput | NewEnquiryCount |  |
 
 - **`enquiries.create`** Sends an enquiry from Builds, Events or Venues (L-01). Anyone; limited per device. Safe to repeat: the same `clientId` is saved once.
-  - Backend: Edge Function: `create-enquiry` (rate limit by device and IP) inserts into `enquiries`, unique on `client_id`. Access: anyone. Realtime: `organiser:entries` (`enquiry`).
+  - Backend: Edge Function: `create-enquiry` inserts into `enquiries`, unique on `client_id` (a repeat answers the saved row). SEC-15: at most 5 an hour per IP and per mobile (`rate_limited` with `params.retryAt`), a hidden honeypot field and a server-checked bot challenge; the schema's length caps are checked again. Access: anyone. Realtime: `organiser:entries` (`enquiry`).
 - **`enquiries.list`** The enquiries received, newest first; `isNew` until an organiser marks them read. Organiser only.
   - Backend: Tables: `enquiries`. Access: organiser role (`is_organiser()`). Realtime: `organiser:entries` (`enquiry`).
 - **`enquiries.markRead`** Marks enquiries read, so they are no longer `isNew`; answers how many are still new. Safe to repeat. Organiser only.
@@ -548,7 +548,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `media.list` | read | anyone | { ownerId: string; purpose?: MediaPurpose } & PageRequest | Page<MediaRef> |  |
 
 - **`media.upload`** Stores one photo (D-25) for a purpose and an owner and answers it with its URL; resize it first with `resizeImage` (`src/api/media`). JPEG, PNG or WebP only (`unsupported_type`, also when the bytes are not the type they say), up to 8 MB (`too_large`). Covers and gallery photos: organiser only, for a tournament or a wizard draft's `clientId`. Entry photos: the player for themselves (owner: own player id), or an organiser. Squad photos: the team's owner for own team, or an organiser. A photo is used by passing its id on.
-  - Backend: Edge Function `media-upload` (multipart: the file and the input): checks type, size and magic bytes, writes the object to the purpose's bucket at the path above and inserts the `media` row in one step; answers the row with its URL. Access: per purpose as above (organiser for tournaments, the player for own entry photos, the owner for own team). Realtime: none (the photo is used by passing its id on).
+  - Backend: Edge Function `media-upload` (multipart: the file and the input): checks type, size (8 MB on the request and the bucket) and magic bytes (never SVG), decodes and re-encodes the image so no EXIF or GPS survives (SEC-13), stores it under a generated name, serves it with the sniffed `Content-Type`, `nosniff` and `Content-Disposition: inline`; entry photos stay in a private bucket behind signed URLs. Writes the object to the purpose's bucket at the path above and inserts the `media` row in one step; answers the row with its URL. Access: per purpose as above (organiser for tournaments, the player for own entry photos, the owner for own team). Realtime: none (the photo is used by passing its id on).
 - **`media.remove`** Deletes a photo and takes it off the tournament, gallery or player it was on. Who may: as `upload` for the same photo. Safe to repeat: a photo already gone is `not_found`.
   - Backend: RPC `remove_media(id)`: deletes the `media` row, clears `tournaments.cover_photo_id`, the row in `tournament_photos` and `players.photo_media_id` that point at it, then removes the Storage object. Access: as `upload` for the same purpose and owner. Realtime: `tournament:{tournamentId}` (`updated`) when a tournament photo goes.
 - **`media.list`** An owner's photos, newest first. Tournament photos: anyone once the tournament is published (organisers also drafts). Squad photos: anyone. Entry photos: the player themselves and organisers.
@@ -746,10 +746,12 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 
 `realtime.subscribe(channel, handler, onError?)` returns the function that stops listening; `realtime.onStatus(handler)` reports `connected`, `reconnecting` or `offline`. Build channel names with `channels` from `src/contract/realtime.ts`. A channel the caller may not hear delivers nothing and reports `forbidden` to `onError`. Every event has a `type`.
 
+**Clients only listen (SEC-05).** Every channel, the public ones too, is a private Supabase Realtime channel (`config: { private: true }`). RLS on `realtime.messages` gives `select` by topic as "Who may listen" says, and has no `insert` policy for `anon` or `authenticated`, so no client can send on any topic. Events come only from the backend: database changes (`postgres_changes`, `realtime.broadcast_changes` in triggers) and broadcasts that Edge Functions send with `realtime.send`. Presence is not trusted for anything. The web app still checks every payload against `channelEventSchemas`. No payload carries a device id, a scorer token, a PIN or a code (SEC-04).
+
 ### `match:{matchId}`
 
-- Who may listen: Anyone.
-- Backend: Realtime broadcast from the `submit-score` Edge Function and triggers on `matches`.
+- Who may listen: Anyone may listen (`select` for `anon` and `authenticated` on topics `match:%`). Nobody may send.
+- Backend: Private channel. Broadcast by the `submit-score` and `confirm-result` Edge Functions (`realtime.send`) and a trigger on `matches` (`realtime.broadcast_changes`). `scorer` carries the lock id, never a device id.
 
 | Event | Payload |
 |---|---|
@@ -757,13 +759,13 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `status` | `{ matchId: MatchId; status: MatchStatus; at: Instant }` |
 | `result` | `{ matchId: MatchId; result: ConfirmedResult; isCorrection: boolean }` |
 | `moved` | `{ matchId: MatchId; from: MatchSlot; to: MatchSlot }` |
-| `scorer` | `{ matchId: MatchId; lockedBy: DeviceId \| null }` |
+| `scorer` | `{ matchId: MatchId; lockedBy: ScorerLockId \| null }` |
 | `suspension` | `{ matchId: MatchId; suspension: Suspension \| null }` |
 
 ### `court:{courtNumber}`
 
-- Who may listen: Anyone. A referee's scorer listens to its own court.
-- Backend: Realtime broadcast; `assignment` from a trigger on `matches` (status, court, called_at).
+- Who may listen: Anyone may listen (`select` on topics `court:%`); a referee's scorer listens to its own court. Nobody may send.
+- Backend: Private channel. Broadcast server-side like `match`; `assignment` from a trigger on `matches` (status, court, called_at).
 
 | Event | Payload |
 |---|---|
@@ -771,14 +773,14 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `status` | `{ matchId: MatchId; status: MatchStatus; at: Instant }` |
 | `result` | `{ matchId: MatchId; result: ConfirmedResult; isCorrection: boolean }` |
 | `moved` | `{ matchId: MatchId; from: MatchSlot; to: MatchSlot }` |
-| `scorer` | `{ matchId: MatchId; lockedBy: DeviceId \| null }` |
+| `scorer` | `{ matchId: MatchId; lockedBy: ScorerLockId \| null }` |
 | `suspension` | `{ matchId: MatchId; suspension: Suspension \| null }` |
 | `assignment` | `{ court: CourtNumber; state: CourtState; matchId: MatchId \| null; nextMatchId: MatchId \| null }` |
 
 ### `tournament:{tournamentId}`
 
-- Who may listen: Anyone.
-- Backend: Realtime broadcast from triggers on `entries`, `draws`, `matches`.
+- Who may listen: Anyone may listen (`select` on topics `tournament:%`). Nobody may send.
+- Backend: Private channel. Broadcast from triggers on `entries`, `draws`, `matches` (`realtime.broadcast_changes`).
 
 | Event | Payload |
 |---|---|
@@ -791,7 +793,7 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 
 ### `alerts:{userId}`
 
-- Who may listen: That user only.
+- Who may listen: That user only (`select` where the topic is `alerts:` and `auth.uid()`). Nobody may send.
 - Backend: Postgres changes on `alerts`, RLS `user_id = auth.uid()`.
 
 | Event | Payload |
@@ -801,8 +803,8 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 
 ### `team:{teamId}`
 
-- Who may listen: The team's owner, and organisers.
-- Backend: Private Realtime channel; authorised by `teams.owner_user_id = auth.uid()` or the organiser role.
+- Who may listen: The team's owner, and organisers. Nobody may send.
+- Backend: Private channel; `select` on `realtime.messages` when `teams.owner_user_id = auth.uid()` or the organiser role. Broadcast from triggers and Edge Functions only.
 
 | Event | Payload |
 |---|---|
@@ -814,8 +816,8 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 
 ### `organiser:today | organiser:entries`
 
-- Who may listen: Organisers only.
-- Backend: Private Realtime channel; authorised by the organiser role. `referee` comes from Realtime presence of the scorer.
+- Who may listen: Organisers only. Nobody may send.
+- Backend: Private channel; `select` on `realtime.messages` for the organiser role. `referee` comes from the `heartbeat` Edge Function (presence is not used: a client could fake it), `pin_lockout` from `referee-login`.
 
 | Event | Payload |
 |---|---|
@@ -827,6 +829,7 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `payment` | `{ paymentId: PaymentId }` |
 | `refund` | `{ refundId: RefundId }` |
 | `enquiry` | `{ enquiryId: EnquiryId }` |
+| `pin_lockout` | `{ court: CourtNumber; failedToday: number; lockedUntil: Instant \| null }` |
 
 ## Schemas
 
@@ -1218,6 +1221,7 @@ string
   matchId: MatchId;
   deviceId: DeviceId;
   force?: boolean;
+  pin?: Pin;
 }
 ```
 
@@ -1299,7 +1303,7 @@ string
 #### `CourtEvent`
 
 ```ts
-{ type: 'score'; matchId: MatchId; score: MatchState; eventCount: number; last: MatchEvent | null } | { type: 'status'; matchId: MatchId; status: MatchStatus; at: Instant } | { type: 'result'; matchId: MatchId; result: ConfirmedResult; isCorrection: boolean } | { type: 'moved'; matchId: MatchId; from: MatchSlot; to: MatchSlot } | { type: 'scorer'; matchId: MatchId; lockedBy: DeviceId | null } | { type: 'suspension'; matchId: MatchId; suspension: Suspension | null } | { type: 'assignment'; court: CourtNumber; state: CourtState; matchId: MatchId | null; nextMatchId: MatchId | null }
+{ type: 'score'; matchId: MatchId; score: MatchState; eventCount: number; last: MatchEvent | null } | { type: 'status'; matchId: MatchId; status: MatchStatus; at: Instant } | { type: 'result'; matchId: MatchId; result: ConfirmedResult; isCorrection: boolean } | { type: 'moved'; matchId: MatchId; from: MatchSlot; to: MatchSlot } | { type: 'scorer'; matchId: MatchId; lockedBy: ScorerLockId | null } | { type: 'suspension'; matchId: MatchId; suspension: Suspension | null } | { type: 'assignment'; court: CourtNumber; state: CourtState; matchId: MatchId | null; nextMatchId: MatchId | null }
 ```
 
 #### `CourtNumber`
@@ -2032,7 +2036,7 @@ string
 #### `MatchChannelEvent`
 
 ```ts
-{ type: 'score'; matchId: MatchId; score: MatchState; eventCount: number; last: MatchEvent | null } | { type: 'status'; matchId: MatchId; status: MatchStatus; at: Instant } | { type: 'result'; matchId: MatchId; result: ConfirmedResult; isCorrection: boolean } | { type: 'moved'; matchId: MatchId; from: MatchSlot; to: MatchSlot } | { type: 'scorer'; matchId: MatchId; lockedBy: DeviceId | null } | { type: 'suspension'; matchId: MatchId; suspension: Suspension | null }
+{ type: 'score'; matchId: MatchId; score: MatchState; eventCount: number; last: MatchEvent | null } | { type: 'status'; matchId: MatchId; status: MatchStatus; at: Instant } | { type: 'result'; matchId: MatchId; result: ConfirmedResult; isCorrection: boolean } | { type: 'moved'; matchId: MatchId; from: MatchSlot; to: MatchSlot } | { type: 'scorer'; matchId: MatchId; lockedBy: ScorerLockId | null } | { type: 'suspension'; matchId: MatchId; suspension: Suspension | null }
 ```
 
 #### `MatchFilter`
@@ -2270,7 +2274,7 @@ string
 #### `MessageKind`
 
 ```ts
-'login_code' | 'court_pin' | 'receipt' | 'invoice' | 'entry_confirmation' | 'entry_received' | 'partner_link' | 'owner_invite' | 'player_invite' | 'refund'
+'login_code' | 'court_pin' | 'receipt' | 'invoice' | 'entry_confirmation' | 'entry_received' | 'partner_link' | 'owner_invite' | 'player_invite' | 'refund' | 'login_changed'
 ```
 
 #### `MoneyScope`
@@ -2414,7 +2418,7 @@ string
 #### `OrganiserEvent`
 
 ```ts
-{ type: 'board' } | { type: 'referee'; court: CourtNumber; referee: RefereeConnection } | { type: 'needs_you'; count: number } | { type: 'activity'; entry: AuditEntry } | { type: 'review'; reviewCount: number } | { type: 'payment'; paymentId: PaymentId } | { type: 'refund'; refundId: RefundId } | { type: 'enquiry'; enquiryId: EnquiryId }
+{ type: 'board' } | { type: 'referee'; court: CourtNumber; referee: RefereeConnection } | { type: 'needs_you'; count: number } | { type: 'activity'; entry: AuditEntry } | { type: 'review'; reviewCount: number } | { type: 'payment'; paymentId: PaymentId } | { type: 'refund'; refundId: RefundId } | { type: 'enquiry'; enquiryId: EnquiryId } | { type: 'pin_lockout'; court: CourtNumber; failedToday: number; lockedUntil: Instant | null }
 ```
 
 #### `OutboxMessage`
@@ -3058,8 +3062,14 @@ RallyEvent | TimeoutEvent | { type: 'setup'; tossWinner: Side; choice: 'serve' |
 ```ts
 {
   matchId: MatchId;
-  deviceId: DeviceId;
+  scorerToken?: ScorerToken;
 }
+```
+
+#### `ScorerLockId`
+
+```ts
+string
 ```
 
 #### `ScorerState`
@@ -3069,11 +3079,18 @@ RallyEvent | TimeoutEvent | { type: 'setup'; tossWinner: Side; choice: 'serve' |
   matchId: MatchId;
   court: CourtNumber;
   status: MatchStatus;
-  lockedBy: DeviceId | null;
+  lockedBy: ScorerLockId | null;
   score: MatchState;
   eventCount: number;
   lastSeq: number | null;
+  scorerToken?: ScorerToken;
 }
+```
+
+#### `ScorerToken`
+
+```ts
+string
 ```
 
 #### `ServerClock`
@@ -3138,7 +3155,7 @@ RallyEvent | TimeoutEvent | { type: 'setup'; tossWinner: Side; choice: 'serve' |
 ```ts
 {
   court: CourtNumber;
-  pin?: Pin;
+  pin?: StrongPin;
 }
 ```
 
@@ -3240,6 +3257,12 @@ RallyEvent | TimeoutEvent | { type: 'setup'; tossWinner: Side; choice: 'serve' |
 string (url)
 ```
 
+#### `StrongPin`
+
+```ts
+string
+```
+
 #### `SubmitLineupInput`
 
 ```ts
@@ -3255,7 +3278,7 @@ string (url)
 ```ts
 {
   matchId: MatchId;
-  deviceId: DeviceId;
+  scorerToken?: ScorerToken;
   events: ScoreEvent[];
 }
 ```

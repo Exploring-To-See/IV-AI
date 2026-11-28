@@ -34,6 +34,7 @@ test('ORG-046 approve or reject entries', async ({ page }, info) => {
   await page.getByTestId('reason-confirm').click();
   // 5. All caught up.
   await expect(page.getByTestId('review-empty')).toHaveText('All caught up.');
+  if (await page.getByTestId('places-all').isVisible()) await page.getByTestId('places-all').click();
   await expect(page.getByTestId('places-diwali-xdo')).toContainText('10 of 20');
   await evidence(page, info, 'ORG-046', 'caught-up');
   await page.getByTestId('entries-tabs').getByRole('tab', { name: 'Refunds' }).click();

@@ -23,7 +23,7 @@ test('ORG-016 wizard step 4: stage, groups, scoring, category override, tie-brea
   await checked(page, 'format-scoring', 'Side-out');
   await checked(page, 'format-target', '11');
   await checked(page, 'format-bestof', '3');
-  await checked(page, 'format-length', '30 min');
+  await checked(page, 'format-length', '30');
   await checked(page, 'format-points', '2');
   // 5. The tie-break note (D-21) and win by 2.
   await expect(page.getByTestId('format-tiebreak')).toContainText('head to head among all tied teams');

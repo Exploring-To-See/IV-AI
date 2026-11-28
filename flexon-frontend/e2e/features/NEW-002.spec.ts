@@ -11,6 +11,10 @@ async function codeLogin(page: Page, value: string, email = false) {
   } else await page.getByTestId('login-mobile').locator('input').fill(value);
   await page.getByTestId('login-send').click();
   await page.getByTestId('demo-paste').click();
+  // A new mobile or email is asked for the name on the profile first (D-C30).
+  const asked = page.getByTestId('login-name');
+  await asked.waitFor({ state: 'visible', timeout: 1500 }).catch(() => undefined);
+  if (await asked.isVisible()) await asked.locator('input').fill('Test Player');
   await page.getByTestId('code-verify').click();
 }
 const logOutTab = (page: Page) =>

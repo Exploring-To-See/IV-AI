@@ -24,6 +24,8 @@ function useTies(tournamentId: string) {
 function Table({ table }: { table: LeagueTable }) {
   const c = run.league.cols;
   const cols = [c.p, c.w, c.d, c.l, c.md, c.pts];
+  // Phones: the name is the point of the row, so P and D give way and the name may wrap to two lines.
+  const phoneHidden = (i: number) => (i === 0 || i === 2 ? 'hidden md:flex' : '');
   return (
     <View role="table" accessibilityLabel={run.league.table} testID="league-table" className="border-t border-line">
       <View role="row" className="h-9 flex-row items-center border-b border-line pl-3">
@@ -33,8 +35,8 @@ function Table({ table }: { table: LeagueTable }) {
         <Text role="columnheader" variant="meta" tone="muted" className="flex-1">
           {run.teams.title}
         </Text>
-        {cols.map((label) => (
-          <Text key={label} role="columnheader" variant="meta-strong" tone="muted" className="w-9 text-right md:w-12">
+        {cols.map((label, i) => (
+          <Text key={label} role="columnheader" variant="meta-strong" tone="muted" className={cx('w-9 text-right md:w-12', phoneHidden(i))}>
             {label}
           </Text>
         ))}
@@ -44,17 +46,30 @@ function Table({ table }: { table: LeagueTable }) {
           <Text role="cell" variant="display-xs" className="w-6">
             {row.removed ? '–' : String(row.rank)}
           </Text>
-          <Text role="cell" variant="body-strong" numberOfLines={1} tone={row.removed ? 'muted' : 'default'} className="flex-1 text-[14px]">
+          <Text role="cell" variant="body-strong" numberOfLines={2} tone={row.removed ? 'muted' : 'default'} className="flex-1 py-1 pr-1 text-[14px]">
             {row.team.name}
             {row.removed ? `, ${run.league.removed}` : ''}
           </Text>
           {[row.played, row.won, row.drawn, row.lost, row.matchDiff > 0 ? `+${row.matchDiff}` : row.matchDiff, row.tablePoints].map((v, i) => (
-            <Text key={i} role="cell" variant={i === 5 ? 'label-strong' : 'body-sm'} numeric className="w-9 text-right md:w-12">
+            <Text key={i} role="cell" variant={i === 5 ? 'label-strong' : 'body-sm'} numeric className={cx('w-9 text-right md:w-12', phoneHidden(i))}>
               {String(v)}
             </Text>
           ))}
         </View>
       ))}
+      <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1 pt-2" testID="league-legend">
+        {table.rows.some((row) => row.qualifies) ? (
+          <View className="flex-row items-center gap-1.5">
+            <View aria-hidden className="h-3 w-1 bg-ok" />
+            <Text variant="meta" tone="muted">
+              {run.league.legendPlayoffs}
+            </Text>
+          </View>
+        ) : null}
+        <Text variant="meta" tone="muted">
+          {run.league.legendDiff}
+        </Text>
+      </View>
     </View>
   );
 }

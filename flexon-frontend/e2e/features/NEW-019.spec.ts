@@ -11,7 +11,8 @@ test('NEW-019 venue court board', async ({ page }, info) => {
   await start(page, '/organiser/board');
   for (const n of [1, 2, 3, 4]) await expect(page.getByTestId(`board-court-${n}`)).toBeVisible();
   await expect(page.getByTestId('board-court-1')).toContainText('Sen / Mehta');
-  await expect(page.getByTestId('board-next-4')).toContainText('Jain / Pillai');
+  await expect(page.getByTestId('board-court-4')).toContainText('Jain / Pillai');
+  await expect(page.getByTestId('board-free-time-4')).toHaveText('12:30 PM');
   await expect(page.getByRole('navigation')).toHaveCount(0);
   await expect(page.getByRole('button')).toHaveCount(0);
   await expect(page.getByRole('link')).toHaveCount(0);
@@ -26,7 +27,15 @@ test('NEW-019 venue court board', async ({ page }, info) => {
   // 4. No entry, money or PIN data.
   const html = await page.content();
   expect(html).not.toMatch(/₹|PIN|\+91/);
+  await evidence(page, info, 'NEW-019', 'board');
+  // Readable across a hall: scores at least 96 px at 1440 and larger on a wider screen.
+  const size = async () => Number.parseFloat(await page.getByTestId('board-free-time-4').evaluate((el) => getComputedStyle(el).fontSize));
+  const wideSize = await size();
   await page.setViewportSize({ width: info.project.use.viewport?.width ?? 1440, height: info.project.use.viewport?.height ?? 900 });
+  if ((info.project.use.viewport?.width ?? 0) >= 1440) {
+    expect(await size()).toBeGreaterThanOrEqual(96);
+    expect(wideSize).toBeGreaterThan(await size());
+  }
   await evidence(page, info, 'NEW-019', 'board');
   expect(errors).toEqual([]);
 });

@@ -4,7 +4,7 @@
  */
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect } from 'react';
-import type { z } from 'zod';
+import { z } from 'zod';
 
 import { type FollowInputSchema, type Follows, MergeFollowsInputSchema, type Session, SessionSchema, type UnfollowInputSchema } from '../../contract';
 import type { Storage } from '../../storage';
@@ -20,6 +20,34 @@ type DeviceFollows = z.infer<typeof MergeFollowsInputSchema>;
 const NO_FOLLOWS: DeviceFollows = { matchIds: [], tournaments: [] };
 
 const remember = (storage: Storage, session: Session | null) => (session ? storage.set(SESSION_KEY, session) : storage.remove(SESSION_KEY)).catch(() => undefined);
+
+/** A saved copy whose `expiresAt` has passed is never shown (SEC-19): the session ended while the web app was closed. */
+export const isCurrent = (session: Session | null | undefined, now = Date.now()): session is Session => !!session && Date.parse(session.expiresAt) > now;
+
+const QueueOnDeviceSchema = z.object({ events: z.array(z.unknown()), setAside: z.array(z.unknown()) });
+/**
+ * SEC-23: what a referee leaves on a shared phone, cleared at logout and when the court's day ends: the court's
+ * saved match (player names, rules), the pre-match drafts, and every rally queue that holds nothing unsent. A
+ * queue with saved or set-aside events stays until it is sent or the organiser has seen it: never lose a rally.
+ */
+export async function clearRefereeDevice(storage: Storage): Promise<void> {
+  const keys = await storage.keys().catch(() => [] as string[]);
+  for (const key of keys) {
+    if (key.startsWith('api/court-match/')) await storage.remove(key).catch(() => undefined);
+    if (!key.startsWith('rally-queue/')) continue;
+    const queue = await storage.get(key, QueueOnDeviceSchema).catch(() => null);
+    if (queue && queue.events.length + queue.setAside.length === 0) await storage.remove(key).catch(() => undefined);
+  }
+  try {
+    const local = (globalThis as { localStorage?: globalThis.Storage }).localStorage;
+    if (!local) return;
+    // The referee view's drafts on the device (`src/features/ref/device.ts`): all start `flexon-ref-`.
+    const drafts = Array.from({ length: local.length }, (_, i) => local.key(i)).filter((key): key is string => key?.startsWith('flexon-ref-') === true);
+    drafts.forEach((key) => local.removeItem(key));
+  } catch {
+    // A browser that blocks local storage has nothing kept there.
+  }
+}
 
 /** Follows made on this device before logging in go to the account once, then leave the device (SYS-023). */
 async function mergeDeviceFollows(client: ApiClient, storage: Storage): Promise<void> {
@@ -38,6 +66,9 @@ export function useSession() {
     queryKey: queryKeys.session,
     queryFn: async () => {
       const session = await callApi<Session | null>(client, 'auth', 'getSession', undefined);
+      // The referee's day ended (or the PIN changed) while the web app was away: clear the court from the device.
+      const saved = await storage.get(SESSION_KEY, SessionSchema).catch(() => null);
+      if (saved?.role === 'referee' && session?.role !== 'referee') await clearRefereeDevice(storage);
       void remember(storage, session);
       return session;
     },
@@ -49,7 +80,7 @@ export function useSession() {
     void storage
       .get(SESSION_KEY, SessionSchema)
       .then((saved) => {
-        if (saved && queries.getQueryData(queryKeys.session) === undefined) queries.setQueryData(queryKeys.session, saved);
+        if (isCurrent(saved) && queries.getQueryData(queryKeys.session) === undefined) queries.setQueryData(queryKeys.session, saved);
       })
       .catch(() => undefined);
   }, [storage, queries]);
@@ -57,6 +88,8 @@ export function useSession() {
   /** A new session, or none: everything cached was read as someone else. */
   const becomes = useCallback(
     async (session: Session | null) => {
+      const before = queries.getQueryData<Session | null>(queryKeys.session);
+      if (before?.role === 'referee' && session?.role !== 'referee') await clearRefereeDevice(storage);
       queries.setQueryData(queryKeys.session, session);
       await remember(storage, session);
       if (session?.role === 'player') await mergeDeviceFollows(client, storage);

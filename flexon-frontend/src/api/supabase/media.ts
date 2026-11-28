@@ -19,7 +19,10 @@ import { NotImplemented } from './not-implemented';
  */
 export const media = {
   /**
-   * Edge Function `media-upload` (multipart: the file and the input): checks type, size and magic bytes, writes
+   * Edge Function `media-upload` (multipart: the file and the input): checks type, size (8 MB on the request and
+   * the bucket) and magic bytes (never SVG), decodes and re-encodes the image so no EXIF or GPS survives
+   * (SEC-13), stores it under a generated name, serves it with the sniffed `Content-Type`, `nosniff` and
+   * `Content-Disposition: inline`; entry photos stay in a private bucket behind signed URLs. Writes
    * the object to the purpose's bucket at the path above and inserts the `media` row in one step; answers the
    * row with its URL. Access: per purpose as above (organiser for tournaments, the player for own entry
    * photos, the owner for own team). Realtime: none (the photo is used by passing its id on).

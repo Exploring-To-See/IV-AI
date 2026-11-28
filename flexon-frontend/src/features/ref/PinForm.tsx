@@ -14,7 +14,7 @@ import { Button, Chip, OtpInput, Text } from '@/ui';
 const FALLBACK_COURTS = [1, 2, 3, 4];
 
 function errorText(error: ApiFailure): string {
-  if (error.code === 'pin_invalid') return copy.pinInvalid(Number(error.params?.attemptsLeft ?? 0));
+  if (error.code === 'pin_invalid') return copy.pinInvalid(Number(error.params?.attemptsLeft ?? 0), typeof error.params?.lockSeconds === 'number' ? error.params.lockSeconds : null);
   if (error.code === 'too_many_attempts') {
     const at = typeof error.params?.retryAt === 'string' ? error.params.retryAt : null;
     return copy.locked(at ? formatTime(at) : null);

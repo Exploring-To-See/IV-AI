@@ -23,6 +23,14 @@ export const MOBILE = /^[6-9]\d{9}$/;
 
 export type Details = { name: string; mobile: string; answers: Record<string, string> };
 
+/** PLAY-043: the emergency contact is kept as one answer, "Ritu Sen, +919830099999"; typed as two fields. */
+export const emergencyText = (name: string, mobile: string): string => (name.trim() || mobile ? `${name.trim()}, +91${mobile}` : '');
+export function emergencyOf(text: string | undefined): { name: string; mobile: string } {
+  const m = /^(.*), \+91(\d*)$/.exec(text ?? '');
+  return m ? { name: m[1] ?? '', mobile: m[2] ?? '' } : { name: text ?? '', mobile: '' };
+}
+const EMERGENCY = /^\S.*, \+91[6-9]\d{9}$/;
+
 /** Errors by field key ("name", "mobile", or an answer key); empty when step 2 may continue. */
 export function detailErrors(details: Details, fields: readonly ShownField[]): Record<string, string> {
   const errors: Record<string, string> = {};
@@ -37,6 +45,7 @@ export function detailErrors(details: Details, fields: readonly ShownField[]): R
     }
     if (f.kind === 'email' && !EMAIL.test(value)) errors[f.key] = entryCopy.emailInvalid;
     if (f.kind === 'dob' && !DOB.test(value)) errors[f.key] = entryCopy.dobInvalid;
+    if (f.kind === 'emergency' && !EMERGENCY.test(value)) errors[f.key] = entryCopy.emergencyInvalid;
   }
   return errors;
 }

@@ -27,13 +27,13 @@ test('ORG-068 wizard step 4: golden point, time-outs, third place, minimum rest'
   await seg(page, 'format-timeouts', '2');
   await checked(page, 'format-timeouts', '2');
   await seg(page, 'format-target', '11');
-  // 6. Rest below 0 or above 120 is refused.
-  await input(page, 'format-rest').fill('121');
+  // 6. Rest below 0 or above 60 is refused (D-C27).
+  await input(page, 'format-rest').fill('61');
   await cont(page);
-  await expect(page.getByTestId('format-rest')).toContainText('Rest must be between 0 and 120 minutes.');
+  await expect(page.getByTestId('format-rest')).toContainText('Rest must be between 0 and 60 minutes.');
   await input(page, 'format-rest').fill('-1');
   await cont(page);
-  await expect(page.getByTestId('format-rest')).toContainText('Rest must be between 0 and 120 minutes.');
+  await expect(page.getByTestId('format-rest')).toContainText('Rest must be between 0 and 60 minutes.');
   // 4, 5. Third place a match, 20 minutes' rest: published as rules lines.
   await seg(page, 'format-third', 'A match');
   await input(page, 'format-rest').fill('20');
@@ -47,9 +47,10 @@ test('ORG-068 wizard step 4: golden point, time-outs, third place, minimum rest'
   await expect(page).toHaveURL(/\/organiser\/t\/winter-open-third/);
   const extra = await peek(page, async (m) => {
     const got = await m.api.tournaments.get({ tournamentId: 'winter-open-third' });
-    return got.ok ? got.data.extraRules.map((r) => r.label) : [];
+    return got.ok ? { lines: got.data.extraRules.map((r) => r.label), third: got.data.format.thirdPlace, rest: got.data.format.minRestMinutes } : null;
   });
-  expect(extra).toEqual(['Third place', 'Rest between matches']);
+  // In the format (D-C27) and as public rules lines for the players.
+  expect(extra).toEqual({ lines: ['Third place', 'Rest between matches'], third: 'match', rest: 20 });
   // 3. Golden point for a league's tie matches: Review reads "Golden point at 10–10".
   await go(page, '/organiser/new');
   await page.getByTestId('type-league').click();
@@ -72,5 +73,9 @@ test('ORG-068 wizard step 4: golden point, time-outs, third place, minimum rest'
     return got.ok ? got.data.categories[0]?.rules.goldenPointAt : null;
   });
   expect(golden).toBe(10);
+  // The public Rules tab prints it.
+  await go(page, '/play/t/golden-league?tab=rules');
+  await expect(page.getByText('Golden point at 10–10.').first()).toBeVisible();
+  await evidence(page, info, 'ORG-068', 'public-rules');
   expect(errors).toEqual([]);
 });

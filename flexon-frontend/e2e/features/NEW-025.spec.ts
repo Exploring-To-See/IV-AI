@@ -49,6 +49,45 @@ test.describe('phone user agent', () => {
   });
 });
 
+// 768: a tablet with a tablet user agent (iPad, Android tablets) can hold a UPI payment choice, so it gets
+// the hand-off, as phones do; a laptop browser at 768 gets the QR (the user agent decides, not the width).
+test.describe('tablet user agent', () => {
+  test.use({ userAgent: devices['iPad (gen 7)'].userAgent });
+  test('NEW-025 UPI on a tablet at 768', async ({ page }, info) => {
+    test.setTimeout(90_000);
+    test.skip((page.viewportSize()?.width ?? 0) !== 768, 'tablet width only');
+    const errors = watchErrors(page);
+    await start(page, '/play/enter/diwali');
+    await toPay(page, { who: NEW_PLAYER });
+    await page.getByTestId('pay-accept').click();
+    await page.getByTestId('enter-pay').click();
+    await expect(page.getByTestId('upi-handoff')).toContainText('Pay with Google Pay');
+    await expect(page.getByTestId('upi-qr')).toHaveCount(0);
+    await expect(page.getByTestId('checkout-method').getByRole('radio', { name: 'Card' })).toBeVisible();
+    await expect(page.getByTestId('checkout-method').getByRole('radio', { name: 'Net banking' })).toBeVisible();
+    await evidence(page, info, 'NEW-025', 'tablet-upi');
+    await page.evaluate(() => globalThis.__FLEXON_MOCK__?.payments.setNextOutcome('pending'));
+    await page.getByTestId('upi-app-googlepay').click();
+    await expect(page.getByTestId('checkout-pending')).toContainText('Confirming your payment');
+    await evidence(page, info, 'NEW-025', 'pending');
+    expect(errors).toEqual([]);
+  });
+});
+
+test('NEW-025 UPI on a laptop browser at 768 shows the QR', async ({ page }, info) => {
+  test.setTimeout(90_000);
+  test.skip((page.viewportSize()?.width ?? 0) !== 768, 'tablet width only');
+  const errors = watchErrors(page);
+  await start(page, '/play/enter/diwali');
+  await toPay(page, { who: NEW_PLAYER });
+  await page.getByTestId('pay-accept').click();
+  await page.getByTestId('enter-pay').click();
+  await expect(page.getByTestId('upi-qr')).toBeVisible();
+  await expect(page.getByTestId('upi-handoff')).toHaveCount(0);
+  await evidence(page, info, 'NEW-025', 'desktop-qr');
+  expect(errors).toEqual([]);
+});
+
 test('NEW-025 UPI shows a QR to scan on desktop', async ({ page }, info) => {
   test.setTimeout(90_000);
   test.skip((page.viewportSize()?.width ?? 0) < 1000, 'desktop width only');

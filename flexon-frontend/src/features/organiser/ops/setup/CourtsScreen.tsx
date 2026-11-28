@@ -30,14 +30,19 @@ function PinSheet({ court, onClose, onDone }: { court: number; onClose: () => vo
       await set.mutateAsync({ court, ...(pin ? { pin } : {}) });
       onDone();
     } catch (e) {
-      setError((e as ApiFailure).code === 'validation' ? orgOps.courts.pinError : (e as ApiFailure).message);
+      // A four-digit PIN the API refuses is one that is easy to guess (SEC-02).
+      setError((e as ApiFailure).code === 'validation' ? orgOps.courts.pinWeak : (e as ApiFailure).message);
     }
   };
   return (
     <Sheet visible onClose={onClose} title={orgOps.courts.pinTitle(court)} testID="pin-sheet" footer={<Button label={orgOps.courts.pinSave} fullWidth loading={set.isPending} onPress={() => void go()} testID="pin-save" />}>
       <View className="gap-4">
         <Text variant="body">{orgOps.courts.pinLead}</Text>
-        <Field label={orgOps.courts.pin} value={pin} onChangeText={(t) => setPin(t.replace(/\D/g, '').slice(0, 6))} error={error} inputMode="numeric" keyboardType="number-pad" secureTextEntry autoComplete="off" testID="pin-field" />
+        <Field label={orgOps.courts.pin} value={pin} onChangeText={(t) => {
+            setPin(t.replace(/\D/g, '').slice(0, 6));
+            setError(undefined);
+          }}
+          error={error} inputMode="numeric" keyboardType="number-pad" secureTextEntry autoComplete="off" testID="pin-field" />
       </View>
     </Sheet>
   );
@@ -63,9 +68,11 @@ function RefereeSheet({ court, initial, adding, onClose, onDone }: { court: numb
       if (adding && pin) await setPinCall.mutateAsync({ court, pin });
       onDone();
     } catch (e) {
-      setErrors({ form: (e as ApiFailure).message });
+      const f = e as ApiFailure;
+      setErrors(f.code === 'validation' && f.field === 'pin' ? { pin: orgOps.courts.pinWeak } : { form: f.message });
     }
   };
+  const clear = (key: 'name' | 'mobile' | 'pin') => setErrors((e) => (e[key] || e.form ? { ...e, [key]: undefined, form: undefined } : e));
   return (
     <Sheet
       visible
@@ -75,9 +82,27 @@ function RefereeSheet({ court, initial, adding, onClose, onDone }: { court: numb
       footer={<Button label={adding ? orgOps.courts.addSave : orgOps.courts.save} fullWidth loading={upsert.isPending || setPinCall.isPending} onPress={() => void go()} testID="referee-save" />}
     >
       <View className="gap-4">
-        <Field label={orgOps.courts.referee} value={name} onChangeText={setName} error={errors.name} maxLength={80} testID="referee-name" />
-        <PhoneInput label={orgOps.courts.mobile} value={mobile} onChangeDigits={setMobile} error={errors.mobile} testID="referee-mobile" />
-        {adding ? <Field label={orgOps.courts.pin} value={pin} onChangeText={(t) => setPin(t.replace(/\D/g, '').slice(0, 6))} error={errors.pin} inputMode="numeric" keyboardType="number-pad" secureTextEntry autoComplete="off" testID="referee-pin" /> : null}
+        <Field
+          label={orgOps.courts.referee}
+          value={name}
+          onChangeText={(v) => {
+            setName(v);
+            clear('name');
+          }}
+          error={errors.name} maxLength={80} testID="referee-name" />
+        <PhoneInput
+          label={orgOps.courts.mobile}
+          value={mobile}
+          onChangeDigits={(v) => {
+            setMobile(v);
+            clear('mobile');
+          }}
+          error={errors.mobile} testID="referee-mobile" />
+        {adding ? <Field label={orgOps.courts.pin} value={pin} onChangeText={(t) => {
+              setPin(t.replace(/\D/g, '').slice(0, 6));
+              clear('pin');
+            }}
+            error={errors.pin} inputMode="numeric" keyboardType="number-pad" secureTextEntry autoComplete="off" testID="referee-pin" /> : null}
         {errors.form ? (
           <Text variant="label" tone="live" role="alert">
             {errors.form}

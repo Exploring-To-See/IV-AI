@@ -26,8 +26,11 @@ export const setup = {
     throw new NotImplemented('setup.removeCourt');
   },
   /**
-   * Edge Function: `set-court-pin` stores the pgcrypto hash in `court_pins`, ends the court's referee sessions,
-   * queues the PIN message in `outbox`; writes `audit_log` without the PIN. Access: organiser role
+   * Edge Function: `set-court-pin` refuses a guessable PIN with `validation` on `pin` (`isGuessablePin`: one
+   * digit four times, a run up or down, two digits in turn, a year; SEC-02) and makes only strong ones itself,
+   * stores the bcrypt hash (`crypt(pin, gen_salt('bf'))`) in `court_pins`, ends the court's referee sessions,
+   * deletes the court's `court_pin_attempts` (the organiser's "unlock court", SEC-03), queues the PIN message in
+   * `outbox` with no body kept; writes `audit_log` without the PIN. Access: organiser role
    * (`is_organiser()`). Realtime: none.
    */
   setPin: () => {

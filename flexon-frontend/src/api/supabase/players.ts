@@ -61,7 +61,8 @@ export const players = {
   /**
    * Edge Function: `change-mobile` checks no other `player_contacts.mobile` has the number (`conflict`), updates
    * `player_contacts.mobile`, `users.mobile` and the auth identity, ends that user's sessions, writes `audit_log`
-   * (`player_edit`, reason). Access: organiser role (`is_organiser()`). Realtime: none.
+   * (`player_edit`, reason), and queues `login_changed` in `outbox` to the old and the new number and the profile
+   * email (SEC-17). Needs a fresh email code from the organiser first (SEC-11). Access: organiser role (`is_organiser()`). Realtime: none.
    */
   changeMobile: () => {
     throw new NotImplemented('players.changeMobile');

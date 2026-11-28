@@ -8,7 +8,7 @@ import { createRandom } from '../../lib/random';
 import { resultOf } from '../../lib/scoring';
 
 import type { Ctx } from './ctx';
-import { applyScore, completeMatch, holderOf, scorerState } from './domain/play';
+import { applyScore, completeMatch, isHeld, scorerState } from './domain/play';
 import { scoreOf } from './views';
 
 /** One step: at most one rally for each live match, and the confirmation of a match that ended a step ago. */
@@ -21,7 +21,7 @@ export function tick(ctx: Ctx): void {
   for (const match of live) {
     // Both numbers are drawn for every match, so who is skipped never shifts the others' rallies.
     const [plays, serve] = [random(), random()];
-    if (holderOf(ctx, match.id) !== null) continue;
+    if (isHeld(ctx, match.id)) continue;
     const referee: AuditEntry['actor'] = { role: 'referee', userId: null, name: db.courts.find((c) => c.number === match.court)?.refereeName ?? 'Referee', court: match.court };
     const state = scoreOf(db, match);
     const result = resultOf(state);

@@ -1,3 +1,3 @@
-import { EnquiriesScreen } from '@/features/eco/EnquiriesScreen';
+import { EnquiriesInbox } from '@/features/organiser/ops/setup/EnquiriesInbox';
 
-export default EnquiriesScreen;
+export default EnquiriesInbox;

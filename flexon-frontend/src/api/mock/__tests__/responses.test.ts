@@ -90,7 +90,7 @@ describe('the mock adapter: every response', () => {
 
     expect((await must(api.setup.listCourts())).map((c) => c.hasPin)).toEqual([true, true, true, true]);
     await must(api.setup.upsertCourt({ court: 5, refereeName: 'M. Bose', refereeMobile: null }));
-    expect((await must(api.setup.setPin({ court: 5, pin: '1234' }))).hasPin).toBe(true);
+    expect((await must(api.setup.setPin({ court: 5, pin: '5381' }))).hasPin).toBe(true);
     await must(api.setup.removeCourt({ court: 5 }));
     await must(api.setup.updateStreams({ streams: [{ court: 4, streamUrl: 'https://youtube.com/live/flexon-court-4' }] }));
     expect((await must(api.setup.getLoginCodes())).channels).toHaveLength(3);
@@ -229,6 +229,8 @@ describe('the mock adapter: every response', () => {
     expect(tie?.matchIds).toHaveLength(1);
     expect((await must(api.schedule.publish({ tournamentId: league.id }))).matchCount).toBe(1);
     await controls.clock.set('2026-10-01T11:45:00.000Z');
+    // A day later: the organiser's session ended after 12 idle hours (SEC-11).
+    await mock.organiser();
     await must(api.matches.awardWalkover({ matchId: tie?.matchIds[0] ?? '', winner: 0, reason: 'No lineup from Lake Town Lobs' }));
     const [final] = await must(api.teams.generatePlayoffs({ tournamentId: league.id }));
     expect([final?.stage, final?.teamA?.name, final?.teamB?.name]).toEqual(['final', 'Garia Giants', 'Lake Town Lobs']);
@@ -302,7 +304,7 @@ describe('the mock adapter: every response', () => {
     const court = await must(api.scoring.getCourt({ court: 1 }));
     expect([court.current?.id, court.scorer?.lastSeq]).toEqual(['m101', 53]);
     await must(api.scoring.heartbeat({ court: 1, deviceId: 'ref-phone-1', queuedCount: 0 }));
-    expect((await must(api.scoring.claim({ matchId: 'm101', deviceId: 'ref-phone-1' }))).lockedBy).toBe('ref-phone-1');
+    expect((await must(api.scoring.claim({ matchId: 'm101', deviceId: 'ref-phone-1' }))).lockedBy).toMatch(/^lock-/);
     const rally = { type: 'rally' as const, winner: 0 as const, clientId: 'ref-phone-1:m101:54', seq: 54, at: await now() };
     expect((await must(api.scoring.submit({ matchId: 'm101', deviceId: 'ref-phone-1', events: [rally] }))).eventCount).toBe(55);
     expect((await must(api.scoring.describeUndoTo({ matchId: 'm101', from: rally.clientId }))).removedCount).toBe(1);

@@ -9,6 +9,7 @@ import { Modal, Platform, ScrollView, View } from 'react-native';
 import { useApiInfiniteQuery, useApiQuery } from '@/api/hooks';
 import { run } from '@/copy/organiser-run';
 import { formatDate, formatTime } from '@/lib/format';
+import { ThemeScope } from '@/theme';
 import { Button, Text, webStyle } from '@/ui';
 
 import { sourceText } from './Knockout';
@@ -45,23 +46,26 @@ function PrintView({ title, onClose, children }: { title: string; onClose: () =>
   usePrintStyle();
   return (
     <Modal visible animationType="none" onRequestClose={onClose}>
-      <View testID="print-view" role="document" accessibilityLabel={title} className="flex-1 bg-paper">
-        <View testID="print-toolbar" className="flex-row items-center justify-between gap-2 border-b border-ink/20 bg-paper px-4 py-2">
-          <Text variant="label" tone="ink">
-            {run.print.title}
-          </Text>
-          <View className="flex-row gap-2">
-            <Button label={run.print.print} size="sm" variant="primary" onPress={() => (Platform.OS === 'web' ? window.print() : undefined)} testID="print-now" />
-            <Button label={run.print.close} size="sm" variant="outline" onPress={onClose} testID="print-close" />
+      {/* Paper is light whatever the theme: the toolbar and the page both read the light scheme. */}
+      <ThemeScope scheme="light" className="flex-1">
+        <View testID="print-view" role="document" accessibilityLabel={title} className="flex-1 bg-paper">
+          <View testID="print-toolbar" className="flex-row items-center justify-between gap-2 border-b border-ink/20 bg-paper px-4 py-2">
+            <Text variant="label" tone="ink">
+              {run.print.title}
+            </Text>
+            <View className="flex-row gap-2">
+              <Button label={run.print.print} size="sm" variant="primary" onPress={() => (Platform.OS === 'web' ? window.print() : undefined)} testID="print-now" />
+              <Button label={run.print.close} size="sm" variant="outline" onPress={onClose} testID="print-close" />
+            </View>
           </View>
+          <ScrollView contentContainerClassName="mx-auto w-full max-w-[860px] px-6 py-6">
+            <Text variant="title" tone="ink" heading={1} className="mb-4">
+              {title}
+            </Text>
+            {children}
+          </ScrollView>
         </View>
-        <ScrollView contentContainerClassName="mx-auto w-full max-w-[860px] px-6 py-6">
-          <Text variant="title" tone="ink" heading={1} className="mb-4">
-            {title}
-          </Text>
-          {children}
-        </ScrollView>
-      </View>
+      </ThemeScope>
     </Modal>
   );
 }

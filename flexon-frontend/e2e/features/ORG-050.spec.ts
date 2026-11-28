@@ -20,8 +20,13 @@ test('ORG-050 courts and referees', async ({ page }, info) => {
   await page.getByTestId('pin-field').locator('input').fill('12');
   await page.getByTestId('pin-save').click();
   await expect(page.getByText('A PIN is four digits.')).toBeVisible();
-  // 2. Court 4, New PIN 4321: a PIN message to R. Sarkar and a PIN reset in the history, with no PIN in it.
+  // A PIN that is easy to guess is refused too (SEC-02); the error goes as soon as the PIN changes.
   await page.getByTestId('pin-field').locator('input').fill('4321');
+  await expect(page.getByText('A PIN is four digits.')).toHaveCount(0);
+  await page.getByTestId('pin-save').click();
+  await expect(page.getByText(/harder to guess/)).toBeVisible();
+  // 2. Court 4, New PIN 4718: a PIN message to R. Sarkar and a PIN reset in the history, with no PIN in it.
+  await page.getByTestId('pin-field').locator('input').fill('4718');
   await page.getByTestId('pin-save').click();
   await expect(page.getByTestId('pin-sheet')).toHaveCount(0);
   const after = await peek(page, async (mock) => {
@@ -29,10 +34,10 @@ test('ORG-050 courts and referees', async ({ page }, info) => {
     const out = await mock.api.alerts.listOutbox({ limit: 20 });
     const log = await mock.api.audit.list({ action: 'pin_reset', limit: 5 });
     const old = await mock.api.auth.loginReferee({ court: 4, pin: '2580' });
-    const fresh = await mock.api.auth.loginReferee({ court: 4, pin: '4321' });
-    return { msg: out.ok && out.data.items.some((m) => m.kind === 'court_pin'), logged: log.ok && log.data.items.length > 0 && !JSON.stringify(log.data.items).includes('4321'), old: old.ok, fresh: fresh.ok };
+    const fresh = await mock.api.auth.loginReferee({ court: 4, pin: '4718' });
+    return { msg: out.ok && out.data.items.some((m) => m.kind === 'court_pin'), logged: log.ok && log.data.items.length > 0 && !JSON.stringify(log.data.items).includes('4718'), old: old.ok, fresh: fresh.ok };
   });
-  // 3. The referee login refuses 2580 and accepts 4321.
+  // 3. The referee login refuses 2580 and accepts 4718.
   expect(after).toEqual({ msg: true, logged: true, old: false, fresh: true });
   // 4. Rename Court 4's referee to T. Bose: Today's card names T. Bose.
   await page.getByTestId('edit-4').click();

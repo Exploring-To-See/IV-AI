@@ -12,7 +12,10 @@ test('REF-002 locked and empty states', async ({ page }, info) => {
   // 4. Negative first: before m104 starts, a Court 4 score submit is refused with invalid_state.
   const code = await peek(page, async (mock) => {
     await mock.referee(4);
-    const r = await mock.api.scoring.submit({ matchId: 'm104', deviceId: 'e2e-device-4', events: [{ type: 'rally', winner: 0, clientId: 'x:1', seq: 0, at: await mock.controls.clock.now() }] });
+    // Writes carry the token of a claim (SEC-04): the claim or the submit after it is refused.
+    const claim = await mock.api.scoring.claim({ matchId: 'm104', deviceId: 'e2e-device-4' });
+    if (!claim.ok) return claim.error.code;
+    const r = await mock.api.scoring.submit({ matchId: 'm104', scorerToken: claim.data.scorerToken, events: [{ type: 'rally', winner: 0, clientId: 'x:1', seq: 0, at: await mock.controls.clock.now() }] });
     return r.ok ? 'ok' : r.error.code;
   });
   expect(code).toBe('invalid_state');

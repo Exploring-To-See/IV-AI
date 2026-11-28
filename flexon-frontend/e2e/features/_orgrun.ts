@@ -4,7 +4,7 @@
  */
 import { expect, type Page } from '@playwright/test';
 
-import { backend, start } from './_play';
+import { backend, peek, start } from './_play';
 
 export { backend, evidence, go, peek, start, watchErrors } from './_play';
 
@@ -131,10 +131,40 @@ export async function finishTies(page: Page, tieIds: string[], winner: (tieMatch
     }
     const last = Math.max(...ties.map((m) => Date.parse(m.scheduledAt)));
     const now = Date.parse(await mock.controls.clock.now());
-    if (last + 3 * 3_600_000 > now) await mock.controls.clock.set(new Date(last + 3 * 3_600_000).toISOString());
+    if (last + 3 * 3_600_000 > now) {
+      await mock.controls.clock.set(new Date(last + 3 * 3_600_000).toISOString());
+      // Days later the organiser session has run out (SEC-11): log in again.
+      await mock.organiser();
+    }
     for (const m of ties) {
       const r = await mock.api.matches.awardWalkover({ matchId: m.id, winner: winner(m.tieMatchId ?? ''), reason: 'Test hook result' });
       if (!r.ok) throw new Error(`${m.id}: ${r.error.message}`);
     }
   });
+}
+
+/**
+ * SEC-06: the owner login answers every mobile alike at "Send code"; whether the mobile may log in shows only at
+ * the code. Answers 'ok', 'access_paused' (a session whose only teams are paused) or the refusal's code.
+ */
+export async function ownerLoginOutcome(page: Page, mobile: string): Promise<string> {
+  return peek(page, async (mock) => {
+    await mock.controls.session.actAs(null);
+    const request = await mock.api.auth.requestCode({ channel: 'whatsapp', role: 'owner', mobile });
+    if (!request.ok) return request.error.code;
+    const hint = await mock.api.auth.demoCodeHint({ kind: 'login_code', requestId: request.data.id });
+    const code = hint.ok && hint.data.code ? hint.data.code : '482913';
+    const session = await mock.api.auth.verifyCode({ requestId: request.data.id, code });
+    if (!session.ok) return session.error.code;
+    return session.data.teamIds.length === 0 && session.data.pausedTeamIds.length > 0 ? 'access_paused' : 'ok';
+  });
+}
+
+/** Logs the organiser in again when the session ran out (SEC-11), for example after the clock moved days on. */
+export async function ensureOrganiser(page: Page): Promise<void> {
+  await page.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
+  await page.goto('/organiser');
+  const email = page.getByTestId('login-email');
+  await Promise.race([email.waitFor().catch(() => undefined), page.waitForURL(/\/organiser\/today/).catch(() => undefined)]);
+  if (await email.isVisible()) await loginOrganiser(page);
 }

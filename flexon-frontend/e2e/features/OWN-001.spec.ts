@@ -15,11 +15,12 @@ test('OWN-001 owner login: registered mobile, WhatsApp code, links', async ({ pa
   await expect(page.getByText(/\bSMS\b/)).toHaveCount(0);
   await expect(page.getByRole('radio', { name: 'Email' })).toHaveCount(0);
   await evidence(page, info, 'OWN-001', 'login');
-  // 4. 90000 00000 is not registered: a message, and no code step.
+  // 4. 90000 00000 is not registered: the same code step as any number (D-C33, no enumeration), and no code comes.
   await page.getByTestId('owner-mobile').locator('input').fill('9000000000');
   await page.getByTestId('owner-send').click();
-  await expect(page.getByText(/No team is registered with this number/)).toBeVisible();
-  await expect(page.getByTestId('code-step')).toHaveCount(0);
+  await expect(page.getByTestId('code-sent')).toHaveText(/^If .+ is registered to a team, a 6-digit code is on its way on WhatsApp\.$/);
+  await expect(page.getByTestId('demo-paste')).toHaveCount(0);
+  await page.getByTestId('owner-login-change').click();
   // 3. The code 000000: invalid, with the attempts left.
   await page.getByTestId('owner-mobile').locator('input').fill(AARAV);
   await page.getByTestId('owner-send').click();

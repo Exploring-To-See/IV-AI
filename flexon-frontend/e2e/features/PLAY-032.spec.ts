@@ -46,9 +46,8 @@ test('PLAY-032 entry confirmed: ticket, receipt and invoice', async ({ page }, i
     return r.ok ? r.data.items.map((m) => `${m.kind} ${m.sentTo}`) : [];
   });
   expect(outbox.some((m) => /^(receipt|invoice) .*2345$/.test(m))).toBe(true);
-  // Known gap (mock): an "entry" message goes out only when an entry is confirmed, not while it waits for the
-  // partner, so step 5's entry message is not in the outbox yet. Reported to the contract keeper.
-  if (!outbox.some((m) => /^entry_confirmation .*2345$/.test(m))) info.annotations.push({ type: 'gap', description: 'no entry message for an entry waiting for the partner' });
+  // An entry that waits for its partner gets "entry received" (D-C29).
+  expect(outbox.some((m) => /^entry_received .*2345$/.test(m))).toBe(true);
   expect(outbox.some((m) => /^partner_link .*0097$/.test(m))).toBe(true);
   // 7. From the seed again: automatic approval and a partner who confirms: Confirmed.
   await start(page, '/play');

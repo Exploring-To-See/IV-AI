@@ -9,11 +9,14 @@
 //   4. a dynamic shell                   /play/t/anything  -> /play/t/[id].html
 //   5. /+not-found.html with status 404
 //
+// Every answer carries the headers of dist/.nginx/security-headers.conf (SEC-09),
+// read from that file, so the e2e suite runs under the production CSP.
+//
 // Dynamic shells are found by scanning dist/ for `[param].html` files, so new
 // dynamic routes need no change here.
 //
 // Usage: node scripts/serve-dist.mjs   (PORT, default 4321; HOST, default 127.0.0.1)
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -63,6 +66,20 @@ const contentTypes = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
+/** The `add_header` lines of security-headers.conf as a header object; empty when the file is missing (an old build). */
+function securityHeaders() {
+  const file = join(distDir, '.nginx', 'security-headers.conf');
+  if (!existsSync(file)) return {};
+  const found = {};
+  for (const [, name, , value] of readFileSync(file, 'utf8').matchAll(/^add_header (\S+) (["'])(.*)\2 always;$/gm)) found[name] = value;
+  return found;
+}
+let security = { at: 0, headers: {} };
+function securityNow() {
+  if (Date.now() - security.at > 1000) security = { at: Date.now(), headers: securityHeaders() };
+  return security.headers;
+}
+
 function cacheControl(file) {
   // Hashed build output never changes; everything else is revalidated.
   if (file.startsWith('/_expo/static/') || file.startsWith('/assets/')) {
@@ -106,6 +123,7 @@ const server = createServer((request, response) => {
     return;
   }
   const headers = {
+    ...securityNow(),
     'Content-Type': contentTypes[extname(file).toLowerCase()] ?? 'application/octet-stream',
     'Content-Length': size,
     'Cache-Control': cacheControl(file),

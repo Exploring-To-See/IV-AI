@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { draft } from '../../src/api/mock/__tests__/harness';
 import { loginOrganiser, open } from './_org';
+import { ownerLoginOutcome } from './_orgrun';
 import { backend, evidence, peek, watchErrors } from './_play';
 
 const MOBILE = '+919876543210';
@@ -41,12 +42,9 @@ test('ORG-065 approve or reject a league team entry', async ({ page }, info) => 
       if (!paid.ok) throw new Error(paid.error.message);
     }
   });
-  // 3. Before approval the owner login refuses the mobile.
-  const before = await peek(page, async (mock) => {
-    const r = await mock.api.auth.requestCode({ channel: 'whatsapp', role: 'owner', mobile: MOBILE });
-    return r.ok ? 'ok' : r.error.code;
-  });
-  expect(before).toBe('not_registered');
+  // 3. Before approval the owner login refuses the mobile (SEC-06: at the code, not at Send code).
+  const before = await ownerLoginOutcome(page, MOBILE);
+  expect(before).not.toBe('ok');
   // 2. To review: Lake Town Lobbers, the league, the entrant, Paid ₹9,600, Approve and Reject.
   await open(page, '/organiser/entries');
   const row = page.locator('[data-testid^="review-"]', { hasText: 'Lake Town Lobbers' });

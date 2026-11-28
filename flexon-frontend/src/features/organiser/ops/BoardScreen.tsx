@@ -127,7 +127,8 @@ function CourtTile({ court, scale }: { court: number; scale: Scale }) {
           </Text>
         )}
       </View>
-      <View className="mt-3 border-t border-slab-line pt-3" testID={`board-next-${court}`}>
+      {/* The next match: under a match on court; a free court shows it in its body. */}
+      <View className={now ? 'mt-3 border-t border-slab-line pt-3' : 'hidden'} testID={`board-next-${court}`}>
         {next && now ? (
           <Text variant="body" tone="on-slab" numberOfLines={2} style={small}>
             <Text variant="body-strong" tone="ball" style={small}>{`${orgOps.board.next} ${formatTime(next.scheduledAt)}  `}</Text>

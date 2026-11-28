@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { fillDate, venueDay } from './_create';
 import { loginOrganiser } from './_org';
+import { loginOrganiser as logInAgain } from './_orgrun';
 import { evidence, go, peek, watchErrors } from './_play';
 
 test('ORG-057 reopen entries before a draw is confirmed', async ({ page }, info) => {
@@ -52,6 +53,8 @@ test('ORG-057 reopen entries before a draw is confirmed', async ({ page }, info)
     await m?.clock.advance(19 * 86_400_000);
     await m?.flush();
   });
+  // 19 days on, the organiser session has run out (SEC-11): log in again.
+  await logInAgain(page);
   await go(page, '/organiser/t/diwali');
   await page.getByTestId('reopen-entries').click();
   await page.getByTestId('reopen-sheet-confirm').click();

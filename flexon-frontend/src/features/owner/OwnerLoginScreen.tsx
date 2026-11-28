@@ -1,7 +1,7 @@
 /**
  * Owner login (OWN-001, OWN-017): the mobile the organiser registered for the team, then a six-digit code on
- * WhatsApp (L-11, no other channel). A number no team has is refused before any code step; a paused team says
- * so. Links to the organiser view and the Sports Hub (C-08). Someone logged in as a player who also owns a
+ * WhatsApp (L-11, no other channel). D-C33: every number gets the same code step ("if it is registered"), so
+ * nobody learns which mobiles own teams; a paused team says so after the code. Links to the organiser view and the Sports Hub (C-08). Someone logged in as a player who also owns a
  * team continues as team owner with no new code (NEW-002).
  */
 import { useRouter } from 'expo-router';
@@ -112,6 +112,7 @@ export function OwnerLoginScreen() {
                   onVerified={() => router.replace('/owner/tie')}
                   onRenew={() => void send()}
                   submitLabel={owner.login.verify}
+                  sentLine={owner.login.codeSentIfRegistered(request.request.sentTo)}
                 />
                 <View className="mt-3 self-start">
                   <Button

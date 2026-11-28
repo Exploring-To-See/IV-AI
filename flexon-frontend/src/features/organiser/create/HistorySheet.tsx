@@ -28,6 +28,7 @@ const KINDS: Record<Exclude<Kind, 'all'>, readonly AuditAction[]> = {
     'waitlist_promote',
     'entries_close',
     'entries_reopen',
+    'check_in',
   ],
   draw: ['draw_confirm', 'draw_edit', 'ties_generate', 'tie_move', 'schedule_publish'],
   matches: [
@@ -43,6 +44,9 @@ const KINDS: Record<Exclude<Kind, 'all'>, readonly AuditAction[]> = {
     'penalty',
     'retirement',
     'forfeit',
+    'match_suspend',
+    'match_resume',
+    'call_extend',
   ],
   setup: [
     'tournament_publish',
@@ -56,8 +60,12 @@ const KINDS: Record<Exclude<Kind, 'all'>, readonly AuditAction[]> = {
     'team_edit',
     'lineup_submit',
     'lineup_reject',
+    'lineup_approve',
     'pin_reset',
     'court_change',
+    'announcement',
+    'player_edit',
+    'enquiry_read',
   ],
 };
 
@@ -89,10 +97,46 @@ export function changesOf(before: unknown, after: unknown): string[] {
   return after === null || after === undefined ? [] : [short(after)];
 }
 
-function HistoryRow({ entry }: { entry: AuditEntry }) {
+const listOf = (value: unknown, key: string): string[] | null => {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
+  const list = (value as Record<string, unknown>)[key];
+  return Array.isArray(list) && list.every((x) => typeof x === 'string')
+    ? (list as string[])
+    : null;
+};
+
+/** ORG-071: a seed change as "Seed 2: Sen / Mehta to Das / Roy", one line for each place that moved. */
+export function seedLines(
+  before: unknown,
+  after: unknown,
+  nameOf: (entryId: string) => string,
+): string[] | null {
+  const next = listOf(after, 'seeds');
+  if (!next) return null;
+  const old = listOf(before, 'seeds') ?? [];
+  const category = (after as Record<string, unknown>).category;
+  const lines = next.flatMap((id, i) =>
+    old[i] === id
+      ? []
+      : [
+          old[i]
+            ? oc.history.seedMoved(i + 1, nameOf(old[i]), nameOf(id))
+            : oc.history.seedSet(i + 1, nameOf(id)),
+        ],
+  );
+  return [
+    ...(typeof category === 'string' ? [oc.history.seedsOf(category)] : []),
+    ...(lines.length ? lines : [oc.history.seedsSame]),
+  ];
+}
+
+function HistoryRow({ entry, nameOf }: { entry: AuditEntry; nameOf: (id: string) => string }) {
   const router = useRouter();
   const when = `${formatDate(entry.at)}, ${formatTime(entry.at)}`;
-  const lines = [...changesOf(entry.before, entry.after), ...(entry.reason ? [entry.reason] : [])];
+  const lines = [
+    ...(seedLines(entry.before, entry.after, nameOf) ?? changesOf(entry.before, entry.after)),
+    ...(entry.reason ? [entry.reason] : []),
+  ];
   const body = (
     <View className="min-w-0 flex-1">
       <Text variant="label-strong">{oc.history.actions[entry.action]}</Text>
@@ -138,6 +182,20 @@ function HistoryList({ tournamentId }: { tournamentId: string }) {
   });
   const all = q.data?.pages.flatMap((p) => p.items) ?? [];
   const rows = kind === 'all' ? all : all.filter((e) => KINDS[kind].includes(e.action));
+  const hasSeeds = all.some((e) => listOf(e.after, 'seeds'));
+  const entries = useApiInfiniteQuery(
+    'entries',
+    'list',
+    { tournamentId, limit: 100 },
+    { enabled: hasSeeds, live: false },
+  );
+  const names = new Map(
+    (entries.data?.pages.flatMap((p) => p.items) ?? []).map((e) => [
+      e.id as string,
+      e.teamName ?? e.players.map((p) => p.name.split(' ').slice(-1)[0]).join(' / '),
+    ]),
+  );
+  const nameOf = (id: string) => names.get(id) ?? oc.history.anEntry;
   return (
     <View testID="history">
       <Text variant="body-sm" tone="muted" className="mb-3">
@@ -177,7 +235,7 @@ function HistoryList({ tournamentId }: { tournamentId: string }) {
       <View role="list" testID="history-rows">
         {rows.map((e) => (
           <View key={e.id} role="listitem">
-            <HistoryRow entry={e} />
+            <HistoryRow entry={e} nameOf={nameOf} />
           </View>
         ))}
       </View>

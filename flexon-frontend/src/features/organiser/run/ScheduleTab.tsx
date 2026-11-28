@@ -259,7 +259,7 @@ function Draft({ tournament, show }: { tournament: TournamentView; show: Show })
                 {
                   onSuccess: (p) => {
                     setAsking(false);
-                    show(`${run.schedule.published}: ${p.matchCount}`);
+                    show(run.schedule.publishedCount(p.matchCount));
                   },
                   onError: (e) => {
                     setAsking(false);

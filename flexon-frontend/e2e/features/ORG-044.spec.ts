@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { asOrganiserDo, evidence, finishTies, go, openTab, peek, startAsOrganiser, testLeague, watchErrors } from './_orgrun';
+import { asOrganiserDo, ensureOrganiser, evidence, finishTies, go, openTab, peek, startAsOrganiser, testLeague, watchErrors } from './_orgrun';
 
 test('ORG-044 League: ties and their matches, tie results, league table', async ({ page }, info) => {
   test.setTimeout(120_000);
@@ -25,12 +25,16 @@ test('ORG-044 League: ties and their matches, tie results, league table', async 
     return t?.id ?? '';
   });
   await finishTies(page, [tie], (m) => (m === 'xd' ? 1 : 0));
+  await ensureOrganiser(page);
   await openTab(page, 'league1', 'schedule');
   await expect(page.getByTestId(`tie-result-${tie}`)).toHaveText('Completed 2–1');
   await openTab(page, 'league1', 'draw');
   const row = page.getByTestId('league-row-team-sls');
   await expect(row).toContainText('Salt Lake Smashers');
-  await expect(row.getByRole('cell')).toHaveText(['1', 'Salt Lake Smashers', '2', '2', '0', '0', '+2', '4']);
+  // Phones drop P and D so the team name has room (design critique).
+  const phone = (page.viewportSize()?.width ?? 0) < 768;
+  await expect(row.getByRole('cell')).toHaveText(phone ? ['1', 'Salt Lake Smashers', '2', '0', '+2', '4'] : ['1', 'Salt Lake Smashers', '2', '2', '0', '0', '+2', '4']);
+  await expect(page.getByTestId('league-legend')).toContainText('+/-: matches won minus matches lost');
   await expect(page.getByTestId('tie-break-order')).toContainText('head to head among all tied teams');
   await evidence(page, info, 'ORG-044', 'table', { full: true });
   await go(page, '/play/t/league1?tab=standings');

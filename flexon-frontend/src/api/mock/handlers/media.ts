@@ -1,7 +1,7 @@
 /** Photos (D-25): upload, remove and list. The rules for who may are in `domain/media.ts`. */
 import { MEDIA_MAX_BYTES, MediaMimeSchema, MediaSchema, channels } from '../../../contract';
 import { emit, fail, need, nextId, page, userOf } from '../ctx';
-import { maySeePhoto, mediaRef, readDataUrl, requirePhotoOwner, storedPhoto } from '../domain/media';
+import { maySeePhoto, mediaRef, readDataUrl, requirePhotoOwner, storedPhoto, stripJpegMetadata } from '../domain/media';
 
 import type { Handlers } from './types';
 
@@ -35,19 +35,21 @@ export const media: Handlers<'media'> = {
     if (file.declared !== mime.data || file.sniffed !== mime.data) fail('unsupported_type', 'The file is not the type it says', 'file');
     if (file.bytes > MEDIA_MAX_BYTES) tooLarge('file');
     if (file.bytes !== input.bytes) fail('validation', 'The size does not match the file', 'bytes');
+    // SEC-13: what is kept has no camera metadata, whatever the client sent.
+    const kept = mime.data === 'image/jpeg' ? stripJpegMetadata(input.file) : input.file;
     const record = MediaSchema.parse({
       id: nextId(db, 'media'),
       purpose: input.purpose,
       ownerId: input.ownerId,
       mime: mime.data,
-      bytes: file.bytes,
+      bytes: readDataUrl(kept).bytes,
       width: input.width,
       height: input.height,
       createdBy: userOf(ctx).id,
       createdAt: ctx.at,
     });
     db.media.unshift(record);
-    db.mediaData[record.id] = input.file;
+    db.mediaData[record.id] = kept;
     return need(mediaRef(db, record), `photo ${record.id}`);
   },
 

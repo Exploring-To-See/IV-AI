@@ -83,8 +83,6 @@ test('ORG-029 Players tab: Add an entry at the desk, marked paid at the desk', a
 });
 
 test('ORG-029 step 3: the outbox holds a confirmation for each desk mobile', async ({ page }) => {
-  // Known mock gap, reported: a desk entry's confirmation goes to the user who made it (the organiser), not to the two players.
-  test.fail();
   await startAsOrganiser(page, 'diwali', 'players');
   await fill(page, 'diwali-xd30', ['Rohit Verma', '9876511111'], ['Nisha Verma', '9876522222'], true);
   await page.getByTestId('add-entry-submit').click();

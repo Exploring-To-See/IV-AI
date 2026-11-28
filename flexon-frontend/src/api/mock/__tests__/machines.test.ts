@@ -336,6 +336,8 @@ describe('state machine 3: entry', () => {
 
     // 48 hours pass: the held place is freed and the payer is told.
     await controls.clock.advance(48 * HOUR + MINUTE);
+    // The organiser's session ended after 12 idle hours (SEC-11): log in again.
+    await mock.organiser();
     expect((await must(api.entries.get({ entryId: held.entry.id }))).status).toBe('waitlist');
     expect((await must(api.tournaments.get({ tournamentId: cup.id }))).categories[0]?.places).toMatchObject({ left: 1, waitlisted: 2 });
     await mock.player(AARAV);
@@ -384,6 +386,7 @@ describe('state machine 3: entry', () => {
 
     // The hold ends: the player is alerted, the organiser gets a "needs you" item, and the entry stays first in line.
     await controls.clock.advance(48 * HOUR + MINUTE);
+    await mock.organiser();
     expect(await hasHoldItem(held.entry.id)).toBe(true);
     expect([await position(held.entry.id), await position(waiting.entry.id)]).toEqual([1, 2]);
     await mock.player(AARAV);

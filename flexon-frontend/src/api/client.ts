@@ -233,18 +233,28 @@ export const apiSpec = {
     /** The login channels the organiser left on for players (C-21). Owners always use WhatsApp, organisers email. */
     getLoginChannels: read(None, PlayerLoginChannelsSchema, anyone),
     /**
-     * Sends a six-digit code. Owner: the mobile must be registered for a team with access on. Organiser: the
-     * email must be on the allow-list. Asking again within the resend timer answers `rate_limited` with `params.retryAt`.
+     * Sends a six-digit code. Owner: the mobile must be registered for a team. Organiser: the email must be on the
+     * allow-list. A mobile or email that is not answers the same shape and is sent nothing (SEC-06), so the view says
+     * "if this is registered, a code is on its way"; a paused team's owner gets a code and the session says paused.
+     * Asking again within the resend timer, or past `CODE_POLICY`'s limits per destination or device, answers
+     * `rate_limited` with `params.retryAt`; a destination locked after too many wrong codes is `too_many_attempts`.
+     * `not_registered` and `access_paused` are no longer answered (kept in the list for old callers).
      */
-    requestCode: write(RequestCodeInputSchema, CodeRequestSchema, anyone, ['not_registered', 'access_paused']),
+    requestCode: write(RequestCodeInputSchema, CodeRequestSchema, anyone, ['not_registered', 'access_paused', 'too_many_attempts']),
     /** Sends a new code for the same request, after the resend timer and at most three times. */
     resendCode: write(ResendCodeInputSchema, CodeRequestSchema, anyone, ['code_expired', 'too_many_attempts']),
     /**
      * Checks the code and starts the session. A wrong code answers `code_invalid` with `params.attemptsLeft`;
-     * the fifth wrong code ends the request (`too_many_attempts`).
+     * the request's last attempt ends it (`too_many_attempts`), and ten wrong codes to one destination in an hour,
+     * over all its requests, lock it for an hour (`too_many_attempts` with `params.retryAt`). The session ends
+     * after `SESSION_POLICY`'s idle and absolute limits for the role.
      */
     verifyCode: write(VerifyCodeInputSchema, SessionSchema, anyone, ['code_invalid', 'code_expired', 'too_many_attempts']),
-    /** Referee login: court and four-digit PIN. The session is tied to that court for the day (C-33). */
+    /**
+     * Referee login: court and four-digit PIN. The session is tied to that court for the day (C-33). Every five
+     * wrong PINs from one device lock the court on that device for 1, 5, 15, then 60 minutes, for the venue day;
+     * organisers get `pin_lockout` on `organiser:today`.
+     */
     loginReferee: write(RefereeLoginInputSchema, SessionSchema, anyone, ['pin_invalid', 'too_many_attempts']),
     /** Changes the role the session acts in, to another one in `availableRoles`. */
     switchRole: write(SwitchRoleInputSchema, SessionSchema, ['signed_in']),
@@ -493,9 +503,14 @@ export const apiSpec = {
   scoring: {
     /** What the scorer shows for a court: the match on it, the scorer lock and what is next. Referee: own court. Organiser: any. */
     getCourt: read(CourtRefInputSchema, CourtScorerSchema, scorer),
-    /** Takes the scorer of a live match for this device. Another device holding it is `scorer_locked`. Referee: own court. */
-    claim: write(ClaimScorerInputSchema, ScorerStateSchema, scorer, ['scorer_locked', 'invalid_state']),
-    /** Gives the scorer back. Safe to repeat. Referee: own court. */
+    /**
+     * Takes the scorer of a live match for this device and answers `scorerToken`, which the device sends with
+     * `submit`, `confirm` and `release` and keeps in memory only (SEC-04). The token is bound to this session; the
+     * same device claiming again gets its lock back. Another device holding it is `scorer_locked`; `force` takes
+     * it over for an organiser, and for a referee with the court's `pin` (a wrong one counts as at login). Referee: own court.
+     */
+    claim: write(ClaimScorerInputSchema, ScorerStateSchema, scorer, ['scorer_locked', 'invalid_state', 'pin_invalid', 'too_many_attempts']),
+    /** Gives the scorer back, when `scorerToken` is the lock's. Safe to repeat. Referee: own court. */
     release: write(ScorerInputSchema, ScorerStateSchema, scorer),
     /**
      * What "Undo to" the rally `from` would remove (Case 3-26): the score calls that go and the sentence for the

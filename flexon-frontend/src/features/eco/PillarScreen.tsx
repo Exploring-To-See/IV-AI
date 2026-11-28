@@ -194,7 +194,7 @@ function Photos({ pillar }: { pillar: ServicePillar }) {
   const c = pillarClass[pillar];
   const frames = [
     { crop: 'full' as const, margin: 3, motif: pillar },
-    { crop: 'close' as const, margin: -6, motif: 'none' as const },
+    { crop: 'close' as const, margin: -1, motif: 'none' as const },
     { crop: 'full' as const, margin: 9, motif: pillar },
   ];
   return (

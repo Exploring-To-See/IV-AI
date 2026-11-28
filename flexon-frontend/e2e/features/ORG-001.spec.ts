@@ -24,12 +24,15 @@ test('ORG-001 organiser login', async ({ page }, info) => {
   await go(page, '/organiser');
   await follow(() => page.getByRole('radio', { name: 'Referee' }).first().click(), /\/ref$/);
   await go(page, '/organiser');
-  // 4. An email not on the allow-list is refused, with no code step.
+  // 4. An email not on the allow-list gets the same answer as a listed one (SEC-06), and no code logs it in.
   await page.getByTestId('login-email').locator('input').fill('someone@example.com');
   await page.getByTestId('login-send').click();
-  await expect(page.getByText('This email is not on the organiser list.', { exact: false })).toBeVisible();
-  await expect(page.getByTestId('code-step')).toHaveCount(0);
+  await expect(page.getByTestId('code-input-input')).toBeVisible();
+  await page.getByTestId('code-input-input').fill('482913');
+  await expect(page.getByText(/That code is wrong/)).toBeVisible();
+  await expect(page).toHaveURL(/\/organiser$/);
   // 3. The code 000000: invalid with attempts left, still on the login.
+  await go(page, '/organiser');
   await page.getByTestId('login-email').locator('input').fill(ORGANISER_EMAIL);
   await page.getByTestId('login-send').click();
   await expect(page.getByTestId('demo-helper')).toBeVisible();

@@ -1,5 +1,5 @@
 /** Setup: courts and PINs, streams, login code channels, the payment gateway's state, the organiser list. */
-import { CourtNumberSchema, LoginCodeSettingsSchema, UserSchema, channels } from '../../../contract';
+import { CourtNumberSchema, LoginCodeSettingsSchema, UserSchema, channels, isGuessablePin } from '../../../contract';
 import { createRandom } from '../../../lib/random';
 import { type Ctx, audit, emit, fail, need, nextId, nextNumber, notify } from '../ctx';
 import type { Db } from '../db';
@@ -41,11 +41,15 @@ export const setup: Handlers<'setup'> = {
   setPin: (input, ctx) => {
     const court = courtOf(ctx, input.court);
     // No PIN given: the backend makes one and sends it to the referee's mobile (C-22).
-    const pin = input.pin ?? String(Math.floor(createRandom(nextNumber(ctx.db, 'pin') * 6151 + court.number)() * 10_000)).padStart(4, '0');
+    const random = createRandom(nextNumber(ctx.db, 'pin') * 6151 + court.number);
+    let pin = input.pin ?? '';
+    // A made PIN follows the same rules as one an organiser types (SEC-02).
+    while (!/^\d{4}$/.test(pin) || isGuessablePin(pin)) pin = String(Math.floor(random() * 10_000)).padStart(4, '0');
     court.pinHash = hashPin(court.number, pin);
     court.pinSetAt = ctx.at;
     ctx.db.runtime.demoPins[String(court.number)] = pin;
-    delete ctx.db.runtime.pinAttempts[String(court.number)];
+    // A new PIN is the organiser's "unlock court": every device's lock and count for it go (SEC-03).
+    for (const key of Object.keys(ctx.db.runtime.pinAttempts)) if (key === String(court.number) || key.startsWith(`${court.number}|`)) delete ctx.db.runtime.pinAttempts[key];
     // A new PIN ends the session the old one started (state machine 6: the referee enters the PIN again).
     if (ctx.db.runtime.sessions.referee?.court === court.number) delete ctx.db.runtime.sessions.referee;
     if (court.refereeMobile) notify(ctx, { kind: 'court_pin', channel: 'whatsapp', to: court.refereeMobile });
@@ -85,7 +89,10 @@ export const setup: Handlers<'setup'> = {
     let user = db.users.find((u) => u.email?.toLowerCase() === email);
     if (user && !user.roles.includes('organiser')) user.roles.push('organiser');
     if (!user) {
-      user = UserSchema.parse({ id: nextId(db, 'organiser', 'u-org', 1), name: input.name, roles: ['organiser'], playerId: null, mobile: null, email, createdAt: ctx.at });
+      // The counter starts below the seed's own organiser (u-org-1): skip ids that are taken.
+      let id = nextId(db, 'organiser', 'u-org', 1);
+      while (db.users.some((u) => u.id === id)) id = nextId(db, 'organiser', 'u-org', 1);
+      user = UserSchema.parse({ id, name: input.name, roles: ['organiser'], playerId: null, mobile: null, email, createdAt: ctx.at });
       db.users.push(user);
     }
     const account = { userId: user.id, name: input.name, email, addedAt: ctx.at };

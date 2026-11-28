@@ -7,7 +7,7 @@ import { View } from 'react-native';
 
 import { matchCopy } from '@/copy/play-match';
 import type { MatchView } from '@/contract';
-import { formatCountdown } from '@/lib/format';
+import { formatCountdown, formatTime } from '@/lib/format';
 import { Icon, Text, cx } from '@/ui';
 
 import { useServerNow } from '../shared/clock';
@@ -89,11 +89,11 @@ function TimeoutPanel({ match, names }: { match: MatchView; names: Names }) {
           {matchCopy.rules.timeoutOn(kind, who)}
         </Text>
         <Text variant="meta" tone="on-slab-muted" testID="timeout-clock">
-          {t.seconds === null ? matchCopy.rules.clockReferee : left === null ? ' ' : left > 0 ? matchCopy.rules.clockLeft(formatCountdown(left)) : matchCopy.rules.clockOver}
+          {t.seconds === null ? matchCopy.rules.clockReferee : left !== null && left <= 0 ? matchCopy.rules.clockOver : matchCopy.rules.clockEnds(formatTime(new Date(Date.parse(t.at) + t.seconds * 1000).toISOString()))}
         </Text>
       </View>
       {left !== null && left > 0 ? (
-        <Text variant="display-md" tone="ball" numeric aria-hidden>
+        <Text variant="display-md" tone="ball" numeric accessibilityLabel={matchCopy.rules.clockLeft(formatCountdown(left))} testID="timeout-left">
           {formatCountdown(left)}
         </Text>
       ) : null}

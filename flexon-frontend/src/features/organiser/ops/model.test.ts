@@ -53,4 +53,11 @@ describe('auditSentence', () => {
   it('is the action alone when there is nothing more', () => {
     expect(auditSentence({ action: 'match_start', before: null, after: null, reason: null })).toBe('Started');
   });
+  it('names an extension with the new forfeit time, a check-in, and a suspension with its reason', () => {
+    expect(auditSentence({ action: 'call_extend', before: null, after: { extendedMinutes: 10, gameForfeitAt: '2026-09-30T07:00:00.000Z', matchForfeitAt: '2026-09-30T07:05:00.000Z' }, reason: 'Traffic' })).toBe(
+      'Late-arrival time extended: 10 min more, forfeit from 12:30 PM. Traffic',
+    );
+    expect(auditSentence({ action: 'check_in', before: null, after: { isPresent: false }, reason: null })).toBe('Check-in changed: present taken back');
+    expect(auditSentence({ action: 'match_suspend', before: null, after: null, reason: 'Rain' })).toBe('Suspended: Rain');
+  });
 });

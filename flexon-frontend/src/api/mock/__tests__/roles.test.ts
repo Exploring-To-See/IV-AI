@@ -179,14 +179,15 @@ function inputsFor(role: RoleName, made: Made): Record<string, unknown> {
     'setup.listCourts': undefined,
     'setup.upsertCourt': { court: 5, refereeName: 'M. Bose', refereeMobile: null },
     'setup.removeCourt': { court: 5 },
-    'setup.setPin': { court: 4, pin: '4321' },
+    'setup.setPin': { court: 4, pin: '4826' },
     'setup.updateStreams': { streams: [{ court: 4, streamUrl: null }] },
     'setup.getLoginCodes': undefined,
     'setup.updateLoginCodes': { channels: [{ channel: 'sms', isOn: true }] },
     'setup.getPayments': undefined,
     'setup.listOrganisers': undefined,
     'setup.addOrganiser': { name: 'R. Das', email: 'r.das@flexonventures.in' },
-    'setup.removeOrganiser': { userId: 'u-org-1' },
+    // The organiser just added (the seed's own is u-org-1, the caller).
+    'setup.removeOrganiser': { userId: 'u-org-2' },
     'enquiries.create': { clientId: `enquiry-${role}`, name: 'Rina Shah', mobile: NEW_MOBILE, email: 'rina@example.com', message: 'A court for our club, please.', pillar: 'venues' },
     'enquiries.list': page,
     'enquiries.markRead': { enquiryIds: 'all' },
@@ -298,11 +299,22 @@ describe('row rules: own entries, own team, own court', () => {
     expect((await must(api.auth.getSession()))?.pausedTeamIds).toEqual(['team-sls']);
     expect(await codeOf(api.teams.getNextTie({ teamId: 'team-sls' }))).toBe('access_paused');
     expect(await must(api.teams.listMine())).toEqual([]);
-    // Dev Malhotra's only team is paused in the seed: no code is sent at all.
+    // SEC-06: a paused owner, an unregistered mobile and an email off the list get the same answer as anyone.
+    // Dev Malhotra's only team is paused in the seed: he gets a code, and his session says paused.
     await mock.as(null);
-    expect(await codeOf(api.auth.requestCode({ channel: 'whatsapp', role: 'owner', mobile: mobileOf('dm') }))).toBe('access_paused');
-    expect(await codeOf(api.auth.requestCode({ channel: 'whatsapp', role: 'owner', mobile: TANVI }))).toBe('not_registered');
-    expect(await codeOf(api.auth.requestCode({ channel: 'email', role: 'organiser', email: 'intruder@example.com' }))).toBe('not_registered');
+    const paused = await must(api.auth.requestCode({ channel: 'whatsapp', role: 'owner', mobile: mobileOf('dm') }));
+    const { code } = await must(api.auth.demoCodeHint({ kind: 'login_code', requestId: paused.id }));
+    const devSession = await must(api.auth.verifyCode({ requestId: paused.id, code }));
+    expect([devSession.role, devSession.teamIds, devSession.pausedTeamIds.length]).toEqual(['owner', [], 1]);
+    await mock.as(null);
+    const unknownOwner = await must(api.auth.requestCode({ channel: 'whatsapp', role: 'owner', mobile: TANVI }));
+    const intruder = await must(api.auth.requestCode({ channel: 'email', role: 'organiser', email: 'intruder@example.com' }));
+    for (const request of [unknownOwner, intruder]) {
+      expect(Object.keys(request).sort()).toEqual(Object.keys(paused).sort());
+      expect([request.attemptsLeft, request.resendsLeft, request.isNewAccount]).toEqual([paused.attemptsLeft, paused.resendsLeft, false]);
+      // Nothing was sent, so no code ever matches.
+      expect(await codeOf(api.auth.verifyCode({ requestId: request.id, code: '482913' }))).toBe('code_invalid');
+    }
   });
 
   it('a referee scores only the live match on their own court', async () => {
@@ -325,7 +337,7 @@ describe('row rules: own entries, own team, own court', () => {
     expect((await must(api.scoring.submit({ matchId: 'm101', deviceId: 'phone-1', events: [event] }))).eventCount).toBe(55);
     // A new PIN ends the session the old one started.
     await mock.organiser();
-    await must(api.setup.setPin({ court: 1, pin: '9999' }));
+    await must(api.setup.setPin({ court: 1, pin: '7392' }));
     await mock.as('referee');
     expect(await must(api.auth.getSession())).toBeNull();
     expect(await codeOf(api.scoring.getCourt({ court: 1 }))).toBe('unauthenticated');

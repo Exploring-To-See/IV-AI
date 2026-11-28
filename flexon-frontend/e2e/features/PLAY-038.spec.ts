@@ -13,6 +13,7 @@ test('PLAY-038 me: entries, receipt and invoice', async ({ page }, info) => {
   await expect(card).toContainText("Men's doubles 3.5");
   await expect(page.getByTestId('entry-number-FX-2471')).toHaveText('#FX-2471');
   await expect(page.getByTestId('entry-status-FX-2471')).toHaveText('Confirmed');
+  await card.evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await evidence(page, info, 'PLAY-038', 'entries');
   // 2. Receipt: number, entry number, ₹1,400, method, date. Invoice: number, Flexon Ventures, lines to ₹1,400.
   await page.getByTestId('entry-receipt-FX-2471').click();

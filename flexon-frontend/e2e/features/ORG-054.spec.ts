@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { evidence, finishTies, openTab, peek, startAsOrganiser, testLeague, watchErrors } from './_orgrun';
+import { ensureOrganiser, evidence, finishTies, openTab, peek, startAsOrganiser, testLeague, watchErrors } from './_orgrun';
 
 test('ORG-054 League playoffs from the top four of the table', async ({ page }, info) => {
   test.setTimeout(120_000);
@@ -21,6 +21,7 @@ test('ORG-054 League playoffs from the top four of the table', async ({ page }, 
     return r.ok ? r.data.items.map((t) => t.id) : [];
   });
   await finishTies(page, rr, () => 0);
+  await ensureOrganiser(page);
   await openTab(page, id, 'draw');
   await page.getByTestId('playoffs-make').click();
   await expect(page.getByTestId('run-notice')).toContainText('Semi-finals and the final are made');
@@ -42,7 +43,13 @@ test('ORG-054 League playoffs from the top four of the table', async ({ page }, 
     [made.order[1], made.order[2]],
   ]);
   expect(made.final).toBe(1);
-  info.annotations.push({ type: 'playoff matches per tie', description: made.perTie.join(',') });
+  // Each playoff tie holds the league's three tie matches.
+  expect(made.perTie).toEqual([3, 3, 3]);
+  // 3. The public Bracket tab of the league shows the playoffs.
+  await page.goto(`/play/t/${id}?tab=bracket`);
+  await expect(page.getByRole('tab', { name: 'Bracket' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('main, body').first()).toContainText('Final');
+  await evidence(page, info, 'ORG-054', 'public-bracket');
 
   expect(errors).toEqual([]);
 });

@@ -12,6 +12,9 @@ test('PLAY-003 Tournaments rail with places left', async ({ page }, info) => {
   const diwali = shown(rail.getByTestId('tile-diwali'));
   await expect(diwali).toContainText(/30 of 80 places left, closes \d+ \w{3}/);
   await expect(diwali).toContainText('Flexon Arena, Salt Lake');
+  // The rail itself, scrolled to the top of the view (the hero is above it).
+  await rail.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await page.waitForTimeout(200);
   await evidence(page, info, 'PLAY-003', 'rail');
 
   // 2. A desk entry to Men's doubles 3.5: 29 of 80, no reload.

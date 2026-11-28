@@ -64,9 +64,16 @@ test('PLAY-036 player log in with a code', async ({ page }, info) => {
   await page.getByRole('radio', { name: 'Email' }).click();
   await page.getByTestId('login-email').locator('input').fill('new.player@example.com');
   await page.getByTestId('login-send').click();
+  // A new address is asked for the name on the profile before the code is checked (D-C30).
+  await expect(page.getByTestId('login-name')).toBeVisible();
   await page.getByTestId('demo-paste').click();
+  await page.getByTestId('code-verify').click();
+  await expect(page.getByText('Enter your name.')).toBeVisible();
+  await page.getByTestId('login-name').locator('input').fill('Neha Roy');
+  await evidence(page, info, 'PLAY-036', 'new-name');
   await page.getByTestId('code-verify').click();
   await expect(page).toHaveURL(/\/play\/me$/);
   await expect(page.getByTestId('me-screen')).toBeVisible();
+  await expect(page.getByTestId('me-name')).toHaveText('Neha Roy');
   expect(errors).toEqual([]);
 });

@@ -106,10 +106,12 @@ export async function orgScore(page: Page, matchId: string, winners: (0 | 1)[], 
     const deviceId = 'e2e-organiser-device';
     const claim = await mock.api.scoring.claim({ matchId, deviceId, force: true });
     if (!claim.ok) throw new Error(claim.error.message);
+    // Writes carry the claim's token (SEC-04).
+    const scorerToken = claim.data.scorerToken;
     let seq = (claim.data.lastSeq ?? -1) + 1;
     let state = claim.data;
     const send = async (winner: 0 | 1) => {
-      const r = await mock.api.scoring.submit({ matchId, deviceId, events: [{ type: 'rally', winner, clientId: `org-${matchId}-${seq}`, seq, at: await mock.controls.clock.now() }] });
+      const r = await mock.api.scoring.submit({ matchId, scorerToken, events: [{ type: 'rally', winner, clientId: `org-${matchId}-${seq}`, seq, at: await mock.controls.clock.now() }] });
       seq += 1;
       if (!r.ok) throw new Error(r.error.message);
       state = r.data;
@@ -117,10 +119,10 @@ export async function orgScore(page: Page, matchId: string, winners: (0 | 1)[], 
     for (const w of winners) await send(w);
     if (opts.toEnd !== undefined) while (!state.score.matchOver) await send(opts.toEnd);
     if (opts.confirm) {
-      const done = await mock.api.scoring.confirm({ matchId, deviceId });
+      const done = await mock.api.scoring.confirm({ matchId, scorerToken });
       if (!done.ok) throw new Error(done.error.message);
     }
-    await mock.api.scoring.release({ matchId, deviceId });
+    await mock.api.scoring.release({ matchId, scorerToken });
   });
 }
 

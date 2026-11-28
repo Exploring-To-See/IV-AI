@@ -49,6 +49,8 @@ export type CodeStepProps = {
   name?: string;
   /** The account is new: the code is not checked until `name` is filled in. */
   needsName?: boolean;
+  /** Called instead of checking the code when `needsName` and the name is empty (the name field shows the message). */
+  onMissingName?: () => void;
   onRequest: (request: CodeRequest) => void;
   onVerified: (session: Session) => void;
   submitLabel: string;
@@ -58,7 +60,7 @@ export type CodeStepProps = {
   onRenew?: () => void;
 };
 
-export function CodeStep({ request, receivedAt, channelName, name, needsName = false, onRequest, onVerified, submitLabel, sentLine, onRenew }: CodeStepProps) {
+export function CodeStep({ request, receivedAt, channelName, name, needsName = false, onMissingName, onRequest, onVerified, submitLabel, sentLine, onRenew }: CodeStepProps) {
   const { verifyCode, resendCode, demoCodeHint } = useSession();
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -68,7 +70,7 @@ export function CodeStep({ request, receivedAt, channelName, name, needsName = f
 
   const verify = async (value: string) => {
     if (value.length !== CODE_POLICY.codeLength || blocked) return;
-    if (needsName && !name) return setError(loginCopy.newNameMissing);
+    if (needsName && !name) return onMissingName ? onMissingName() : setError(loginCopy.newNameMissing);
     setError(null);
     try {
       const session = await verifyCode.mutateAsync({ requestId: request.id, code: value, ...(name ? { name } : {}) });

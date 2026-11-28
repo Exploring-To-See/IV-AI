@@ -12,6 +12,11 @@ Collected by the conductor from each builder's report. A contract-keeper pass fi
 - [x] Logging in with a new mobile never asks for a name. Done: `CodeRequest.isNewAccount`, then `verifyCode` `name`.
 - [x] PLAY-032 step 5: no "entry received" message while an entry waits for the partner. Done: outbox kind `entry_received`.
 
+- UI use of the items above (Play fixer, 28 Nov): `system.now` drives the time-out clock and the partner hold countdown (`useServerNow`); champion names come from `champions[].players` and `teamName`; the Follow sheet saves with `mode: 'set'`; Results read `sort: 'newest'`; Withdraw reads `EntryView.tournamentStatus`; Log in asks a new mobile or email for a name (`isNewAccount`); PLAY-032 step 5 checks `entry_received`.
+- [ ] PLAY-045 steps 2 and 4: a player cannot change their own mobile with a new code (`players.changeMobile` is organiser only; `updateMe` says the mobile is not editable). Needs a player method (request a code to the new number, verify, then switch; a number another player has is `conflict`).
+- [ ] PLAY-046 steps 2 and 3: no method resends a partner link (player for own entry, organiser for any), with the 10-minute wait the acceptance asks for.
+- [ ] PLAY-045: a player profile photo: `updateMe` takes `photoUrl`, not a media id, and `media.upload` has no profile purpose; the Edit details sheet edits name and area only.
+
 ## Team owner
 - [x] Receipt has no team name (OWN-016 step 2). Done: `Receipt.teamName`.
 - [x] A new owner's account name is the masked mobile, not the name the organiser registered. Done: first login takes the registered `owner.name`; receipts name the owner as registered.
@@ -60,12 +65,12 @@ Collected by the conductor from each builder's report. A contract-keeper pass fi
 - [x] `undo_to` accepts only rallies; accept any event (the engine's `undoTo` handles it). Done: mock `undo_to`, `scoring.describeUndoTo` and the queue accept any event.
 
 ## UI follow-ups (not API)
-- [ ] Play tiles and the tournament header should pass `cover` to `TournamentTile` (ORG-060 step 4).
-- [ ] Play shell: link to the FLEXON home below 1024 px (ECO-003 step 3).
-- [ ] Editing categories after publishing is not built.
-- [ ] Home live band shows its loading block for about 100 ms after a reload (ECO-001 step 2).
-- [ ] Theme: the default theme shows briefly before the saved one on reload.
+- [x] Play tiles and the tournament header should pass `cover` to `TournamentTile` (ORG-060 step 4). Done: `tileProps` passes `coverPhoto.url`; the tournament header shows the cover (`tournament-cover`) over a slab fade.
+- [x] Play shell: link to the FLEXON home below 1024 px (ECO-003 step 3). Done: the Play home closes with "More from FLEXON" (FLEXON home, Builds, Events, Venues) below lg (`play-flexon-home`).
+- [x] Editing categories after publishing is not built. Done: Overview, More, Edit categories (`tournaments.saveCategories`: name, limit, fee, rating ceiling, age group, add a category).
+- [x] Home live band shows its loading block for about 100 ms after a reload (ECO-001 step 2). Done: the live read starts with the tournaments read and the top of the home holds its blue block until both are in, so the band never shows a loading block.
+- [x] Theme: the default theme shows briefly before the saved one on reload. Done: the choice is mirrored to localStorage (`flexon/theme`); an inline script in `app/+html.tsx` sets `data-theme` before the first paint, and the provider restores it in a layout effect.
 - [x] Referee: the named Undo label truncates at 768. Done: the scorer's Undo wraps to two lines (`UndoButton` in `src/features/ref/parts.tsx`); REF-003 checks no scorer label is cut.
-- [ ] Match control and seed test: handle the new `suspended` status (MatchControlScreen.tsx lines 92, 128).
-- [ ] Play match model: replace `gamePointOf` and `isMatchPoint` with the engine's `gamePoint` and `matchPoint` (return arrays of sides; both at golden point).
+- [x] Match control and seed test: handle the new `suspended` status (MatchControlScreen.tsx lines 92, 128). Done: status copy, step order, Suspend and Resume (ORG-075); the court board and venue board say Suspended.
+- [x] Play match model: replace `gamePointOf` and `isMatchPoint` with the engine's `gamePoint` and `matchPoint` (return arrays of sides; both at golden point). Done: `pointFlag` in `match/model.ts`; the scoreboard takes `both`.
 - [x] REF-011: return to organiser match control on closing the scorer opened from there (`?from=`). Done: `/ref/court/[n]?from=/organiser/...` closes back there (organiser paths only).

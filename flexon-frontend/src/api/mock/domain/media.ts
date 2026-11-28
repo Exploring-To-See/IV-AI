@@ -72,6 +72,33 @@ export function readDataUrl(data: string): { declared: string; sniffed: MediaMim
   };
 }
 
+/**
+ * SEC-13: a JPEG data URL without its APP1 (EXIF, XMP: camera, time, GPS) and APP13 (IPTC) segments, as the
+ * backend's re-encode leaves it. The device's canvas resize already writes none; this covers a client that skips it.
+ * Anything that is not a well-formed JPEG comes back as it is.
+ */
+export function stripJpegMetadata(data: string): string {
+  const comma = data.indexOf(',');
+  let bytes: string;
+  try {
+    bytes = atob(data.slice(comma + 1));
+  } catch {
+    return data;
+  }
+  if (bytes.charCodeAt(0) !== 0xff || bytes.charCodeAt(1) !== 0xd8) return data;
+  let out = bytes.slice(0, 2);
+  let i = 2;
+  while (i + 4 <= bytes.length && bytes.charCodeAt(i) === 0xff) {
+    const marker = bytes.charCodeAt(i + 1);
+    // Start of scan: the image data runs to the end.
+    if (marker === 0xda) return `${data.slice(0, comma + 1)}${btoa(out + bytes.slice(i))}`;
+    const end = i + 2 + ((bytes.charCodeAt(i + 2) << 8) | bytes.charCodeAt(i + 3));
+    if (marker !== 0xe1 && marker !== 0xed) out += bytes.slice(i, end);
+    i = end;
+  }
+  return data;
+}
+
 // ---------- who may ----------
 
 export const isTournamentPhoto = (purpose: MediaPurpose): boolean => purpose === 'tournament_cover' || purpose === 'tournament_gallery';

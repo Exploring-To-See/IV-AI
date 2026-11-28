@@ -49,3 +49,36 @@ test('ORG-066 call to court and late-arrival forfeits', async ({ page }, info) =
   await expect(page.getByTestId('forfeit-kind')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('ORG-066 step 5: Extend moves the forfeit offers and is logged', async ({ page }, info) => {
+  test.setTimeout(120_000);
+  const errors = watchErrors(page);
+  await loginOrganiser(page);
+  await open(page, '/organiser/match/m104');
+  await page.getByTestId('action-call').click();
+  await expect(page.getByTestId('match-status')).toHaveText('Called at 12:10 PM');
+  await expect(page.getByTestId('forfeit-later')).toHaveText('Game forfeit from 12:20 PM, match forfeit later');
+  // Extend by 10 minutes: the offers move to 12:30 PM.
+  await page.getByTestId('action-extend').click();
+  await page.getByTestId('extend-confirm').click();
+  await expect(page.getByTestId('extend-sheet')).toContainText('Choose how much more time to give.');
+  await page.getByTestId('extend-10').click();
+  await expect(page.getByTestId('extend-10')).toContainText('12:30 PM');
+  await expect(page.getByTestId('extend-sheet')).not.toContainText('Choose how much more time to give.');
+  await page.getByTestId('extend-reason').locator('input').fill('Stuck in traffic, phoned the desk');
+  await evidence(page, info, 'ORG-066', 'extend');
+  await page.getByTestId('extend-confirm').click();
+  await expect(page.getByTestId('forfeit-later')).toHaveText('Game forfeit from 12:30 PM, match forfeit later');
+  // At 12:25 nothing is offered any more; at 12:30 the game forfeit is.
+  await venueTime(page, '12:25:00');
+  await open(page, '/organiser/match/m104');
+  await expect(page.getByTestId('forfeit-available')).toHaveCount(0);
+  await venueTime(page, '12:30:01');
+  await open(page, '/organiser/match/m104');
+  await expect(page.getByTestId('forfeit-available')).toHaveText('Game forfeit available');
+  // The history shows the call and the extension by S. Mukherjee.
+  await expect(page.getByTestId('history-rows')).toContainText('Called to court');
+  await expect(page.getByTestId('history-rows')).toContainText('Late-arrival time extended: 10 min more, forfeit from 12:30 PM. Stuck in traffic, phoned the desk');
+  await expect(page.getByTestId('history-rows')).toContainText('S. Mukherjee');
+  expect(errors).toEqual([]);
+});

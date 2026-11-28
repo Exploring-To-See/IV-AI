@@ -6,7 +6,7 @@ test('PLAY-014 Rules tab', async ({ page }, info) => {
   const errors = watchErrors(page);
   // 1. Doubles: best of 3 games to 11, win by 2, side-out; singles: 1 game to 15, rally, win by 2.
   await start(page, '/play/t/kol26?tab=rules');
-  await expect(page.getByTestId('rule-doubles')).toContainText('Best of 3 games to 11, win by 2, side-out scoring');
+  await expect(page.getByTestId('rule-doubles').first()).toContainText('Best of 3 games to 11, win by 2, side-out scoring');
   await expect(page.getByTestId('rule-singles')).toContainText('1 game to 15, rally scoring, win by 2');
   // 2. Standings and late arrival.
   await expect(page.getByTestId('rule-standings')).toContainText(

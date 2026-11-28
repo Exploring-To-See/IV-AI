@@ -28,7 +28,7 @@ function RuleLine({ label, text, detail, testID }: { label: string; text: string
 function scoringLines(categories: readonly CategoryView[]) {
   const groups = new Map<string, { rules: CategoryView['rules']; names: string[] }>();
   for (const c of categories) {
-    const key = JSON.stringify([c.rules.format, c.rules.scoring, c.rules.target, c.rules.bestOf, c.rules.winBy]);
+    const key = JSON.stringify([c.rules.format, c.rules.scoring, c.rules.target, c.rules.bestOf, c.rules.winBy, c.rules.goldenPointAt ?? null]);
     const g = groups.get(key);
     if (g) g.names.push(c.name);
     else groups.set(key, { rules: c.rules, names: [c.name] });
@@ -39,7 +39,9 @@ function scoringLines(categories: readonly CategoryView[]) {
       rules.format === 'singles'
         ? play.tournament.singlesLine(rules.bestOf, rules.target, rules.winBy, scoring)
         : play.tournament.doublesLine(rules.bestOf, rules.target, rules.winBy, scoring);
-    return { format: rules.format, text, names: names.join(', '), timeouts: rules };
+    // G-13: a golden point is part of the scoring line ("golden point at 14–14").
+    const golden = rules.goldenPointAt === undefined ? '' : `, ${play.tournament.goldenPoint(rules.goldenPointAt)}`;
+    return { format: rules.format, text: `${text}${golden}`, names: names.join(', '), timeouts: rules };
   });
 }
 

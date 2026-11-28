@@ -22,12 +22,20 @@ test('ORG-076 postpone or cancel a tournament with refunds', async ({ page }, in
   const meta = await page.getByTestId('org-tournament-meta').innerText();
   await go(page, '/play/t/diwali');
   await expect(page.getByTestId('tournament-meta')).toHaveText(meta);
+  // Entered players have an alert with the new dates.
+  const alerted = await peek(page, async (m) => {
+    await m.player('+919830012345');
+    const list = await m.api.alerts.list({ limit: 50 });
+    return list.ok ? list.data.items.filter((a) => a.body.kind === 'tournament_dates').length : -1;
+  });
+  expect(alerted).toBeGreaterThan(0);
   // 2. Cancel with a reason: every paid entry has a refund request.
   await go(page, '/organiser/t/diwali');
   await page.getByTestId('cancel-open').click();
   await page.getByTestId('cancel-sheet-confirm').click();
   await expect(page.getByTestId('cancel-reason')).toContainText('Give a reason of at least 3 letters.');
   await input(page, 'cancel-reason').fill('Venue flooded after the rain');
+  await expect(page.getByTestId('cancel-reason')).not.toContainText('Give a reason of at least 3 letters.');
   await evidence(page, info, 'ORG-076', 'cancel');
   await page.getByTestId('cancel-sheet-confirm').click();
   await expect(page.getByTestId('overview-cancelled')).toBeVisible();

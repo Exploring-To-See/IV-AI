@@ -245,6 +245,11 @@ export const ScorerStateSchema = z.object({
   eventCount: z.number().int().min(0),
   /** `seq` of the last event in the log; the device numbers its next event after it. Null for an empty log. */
   lastSeq: z.number().int().min(0).nullable(),
+  /**
+   * SEC-04: only in the answer to `scoring.claim`, to the caller that holds the scorer: the token its writes send.
+   * Bound to the session that claimed; kept in memory only. Never in `getCourt`, `submit`, `release` or a channel.
+   */
+  scorerToken: ScorerTokenSchema.optional(),
 });
 export type ScorerState = z.infer<typeof ScorerStateSchema>;
 
@@ -266,9 +271,7 @@ export const ScorerInputSchema = z.object({ matchId: MatchIdSchema, scorerToken:
  * (SEC-04), which counts against the PIN lock like a login.
  */
 export const ClaimScorerInputSchema = z.object({ matchId: MatchIdSchema, deviceId: DeviceIdSchema, force: z.boolean().optional(), pin: PinSchema.optional() });
-/** What `scoring.claim` answers: the scorer, and the token for this caller's writes. Kept in memory only. */
-export const ScorerClaimSchema = ScorerStateSchema.extend({ scorerToken: ScorerTokenSchema });
-export type ScorerClaim = z.infer<typeof ScorerClaimSchema>;
+
 
 /** Sent by the scorer every few seconds while it is open, with the size of its offline queue. */
 export const HeartbeatInputSchema = z.object({

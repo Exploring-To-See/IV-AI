@@ -40,8 +40,6 @@ test('ORG-067 Withdraw an entry from a category in play (D-21)', async ({ page }
 });
 
 test('ORG-067 step 2: the withdrawn entry\'s remaining matches read withdrawn and cannot start', async ({ page }) => {
-  // Known mock gap, reported: entries.edit to withdrawn leaves the entry's scheduled matches as they were.
-  test.fail();
   await startAsOrganiser(page, 'kol26', 'players');
   await page.getByTestId('run-cat-kol26-xd35').click();
   await page.getByRole('button', { name: 'Edit Jain / Pillai' }).click();
@@ -54,4 +52,10 @@ test('ORG-067 step 2: the withdrawn entry\'s remaining matches read withdrawn an
     return m.ok ? m.data.items.filter((x) => x.sideNames.includes('Jain / Pillai') && x.status === 'scheduled').length : -1;
   });
   expect(scheduled).toBe(0);
+  // 4. The withdrawn matches leave the court board and Up next.
+  await page.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
+  await page.goto('/organiser/today');
+  await expect(page.getByTestId('up-next')).toBeVisible();
+  await expect(page.getByTestId('queue-m104')).toHaveCount(0);
+  await expect(page.getByTestId('court-board')).not.toContainText('Jain / Pillai');
 });

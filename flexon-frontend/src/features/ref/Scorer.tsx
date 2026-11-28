@@ -65,6 +65,11 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
     const t = setTimeout(() => setToast(null), TOAST_MS);
     return () => clearTimeout(t);
   }, [toast]);
+  // A message from play ("Only confirm once the match is over") must not linger on the Final screen.
+  const isOver = q.score?.matchOver === true;
+  useEffect(() => {
+    if (isOver) setToast(null);
+  }, [isOver]);
 
   /** A rally to `winner`. A second tap inside 300 ms, or while the first is being saved, counts once (REF-004). */
   const rally = useCallback(

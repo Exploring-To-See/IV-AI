@@ -3,7 +3,7 @@ import type { z } from 'zod';
 
 import { type CourtBoardSchema, EnquirySchema, channels } from '../../../contract';
 import { daySummary } from '../../../lib/schedule';
-import { audit as log, emit, isOnCourt, need, nextId, notStarted, page } from '../ctx';
+import { audit as log, emit, fail, isOnCourt, need, nextId, notStarted, page } from '../ctx';
 import { needsYou } from '../domain/board';
 import { courtState } from '../domain/play';
 import { daysBetween, venueDate } from '../time';
@@ -11,14 +11,27 @@ import { matchView, refereeConnection } from '../views';
 
 import type { Handlers } from './types';
 
+const HOUR = 3_600_000;
+/** SEC-15: enquiries one device, or one mobile, may send in an hour. The backend also counts per IP and asks for a bot check. */
+export const ENQUIRIES_PER_HOUR = 5;
+
 export const enquiries: Handlers<'enquiries'> = {
   create: (input, ctx) => {
     const { db } = ctx;
     const key = `enquiry:${input.clientId}`;
     const sent = db.enquiries.find((e) => e.id === db.runtime.clientIds[key]);
     if (sent) return sent;
+    // SEC-15: at most ENQUIRIES_PER_HOUR an hour from one device, and as many for one mobile; a repeat of the same `clientId` above is free.
+    const recent = db.enquiries.filter((e) => ctx.now - Date.parse(e.createdAt) < HOUR);
+    const fromDevice = recent.filter((e) => db.runtime.clientIds[`enquiry-origin:${e.id}`] === ctx.origin);
+    const fromMobile = recent.filter((e) => e.mobile === input.mobile);
+    for (const list of [fromDevice, fromMobile]) {
+      const oldest = list[list.length - 1];
+      if (oldest && list.length >= ENQUIRIES_PER_HOUR) fail('rate_limited', 'Too many enquiries: try again later', undefined, { retryAt: new Date(Date.parse(oldest.createdAt) + HOUR).toISOString() });
+    }
     const { clientId: _clientId, ...fields } = input;
     const enquiry = EnquirySchema.parse({ ...fields, id: nextId(db, 'enquiry', 'enq'), createdAt: ctx.at });
+    db.runtime.clientIds[`enquiry-origin:${enquiry.id}`] = ctx.origin;
     db.enquiries.unshift(enquiry);
     db.runtime.clientIds[key] = enquiry.id;
     emit(ctx, channels.organiserEntries, { type: 'enquiry', enquiryId: enquiry.id });

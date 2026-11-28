@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { defineConfig } from '@playwright/test';
 
 /**
@@ -6,6 +9,17 @@ import { defineConfig } from '@playwright/test';
  * Build first: `npm run build:web`, then `npm run e2e`.
  */
 const port = Number(process.env.PORT ?? 4321);
+const distDir = process.env.DIST_DIR ?? 'dist';
+
+// SEC-07: the suite drives the mock adapter (`__FLEXON_MOCK__`), so it runs only against a build that names it:
+// `EXPO_PUBLIC_API_ADAPTER=mock npm run build:web` (or `npm run build:web -- --adapter mock`).
+process.env.EXPO_PUBLIC_API_ADAPTER = 'mock';
+const buildInfo = join(__dirname, distDir, '.nginx', 'build.json');
+const builtWith = existsSync(buildInfo) ? (JSON.parse(readFileSync(buildInfo, 'utf8')) as { adapter?: string }).adapter : undefined;
+// A build from before the guard has no build.json; it was a mock build, since the mock was the default then.
+if (builtWith !== undefined && builtWith !== 'mock') {
+  throw new Error(`${distDir} was built with the ${builtWith} adapter; e2e needs EXPO_PUBLIC_API_ADAPTER=mock npm run build:web`);
+}
 const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
@@ -31,7 +45,7 @@ export default defineConfig({
   webServer: {
     command: 'node scripts/serve-dist.mjs',
     url: baseURL,
-    env: { PORT: String(port), DIST_DIR: process.env.DIST_DIR ?? 'dist' },
+    env: { PORT: String(port), DIST_DIR: distDir, EXPO_PUBLIC_API_ADAPTER: 'mock' },
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
   },

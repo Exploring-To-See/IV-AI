@@ -1,0 +1,12 @@
+NEW-027 match summary engine: unit test run (2026-11-28)
+File: src/features/play/match/summary.test.ts
+
+PASS summarise (NEW-027) writes the game line of the seeded m101 log
+PASS summarise (NEW-027) gives one 5-point run for five points in a row, naming the side and the score at its end
+PASS summarise (NEW-027) keeps a run below five out, and a longer run is one item at its end
+PASS summarise (NEW-027) counts a side out but not a second-server rally under side-out scoring
+PASS summarise (NEW-027) notes a side that takes the lead after trailing by three
+PASS summarise (NEW-027) is the same for the same log, empty for an empty log, and skips time-outs
+PASS summarise (NEW-027) reads no clock, makes no network call and uses no text service
+
+7 of 7 passed

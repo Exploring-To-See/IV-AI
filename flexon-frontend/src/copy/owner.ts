@@ -38,6 +38,8 @@ export const owner = {
     rateLimited: 'A code was just sent. Wait a moment before asking for another.',
     failed: 'That did not work. Try again.',
     codeTitle: 'Enter the code',
+    /** D-C33: the same answer whether or not a team is registered to the number (no enumeration). */
+    codeSentIfRegistered: (to: string) => `If ${to} is registered to a team, a 6-digit code is on its way on WhatsApp.`,
     verify: 'Log in',
     change: 'Change number',
     organiser: 'Organiser or referee?',

@@ -42,6 +42,8 @@ test('OWN-003 next tie card: crests, time and court, the moved notice', async ({
     if (!ties.ok) throw new Error(ties.error.message);
     const last = ties.data.items.at(-1)?.matchIds.at(-1);
     await mock.controls.clock.set(new Date(Date.parse(ties.data.items.at(-1)?.startsAt ?? '') + 4 * 3600_000).toISOString());
+    // Sessions end after a long idle gap (SEC-11): log in again after the clock jump.
+    await asOrganiser(mock);
     for (const t of ties.data.items.filter((x) => x.status !== 'completed')) {
       for (const matchId of t.matchIds) {
         const r = await mock.api.matches.awardWalkover({ matchId, winner: 0, reason: 'Test: season played' });

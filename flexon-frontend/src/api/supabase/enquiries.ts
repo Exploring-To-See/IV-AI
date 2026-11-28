@@ -5,7 +5,9 @@ import { NotImplemented } from './not-implemented';
 /** Enquiries from FLEXON BUILDS, EVENTS and VENUES. */
 export const enquiries = {
   /**
-   * Edge Function: `create-enquiry` (rate limit by device and IP) inserts into `enquiries`, unique on `client_id`.
+   * Edge Function: `create-enquiry` inserts into `enquiries`, unique on `client_id` (a repeat answers the saved
+   * row). SEC-15: at most 5 an hour per IP and per mobile (`rate_limited` with `params.retryAt`), a hidden honeypot
+   * field and a server-checked bot challenge; the schema's length caps are checked again.
    * Access: anyone. Realtime: `organiser:entries` (`enquiry`).
    */
   create: () => {

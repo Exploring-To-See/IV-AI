@@ -8,6 +8,9 @@ import type { PenaltyApplied, PenaltyLevel, TimeoutKind, TossChoice } from '@/co
 const DASH = '–';
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
+/** `60` -> "1 minute", `3600` -> "1 hour". */
+const lockText = (seconds: number): string => (seconds >= 3600 ? plural(Math.round(seconds / 3600), 'hour', 'hours') : plural(Math.max(1, Math.round(seconds / 60)), 'minute', 'minutes'));
+
 export const refLoginCopy = {
   title: 'Referee',
   lead: 'Score the live match on your court.',
@@ -21,8 +24,10 @@ export const refLoginCopy = {
   scoresLink: 'FLEXON PLAY',
   pickCourt: 'Choose your court first.',
   pinShort: 'Enter the 4-digit court PIN.',
-  pinInvalid: (left: number) => `That PIN is not right for this court. ${plural(left, 'try', 'tries')} left before the court's login locks for 5 minutes.`,
-  locked: (time: string | null) => (time ? `Too many wrong PINs. This court's login is locked until ${time}.` : "Too many wrong PINs. This court's login is locked for 5 minutes."),
+  /** The lock grows with each run of wrong PINs (SEC-02): 1 minute, then 5, 15, 60. */
+  pinInvalid: (left: number, lockSeconds: number | null) =>
+    `That PIN is not right for this court. ${plural(left, 'try', 'tries')} left before this court's login locks on this phone${lockSeconds ? ` for ${lockText(lockSeconds)}` : ''}.`,
+  locked: (time: string | null) => (time ? `Too many wrong PINs. This court's login is locked until ${time}.` : "Too many wrong PINs. This court's login is locked for a while."),
   failed: 'Could not log in. Check the signal and try again.',
   demoTitle: 'Demo helper',
   demoNote: 'This is the demo backend. On the real web app the organiser gives each referee the PIN.',

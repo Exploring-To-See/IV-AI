@@ -1,6 +1,6 @@
 /** Public profiles (never a mobile, email or date of birth) and the logged-in player's own profile. */
 import type { Player, PlayerContact } from '../../../contract';
-import { type Ctx, audit, categoryOf, contactOf, fail, includesText, need, page, playerName, playerOf, tournamentOf } from '../ctx';
+import { type Ctx, audit, categoryOf, contactOf, fail, includesText, need, notify, page, playerName, playerOf, tournamentOf } from '../ctx';
 import { isOver } from '../domain/entries';
 import { photoUrlOf } from '../domain/media';
 import { playerView, resultsOf } from '../views';
@@ -151,6 +151,9 @@ export const players: Handlers<'players'> = {
     }
     for (const team of db.teams) if (team.owner && old !== null && team.owner.mobile === old) team.owner.mobile = input.mobile;
     audit(ctx, 'player_edit', { reason: input.reason, before: { mobile: old }, after: { mobile: input.mobile } });
+    // SEC-17: both numbers hear of it, so a wrong or malicious change does not go unnoticed. The email too, if there is one.
+    for (const to of [old, input.mobile]) if (to) notify(ctx, { kind: 'login_changed', channel: 'whatsapp', to });
+    if (contact.email) notify(ctx, { kind: 'login_changed', channel: 'email', to: contact.email });
     return profileOf(ctx, player);
   },
 };

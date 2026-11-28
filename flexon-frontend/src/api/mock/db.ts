@@ -77,7 +77,7 @@ export const RuntimeSchema = z.object({
   /** The seeding order an organiser set for a category. */
   seeds: z.record(z.string(), z.array(EntryIdSchema)),
   scheduleDrafts: z.record(z.string(), ScheduleDraftSchema),
-  /** What a `clientId` already made: "tournament:<clientId>" and "enquiry:<clientId>" to the id. */
+  /** What a `clientId` already made: "tournament:<clientId>" and "enquiry:<clientId>" to the id; "enquiry-origin:<id>" to the device that sent it (SEC-15). */
   clientIds: z.record(z.string(), z.string()),
   everFollowed: z.array(UserIdSchema),
   push: z.record(z.string(), z.json()),

@@ -51,3 +51,12 @@ test('ORG-028 edge: a category with no entries shows the empty state with Add en
   await evidence(page, info, 'ORG-028', 'empty');
   expect(errors).toEqual([]);
 });
+
+test('ORG-028 a league lists its team entries on the Players tab', async ({ page }, info) => {
+  const errors = watchErrors(page);
+  await startAsOrganiser(page, 'league1', 'players');
+  await expect(page.getByTestId('players-tab')).toBeVisible();
+  await expect(page.getByTestId('entries-list')).toContainText('Salt Lake Smashers');
+  await evidence(page, info, 'ORG-028', 'league');
+  expect(errors).toEqual([]);
+});

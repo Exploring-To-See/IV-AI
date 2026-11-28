@@ -128,11 +128,13 @@ export function startMatch(ctx: Ctx, match: Match, firstServer: Side, court: num
 
 // ---------- scoring ----------
 
-/** The device that holds the scorer of a match now, or null (REF-012). */
-export function holderOf(ctx: Ctx, matchId: string) {
+/** The lock on the scorer of a match while it is alive (heard from within a minute), or null (REF-012). */
+export function liveLock(ctx: Ctx, matchId: string) {
   const lock = ctx.db.runtime.scorers[matchId];
-  return lock && ctx.now - Date.parse(lock.at) <= SCORER_LOCK_MS ? lock.deviceId : null;
+  return lock && ctx.now - Date.parse(lock.at) <= SCORER_LOCK_MS ? lock : null;
 }
+/** Whether a device holds the scorer of a match now. */
+export const isHeld = (ctx: Ctx, matchId: string): boolean => liveLock(ctx, matchId) !== null;
 
 const lastSeqOf = (log: readonly MatchEvent[]): number | null => (log.length === 0 ? null : Math.max(...log.map((e) => e.seq)));
 function trackOf(db: Db, matchId: string) {
@@ -146,7 +148,7 @@ export function scorerState(ctx: Ctx, match: Match): In<typeof ScorerStateSchema
     matchId: match.id,
     court: match.court,
     status: match.status,
-    lockedBy: holderOf(ctx, match.id),
+    lockedBy: liveLock(ctx, match.id)?.lockId ?? null,
     score: scoreOf(ctx.db, match),
     eventCount: log.length,
     lastSeq: ctx.db.runtime.scoring[match.id]?.lastSeq ?? lastSeqOf(log),
