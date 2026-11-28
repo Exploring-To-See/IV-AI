@@ -3,7 +3,7 @@ import type { z } from 'zod';
 
 import type { ApiError, FormFieldKey, Result, TournamentDraftSchema } from '../../../contract';
 import type { ApiClient, ApiNamespace, ApiSpec, MethodSpec, mockOnlySpec } from '../../client';
-import { type MockOptions, type TabChannel, createMockApi } from '..';
+import { type MockOptions, type TabChannel, type TabMemory, createMockApi } from '..';
 
 /**
  * The client as tests call it: inputs as the schemas take them in (plain strings for ids), so a test can
@@ -74,6 +74,12 @@ export function createHub(): () => TabChannel {
     ports.add(port);
     return port;
   };
+}
+
+/** One tab's own memory (its session storage): a mock made with the same one is that tab after a reload. */
+export function createTabMemory(): TabMemory {
+  const slots = new Map<string, string>();
+  return { get: (slot) => slots.get(slot) ?? null, set: (slot, value) => void (value === null ? slots.delete(slot) : slots.set(slot, value)) };
 }
 
 export async function loginWithCode(api: TestClient, input: Parameters<TestClient['auth']['requestCode']>[0], name?: string) {

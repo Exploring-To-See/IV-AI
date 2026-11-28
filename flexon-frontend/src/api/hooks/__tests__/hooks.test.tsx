@@ -8,8 +8,9 @@ import type { ReactNode } from 'react';
 
 import { MergeFollowsInputSchema, SessionSchema } from '../../../contract';
 import { createMemoryStorage } from '../../../storage/memory';
-import { AARAV, type TestMock, createTestMock, must } from '../../mock/__tests__/harness';
+import { AARAV, type TestMock, createHub, createTabMemory, createTestMock, must } from '../../mock/__tests__/harness';
 import { deviceIdOf } from '../rally-queue';
+import { sessionCopyKey } from '../session';
 import {
   ApiFailure,
   ApiProvider,
@@ -153,7 +154,7 @@ describe('the session and writes', () => {
       hook.result.current.session.verifyCode.mutateAsync({ requestId: request.id, code }),
     );
     await waitFor(() => expect(hook.result.current.session.session?.displayName).toBe('Aarav Sen'));
-    expect((await storage.get('api/session', SessionSchema))?.role).toBe('player');
+    expect((await storage.get(sessionCopyKey(mock.client), SessionSchema))?.role).toBe('player');
     // Everything read as a visitor is read again as Aarav Sen: his two unread alerts.
     await waitFor(() => expect(hook.result.current.unread.data?.unread).toBe(2));
 
@@ -176,7 +177,46 @@ describe('the session and writes', () => {
 
     await act(() => hook.result.current.session.logout.mutateAsync(undefined));
     await waitFor(() => expect(hook.result.current.session.session).toBeNull());
-    expect(await storage.get('api/session', SessionSchema)).toBeNull();
+    expect(await storage.get(sessionCopyKey(mock.client), SessionSchema)).toBeNull();
+  });
+
+  it('keeps the session copy per tab: another role’s tab neither paints it nor clears the referee’s court', async () => {
+    // Two tabs of one browser: one device storage and one mock store, each tab with its own session.
+    const [channel, shared] = [createHub(), createMemoryStorage()];
+    const wrap = (mock: TestMock) => {
+      const queryClient = createQueryClient();
+      made.push(queryClient);
+      return ({ children }: { children: ReactNode }) => (
+        <ApiProvider client={mock.client} storage={shared} queryClient={queryClient}>
+          {children}
+        </ApiProvider>
+      );
+    };
+    const refMock = createTestMock({ channel, storage: createMemoryStorage(), tabMemory: createTabMemory() });
+    const ref = await renderHook(() => useSession(), { wrapper: wrap(refMock) });
+    await waitFor(() => expect(ref.result.current.session).toBeNull());
+    await act(() => ref.result.current.loginReferee.mutateAsync({ court: 1, pin: '2580' }));
+    await waitFor(() => expect(ref.result.current.session?.role).toBe('referee'));
+    // The referee's court is kept on the device.
+    await shared.set('api/court-match/1', { matchId: 'm101' });
+
+    const orgMock = createTestMock({ channel, storage: createMemoryStorage(), tabMemory: createTabMemory() });
+    await orgMock.organiser();
+    const seen: (string | null | undefined)[] = [];
+    const org = await renderHook(
+      () => {
+        const { session } = useSession();
+        seen.push(session === undefined ? undefined : (session?.role ?? null));
+        return session;
+      },
+      { wrapper: wrap(orgMock) },
+    );
+    await waitFor(() => expect(org.result.current?.role).toBe('organiser'));
+    // The organiser's tab never showed the referee's session, and the referee's court is still on the device.
+    expect(seen.filter((role) => role !== undefined && role !== 'organiser')).toEqual([]);
+    expect(await shared.get('api/court-match/1', z.object({ matchId: z.string() }))).toEqual({ matchId: 'm101' });
+    expect((await shared.get(sessionCopyKey(refMock.client), SessionSchema))?.role).toBe('referee');
+    expect((await shared.get(sessionCopyKey(orgMock.client), SessionSchema))?.role).toBe('organiser');
   });
 
   it('keeps a visitor’s follows on the device and moves them to the account at login', async () => {

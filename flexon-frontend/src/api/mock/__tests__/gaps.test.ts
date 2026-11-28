@@ -314,6 +314,33 @@ describe('team owner', () => {
     expect((await must(owner.api.alerts.list({ audience: 'owner' }))).items[0]?.body.kind).toBe('tie_moved');
     expect(heard).toContain('owner:tie_moved');
   });
+
+  it('a tie move alerts its followers and players too, and an owner who also follows hears it once (state machine 2, Move)', async () => {
+    const mock = createTestMock();
+    const { api } = mock;
+    // The clock is frozen: this move's alerts are the ones made now (the seed has an older tie_moved alert).
+    const now = await mock.controls.clock.now();
+    const moves = async (audience: 'player' | 'owner') => (await must(api.alerts.list({ audience, limit: 100 }))).items.filter((a) => a.body.kind === 'tie_moved' && a.body.tieId === 'tie-03' && a.createdAt === now);
+    // Tanvi follows the league; Aarav owns Salt Lake Smashers and follows the league as well.
+    await mock.player(TANVI);
+    await must(api.alerts.follow({ type: 'tournament', tournamentId: 'league1', categories: 'all' }));
+    await mock.player(AARAV);
+    await must(api.alerts.follow({ type: 'tournament', tournamentId: 'league1', categories: 'all' }));
+    await mock.owner(AARAV);
+    await mock.organiser();
+    await must(api.teams.moveTie({ tieId: 'tie-03', startsAt: '2026-09-30T13:00:00.000Z', court: 2 }));
+
+    await mock.player(TANVI);
+    expect((await moves('player')).map((a) => a.body)).toEqual([expect.objectContaining({ kind: 'tie_moved', to: { startsAt: '2026-09-30T13:00:00.000Z', court: 2 } })]);
+    await mock.as('owner');
+    expect(await moves('owner')).toHaveLength(1);
+    // The same person as a follower: no second alert.
+    expect(await moves('player')).toHaveLength(0);
+    // Kabir owns New Town Dinks and is in the Smashers' squad: one alert, as owner.
+    await mock.owner(KABIR);
+    expect(await moves('owner')).toHaveLength(1);
+    expect(await moves('player')).toHaveLength(0);
+  });
 });
 
 describe('play', () => {

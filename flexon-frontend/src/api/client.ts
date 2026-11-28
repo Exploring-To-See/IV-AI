@@ -802,6 +802,11 @@ export type SystemApi = Namespace<ApiSpec['system']>;
 export interface ApiClient {
   /** Which adapter this is. Views do not branch on it; demo helpers key off `auth.demoCodeHint` being there. */
   readonly adapter: 'mock' | 'supabase';
+  /**
+   * Mock only: this tab's id, set because the mock keeps one session per tab (see `src/api/mock/README.md`), so the
+   * hooks keep their copy of the session per tab too. Absent on Supabase, whose one session is every tab's.
+   */
+  readonly tabId?: string;
   readonly auth: AuthApi;
   readonly tournaments: TournamentsApi;
   readonly entries: EntriesApi;

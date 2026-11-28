@@ -13,7 +13,7 @@ import { checkPin } from './auth';
 import type { Handlers } from './types';
 
 /** The calling session's secret, as the backend reads it from the session's token. */
-const sessionKeyOf = (ctx: Ctx): string => (ctx.session ? ctx.db.runtime.sessionKeys[ctx.session.role] : undefined) ?? fail('unauthenticated', 'Log in first');
+const sessionKeyOf = (ctx: Ctx): string => (ctx.session ? ctx.sessionKey : null) ?? fail('unauthenticated', 'Log in first');
 
 /** Gives the scorer of `match` to this device and session; a new device gets a new lock id, which is all the channel says. */
 function hold(ctx: Ctx, match: Match, deviceId: DeviceId) {

@@ -16,7 +16,6 @@ import {
   MatchEventSchema,
   OrderIdSchema,
   PlayerIdSchema,
-  RoleSchema,
   ScheduleDraftSchema,
   ScorerLockIdSchema,
   SessionSchema,
@@ -51,12 +50,6 @@ export type CodeRequestRecord = z.infer<typeof CodeRequestRecordSchema>;
 export const RuntimeSchema = z.object({
   /** The last number given out for each kind of id. */
   counters: z.record(z.string(), z.number()),
-  /** One session for each role, so one browser can hold an organiser, a referee and a player tab at once (D-C14). */
-  sessions: z.partialRecord(RoleSchema, SessionSchema),
-  /** The role a new tab acts in: the one this browser logged in as last. */
-  lastRole: RoleSchema.nullable(),
-  /** The secret id of each role's session, which the backend reads from the session's token: a scorer lock is bound to it (SEC-04). */
-  sessionKeys: z.partialRecord(RoleSchema, z.string()),
   codeRequests: z.array(CodeRequestRecordSchema),
   /** A destination locked after too many wrong codes, and until when (SEC-01). */
   codeLocks: z.record(z.string(), InstantSchema),
@@ -95,7 +88,15 @@ export const RuntimeSchema = z.object({
 });
 export type Runtime = z.infer<typeof RuntimeSchema>;
 
-export const DbSchema = SeedSchema.extend({ runtime: RuntimeSchema });
+export const DbSchema = SeedSchema.extend({
+  runtime: RuntimeSchema,
+  /**
+   * Every live login, by its secret key (what the backend reads from the session's token; a scorer lock is bound
+   * to it, SEC-04). Each tab points at its own key (`core.ts`), so one browser holds an organiser, a referee, an
+   * owner and a player tab at once (D-C14), and a login in one tab never changes another's. One cell per session.
+   */
+  sessions: z.record(z.string(), SessionSchema),
+});
 export type Db = z.infer<typeof DbSchema>;
 
 const numberIn = (id: string) => Number(id.match(/(\d+)$/)?.[1] ?? 0);
@@ -116,9 +117,6 @@ export function dbFromSeed(seed: Seed, tickerSeed = 2026): Db {
         tie: highest(seed.ties.map((t) => t.id)),
         media: highest(seed.media.map((m) => m.id)),
       },
-      sessions: {},
-      lastRole: null,
-      sessionKeys: {},
       codeRequests: [],
       codeLocks: {},
       pinAttempts: {},
@@ -141,14 +139,16 @@ export function dbFromSeed(seed: Seed, tickerSeed = 2026): Db {
       ticker: { isOn: true, seed: tickerSeed, step: 0 },
       sweptAt: seed.anchor.snapshotAt,
     },
+    sessions: {},
   };
 }
 
 /**
- * The store cut into cells: one for each table, and one for each match log, each photo's bytes and each part
- * of `runtime`, so a rally saves and sends a few kilobytes, not the megabyte the store is.
+ * The store cut into cells: one for each table, and one for each match log, each photo's bytes, each part
+ * of `runtime` and each session, so a rally saves and sends a few kilobytes, not the megabyte the store is, and
+ * two tabs that log in at once write two cells, never one over the other.
  */
-const NESTED = ['logs', 'mediaData', 'runtime'] as const;
+const NESTED = ['logs', 'mediaData', 'runtime', 'sessions'] as const;
 type Nested = (typeof NESTED)[number];
 const isNested = (table: string): table is Nested => (NESTED as readonly string[]).includes(table);
 
@@ -175,6 +175,7 @@ export function cellSchema(key: string): z.ZodType | null {
   const [table = '', inner] = key.split('/');
   if (table === 'logs' && inner) return z.array(MatchEventSchema);
   if (table === 'mediaData' && inner) return DataUrlSchema;
+  if (table === 'sessions' && inner) return SessionSchema;
   if (table === 'runtime' && inner) return (RuntimeSchema.shape as Record<string, z.ZodType>)[inner] ?? null;
   if (inner !== undefined || isNested(table)) return null;
   return (SeedSchema.shape as Record<string, z.ZodType>)[table] ?? null;

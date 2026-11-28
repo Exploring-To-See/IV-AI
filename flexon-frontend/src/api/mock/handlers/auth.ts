@@ -116,11 +116,14 @@ export function checkCode(ctx: Ctx, request: CodeRequestRecord, code: string): v
 }
 
 function startSession(ctx: Ctx, session: Session): Session {
-  ctx.db.runtime.sessions[session.role] = session;
-  // A new secret for every login: a scorer lock taken under the last one is not this session's (SEC-04).
-  ctx.db.runtime.sessionKeys[session.role] = randomHex(16);
-  ctx.db.runtime.lastRole = session.role;
-  ctx.actAs(session.role);
+  const { sessions } = ctx.db;
+  // Sessions that have ended go: nothing can bring one back, since its end has passed.
+  for (const [key, kept] of Object.entries(sessions)) if (ctx.now >= Date.parse(kept.expiresAt)) delete sessions[key];
+  // A new secret for every login: a scorer lock taken under the last one is not this session's (SEC-04). Only
+  // the calling tab points at it, so the sessions of other tabs stay as they are.
+  const key = randomHex(16);
+  sessions[key] = session;
+  ctx.actAs(key);
   return session;
 }
 
@@ -286,17 +289,17 @@ export const auth: Handlers<'auth'> & { demoCodeHint: Handler<(typeof mockOnlySp
   },
 
   logout: (_input, ctx) => {
-    if (ctx.session) {
+    const key = ctx.sessionKey;
+    if (ctx.session && key !== null) {
       const { runtime } = ctx.db;
-      const key = runtime.sessionKeys[ctx.session.role];
       // A referee who logs out gives back every scorer the session holds (SEC-23), so the next device can take it.
       for (const [matchId, lock] of Object.entries(runtime.scorers)) {
         if (lock.sessionKey !== key) continue;
         delete runtime.scorers[matchId];
         emit(ctx, channels.match(matchId), { type: 'scorer', matchId: MatchIdSchema.parse(matchId), lockedBy: null });
       }
-      delete runtime.sessions[ctx.session.role];
-      delete runtime.sessionKeys[ctx.session.role];
+      // Only this tab's session ends: another tab of the same role stays logged in.
+      delete ctx.db.sessions[key];
     }
     ctx.actAs(null);
     return { done: true };

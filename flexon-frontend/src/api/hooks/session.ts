@@ -1,6 +1,8 @@
 /**
  * Who is logged in (L-11) and what they follow. The adapter holds the session; this hook also keeps the last
- * one it saw in `src/storage`, so a reload paints the right view at once and confirms it a moment later.
+ * one it saw in `src/storage`, so a reload paints the right view at once and confirms it a moment later. The
+ * mock keeps one session per tab (`client.tabId`), so the copy is kept per tab too: a tab never paints, or
+ * clears the referee's court for, the session another tab saved.
  */
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect } from 'react';
@@ -19,7 +21,9 @@ const FOLLOWS_KEY = 'api/follows';
 type DeviceFollows = z.infer<typeof MergeFollowsInputSchema>;
 const NO_FOLLOWS: DeviceFollows = { matchIds: [], tournaments: [] };
 
-const remember = (storage: Storage, session: Session | null) => (session ? storage.set(SESSION_KEY, session) : storage.remove(SESSION_KEY)).catch(() => undefined);
+/** Where this client's copy of the session is kept: one for the browser, or one for each tab (the mock's). */
+export const sessionCopyKey = (client: Pick<ApiClient, 'tabId'>): string => (client.tabId ? `${SESSION_KEY}/tab/${client.tabId}` : SESSION_KEY);
+const remember = (storage: Storage, key: string, session: Session | null) => (session ? storage.set(key, session) : storage.remove(key)).catch(() => undefined);
 
 /** A saved copy whose `expiresAt` has passed is never shown (SEC-19): the session ended while the web app was closed. */
 export const isCurrent = (session: Session | null | undefined, now = Date.now()): session is Session => !!session && Date.parse(session.expiresAt) > now;
@@ -61,15 +65,16 @@ export function useSession() {
   const client = useApi();
   const storage = useDeviceStorage();
   const queries = useQueryClient();
+  const copyKey = sessionCopyKey(client);
 
   const query = useQuery<Session | null, ApiFailure>({
     queryKey: queryKeys.session,
     queryFn: async () => {
       const session = await callApi<Session | null>(client, 'auth', 'getSession', undefined);
       // The referee's day ended (or the PIN changed) while the web app was away: clear the court from the device.
-      const saved = await storage.get(SESSION_KEY, SessionSchema).catch(() => null);
+      const saved = await storage.get(copyKey, SessionSchema).catch(() => null);
       if (saved?.role === 'referee' && session?.role !== 'referee') await clearRefereeDevice(storage);
-      void remember(storage, session);
+      void remember(storage, copyKey, session);
       return session;
     },
     staleTime: Infinity,
@@ -78,12 +83,12 @@ export function useSession() {
   useEffect(() => {
     // Until the adapter has answered, show the session this device saved last.
     void storage
-      .get(SESSION_KEY, SessionSchema)
+      .get(copyKey, SessionSchema)
       .then((saved) => {
         if (isCurrent(saved) && queries.getQueryData(queryKeys.session) === undefined) queries.setQueryData(queryKeys.session, saved);
       })
       .catch(() => undefined);
-  }, [storage, queries]);
+  }, [storage, queries, copyKey]);
 
   /** A new session, or none: everything cached was read as someone else. */
   const becomes = useCallback(
@@ -91,11 +96,11 @@ export function useSession() {
       const before = queries.getQueryData<Session | null>(queryKeys.session);
       if (before?.role === 'referee' && session?.role !== 'referee') await clearRefereeDevice(storage);
       queries.setQueryData(queryKeys.session, session);
-      await remember(storage, session);
+      await remember(storage, copyKey, session);
       if (session?.role === 'player') await mergeDeviceFollows(client, storage);
       await queries.resetQueries({ predicate: (q) => q.queryKey[0] !== 'auth' });
     },
-    [client, storage, queries],
+    [client, storage, queries, copyKey],
   );
 
   const requestCode = useApiMutation('auth', 'requestCode');

@@ -378,8 +378,19 @@ function tieClash(db: Db, tie: Tie, to: { startsAt: string; court: number }) {
 }
 
 const tieOwners = (db: Db, tie: Tie): string[] => [ownerOf(db, tie.teamAId), ownerOf(db, tie.teamBId)].flatMap((id) => id ?? []);
+/**
+ * Who else hears of a tie move (state machine 2, Move): the players in it (picked for its matches, or confirmed in
+ * either squad) and the followers of its matches, their categories or the league. An owner hears once, as owner.
+ */
+function tiePeople(db: Db, tie: Tie): string[] {
+  const matches = db.matches.filter((m) => m.tieId === tie.id);
+  const squads = db.teams.filter((t) => t.id === tie.teamAId || t.id === tie.teamBId).flatMap((t) => t.squad.filter((m) => m.inviteStatus === 'confirmed').map((m) => m.playerId));
+  const owners = new Set(tieOwners(db, tie));
+  const people = [...usersOfPlayers(db, [...squads, ...matches.flatMap((m) => m.sides.flatMap((s) => s.playerIds))]), ...matches.flatMap((m) => followersOf(db, m))];
+  return [...new Set(people)].filter((id) => !owners.has(id));
+}
 
-/** Moves a tie: its matches and its lineup window move with it, and both owners are alerted (L-10, C-26). */
+/** Moves a tie: its matches and its lineup window move with it; both owners, its players and its followers are alerted (L-10, C-26). */
 export function moveTie(ctx: Ctx, tie: Tie, to: { startsAt: string; court: number }, reason?: string): void {
   const { db } = ctx;
   if (tie.status === 'completed') fail('invalid_state', 'This tie is already completed');
@@ -403,6 +414,12 @@ export function moveTie(ctx: Ctx, tie: Tie, to: { startsAt: string; court: numbe
   audit(ctx, 'tie_move', { tournamentId: tie.tournamentId, tieId: tie.id, reason: reason ?? null, before: from, after: to });
   alertUsers(ctx, tieOwners(db, tie), {
     audience: 'owner',
+    tournamentId: tie.tournamentId,
+    body: { kind: 'tie_moved', tieId: tie.id, from, to },
+    link: { type: 'tie', tieId: tie.id },
+  });
+  alertUsers(ctx, tiePeople(db, tie), {
+    audience: 'player',
     tournamentId: tie.tournamentId,
     body: { kind: 'tie_moved', tieId: tie.id, from, to },
     link: { type: 'tie', tieId: tie.id },
@@ -462,7 +479,7 @@ export function previewMove(ctx: Ctx, match: Match, to: { scheduledAt: string; c
     return {
       isChange,
       clash: isChange ? tieClash(db, tie, target) : null,
-      alertCount: isChange ? new Set(tieOwners(db, tie)).size : 0,
+      alertCount: isChange ? new Set(tieOwners(db, tie)).size + tiePeople(db, tie).length : 0,
       tie: { tieId: tie.id, startsAt: target.startsAt, window: windowOf(ctx, { ...tie, startsAt: target.startsAt }) },
     };
   }

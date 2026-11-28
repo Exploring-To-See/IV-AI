@@ -51,7 +51,7 @@ export const setup: Handlers<'setup'> = {
     // A new PIN is the organiser's "unlock court": every device's lock and count for it go (SEC-03).
     for (const key of Object.keys(ctx.db.runtime.pinAttempts)) if (key === String(court.number) || key.startsWith(`${court.number}|`)) delete ctx.db.runtime.pinAttempts[key];
     // A new PIN ends the session the old one started (state machine 6: the referee enters the PIN again).
-    if (ctx.db.runtime.sessions.referee?.court === court.number) delete ctx.db.runtime.sessions.referee;
+    for (const [key, kept] of Object.entries(ctx.db.sessions)) if (kept.role === 'referee' && kept.court === court.number) delete ctx.db.sessions[key];
     if (court.refereeMobile) notify(ctx, { kind: 'court_pin', channel: 'whatsapp', to: court.refereeMobile });
     // Never the PIN in the log: only that it was set.
     audit(ctx, 'pin_reset', { after: { court: court.number } });

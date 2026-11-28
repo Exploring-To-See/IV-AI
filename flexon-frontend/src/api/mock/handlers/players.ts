@@ -56,7 +56,7 @@ function moveMobile(ctx: Ctx, player: Player, contact: PlayerContact, mobile: st
   const user = db.users.find((u) => u.playerId === player.id);
   if (user) {
     user.mobile = mobile;
-    if (!isVerified) for (const role of ['player', 'owner'] as const) if (db.runtime.sessions[role]?.userId === user.id) delete db.runtime.sessions[role];
+    if (!isVerified) for (const [key, kept] of Object.entries(db.sessions)) if ((kept.role === 'player' || kept.role === 'owner') && kept.userId === user.id) delete db.sessions[key];
   }
   for (const team of db.teams) if (team.owner && old !== null && team.owner.mobile === old) team.owner.mobile = mobile;
   audit(ctx, 'player_edit', { reason, before: { mobile: old }, after: { mobile } });

@@ -17,7 +17,6 @@ import {
   type RealtimeStatus,
   type Result,
   type Role,
-  RoleSchema,
   type Session,
   err,
   ok,
@@ -28,7 +27,7 @@ import { createMemoryStorage } from '../../storage/memory';
 import { type Access, type ApiClient, type ApiNamespace, type MethodSpec, type RealtimeApi, apiSpec, mockOnlySpec } from '../client';
 
 import { type Clock, createClock } from './clock';
-import { type Ctx, Fail, type GatewaySwitches, type Outgoing } from './ctx';
+import { type Ctx, Fail, type GatewaySwitches, type Outgoing, randomHex } from './ctx';
 import { type Db, DbSchema, RuntimeSchema, applyCell, cellSchema, cellsOf, dbFromSeed } from './db';
 import { refreshSession, sessionEnd } from './domain/session';
 import { sweep } from './domain/sweep';
@@ -57,10 +56,13 @@ export interface TabChannel {
   onmessage: ((event: { data: unknown }) => void) | null;
   close(): void;
 }
-/** Where a tab remembers the role it acts in across a reload (the browser's session storage; memory elsewhere). */
+/**
+ * What a tab keeps for itself across a reload (the browser's session storage, which each tab has its own of;
+ * memory elsewhere): `session`, the key of the session it acts in, and `tab`, its own id.
+ */
 export interface TabMemory {
-  get(): string | null;
-  set(value: string | null): void;
+  get(slot: 'session' | 'tab'): string | null;
+  set(slot: 'session' | 'tab', value: string | null): void;
 }
 
 export interface MockOptions {
@@ -142,11 +144,11 @@ export interface MockControls {
     setNextRefundOutcome(outcome: GatewaySwitches['nextRefund']): void;
   };
   session: {
-    /** Makes this tab act in another of the browser's sessions (one is kept for each role), or in none. */
+    /** Makes this tab act in the newest session of `role` any tab started, or in none. */
     actAs(role: Role | null): Promise<void>;
     /**
-     * One call (`'matches.suspend'`) in the browser's session for `role` (null: nobody logged in), without changing
-     * the role this tab acts in: "a referee calling this is refused" in one step. Answers the typed `Result`.
+     * One call (`'matches.suspend'`) in the newest session of `role` (null: nobody logged in), without changing
+     * the session this tab acts in: "a referee calling this is refused" in one step. Answers the typed `Result`.
      */
     call(role: Role | null, method: string, input?: unknown): Promise<Result<unknown>>;
   };
@@ -161,10 +163,10 @@ export interface MockControls {
   };
 }
 
-const VERSION = 2;
+const VERSION = 3;
 const META_KEY = 'mock/meta';
 const CELL_PREFIX = `mock/v${VERSION}/`;
-const TAB_KEY = 'flexon:mock-tab-role';
+const TAB_KEYS = { session: 'flexon:mock-tab-session', tab: 'flexon:mock-tab-id' } as const;
 const TICK_MS = 4000;
 const SWEEP_MS = 2000;
 const SAVE_MS = 250;
@@ -191,7 +193,6 @@ const MessageSchema = z.object({
   clock: MetaSchema.shape.clock,
   isReset: z.boolean(),
 });
-const TabRoleSchema = z.union([RoleSchema, z.literal('none')]);
 
 /** Codes any method may answer; a method's own list in `apiSpec` adds to these. */
 const COMMON: readonly ApiErrorCode[] = ['validation', 'unauthenticated', 'forbidden', 'not_found', 'rate_limited', 'network', 'internal'];
@@ -201,7 +202,7 @@ const allows = (access: readonly Access[], session: Session | null): boolean =>
   access.includes('anyone') || (session !== null && (access.includes('signed_in') || access.includes(session.role)));
 
 function sessionMemory(): TabMemory {
-  let value: string | null = null;
+  const values: Record<'session' | 'tab', string | null> = { session: null, tab: null };
   const store = () => {
     try {
       return typeof sessionStorage === 'undefined' ? null : sessionStorage;
@@ -210,14 +211,20 @@ function sessionMemory(): TabMemory {
     }
   };
   return {
-    get: () => store()?.getItem(TAB_KEY) ?? value,
-    set: (next) => {
-      value = next;
+    get: (slot) => {
       try {
-        if (next === null) store()?.removeItem(TAB_KEY);
-        else store()?.setItem(TAB_KEY, next);
+        return store()?.getItem(TAB_KEYS[slot]) ?? values[slot];
       } catch {
-        // A browser that blocks session storage: the role is kept for this page only.
+        return values[slot];
+      }
+    },
+    set: (slot, next) => {
+      values[slot] = next;
+      try {
+        if (next === null) store()?.removeItem(TAB_KEYS[slot]);
+        else store()?.setItem(TAB_KEYS[slot], next);
+      } catch {
+        // A browser that blocks session storage: the session is kept for this page only.
       }
     },
   };
@@ -243,7 +250,8 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
   const stamps = new Map<string, [rev: number, tab: string]>();
   let rev = 0;
   let channel: TabChannel | null = null;
-  let tabRole: z.infer<typeof TabRoleSchema> | null = null;
+  /** The key of the session this tab acts in (undefined: not read from the tab's memory yet). */
+  let tabSession: string | null | undefined;
   let isTickerPaused = false;
   let saving: Promise<void> = Promise.resolve();
   const unsaved = new Set<string>();
@@ -280,7 +288,7 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     // The matchday rolls: a store saved on another day is yesterday's tournament, so it starts again (D-04).
     if (!meta || meta.version !== VERSION || meta.matchday !== today) return false;
     const keys = (await storage.keys(CELL_PREFIX)).map((key) => key.slice(CELL_PREFIX.length));
-    const draft = { logs: {}, mediaData: {}, runtime: {} } as unknown as Db;
+    const draft = { logs: {}, mediaData: {}, runtime: {}, sessions: {} } as unknown as Db;
     const cells = await Promise.all(
       keys.map(async (key) => {
         const schema = cellSchema(key);
@@ -401,29 +409,51 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
 
   // ---------- who is calling ----------
 
+  /**
+   * Mock only: the session is per tab. Each tab keeps the key of its own session in its session storage, so a
+   * reload keeps it and a login or logout in another tab never changes it; every tab shares the data. A new
+   * tab starts with nobody logged in. (Supabase keeps one session for every tab of a browser.)
+   */
+  function sessionKey(): string | null {
+    if (roleOverride !== null) return roleOverride === 'none' ? null : newestOf(roleOverride);
+    tabSession ??= tabMemory.get('session');
+    return tabSession;
+  }
   function currentSession(): Session | null {
-    // A tab acts in one role. A new tab takes the role this browser logged in as last, as one shared login would.
-    if (roleOverride !== null) return roleOverride === 'none' ? null : refreshSession(db, db.runtime.sessions[roleOverride], clock.now());
-    if (tabRole === null) {
-      const remembered = TabRoleSchema.safeParse(tabMemory.get());
-      tabRole = remembered.success ? remembered.data : (db.runtime.lastRole ?? 'none');
-      tabMemory.set(tabRole);
-    }
-    return tabRole === 'none' ? null : refreshSession(db, db.runtime.sessions[tabRole], clock.now());
+    const key = sessionKey();
+    return key === null ? null : refreshSession(db, db.sessions[key], clock.now());
+  }
+  /** The key of the session of `role` that started last, in any tab. */
+  function newestOf(role: Role): string | null {
+    let newest: [string, Session] | null = null;
+    for (const entry of Object.entries(db.sessions)) if (entry[1].role === role && (!newest || Date.parse(entry[1].startedAt) >= Date.parse(newest[1].startedAt))) newest = entry;
+    return newest?.[0] ?? null;
   }
   /** A call made through `session.call`: the role it runs as, instead of the tab's. */
   let roleOverride: Role | 'none' | null = null;
-  function actAs(role: Role | null): void {
-    tabRole = role ?? 'none';
-    tabMemory.set(tabRole);
+  function actAs(key: string | null): void {
+    tabSession = key;
+    tabMemory.set('session', key);
+  }
+  /** This tab's own id, kept across its reloads: what the hooks keep their copy of this tab's session under. */
+  function tabIdOf(): string {
+    const kept = tabMemory.get('tab');
+    if (kept) return kept;
+    const made = `tab-${randomHex(8)}`;
+    tabMemory.set('tab', made);
+    return made;
   }
 
   const origin = options.deviceId ?? 'this-device';
-  const context = (): Ctx => ({ db, now: clock.now(), at: clock.iso(), session: currentSession(), events: [], gateway, origin, actAs });
+  const context = (): Ctx => {
+    const key = sessionKey();
+    const session = key === null ? null : refreshSession(db, db.sessions[key], clock.now());
+    return { db, now: clock.now(), at: clock.iso(), session, sessionKey: session ? key : null, events: [], gateway, origin, actAs };
+  };
 
   /** SEC-11: an organiser's or owner's session ends `idleHours` after its last call, and never later than its absolute limit. */
   function slide(ctx: Ctx): void {
-    const stored = ctx.session ? db.runtime.sessions[ctx.session.role] : undefined;
+    const stored = ctx.session && ctx.sessionKey !== null ? db.sessions[ctx.sessionKey] : undefined;
     if (!ctx.session || !stored || stored.role === 'referee') return;
     const next = sessionEnd(stored.role, stored.startedAt, ctx.now);
     if (Date.parse(next) - Date.parse(stored.expiresAt) < SLIDE_MS) return;
@@ -433,7 +463,7 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
   }
   /** The clock's own work and the ticker run as the system, with nobody logged in. */
   function asSystem(run: (ctx: Ctx) => boolean | void): void {
-    const ctx: Ctx = { ...context(), session: null };
+    const ctx: Ctx = { ...context(), session: null, sessionKey: null };
     try {
       if (run(ctx) !== false) commit(ctx.events);
     } catch (error) {
@@ -605,7 +635,15 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
   // A handler is synchronous, so a photo sent as a Blob is read into a data URL before the call.
   const upload = namespaces.media?.upload;
   if (namespaces.media && upload) namespaces.media.upload = async (input: unknown) => upload(await readUpload(input));
-  const client = { adapter: 'mock', ...namespaces, auth: { ...namespaces.auth, ...bind('auth', mockOnlySpec.auth, table.auth ?? {}) }, realtime } as unknown as ApiClient;
+  const client = {
+    adapter: 'mock',
+    get tabId() {
+      return tabIdOf();
+    },
+    ...namespaces,
+    auth: { ...namespaces.auth, ...bind('auth', mockOnlySpec.auth, table.auth ?? {}) },
+    realtime,
+  } as unknown as ApiClient;
 
   // ---------- controls ----------
 
@@ -696,7 +734,7 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     session: {
       actAs: async (role) => {
         await ready();
-        actAs(role);
+        actAs(role === null ? null : newestOf(role));
         blip();
       },
       call: async (role, method, input) => {

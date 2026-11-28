@@ -3,10 +3,11 @@
  * between tabs and saved snapshots (D-09), and the switches for latency, offline and server errors.
  */
 import type { RealtimeStatus } from '../../../contract';
+import type { TabChannel } from '..';
 import { createMemoryStorage } from '../../../storage/memory';
 import { createClock, createMockApi } from '..';
 
-import { AARAV, MINUTE, NOON, ORGANISER_EMAIL, type TestClient, codeOf, createHub, createTestMock, loginWithCode, must } from './harness';
+import { AARAV, MINUTE, NOON, ORGANISER_EMAIL, TANVI, type TestClient, codeOf, createHub, createTabMemory, createTestMock, loginWithCode, must } from './harness';
 
 const LIVE = ['m101', 'm102', 'm103'];
 
@@ -160,16 +161,19 @@ describe('tabs and snapshots (D-09)', () => {
     expect((await back.controls.snapshot.export()).db.logs).toEqual((await visitor.controls.snapshot.export()).db.logs);
 
     const storage = createMemoryStorage();
-    const first = createTestMock({ storage });
+    const tab = createTabMemory();
+    const first = createTestMock({ storage, tabMemory: tab });
     await first.player(AARAV);
     await must(first.api.alerts.follow({ type: 'match', matchId: 'm107' }));
     await first.controls.clock.advance(7 * MINUTE);
     await first.controls.flush();
 
-    // The page reloads: the same storage, a new adapter.
-    const reloaded = createTestMock({ storage });
+    // The page reloads: the same storage and the same tab, a new adapter.
+    const reloaded = createTestMock({ storage, tabMemory: tab });
     expect((await must(reloaded.api.auth.getSession()))?.displayName).toBe('Aarav Sen');
     expect((await must(reloaded.api.alerts.getFollows())).matchIds).toEqual(['m107']);
+    // A new tab on the same store starts with nobody logged in.
+    expect(await must(createTestMock({ storage }).api.auth.getSession())).toBeNull();
     // Nothing is fetched or opened before the first call (static export: no storage access while rendering).
     const untouched = createMemoryStorage();
     const spy = jest.spyOn(untouched, 'get');
@@ -177,9 +181,66 @@ describe('tabs and snapshots (D-09)', () => {
     expect(spy).not.toHaveBeenCalled();
 
     // Opened the next day, the saved store is yesterday's tournament: the matchday rolls and the seed returns.
-    const tomorrow = createTestMock({ storage, frozenAt: '2026-10-01T06:40:00.000Z' });
+    const tomorrow = createTestMock({ storage, tabMemory: tab, frozenAt: '2026-10-01T06:40:00.000Z' });
     expect(await must(tomorrow.api.auth.getSession())).toBeNull();
     expect((await must(tomorrow.api.tournaments.get({ tournamentId: 'kol26' }))).day).toEqual({ number: 3, of: 4 });
+  });
+
+  it('keeps a session per tab: a login or logout in one tab never changes another, and each reload keeps its own', async () => {
+    const [hub, storage] = [createHub(), createMemoryStorage()];
+    const memories = { organiser: createTabMemory(), referee: createTabMemory(), owner: createTabMemory(), player: createTabMemory() };
+    const open = (tab: keyof typeof memories) => createTestMock({ channel: hub, storage, tabMemory: memories[tab] });
+    const tabs = { organiser: open('organiser'), referee: open('referee'), owner: open('owner'), player: open('player') };
+    const roles = async () => Promise.all(Object.values(tabs).map(async (tab) => (await must(tab.api.auth.getSession()))?.role ?? null));
+    // A new tab starts with nobody logged in, whoever logged in elsewhere.
+    await tabs.organiser.organiser();
+    expect(await roles()).toEqual(['organiser', null, null, null]);
+    await tabs.referee.referee(1);
+    await tabs.owner.owner(AARAV);
+    await tabs.player.player(TANVI);
+    expect(await roles()).toEqual(['organiser', 'referee', 'owner', 'player']);
+    expect((await must(tabs.player.api.auth.getSession()))?.displayName).toBe('Tanvi Shah');
+    await Promise.all(Object.values(tabs).map((tab) => tab.controls.flush()));
+
+    // Every tab reloads: the same storage and its own memory.
+    for (const tab of Object.keys(tabs) as (keyof typeof tabs)[]) tabs[tab] = open(tab);
+    expect(await roles()).toEqual(['organiser', 'referee', 'owner', 'player']);
+
+    // Another player logs in in a fifth tab, and the referee logs out: the other tabs keep theirs.
+    const fifth = createTestMock({ channel: hub, storage, tabMemory: createTabMemory() });
+    await fifth.player(AARAV);
+    await must(tabs.referee.api.auth.logout());
+    expect(await roles()).toEqual(['organiser', null, 'owner', 'player']);
+    expect((await must(tabs.player.api.auth.getSession()))?.displayName).toBe('Tanvi Shah');
+    expect((await must(fifth.api.auth.getSession()))?.displayName).toBe('Aarav Sen');
+  });
+
+  it('never lets a tab that had not heard of another tab’s login write over it (each session is its own cell)', async () => {
+    // A channel that holds messages until told: two tabs log in at the same moment, each before hearing the other.
+    const ports: { port: TabChannel; held: unknown[] }[] = [];
+    const held = (): TabChannel => {
+      const entry = { held: [] as unknown[], port: { onmessage: null, close: () => undefined } as unknown as TabChannel };
+      entry.port.postMessage = (message) => ports.forEach((other) => other !== entry && other.held.push(JSON.parse(JSON.stringify(message))));
+      ports.push(entry);
+      return entry.port;
+    };
+    const deliver = () => ports.forEach((entry) => entry.held.splice(0).forEach((data) => entry.port.onmessage?.({ data })));
+    const storage = createMemoryStorage();
+    const [orgTab, refTab] = [createTabMemory(), createTabMemory()];
+    const organiser = createTestMock({ channel: held, storage, tabMemory: orgTab });
+    const referee = createTestMock({ channel: held, storage, tabMemory: refTab });
+    await Promise.all([organiser.controls.ready(), referee.controls.ready()]);
+    deliver();
+    await organiser.organiser();
+    await referee.referee(1);
+    deliver();
+    expect((await must(organiser.api.auth.getSession()))?.role).toBe('organiser');
+    expect((await must(referee.api.auth.getSession()))?.role).toBe('referee');
+    expect(Object.keys((await referee.controls.snapshot.export()).db.sessions)).toHaveLength(2);
+    // What was saved holds both: a reload of either tab keeps its session.
+    await Promise.all([organiser.controls.flush(), referee.controls.flush()]);
+    expect((await must(createTestMock({ storage, tabMemory: orgTab }).api.auth.getSession()))?.role).toBe('organiser');
+    expect((await must(createTestMock({ storage, tabMemory: refTab }).api.auth.getSession()))?.role).toBe('referee');
   });
 
   it('resets a tab whose store it never saw', async () => {

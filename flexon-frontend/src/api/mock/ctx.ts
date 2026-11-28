@@ -70,13 +70,15 @@ export interface Ctx {
   now: number;
   at: Instant;
   session: Session | null;
+  /** The secret key of `session` in `db.sessions`, or null with nobody logged in. */
+  sessionKey: string | null;
   /** Realtime events of this call, delivered once it has succeeded. */
   events: Outgoing[];
   gateway: GatewaySwitches;
   /** The device that is calling, as the backend sees it (its IP address): set by the adapter, never by the caller. */
   origin: string;
-  /** Sets the role this tab acts in (login, switch, logout). */
-  actAs(role: Session['role'] | null): void;
+  /** Points this tab at a session of `db.sessions` (login, switch), or at none (logout). Other tabs keep theirs. */
+  actAs(sessionKey: string | null): void;
 }
 
 export const emit = <C extends ChannelName>(ctx: Ctx, channel: C, event: ChannelEvent<C>): void => {
