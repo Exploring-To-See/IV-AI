@@ -7,7 +7,7 @@ import { z } from 'zod';
 import type { Result } from '../../../contract';
 import { createMemoryStorage } from '../../../storage/memory';
 import type { ApiClient } from '../../client';
-import { NOON, createHub, createTestMock, must } from '../../mock/__tests__/harness';
+import { MINUTE, NOON, createHub, createTestMock, must } from '../../mock/__tests__/harness';
 import { createRallyQueue } from '../rally-queue';
 import { clearRefereeDevice } from '../session';
 
@@ -247,5 +247,50 @@ describe('SEC-04, SEC-20, SEC-23: the queue on a shared or tampered phone', () =
     await device.set('api/device-id', 'device-kept');
     await clearRefereeDevice(device);
     expect(await device.keys()).toEqual(['api/device-id', 'rally-queue/m102', 'rally-queue/m103']);
+  });
+});
+
+describe('"Score on this phone instead" and the backend clock', () => {
+  it('takes the scorer over with the court PIN; a wrong PIN changes nothing; the first phone sets its taps aside', async () => {
+    const { mock, queue, state } = await setUp();
+    const second = createRallyQueue({ client: mock.client, storage: createMemoryStorage(), matchId: MATCH, deviceId: 'ref-phone-2', now: () => NOON, schedule: () => undefined });
+    await second.start();
+    expect(second.getState()).toMatchObject({ isReady: true, isReadOnly: true, error: { code: 'scorer_locked' } });
+    const { code: pin } = await must(mock.api.auth.demoCodeHint({ kind: 'court_pin', court: 1 }));
+    const wrong = await second.takeOver(pin === '1357' ? '2468' : '1357');
+    expect([wrong.ok || wrong.error.code, second.getState().isReadOnly]).toEqual(['pin_invalid', true]);
+    const taken = await second.takeOver(pin);
+    expect(taken.ok && taken.data).toMatchObject({ isReadOnly: false, status: 'online', error: null });
+    expect((await second.tap({ type: 'rally', winner: 0 })).ok).toBe(true);
+    await until(() => second.getState().savedCount === 0);
+    expect((await must(mock.api.matches.get({ matchId: MATCH }))).eventCount).toBe(56);
+    // The first phone's next tap meets the new lock: set aside, never sent.
+    await queue.tap({ type: 'rally', winner: 1 });
+    await until(() => state().status === 'conflict');
+    expect([state().setAsideCount, (await must(mock.api.matches.get({ matchId: MATCH }))).eventCount]).toEqual([1, 56]);
+  });
+
+  it('stamps taps with the backend clock (system.now), also offline after a reload, and never before the last event', async () => {
+    const mock = createTestMock();
+    await mock.referee(1);
+    const device = createMemoryStorage();
+    const open = (now?: () => string) => createRallyQueue({ client: mock.client, storage: device, matchId: MATCH, deviceId: DEVICE, schedule: () => undefined, ...(now ? { now } : {}) });
+    const near = (at: string | undefined) => Math.abs(Date.parse(at ?? '') - Date.parse(NOON)) < MINUTE;
+    const online = open();
+    await online.start();
+    await online.tap({ type: 'rally', winner: 0 });
+    expect(near(online.getState().log.at(-1)?.at)).toBe(true);
+    online.release();
+    mock.controls.network.setOffline(true);
+    const reloaded = open();
+    await reloaded.start();
+    await reloaded.tap({ type: 'rally', winner: 0 });
+    expect([reloaded.getState().status, near(reloaded.getState().saved.at(-1)?.at)]).toEqual(['offline', true]);
+    // A clock behind the log never stamps a tap before the event it follows.
+    const behind = open(() => '2026-09-30T00:00:00.000Z');
+    await behind.start();
+    const last = behind.getState().log.at(-1)?.at;
+    await behind.tap({ type: 'rally', winner: 1 });
+    expect(behind.getState().saved.at(-1)?.at).toBe(last);
   });
 });

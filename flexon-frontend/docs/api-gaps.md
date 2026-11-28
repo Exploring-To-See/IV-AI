@@ -13,9 +13,9 @@ Collected by the conductor from each builder's report. A contract-keeper pass fi
 - [x] PLAY-032 step 5: no "entry received" message while an entry waits for the partner. Done: outbox kind `entry_received`.
 
 - UI use of the items above (Play fixer, 28 Nov): `system.now` drives the time-out clock and the partner hold countdown (`useServerNow`); champion names come from `champions[].players` and `teamName`; the Follow sheet saves with `mode: 'set'`; Results read `sort: 'newest'`; Withdraw reads `EntryView.tournamentStatus`; Log in asks a new mobile or email for a name (`isNewAccount`); PLAY-032 step 5 checks `entry_received`.
-- [ ] PLAY-045 steps 2 and 4: a player cannot change their own mobile with a new code (`players.changeMobile` is organiser only; `updateMe` says the mobile is not editable). Needs a player method (request a code to the new number, verify, then switch; a number another player has is `conflict`).
-- [ ] PLAY-046 steps 2 and 3: no method resends a partner link (player for own entry, organiser for any), with the 10-minute wait the acceptance asks for.
-- [ ] PLAY-045: a player profile photo: `updateMe` takes `photoUrl`, not a media id, and `media.upload` has no profile purpose; the Edit details sheet edits name and area only.
+- [x] PLAY-045 steps 2 and 4: a player cannot change their own mobile with a new code (`players.changeMobile` is organiser only; `updateMe` says the mobile is not editable). Needs a player method (request a code to the new number, verify, then switch; a number another player has is `conflict`). Done (D-C38): `players.requestMobileChange`, `players.confirmMobileChange`; resend with `auth.resendCode`.
+- [x] PLAY-046 steps 2 and 3: no method resends a partner link (player for own entry, organiser for any), with the 10-minute wait the acceptance asks for. Done (D-C39): `entries.resendPartnerLink`, `partnerInvite.resendAvailableAt`, `rate_limited` with `retryAt`.
+- [x] PLAY-045: a player profile photo: `updateMe` takes `photoUrl`, not a media id, and `media.upload` has no profile purpose; the Edit details sheet edits name and area only. Done (D-C40): purpose `profile_photo`, `updateMe` and `players.update` `photoId`; `resizeImage(file, 'profile_photo')`.
 
 ## Team owner
 - [x] Receipt has no team name (OWN-016 step 2). Done: `Receipt.teamName`.
@@ -56,10 +56,13 @@ Collected by the conductor from each builder's report. A contract-keeper pass fi
 - [x] Penalty preview calls the engine's `applyEvent` from `src/features/ref/model.ts`: expose a preview through the hook or contract instead. Done: `useRallyQueue().preview(tap)`.
 - [x] Cache the match for offline reloads in the API layer; then drop the local copy in `src/features/ref/device.ts`. Done: `useCourtMatch(court)`; the court view uses it and the local copy is gone.
 - [x] Undo cannot remove a penalty or time-out (REF-016 step 5); decide with the engine whether `undo` covers them (rulebook: penalties can be rescinded by the referee). Done (D-E26): the scorer's Undo names and removes the last event of any kind through `useRallyQueue().describeUndo`; REF-016 step 5 undoes a technical foul and a time-out.
-- [ ] Taps are stamped with the device clock (`createRallyQueue` `now`), the seed with the mock clock, so "Undo to" times can run out of order (critique P2 15). Stamp taps with the backend's now (`system.now`) or the mock clock.
+- [x] Taps are stamped with the device clock (`createRallyQueue` `now`), the seed with the mock clock, so "Undo to" times can run out of order (critique P2 15). Stamp taps with the backend's now (`system.now`) or the mock clock. Done (D-C41): the queue keeps the `system.now` offset (saved for offline reloads) and never stamps before the last event.
 - [x] Seed has no category played to 21 (REF-015 step 5 untested). Done: `kol26-md21`, match `m201`.
 
-- [ ] Takeover with the PIN (SEC-04, D-C3x): "Take up scoring" on a second phone while another phone holds the scorer now needs `scoring.claim({ force: true, pin })` with the queue's own device id, which only `useRallyQueue` knows. Add `useRallyQueue().takeOver(pin)` (claims with force and the PIN, then starts sending); the scorer then shows a PIN step for "Score on this phone instead". Until then "Take up scoring" works once the other phone has let go (REF-012 step 4).
+- [x] Takeover with the PIN (SEC-04, D-C35): "Take up scoring" on a second phone while another phone holds the scorer now needs `scoring.claim({ force: true, pin })` with the queue's own device id, which only `useRallyQueue` knows. Add `useRallyQueue().takeOver(pin)` (claims with force and the PIN, then starts sending); the scorer then shows a PIN step for "Score on this phone instead". Until then "Take up scoring" works once the other phone has let go (REF-012 step 4). Done (D-C41): `useRallyQueue().takeOver(pin?)`; a wrong PIN is `pin_invalid` and leaves the phone read-only.
+
+- [x] Seeded live and completed rally logs had no `end_change`, so seeded matches showed "Change of ends due" in the public view. Done (D-C42): end changes between games and at the end-change point; the ticker changes ends too; m101 now has 55 events. QA: REF-014's second test used m101's missed change.
+- [x] `kol26-md21` had no draw, so the Kolkata Open read "Make the draw" (ORG-023 step 5, ORG-025). Done (D-C42): a confirmed one-group draw; `m201` is its group match.
 
 ## After the engine's undo change (D-E26)
 - [x] **Bug:** `src/api/mock/domain/play.ts` around line 190 checks that the undo names the last rally, then removes the last event; with a time-out after that rally it removes the time-out instead. Use `describeUndo(...).event`. Done: `describeUndo(...).event`.

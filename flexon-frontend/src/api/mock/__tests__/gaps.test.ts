@@ -382,6 +382,10 @@ describe('referee', () => {
     const mock = createTestMock();
     const { api } = mock;
     await mock.organiser();
+    // Its confirmed draw keeps the Kolkata Open's six steps where they were: only the results are left.
+    const progress = (await must(api.tournaments.get({ tournamentId: 'kol26' }))).progress;
+    expect([progress.done, progress.next]).toEqual([5, 'results']);
+    expect((await must(api.draw.getStandings({ categoryId: 'kol26-md21' }))).groups).toHaveLength(1);
     const match = await must(api.matches.start({ matchId: 'm201', firstServer: 0, court: 4 }));
     expect([match.rules.target, match.rules.timeoutsPerGame, match.score.timeoutsLeft]).toEqual([21, 3, [3, 3]]);
     await playOut(mock, 'm201', 'desk-laptop');

@@ -340,6 +340,7 @@ export function seedKolkata(b: Builder): void {
 /**
  * REF-015 step 5 (D-C31): a Kolkata Open category played to 21, one game, three standard time-outs a game, with
  * one match on Court 4 tomorrow that a test can start today. Seeded after everything else, so no other id moves.
+ * Its two pairs make one group with a confirmed draw, like every Kolkata Open category.
  */
 export function seedPlayedTo21(b: Builder): void {
   const { clock, seed } = b;
@@ -352,5 +353,11 @@ export function seedPlayedTo21(b: Builder): void {
     ['joy-paul', 'ritwik-sarkar'],
     ['karan-bhatt', 'nikhil-lal'],
   ].map((players) => b.addEntry({ tournamentId: T, category: md21, players, made: [-20, '11:00'], paid: 'desk' }));
-  b.addMatch({ id: 'm201', tournamentId: T, category: md21, round: FINAL, court: 4, startMs: clock.ms(1, '17:30'), sides: [{ entryId: a ?? null }, { entryId: c ?? null }], play: { state: 'scheduled' } });
+  // Two pairs: one group, one match, no knockout. The draw is confirmed with the others, so the tournament's
+  // six steps read as they did before this category (ORG-023, ORG-025).
+  if (a && c) {
+    seed.draws.push({ tournamentId: T, categoryId: md21.id, groupCount: 1, qualifiersPerGroup: 1, groups: [[a, c]], manualOrder: [], status: 'confirmed', generatedAt: clock.at(-9, '11:00'), confirmedAt: clock.at(-8, '17:30') });
+    b.addAudit({ at: clock.at(-8, '17:30'), action: 'draw_confirm', tournamentId: T, after: { category: md21.name } });
+  }
+  b.addMatch({ id: 'm201', tournamentId: T, category: md21, round: group(0), court: 4, startMs: clock.ms(1, '17:30'), sides: [{ entryId: a ?? null }, { entryId: c ?? null }], play: { state: 'scheduled' } });
 }

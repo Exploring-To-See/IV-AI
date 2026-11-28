@@ -371,6 +371,25 @@ describe('seed: rally logs replay to the seeded scores', () => {
   });
 });
 
+describe('seed: draws', () => {
+  it('has a confirmed draw for every category of every live tournament (ties for a league)', () => {
+    const live = seed.tournaments.filter((t) => t.status === 'live');
+    expect(live.length).toBeGreaterThan(0);
+    for (const t of live) {
+      if (t.type === 'league') {
+        expect([t.id, seed.ties.some((tie) => tie.tournamentId === t.id)]).toEqual([t.id, true]);
+        continue;
+      }
+      for (const c of t.categories.filter((cat) => cat.isOffered)) {
+        expect([c.id, seed.draws.find((d) => d.categoryId === c.id)?.status]).toEqual([c.id, 'confirmed']);
+        // Every match of the category is between entries of its draw.
+        const drawn = new Set(seed.draws.find((d) => d.categoryId === c.id)?.groups.flat() ?? []);
+        for (const m of seed.matches.filter((x) => x.categoryId === c.id && x.round.kind === 'group')) expect([m.id, m.sides.every((s) => s.entryId !== null && drawn.has(s.entryId))]).toEqual([m.id, true]);
+      }
+    }
+  });
+});
+
 describe('seed: the Kolkata Open at 12:06 PM on day 3', () => {
   const day = seed.anchor.matchday;
   const today = seed.matches.filter((m) => m.tournamentId === 'kol26' && onDay(m.scheduledAt, day));
