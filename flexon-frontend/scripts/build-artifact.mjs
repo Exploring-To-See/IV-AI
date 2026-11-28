@@ -30,6 +30,8 @@ const env = {
   FLEXON_WEB_OUTPUT: 'single',
   EXPO_PUBLIC_API_ADAPTER: 'mock',
   EXPO_PUBLIC_FLEXON_ARTIFACT: '1',
+  // D-30: the Demo dock shows only in a tab opened with #tools; the role links have none.
+  EXPO_PUBLIC_DEMO_DOCK: 'tab',
 };
 const exported = spawnSync('npx', ['expo', 'export', '-p', 'web', '--output-dir', spaDir], {
   cwd: root,
@@ -134,6 +136,8 @@ const ROUTES = {
   ref: '/ref',
   referee: '/ref',
   owner: '/owner',
+  captain: '/owner',
+  player: '/play',
   builds: '/builds',
   events: '/events',
   venues: '/venues',
@@ -145,6 +149,10 @@ const boot = `(function () {
   } catch (e) {}
   var routes = ${JSON.stringify(ROUTES)};
   var name = /^#([a-z-]+)$/.test(location.hash) ? location.hash.slice(1) : '';
+  if (name === 'tools') {
+    try { window.sessionStorage.setItem('flexon/review-tools', '1'); } catch (e) {}
+    name = 'home';
+  }
   try {
     history.replaceState(null, '', Object.prototype.hasOwnProperty.call(routes, name) ? routes[name] : '/');
   } catch (e) {}

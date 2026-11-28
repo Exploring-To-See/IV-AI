@@ -36,12 +36,14 @@ The frame serves the page from a path the web app does not know, and a reload of
 |---|---|
 | (none), `#home` | FLEXON home |
 | `#play`, `#matches`, `#tournaments`, `#players` | Play home, matches, tournaments, players |
-| `#organiser` | Organiser (log in, or the Demo dock) |
-| `#ref`, `#referee` | Referee login |
-| `#owner` | Team owner |
+| `#player` | Play home (log in from Me) |
+| `#organiser` | Organiser log in |
+| `#ref`, `#referee` | Referee login (court and PIN) |
+| `#owner`, `#captain` | Team owner log in |
 | `#builds`, `#events`, `#venues` | The information views |
+| `#tools` | FLEXON home, with the Demo dock in that tab only |
 
-Inside the page, use the **Demo** button (bottom left; in the header on the referee's scorer). "Be someone" logs in as a visitor, Aarav Sen (player, or owner of Salt Lake Smashers), the organiser S. Mukherjee or a court's referee. "Go to" lists every view. "Matchday controls" pause or play the live ticker, play 5 rallies, move the clock on 30 minutes and reset the demo to 12:06 PM on matchday 3.
+D-30: the role links show **no Demo dock**; each role signs in by its real flow, with the labelled code or PIN helper (no SMS, WhatsApp or email is sent). All links are the same page, so every tab shares one demo backend: what the organiser changes shows in the player's, referee's and owner's tabs. Open `#tools` in a tab to get the **Demo** button there (bottom left; in the header on the referee's scorer). "Be someone" logs in as a visitor, Aarav Sen (player, or owner of Salt Lake Smashers), the organiser S. Mukherjee or a court's referee. "Go to" lists every view. "Matchday controls" pause or play the live ticker, play 5 rallies, move the clock on 30 minutes and reset the demo to 12:06 PM on matchday 3.
 
 ## What the demo keeps
 

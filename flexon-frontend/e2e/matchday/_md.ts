@@ -17,10 +17,10 @@ export type Role = 'organiser' | 'player' | 'owner' | 'referee' | 'viewer';
 export function watch(page: Page, role: Role, into: string[]): void {
   page.on('console', (m) => {
     const text = m.text();
-    if (m.type() === 'error') into.push(`${role}: ${text}`);
-    else if (m.type() === 'warning' && /react|warning:/i.test(text)) into.push(`${role} (warning): ${text}`);
+    if (m.type() === 'error') into.push(`${role} at ${page.url()}: ${text}`);
+    else if (m.type() === 'warning' && /react|warning:/i.test(text)) into.push(`${role} (warning) at ${page.url()}: ${text}`);
   });
-  page.on('pageerror', (e) => into.push(`${role}: ${String(e)}`));
+  page.on('pageerror', (e) => into.push(`${role} at ${page.url()}: ${String(e)}`));
 }
 
 /** Full-page screenshots of a tab, light and dark, as `<step>-<role>__<w>-<scheme>.png`. */
@@ -155,22 +155,6 @@ export async function playOut(ref: Page, side: 0 | 1): Promise<number> {
     taps += 1;
   }
   return taps;
-}
-
-/** The smallest touch target among the visible buttons and links of a tab (CSS px). */
-export async function smallestTarget(page: Page): Promise<{ size: number; label: string }> {
-  return page.evaluate(() => {
-    let best = { size: Infinity, label: '' };
-    for (const el of Array.from(document.querySelectorAll('[role="button"], button, a[href], [role="link"], [role="tab"], [role="radio"], [role="checkbox"]'))) {
-      const r = el.getBoundingClientRect();
-      if (r.width === 0 || r.height === 0) continue;
-      const style = getComputedStyle(el);
-      if (style.visibility === 'hidden' || style.display === 'none') continue;
-      const size = Math.min(r.width, r.height);
-      if (size < best.size) best = { size, label: (el.getAttribute('aria-label') ?? (el as HTMLElement).innerText ?? '').slice(0, 60) };
-    }
-    return best;
-  });
 }
 
 /** The pre-match check: side A won the toss and serves; each team's first-named player starts. */

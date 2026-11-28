@@ -48,8 +48,15 @@ test('the one-file artifact runs from a deep path under the artifact CSP', async
   test.setTimeout(180_000);
   const problems = watch(page);
 
-  // 1. Home loads; the boot script put the router at "/" whatever path served the file.
-  await page.goto('/x/y/z/index.html');
+  // 0. A role link (D-30): no dock; the organiser logs in by the real flow.
+  await page.goto('/x/y/z/index.html#organiser');
+  await expect(page).toHaveURL(/\/organiser/);
+  await page.waitForTimeout(1500);
+  await expect(page.getByTestId('demo-dock')).toHaveCount(0);
+  await shot(page, info, '0-organiser-link');
+
+  // 1. Home loads in a #tools tab (the dock shows there only); the boot script put the router at "/".
+  await page.goto('/x/y/z/index.html#tools');
   await expect(page.getByTestId('flexon-home')).toBeVisible({ timeout: 20_000 });
   expect(new URL(page.url()).pathname).toBe('/');
   const family = await page
@@ -119,4 +126,77 @@ test('the one-file artifact runs from a deep path under the artifact CSP', async
 
   expect(family.length).toBeGreaterThan(0);
   expect(problems).toEqual([]);
+});
+
+/** Pastes the labelled helper's code (or PIN) and checks it. */
+async function paste(page: Page, verify: string): Promise<void> {
+  await expect(page.getByTestId('demo-helper')).toBeVisible({ timeout: 15_000 });
+  await page.getByTestId('demo-paste').click();
+  await page.getByTestId(verify).click();
+}
+
+// D-30: every role link signs in by its own flow, with no Demo dock. Each link opens in its own tab of one browser, as
+// a reviewer would open them; the tabs share the one demo backend but each keeps its own signed-in person, so after
+// all four sign in, a reload of each tab still shows its own role.
+test('each role link signs in by its own flow in its own tab, with no dock', async ({ context }, info) => {
+  test.setTimeout(240_000);
+  const tabs: string[][] = [];
+  const open = async (hash: string): Promise<Page> => {
+    const tab = await context.newPage();
+    tabs.push(watch(tab));
+    await tab.goto(`/x/y/z/index.html#${hash}`);
+    return tab;
+  };
+  const noDock = (tab: Page) => expect(tab.getByTestId('demo-dock')).toHaveCount(0);
+
+  // Organiser: work email, then the emailed code.
+  const organiser = await open('organiser');
+  await organiser.getByTestId('login-email').locator('input').fill('ops@flexonventures.in');
+  await organiser.getByTestId('login-send').click();
+  await paste(organiser, 'code-verify');
+  await expect(organiser).toHaveURL(/\/organiser\/today$/);
+  await expect(organiser.getByTestId('today-tiles')).toBeVisible({ timeout: 15_000 });
+  await noDock(organiser);
+  await shot(organiser, info, '7-organiser-today');
+
+  // Referee: court 1 and its PIN.
+  const referee = await open('referee');
+  await referee.getByTestId('ref-court-1').click();
+  await paste(referee, 'ref-start');
+  await expect(referee).toHaveURL(/\/ref\/court\/1$/);
+  await expect(referee.getByTestId('ref-zones').or(referee.getByTestId('ref-check'))).toBeVisible({ timeout: 15_000 });
+  await noDock(referee);
+  await shot(referee, info, '8-referee-court');
+
+  // Captain (team owner): mobile, then the WhatsApp code.
+  const captain = await open('captain');
+  await expect(captain).toHaveURL(/\/owner/);
+  await captain.getByTestId('owner-mobile').locator('input').fill('9830012345');
+  await captain.getByTestId('owner-send').click();
+  await paste(captain, 'code-verify');
+  await expect(captain).toHaveURL(/\/owner\/tie$/, { timeout: 15_000 });
+  await noDock(captain);
+  await shot(captain, info, '9-captain-tie');
+
+  // Player: Tanvi Shah, who owns no team, from Play home's Log in.
+  const player = await open('player');
+  await expect(player.getByTestId('play-home')).toBeVisible({ timeout: 20_000 });
+  await noDock(player);
+  await player.getByTestId('play-appbar-login').filter({ visible: true }).first().click();
+  await player.getByTestId('login-mobile').locator('input').fill('9830040097');
+  await player.getByTestId('login-send').click();
+  await paste(player, 'code-verify');
+  await expect(player).toHaveURL(/\/play\/me/, { timeout: 15_000 });
+  await shot(player, info, '10-player-me');
+
+  // Each tab still has its own person after the others signed in.
+  await organiser.bringToFront();
+  await expect(organiser.getByTestId('today-tiles')).toBeVisible();
+  await expect(organiser).toHaveURL(/\/organiser\/today$/);
+  await referee.bringToFront();
+  await expect(referee).toHaveURL(/\/ref\/court\/1$/);
+  await captain.bringToFront();
+  await expect(captain).toHaveURL(/\/owner\/tie$/);
+
+  expect(tabs.flat()).toEqual([]);
 });

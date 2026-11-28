@@ -2,7 +2,7 @@
 
 The conductor (main session) keeps this file current. A fresh session reads it first, then `CLAUDE.md`, then `docs/decisions.md`.
 
-Last update: 28 Nov 2026, every remaining view under construction by six builders.
+Last update: 28 Nov 2026, all views built; matchday simulation run; fixing its defects; hardening running.
 
 ## Where we are
 
@@ -18,9 +18,9 @@ Last update: 28 Nov 2026, every remaining view under construction by six builder
 | 6 Organiser | building | Three builders: ops (shell, Today, match control, entries, setup), create (list, wizard with photos, registration page, overview), run (players, teams, draw, schedule, league). |
 | 7 Team owner | building | Owner builder, plus the theme persistence fix. |
 | 8 Ecosystem | building | FLEXON home, Builds, Events, Venues, enquiries. |
-| 9 Matchday simulation | not started | |
-| 10 Hardening | not started | |
-| 11 Handover | not started | |
+| 9 Matchday simulation | run, fixes in progress | `e2e/matchday/`, report `docs/evidence/_matchday/report.md`: 7 of 8 steps pass at 390 and 1440. Fixing D1 (tie move alerts followers), D2/D3 (one role's tab must not sign out another: per-tab session in the mock), D4 (schedule date), D5 (hydration error). |
+| 10 Hardening | running | Accessibility (axe), performance budget, native readiness (DIST_DIR=dist-hard). |
+| 11 Handover | drafted | `HANDOVER.md`, PDF `docs/handover/FLEXON-handover-prototype-1.pdf`; review artifact with a link per role (D-30), `docs/handover/artifact.md`. To regenerate after phases 9 and 10. |
 
 ## Skills (IV-AI kits)
 Installed and used: superpowers set (`brainstorming`, `writing-plans`, `test-driven-development`, `systematic-debugging`, `requesting-code-review`, `verification-before-completion`, `subagent-driven-development`), `frontend-design`, `ui-ux-pro-max`, `design-dna`, `impeccable`, `emil-design-eng` (Emil Kowalski), agent-skills (`api-and-interface-design`, `performance-optimization`), `diagram-design`, `security-best-practices`, `ponytail`.
@@ -41,3 +41,4 @@ Asked so far: see `docs/questions-log.md` (target at least 50). Open questions w
 - 27 Nov: usage limit and two more restarts. Engines done (`2b6f86b`), contract part 1 done (`6f96b70`), harness docs done. Round 1 design published; answers 13 to 17 logged; round 2 briefed. Three acceptance steps need updating to the curated seed (PLAY-022.1, PLAY-005.4, PLAY-025.1).
 - 27 Nov, evening: Original+ approved (D-17); waitlist rule answered (D-18). Mock backend done (`bbdbcd8`).
 - 28 Nov: official rulebooks and analysis (D-20); motion rule (D-19); tie-breaks and late arrival official (D-21, D-22); rules gaps in scope (D-23); photos and registration link (D-25); coverage check, 246 features; ten extras (D-26). Play built. DIST_DIR for parallel builds. Six builders running.
+- 28 Nov, later: review artifact published (D-27). Ishan asked for a separate link per role with no demo feel: one artifact, a plain-hash link per role, no dock on them, `#tools` for the dock (D-30). Matchday simulation reported; defects being fixed.
