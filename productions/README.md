@@ -18,7 +18,7 @@ Ishan's live work, so IV-AI knows what it is producing for. One row per producti
 | Production | Lives in | Last known stage | Next deliverable for IV-AI |
 |---|---|---|---|
 | **HouseView** (houseview.in): website redesign, listings admin console, scraping lead generator | Artifacts "HouseView Console", "HouseView Pune" | Proposal in the Flexon format: 45 days, 4 × 25%, "quiet luxury monograph" direction (12 Oct) | Proposal and PRD pack; then build with `dev-kit` and `design-kit` |
-| **Flexon Sports Hub**: pickleball tournament platform (one web app, three views) | Artifacts: proposal, public view, admin and referee view, team owner view | Proposal sent: ₹80k core + ₹20k additions, 45 days, 4 × 25%, no DUPR integration (30 Sep to 1 Oct) | Build plan once approved, starting from `champions-league-repo` and `pickleball-tournament-repo` |
+| **FLEXON** (Sports Hub / FLEXON PLAY + organiser, referee, team owner views + FLEXON home with Builds, Events, Venues) | Repo folder `flexon-frontend/` on branch `flexon-frontend`; review web app https://claude.ai/artifact/DkDv23Rq3abqymZwkL6paA (#organiser, #referee, #captain, #player, #home); handover `flexon-frontend/HANDOVER.md` + PDF | Prototype 1 frontend built on the mock backend (28 Nov 2026): 243 of 247 features verified, matchday simulation 8 of 8, night-broadcast home approved (D-33) | Engineer studies the mock, answers part 2 of the handover, connects Supabase; Ishan sends the WhatsApp number (ECO-008) |
 | **Travel and MICE portal** (Sojourn) | Artifacts: proposal, PRD and discovery, mobile design concept, clickable prototype, walkthrough | Mobile design approval stage (22 to 23 Sep) | Build once the mobile design is approved |
 
 ## Events and sports
