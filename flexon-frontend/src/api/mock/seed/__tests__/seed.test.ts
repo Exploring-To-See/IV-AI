@@ -346,8 +346,28 @@ describe('seed: rally logs replay to the seeded scores', () => {
 
   it('uses the prototype\'s own rally sequences for the live matches', () => {
     for (const source of hub.matches.filter((m) => m.status === 'live')) {
-      expect(logOf(source.id).map((e) => (e.type === 'rally' ? e.winner : null))).toEqual((source.log ?? []).map((rally) => rally.w));
+      expect(logOf(source.id).flatMap((e) => (e.type === 'rally' ? [e.winner] : []))).toEqual((source.log ?? []).map((rally) => rally.w));
     }
+  });
+
+  it('changes ends where the rules say, so no seeded match is left with a change of ends due', () => {
+    for (const m of started) {
+      const { states, final } = replay(logOf(m.id), m.rules, { firstServer: m.firstServer });
+      // Every end change was due when it was made (the engine refuses one that is not), and the next event follows it.
+      logOf(m.id).forEach((e, i) => {
+        if (e.type !== 'end_change') return;
+        expect([m.id, states[i]?.note]).toEqual([m.id, 'end_change']);
+        expect([m.id, states[i - 1]?.endChangeDue]).toEqual([m.id, true]);
+      });
+      // Genuinely at the point: only a live match whose last rally just reached it may still have the change due.
+      const isAtPoint = m.status === 'live' && logOf(m.id).at(-1)?.type === 'rally' && states.at(-2)?.endChangeDue === false;
+      if (!isAtPoint) expect([m.id, final.endChangeDue]).toEqual([m.id, false]);
+    }
+    // Between games 1 and 2 of m101, and at 8 in the one game to 15 of m103.
+    const changes = (id: string) => logOf(id).flatMap((e, i) => (e.type === 'end_change' ? [i] : []));
+    expect(changes('m101')).toHaveLength(1);
+    expect(replay(logOf('m103').slice(0, changes('m103')[0]), match('m103').rules).final.points.some((p) => p === 8)).toBe(true);
+    expect(changes('m102')).toEqual([]);
   });
 });
 

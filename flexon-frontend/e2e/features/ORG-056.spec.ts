@@ -32,13 +32,13 @@ test('ORG-056 Setup lists the enquiries for the organiser', async ({ page }, inf
   await other.call('enquiries', 'create', { clientId: 'e2e-org056-venues', name: 'Second Person', mobile: '+919830000001', email: 'second@example.com', message: 'Looking for a venue partnership.', pillar: 'venues' });
   await other.close();
   await expect(list.locator('[data-testid^="enquiry-enq"]').first()).toContainText('Second Person', { timeout: 5000 });
-  await shoot(page, info, 'ORG-056', 'list', page.getByTestId('setup-enquiries'));
+  await shoot(page, info, 'ORG-056', 'list', page.getByTestId('enquiries-list'));
 
   // 4. Filter by Venues: only that one.
   await page.getByTestId('enquiries-filter').getByText('Venues', { exact: true }).click();
   await expect(list.locator('[data-testid^="enquiry-enq"]')).toHaveCount(1);
   await expect(list).toContainText('Second Person');
-  await shoot(page, info, 'ORG-056', 'filtered', page.getByTestId('setup-enquiries'));
+  await shoot(page, info, 'ORG-056', 'filtered', page.getByTestId('enquiries-list'));
 
   // 5. Negative: a player's session is refused with forbidden.
   const player = await actor(page, 'player');

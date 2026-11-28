@@ -33,7 +33,7 @@ interface Made {
 }
 
 const SLOT = { scheduledAt: '2026-09-30T12:00:00.000Z', court: 4 };
-const rally = { type: 'rally' as const, winner: 0 as const, clientId: 'phone-1:m101:54', seq: 54, at: NOON };
+const rally = { type: 'rally' as const, winner: 0 as const, clientId: 'phone-1:m101:55', seq: 55, at: NOON };
 
 /**
  * A valid input for every method. Where a comment gives a row rule, the input is the caller's own row:
@@ -81,12 +81,17 @@ function inputsFor(role: RoleName, made: Made): Record<string, unknown> {
     'entries.listReviews': page,
     'entries.getSummary': {},
     'entries.checkIn': { entryId: 'kol26-e001', isPresent: true },
+    // Own row: the caller's own entry; no partner waits on it, so it is refused for the state, not for who asks.
+    'entries.resendPartnerLink': { entryId: mine.entryId },
     'players.list': page,
     'players.get': { playerId: 'as' },
     'players.listResults': { playerId: 'as' },
     'players.listTournaments': { playerId: 'as' },
     'players.getMe': undefined,
     'players.updateMe': { club: 'Salt Lake PC' },
+    'players.requestMobileChange': { mobile: '+919876500071' },
+    // A login request, not this player's mobile change: `not_found`, which is not a refusal of who asks.
+    'players.confirmMobileChange': { requestId: made.requestId, code: '000000' },
     'players.listAll': page,
     'players.update': { playerId: 'as', patch: { area: 'New Town' } },
     'players.changeMobile': { playerId: 'rk', mobile: '+919876500061', reason: 'Checking who may change it' },
@@ -334,7 +339,7 @@ describe('row rules: own entries, own team, own court', () => {
     ]) {
       expect(await codeOf<unknown>(call)).toBe('forbidden');
     }
-    expect((await must(api.scoring.submit({ matchId: 'm101', deviceId: 'phone-1', events: [event] }))).eventCount).toBe(55);
+    expect((await must(api.scoring.submit({ matchId: 'm101', deviceId: 'phone-1', events: [event] }))).eventCount).toBe(56);
     // A new PIN ends the session the old one started.
     await mock.organiser();
     await must(api.setup.setPin({ court: 1, pin: '7392' }));

@@ -1,6 +1,7 @@
 /** Alerts, follows and the message outbox (SYS-022, SYS-023). */
 import { type Follows, FollowsSchema, channels } from '../../../contract';
 import { type Ctx, categoryOf, contactOf, emit, fail, matchOf, need, notify, ownsTeam, page, requireEntry, teamOf, tournamentOf, unreadOf, userOf } from '../ctx';
+import { resendPartnerLink } from '../domain/entries';
 
 import type { Handlers } from './types';
 
@@ -102,10 +103,8 @@ export const alerts: Handlers<'alerts'> = {
     }
     const payment = input.kind === 'receipt' || input.kind === 'invoice' ? need(db.payments.find((p) => p.id === input.paymentId), 'payment') : null;
     const entry = requireEntry(ctx, payment ? payment.entryId : 'entryId' in input ? input.entryId : '');
-    if (input.kind === 'partner_link') {
-      const invite = need(entry.partnerInvite, 'partner invite on this entry');
-      return notify(ctx, { kind: 'partner_link', channel: 'whatsapp', to: invite.mobile, entryId: entry.id });
-    }
+    // PLAY-046: the same rules and wait as `entries.resendPartnerLink`.
+    if (input.kind === 'partner_link') return resendPartnerLink(ctx, entry);
     const payer = db.users.find((u) => u.id === (payment?.paidBy ?? entry.createdBy));
     const email = payer?.email ?? db.contacts.find((c) => c.playerId === payer?.playerId)?.email ?? null;
     const to = input.channel === 'email' ? email : (payer?.mobile ?? null);

@@ -11,8 +11,10 @@ import { MediaIdSchema, UserIdSchema } from './ids';
  * - `entry_photo`: owner is the player who enters (the entry does not exist yet); the id goes in the entry
  *   form's `answers.photo`. The player themselves, or an organiser.
  * - `squad_photo`: owner is the league team; the id goes in `photoId` of a squad player. The team's owner, or an organiser.
+ * - `profile_photo`: owner is the player; the id goes in `players.updateMe`'s `photoId` (PLAY-045). The player
+ *   themselves, or an organiser (through `players.update`). Public once set, as the profile is.
  */
-export const MediaPurposeSchema = z.enum(['tournament_cover', 'tournament_gallery', 'entry_photo', 'squad_photo']);
+export const MediaPurposeSchema = z.enum(['tournament_cover', 'tournament_gallery', 'entry_photo', 'squad_photo', 'profile_photo']);
 export type MediaPurpose = z.infer<typeof MediaPurposeSchema>;
 
 export const MediaMimeSchema = z.enum(['image/jpeg', 'image/png', 'image/webp']);

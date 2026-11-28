@@ -7,6 +7,7 @@
  * compares the result with the seeded score: that test is the guard.
  */
 import type { MatchEvent, Pair, ScoringRules, Side } from '../../../contract';
+import { applyEvent, initialState } from '../../../lib/scoring';
 
 import { iso } from './clock';
 
@@ -119,4 +120,27 @@ export function gamesFor(winner: Side, straight: boolean, rules: ScoringRules, r
   const order: Side[] = Array.from({ length: needed }, () => winner);
   if (!straight && needed > 1) order.splice(Math.floor(rand() * needed), 0, other(winner));
   return order.map(game);
+}
+
+/**
+ * The log with the referee's end changes in it (21.B, 21.F.2): after every rally that leaves the players at the
+ * wrong ends (a game won before the last, the end-change point of a one-game match or deciding game), an
+ * `end_change` a few seconds later, before the next rally. The rules say where by the engine's `endChangeDue`.
+ * Events are numbered again from 0 (`<matchId>-<seq>`).
+ */
+export function withEndChanges(matchId: string, events: readonly MatchEvent[], rules: ScoringRules, firstServer: Side): MatchEvent[] {
+  let state = initialState(rules, { firstServer });
+  const out: Omit<MatchEvent, 'seq' | 'clientId'>[] = [];
+  events.forEach((event, i) => {
+    out.push(event);
+    state = applyEvent(state, event, rules);
+    if (!state.endChangeDue || state.matchOver) return;
+    const at = Date.parse(event.at);
+    const next = events[i + 1];
+    const gap = next ? Date.parse(next.at) - at : 20_000;
+    const change: Omit<MatchEvent, 'seq' | 'clientId'> = { type: 'end_change', at: iso(at + Math.min(10_000, Math.floor(gap / 2))) };
+    out.push(change);
+    state = applyEvent(state, { ...change, clientId: 'end', seq: 0 } as MatchEvent, rules);
+  });
+  return out.map((event, seq) => ({ ...event, clientId: `${matchId}-${seq}`, seq }) as MatchEvent);
 }

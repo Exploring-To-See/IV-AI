@@ -122,4 +122,14 @@ export const entries = {
   checkIn: () => {
     throw new NotImplemented('entries.checkIn');
   },
+  /**
+   * Edge Function: `resend-partner-link` checks the entry waits for its partner (`status = 'pending_partner'`, or the
+   * hold ended on the waitlist) and `entries.partner_resend_at` has passed (`rate_limited` with `retryAt`), sets it
+   * 10 minutes on, and inserts the `partner_link` into `outbox` to `partner_invite_mobile`; the link token is not
+   * changed. Access: the entry's maker or a player in it (`entry_players.player_id = my_player_id()` or
+   * `created_by = auth.uid()`), or `is_organiser()`. Realtime: none.
+   */
+  resendPartnerLink: () => {
+    throw new NotImplemented('entries.resendPartnerLink');
+  },
 } satisfies EntriesApi;

@@ -81,7 +81,7 @@ export function seedDiwali(b: Builder): void {
   };
   const approve = (entryId: ReturnType<Builder['addEntry']>, at: string) => b.addAudit({ at, action: 'entry_approve', tournamentId: T, entryId });
   const pairs = (people: string[]) => Array.from({ length: Math.floor(people.length / 2) }, (_, i) => [people[2 * i], people[2 * i + 1]] as [string, string]);
-  const invite = (name: string, mobile: string) => ({ name, mobile, holdUntil: iso(clock.snapshotMs + 30 * 3_600_000), confirmedAt: null });
+  const invite = (name: string, mobile: string) => ({ name, mobile, holdUntil: iso(clock.snapshotMs + 30 * 3_600_000), confirmedAt: null, resendAvailableAt: null });
 
   // Men's doubles 3.5: 18 confirmed pairs, seeded 1 to 18 in the order they entered (the prototype's seeds),
   // and one withdrawal. Aditya Jain is not in it: the organiser can still make him Aarav Sen's partner.

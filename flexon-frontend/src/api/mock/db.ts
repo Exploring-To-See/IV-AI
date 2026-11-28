@@ -41,6 +41,10 @@ const CodeRequestRecordSchema = CodeRequestSchema.extend({
   /** The device that asked (to a real backend: the IP address), and when. */
   origin: z.string(),
   requestedAt: InstantSchema,
+  /** A login code, or the code to a player's new mobile (PLAY-045), which never logs anyone in. */
+  purpose: z.enum(['login', 'mobile_change']).default('login'),
+  /** `mobile_change`: the player whose mobile it becomes. */
+  playerId: PlayerIdSchema.nullable().default(null),
 });
 export type CodeRequestRecord = z.infer<typeof CodeRequestRecordSchema>;
 

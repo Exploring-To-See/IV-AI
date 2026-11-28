@@ -8,6 +8,8 @@ import {
   type Gender,
   type Order,
   OrderSchema,
+  type OutboxMessage,
+  PARTNER_LINK_RESEND_MINUTES,
   type Payment,
   PaymentSchema,
   type Player,
@@ -25,8 +27,8 @@ import { gatewayFee, refundDue } from '../../../lib/money';
 
 import { type Ctx, alertUsers, audit, categoryOf, emit, fail, formOf, nextId, nextNumber, nextToken, notify, usersOfEntry } from '../ctx';
 import type { Db } from '../db';
-import { HOUR, iso } from '../time';
-import { isEntryPaid, limitOf, placeEntries } from '../views';
+import { HOUR, MINUTE, iso } from '../time';
+import { isEntryPaid, isHoldEnded, limitOf, placeEntries } from '../views';
 
 import { withdrawFromMatches } from './play';
 
@@ -161,9 +163,22 @@ export function newEntry(ctx: Ctx, fields: Pick<Entry, 'tournamentId' | 'categor
 /** A partner invite with its hold (walkthrough p.9: the place is held 48 hours) and the token of its link. */
 export function invitePartner(ctx: Ctx, entry: Entry, partner: { name: string; mobile: string }): void {
   const { controls } = formOf(ctx.db, entry.tournamentId);
-  entry.partnerInvite = { name: partner.name, mobile: partner.mobile, holdUntil: iso(ctx.now + controls.partnerHoldHours * HOUR), confirmedAt: null };
+  entry.partnerInvite = { name: partner.name, mobile: partner.mobile, holdUntil: iso(ctx.now + controls.partnerHoldHours * HOUR), confirmedAt: null, resendAvailableAt: null };
   for (const [token, entryId] of Object.entries(ctx.db.runtime.partnerTokens)) if (entryId === entry.id) delete ctx.db.runtime.partnerTokens[token];
   ctx.db.runtime.partnerTokens[nextToken(ctx.db, 'partner')] = entry.id;
+}
+
+/**
+ * Sends the partner link again (PLAY-046), to the mobile it went to, once the entry is paid and waits for the
+ * partner (also after the hold, D-18); the hold does not move. After each resend the next waits 10 minutes.
+ */
+export function resendPartnerLink(ctx: Ctx, entry: Entry): OutboxMessage {
+  const invite = entry.partnerInvite;
+  if (!invite || invite.confirmedAt !== null || !(entry.status === 'pending_partner' || isHoldEnded(ctx.db, entry))) fail('invalid_state', 'This entry is not waiting for its partner');
+  if (invite.resendAvailableAt && ctx.now < Date.parse(invite.resendAvailableAt)) fail('rate_limited', 'The partner link was just sent again: wait a few minutes', undefined, { retryAt: invite.resendAvailableAt });
+  invite.resendAvailableAt = iso(ctx.now + PARTNER_LINK_RESEND_MINUTES * MINUTE);
+  entry.updatedAt = ctx.at;
+  return notify(ctx, { kind: 'partner_link', channel: 'whatsapp', to: invite.mobile, entryId: entry.id });
 }
 
 /** A league team with the entry that is its place in the league: each names the other, so they are made together. */

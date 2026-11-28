@@ -38,6 +38,7 @@ import {
   type ChannelEvent,
   type ChannelName,
   ClaimScorerInputSchema,
+  ConfirmMobileChangeInputSchema,
   CodeRequestSchema,
   CorrectResultInputSchema,
   CourtPublicSchema,
@@ -179,6 +180,7 @@ import {
   UpdateFormInputSchema,
   UpdateLoginCodeSettingsInputSchema,
   UpdateMyProfileInputSchema,
+  RequestMobileChangeInputSchema,
   UpdatePlayerInputSchema,
   UpdateSquadPlayerInputSchema,
   UpdateStreamsInputSchema,
@@ -356,6 +358,13 @@ export const apiSpec = {
      * result and starts no clock; both are logged. Safe to repeat. Organiser only.
      */
     checkIn: write(CheckInInputSchema, EntryViewSchema, organiser, ['invalid_state']),
+    /**
+     * Sends the partner link of an entry that waits for its partner again (PLAY-046), to the mobile it went to;
+     * the hold does not move. Then `partnerInvite.resendAvailableAt` is `PARTNER_LINK_RESEND_MINUTES` on, and a
+     * resend before it is `rate_limited` with `params.retryAt`. Before the entry is paid, or once the partner
+     * confirmed, it is `invalid_state`. Player: own entry. Organiser: any.
+     */
+    resendPartnerLink: write(EntryRefInputSchema, EntryViewSchema, ['player', 'organiser'], ['invalid_state']),
   },
 
   players: {
@@ -369,8 +378,24 @@ export const apiSpec = {
     listTournaments: read(paged(PlayerRefInputSchema.shape), pageOf(PlayerTournamentSchema), anyone),
     /** The logged-in player's own profile with private details. Player: own. */
     getMe: read(None, MyProfileSchema, player),
-    /** Changes the logged-in player's details; only the fields sent change. The mobile is not editable. Player: own. */
+    /**
+     * Changes the logged-in player's details; only the fields sent change. `photoId` sets a `profile_photo` of
+     * theirs (another photo is `validation` on `photoId`). The mobile changes with `requestMobileChange`. Player: own.
+     */
     updateMe: write(UpdateMyProfileInputSchema, MyProfileSchema, player),
+    /**
+     * PLAY-045: sends a code to the logged-in player's new mobile, with the limits of `auth.requestCode` for that
+     * number and this device; resend with `auth.resendCode`. A mobile another player has is `conflict`; the player's
+     * own is `validation`. Nothing changes until `confirmMobileChange`. Player: own.
+     */
+    requestMobileChange: write(RequestMobileChangeInputSchema, CodeRequestSchema, player, ['conflict', 'too_many_attempts']),
+    /**
+     * Checks the code sent by `requestMobileChange` (wrong codes count as at login) and makes the new mobile the
+     * login, verified: the old number no longer logs in, a team registered to it moves to the new one, and both
+     * numbers (and the email) hear of it (SEC-17); logged as `player_edit`. A request of another player, or a login
+     * code, is `not_found`. Player: own.
+     */
+    confirmMobileChange: write(ConfirmMobileChangeInputSchema, MyProfileSchema, player, ['code_invalid', 'code_expired', 'too_many_attempts', 'conflict']),
     /** The organiser's players directory (ORG-064): every profile with its private details, by name, mobile or area. Organiser only. */
     listAll: read(paged(PlayerDirectoryFilterSchema.shape), pageOf(MyProfileSchema), organiser),
     /** Changes a player's details; only the fields sent change; the old and new values are logged. Organiser only. */
@@ -595,9 +620,10 @@ export const apiSpec = {
     setPush: write(PushSubscriptionInputSchema, DoneSchema, ['signed_in']),
     /**
      * Sends one transactional message again (C-22): receipt, invoice, entry confirmation, partner link,
-     * owner or player invite. Player and owner: for own entries, payments and team. Organiser: any.
+     * owner or player invite. Player and owner: for own entries, payments and team. Organiser: any. A partner link
+     * follows `entries.resendPartnerLink`'s rules (paid and waiting, then a 10-minute wait: `rate_limited`, `invalid_state`).
      */
-    notify: write(NotifyInputSchema, OutboxMessageSchema, payer),
+    notify: write(NotifyInputSchema, OutboxMessageSchema, payer, ['invalid_state']),
     /** The messages that left, without their bodies. Organiser only. */
     listOutbox: read(paged({}), pageOf(OutboxMessageSchema), organiser),
   },
@@ -688,7 +714,8 @@ export const apiSpec = {
      * `resizeImage` (`src/api/media`). JPEG, PNG or WebP only (`unsupported_type`, also when the bytes are not
      * the type they say), up to 8 MB (`too_large`). Covers and gallery photos: organiser only, for a tournament
      * or a wizard draft's `clientId`. Entry photos: the player for themselves (owner: own player id), or an
-     * organiser. Squad photos: the team's owner for own team, or an organiser. A photo is used by passing its id on.
+     * organiser. Squad photos: the team's owner for own team, or an organiser. Profile photos: the player for
+     * themselves, or an organiser, for a player id. A photo is used by passing its id on.
      */
     upload: write(UploadMediaInputSchema, MediaRefSchema, payer, ['unsupported_type', 'too_large', 'access_paused']),
     /**
@@ -698,7 +725,7 @@ export const apiSpec = {
     remove: write(MediaRefInputSchema, DoneSchema, payer, ['access_paused']),
     /**
      * An owner's photos, newest first. Tournament photos: anyone once the tournament is published (organisers
-     * also drafts). Squad photos: anyone. Entry photos: the player themselves and organisers.
+     * also drafts). Squad and profile photos: anyone. Entry photos: the player themselves and organisers.
      */
     list: read(paged(MediaFilterSchema.shape), pageOf(MediaRefSchema), anyone),
   },

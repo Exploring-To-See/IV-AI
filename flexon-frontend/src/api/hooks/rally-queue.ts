@@ -71,6 +71,8 @@ const StoredSchema = z.object({
   log: z.array(MatchEventSchema),
   rules: ScoringRulesSchema.nullable(),
   firstServer: SideSchema,
+  /** The backend's clock minus this device's, from the last `system.now`: taps are stamped with it, also offline after a reload. */
+  clockOffsetMs: z.number().optional(),
 });
 type Stored = z.infer<typeof StoredSchema>;
 
@@ -79,7 +81,10 @@ export interface RallyQueueOptions {
   storage: Storage;
   matchId: string;
   deviceId: string;
-  /** The time an event is stamped with. It is shown in the feed and decides nothing. */
+  /**
+   * The time an event is stamped with. It is shown in the feed and decides nothing. Left out, it is the backend's
+   * clock: the device's clock plus the offset `system.now` gave (critique P2 15).
+   */
   now?: () => string;
   /** Takes the device-wide lock for this match, or answers false when another tab has it. */
   lock?: (name: string) => Promise<boolean>;
@@ -122,7 +127,7 @@ export function isIntact(saved: Stored): boolean {
   return isRising && ids.size === saved.events.length && isOwn && seqs.every((seq) => seq < saved.nextSeq) && saved.events.every((e) => e.clientId.length <= CLIENT_ID_MAX);
 }
 
-export function createRallyQueue({ client, storage, matchId, deviceId, now = () => new Date().toISOString(), lock, schedule = later }: RallyQueueOptions) {
+export function createRallyQueue({ client, storage, matchId, deviceId, now, lock, schedule = later }: RallyQueueOptions) {
   const key = `rally-queue/${matchId}`;
   const claimInput = { matchId, deviceId } as Parameters<ApiClient['scoring']['claim']>[0];
   const ref = { matchId: claimInput.matchId };
@@ -144,12 +149,31 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
   let isFlushing = false;
   let isRecovering = false;
   let isStopped = false;
+  /** Read-only because another tab of this device scores the match: a takeover cannot help that. */
+  let isOtherTab = false;
+  let isTakingOver = false;
+  let offsetMs = 0;
   let recovered = 0;
   let saving: Promise<void> = Promise.resolve();
   const listeners = new Set<() => void>();
 
   /** The accepted log with the queue on top, as the backend will apply it. */
   const merged = (): Stored['log'] => record.events.reduce<Stored['log']>(applyQueued, record.log);
+  /** A tap's time: the backend's clock, and never before the last event of the log, so "Undo to" lists stay in order. */
+  function stamp(): string {
+    const at = now ? now() : new Date(Date.now() + offsetMs).toISOString();
+    const last = merged().at(-1)?.at;
+    return last !== undefined && Date.parse(last) > Date.parse(at) ? last : at;
+  }
+  /** The offset of the backend's clock (`system.now`), the round trip halved. Unreachable: the last one stays. */
+  async function syncClock(): Promise<void> {
+    if (now) return;
+    const sent = Date.now();
+    const read = await client.system.now();
+    if (!read.ok) return;
+    offsetMs = Date.parse(read.data.now) - Math.round((sent + Date.now()) / 2);
+    record = { ...record, clockOffsetMs: offsetMs };
+  }
   function publish(patch: Partial<RallyQueueState> = {}): void {
     const log = merged();
     const score = record.rules ? replay(log, record.rules, { firstServer: record.firstServer }).final : null;
@@ -197,9 +221,11 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
   async function start(): Promise<void> {
     const saved = await storage.get(key, StoredSchema).catch(() => null);
     if (saved && saved.deviceId === deviceId) record = { ...saved, eventKey: saved.eventKey ?? randomKey() };
-    if (lock && !(await lock(`flexon-scorer:${matchId}`))) return publish({ isReady: true, isReadOnly: true, status: 'online' });
+    offsetMs = record.clockOffsetMs ?? 0;
+    if (lock && !(await lock(`flexon-scorer:${matchId}`))) return (isOtherTab = true), publish({ isReady: true, isReadOnly: true, status: 'online' });
     // Edited on the device: nothing of it is sent; it is set aside, not deleted, for the organiser to look at.
     if (saved && saved.deviceId === deviceId && !isIntact(saved)) return conflict({ code: 'invalid_state', message: 'The rallies saved on this phone were changed outside the web app: they were set aside, not sent' }), publish({ isReady: true });
+    await syncClock();
     const claimed = await claim();
     if (!claimed.ok) {
       if (CONFLICT.has(claimed.error.code)) {
@@ -279,7 +305,7 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
   /** The score a tap would give, before it is made (the penalty sheet's preview), from what the scorer shows. Works offline. */
   function preview(input: Tap): MatchState | null {
     if (!state.score || !record.rules) return null;
-    return applyEvent(state.score, { ...input, clientId: 'preview', seq: record.nextSeq, at: now() } as MatchEvent, record.rules, { firstServer: record.firstServer });
+    return applyEvent(state.score, { ...input, clientId: 'preview', seq: record.nextSeq, at: stamp() } as MatchEvent, record.rules, { firstServer: record.firstServer });
   }
 
   /** Saves an event to the device, shows it, then sends. A device that cannot save refuses the tap. */
@@ -307,7 +333,7 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
     // Only standard time-outs count against the allowance of a game (21.A); the other kinds do not.
     if (input.type === 'timeout' && (input.kind ?? 'standard') === 'standard' && state.score.timeoutsLeft[input.side] === 0) return refuse('That side has no timeout left in this game');
     const seq = record.nextSeq;
-    return add({ ...input, clientId: clientIdOf(seq), seq, at: now() } as ScoreEvent, seq + 1);
+    return add({ ...input, clientId: clientIdOf(seq), seq, at: stamp() } as ScoreEvent, seq + 1);
   }
 
   async function undo(): Promise<Result<RallyQueueState>> {
@@ -329,7 +355,7 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
       return { ok: true, data: state };
     }
     const seq = record.nextSeq;
-    return add({ type: 'undo', undoes: target.clientId, clientId: clientIdOf(seq), seq, at: now() }, seq + 1);
+    return add({ type: 'undo', undoes: target.clientId, clientId: clientIdOf(seq), seq, at: stamp() }, seq + 1);
   }
 
   /**
@@ -349,7 +375,7 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
     if (!state.isReady || state.isReadOnly || state.status === 'conflict') return refuse('This device does not hold the scorer');
     if (!describeUndoTo(from)) return refuse('There is no such event to undo to');
     const seq = record.nextSeq;
-    return add({ type: 'undo_to', from, clientId: clientIdOf(seq), seq, at: now() }, seq + 1);
+    return add({ type: 'undo_to', from, clientId: clientIdOf(seq), seq, at: stamp() }, seq + 1);
   }
 
   /** Confirm is never queued: it needs a connection and an empty queue (invariant 6). */
@@ -368,6 +394,7 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
     if (!state.isReady) return;
     if (state.status === 'offline' && record.events.length === 0 && !state.isReadOnly) {
       // Nothing saved: the scorer is online again as soon as the backend answers.
+      await syncClock();
       const claimed = await claim();
       if (claimed.ok && (record.rules || (await loadLog()))) return publish({ status: 'online', error: null });
       if (!claimed.ok && CONFLICT.has(claimed.error.code)) return publish({ status: 'online', isReadOnly: true, error: claimed.error });
@@ -385,7 +412,37 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
   }
   /** Another device took the scorer, or the result was confirmed elsewhere: what is saved is set aside. */
   function taken(error: ApiError): void {
-    if (state.status !== 'conflict') conflict(error);
+    if (state.status !== 'conflict' && !isTakingOver) conflict(error);
+  }
+
+  /**
+   * "Score on this phone instead" (SEC-04): takes the scorer from the device that holds it, with the court's PIN
+   * for a referee (an organiser sends none), then scores from here. A wrong PIN answers `pin_invalid` and changes
+   * nothing. Rallies this device set aside stay set aside. Another tab of this device scoring it is `invalid_state`.
+   */
+  async function takeOver(pin?: string): Promise<Result<RallyQueueState>> {
+    if (!state.isReady) return refuse('The scorer is not ready yet');
+    if (isOtherTab) return refuse('Another tab on this device is scoring this match');
+    if (!state.isReadOnly && state.status !== 'conflict') return { ok: true, data: state };
+    isTakingOver = true;
+    try {
+      await syncClock();
+      const claimed = await client.scoring.claim({ ...claimInput, force: true, ...(pin ? { pin } : {}) } as Parameters<ApiClient['scoring']['claim']>[0]);
+      if (!claimed.ok) return claimed;
+      token = claimed.data.scorerToken;
+      lockId = claimed.data.lockedBy;
+      const lastSeq = claimed.data.lastSeq ?? -1;
+      if (!(await loadLog())) return publish({ isReadOnly: false, status: 'offline', error: null }), { ok: true, data: state };
+      record = { ...record, events: record.events.filter((e) => e.seq > lastSeq), nextSeq: Math.max(record.nextSeq, lastSeq + 1) };
+      isStopped = false;
+      isRecovering = record.events.length > 0;
+      await save().catch(() => undefined);
+      publish({ isReadOnly: false, status: isRecovering ? 'syncing' : 'online', error: null });
+    } finally {
+      isTakingOver = false;
+    }
+    await flush();
+    return { ok: true, data: state };
   }
 
   /** Gives the scorer back (closing the scorer, open point 8); what is saved stays on the device. */
@@ -400,6 +457,7 @@ export function createRallyQueue({ client, storage, matchId, deviceId, now = () 
     lockId: () => lockId,
     release,
     start,
+    takeOver,
     tap,
     undo,
     undoTo,
@@ -549,6 +607,8 @@ export function useRallyQueue({ matchId, court }: { matchId: string | null; cour
       /** The score a tap would give (a penalty's escalation and point change), before it is made; null until the score is known. */
       preview: (input: Tap) => scorer?.preview(input) ?? null,
       confirm: async () => (await scorer?.ready)?.confirm() ?? err('invalid_state', 'There is no match to score'),
+      /** "Score on this phone instead": takes the scorer from the other device, with the court's PIN for a referee. */
+      takeOver: async (pin?: string) => (await scorer?.ready)?.takeOver(pin) ?? err('invalid_state', 'There is no match to score'),
       retry: async () => (await scorer?.ready)?.retry(),
     }),
     [state, scorer],

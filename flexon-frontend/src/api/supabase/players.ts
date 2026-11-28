@@ -38,11 +38,31 @@ export const players = {
     throw new NotImplemented('players.getMe');
   },
   /**
-   * Tables: `players`, `player_contacts` (update). The mobile column is not updatable. Access: RLS: own rows.
-   * Realtime: none.
+   * Tables: `players`, `player_contacts` (update). The mobile column is not updatable. `photoId` is checked against
+   * `media` (`purpose = 'profile_photo'`, `owner_id` = the player) and stored as `players.photo_media_id`.
+   * Access: RLS: own rows. Realtime: none.
    */
   updateMe: () => {
     throw new NotImplemented('players.updateMe');
+  },
+  /**
+   * Edge Function: `request-mobile-change` checks no other `player_contacts.mobile` or `users.mobile` has the number
+   * (`conflict`), then sends a code to it through Supabase Auth's phone change (`auth.updateUser({ phone })`) on the
+   * player's channel, with `auth.requestCode`'s limits per number and per IP (`code_requests`). Access: the logged-in
+   * player (`auth.uid()`). Realtime: none.
+   */
+  requestMobileChange: () => {
+    throw new NotImplemented('players.requestMobileChange');
+  },
+  /**
+   * Edge Function: `confirm-mobile-change` verifies the code (`auth.verifyOtp({ type: 'phone_change' })`, wrong codes
+   * counted as at login), checks the number is still free (`conflict`), updates `player_contacts.mobile` and
+   * `mobile_verified_at`, `users.mobile` and `teams.owner_mobile` of the old number, writes `audit_log` (`player_edit`)
+   * and queues `login_changed` in `outbox` to both numbers and the email (SEC-17). Access: the logged-in player,
+   * own request only. Realtime: none.
+   */
+  confirmMobileChange: () => {
+    throw new NotImplemented('players.confirmMobileChange');
   },
   /**
    * View: `player_directory` (`players` joined with `player_contacts`), searched by name, mobile or area. Access: organiser

@@ -1,9 +1,12 @@
 /** Public profiles (never a mobile, email or date of birth) and the logged-in player's own profile. */
-import type { Player, PlayerContact } from '../../../contract';
+import type { MediaId, Player, PlayerContact } from '../../../contract';
 import { type Ctx, audit, categoryOf, contactOf, fail, includesText, need, notify, page, playerName, playerOf, tournamentOf } from '../ctx';
 import { isOver } from '../domain/entries';
-import { photoUrlOf } from '../domain/media';
+import { photoUrlOf, profilePhoto } from '../domain/media';
+import { DEMO } from '../seed';
 import { playerView, resultsOf } from '../views';
+
+import { checkCode, issueCode } from './auth';
 
 import type { Handlers } from './types';
 
@@ -20,13 +23,45 @@ const shown = (ctx: Ctx) => {
 const profileOf = (ctx: Ctx, player: Player) => ({ player: { ...player, photoUrl: photoUrlOf(ctx.db, player.photoUrl) }, contact: contactOf(ctx.db, player.id) });
 
 /** Puts the fields sent onto the profile and its contact; the account's name follows the profile's. */
-function patchProfile(ctx: Ctx, player: Player, contact: PlayerContact, input: { email?: string | null | undefined } & Record<string, unknown>): void {
-  const { email, dateOfBirth, tshirtSize, club, emergencyContact, ...profile } = input;
+function patchProfile(ctx: Ctx, player: Player, contact: PlayerContact, input: { email?: string | null | undefined; photoId?: MediaId | null | undefined } & Record<string, unknown>): void {
+  const { email, dateOfBirth, tshirtSize, club, emergencyContact, photoId, ...profile } = input;
+  if (photoId !== undefined) {
+    if (profile.photoUrl !== undefined) fail('validation', 'Send a photo id or a photo URL, not both', 'photoId');
+    // PLAY-045: an uploaded profile photo of this player, kept as `photoUrl` reads it.
+    profile.photoUrl = photoId === null ? null : profilePhoto(ctx, player.id, photoId);
+  }
   Object.assign(player, Object.fromEntries(Object.entries(profile).filter(([, value]) => value !== undefined)));
   Object.assign(contact, Object.fromEntries(Object.entries({ email, dateOfBirth, tshirtSize, club, emergencyContact }).filter(([, value]) => value !== undefined)));
   if (email !== undefined) contact.emailVerifiedAt = null;
   const user = ctx.db.users.find((u) => u.playerId === player.id);
   if (user) user.name = player.name;
+}
+
+/** A number another player logs in or is reached with: it cannot become this player's (`conflict`). */
+const requireFreeMobile = (ctx: Ctx, player: Player, mobile: string) => {
+  if (ctx.db.contacts.some((c) => c.mobile === mobile && c.playerId !== player.id) || ctx.db.users.some((u) => u.mobile === mobile && u.playerId !== player.id)) fail('conflict', 'Another player has this mobile number', 'mobile');
+};
+
+/**
+ * Makes `mobile` the player's login: their account and any team registered to the old number move to it, and
+ * both numbers and the email hear of it (SEC-17). `isVerified`: the player proved it with a code (PLAY-045);
+ * otherwise (the organiser, ORG-064) it waits for their next login and their sessions end.
+ */
+function moveMobile(ctx: Ctx, player: Player, contact: PlayerContact, mobile: string, isVerified: boolean, reason: string): void {
+  const { db } = ctx;
+  const old = contact.mobile;
+  contact.mobile = mobile;
+  contact.mobileVerifiedAt = isVerified ? ctx.at : null;
+  if (isVerified) player.isMobileVerified = true;
+  const user = db.users.find((u) => u.playerId === player.id);
+  if (user) {
+    user.mobile = mobile;
+    if (!isVerified) for (const role of ['player', 'owner'] as const) if (db.runtime.sessions[role]?.userId === user.id) delete db.runtime.sessions[role];
+  }
+  for (const team of db.teams) if (team.owner && old !== null && team.owner.mobile === old) team.owner.mobile = mobile;
+  audit(ctx, 'player_edit', { reason, before: { mobile: old }, after: { mobile } });
+  for (const to of [old, mobile]) if (to) notify(ctx, { kind: 'login_changed', channel: 'whatsapp', to });
+  if (contact.email) notify(ctx, { kind: 'login_changed', channel: 'email', to: contact.email });
 }
 
 const REACHED = { final: 'final', semi_final: 'semi_final', quarter_final: 'quarter_final', knockout: 'group', group: 'group', tie: 'group' } as const;
@@ -109,6 +144,29 @@ export const players: Handlers<'players'> = {
     return shown(ctx);
   },
 
+  requestMobileChange: (input, ctx) => {
+    const { db } = ctx;
+    const { player, contact } = myProfile(ctx);
+    if (contact.mobile === input.mobile) fail('validation', 'This is your mobile number already', 'mobile');
+    requireFreeMobile(ctx, player, input.mobile);
+    // C-21: a channel the organiser left on for player logins; WhatsApp first.
+    const isOn = (channel: 'whatsapp' | 'sms') => db.settings.loginCodes.channels.some((c) => c.channel === channel && c.isOn);
+    const channel = input.channel ?? (isOn('whatsapp') || !isOn('sms') ? 'whatsapp' : 'sms');
+    if (!isOn(channel)) fail('validation', 'This channel is switched off', 'channel');
+    // shortcut: the demo code, as at login (questions-log 9).
+    return issueCode(ctx, { channel, destination: input.mobile, role: 'player', code: DEMO.loginCode, isNewAccount: false, purpose: 'mobile_change', playerId: player.id });
+  },
+
+  confirmMobileChange: (input, ctx) => {
+    const { player, contact } = myProfile(ctx);
+    const request = need(ctx.db.runtime.codeRequests.find((r) => r.id === input.requestId && r.purpose === 'mobile_change' && r.playerId === player.id), 'mobile change request');
+    checkCode(ctx, request, input.code);
+    // The number may have been taken while the code was on its way.
+    requireFreeMobile(ctx, player, request.destination);
+    moveMobile(ctx, player, contact, request.destination, true, 'Changed by the player with a code to the new number');
+    return shown(ctx);
+  },
+
   listAll: (input, ctx) => {
     const { db } = ctx;
     const found = db.players
@@ -139,21 +197,9 @@ export const players: Handlers<'players'> = {
     const player = playerOf(db, input.playerId);
     const contact = contactOf(db, player.id);
     if (contact.mobile === input.mobile) return profileOf(ctx, player);
-    if (db.contacts.some((c) => c.mobile === input.mobile) || db.users.some((u) => u.mobile === input.mobile && u.playerId !== player.id)) fail('conflict', 'Another player has this mobile number', 'mobile');
-    const old = contact.mobile;
-    contact.mobile = input.mobile;
+    requireFreeMobile(ctx, player, input.mobile);
     // Not verified until the player logs in with it; the old number no longer logs in to this account.
-    contact.mobileVerifiedAt = null;
-    const user = db.users.find((u) => u.playerId === player.id);
-    if (user) {
-      user.mobile = input.mobile;
-      for (const role of ['player', 'owner'] as const) if (db.runtime.sessions[role]?.userId === user.id) delete db.runtime.sessions[role];
-    }
-    for (const team of db.teams) if (team.owner && old !== null && team.owner.mobile === old) team.owner.mobile = input.mobile;
-    audit(ctx, 'player_edit', { reason: input.reason, before: { mobile: old }, after: { mobile: input.mobile } });
-    // SEC-17: both numbers hear of it, so a wrong or malicious change does not go unnoticed. The email too, if there is one.
-    for (const to of [old, input.mobile]) if (to) notify(ctx, { kind: 'login_changed', channel: 'whatsapp', to });
-    if (contact.email) notify(ctx, { kind: 'login_changed', channel: 'email', to: contact.email });
+    moveMobile(ctx, player, contact, input.mobile, false, input.reason);
     return profileOf(ctx, player);
   },
 };

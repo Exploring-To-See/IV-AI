@@ -4,7 +4,7 @@
  */
 import { createMemoryStorage } from '../../../storage/memory';
 
-import { AARAV, MINUTE, NEW_MOBILE, TANVI, codeOf, createHub, createTestMock, draft, must, playOut, refusal } from './harness';
+import { AARAV, KABIR, MINUTE, NEW_MOBILE, TANVI, codeOf, createHub, createTestMock, draft, must, photo, playOut, refusal } from './harness';
 
 const DEVICE = 'ref-phone-1';
 const rally = async (mock: ReturnType<typeof createTestMock>, matchId: string, seq: number, extra: Record<string, unknown> = { type: 'rally', winner: 0 }) =>
@@ -24,7 +24,7 @@ describe('organiser: operations', () => {
     expect((await must(api.organiser.getDayBoard({}))).courts[0]?.match?.status).toBe('suspended');
     await mock.as('referee');
     expect((await must(api.scoring.getCourt({ court: 1 }))).current?.status).toBe('suspended');
-    expect(await refusal(rally(mock, 'm101', 54))).toMatchObject({ code: 'invalid_state', params: { reason: 'suspended' } });
+    expect(await refusal(rally(mock, 'm101', 55))).toMatchObject({ code: 'invalid_state', params: { reason: 'suspended' } });
     expect(await codeOf(api.scoring.confirm({ matchId: 'm101', deviceId: DEVICE }))).toBe('invalid_state');
     expect(await codeOf(api.matches.resume({ matchId: 'm101' }))).toBe('forbidden');
     await mock.as('organiser');
@@ -32,7 +32,7 @@ describe('organiser: operations', () => {
     expect([resumed.status, resumed.suspension, resumed.score.server, resumed.score.timeoutsLeft]).toEqual(['live', null, before.score.server, before.score.timeoutsLeft]);
     expect((await must(api.audit.list({ matchId: 'm101' }))).items.slice(0, 2).map((a) => [a.action, a.reason])).toEqual([['match_resume', 'Rain'], ['match_suspend', 'Rain']]);
     await mock.as('referee');
-    expect((await must(rally(mock, 'm101', 54))).eventCount).toBe(55);
+    expect((await must(rally(mock, 'm101', 55))).eventCount).toBe(56);
   });
 
   it('ORG-066: extending a called match moves both forfeit offers, and the extension is logged', async () => {
@@ -365,17 +365,17 @@ describe('referee', () => {
     const mock = createTestMock();
     const { api } = mock;
     await mock.referee(1);
-    await must(rally(mock, 'm101', 54));
-    await must(rally(mock, 'm101', 55, { type: 'timeout', side: 1 }));
+    await must(rally(mock, 'm101', 55));
+    await must(rally(mock, 'm101', 56, { type: 'timeout', side: 1 }));
     const before = await must(api.matches.get({ matchId: 'm101' }));
-    const undone = await must(rally(mock, 'm101', 56, { type: 'undo', undoes: `${DEVICE}:m101:55` }));
+    const undone = await must(rally(mock, 'm101', 57, { type: 'undo', undoes: `${DEVICE}:m101:56` }));
     // The time-out went, the rally stayed.
-    expect([undone.eventCount, undone.score.points]).toEqual([55, before.score.points]);
-    expect(await refusal(rally(mock, 'm101', 57, { type: 'undo', undoes: `${DEVICE}:m101:55` }))).toMatchObject({ code: 'invalid_state' });
-    await must(rally(mock, 'm101', 57, { type: 'timeout', side: 0 }));
-    const preview = await must(api.scoring.describeUndoTo({ matchId: 'm101', from: `${DEVICE}:m101:57` }));
+    expect([undone.eventCount, undone.score.points]).toEqual([56, before.score.points]);
+    expect(await refusal(rally(mock, 'm101', 58, { type: 'undo', undoes: `${DEVICE}:m101:56` }))).toMatchObject({ code: 'invalid_state' });
+    await must(rally(mock, 'm101', 58, { type: 'timeout', side: 0 }));
+    const preview = await must(api.scoring.describeUndoTo({ matchId: 'm101', from: `${DEVICE}:m101:58` }));
     expect(preview.removedCount).toBe(1);
-    expect((await must(rally(mock, 'm101', 58, { type: 'undo_to', from: `${DEVICE}:m101:57` }))).eventCount).toBe(55);
+    expect((await must(rally(mock, 'm101', 59, { type: 'undo_to', from: `${DEVICE}:m101:58` }))).eventCount).toBe(56);
   });
 
   it('REF-015 step 5: the seed has a category played to 21 with three time-outs a game', async () => {
@@ -403,5 +403,107 @@ describe('the test hook', () => {
     controls.network.setLatency(0);
     expect((await controls.snapshot.export()).db.matches.find((m) => m.id === 'm101')?.status).toBe('suspended');
     expect((await pending).ok).toBe(true);
+  });
+});
+
+describe('the last gaps: mobile, partner link, profile photo', () => {
+  const codeFor = async (mock: ReturnType<typeof createTestMock>, requestId: string) => (await must(mock.api.auth.demoCodeHint({ kind: 'login_code', requestId }))).code;
+  const NEXT_MOBILE = '+919876543219';
+
+  it('PLAY-045 steps 2 to 5: a player changes their own mobile with a code to the new number, and nothing changes without it', async () => {
+    const mock = createTestMock();
+    const { api } = mock;
+    await mock.player(AARAV);
+    const entriesBefore = (await must(api.entries.list({}))).total;
+    // A number another player has, and the player's own, are refused before any code goes.
+    expect(await refusal(api.players.requestMobileChange({ mobile: TANVI }))).toMatchObject({ code: 'conflict', field: 'mobile' });
+    expect(await refusal(api.players.requestMobileChange({ mobile: AARAV }))).toMatchObject({ code: 'validation', field: 'mobile' });
+    const request = await must(api.players.requestMobileChange({ mobile: NEXT_MOBILE }));
+    expect([request.channel, request.sentTo, request.isNewAccount]).toEqual(['whatsapp', '+91 •••••• 3219', false]);
+    // A wrong code changes nothing, and counts.
+    expect(await refusal(api.players.confirmMobileChange({ requestId: request.id, code: '000000' }))).toMatchObject({ code: 'code_invalid', params: { attemptsLeft: 4 } });
+    expect((await must(api.players.getMe())).contact.mobile).toBe(AARAV);
+    // The code logs nobody in, and a login request is not a mobile change.
+    const code = await codeFor(mock, request.id);
+    expect(await codeOf(api.auth.verifyCode({ requestId: request.id, code }))).toBe('not_found');
+    expect((await must(api.auth.getSession()))?.playerId).toBe('as');
+    const changed = await must(api.players.confirmMobileChange({ requestId: request.id, code }));
+    expect([changed.contact.mobile, changed.contact.mobileVerifiedAt !== null, changed.player.isMobileVerified]).toEqual([NEXT_MOBILE, true, true]);
+    // Still logged in, with every entry; the team he owns moved with him; both numbers heard of it.
+    expect((await must(api.auth.getSession()))?.role).toBe('player');
+    expect((await must(api.entries.list({}))).total).toBe(entriesBefore);
+    expect(await codeOf(api.players.confirmMobileChange({ requestId: request.id, code }))).toBe('code_expired');
+    await mock.organiser();
+    expect((await must(api.teams.get({ teamId: 'team-sls' }))).owner?.mobile).toBe(NEXT_MOBILE);
+    const sent = (await must(api.alerts.listOutbox({ limit: 5 }))).items.filter((m) => m.kind === 'login_changed').map((m) => m.sentTo);
+    expect(sent).toEqual(expect.arrayContaining(['+91 •••••• 2345', '+91 •••••• 3219']));
+    expect((await must(api.audit.list({ action: 'player_edit', limit: 1 }))).items[0]?.after).toEqual({ mobile: NEXT_MOBILE });
+    // The new number logs in to his account; another player cannot use his request.
+    expect((await mock.player(NEXT_MOBILE)).playerId).toBe('as');
+    await mock.player(TANVI);
+    const mine = await must(api.players.requestMobileChange({ mobile: '+919876543218' }));
+    await mock.player(NEXT_MOBILE);
+    expect(await codeOf(api.players.confirmMobileChange({ requestId: mine.id, code: await codeFor(mock, mine.id) }))).toBe('not_found');
+  });
+
+  it('PLAY-046: the player and the organiser resend a partner link, then wait 10 minutes; not before paying nor after the partner confirmed', async () => {
+    const mock = createTestMock();
+    const { api, controls } = mock;
+    await mock.player(AARAV);
+    const made = await must(api.entries.create({ tournamentId: 'diwali', categoryId: 'diwali-xd30', answers: { email: 'a@example.com', gender: 'M' }, partner: { name: 'Tanvi Shah', mobile: TANVI }, wantsPartner: false, team: null, acceptsRules: true }));
+    const ref = { entryId: made.entry.id };
+    expect(await codeOf(api.entries.resendPartnerLink(ref))).toBe('invalid_state');
+    await must(api.payments.pay({ orderId: made.order?.id ?? '', method: 'upi' }));
+    const paid = await must(api.entries.get(ref));
+    expect(paid.partnerInvite?.resendAvailableAt).toBeNull();
+    const now = Date.parse(await controls.clock.now());
+    const resent = await must(api.entries.resendPartnerLink(ref));
+    // The hold does not move.
+    expect([resent.status, resent.partnerInvite?.resendAvailableAt, resent.partnerInvite?.holdUntil]).toEqual(['pending_partner', new Date(now + 10 * MINUTE).toISOString(), paid.partnerInvite?.holdUntil]);
+    expect(await refusal(api.entries.resendPartnerLink(ref))).toMatchObject({ code: 'rate_limited', params: { retryAt: resent.partnerInvite?.resendAvailableAt } });
+    // alerts.notify follows the same wait.
+    expect(await codeOf(api.alerts.notify({ kind: 'partner_link', entryId: made.entry.id }))).toBe('rate_limited');
+    // Not someone else's entry; the organiser may, once the wait is over.
+    await mock.player(KABIR);
+    expect(await codeOf(api.entries.resendPartnerLink(ref))).toBe('forbidden');
+    await controls.clock.advance(10 * MINUTE);
+    await mock.organiser();
+    await must(api.entries.resendPartnerLink(ref));
+    const links = (await must(api.alerts.listOutbox({ limit: 10 }))).items.filter((m) => m.kind === 'partner_link' && m.entryId === made.entry.id);
+    expect(links.map((m) => m.sentTo)).toEqual(['+91 •••••• 0097', '+91 •••••• 0097', '+91 •••••• 0097']);
+    // Once the partner confirms there is nothing to resend.
+    const token = (await controls.links.partner(made.entry.id)) ?? '';
+    await mock.player(TANVI);
+    await must(api.entries.confirmPartner({ token }));
+    await controls.clock.advance(10 * MINUTE);
+    await mock.player(AARAV);
+    expect(await codeOf(api.entries.resendPartnerLink(ref))).toBe('invalid_state');
+  });
+
+  it('PLAY-045: a profile photo by media id, the player for themselves and an organiser for anyone', async () => {
+    const mock = createTestMock();
+    const { api } = mock;
+    await mock.player(AARAV);
+    expect(await codeOf(api.media.upload(photo('profile_photo', 'ts')))).toBe('forbidden');
+    const face = await must(api.media.upload(photo('profile_photo', 'as')));
+    const entryPhoto = await must(api.media.upload(photo('entry_photo', 'as')));
+    expect(await refusal(api.players.updateMe({ photoId: entryPhoto.id }))).toMatchObject({ code: 'validation', field: 'photoId' });
+    expect(await refusal(api.players.updateMe({ photoId: face.id, photoUrl: null }))).toMatchObject({ code: 'validation', field: 'photoId' });
+    expect((await must(api.players.updateMe({ photoId: face.id }))).player.photoUrl).toBe(face.url);
+    // Public, as the profile is.
+    await mock.as(null);
+    expect((await must(api.players.get({ playerId: 'as' }))).photoUrl).toBe(face.url);
+    expect((await must(api.media.list({ ownerId: 'as', purpose: 'profile_photo' }))).total).toBe(1);
+    // Another player's photo is not theirs to set; an organiser sets one for any player.
+    await mock.player(TANVI);
+    expect(await refusal(api.players.updateMe({ photoId: face.id }))).toMatchObject({ code: 'validation', field: 'photoId' });
+    await mock.organiser();
+    const hers = await must(api.media.upload(photo('profile_photo', 'ts')));
+    expect((await must(api.players.update({ playerId: 'ts', patch: { photoId: hers.id } }))).player.photoUrl).toBe(hers.url);
+    // Removing the photo takes it off the profile; null does too.
+    await must(api.media.remove({ mediaId: hers.id }));
+    expect((await must(api.players.get({ playerId: 'ts' }))).photoUrl).toBeNull();
+    await mock.as('player');
+    expect((await must(api.players.updateMe({ photoId: null }))).player.photoUrl).toBeNull();
   });
 });

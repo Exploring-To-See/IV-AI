@@ -7,7 +7,7 @@ import type { Media, MediaId, MediaMime, MediaPurpose, MediaRef, Tournament } fr
 import { type Ctx, fail, isOrganiser, need, playerOf, requireTeamAccess, teamOf } from '../ctx';
 import type { Db } from '../db';
 
-/** How a squad photo is kept in `player.photoUrl` inside the mock: read methods turn it into the photo's URL. */
+/** How a squad or profile photo is kept in `player.photoUrl` inside the mock: read methods turn it into the photo's URL. */
 const STORED = 'media:';
 export const storedPhoto = (id: MediaId): string => `${STORED}${id}`;
 
@@ -108,16 +108,16 @@ export function requirePhotoOwner(ctx: Ctx, purpose: MediaPurpose, ownerId: stri
   const { session } = ctx;
   if (purpose === 'squad_photo') return requireTeamAccess(ctx, teamOf(ctx.db, ownerId));
   if (isOrganiser(ctx)) {
-    if (purpose === 'entry_photo') playerOf(ctx.db, ownerId);
+    if (purpose === 'entry_photo' || purpose === 'profile_photo') playerOf(ctx.db, ownerId);
     return;
   }
   if (isTournamentPhoto(purpose)) fail('forbidden', 'Only an organiser adds tournament photos');
-  if (session?.role !== 'player' || session.playerId !== ownerId) fail('forbidden', 'A player adds only their own entry photo');
+  if (session?.role !== 'player' || session.playerId !== ownerId) fail('forbidden', 'A player adds only their own photo');
 }
 
 /** Who may see a photo in `media.list`: tournament photos once published, squad photos always, entry photos their player. */
 export function maySeePhoto(ctx: Ctx, media: Media): boolean {
-  if (isOrganiser(ctx) || media.purpose === 'squad_photo') return true;
+  if (isOrganiser(ctx) || media.purpose === 'squad_photo' || media.purpose === 'profile_photo') return true;
   if (media.purpose === 'entry_photo') return ctx.session?.role === 'player' && ctx.session.playerId === media.ownerId;
   return ctx.db.tournaments.some((t) => t.id === media.ownerId && t.publishedAt !== null);
 }
@@ -143,6 +143,13 @@ export function setTournamentPhotos(ctx: Ctx, tournament: Tournament, photos: { 
     galleryIds.forEach((id, i) => check(id, 'tournament_gallery', `${field}galleryIds.${i}`));
     tournament.galleryIds = [...galleryIds];
   }
+}
+
+/** A profile photo of this player, as `player.photoUrl` keeps it (PLAY-045). */
+export function profilePhoto(ctx: Ctx, playerId: string, id: MediaId): string {
+  const media = need(ctx.db.media.find((m) => m.id === id), `photo ${id}`);
+  if (media.purpose !== 'profile_photo' || media.ownerId !== playerId) fail('validation', 'That photo is not a profile photo of this player', 'photoId');
+  return storedPhoto(id);
 }
 
 /** A squad photo of this team, as `player.photoUrl` keeps it. */

@@ -11,7 +11,7 @@ import type { Ctx } from './ctx';
 import { applyScore, completeMatch, isHeld, scorerState } from './domain/play';
 import { scoreOf } from './views';
 
-/** One step: at most one rally for each live match, and the confirmation of a match that ended a step ago. */
+/** One step: at most one rally or change of ends for each live match, and the confirmation of a match that ended a step ago. */
 export function tick(ctx: Ctx): void {
   const { db } = ctx;
   const { seed, step } = db.runtime.ticker;
@@ -31,8 +31,13 @@ export function tick(ctx: Ctx): void {
       continue;
     }
     if (plays < 0.4) continue;
-    const other: Side = state.server === 0 ? 1 : 0;
     const seq = (scorerState(ctx, match).lastSeq ?? -1) + 1;
+    // The players are at the wrong ends (a game ended, or the end-change point): the referee changes them first (21.B).
+    if (state.endChangeDue) {
+      applyScore(ctx, match, [{ type: 'end_change', clientId: `tick-${match.id}-${seq}`, seq, at: ctx.at }], referee);
+      continue;
+    }
+    const other: Side = state.server === 0 ? 1 : 0;
     applyScore(ctx, match, [{ type: 'rally', winner: serve < 0.54 ? state.server : other, clientId: `tick-${match.id}-${seq}`, seq, at: ctx.at }], referee);
   }
 }

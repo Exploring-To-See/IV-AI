@@ -44,7 +44,7 @@ describe('the offline rally queue', () => {
     expect(tapped.ok).toBe(true);
     await until(() => state().savedCount === 0);
     const after = await must(mock.api.matches.get({ matchId: MATCH }));
-    expect([after.eventCount, state().score, state().status]).toEqual([55, after.score, 'online']);
+    expect([after.eventCount, state().score, state().status]).toEqual([56, after.score, 'online']);
     await queue.tap({ type: 'timeout', side: 0 });
     await until(() => state().savedCount === 0);
     expect(state().score?.timeoutsLeft).toEqual((await must(mock.api.matches.get({ matchId: MATCH }))).score.timeoutsLeft);
@@ -57,7 +57,7 @@ describe('the offline rally queue', () => {
     await until(() => state().status === 'offline');
     expect(state()).toMatchObject({ status: 'offline', savedCount: 3, canConfirm: false });
     // Viewers see nothing new: the public log is the accepted log.
-    expect(await logLength()).toHaveLength(54);
+    expect(await logLength()).toHaveLength(55);
     // Undo of a rally that was never sent takes it out of the queue; its number is used again.
     await queue.tap({ type: 'rally', winner: 1 });
     expect((await queue.undo()).ok).toBe(true);
@@ -80,13 +80,13 @@ describe('the offline rally queue', () => {
     expect(seen).toContain('syncing');
     later.forEach((run) => run());
     expect(reloaded.getState().status).toBe('online');
-    // Applied once and in order: four more events, numbered 54 to 57.
+    // Applied once and in order: four more events, numbered 55 to 58.
     const log = await logLength();
-    expect(log.slice(54).map((e) => e.seq)).toEqual([54, 55, 56, 57]);
+    expect(log.slice(55).map((e) => e.seq)).toEqual([55, 56, 57, 58]);
     expect(reloaded.getState().score).toEqual((await must(mock.api.matches.get({ matchId: MATCH }))).score);
     // Sending the same queue again changes nothing.
     await reloaded.retry();
-    expect(await logLength()).toHaveLength(58);
+    expect(await logLength()).toHaveLength(59);
     expect(await device.keys('rally-queue/')).toEqual([`rally-queue/${MATCH}`]);
   });
 
@@ -106,14 +106,14 @@ describe('the offline rally queue', () => {
     const before = (await must(mock.api.matches.get({ matchId: MATCH }))).score;
     await queue.tap({ type: 'rally', winner: 0 });
     await until(() => state().status === 'offline');
-    expect([state().savedCount, (await logLength()).length]).toEqual([1, 55]);
+    expect([state().savedCount, (await logLength()).length]).toEqual([1, 56]);
     // The referee undoes it. A send was tried, so it may be stored: an undo event with the next number is queued.
     await queue.undo();
     expect([state().savedCount, state().score]).toEqual([2, before]);
     await queue.retry();
     expect(state()).toMatchObject({ status: 'synced', savedCount: 0, sentCount: 2 });
     // The rally was skipped as already stored; the undo took it back.
-    expect((await logLength()).length).toBe(54);
+    expect((await logLength()).length).toBe(55);
     expect((await must(mock.api.matches.get({ matchId: MATCH }))).score).toEqual(before);
   });
 
@@ -125,7 +125,7 @@ describe('the offline rally queue', () => {
     await until(() => state().status === 'offline');
     await desk.organiser();
     await must(desk.api.scoring.claim({ matchId: MATCH, deviceId: 'desk-laptop', force: true }));
-    await must(desk.api.scoring.submit({ matchId: MATCH, deviceId: 'desk-laptop', events: [{ type: 'rally', winner: 1, clientId: 'desk-laptop:m101:54', seq: 54, at: NOON }] }));
+    await must(desk.api.scoring.submit({ matchId: MATCH, deviceId: 'desk-laptop', events: [{ type: 'rally', winner: 1, clientId: 'desk-laptop:m101:55', seq: 55, at: NOON }] }));
 
     mock.controls.network.setOffline(false);
     await mock.as('referee');
@@ -135,7 +135,7 @@ describe('the offline rally queue', () => {
     expect((await queue.tap({ type: 'rally', winner: 0 })).ok).toBe(false);
     expect((await queue.confirm()).ok).toBe(false);
     // The organiser's rally is the only new one; the referee's two are kept on the device, not deleted.
-    expect((await logLength()).map((e) => e.seq).slice(54)).toEqual([54]);
+    expect((await logLength()).map((e) => e.seq).slice(55)).toEqual([55]);
     const reopened = open();
     await reopened.start();
     expect(reopened.getState()).toMatchObject({ isReadOnly: true, setAsideCount: 2, savedCount: 0 });
@@ -194,7 +194,7 @@ describe('the offline rally queue', () => {
     const reloaded = open();
     await reloaded.start();
     const after = reloaded.getState();
-    expect([after.savedCount, after.saved.map((e) => e.type), after.log.length]).toEqual([3, ['rally', 'rally', 'timeout'], 57]);
+    expect([after.savedCount, after.saved.map((e) => e.type), after.log.length]).toEqual([3, ['rally', 'rally', 'timeout'], 58]);
     // D-E26: the time-out is the last event, so Undo names it and takes it, not the rally before it.
     expect(reloaded.describeUndo(['Sen / Mehta', 'Rao / Nair'])?.event.type).toBe('timeout');
     expect((await reloaded.undo()).ok).toBe(true);
@@ -218,7 +218,7 @@ describe('SEC-04, SEC-20, SEC-23: the queue on a shared or tampered phone', () =
     await queue.tap({ type: 'rally', winner: 0 });
     await until(() => state().savedCount === 0);
     const [latest] = (await must(mock.api.matches.getFeed({ matchId: MATCH, limit: 1 }))).items;
-    expect(latest?.event.clientId).toMatch(/^[0-9a-z]{8,}:54$/);
+    expect(latest?.event.clientId).toMatch(/^[0-9a-z]{8,}:55$/);
     expect(latest?.event.clientId).not.toContain(DEVICE);
     expect(queue.lockId()).toMatch(/^lock-/);
   });

@@ -39,6 +39,82 @@ function historyOf(ctx: Ctx, destination: string) {
   return { hour, day: within(DAY), failures: hour.reduce((sum, r) => sum + r.failed, 0) };
 }
 
+/** A new code request, past the limits of SEC-01 for its destination and this device. Logins and a player's new mobile (PLAY-045) share them. */
+export function issueCode(
+  ctx: Ctx,
+  issue: Pick<CodeRequestRecord, 'channel' | 'destination' | 'role' | 'code' | 'isNewAccount' | 'purpose' | 'playerId'>,
+): ReturnType<typeof publicOf> {
+  const { db } = ctx;
+  const { destination } = issue;
+  // SEC-01: limits per destination and per device, counted across requests.
+  const lockedUntil = db.runtime.codeLocks[destination];
+  if (lockedUntil && ctx.now < Date.parse(lockedUntil)) fail('too_many_attempts', 'Too many wrong codes: try again later', undefined, { retryAt: lockedUntil });
+  const { hour, day, failures } = historyOf(ctx, destination);
+  const later = (retryAt: number) => fail('rate_limited', 'Too many codes were asked for: try again later', undefined, { retryAt: iso(retryAt) });
+  const [firstOfDay] = day;
+  if (firstOfDay && day.length >= CODE_POLICY.requestsPerDay) later(Date.parse(firstOfDay.requestedAt) + DAY);
+  const [firstOfHour] = hour;
+  if (firstOfHour && hour.length >= CODE_POLICY.requestsPerHour) later(Date.parse(firstOfHour.requestedAt) + HOUR);
+  const last = hour[hour.length - 1];
+  // An unused request blocks the next until its resend time, whether or not it has attempts left.
+  if (last && ctx.now < Date.parse(last.resendAvailableAt)) fail('rate_limited', 'A code was just sent: wait for the resend timer', undefined, { retryAt: last.resendAvailableAt });
+  const fromDevice = db.runtime.codeRequests.filter((r) => r.origin === ctx.origin && !r.isVerified && ctx.now - Date.parse(r.requestedAt) < HOUR);
+  const [firstFromDevice] = fromDevice;
+  if (firstFromDevice && fromDevice.length >= CODE_POLICY.requestsPerDevicePerHour) later(Date.parse(firstFromDevice.requestedAt) + HOUR);
+  // Wrong codes carry over: a new request has only what is left of the hour's allowance.
+  const attemptsLeft = Math.min(CODE_POLICY.maxAttempts, CODE_POLICY.failuresPerHour - failures);
+  if (attemptsLeft <= 0) fail('too_many_attempts', 'Too many wrong codes: try again later');
+  // Only the newest request of a destination takes a code.
+  for (const r of db.runtime.codeRequests) if (r.destination === destination && !r.isUsed) r.isUsed = true;
+  const request: CodeRequestRecord = {
+    ...issue,
+    // SEC-18: a request id is random, so nobody can guess another person's.
+    id: CodeRequestIdSchema.parse(`code-${randomHex(16)}`),
+    sentTo: issue.channel === 'email' ? maskEmail(destination) : maskMobile(destination),
+    expiresAt: ctx.at,
+    resendAvailableAt: ctx.at,
+    attemptsLeft,
+    resendsLeft: CODE_POLICY.maxResends,
+    isUsed: false,
+    isVerified: false,
+    failed: 0,
+    origin: ctx.origin,
+    requestedAt: ctx.at,
+  };
+  send(ctx, request, waitAfter(hour.length + 1));
+  db.runtime.codeRequests.push(request);
+  return publicOf(request);
+}
+
+/**
+ * Checks a code against its request: a wrong one counts against the request and, over all its requests, the
+ * destination's hour (SEC-01); a right one ends the request and clears the destination's history.
+ */
+export function checkCode(ctx: Ctx, request: CodeRequestRecord, code: string): void {
+  const { db } = ctx;
+  const lockedUntil = db.runtime.codeLocks[request.destination];
+  if (lockedUntil && ctx.now < Date.parse(lockedUntil)) fail('too_many_attempts', 'Too many wrong codes: try again later', undefined, { retryAt: lockedUntil });
+  if (request.attemptsLeft === 0) fail('too_many_attempts', 'Too many wrong codes: ask for a new code');
+  if (request.isUsed || ctx.now >= Date.parse(request.expiresAt)) fail('code_expired', 'This code has expired: ask for a new one');
+  // A request that sent nothing (SEC-06) has no code: every try is wrong, and counts like any other.
+  if (request.code === '' || code !== request.code) {
+    request.attemptsLeft -= 1;
+    request.failed += 1;
+    if (historyOf(ctx, request.destination).failures >= CODE_POLICY.failuresPerHour) {
+      const until = iso(ctx.now + CODE_POLICY.destinationLockSeconds * SECOND);
+      db.runtime.codeLocks[request.destination] = until;
+      request.attemptsLeft = 0;
+      failKeeping('too_many_attempts', 'Too many wrong codes: this login is locked for an hour', { retryAt: until });
+    }
+    if (request.attemptsLeft === 0) failKeeping('too_many_attempts', 'Too many wrong codes: ask for a new code');
+    failKeeping('code_invalid', 'That code is not right', { attemptsLeft: request.attemptsLeft });
+  }
+  request.isUsed = true;
+  // A right code proves the destination: its history stops counting (SEC-01).
+  request.isVerified = true;
+  delete db.runtime.codeLocks[request.destination];
+}
+
 function startSession(ctx: Ctx, session: Session): Session {
   ctx.db.runtime.sessions[session.role] = session;
   // A new secret for every login: a scorer lock taken under the last one is not this session's (SEC-04).
@@ -103,44 +179,12 @@ export const auth: Handlers<'auth'> & { demoCodeHint: Handler<(typeof mockOnlySp
     if (role === 'player' && !db.settings.loginCodes.channels.some((c) => c.channel === input.channel && c.isOn)) {
       fail('validation', 'This login channel is switched off', 'channel');
     }
-    // SEC-01: limits per destination and per device, counted across requests.
-    const lockedUntil = db.runtime.codeLocks[destination];
-    if (lockedUntil && ctx.now < Date.parse(lockedUntil)) fail('too_many_attempts', 'Too many wrong codes: try again later', undefined, { retryAt: lockedUntil });
-    const { hour, day, failures } = historyOf(ctx, destination);
-    const later = (retryAt: number) => fail('rate_limited', 'Too many codes were asked for: try again later', undefined, { retryAt: iso(retryAt) });
-    const [firstOfDay] = day;
-    if (firstOfDay && day.length >= CODE_POLICY.requestsPerDay) later(Date.parse(firstOfDay.requestedAt) + DAY);
-    const [firstOfHour] = hour;
-    if (firstOfHour && hour.length >= CODE_POLICY.requestsPerHour) later(Date.parse(firstOfHour.requestedAt) + HOUR);
-    const last = hour[hour.length - 1];
-    // An unused request blocks the next until its resend time, whether or not it has attempts left.
-    if (last && ctx.now < Date.parse(last.resendAvailableAt)) fail('rate_limited', 'A code was just sent: wait for the resend timer', undefined, { retryAt: last.resendAvailableAt });
-    const fromDevice = db.runtime.codeRequests.filter((r) => r.origin === ctx.origin && !r.isVerified && ctx.now - Date.parse(r.requestedAt) < HOUR);
-    const [firstFromDevice] = fromDevice;
-    if (firstFromDevice && fromDevice.length >= CODE_POLICY.requestsPerDevicePerHour) later(Date.parse(firstFromDevice.requestedAt) + HOUR);
-    // Wrong codes carry over: a new request has only what is left of the hour's allowance.
-    const attemptsLeft = Math.min(CODE_POLICY.maxAttempts, CODE_POLICY.failuresPerHour - failures);
-    if (attemptsLeft <= 0) fail('too_many_attempts', 'Too many wrong codes: try again later');
-    // Only the newest request of a destination takes a code.
-    for (const r of db.runtime.codeRequests) if (r.destination === destination && !r.isUsed) r.isUsed = true;
-    const request: CodeRequestRecord = {
-      // SEC-18: a request id is random, so nobody can guess another person's.
-      id: CodeRequestIdSchema.parse(`code-${randomHex(16)}`),
+    return issueCode(ctx, {
       channel: input.channel,
-      sentTo: input.channel === 'email' ? maskEmail(destination) : maskMobile(destination),
-      expiresAt: ctx.at,
-      resendAvailableAt: ctx.at,
-      attemptsLeft,
-      resendsLeft: CODE_POLICY.maxResends,
-      role,
       destination,
+      role,
       // shortcut: every demo code is the prototype's 482913 (questions-log 9); the backend makes a new one each time.
       code: isRegistered ? DEMO.loginCode : '',
-      isUsed: false,
-      isVerified: false,
-      failed: 0,
-      origin: ctx.origin,
-      requestedAt: ctx.at,
       // Ask for the name before the code (PLAY "new mobile"): nobody has logged in or been registered with it.
       // Player logins only (D-C33): an owner or organiser login tells nothing about who is registered.
       isNewAccount:
@@ -148,10 +192,9 @@ export const auth: Handlers<'auth'> & { demoCodeHint: Handler<(typeof mockOnlySp
         !db.users.some((u) => (input.channel === 'email' ? u.email?.toLowerCase() === destination : u.mobile === destination)) &&
         !db.contacts.some((c) => (input.channel === 'email' ? c.email?.toLowerCase() === destination : c.mobile === destination)) &&
         !isOwner,
-    };
-    send(ctx, request, waitAfter(hour.length + 1));
-    db.runtime.codeRequests.push(request);
-    return publicOf(request);
+      purpose: 'login',
+      playerId: null,
+    });
   },
 
   resendCode: (input, ctx) => {
@@ -167,28 +210,9 @@ export const auth: Handlers<'auth'> & { demoCodeHint: Handler<(typeof mockOnlySp
 
   verifyCode: (input, ctx) => {
     const { db } = ctx;
-    const request = need(db.runtime.codeRequests.find((r) => r.id === input.requestId), 'code request');
-    const lockedUntil = db.runtime.codeLocks[request.destination];
-    if (lockedUntil && ctx.now < Date.parse(lockedUntil)) fail('too_many_attempts', 'Too many wrong codes: try again later', undefined, { retryAt: lockedUntil });
-    if (request.attemptsLeft === 0) fail('too_many_attempts', 'Too many wrong codes: ask for a new code');
-    if (request.isUsed || ctx.now >= Date.parse(request.expiresAt)) fail('code_expired', 'This code has expired: ask for a new one');
-    // A request that sent nothing (SEC-06) has no code: every try is wrong, and counts like any other.
-    if (request.code === '' || input.code !== request.code) {
-      request.attemptsLeft -= 1;
-      request.failed += 1;
-      if (historyOf(ctx, request.destination).failures >= CODE_POLICY.failuresPerHour) {
-        const until = iso(ctx.now + CODE_POLICY.destinationLockSeconds * SECOND);
-        db.runtime.codeLocks[request.destination] = until;
-        request.attemptsLeft = 0;
-        failKeeping('too_many_attempts', 'Too many wrong codes: this login is locked for an hour', { retryAt: until });
-      }
-      if (request.attemptsLeft === 0) failKeeping('too_many_attempts', 'Too many wrong codes: ask for a new code');
-      failKeeping('code_invalid', 'That code is not right', { attemptsLeft: request.attemptsLeft });
-    }
-    request.isUsed = true;
-    // A right code proves the destination: its history stops counting (SEC-01).
-    request.isVerified = true;
-    delete db.runtime.codeLocks[request.destination];
+    // A code to a player's new mobile never logs anyone in (PLAY-045).
+    const request = need(db.runtime.codeRequests.find((r) => r.id === input.requestId && r.purpose === 'login'), 'code request');
+    checkCode(ctx, request, input.code);
     const isEmail = request.channel === 'email';
     let user = db.users.find((u) => (isEmail ? u.email?.toLowerCase() === request.destination : u.mobile === request.destination));
     // A player who logs in by email: the address is on their profile.

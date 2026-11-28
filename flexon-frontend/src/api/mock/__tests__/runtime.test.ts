@@ -87,7 +87,7 @@ describe('the live-score ticker', () => {
     await mock.referee(1);
     await must(api.scoring.claim({ matchId: 'm101', deviceId: 'ref-phone-1' }));
     await controls.ticker.step(30);
-    expect((await must(api.matches.get({ matchId: 'm101' }))).eventCount).toBe(54);
+    expect((await must(api.matches.get({ matchId: 'm101' }))).eventCount).toBe(55);
     expect((await must(api.matches.get({ matchId: 'm102' }))).eventCount).toBeGreaterThan(17);
     // Played to the end, a match is confirmed by its court's referee and the court comes free (C-33).
     await must(api.scoring.release({ matchId: 'm101', deviceId: 'ref-phone-1' }));
@@ -130,7 +130,7 @@ describe('tabs and snapshots (D-09)', () => {
 
     // The referee scores: the public tab hears it and reads the new score; the organiser's board is told.
     await must(referee.api.scoring.claim({ matchId: 'm101', deviceId: 'ref-phone-1' }));
-    const scored = await must(referee.api.scoring.submit({ matchId: 'm101', deviceId: 'ref-phone-1', events: [{ type: 'rally', winner: 0, clientId: 'ref-phone-1:m101:54', seq: 54, at: NOON }] }));
+    const scored = await must(referee.api.scoring.submit({ matchId: 'm101', deviceId: 'ref-phone-1', events: [{ type: 'rally', winner: 0, clientId: 'ref-phone-1:m101:55', seq: 55, at: NOON }] }));
     expect(heard).toEqual(['scorer', 'score']);
     expect((await must(visitor.api.matches.get({ matchId: 'm101' }))).score).toEqual(scored.score);
     // The organiser moves a match: the referee's tab has it.
@@ -143,7 +143,7 @@ describe('tabs and snapshots (D-09)', () => {
 
     // A reset in one tab is a reset in all: back to the seed, and every subscriber reads again.
     await organiser.controls.reset();
-    expect((await must(visitor.api.matches.get({ matchId: 'm101' }))).eventCount).toBe(54);
+    expect((await must(visitor.api.matches.get({ matchId: 'm101' }))).eventCount).toBe(55);
     expect((await must(visitor.api.matches.get({ matchId: 'm110' }))).court).toBe(3);
     expect(statuses).toEqual(['connected', 'reconnecting', 'connected']);
     expect(await must(referee.api.auth.getSession())).toBeNull();

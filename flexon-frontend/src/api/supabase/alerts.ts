@@ -56,6 +56,7 @@ export const alerts = {
   },
   /**
    * Edge Function: `notify` inserts into `outbox`; a worker sends by WhatsApp, SMS or email and sets the status.
+   * A `partner_link` goes through `resend-partner-link` (`entries.resendPartnerLink`'s checks and wait).
    * Access: own entries, payments and team for players and owners; anything for the organiser role. Realtime: none.
    */
   notify: () => {

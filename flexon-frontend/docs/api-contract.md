@@ -4,7 +4,7 @@
 
 Every view of the web app reads and writes through one typed client, `ApiClient` (`src/api/client.ts`), with two adapters: the mock (in memory, seeded with the Kolkata data) and Supabase (a stub: every method signed and documented, none written yet). This file lists every method and realtime channel with its request and response shapes. The Zod schemas in `src/contract` are the source of truth; this file is generated from them, and a test fails when it is out of date.
 
-150 methods in 17 namespaces, 1 mock-only method, 6 realtime channel families, 338 schemas, 34 error codes.
+153 methods in 17 namespaces, 1 mock-only method, 6 realtime channel families, 340 schemas, 34 error codes.
 
 ## Conventions
 
@@ -120,6 +120,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `entries.listReviews` | read | organiser | { tournamentId?: TournamentId } & PageRequest | Page<ReviewItem> |  |
 | `entries.getSummary` | read | organiser | MoneyScope | EntriesSummary |  |
 | `entries.checkIn` | write | organiser | CheckInInput | EntryView | `invalid_state` |
+| `entries.resendPartnerLink` | write | player, organiser | EntryRefInput | EntryView | `invalid_state` |
 
 - **`entries.list`** Player: own entries. Owner: the entries of own teams. Organiser: every entry, with filters.
   - Backend: Tables: `entries`, `entry_players`, `players`, `teams`, `categories`. RPC `entry_views(filter, cursor, limit)`. Access: RLS: a player's own entries (`created_by = auth.uid()` or a row in `entry_players`), an owner's team entries (`owns_team(team_id)`), every row for the organiser role (`is_organiser()`). Realtime: `organiser:entries` (`review`).
@@ -151,6 +152,8 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: RPC: `entries_summary(tournament_id)` sums `payments` and counts `entries` by category for the scope. Access: organiser role (`is_organiser()`). Realtime: `organiser:entries` (`payment`, `refund`, `review`).
 - **`entries.checkIn`** Match-day check-in (ORG-070): marks an entry present at the desk today, or takes it back. It changes no result and starts no clock; both are logged. Safe to repeat. Organiser only.
   - Backend: RPC: `check_in(entry_id, is_present)` sets or clears `entries.checked_in_at`; writes `audit_log` (`check_in`). Access: organiser role (`is_organiser()`). Realtime: `organiser:today` (`board`); `tournament:{tournamentId}` (`updated`).
+- **`entries.resendPartnerLink`** Sends the partner link of an entry that waits for its partner again (PLAY-046), to the mobile it went to; the hold does not move. Then `partnerInvite.resendAvailableAt` is `PARTNER_LINK_RESEND_MINUTES` on, and a resend before it is `rate_limited` with `params.retryAt`. Before the entry is paid, or once the partner confirmed, it is `invalid_state`. Player: own entry. Organiser: any.
+  - Backend: Edge Function: `resend-partner-link` checks the entry waits for its partner (`status = 'pending_partner'`, or the hold ended on the waitlist) and `entries.partner_resend_at` has passed (`rate_limited` with `retryAt`), sets it 10 minutes on, and inserts the `partner_link` into `outbox` to `partner_invite_mobile`; the link token is not changed. Access: the entry's maker or a player in it (`entry_players.player_id = my_player_id()` or `created_by = auth.uid()`), or `is_organiser()`. Realtime: none.
 
 ### players
 
@@ -162,6 +165,8 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `players.listTournaments` | read | anyone | { playerId: PlayerId } & PageRequest | Page<PlayerTournament> |  |
 | `players.getMe` | read | player | nothing | MyProfile |  |
 | `players.updateMe` | write | player | UpdateMyProfileInput | MyProfile |  |
+| `players.requestMobileChange` | write | player | RequestMobileChangeInput | CodeRequest | `conflict`, `too_many_attempts` |
+| `players.confirmMobileChange` | write | player | ConfirmMobileChangeInput | MyProfile | `code_invalid`, `code_expired`, `too_many_attempts`, `conflict` |
 | `players.listAll` | read | organiser | { query?: string } & PageRequest | Page<MyProfile> |  |
 | `players.update` | write | organiser | UpdatePlayerInput | MyProfile |  |
 | `players.changeMobile` | write | organiser | ChangeMobileInput | MyProfile | `conflict` |
@@ -176,8 +181,12 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: Tables: `entries`, `entry_players`, `tournaments`, `matches`. View `player_tournaments`. Access: RLS select for anyone. Realtime: none.
 - **`players.getMe`** The logged-in player's own profile with private details. Player: own.
   - Backend: Tables: `players`, `player_contacts`. Access: RLS: own rows (`user_id = auth.uid()`). Realtime: none.
-- **`players.updateMe`** Changes the logged-in player's details; only the fields sent change. The mobile is not editable. Player: own.
-  - Backend: Tables: `players`, `player_contacts` (update). The mobile column is not updatable. Access: RLS: own rows. Realtime: none.
+- **`players.updateMe`** Changes the logged-in player's details; only the fields sent change. `photoId` sets a `profile_photo` of theirs (another photo is `validation` on `photoId`). The mobile changes with `requestMobileChange`. Player: own.
+  - Backend: Tables: `players`, `player_contacts` (update). The mobile column is not updatable. `photoId` is checked against `media` (`purpose = 'profile_photo'`, `owner_id` = the player) and stored as `players.photo_media_id`. Access: RLS: own rows. Realtime: none.
+- **`players.requestMobileChange`** PLAY-045: sends a code to the logged-in player's new mobile, with the limits of `auth.requestCode` for that number and this device; resend with `auth.resendCode`. A mobile another player has is `conflict`; the player's own is `validation`. Nothing changes until `confirmMobileChange`. Player: own.
+  - Backend: Edge Function: `request-mobile-change` checks no other `player_contacts.mobile` or `users.mobile` has the number (`conflict`), then sends a code to it through Supabase Auth's phone change (`auth.updateUser({ phone })`) on the player's channel, with `auth.requestCode`'s limits per number and per IP (`code_requests`). Access: the logged-in player (`auth.uid()`). Realtime: none.
+- **`players.confirmMobileChange`** Checks the code sent by `requestMobileChange` (wrong codes count as at login) and makes the new mobile the login, verified: the old number no longer logs in, a team registered to it moves to the new one, and both numbers (and the email) hear of it (SEC-17); logged as `player_edit`. A request of another player, or a login code, is `not_found`. Player: own.
+  - Backend: Edge Function: `confirm-mobile-change` verifies the code (`auth.verifyOtp({ type: 'phone_change' })`, wrong codes counted as at login), checks the number is still free (`conflict`), updates `player_contacts.mobile` and `mobile_verified_at`, `users.mobile` and `teams.owner_mobile` of the old number, writes `audit_log` (`player_edit`) and queues `login_changed` in `outbox` to both numbers and the email (SEC-17). Access: the logged-in player, own request only. Realtime: none.
 - **`players.listAll`** The organiser's players directory (ORG-064): every profile with its private details, by name, mobile or area. Organiser only.
   - Backend: View: `player_directory` (`players` joined with `player_contacts`), searched by name, mobile or area. Access: organiser role only (`is_organiser()`); `player_contacts` has no other select policy. Realtime: none.
 - **`players.update`** Changes a player's details; only the fields sent change; the old and new values are logged. Organiser only.
@@ -404,7 +413,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `alerts.unfollow` | write | player | UnfollowInput | Follows |  |
 | `alerts.mergeFollows` | write | player | MergeFollowsInput | Follows |  |
 | `alerts.setPush` | write | any logged-in role | PushSubscriptionInput | Done |  |
-| `alerts.notify` | write | player, owner, organiser | NotifyInput | OutboxMessage |  |
+| `alerts.notify` | write | player, owner, organiser | NotifyInput | OutboxMessage | `invalid_state` |
 | `alerts.listOutbox` | read | organiser | PageRequest | Page<OutboxMessage> |  |
 
 - **`alerts.list`** The caller's alerts, newest first. Own alerts only.
@@ -423,8 +432,8 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: RPC: `merge_follows(match_ids, tournaments)` upserts `follows` for the caller. Access: RLS: own rows. Realtime: none.
 - **`alerts.setPush`** Saves this device's browser push subscription, or removes it with null. Safe to repeat.
   - Backend: Tables: `push_subscriptions` (upsert or delete by endpoint). Access: RLS: own rows. Realtime: none.
-- **`alerts.notify`** Sends one transactional message again (C-22): receipt, invoice, entry confirmation, partner link, owner or player invite. Player and owner: for own entries, payments and team. Organiser: any.
-  - Backend: Edge Function: `notify` inserts into `outbox`; a worker sends by WhatsApp, SMS or email and sets the status. Access: own entries, payments and team for players and owners; anything for the organiser role. Realtime: none.
+- **`alerts.notify`** Sends one transactional message again (C-22): receipt, invoice, entry confirmation, partner link, owner or player invite. Player and owner: for own entries, payments and team. Organiser: any. A partner link follows `entries.resendPartnerLink`'s rules (paid and waiting, then a 10-minute wait: `rate_limited`, `invalid_state`).
+  - Backend: Edge Function: `notify` inserts into `outbox`; a worker sends by WhatsApp, SMS or email and sets the status. A `partner_link` goes through `resend-partner-link` (`entries.resendPartnerLink`'s checks and wait). Access: own entries, payments and team for players and owners; anything for the organiser role. Realtime: none.
 - **`alerts.listOutbox`** The messages that left, without their bodies. Organiser only.
   - Backend: View: `outbox_public` over `outbox`, without the body column. Access: organiser role (`is_organiser()`). Realtime: none.
 
@@ -547,11 +556,11 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `media.remove` | write | player, owner, organiser | MediaRefInput | Done | `access_paused` |
 | `media.list` | read | anyone | { ownerId: string; purpose?: MediaPurpose } & PageRequest | Page<MediaRef> |  |
 
-- **`media.upload`** Stores one photo (D-25) for a purpose and an owner and answers it with its URL; resize it first with `resizeImage` (`src/api/media`). JPEG, PNG or WebP only (`unsupported_type`, also when the bytes are not the type they say), up to 8 MB (`too_large`). Covers and gallery photos: organiser only, for a tournament or a wizard draft's `clientId`. Entry photos: the player for themselves (owner: own player id), or an organiser. Squad photos: the team's owner for own team, or an organiser. A photo is used by passing its id on.
-  - Backend: Edge Function `media-upload` (multipart: the file and the input): checks type, size (8 MB on the request and the bucket) and magic bytes (never SVG), decodes and re-encodes the image so no EXIF or GPS survives (SEC-13), stores it under a generated name, serves it with the sniffed `Content-Type`, `nosniff` and `Content-Disposition: inline`; entry photos stay in a private bucket behind signed URLs. Writes the object to the purpose's bucket at the path above and inserts the `media` row in one step; answers the row with its URL. Access: per purpose as above (organiser for tournaments, the player for own entry photos, the owner for own team). Realtime: none (the photo is used by passing its id on).
+- **`media.upload`** Stores one photo (D-25) for a purpose and an owner and answers it with its URL; resize it first with `resizeImage` (`src/api/media`). JPEG, PNG or WebP only (`unsupported_type`, also when the bytes are not the type they say), up to 8 MB (`too_large`). Covers and gallery photos: organiser only, for a tournament or a wizard draft's `clientId`. Entry photos: the player for themselves (owner: own player id), or an organiser. Squad photos: the team's owner for own team, or an organiser. Profile photos: the player for themselves, or an organiser, for a player id. A photo is used by passing its id on.
+  - Backend: Edge Function `media-upload` (multipart: the file and the input): checks type, size (8 MB on the request and the bucket) and magic bytes (never SVG), decodes and re-encodes the image so no EXIF or GPS survives (SEC-13), stores it under a generated name, serves it with the sniffed `Content-Type`, `nosniff` and `Content-Disposition: inline`; entry photos stay in a private bucket behind signed URLs. Writes the object to the purpose's bucket at the path above and inserts the `media` row in one step; answers the row with its URL. Access: per purpose as above (organiser for tournaments, the player for own entry and profile photos, the owner for own team). Realtime: none (the photo is used by passing its id on).
 - **`media.remove`** Deletes a photo and takes it off the tournament, gallery or player it was on. Who may: as `upload` for the same photo. Safe to repeat: a photo already gone is `not_found`.
   - Backend: RPC `remove_media(id)`: deletes the `media` row, clears `tournaments.cover_photo_id`, the row in `tournament_photos` and `players.photo_media_id` that point at it, then removes the Storage object. Access: as `upload` for the same purpose and owner. Realtime: `tournament:{tournamentId}` (`updated`) when a tournament photo goes.
-- **`media.list`** An owner's photos, newest first. Tournament photos: anyone once the tournament is published (organisers also drafts). Squad photos: anyone. Entry photos: the player themselves and organisers.
+- **`media.list`** An owner's photos, newest first. Tournament photos: anyone once the tournament is published (organisers also drafts). Squad and profile photos: anyone. Entry photos: the player themselves and organisers.
   - Backend: Table: `media` where `owner_id` (and `purpose`) match, newest first, with URLs made from `bucket` and `path`. Access: RLS select as the bucket's select policy above. Realtime: none.
 
 ### organiser
@@ -628,12 +637,15 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `entries.listReviews` | no | no | no | no | yes |
 | `entries.getSummary` | no | no | no | no | yes |
 | `entries.checkIn` | no | no | no | no | yes |
+| `entries.resendPartnerLink` | no | yes | no | no | yes |
 | `players.list` | yes | yes | yes | yes | yes |
 | `players.get` | yes | yes | yes | yes | yes |
 | `players.listResults` | yes | yes | yes | yes | yes |
 | `players.listTournaments` | yes | yes | yes | yes | yes |
 | `players.getMe` | no | yes | no | no | no |
 | `players.updateMe` | no | yes | no | no | no |
+| `players.requestMobileChange` | no | yes | no | no | no |
+| `players.confirmMobileChange` | no | yes | no | no | no |
 | `players.listAll` | no | no | no | no | yes |
 | `players.update` | no | no | no | no | yes |
 | `players.changeMobile` | no | no | no | no | yes |
@@ -1243,6 +1255,15 @@ string
   attemptsLeft: number;
   resendsLeft: number;
   isNewAccount?: boolean (default false);
+}
+```
+
+#### `ConfirmMobileChangeInput`
+
+```ts
+{
+  requestId: CodeRequestId;
+  code: string;
 }
 ```
 
@@ -2209,7 +2230,7 @@ string
 #### `MediaPurpose`
 
 ```ts
-'tournament_cover' | 'tournament_gallery' | 'entry_photo' | 'squad_photo'
+'tournament_cover' | 'tournament_gallery' | 'entry_photo' | 'squad_photo' | 'profile_photo'
 ```
 
 #### `MediaRefInput`
@@ -2489,6 +2510,7 @@ number
   mobile: Phone;
   holdUntil: Instant;
   confirmedAt: Instant | null;
+  resendAvailableAt?: Instant | null (default null);
 }
 ```
 
@@ -2977,6 +2999,15 @@ string
 
 ```ts
 { channel: 'whatsapp'; role?: 'player' | 'owner'; mobile: Phone } | { channel: 'sms'; role?: 'player'; mobile: Phone } | { channel: 'email'; role?: 'player' | 'organiser'; email: Email }
+```
+
+#### `RequestMobileChangeInput`
+
+```ts
+{
+  mobile: Phone;
+  channel?: 'whatsapp' | 'sms';
+}
 ```
 
 #### `ResendCodeInput`
@@ -3746,6 +3777,7 @@ string
   gender?: Gender;
   duprId?: string | null;
   photoUrl?: Url | null;
+  photoId?: MediaId | null;
   email?: Email | null;
   dateOfBirth?: LocalDate | null;
   tshirtSize?: TshirtSize | null;

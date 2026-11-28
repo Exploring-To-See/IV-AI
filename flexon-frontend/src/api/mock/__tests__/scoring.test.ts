@@ -5,7 +5,7 @@
 import { MINUTE, NOON, type TestMock, codeOf, createTestMock, must, refusal } from './harness';
 
 const DEVICE = 'ref-phone-1';
-/** m101 is live on Court 1 with 54 events: numbers 0 to 53. */
+/** m101 is live on Court 1 with 55 events: numbers 0 to 54 (54 rallies and the change of ends after game 1). */
 const MATCH = 'm101';
 const rally = (seq: number, winner: 0 | 1 = 0) => ({ type: 'rally' as const, winner, clientId: `${DEVICE}:${MATCH}:${seq}`, seq, at: NOON });
 const undoOf = (seq: number, undoes: number) => ({ type: 'undo' as const, undoes: `${DEVICE}:${MATCH}:${undoes}`, clientId: `${DEVICE}:${MATCH}:${seq}`, seq, at: NOON });
@@ -26,17 +26,17 @@ describe('idempotent scoring', () => {
     api.realtime.subscribe(`match:${MATCH}`, (event) => {
       if (event.type === 'score') heard.push(event.eventCount);
     });
-    expect((await must(send(rally(54)))).lastSeq).toBe(54);
+    expect((await must(send(rally(55)))).lastSeq).toBe(55);
     // The answer was lost and the device sends it again: skipped, not applied twice.
-    const again = await must(send(rally(54)));
-    expect([again.eventCount, again.lastSeq]).toEqual([55, 54]);
-    // Out of order inside a batch, with one already stored: applied as 55, 56, 57.
-    const batch = await must(send(rally(57), rally(54), rally(56, 1), rally(55)));
-    expect([batch.eventCount, batch.lastSeq]).toEqual([58, 57]);
-    expect(heard).toEqual([55, 56, 57, 58]);
+    const again = await must(send(rally(55)));
+    expect([again.eventCount, again.lastSeq]).toEqual([56, 55]);
+    // Out of order inside a batch, with one already stored: applied as 56, 57, 58.
+    const batch = await must(send(rally(58), rally(55), rally(57, 1), rally(56)));
+    expect([batch.eventCount, batch.lastSeq]).toEqual([59, 58]);
+    expect(heard).toEqual([56, 57, 58, 59]);
     // Every viewer reads the replay of the same log (invariant 4).
     const feed = await must(api.matches.getFeed({ matchId: MATCH, limit: 4 }));
-    expect(feed.items.map((item) => item.event.seq)).toEqual([57, 56, 55, 54]);
+    expect(feed.items.map((item) => item.event.seq)).toEqual([58, 57, 56, 55]);
     expect((await must(api.matches.get({ matchId: MATCH }))).score).toEqual(batch.score);
     expect(feed.items[0]?.state).toEqual(batch.score);
   });
@@ -44,38 +44,38 @@ describe('idempotent scoring', () => {
   it('refuses a gap and a changed body, and then changes nothing at all', async () => {
     const { api, send } = await scorer();
     const before = await must(api.matches.get({ matchId: MATCH }));
-    const gap = await refusal(send(rally(54), rally(56)));
-    expect([gap.code, gap.params?.lastSeq]).toEqual(['sequence_gap', 53]);
-    // The batch is all or nothing: 54 was not kept either, so the device sends again from the server's number.
+    const gap = await refusal(send(rally(55), rally(57)));
+    expect([gap.code, gap.params?.lastSeq]).toEqual(['sequence_gap', 54]);
+    // The batch is all or nothing: 55 was not kept either, so the device sends again from the server's number.
     expect((await must(api.matches.get({ matchId: MATCH }))).eventCount).toBe(before.eventCount);
-    await must(send(rally(54), rally(55)));
-    expect((await refusal(send(rally(57)))).params?.lastSeq).toBe(55);
+    await must(send(rally(55), rally(56)));
+    expect((await refusal(send(rally(58)))).params?.lastSeq).toBe(56);
     // The same key with another body: the client must stop and report, never guess.
-    expect((await refusal(send({ ...rally(55), winner: 1 }))).code).toBe('idempotency_mismatch');
+    expect((await refusal(send({ ...rally(56), winner: 1 }))).code).toBe('idempotency_mismatch');
     expect((await must(api.matches.get({ matchId: MATCH }))).eventCount).toBe(before.eventCount + 2);
-    // A number that was already used, with a new key, is a gap too: the next number is 56.
-    expect((await refusal(send({ ...rally(55), clientId: 'other-key' }))).code).toBe('sequence_gap');
+    // A number that was already used, with a new key, is a gap too: the next number is 57.
+    expect((await refusal(send({ ...rally(56), clientId: 'other-key' }))).code).toBe('sequence_gap');
   });
 
   it('undoes the last rally with an event of its own, also when the rally and its undo arrive together from the queue', async () => {
     const { api, send } = await scorer();
     const start = await must(api.matches.get({ matchId: MATCH }));
-    const scored = await must(send(rally(54, start.score.server)));
+    const scored = await must(send(rally(55, start.score.server)));
     expect(scored.score).not.toEqual(start.score);
-    const undone = await must(send(undoOf(55, 54)));
-    expect([undone.score, undone.lastSeq]).toEqual([start.score, 55]);
+    const undone = await must(send(undoOf(56, 55)));
+    expect([undone.score, undone.lastSeq]).toEqual([start.score, 56]);
     // Saved offline, then sent in one batch: a rally and the undo that takes it back.
-    const queued = await must(send(rally(56, 1), undoOf(57, 56), rally(58, start.score.server)));
-    expect([queued.score, queued.lastSeq]).toEqual([scored.score, 58]);
+    const queued = await must(send(rally(57, 1), undoOf(58, 57), rally(59, start.score.server)));
+    expect([queued.score, queued.lastSeq]).toEqual([scored.score, 59]);
     // Only the last rally can be undone, and an undo is in the audit log.
-    expect((await refusal(send(undoOf(59, 40)))).code).toBe('invalid_state');
+    expect((await refusal(send(undoOf(60, 40)))).code).toBe('invalid_state');
     await expectUndoLogged(api);
   });
 
   it('gives each side two timeouts a game and refuses a third (D-E01)', async () => {
     const { api, send } = await scorer();
     const left = (await must(api.matches.get({ matchId: MATCH }))).score.timeoutsLeft[1];
-    let seq = 54;
+    let seq = 55;
     for (let i = 0; i < left; i += 1) await must(send(timeout(seq++, 1)));
     expect((await must(api.matches.get({ matchId: MATCH }))).score.timeoutsLeft[1]).toBe(0);
     expect((await refusal(send(timeout(seq, 1)))).code).toBe('invalid_state');
@@ -88,7 +88,7 @@ describe('idempotent scoring', () => {
     const mine = (await must(api.scoring.getCourt({ court: 1 }))).scorer?.lockedBy;
     expect(mine).toMatch(/^lock-/);
     expect((await refusal(api.scoring.claim({ matchId: MATCH, deviceId: 'ref-phone-2' }))).code).toBe('scorer_locked');
-    expect(await codeOf(api.scoring.submit({ matchId: MATCH, deviceId: 'ref-phone-2', events: [{ ...rally(54), clientId: 'second' }] }))).toBe('scorer_locked');
+    expect(await codeOf(api.scoring.submit({ matchId: MATCH, deviceId: 'ref-phone-2', events: [{ ...rally(55), clientId: 'second' }] }))).toBe('scorer_locked');
     // A heartbeat keeps the lock; a minute of silence lets it go (open point 8).
     await controls.clock.advance(50_000);
     await must(api.scoring.heartbeat({ court: 1, deviceId: DEVICE, queuedCount: 2 }));
@@ -105,14 +105,14 @@ describe('idempotent scoring', () => {
     expect(taken.lockedBy).not.toBe(mine);
     expect((await must(api.audit.list({ matchId: MATCH, action: 'scorer_takeover' }))).total).toBe(1);
     await mock.as('referee');
-    expect((await refusal(send(rally(54)))).code).toBe('scorer_locked');
+    expect((await refusal(send(rally(55)))).code).toBe('scorer_locked');
   });
 
   it('takes no rally after the match is over, allows an undo until the result is confirmed, and locks it then', async () => {
     const mock = await scorer();
     const { api, send } = mock;
     let state = await must(api.scoring.getCourt({ court: 1 }));
-    let seq = 54;
+    let seq = 55;
     expect(await codeOf(api.scoring.confirm({ matchId: MATCH, deviceId: DEVICE }))).toBe('invalid_state');
     while (!state.scorer?.score.matchOver) {
       await must(send(rally(seq++, 0)));

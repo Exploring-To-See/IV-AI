@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { EmailSchema, GenderSchema, InstantSchema, LocalDateSchema, PhoneSchema, UrlSchema } from './common';
-import { CategoryIdSchema, MatchIdSchema, PlayerIdSchema, TournamentIdSchema } from './ids';
+import { CategoryIdSchema, CodeRequestIdSchema, MatchIdSchema, MediaIdSchema, PlayerIdSchema, TournamentIdSchema } from './ids';
 import { PairSchema, SideSchema } from './rules';
 import { RoundSchema } from './round';
 
@@ -100,14 +100,25 @@ export const UpdatePlayerInputSchema = z.object({ playerId: PlayerIdSchema, patc
 export const ChangeMobileInputSchema = z.object({ playerId: PlayerIdSchema, mobile: PhoneSchema, reason: z.string().trim().min(3).max(200) });
 export type MyProfile = z.infer<typeof MyProfileSchema>;
 
-/** The mobile is the login and is not editable here. */
+/**
+ * PLAY-045 steps 2 and 4: the logged-in player's new mobile, proven with a code sent to it. Left out, `channel` is
+ * WhatsApp, or SMS when the organiser switched WhatsApp logins off. Resend with `auth.resendCode`.
+ */
+export const RequestMobileChangeInputSchema = z.object({ mobile: PhoneSchema, channel: z.enum(['whatsapp', 'sms']).optional() });
+/** The code sent to the new mobile by `players.requestMobileChange`. */
+export const ConfirmMobileChangeInputSchema = z.object({ requestId: CodeRequestIdSchema, code: z.string().regex(/^\d{6}$/) });
+
+/** The mobile is the login and is not editable here: it changes with `players.requestMobileChange`. */
 export const UpdateMyProfileInputSchema = z
   .object({
     name: PlayerSchema.shape.name,
     area: PlayerSchema.shape.area,
     gender: GenderSchema,
     duprId: PlayerSchema.shape.duprId,
+    /** A URL kept as it is. To set an uploaded photo, send `photoId` instead (not both). */
     photoUrl: PlayerSchema.shape.photoUrl,
+    /** PLAY-045: a `profile_photo` of this player uploaded with `media.upload`; null takes the photo off. Read back as `photoUrl`. */
+    photoId: MediaIdSchema.nullable(),
     email: PlayerContactSchema.shape.email,
     dateOfBirth: PlayerContactSchema.shape.dateOfBirth,
     tshirtSize: PlayerContactSchema.shape.tshirtSize,

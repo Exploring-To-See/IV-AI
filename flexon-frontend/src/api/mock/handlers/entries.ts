@@ -20,6 +20,7 @@ import {
   newTeamEntry,
   openOrder,
   paymentOf,
+  resendPartnerLink,
   reviewCount,
   setStatus,
   settleEntry,
@@ -363,6 +364,12 @@ export const entries: Handlers<'entries'> = {
       ];
     });
     return page([...waiting, ...lineups].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)), input);
+  },
+
+  resendPartnerLink: (input, ctx) => {
+    const entry = requireEntry(ctx, input.entryId);
+    resendPartnerLink(ctx, entry);
+    return entryView(ctx, entry);
   },
 
   checkIn: (input, ctx) => {

@@ -28,7 +28,11 @@ export const PartnerInviteSchema = z.object({
   mobile: PhoneSchema,
   holdUntil: InstantSchema,
   confirmedAt: InstantSchema.nullable(),
+  /** PLAY-046: when the partner link may be sent again, `PARTNER_LINK_RESEND_MINUTES` after the last resend; null: now. */
+  resendAvailableAt: InstantSchema.nullable().default(null),
 });
+/** PLAY-046: the wait after resending a partner link before it can be resent again. */
+export const PARTNER_LINK_RESEND_MINUTES = 10;
 
 /** The most answers one entry form takes (SEC-22): every field and question of the largest form, with room. */
 export const ANSWERS_MAX = 40;

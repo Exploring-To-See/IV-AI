@@ -70,7 +70,7 @@ describe('the mock adapter: every response', () => {
     expect((await must(api.teams.getTable({ tournamentId: 'league1' }))).rows.map((r) => [r.team.name, r.tablePoints]).slice(0, 2)).toEqual([['Salt Lake Smashers', 2], ['New Town Dinks', 2]]);
     expect((await must(api.matches.list({ tournamentId: 'kol26', status: 'live' }))).items.map((m) => m.id)).toEqual(['m101', 'm102', 'm103']);
     expect((await must(api.matches.get({ matchId: 'm101' }))).sideNames).toEqual(['Sen / Mehta', 'Rao / Nair']);
-    expect((await must(api.matches.getFeed({ matchId: 'm101', limit: 10 }))).total).toBe(54);
+    expect((await must(api.matches.getFeed({ matchId: 'm101', limit: 10 }))).total).toBe(55);
     expect((await must(api.matches.getStats({ matchId: 'm101' }))).ralliesWon.reduce((a, b) => a + b)).toBe(54);
     expect((await must(api.matches.listCourts())).map((c) => Object.keys(c))).toEqual(Array(4).fill(['number', 'streamUrl']));
     expect((await must(api.draw.get({ categoryId: 'kol26-md' })))?.status).toBe('confirmed');
@@ -251,6 +251,9 @@ describe('the mock adapter: every response', () => {
     await must(api.alerts.setPush({ subscription: { endpoint: 'https://push.example.com/abc', p256dh: 'key', auth: 'auth' } }));
     expect((await must(api.alerts.notify({ kind: 'receipt', paymentId: 'pay-0057', channel: 'whatsapp' }))).kind).toBe('receipt');
     expect((await must(api.payments.list({}))).total).toBe(6);
+    // PLAY-045: a profile photo.
+    const face = await must(api.media.upload(photo('profile_photo', 'as')));
+    expect((await must(api.players.updateMe({ photoId: face.id }))).player.photoUrl).toBe(face.url);
 
     // Tanvi Shah enters Mixed doubles 3.0 with Aditya Jain: pay, then the partner confirms from the link.
     await mock.player(TANVI);
@@ -263,6 +266,7 @@ describe('the mock adapter: every response', () => {
     expect((await must(api.payments.pay({ orderId: retry.id, method: 'upi' }))).gatewayFeePaise).toBe(3304);
     const token = (await controls.links.partner(checkout.entry.id)) ?? '';
     expect((await must(api.entries.getPartnerInvite({ token }))).partnerName).toBe('Aditya Jain');
+    expect((await must(api.entries.resendPartnerLink({ entryId: checkout.entry.id }))).partnerInvite?.resendAvailableAt).toBe(new Date(Date.parse(await now()) + 10 * MINUTE).toISOString());
     await mock.player(mobileOf('aj'));
     expect((await must(api.entries.confirmPartner({ token }))).status).toBe('pending_review');
     await mock.player(TANVI);
@@ -302,21 +306,25 @@ describe('the mock adapter: every response', () => {
     const pin = await must(api.auth.demoCodeHint({ kind: 'court_pin', court: 1 }));
     expect((await must(api.auth.loginReferee({ court: 1, pin: pin.code }))).court).toBe(1);
     const court = await must(api.scoring.getCourt({ court: 1 }));
-    expect([court.current?.id, court.scorer?.lastSeq]).toEqual(['m101', 53]);
+    expect([court.current?.id, court.scorer?.lastSeq]).toEqual(['m101', 54]);
     await must(api.scoring.heartbeat({ court: 1, deviceId: 'ref-phone-1', queuedCount: 0 }));
     expect((await must(api.scoring.claim({ matchId: 'm101', deviceId: 'ref-phone-1' }))).lockedBy).toMatch(/^lock-/);
-    const rally = { type: 'rally' as const, winner: 0 as const, clientId: 'ref-phone-1:m101:54', seq: 54, at: await now() };
-    expect((await must(api.scoring.submit({ matchId: 'm101', deviceId: 'ref-phone-1', events: [rally] }))).eventCount).toBe(55);
+    const rally = { type: 'rally' as const, winner: 0 as const, clientId: 'ref-phone-1:m101:55', seq: 55, at: await now() };
+    expect((await must(api.scoring.submit({ matchId: 'm101', deviceId: 'ref-phone-1', events: [rally] }))).eventCount).toBe(56);
     expect((await must(api.scoring.describeUndoTo({ matchId: 'm101', from: rally.clientId }))).removedCount).toBe(1);
     expect((await must(api.scoring.release({ matchId: 'm101', deviceId: 'ref-phone-1' }))).lockedBy).toBeNull();
     expect((await refusal(api.scoring.getCourt({ court: 2 }))).code).toBe('forbidden');
     await must(api.auth.logout());
     expect(await must(api.auth.getSession())).toBeNull();
     await loginWithCode(api, { channel: 'whatsapp', mobile: NEW_MOBILE }, 'Rina Shah');
+    // PLAY-045: the new player moves to another mobile with a code sent to it.
+    const change = await must(api.players.requestMobileChange({ mobile: '+919876543219' }));
+    const { code: changeCode } = await must(api.auth.demoCodeHint({ kind: 'login_code', requestId: change.id }));
+    expect((await must(api.players.confirmMobileChange({ requestId: change.id, code: changeCode }))).contact.mobile).toBe('+919876543219');
     await controls.clock.advance(MINUTE);
 
     expect(misfits).toEqual([]);
     expect([...specs.keys()].filter((id) => !succeeded.has(id))).toEqual([]);
-    expect(specs.size).toBe(151);
+    expect(specs.size).toBe(154);
   });
 });

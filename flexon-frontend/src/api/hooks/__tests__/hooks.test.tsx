@@ -271,7 +271,7 @@ describe('useRallyQueue', () => {
     );
     await act(async () => void (await scorer.result.current.tap({ type: 'rally', winner: 0 })));
     await waitFor(() => expect(scorer.result.current.savedCount).toBe(0));
-    expect((await must(mock.api.matches.get({ matchId: 'm101' }))).eventCount).toBe(55);
+    expect((await must(mock.api.matches.get({ matchId: 'm101' }))).eventCount).toBe(56);
 
     await act(async () => mock.controls.network.setOffline(true));
     await waitFor(() => expect(scorer.result.current.status).toBe('offline'));
@@ -291,7 +291,7 @@ describe('useRallyQueue', () => {
         sentCount: 2,
       }),
     );
-    expect((await must(mock.api.matches.get({ matchId: 'm101' }))).eventCount).toBe(57);
+    expect((await must(mock.api.matches.get({ matchId: 'm101' }))).eventCount).toBe(58);
     await scorer.unmount();
   });
 

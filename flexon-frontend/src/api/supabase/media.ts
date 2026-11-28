@@ -15,7 +15,9 @@ import { NotImplemented } from './not-implemented';
  *   team's access on, or `is_organiser()`. Select: anyone (squad photos show on public team pages).
  * - `entry-photos` (private), path `players/{playerId}/{mediaId}.{ext}`. Insert, select and delete: the
  *   player (`my_player_id() = playerId`) or `is_organiser()`. Read through signed URLs only.
- * URLs: public object URLs for the first two buckets (behind the select policy), signed URLs for entry photos.
+ * - `profile-photos`, path `players/{playerId}/{mediaId}.{ext}`. Insert and delete: the player
+ *   (`my_player_id() = playerId`) or `is_organiser()`. Select: anyone (profiles are public).
+ * URLs: public object URLs for the tournament, squad and profile buckets (behind the select policy), signed URLs for entry photos.
  */
 export const media = {
   /**
@@ -25,7 +27,7 @@ export const media = {
    * `Content-Disposition: inline`; entry photos stay in a private bucket behind signed URLs. Writes
    * the object to the purpose's bucket at the path above and inserts the `media` row in one step; answers the
    * row with its URL. Access: per purpose as above (organiser for tournaments, the player for own entry
-   * photos, the owner for own team). Realtime: none (the photo is used by passing its id on).
+   * and profile photos, the owner for own team). Realtime: none (the photo is used by passing its id on).
    */
   upload: () => {
     throw new NotImplemented('media.upload');

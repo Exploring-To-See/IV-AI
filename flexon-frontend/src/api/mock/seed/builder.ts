@@ -33,7 +33,7 @@ import { gatewayFee } from '../../../lib/money';
 
 import { type SeedClock, iso, seedClock, VENUE_TIME_ZONE } from './clock';
 import { buildPeople, ORGANISER, pid, userOf } from './people';
-import { type Random, gamesFor, lcg, rallyEvents, rallyWinners } from './rally';
+import { type Random, gamesFor, lcg, rallyEvents, rallyWinners, withEndChanges } from './rally';
 import type { Seed } from './schema';
 
 export const tid = (id: string): TournamentId => TournamentIdSchema.parse(id);
@@ -275,7 +275,7 @@ export function createBuilder(now: Date) {
       const { events, endMs } = rallyEvents(id, rallyWinners(games, rules, 0, rand), startedAt, rand, span);
       const gamesWon: Pair = [games.filter((g) => g[0] > g[1]).length, games.filter((g) => g[1] > g[0]).length];
       const confirmedAt = iso(endMs + 45_000);
-      seed.logs[id] = events;
+      seed.logs[id] = withEndChanges(id, events, rules, 0);
       Object.assign(match, {
         status: 'completed',
         calledAt: iso(spec.startMs - 5 * MINUTE),
@@ -296,7 +296,7 @@ export function createBuilder(now: Date) {
       // Timed backwards from the snapshot: the last rally is a few seconds old.
       const { events, endMs } = rallyEvents(id, winners, 0, rand);
       const shift = clock.snapshotMs - 20_000 - endMs;
-      seed.logs[id] = events.map((event) => ({ ...event, at: iso(Date.parse(event.at) + shift) }));
+      seed.logs[id] = withEndChanges(id, events.map((event) => ({ ...event, at: iso(Date.parse(event.at) + shift) })), rules, 0);
       Object.assign(match, {
         status: 'live',
         calledAt: iso(shift - 4 * MINUTE),
