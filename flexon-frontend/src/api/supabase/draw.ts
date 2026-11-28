@@ -19,7 +19,9 @@ export const draw = {
     throw new NotImplemented('draw.generate');
   },
   /**
-   * Tables: `entries.seed` (update). Access: organiser role (`is_organiser()`). Realtime: none.
+   * RPC: `set_seeds(category_id, entry_ids)` updates `entries.seed`, refused once `draws.status = 'confirmed'`;
+   * writes `audit_log` (`draw_edit`, seeds before and after). Access: organiser role (`is_organiser()`). Realtime:
+   * `tournament:{tournamentId}` (`updated`).
    */
   setSeeds: () => {
     throw new NotImplemented('draw.setSeeds');

@@ -4,7 +4,7 @@ import type { z } from 'zod';
 import { type ApiError, type Entry, type EntryViewSchema, type ReviewItemSchema, channels } from '../../../contract';
 import { places, promotions } from '../../../lib/entries';
 import { moneyTotals } from '../../../lib/money';
-import { type Ctx, Fail, alertUsers, audit, canSeeEntry, categoryOf, contactOf, emit, entryOf, fail, formOf, includesText, need, page, playerOf, requireEntry, tournamentOf, userOf } from '../ctx';
+import { type Ctx, Fail, alertUsers, audit, canSeeEntry, categoryOf, contactOf, emit, entryOf, fail, formOf, includesText, isOrganiser, need, notStarted, page, playerOf, requireEntry, tournamentOf, userOf } from '../ctx';
 import {
   capture,
   confirmEntry,
@@ -26,7 +26,8 @@ import {
   withdrawEntry,
 } from '../domain/entries';
 import { drawOf } from '../domain/tables';
-import { entryName, entryView, isHoldEnded, limitOf, phaseOf, placeEntries, playerRef, teamRef } from '../views';
+import { entryName, entryView, isCheckedIn, isHoldEnded, limitOf, phaseOf, placeEntries, playerRef, teamRef } from '../views';
+import { venueDate } from '../time';
 
 import type { Handlers } from './types';
 
@@ -62,7 +63,9 @@ export const entries: Handlers<'entries'> = {
       .filter((e) => canSeeEntry(ctx, e))
       .filter((e) => (input.tournamentId === undefined || e.tournamentId === input.tournamentId) && (input.categoryId === undefined || e.categoryId === input.categoryId))
       .filter((e) => (input.status === undefined || e.status === input.status) && (input.playerId === undefined || e.playerIds.includes(input.playerId)))
-      .filter((e) => includesText(`${entryName(db, e)} ${e.playerIds.map((id) => playerOf(db, id).name).join(' ')} ${e.number}`, input.query))
+      // Organisers also find an entry by a player's mobile (the desk, the check-in list).
+      .filter((e) => includesText(`${entryName(db, e)} ${e.playerIds.map((id) => playerOf(db, id).name).join(' ')} ${e.number} ${isOrganiser(ctx) ? e.playerIds.map((id) => db.contacts.find((c) => c.playerId === id)?.mobile ?? '').join(' ') : ''}`, input.query))
+      .filter((e) => input.matchDay === undefined || db.matches.some((m) => m.sides.some((s) => s.entryId === e.id) && venueDate(m.scheduledAt, tournamentOf(db, m.tournamentId).venue.timeZone) === input.matchDay))
       .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
     const { items, ...rest } = page(found, input);
     return { items: items.map((e) => entryView(ctx, e)), ...rest };
@@ -206,11 +209,14 @@ export const entries: Handlers<'entries'> = {
     const gender = category.eligibility === 'women' ? 'F' : 'M';
     const players = isTeam ? [] : input.players.map((person, i) => findOrCreatePlayer(ctx, person, category.eligibility === 'mixed' && i === 1 ? 'F' : gender));
     if (players.some((p) => hasEntryIn(db, p.id, category.id))) fail('duplicate_entry', 'One of these players is already entered in this category', 'players');
+    // ORG-029 step 6: a desk entry may go past the limit, unless the tournament closes a full category.
+    if (formOf(db, tournament.id).controls.whenFull === 'close' && isCategoryFull(db, { tournamentId: tournament.id, categoryId: category.id })) fail('category_full', 'This category is full and set to close when full', 'categoryId');
+    // ORG-077 step 4: a rule may be set aside at the desk only as a confirmed, logged exception.
     const reason = ineligibility(db, category.id, players.map((p) => p.id));
-    if (reason) fail('validation', 'This category does not admit this entry', 'players', { reason });
+    if (reason && !input.allowException) fail('not_eligible', 'This category does not admit this entry: confirm an exception to take it', 'players', { reason });
     const fields = { tournamentId: tournament.id, categoryId: category.id, status: 'pending_payment' as const };
     const entry = isTeam && input.teamName ? newTeamEntry(ctx, fields, input.teamName, null, false).entry : newEntry(ctx, { ...fields, playerIds: players.map((p) => p.id), teamId: null });
-    audit(ctx, 'entry_add', { tournamentId: tournament.id, entryId: entry.id, after: { isPaidAtDesk: input.isPaidAtDesk } });
+    audit(ctx, 'entry_add', { tournamentId: tournament.id, entryId: entry.id, reason: reason ? `Eligibility exception: ${reason}` : null, after: { isPaidAtDesk: input.isPaidAtDesk, ...(reason ? { exception: reason } : {}) } });
     if (input.isPaidAtDesk) {
       capture(ctx, entry, 'desk', null);
       // Paid at the desk is confirmed by the organiser who took it: no second review.
@@ -240,6 +246,8 @@ export const entries: Handlers<'entries'> = {
       if (entry.status === 'pending_partner') admit(ctx, entry);
     }
     if (input.status === 'withdrawn') {
+      // ORG-067 step 5: withdrawing from a category in play needs its reason (injury, retired, no-show).
+      if (!input.reason?.trim() && db.matches.some((m) => notStarted(m) && m.sides.some((s) => s.entryId === entry.id))) fail('validation', 'Give the reason for the withdrawal', 'reason');
       withdrawEntry(ctx, entry, 'withdrawn', input.reason ?? 'Withdrawn by the organiser', input.refund ? 'full' : 'none');
       audit(ctx, 'entry_withdraw', { tournamentId: entry.tournamentId, entryId: entry.id, reason: input.reason ?? null });
     } else if (input.status === 'waitlist' && entry.status !== 'waitlist') {
@@ -336,7 +344,7 @@ export const entries: Handlers<'entries'> = {
     // C-25: a submitted lineup is valid at once; it is listed for oversight until its tie starts.
     const lineups = db.lineups.flatMap((lineup): Item[] => {
       const tie = db.ties.find((t) => t.id === lineup.tieId);
-      if (!tie || !inScope(tie.tournamentId) || ctx.now >= Date.parse(tie.startsAt) || lineup.rejectedAt !== null) return [];
+      if (!tie || !inScope(tie.tournamentId) || ctx.now >= Date.parse(tie.startsAt) || lineup.rejectedAt !== null || lineup.approvedAt !== null) return [];
       const opponent = teamRef(db, tie.teamAId === lineup.teamId ? tie.teamBId : tie.teamAId);
       return [
         {
@@ -355,6 +363,20 @@ export const entries: Handlers<'entries'> = {
       ];
     });
     return page([...waiting, ...lineups].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)), input);
+  },
+
+  checkIn: (input, ctx) => {
+    const entry = entryOf(ctx.db, input.entryId);
+    if (isOver(entry)) fail('invalid_state', 'This entry is withdrawn or rejected');
+    // Safe to repeat: present today stays present, and nothing is logged twice.
+    if (isCheckedIn(ctx, entry) === input.isPresent) return entryView(ctx, entry);
+    const before = { checkedInAt: entry.checkedInAt };
+    entry.checkedInAt = input.isPresent ? ctx.at : null;
+    entry.updatedAt = ctx.at;
+    audit(ctx, 'check_in', { tournamentId: entry.tournamentId, entryId: entry.id, teamId: entry.teamId, before, after: { isPresent: input.isPresent } });
+    emit(ctx, channels.organiserToday, { type: 'board' });
+    emit(ctx, channels.tournament(entry.tournamentId), { type: 'updated', tournamentId: entry.tournamentId });
+    return entryView(ctx, entry);
   },
 
   getSummary: (input, ctx) => {

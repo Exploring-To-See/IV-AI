@@ -37,6 +37,10 @@ function clearFromLineups(ctx: Ctx, team: Team, playerId: string): void {
     const { picks, clearedMatchIds } = removeFromLineup(lineup.picks, playerId);
     if (clearedMatchIds.length === 0) continue;
     lineup.picks = picks;
+    // The lineup has a gap again: incomplete until the owner submits again, and no longer approved.
+    lineup.clearedMatchIds = [...new Set([...lineup.clearedMatchIds, ...clearedMatchIds])];
+    lineup.approvedAt = null;
+    lineup.approvedBy = null;
     alertUsers(ctx, [ownerOf(ctx.db, team.id)], { audience: 'owner', tournamentId: team.tournamentId, body: { kind: 'lineup_incomplete', tieId: tie.id, reason: 'player_removed' }, link: { type: 'tie', tieId: tie.id } });
     emit(ctx, channels.team(team.id), { type: 'lineup', teamId: team.id, tieId: tie.id, standing: lineupStatus(windowOf(ctx, tie).state, true) });
   }
@@ -90,6 +94,14 @@ export const teams: Handlers<'teams'> = {
   get: (input, ctx) => teamView(ctx, teamOf(ctx.db, input.teamId)),
 
   listMine: (_input, ctx) => ctx.db.teams.filter((t) => ownsTeam(ctx, t.id)).map((t) => teamView(ctx, t)),
+
+  listOwnedBy: (input, ctx) => {
+    const { db } = ctx;
+    const player = need(db.players.find((p) => p.id === input.playerId), `player ${input.playerId}`);
+    const user = db.users.find((u) => u.playerId === player.id);
+    const mobile = db.contacts.find((c) => c.playerId === player.id)?.mobile ?? null;
+    return db.teams.filter((t) => t.owner && ((user && t.owner.userId === user.id) || (mobile !== null && t.owner.mobile === mobile))).map((t) => teamView(ctx, t));
+  },
 
   create: (input, ctx) => {
     const { db } = ctx;
@@ -335,7 +347,7 @@ export const teams: Handlers<'teams'> = {
     const squad = team.squad.map((m) => ({ id: m.playerId, playsIn: m.playsIn, eligible: m.inviteStatus === 'confirmed' }));
     const [problem] = validateLineup(input.picks, squad, league.tieMatches);
     if (problem) fail('lineup_invalid', 'This lineup cannot be submitted', problem.matchId, { reason: problem.code, ...(problem.playerId ? { playerId: problem.playerId } : {}) });
-    const lineup = LineupSchema.parse({ tieId: tie.id, teamId: team.id, picks: input.picks, submittedAt: ctx.at, submittedBy: ctx.session?.userId, rejectedAt: null, rejectedReason: null });
+    const lineup = LineupSchema.parse({ tieId: tie.id, teamId: team.id, picks: input.picks, submittedAt: ctx.at, submittedBy: ctx.session?.userId, rejectedAt: null, rejectedReason: null, approvedAt: null, approvedBy: null, clearedMatchIds: [] });
     db.lineups = [...db.lineups.filter((l) => !(l.tieId === tie.id && l.teamId === team.id)), lineup];
     audit(ctx, 'lineup_submit', { tournamentId: tie.tournamentId, tieId: tie.id, teamId: team.id });
     // Only this team's channel hears of it: nothing reaches the other team before the start.
@@ -350,8 +362,25 @@ export const teams: Handlers<'teams'> = {
     if (windowOf(ctx, tie).state !== 'open') fail('window_closed', 'A lineup can be sent back only while its window is open');
     lineup.rejectedAt = ctx.at;
     lineup.rejectedReason = input.reason;
+    lineup.approvedAt = null;
+    lineup.approvedBy = null;
     audit(ctx, 'lineup_reject', { tournamentId: tie.tournamentId, tieId: tie.id, teamId: lineup.teamId, reason: input.reason });
     alertUsers(ctx, [ownerOf(ctx.db, lineup.teamId)], { audience: 'owner', tournamentId: tie.tournamentId, body: { kind: 'lineup_rejected', tieId: tie.id, reason: input.reason }, link: { type: 'tie', tieId: tie.id } });
+    emit(ctx, channels.team(lineup.teamId), { type: 'lineup', teamId: lineup.teamId, tieId: tie.id, standing: 'submitted' });
+    emitReviews(ctx);
+    return lineup;
+  },
+
+  approveLineup: (input, ctx) => {
+    const tie = tieOf(ctx.db, input.tieId);
+    const lineup = need(lineupOf(ctx, tie.id, input.teamId), 'lineup');
+    if (lineup.approvedAt !== null) return lineup;
+    if (windowOf(ctx, tie).state === 'closed') fail('window_closed', 'The tie has started: its lineup stands as it is');
+    if (lineup.rejectedAt !== null) fail('lineup_invalid', 'This lineup was sent back: the owner submits it again first', undefined, { reason: 'rejected' });
+    if (lineup.clearedMatchIds.length > 0) fail('lineup_invalid', 'A picked player left the squad: the owner submits the lineup again first', lineup.clearedMatchIds[0], { reason: 'player_removed' });
+    lineup.approvedAt = ctx.at;
+    lineup.approvedBy = ctx.session?.userId ?? null;
+    audit(ctx, 'lineup_approve', { tournamentId: tie.tournamentId, tieId: tie.id, teamId: lineup.teamId });
     emit(ctx, channels.team(lineup.teamId), { type: 'lineup', teamId: lineup.teamId, tieId: tie.id, standing: 'submitted' });
     emitReviews(ctx);
     return lineup;

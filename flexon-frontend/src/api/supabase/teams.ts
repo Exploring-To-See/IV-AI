@@ -160,4 +160,19 @@ export const teams = {
   getTable: () => {
     throw new NotImplemented('teams.getTable');
   },
+  /**
+   * Tables: `teams` where `owner_user_id` is the player's user or `owner_mobile` is the player's `player_contacts.mobile`.
+   * Access: organiser role (`is_organiser()`). Realtime: `team:{teamId}`.
+   */
+  listOwnedBy: () => {
+    throw new NotImplemented('teams.listOwnedBy');
+  },
+  /**
+   * RPC: `approve_lineup(tie_id, team_id)` sets `lineups.approved_at`, `approved_by` (refused while `cleared_match_ids` is
+   * not empty); writes `audit_log` (`lineup_approve`). Access: organiser role (`is_organiser()`). Realtime:
+   * `organiser:entries` (`review`); `team:{teamId}` (`lineup`).
+   */
+  approveLineup: () => {
+    throw new NotImplemented('teams.approveLineup');
+  },
 } satisfies TeamsApi;

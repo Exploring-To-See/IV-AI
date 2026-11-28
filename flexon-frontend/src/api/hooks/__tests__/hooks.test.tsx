@@ -18,6 +18,7 @@ import {
   useApiInfiniteQuery,
   useApiMutation,
   useApiQuery,
+  useCourtMatch,
   useFollows,
   useRallyQueue,
   useSession,
@@ -356,3 +357,31 @@ describe('useRallyQueue', () => {
     uuid.mockRestore();
   });
 });
+
+describe('useCourtMatch', () => {
+  it('keeps the court\'s match on the device, so the scorer opens after a reload with no signal', async () => {
+    const mock = createTestMock();
+    await mock.referee(1);
+    const storage = createMemoryStorage();
+    const mount = () => {
+      const queryClient = createQueryClient();
+      made.push(queryClient);
+      const wrapper = ({ children }: { children: ReactNode }) => (
+        <ApiProvider client={mock.client} storage={storage} queryClient={queryClient}>
+          {children}
+        </ApiProvider>
+      );
+      return renderHook(() => useCourtMatch(1), { wrapper });
+    };
+    const first = await mount();
+    await waitFor(() => expect(first.result.current).toMatchObject({ isCached: false, match: { id: 'm101' } }));
+    await first.unmount();
+    // The reload: a new page, the same device, no signal.
+    mock.controls.network.setOffline(true);
+    const second = await mount();
+    await waitFor(() => expect(second.result.current).toMatchObject({ isCached: true, match: { id: 'm101', status: 'live' } }));
+    await second.unmount();
+    mock.controls.network.setOffline(false);
+  });
+});
+

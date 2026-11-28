@@ -19,10 +19,10 @@ import {
 import type { MatchEvent, MatchResult, ScheduleSlot } from '../../../contract/rules';
 import { rateMatch } from '../../../lib/rating';
 import { moveSlot } from '../../../lib/schedule';
-import { mergeQueue, replay, undo, undoTo } from '../../../lib/scoring';
+import { describeUndo, mergeQueue, replay, undo, undoTo, withdrawalResult } from '../../../lib/scoring';
 import { lineupStatus } from '../../../lib/window';
 
-import { type Ctx, actorOf, alertMatch, alertUsers, audit, emit, fail, followersOf, logOf, notStarted, ownerOf, tournamentOf, usersOfPlayers } from '../ctx';
+import { type Ctx, actorOf, alertMatch, alertUsers, audit, emit, fail, followersOf, isOnCourt, logOf, notStarted, ownerOf, tournamentOf, usersOfPlayers } from '../ctx';
 import type { Db } from '../db';
 import { MINUTE, iso } from '../time';
 import { scoreOf, windowOf } from '../views';
@@ -39,7 +39,8 @@ export const SCORER_LOCK_MS = 60_000;
 export function courtState(ctx: Ctx, court: number): { state: In<typeof CourtStateSchema>; match: Match | null; next: Match | null } {
   const { db } = ctx;
   const waiting = db.matches.filter((m) => m.court === court && notStarted(m)).sort((a, b) => Date.parse(a.scheduledAt) - Date.parse(b.scheduledAt));
-  const live = db.matches.find((m) => m.court === court && m.status === 'live');
+  // A suspended match keeps its court (ORG-075): the board shows it where it stopped.
+  const live = db.matches.find((m) => m.court === court && isOnCourt(m));
   if (live) return { state: scoreOf(db, live).matchOver ? 'awaiting_confirm' : 'live', match: live, next: waiting[0] ?? null };
   const called = waiting.find((m) => m.calledAt !== null);
   if (called) return { state: 'called', match: called, next: waiting.find((m) => m !== called) ?? null };
@@ -89,10 +90,10 @@ export function lockTie(ctx: Ctx, tie: Tie): void {
 
 export function startMatch(ctx: Ctx, match: Match, firstServer: Side, court: number = match.court): void {
   const { db } = ctx;
-  if (match.status === 'live') return;
+  if (isOnCourt(match)) return;
   if (match.status === 'completed') fail('invalid_state', 'This match is already completed');
   if (!db.courts.some((c) => c.number === court)) fail('not_found', `There is no court ${court}`);
-  const busy = db.matches.find((m) => m.status === 'live' && m.court === court);
+  const busy = db.matches.find((m) => isOnCourt(m) && m.court === court);
   if (busy) fail('conflict', `Court ${court} has a live match`, 'court', { matchId: busy.id });
   const tournament = tournamentOf(db, match.tournamentId);
   const tie = db.ties.find((t) => t.id === match.tieId);
@@ -166,6 +167,7 @@ function emitScore(ctx: Ctx, match: Match, score: MatchState, eventCount: number
 export function applyScore(ctx: Ctx, match: Match, events: readonly ScoreEvent[], actor: AuditEntry['actor'] = actorOf(ctx)): void {
   const { db } = ctx;
   if (match.status === 'completed') fail('match_locked', 'The result is confirmed: only an organiser can correct it');
+  if (match.status === 'suspended') fail('invalid_state', 'Play is suspended: the organiser resumes it', undefined, { reason: 'suspended' });
   if (match.status !== 'live') fail('invalid_state', 'Only a live match can be scored');
   const track = trackOf(db, match.id);
   const options = { firstServer: match.firstServer };
@@ -187,16 +189,17 @@ export function applyScore(ctx: Ctx, match: Match, events: readonly ScoreEvent[]
       fail('sequence_gap', `Send the events again from number ${storedSeq + 1}`, 'events', { lastSeq: storedSeq });
     }
     if (event.type === 'undo') {
-      const lastRally = [...log].reverse().find((e) => e.type === 'rally');
-      if (lastRally?.clientId !== event.undoes) fail('invalid_state', 'Only the last rally can be undone', 'events');
+      // D-E26: Undo takes back the last event of any kind; the device names the one it means.
+      const last = describeUndo(log, match.rules, SIDE_LETTERS, options).event;
+      if (last?.clientId !== event.undoes) fail('invalid_state', 'Only the last event can be undone', 'events');
       log = undo(log);
       state = replay(log, match.rules, options).final;
       audit(ctx, 'undo', { ...refs, after: { undoes: event.undoes } }, actor);
       emitScore(ctx, match, state, log.length, null);
     } else if (event.type === 'undo_to') {
-      // Case 3-26: every rally from `from` on goes; time-outs, penalties and the other events stay.
-      const index = log.findIndex((e) => e.clientId === event.from && e.type === 'rally');
-      if (index === -1) fail('invalid_state', 'There is no such rally to undo to', 'events');
+      // Case 3-26, D-E26: the chosen event and every rally after it go; time-outs and penalties taken meanwhile stay.
+      const index = log.findIndex((e) => e.clientId === event.from);
+      if (index === -1) fail('invalid_state', 'There is no such event to undo to', 'events');
       log = undoTo(log, index);
       state = replay(log, match.rules, options).final;
       audit(ctx, 'undo', { ...refs, after: { undoesFrom: event.from } }, actor);
@@ -225,6 +228,9 @@ export function applyScore(ctx: Ctx, match: Match, events: readonly ScoreEvent[]
   emit(ctx, channels.tournament(match.tournamentId), { type: 'match', tournamentId: match.tournamentId, matchId: match.id, status: 'live', score: state });
   if (state.matchOver !== wasOver) emitCourt(ctx, match.court);
 }
+
+/** Names are not needed to know which event Undo takes; the engine wants them for its sentence. */
+const SIDE_LETTERS = ['A', 'B'] as const;
 
 // ---------- result ----------
 
@@ -300,7 +306,7 @@ export function voidMatch(ctx: Ctx, match: Match): void {
 }
 
 /** Locks a result (L-12): a referee's confirm or an organiser's walkover. */
-export function completeMatch(ctx: Ctx, match: Match, result: MatchResult, how: { action: 'confirm' | 'walkover' | 'forfeit'; by: string; reason?: string; actor?: AuditEntry['actor'] }): void {
+export function completeMatch(ctx: Ctx, match: Match, result: MatchResult, how: { action: 'confirm' | 'walkover' | 'forfeit' | 'entry_withdraw'; by: string; reason?: string; actor?: AuditEntry['actor'] }): void {
   match.status = 'completed';
   match.completedAt = ctx.at;
   match.result = { ...result, walkoverReason: how.reason ?? null, confirmedAt: ctx.at, confirmedBy: how.by };
@@ -309,6 +315,21 @@ export function completeMatch(ctx: Ctx, match: Match, result: MatchResult, how: 
   emit(ctx, channels.match(match.id), { type: 'status', matchId: match.id, status: 'completed', at: ctx.at });
   afterResult(ctx, match, null, false);
   emitCourt(ctx, match.court);
+}
+
+/**
+ * ORG-067, 23.B.4: an entry withdrawn from a category in play gives up its matches that have not started: each is
+ * completed as a withdrawal (0–0 games, the other side through, no rating moves), so it leaves the court board and
+ * Up next and cannot be started. A match on court is left to the referee (retirement). Its table rows go (D-21).
+ */
+export function withdrawFromMatches(ctx: Ctx, entryId: string, reason: string): number {
+  // shortcut: a knockout match whose other side is not decided yet keeps the withdrawn entry until it is; set the side by hand.
+  const remaining = ctx.db.matches.filter((m) => notStarted(m) && m.sides.some((s) => s.entryId === entryId) && m.sides.every((s) => s.entryId !== null));
+  for (const match of remaining) {
+    const side = match.sides[0].entryId === entryId ? 0 : 1;
+    completeMatch(ctx, match, withdrawalResult(side === 0 ? 1 : 0, match.rules, reason), { action: 'entry_withdraw', by: actorOf(ctx).name, reason });
+  }
+  return remaining.length;
 }
 
 /** An organiser's correction: the match stays completed, the old and new scores are kept, everything recomputes. */
@@ -334,8 +355,8 @@ const slotOf = (db: Db, match: Match, startsAt = match.scheduledAt, court = matc
 /** The match that makes a slot impossible: its court is taken then, or one of its players is on another court (D-C10). */
 export function slotClash(db: Db, match: Match, to: { scheduledAt: string; court: number }, ignore: readonly string[] = []): { matchId: string; reason: 'court' | 'player' } | null {
   const others = db.matches.filter((m) => m.id !== match.id && m.status !== 'completed' && !ignore.includes(m.id));
-  if (match.status === 'live') {
-    const live = others.find((m) => m.status === 'live' && m.court === to.court);
+  if (isOnCourt(match)) {
+    const live = others.find((m) => isOnCourt(m) && m.court === to.court);
     return live ? { matchId: live.id, reason: 'court' } : null;
   }
   const { clashes } = moveSlot([slotOf(db, match), ...others.map((m) => slotOf(db, m))], match.id, { startsAt: to.scheduledAt, court: to.court });
@@ -404,7 +425,7 @@ export function moveMatch(ctx: Ctx, match: Match, to: { scheduledAt: string; cou
   if (tie) return moveTie(ctx, tie, tieTarget(tie, match, to), reason);
   if (match.scheduledAt === to.scheduledAt && match.court === to.court) return;
   if (!db.courts.some((c) => c.number === to.court)) fail('not_found', `There is no court ${to.court}`);
-  if (match.status === 'live' && match.scheduledAt !== to.scheduledAt) fail('invalid_state', 'A live match can only change court');
+  if (isOnCourt(match) && match.scheduledAt !== to.scheduledAt) fail('invalid_state', 'A live match can only change court');
   const clash = slotClash(db, match, to);
   if (clash) fail('schedule_clash', 'That slot is taken', clash.reason === 'court' ? 'court' : 'scheduledAt', clash);
   const from = { scheduledAt: match.scheduledAt, court: match.court };
@@ -444,7 +465,7 @@ export function previewMove(ctx: Ctx, match: Match, to: { scheduledAt: string; c
     };
   }
   const isChange = match.scheduledAt !== to.scheduledAt || match.court !== to.court;
-  if (match.status === 'live' && match.scheduledAt !== to.scheduledAt) fail('invalid_state', 'A live match can only change court');
+  if (isOnCourt(match) && match.scheduledAt !== to.scheduledAt) fail('invalid_state', 'A live match can only change court');
   const people = new Set([...usersOfPlayers(db, match.sides.flatMap((s) => s.playerIds)), ...followersOf(db, match)]);
   return { isChange, clash: isChange ? slotClash(db, match, to) : null, alertCount: isChange ? people.size : 0, tie: null };
 }

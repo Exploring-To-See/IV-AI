@@ -87,7 +87,8 @@ export const schedule: Handlers<'schedule'> = {
     if (tournament.schedulePublishedAt !== null) fail('invalid_state', 'The schedule is already published: move matches one by one');
     if (!isDrawDone(db, tournament)) fail('invalid_state', 'Confirm the draw of every category first');
     const fixtures = fixturesOf(ctx, tournament);
-    const minRestMinutes = input.minRestMinutes ?? 10;
+    // G-14: the tournament's format sets the rest for a build that does not say (0 to 60 minutes; 10 when neither does).
+    const minRestMinutes = input.minRestMinutes ?? tournament.format.minRestMinutes ?? 10;
     const built = buildSchedule(fixtures, { days: daysOf(tournament, input.firstMatchTime), matchMinutes: input.matchMinutes, courts: tournament.courtCount, minRestMinutes });
     const slots = built.slots.flatMap((slot): Slot[] => {
       const fixture = fixtures.find((f) => f.id === slot.fixtureId);

@@ -44,4 +44,26 @@ export const players = {
   updateMe: () => {
     throw new NotImplemented('players.updateMe');
   },
+  /**
+   * View: `player_directory` (`players` joined with `player_contacts`), searched by name, mobile or area. Access: organiser
+   * role only (`is_organiser()`); `player_contacts` has no other select policy. Realtime: none.
+   */
+  listAll: () => {
+    throw new NotImplemented('players.listAll');
+  },
+  /**
+   * Tables: `players`, `player_contacts` (only the fields sent), `users.name`; writes `audit_log` (`player_edit`) with
+   * before and after. Access: organiser role (`is_organiser()`). Realtime: none.
+   */
+  update: () => {
+    throw new NotImplemented('players.update');
+  },
+  /**
+   * Edge Function: `change-mobile` checks no other `player_contacts.mobile` has the number (`conflict`), updates
+   * `player_contacts.mobile`, `users.mobile` and the auth identity, ends that user's sessions, writes `audit_log`
+   * (`player_edit`, reason). Access: organiser role (`is_organiser()`). Realtime: none.
+   */
+  changeMobile: () => {
+    throw new NotImplemented('players.changeMobile');
+  },
 } satisfies PlayersApi;

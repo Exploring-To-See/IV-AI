@@ -92,4 +92,19 @@ export const tournaments = {
   cancel: () => {
     throw new NotImplemented('tournaments.cancel');
   },
+  /**
+   * RPC: `announcement_audience(tournament_id, category_ids)` counts the distinct users of `entries` (not withdrawn or
+   * rejected) and `follows` of the tournament or the chosen categories. Access: organiser role (`is_organiser()`). Realtime: none.
+   */
+  previewAnnouncement: () => {
+    throw new NotImplemented('tournaments.previewAnnouncement');
+  },
+  /**
+   * Edge Function: `announce` inserts one `alerts` row (`kind = 'announcement'`) for each user of the same audience as
+   * `previewAnnouncement`, sends browser push to their `push_subscriptions`, writes `audit_log` (`announcement`). Never
+   * writes `outbox` (C-22). Access: organiser role (`is_organiser()`). Realtime: `alerts:{userId}` (`alert`).
+   */
+  announce: () => {
+    throw new NotImplemented('tournaments.announce');
+  },
 } satisfies TournamentsApi;

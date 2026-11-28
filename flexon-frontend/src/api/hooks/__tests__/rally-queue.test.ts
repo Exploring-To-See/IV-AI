@@ -180,4 +180,31 @@ describe('the offline rally queue', () => {
     const done = await queue.confirm();
     expect(done.ok && done.data.status).toBe('completed');
   });
+
+  it('keeps the saved log through an offline reload: Undo names and takes the last event of any kind, Undo to names queued rallies', async () => {
+    const { mock, open, queue, state } = await setUp();
+    mock.controls.network.setOffline(true);
+    await queue.tap({ type: 'rally', winner: 0 });
+    await queue.tap({ type: 'rally', winner: 1 });
+    await queue.tap({ type: 'timeout', side: 0 });
+    await until(() => state().status === 'offline');
+    const reloaded = open();
+    await reloaded.start();
+    const after = reloaded.getState();
+    expect([after.savedCount, after.saved.map((e) => e.type), after.log.length]).toEqual([3, ['rally', 'rally', 'timeout'], 57]);
+    // D-E26: the time-out is the last event, so Undo names it and takes it, not the rally before it.
+    expect(reloaded.describeUndo(['Sen / Mehta', 'Rao / Nair'])?.event.type).toBe('timeout');
+    expect((await reloaded.undo()).ok).toBe(true);
+    expect(reloaded.getState().saved.map((e) => e.type)).toEqual(['rally', 'rally']);
+    const firstQueued = reloaded.getState().saved[0]?.clientId ?? '';
+    expect(reloaded.describeUndoTo(firstQueued)?.removedCount).toBe(2);
+  });
+
+  it('previews a tap on the score the scorer shows, without saving it', async () => {
+    const { queue, state } = await setUp();
+    const shown = state().score;
+    const foul = queue.preview({ type: 'penalty', side: 1, level: 'technical_foul', reason: 'Abuse of equipment' });
+    expect(foul?.penalties.length).toBe((shown?.penalties.length ?? 0) + 1);
+    expect([state().savedCount, state().score]).toEqual([0, shown]);
+  });
 });

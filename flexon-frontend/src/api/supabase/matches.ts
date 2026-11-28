@@ -107,4 +107,27 @@ export const matches = {
   awardMatchForfeit: () => {
     throw new NotImplemented('matches.awardMatchForfeit');
   },
+  /**
+   * RPC: `suspend_match(id, reason)` sets `matches.status = 'suspended'`, `suspended_at`, `suspended_reason`; writes
+   * `audit_log` (`match_suspend`); `submit-score` refuses events while suspended. Access: organiser role (`is_organiser()`).
+   * Realtime: `match:{matchId}` and `court:{n}` (`status`, `suspension`); `tournament:{tournamentId}` (`match`).
+   */
+  suspend: () => {
+    throw new NotImplemented('matches.suspend');
+  },
+  /**
+   * RPC: `resume_match(id)` sets `status = 'live'` and clears the suspension; writes `audit_log` (`match_resume`).
+   * Access: organiser role (`is_organiser()`). Realtime: as `suspend`.
+   */
+  resume: () => {
+    throw new NotImplemented('matches.resume');
+  },
+  /**
+   * RPC: `extend_call(id, extended_minutes, reason)` sets `matches.call_extended_minutes` while `status = 'called'`;
+   * the forfeit offers come from the window engine's `forfeitState` with `extendedMinutes`. Writes `audit_log`
+   * (`call_extend`). Access: organiser role (`is_organiser()`). Realtime: `organiser:today` (`board`); `match:{matchId}`.
+   */
+  extendCall: () => {
+    throw new NotImplemented('matches.extendCall');
+  },
 } satisfies MatchesApi;

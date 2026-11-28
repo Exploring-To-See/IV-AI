@@ -21,6 +21,8 @@ import {
   AddOrganiserInputSchema,
   AddSquadPlayerInputSchema,
   AlertFilterSchema,
+  AnnouncementInputSchema,
+  AnnouncementResultSchema,
   AlertSchema,
   type ApiError,
   type ApiErrorCode,
@@ -31,6 +33,8 @@ import {
   BuildScheduleInputSchema,
   CancelTournamentInputSchema,
   CategoryRefInputSchema,
+  ChangeMobileInputSchema,
+  CheckInInputSchema,
   type ChannelEvent,
   type ChannelName,
   ClaimScorerInputSchema,
@@ -46,6 +50,7 @@ import {
   CreateTeamInputSchema,
   DayBoardInputSchema,
   DayBoardSchema,
+  ExtendCallInputSchema,
   DecideEntriesInputSchema,
   DecideEntriesResultSchema,
   DeclineRefundInputSchema,
@@ -118,6 +123,10 @@ import {
   type RealtimeStatus,
   ReceiptSchema,
   RefereeLoginInputSchema,
+  MarkEnquiriesReadInputSchema,
+  NewEnquiryCountSchema,
+  OwnedTeamsInputSchema,
+  PlayerDirectoryFilterSchema,
   RefundFilterSchema,
   RefundQuoteSchema,
   RefundSchema,
@@ -134,6 +143,7 @@ import {
   ScheduleDraftSchema,
   ScorerInputSchema,
   ScorerStateSchema,
+  ServerClockSchema,
   SessionSchema,
   SetEntriesClosedInputSchema,
   SetKnockoutSideInputSchema,
@@ -148,6 +158,7 @@ import {
   StartMatchInputSchema,
   SubmitLineupInputSchema,
   SubmitScoreInputSchema,
+  SuspendMatchInputSchema,
   SwapDrawInputSchema,
   SwitchRoleInputSchema,
   TeamRefInputSchema,
@@ -168,6 +179,7 @@ import {
   UpdateFormInputSchema,
   UpdateLoginCodeSettingsInputSchema,
   UpdateMyProfileInputSchema,
+  UpdatePlayerInputSchema,
   UpdateSquadPlayerInputSchema,
   UpdateStreamsInputSchema,
   UpdateTeamInputSchema,
@@ -274,6 +286,13 @@ export const apiSpec = {
     publishResults: write(TournamentRefInputSchema, TournamentViewSchema, organiser, ['invalid_state']),
     /** Cancels a tournament; paid entries get a refund request. Organiser only. */
     cancel: write(CancelTournamentInputSchema, TournamentViewSchema, organiser, ['invalid_state']),
+    /** How many people `announce` with the same input would reach (ORG-074 preview); nothing is sent. Organiser only. */
+    previewAnnouncement: read(AnnouncementInputSchema, AnnouncementResultSchema, organiser),
+    /**
+     * Sends the organiser's message as an alert to the entered players and followers of the tournament, or of
+     * the chosen categories (ORG-074). In-site and browser alerts only; nothing goes to the outbox (C-22). Logged. Organiser only.
+     */
+    announce: write(AnnouncementInputSchema, AnnouncementResultSchema, organiser),
   },
 
   entries: {
@@ -300,8 +319,12 @@ export const apiSpec = {
     confirmPartner: write(PartnerTokenInputSchema, EntryViewSchema, player, ['invalid_state', 'not_eligible', 'duplicate_entry']),
     /** "Partners wanted": players who asked the organiser for a partner, when the tournament allows it. */
     listPartnerRequests: read(paged(PartnerRequestFilterSchema.shape), pageOf(PartnerRequestSchema), anyone),
-    /** A desk sign-up; it may go past the category limit, and is taken until the category's draw is confirmed. Organiser only. */
-    addAtDesk: write(DeskEntryInputSchema, EntryViewSchema, organiser, ['duplicate_entry', 'invalid_state']),
+    /**
+     * A desk sign-up, taken until the category's draw is confirmed. It may go past the category limit unless the
+     * tournament closes a full category (`category_full`). An entry the category's eligibility does not admit is
+     * `not_eligible` unless `allowException`, which is logged. Each player's mobile gets the confirmation. Organiser only.
+     */
+    addAtDesk: write(DeskEntryInputSchema, EntryViewSchema, organiser, ['duplicate_entry', 'invalid_state', 'category_full', 'not_eligible']),
     /** Changes the partner or the status of an entry; `withdrawn` with `refund` also creates the refund. Organiser only. */
     edit: write(EditEntryInputSchema, EntryViewSchema, organiser, ['invalid_state', 'duplicate_entry', 'category_full']),
     /**
@@ -318,6 +341,11 @@ export const apiSpec = {
     listReviews: read(paged(MoneyScopeSchema.shape), pageOf(ReviewItemSchema), organiser),
     /** The Entries tiles and bars for one tournament or all open ones (C-28). Organiser only. */
     getSummary: read(MoneyScopeSchema, EntriesSummarySchema, organiser),
+    /**
+     * Match-day check-in (ORG-070): marks an entry present at the desk today, or takes it back. It changes no
+     * result and starts no clock; both are logged. Safe to repeat. Organiser only.
+     */
+    checkIn: write(CheckInInputSchema, EntryViewSchema, organiser, ['invalid_state']),
   },
 
   players: {
@@ -333,6 +361,15 @@ export const apiSpec = {
     getMe: read(None, MyProfileSchema, player),
     /** Changes the logged-in player's details; only the fields sent change. The mobile is not editable. Player: own. */
     updateMe: write(UpdateMyProfileInputSchema, MyProfileSchema, player),
+    /** The organiser's players directory (ORG-064): every profile with its private details, by name, mobile or area. Organiser only. */
+    listAll: read(paged(PlayerDirectoryFilterSchema.shape), pageOf(MyProfileSchema), organiser),
+    /** Changes a player's details; only the fields sent change; the old and new values are logged. Organiser only. */
+    update: write(UpdatePlayerInputSchema, MyProfileSchema, organiser),
+    /**
+     * Gives a player a new login mobile with a reason (ORG-064 step 4): the old number no longer logs in, and the
+     * change is logged. A mobile another player has is `conflict`. Safe to repeat. Organiser only.
+     */
+    changeMobile: write(ChangeMobileInputSchema, MyProfileSchema, organiser, ['conflict']),
   },
 
   teams: {
@@ -342,6 +379,8 @@ export const apiSpec = {
     get: read(TeamRefInputSchema, TeamViewSchema, anyone),
     /** The teams the logged-in owner's mobile is registered for. Owner: own teams. */
     listMine: read(None, z.array(TeamViewSchema), owner),
+    /** The teams a player owns, by their account or the mobile the organiser registered (the players directory). Organiser only. */
+    listOwnedBy: read(OwnedTeamsInputSchema, z.array(TeamViewSchema), organiser),
     /** Adds a team, with or without an owner. Organiser only. */
     create: write(CreateTeamInputSchema, TeamViewSchema, organiser, ['conflict', 'category_full']),
     /** Changes a team's name or crest. Owner: own team. Organiser: any. */
@@ -382,6 +421,11 @@ export const apiSpec = {
     submitLineup: write(SubmitLineupInputSchema, LineupSchema, owner, ['window_closed', 'lineup_invalid', 'access_paused']),
     /** Sends a lineup back while the window is open; the owner is alerted (C-25). Organiser only. */
     rejectLineup: write(RejectLineupInputSchema, LineupSchema, organiser, ['window_closed']),
+    /**
+     * Approves a submitted lineup (C-25 oversight): it leaves "To review" and is logged. An incomplete lineup (a
+     * player left the squad) is `lineup_invalid`. Safe to repeat. Organiser only.
+     */
+    approveLineup: write(TieTeamInputSchema, LineupSchema, organiser, ['lineup_invalid', 'window_closed']),
     /** The league table, computed from tie results (C-30), with the tie-break order in use (D-21); a withdrawn team is listed last, `removed`. */
     getTable: read(TournamentRefInputSchema, LeagueTableSchema, anyone),
   },
@@ -432,6 +476,18 @@ export const apiSpec = {
     awardMatchForfeit: write(ForfeitInputSchema, MatchViewSchema, organiser, ['invalid_state']),
     /** Corrects the games of a completed match with a reason; standings and bracket follow; the change is logged (L-12). Organiser only. */
     correctResult: write(CorrectResultInputSchema, MatchViewSchema, organiser, ['invalid_state']),
+    /**
+     * Stops play on a live match with a reason (ORG-075, 21.H): status `suspended`, the score, server and time-outs
+     * kept; the scorer takes no tap and the result cannot be confirmed. Safe to repeat. Organiser only.
+     */
+    suspend: write(SuspendMatchInputSchema, MatchViewSchema, organiser, ['invalid_state']),
+    /** Resumes a suspended match: `live` again from the same score, server and time-outs. Safe to repeat. Organiser only. */
+    resume: write(MatchRefInputSchema, MatchViewSchema, organiser, ['invalid_state']),
+    /**
+     * Extends the late-arrival clock of a called match (D-22, 16.M): both forfeit steps move to `extendedMinutes`
+     * after their usual time, and the extension is logged. Only while the match is `called`. Organiser only.
+     */
+    extendCall: write(ExtendCallInputSchema, MatchViewSchema, organiser, ['invalid_state']),
   },
 
   scoring: {
@@ -472,8 +528,8 @@ export const apiSpec = {
     get: read(CategoryRefInputSchema, DrawViewSchema.nullable(), anyone),
     /** Makes a new draft draw from the confirmed entries and their seeds; `thirdPlace` adds a third-place match or a consolation bracket (15.B.2). Organiser only. */
     generate: write(GenerateDrawInputSchema, DrawViewSchema, organiser, ['invalid_state']),
-    /** Sets the seeding order used by the next `generate`. Organiser only. Safe to repeat. */
-    setSeeds: write(SetSeedsInputSchema, DrawViewSchema.nullable(), organiser),
+    /** Sets the seeding order used by the next `generate`, and the entries' `seed`; logged. Refused once the draw is confirmed. Organiser only. Safe to repeat. */
+    setSeeds: write(SetSeedsInputSchema, DrawViewSchema.nullable(), organiser, ['invalid_state']),
     /** Swaps two entries of a draft draw. Organiser only. */
     swap: write(SwapDrawInputSchema, DrawViewSchema, organiser, ['invalid_state']),
     /** Confirms the draw; standings and bracket appear. Organiser only. Safe to repeat. */
@@ -600,8 +656,10 @@ export const apiSpec = {
   enquiries: {
     /** Sends an enquiry from Builds, Events or Venues (L-01). Anyone; limited per device. Safe to repeat: the same `clientId` is saved once. */
     create: write(CreateEnquiryInputSchema, EnquirySchema, anyone),
-    /** The enquiries received, newest first. Organiser only. */
+    /** The enquiries received, newest first; `isNew` until an organiser marks them read. Organiser only. */
     list: read(paged(EnquiryFilterSchema.shape), pageOf(EnquirySchema), organiser),
+    /** Marks enquiries read, so they are no longer `isNew`; answers how many are still new. Safe to repeat. Organiser only. */
+    markRead: write(MarkEnquiriesReadInputSchema, NewEnquiryCountSchema, organiser),
   },
 
   audit: {
@@ -638,6 +696,11 @@ export const apiSpec = {
     getDayBoard: read(DayBoardInputSchema, DayBoardSchema, organiser),
     /** Only the "needs you" list, for the badge. Organiser only. */
     listNeedsYou: read(None, z.array(NeedsYouItemSchema), organiser),
+  },
+
+  system: {
+    /** The backend's clock and the venue's day: views count down and say "today" from this, not the device's clock. */
+    now: read(None, ServerClockSchema, anyone),
   },
 } as const satisfies Record<string, Record<string, MethodSpec>>;
 
@@ -689,6 +752,7 @@ export type EnquiriesApi = Namespace<ApiSpec['enquiries']>;
 export type AuditApi = Namespace<ApiSpec['audit']>;
 export type MediaApi = Namespace<ApiSpec['media']>;
 export type OrganiserApi = Namespace<ApiSpec['organiser']>;
+export type SystemApi = Namespace<ApiSpec['system']>;
 
 export interface ApiClient {
   /** Which adapter this is. Views do not branch on it; demo helpers key off `auth.demoCodeHint` being there. */
@@ -709,5 +773,6 @@ export interface ApiClient {
   readonly audit: AuditApi;
   readonly media: MediaApi;
   readonly organiser: OrganiserApi;
+  readonly system: SystemApi;
   readonly realtime: RealtimeApi;
 }

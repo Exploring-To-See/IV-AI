@@ -1,7 +1,7 @@
 /** The referee's scorer (L-12, state machine 6): one device at a time, idempotent events, confirm locks the result. */
 import { type DeviceId, type Match, channels } from '../../../contract';
 import { describeUndoTo, resultOf } from '../../../lib/scoring';
-import { type Ctx, audit, emit, fail, logOf, matchOf, need, requireCourt } from '../ctx';
+import { type Ctx, audit, emit, fail, isOnCourt, logOf, matchOf, need, requireCourt } from '../ctx';
 import { applyScore, completeMatch, courtState, holderOf, scorerState } from '../domain/play';
 import { matchView, refereeConnection, scoreOf } from '../views';
 
@@ -24,7 +24,8 @@ export const scoring: Handlers<'scoring'> = {
     requireCourt(ctx, input.court);
     const court = need(ctx.db.courts.find((c) => c.number === input.court), `court ${input.court}`);
     const { match, next } = courtState(ctx, court.number);
-    const current = match?.status === 'live' ? match : null;
+    // A suspended match is still the court's current match: the scorer shows it, stopped (ORG-075).
+    const current = match && isOnCourt(match) ? match : null;
     // A match that is called to the court and not started is what comes next.
     const upcoming = match && !current ? match : next;
     return {
@@ -39,7 +40,7 @@ export const scoring: Handlers<'scoring'> = {
   claim: (input, ctx) => {
     const match = matchOf(ctx.db, input.matchId);
     requireCourt(ctx, match.court);
-    if (match.status !== 'live') fail('invalid_state', 'Only a live match can be scored');
+    if (!isOnCourt(match)) fail('invalid_state', 'Only a live match can be scored');
     const held = holderOf(ctx, match.id);
     if (held !== null && held !== input.deviceId) {
       // Only an organiser takes the scorer from a device that holds it; the referee's device is told.
@@ -64,10 +65,11 @@ export const scoring: Handlers<'scoring'> = {
     const match = matchOf(ctx.db, input.matchId);
     requireCourt(ctx, match.court);
     const log = logOf(ctx.db, match.id);
-    const index = log.findIndex((e) => e.clientId === input.from && e.type === 'rally');
-    if (index === -1) fail('not_found', 'There is no such rally in this match');
-    const { calls, text } = describeUndoTo(log, index, match.rules, { firstServer: match.firstServer });
-    return { removedCount: log.slice(index).filter((e) => e.type === 'rally').length, calls, text };
+    // D-E26: any event of the log can be the one to undo to.
+    const index = log.findIndex((e) => e.clientId === input.from);
+    if (index === -1) fail('not_found', 'There is no such event in this match');
+    const { rallies, removed, calls, text } = describeUndoTo(log, index, match.rules, { firstServer: match.firstServer });
+    return { removedCount: rallies + (removed === null ? 0 : 1), calls, text };
   },
 
   submit: (input, ctx) => {
@@ -83,6 +85,7 @@ export const scoring: Handlers<'scoring'> = {
     const match = matchOf(ctx.db, input.matchId);
     requireCourt(ctx, match.court);
     if (match.status === 'completed') return matchView(ctx, match);
+    if (match.status === 'suspended') fail('invalid_state', 'Play is suspended: the organiser resumes it first', undefined, { reason: 'suspended' });
     if (match.status !== 'live') fail('invalid_state', 'Only a live match can be confirmed');
     const result = resultOf(scoreOf(ctx.db, match)) ?? fail('invalid_state', 'The match is not over yet');
     requireScorer(ctx, match, input.deviceId);

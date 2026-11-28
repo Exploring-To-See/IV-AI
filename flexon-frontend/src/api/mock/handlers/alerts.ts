@@ -18,7 +18,7 @@ function followsOf(ctx: Ctx): Follows {
 }
 
 /** Follows a match, or a tournament in whole or by category: following more never loses what was followed. */
-function add(ctx: Ctx, follows: Follows, input: { type: 'match'; matchId: string } | { type: 'tournament'; tournamentId: string; categories: 'all' | string[] }): void {
+function add(ctx: Ctx, follows: Follows, input: { type: 'match'; matchId: string } | { type: 'tournament'; tournamentId: string; categories: 'all' | string[]; mode?: 'add' | 'set' | undefined }): void {
   if (input.type === 'match') {
     const match = matchOf(ctx.db, input.matchId);
     if (!follows.matchIds.includes(match.id)) follows.matchIds.push(match.id);
@@ -28,6 +28,8 @@ function add(ctx: Ctx, follows: Follows, input: { type: 'match'; matchId: string
   const wanted = input.categories === 'all' ? 'all' : input.categories.map((id) => need(tournament.categories.find((c) => c.id === id), `category ${id}`).id);
   const current = follows.tournaments.find((t) => t.tournamentId === tournament.id);
   if (!current) follows.tournaments.push({ tournamentId: tournament.id, categories: wanted });
+  // `set`: exactly these categories, so narrowing a follow is one call.
+  else if (input.mode === 'set') current.categories = wanted;
   else if (wanted === 'all' || current.categories === 'all') current.categories = 'all';
   else current.categories = [...new Set([...current.categories, ...wanted])];
 }

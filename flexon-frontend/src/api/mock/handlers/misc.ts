@@ -3,7 +3,7 @@ import type { z } from 'zod';
 
 import { type CourtBoardSchema, EnquirySchema, channels } from '../../../contract';
 import { daySummary } from '../../../lib/schedule';
-import { emit, need, nextId, notStarted, page } from '../ctx';
+import { audit as log, emit, isOnCourt, need, nextId, notStarted, page } from '../ctx';
 import { needsYou } from '../domain/board';
 import { courtState } from '../domain/play';
 import { daysBetween, venueDate } from '../time';
@@ -25,7 +25,22 @@ export const enquiries: Handlers<'enquiries'> = {
     return enquiry;
   },
 
-  list: (input, ctx) => page(ctx.db.enquiries.filter((e) => input.pillar === undefined || e.pillar === input.pillar), input),
+  list: (input, ctx) => page(ctx.db.enquiries.filter((e) => (input.pillar === undefined || e.pillar === input.pillar) && (input.isNew === undefined || e.isNew === input.isNew)), input),
+
+  markRead: (input, ctx) => {
+    const read = ctx.db.enquiries.filter((e) => e.isNew && (input.enquiryIds === 'all' || input.enquiryIds.includes(e.id)));
+    for (const enquiry of read) enquiry.isNew = false;
+    const [first] = read;
+    if (first) {
+      log(ctx, 'enquiry_read', { after: { enquiryIds: read.map((e) => e.id) } });
+      emit(ctx, channels.organiserEntries, { type: 'enquiry', enquiryId: first.id });
+    }
+    return { newCount: ctx.db.enquiries.filter((e) => e.isNew).length };
+  },
+};
+
+export const system: Handlers<'system'> = {
+  now: (_input, ctx) => ({ now: ctx.at, venueDate: venueDate(ctx.now, ctx.db.anchor.timeZone), timeZone: ctx.db.anchor.timeZone }),
 };
 
 export const audit: Handlers<'audit'> = {
@@ -62,7 +77,7 @@ export const organiser: Handlers<'organiser'> = {
       date,
       tournaments,
       tournamentId: chosen,
-      summary: daySummary(mine.map((m) => ({ id: m.id, status: m.status === 'completed' ? ('done' as const) : m.status === 'live' ? ('live' as const) : ('upcoming' as const), startsAt: m.scheduledAt, court: m.court })), ctx.at),
+      summary: daySummary(mine.map((m) => ({ id: m.id, status: m.status === 'completed' ? ('done' as const) : isOnCourt(m) ? ('live' as const) : ('upcoming' as const), startsAt: m.scheduledAt, court: m.court })), ctx.at),
       courts: db.courts.map((court): z.input<typeof CourtBoardSchema> => {
         const { state, match, next } = courtState(ctx, court.number);
         return {

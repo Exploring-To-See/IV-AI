@@ -5,6 +5,7 @@ export { queryKeys } from './keys';
 export type { InputOf, OutputOf } from './keys';
 export { useFollows, useSession } from './session';
 export { useRallyQueue } from './rally-queue';
+export { useCourtMatch } from './court-cache';
 export type { QueueStatus, RallyQueueState, Tap } from './rally-queue';
 /** Photos (D-25): resize on the device, then `useApiMutation('media', 'upload')` with the result. */
 export { COVER_ASPECT, centredCrop, resizeImage } from '../media/resize';

@@ -1,6 +1,6 @@
 /** Public profiles (never a mobile, email or date of birth) and the logged-in player's own profile. */
-import type { Player } from '../../../contract';
-import { type Ctx, categoryOf, contactOf, includesText, need, page, playerName, playerOf, tournamentOf } from '../ctx';
+import type { Player, PlayerContact } from '../../../contract';
+import { type Ctx, audit, categoryOf, contactOf, fail, includesText, need, page, playerName, playerOf, tournamentOf } from '../ctx';
 import { isOver } from '../domain/entries';
 import { photoUrlOf } from '../domain/media';
 import { playerView, resultsOf } from '../views';
@@ -15,6 +15,19 @@ const shown = (ctx: Ctx) => {
   const { player, contact } = myProfile(ctx);
   return { player: { ...player, photoUrl: photoUrlOf(ctx.db, player.photoUrl) }, contact };
 };
+
+/** A profile with its private details, the photo as its URL: what the player and organisers read. */
+const profileOf = (ctx: Ctx, player: Player) => ({ player: { ...player, photoUrl: photoUrlOf(ctx.db, player.photoUrl) }, contact: contactOf(ctx.db, player.id) });
+
+/** Puts the fields sent onto the profile and its contact; the account's name follows the profile's. */
+function patchProfile(ctx: Ctx, player: Player, contact: PlayerContact, input: { email?: string | null | undefined } & Record<string, unknown>): void {
+  const { email, dateOfBirth, tshirtSize, club, emergencyContact, ...profile } = input;
+  Object.assign(player, Object.fromEntries(Object.entries(profile).filter(([, value]) => value !== undefined)));
+  Object.assign(contact, Object.fromEntries(Object.entries({ email, dateOfBirth, tshirtSize, club, emergencyContact }).filter(([, value]) => value !== undefined)));
+  if (email !== undefined) contact.emailVerifiedAt = null;
+  const user = ctx.db.users.find((u) => u.playerId === player.id);
+  if (user) user.name = player.name;
+}
 
 const REACHED = { final: 'final', semi_final: 'semi_final', quarter_final: 'quarter_final', knockout: 'group', group: 'group', tie: 'group' } as const;
 const DEPTH = ['group', 'quarter_final', 'semi_final', 'final'] as const;
@@ -92,12 +105,52 @@ export const players: Handlers<'players'> = {
 
   updateMe: (input, ctx) => {
     const { player, contact } = myProfile(ctx);
-    const { email, dateOfBirth, tshirtSize, club, emergencyContact, ...profile } = input;
-    Object.assign(player, Object.fromEntries(Object.entries(profile).filter(([, value]) => value !== undefined)));
-    Object.assign(contact, Object.fromEntries(Object.entries({ email, dateOfBirth, tshirtSize, club, emergencyContact }).filter(([, value]) => value !== undefined)));
-    if (email !== undefined) contact.emailVerifiedAt = null;
-    const user = ctx.db.users.find((u) => u.id === ctx.session?.userId);
-    if (user) user.name = player.name;
+    patchProfile(ctx, player, contact, input);
     return shown(ctx);
+  },
+
+  listAll: (input, ctx) => {
+    const { db } = ctx;
+    const found = db.players
+      .filter((p) => {
+        // A mobile is found by its digits however it is typed ("98300 12345", "+91 98300 12345").
+        const digits = input.query?.replace(/\D/g, '') ?? '';
+        const mobile = db.contacts.find((c) => c.playerId === p.id)?.mobile ?? '';
+        return includesText(`${p.name} ${p.area}`, input.query) || (digits.length >= 4 && mobile.includes(digits));
+      })
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    const { items, ...rest } = page(found, input);
+    return { items: items.map((p) => profileOf(ctx, p)), ...rest };
+  },
+
+  update: (input, ctx) => {
+    const player = playerOf(ctx.db, input.playerId);
+    const contact = contactOf(ctx.db, player.id);
+    const keys = Object.keys(input.patch).filter((key) => (input.patch as Record<string, unknown>)[key] !== undefined);
+    const pick = (from: Record<string, unknown>) => Object.fromEntries(keys.map((key) => [key, from[key] ?? null]));
+    const before = pick({ ...player, ...contact });
+    patchProfile(ctx, player, contact, input.patch);
+    audit(ctx, 'player_edit', { before: JSON.parse(JSON.stringify(before)), after: JSON.parse(JSON.stringify(pick({ ...player, ...contact }))), reason: null });
+    return profileOf(ctx, player);
+  },
+
+  changeMobile: (input, ctx) => {
+    const { db } = ctx;
+    const player = playerOf(db, input.playerId);
+    const contact = contactOf(db, player.id);
+    if (contact.mobile === input.mobile) return profileOf(ctx, player);
+    if (db.contacts.some((c) => c.mobile === input.mobile) || db.users.some((u) => u.mobile === input.mobile && u.playerId !== player.id)) fail('conflict', 'Another player has this mobile number', 'mobile');
+    const old = contact.mobile;
+    contact.mobile = input.mobile;
+    // Not verified until the player logs in with it; the old number no longer logs in to this account.
+    contact.mobileVerifiedAt = null;
+    const user = db.users.find((u) => u.playerId === player.id);
+    if (user) {
+      user.mobile = input.mobile;
+      for (const role of ['player', 'owner'] as const) if (db.runtime.sessions[role]?.userId === user.id) delete db.runtime.sessions[role];
+    }
+    for (const team of db.teams) if (team.owner && old !== null && team.owner.mobile === old) team.owner.mobile = input.mobile;
+    audit(ctx, 'player_edit', { reason: input.reason, before: { mobile: old }, after: { mobile: input.mobile } });
+    return profileOf(ctx, player);
   },
 };

@@ -2,7 +2,7 @@
 import { type Category, CategorySchema, type Champion, type Tournament, TournamentSchema, channels } from '../../../contract';
 import { defaultRules } from '../../../lib/scoring';
 import { tieResult } from '../../../lib/standings';
-import { type Ctx, alertUsers, audit, emit, fail, formOf, notStarted, page, tournamentFollowers, tournamentOf } from '../ctx';
+import { type Ctx, alertUsers, audit, emit, fail, formOf, need, notStarted, ownerOf, page, tournamentFollowers, tournamentOf, usersOfEntry } from '../ctx';
 import { isOver, withdrawEntry } from '../domain/entries';
 import { isTournamentPhoto, setTournamentPhotos } from '../domain/media';
 import { bracketOf, drawOf, groupTables, leagueTable, playoffTies } from '../domain/tables';
@@ -48,6 +48,24 @@ function championsOf(ctx: Ctx, tournament: Tournament): Champion[] {
     return entry ? [{ categoryId: category.id, entryId: entry.id, playerIds: entry.playerIds, teamId: entry.teamId }] : [];
   });
 }
+
+/**
+ * Who hears from the organiser about a tournament or some of its categories: the people of every entry that is
+ * still in (owners of league teams in the owner view), and the followers of the tournament or of those categories.
+ */
+function audienceOf(ctx: Ctx, tournament: Tournament, categoryIds: 'all' | readonly string[]): { players: string[]; owners: string[] } {
+  const { db } = ctx;
+  const chosen = categoryIds === 'all' ? null : categoryIds.map((id) => need(tournament.categories.find((c) => c.id === id), `category ${id}`).id as string);
+  const inScope = (categoryId: string) => chosen === null || chosen.includes(categoryId);
+  const entries = db.entries.filter((e) => e.tournamentId === tournament.id && inScope(e.categoryId) && !isOver(e));
+  const owners = new Set(entries.flatMap((e) => ownerOf(db, e.teamId) ?? []));
+  const followers = db.follows
+    .filter((f) => f.tournaments.some((t) => t.tournamentId === tournament.id && (chosen === null || t.categories === 'all' || t.categories.some((id) => chosen.includes(id)))))
+    .map((f) => f.userId);
+  const players = new Set([...entries.filter((e) => !e.teamId).flatMap((e) => usersOfEntry(db, e)), ...followers]);
+  return { players: [...players], owners: [...owners] };
+}
+const recipients = (audience: { players: string[]; owners: string[] }) => new Set([...audience.players, ...audience.owners]).size;
 
 export const tournaments: Handlers<'tournaments'> = {
   list: (input, ctx) => {
@@ -125,7 +143,7 @@ export const tournaments: Handlers<'tournaments'> = {
     const { db } = ctx;
     const tournament = tournamentOf(db, input.tournamentId);
     const { patch } = input;
-    const before = { name: tournament.name, startsOn: tournament.startsOn, endsOn: tournament.endsOn, courtCount: tournament.courtCount, format: tournament.format };
+    const before = { name: tournament.name, venueName: tournament.venue.name, startsOn: tournament.startsOn, endsOn: tournament.endsOn, courtCount: tournament.courtCount, format: tournament.format };
     // What is still free (state machine 1): the draw's numbers until a draw is confirmed; courts and dates until the schedule is published.
     const hasDraw = db.draws.some((d) => d.tournamentId === tournament.id && d.status === 'confirmed') || db.ties.some((t) => t.tournamentId === tournament.id);
     const format = patch.format;
@@ -151,7 +169,15 @@ export const tournaments: Handlers<'tournaments'> = {
       venue: { ...tournament.venue, name: patch.venueName ?? tournament.venue.name },
     } satisfies Partial<Tournament>);
     setTournamentPhotos(ctx, tournament, patch, 'patch.');
-    audit(ctx, 'tournament_edit', { tournamentId: tournament.id, before, after: { name: tournament.name, startsOn: tournament.startsOn, endsOn: tournament.endsOn, courtCount: tournament.courtCount, format: tournament.format } });
+    audit(ctx, 'tournament_edit', { tournamentId: tournament.id, before, after: { name: tournament.name, venueName: tournament.venue.name, startsOn: tournament.startsOn, endsOn: tournament.endsOn, courtCount: tournament.courtCount, format: tournament.format } });
+    // ORG-076: new dates (a postponement) reach everyone entered and every follower.
+    if (before.startsOn !== tournament.startsOn || before.endsOn !== tournament.endsOn) {
+      const people = audienceOf(ctx, tournament, 'all');
+      const body = { kind: 'tournament_dates' as const, from: { startsOn: before.startsOn, endsOn: before.endsOn }, to: { startsOn: tournament.startsOn, endsOn: tournament.endsOn } };
+      const link = { type: 'tournament' as const, tournamentId: tournament.id };
+      alertUsers(ctx, people.players, { audience: 'player', tournamentId: tournament.id, body, link });
+      alertUsers(ctx, people.owners, { audience: 'owner', tournamentId: tournament.id, body, link });
+    }
     updated(ctx, tournament);
     return tournamentView(ctx, tournament);
   },
@@ -254,5 +280,21 @@ export const tournaments: Handlers<'tournaments'> = {
     audit(ctx, 'tournament_cancel', { tournamentId: tournament.id, reason: input.reason });
     updated(ctx, tournament);
     return tournamentView(ctx, tournament);
+  },
+
+  previewAnnouncement: (input, ctx) => ({ recipientCount: recipients(audienceOf(ctx, tournamentOf(ctx.db, input.tournamentId), input.categoryIds)), isSent: false }),
+
+  announce: (input, ctx) => {
+    const tournament = tournamentOf(ctx.db, input.tournamentId);
+    const people = audienceOf(ctx, tournament, input.categoryIds);
+    const body = { kind: 'announcement' as const, message: input.message };
+    const link = { type: 'tournament' as const, tournamentId: tournament.id };
+    const categoryId = input.categoryIds !== 'all' && input.categoryIds.length === 1 ? input.categoryIds[0] : null;
+    // C-22: an alert in the web app and the browser only; nothing goes to the WhatsApp outbox.
+    alertUsers(ctx, people.players, { audience: 'player', tournamentId: tournament.id, categoryId, body, link });
+    alertUsers(ctx, people.owners, { audience: 'owner', tournamentId: tournament.id, categoryId, body, link });
+    const recipientCount = recipients(people);
+    audit(ctx, 'announcement', { tournamentId: tournament.id, after: { message: input.message, categoryIds: input.categoryIds, recipientCount } });
+    return { recipientCount, isSent: true };
   },
 };

@@ -99,7 +99,9 @@ describe('the mock adapter: every response', () => {
     const added = await must(api.setup.addOrganiser({ name: 'R. Das', email: 'r.das@flexonventures.in' }));
     expect(await must(api.setup.listOrganisers())).toHaveLength(2);
     await must(api.setup.removeOrganiser({ userId: added.userId }));
-    expect((await must(api.enquiries.list({}))).total).toBe(1);
+    expect((await must(api.enquiries.list({ isNew: true }))).total).toBe(1);
+    expect((await must(api.enquiries.markRead({ enquiryIds: 'all' }))).newCount).toBe(0);
+    expect((await must(api.system.now())).timeZone).toBe('Asia/Kolkata');
     expect((await must(api.audit.list({ action: 'move' }))).total).toBe(2);
     const board = await must(api.organiser.getDayBoard({}));
     expect([board.tournamentId, board.summary.played, board.summary.total, board.courts.map((c) => c.state)]).toEqual(['kol26', 19, 42, ['live', 'live', 'live', 'free']]);
@@ -180,6 +182,24 @@ describe('the mock adapter: every response', () => {
     await at('12:51');
     expect((await must(api.matches.awardGameForfeit({ matchId: 'm110', side: 1, reason: 'Not at the court' }))).score.gamesWon).toEqual([1, 0]);
     expect((await must(api.matches.awardMatchForfeit({ matchId: 'm107', side: 0, reason: 'Not at the court' }))).result?.outcome).toBe('match_forfeit');
+
+    // D-26 and the running tabs: announcements, check-in, suspension, an extended call, the players directory.
+    const announcement = { tournamentId: 'kol26', categoryIds: ['kol26-md'], message: 'Play resumes at 2:00 PM after the rain' };
+    const audience = (await must(api.tournaments.previewAnnouncement(announcement))).recipientCount;
+    expect(audience).toBeGreaterThan(0);
+    expect(await must(api.tournaments.announce(announcement))).toEqual({ recipientCount: audience, isSent: true });
+    const waiting = await must(api.matches.get({ matchId: 'm108' }));
+    expect((await must(api.entries.checkIn({ entryId: waiting.sides[0].entryId ?? '', isPresent: true }))).isCheckedIn).toBe(true);
+    expect((await must(api.matches.get({ matchId: 'm108' }))).checkIn).toEqual([true, false]);
+    expect((await must(api.matches.suspend({ matchId: 'm101', reason: 'Rain' }))).status).toBe('suspended');
+    expect((await must(api.matches.resume({ matchId: 'm101' }))).status).toBe('live');
+    await must(api.matches.call({ matchId: 'm108' }));
+    expect((await must(api.matches.extendCall({ matchId: 'm108', extendedMinutes: 5, reason: 'Stuck in traffic' }))).callExtendedMinutes).toBe(5);
+    const kiran = (await must(api.players.listAll({ query: 'Kiran Das' }))).items[0];
+    expect(kiran?.contact.mobile).toBe('+919876500016');
+    expect((await must(api.players.update({ playerId: 'as', patch: { area: 'New Town' } }))).player.area).toBe('New Town');
+    expect((await must(api.players.changeMobile({ playerId: kiran?.player.id ?? '', mobile: '+919876500018', reason: 'New number' }))).contact.mobile).toBe('+919876500018');
+    expect((await must(api.teams.listOwnedBy({ playerId: 'as' }))).map((t) => t.name)).toEqual(['Salt Lake Smashers']);
 
     // The league.
     const team = await must(api.teams.create({ tournamentId: 'league1', name: 'Behala Bangers', owner: { name: 'Nita Roy', mobile: '+919876500021' } }));
@@ -273,6 +293,7 @@ describe('the mock adapter: every response', () => {
     const picks = { md: ['as', 'km'], wd: ['ab', 'ir'], xd: ['nb', 'kp'] };
     expect((await must(api.teams.submitLineup({ tieId: 'tie-03', teamId: 'team-sls', picks }))).picks).toEqual(picks);
     await mock.as('organiser');
+    expect((await must(api.teams.approveLineup({ tieId: 'tie-03', teamId: 'team-sls' }))).approvedAt).not.toBeNull();
     expect((await must(api.teams.rejectLineup({ tieId: 'tie-03', teamId: 'team-sls', reason: 'Wrong pair listed' }))).rejectedReason).toBe('Wrong pair listed');
 
     // ---------- a referee: court and PIN, own court only ----------
@@ -294,6 +315,6 @@ describe('the mock adapter: every response', () => {
 
     expect(misfits).toEqual([]);
     expect([...specs.keys()].filter((id) => !succeeded.has(id))).toEqual([]);
-    expect(specs.size).toBe(138);
+    expect(specs.size).toBe(151);
   });
 });

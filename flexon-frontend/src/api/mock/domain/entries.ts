@@ -28,6 +28,8 @@ import type { Db } from '../db';
 import { HOUR, iso } from '../time';
 import { isEntryPaid, limitOf, placeEntries } from '../views';
 
+import { withdrawFromMatches } from './play';
+
 export { ineligibility } from '../views';
 
 /** An entry is over once it is withdrawn or rejected. */
@@ -71,11 +73,23 @@ function activateTeam(ctx: Ctx, entry: Entry): void {
   emit(ctx, channels.team(team.id), { type: 'access', teamId: team.id, isAccessOn: true });
 }
 
+/** The mobiles an entry's messages go to: the account that made it, and every player in it (a desk entry's players, ORG-029). */
+function mobilesOf(db: Db, entry: Entry): string[] {
+  const maker = db.users.find((u) => u.id === entry.createdBy)?.mobile;
+  const players = entry.playerIds.map((id) => db.contacts.find((c) => c.playerId === id)?.mobile);
+  return [...new Set([maker, ...players].flatMap((mobile) => mobile ?? []))];
+}
+
 export function confirmEntry(ctx: Ctx, entry: Entry): void {
   setStatus(ctx, entry, 'confirmed');
   activateTeam(ctx, entry);
-  const user = ctx.db.users.find((u) => u.id === entry.createdBy);
-  if (user?.mobile) notify(ctx, { kind: 'entry_confirmation', channel: 'whatsapp', to: user.mobile, entryId: entry.id });
+  for (const mobile of mobilesOf(ctx.db, entry)) notify(ctx, { kind: 'entry_confirmation', channel: 'whatsapp', to: mobile, entryId: entry.id });
+}
+
+/** PLAY-032 step 5: the entry is in and waits (for the partner or the organiser's review); the maker hears so. */
+function tellReceived(ctx: Ctx, entry: Entry): void {
+  const mobile = ctx.db.users.find((u) => u.id === entry.createdBy)?.mobile;
+  if (mobile) notify(ctx, { kind: 'entry_received', channel: 'whatsapp', to: mobile, entryId: entry.id });
 }
 
 /**
@@ -90,9 +104,14 @@ export function settleEntry(ctx: Ctx, entry: Entry): void {
     // The place is held from now (state machine 3, "Paid"), also for an entry promoted from the waitlist.
     entry.partnerInvite.holdUntil = iso(ctx.now + controls.partnerHoldHours * HOUR);
     notify(ctx, { kind: 'partner_link', channel: 'whatsapp', to: entry.partnerInvite.mobile, entryId: entry.id });
-  } else if (entry.wantsPartner && entry.playerIds.length < 2) setStatus(ctx, entry, 'pending_partner', 'nobody');
-  else if (controls.approval === 'manual') setStatus(ctx, entry, 'pending_review', 'nobody');
-  else confirmEntry(ctx, entry);
+    tellReceived(ctx, entry);
+  } else if (entry.wantsPartner && entry.playerIds.length < 2) {
+    setStatus(ctx, entry, 'pending_partner', 'nobody');
+    tellReceived(ctx, entry);
+  } else if (controls.approval === 'manual') {
+    setStatus(ctx, entry, 'pending_review', 'nobody');
+    tellReceived(ctx, entry);
+  } else confirmEntry(ctx, entry);
   emitPlaces(ctx, entry);
   emitReviews(ctx);
 }
@@ -215,6 +234,8 @@ export function withdrawEntry(ctx: Ctx, entry: Entry, status: 'withdrawn' | 'rej
     else if (due.mode === 'organiser_decides') requestRefund(ctx, payment, 0, reason);
   }
   for (const [token, entryId] of Object.entries(db.runtime.partnerTokens)) if (entryId === entry.id) delete db.runtime.partnerTokens[token];
+  // ORG-067: withdrawn from a category in play, its matches still to play are withdrawn too (a cancelled tournament plays none).
+  if (status === 'withdrawn' && categoryOf(db, entry.categoryId).tournament.status !== 'cancelled') withdrawFromMatches(ctx, entry.id, reason);
   emitPlaces(ctx, entry);
   emitReviews(ctx);
 }

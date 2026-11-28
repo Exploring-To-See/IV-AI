@@ -4,7 +4,7 @@
 
 Every view of the web app reads and writes through one typed client, `ApiClient` (`src/api/client.ts`), with two adapters: the mock (in memory, seeded with the Kolkata data) and Supabase (a stub: every method signed and documented, none written yet). This file lists every method and realtime channel with its request and response shapes. The Zod schemas in `src/contract` are the source of truth; this file is generated from them, and a test fails when it is out of date.
 
-137 methods in 16 namespaces, 1 mock-only method, 6 realtime channel families, 319 schemas, 34 error codes.
+150 methods in 17 namespaces, 1 mock-only method, 6 realtime channel families, 335 schemas, 34 error codes.
 
 ## Conventions
 
@@ -69,6 +69,8 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `tournaments.setEntriesClosed` | write | organiser | SetEntriesClosedInput | TournamentView | `invalid_state` |
 | `tournaments.publishResults` | write | organiser | TournamentRefInput | TournamentView | `invalid_state` |
 | `tournaments.cancel` | write | organiser | CancelTournamentInput | TournamentView | `invalid_state` |
+| `tournaments.previewAnnouncement` | read | organiser | AnnouncementInput | AnnouncementResult |  |
+| `tournaments.announce` | write | organiser | AnnouncementInput | AnnouncementResult |  |
 
 - **`tournaments.list`** Every published tournament, newest first; each with places, entry state and the caller's action summary.
   - Backend: Tables: `tournaments`, `categories`, `entries`, `follows`, `media`, `tournament_photos`. RPC `tournament_views(filter, cursor, limit)` computes places, entry phase, the caller's action, the photo URLs and the link paths. Access: RLS select for anyone where `published_at` is set. Realtime: `tournament:{tournamentId}` (`updated`, `places`).
@@ -94,25 +96,30 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: RPC: `publish_results(id)` checks every match is completed, sets `status`, `results_published_at` and `champions`; alerts followers; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`updated`); `alerts:{userId}`.
 - **`tournaments.cancel`** Cancels a tournament; paid entries get a refund request. Organiser only.
   - Backend: RPC: `cancel_tournament(id, reason)` sets `status`, creates `refunds` for paid entries; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`updated`); `organiser:entries` (`refund`).
+- **`tournaments.previewAnnouncement`** How many people `announce` with the same input would reach (ORG-074 preview); nothing is sent. Organiser only.
+  - Backend: RPC: `announcement_audience(tournament_id, category_ids)` counts the distinct users of `entries` (not withdrawn or rejected) and `follows` of the tournament or the chosen categories. Access: organiser role (`is_organiser()`). Realtime: none.
+- **`tournaments.announce`** Sends the organiser's message as an alert to the entered players and followers of the tournament, or of the chosen categories (ORG-074). In-site and browser alerts only; nothing goes to the outbox (C-22). Logged. Organiser only.
+  - Backend: Edge Function: `announce` inserts one `alerts` row (`kind = 'announcement'`) for each user of the same audience as `previewAnnouncement`, sends browser push to their `push_subscriptions`, writes `audit_log` (`announcement`). Never writes `outbox` (C-22). Access: organiser role (`is_organiser()`). Realtime: `alerts:{userId}` (`alert`).
 
 ### entries
 
 | Method | Kind | Who | Input | Output | Adds errors |
 |---|---|---|---|---|---|
-| `entries.list` | read | player, owner, organiser | { tournamentId?: TournamentId; categoryId?: CategoryId; status?: EntryState; playerId?: PlayerId; query?: string } & PageRequest | Page<EntryView> |  |
+| `entries.list` | read | player, owner, organiser | { tournamentId?: TournamentId; categoryId?: CategoryId; status?: EntryState; playerId?: PlayerId; query?: string; matchDay?: LocalDate } & PageRequest | Page<EntryView> |  |
 | `entries.get` | read | player, owner, organiser | EntryRefInput | EntryView |  |
 | `entries.create` | write | player | CreateEntryInput | EntryCheckout | `entries_closed`, `category_full`, `duplicate_entry`, `not_eligible` |
 | `entries.withdraw` | write | player, owner | WithdrawEntryInput | EntryView | `invalid_state` |
 | `entries.getPartnerInvite` | read | anyone | PartnerTokenInput | PartnerInviteView |  |
 | `entries.confirmPartner` | write | player | PartnerTokenInput | EntryView | `invalid_state`, `not_eligible`, `duplicate_entry` |
 | `entries.listPartnerRequests` | read | anyone | { tournamentId: TournamentId; categoryId?: CategoryId } & PageRequest | Page<PartnerRequest> |  |
-| `entries.addAtDesk` | write | organiser | DeskEntryInput | EntryView | `duplicate_entry`, `invalid_state` |
+| `entries.addAtDesk` | write | organiser | DeskEntryInput | EntryView | `duplicate_entry`, `invalid_state`, `category_full`, `not_eligible` |
 | `entries.edit` | write | organiser | EditEntryInput | EntryView | `invalid_state`, `duplicate_entry`, `category_full` |
 | `entries.decide` | write | organiser | DecideEntriesInput | DecideEntriesResult |  |
 | `entries.promote` | write | organiser | EntryRefInput | EntryView | `invalid_state`, `category_full` |
 | `entries.pair` | write | organiser | PairEntriesInput | EntryView | `invalid_state`, `not_eligible` |
 | `entries.listReviews` | read | organiser | { tournamentId?: TournamentId } & PageRequest | Page<ReviewItem> |  |
 | `entries.getSummary` | read | organiser | MoneyScope | EntriesSummary |  |
+| `entries.checkIn` | write | organiser | CheckInInput | EntryView | `invalid_state` |
 
 - **`entries.list`** Player: own entries. Owner: the entries of own teams. Organiser: every entry, with filters.
   - Backend: Tables: `entries`, `entry_players`, `players`, `teams`, `categories`. RPC `entry_views(filter, cursor, limit)`. Access: RLS: a player's own entries (`created_by = auth.uid()` or a row in `entry_players`), an owner's team entries (`owns_team(team_id)`), every row for the organiser role (`is_organiser()`). Realtime: `organiser:entries` (`review`).
@@ -128,8 +135,8 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: RPC: `confirm_partner(token)` checks the hold, the caller's verified mobile against the invite and duplicates; adds the `entry_players` row and moves the entry on. Access: player role; the caller's mobile must be the invited one. Realtime: `organiser:entries` (`review`); `alerts:{userId}`.
 - **`entries.listPartnerRequests`** "Partners wanted": players who asked the organiser for a partner, when the tournament allows it.
   - Backend: Tables: `entries` (where `wants_partner`), `players`. View `partner_requests` with no contact fields. Access: RLS select for anyone, only while `registration_forms.allows_partner_requests`. Realtime: `tournament:{tournamentId}` (`updated`).
-- **`entries.addAtDesk`** A desk sign-up; it may go past the category limit, and is taken until the category's draw is confirmed. Organiser only.
-  - Backend: RPC: `add_desk_entry(input)` inserts `players` as needed, `entries`, `entry_players` and, when paid, a `payments` row with the method `desk`; queues the confirmation in `outbox`; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`places`).
+- **`entries.addAtDesk`** A desk sign-up, taken until the category's draw is confirmed. It may go past the category limit unless the tournament closes a full category (`category_full`). An entry the category's eligibility does not admit is `not_eligible` unless `allowException`, which is logged. Each player's mobile gets the confirmation. Organiser only.
+  - Backend: RPC: `add_desk_entry(input)` checks the category's eligibility (gender, `rating_ceiling`, `age_group`; an `allow_exception` is logged) and `registration_forms.when_full = 'close'`, inserts `players` as needed, `entries`, `entry_players` and, when paid, a `payments` row with the method `desk`; queues a confirmation in `outbox` for each player's mobile; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`places`).
 - **`entries.edit`** Changes the partner or the status of an entry; `withdrawn` with `refund` also creates the refund. Organiser only.
   - Backend: RPC: `edit_entry(input)` changes the partner or the status, creates the refund when asked; writes `audit_log`; alerts the players. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`places`); `alerts:{userId}`.
 - **`entries.decide`** Approves or rejects one entry or a selection. Each entry is decided by itself: the answer lists the ones decided and, with its error (`category_full`, `invalid_state`), each one that could not be. A rejection of a paid entry creates its refund. Organiser only. Safe to repeat.
@@ -142,6 +149,8 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: View: `review_items` over `entries` (pending review), `teams` and `lineups` (submitted, tie not started). Access: organiser role (`is_organiser()`). Realtime: `organiser:entries` (`review`).
 - **`entries.getSummary`** The Entries tiles and bars for one tournament or all open ones (C-28). Organiser only.
   - Backend: RPC: `entries_summary(tournament_id)` sums `payments` and counts `entries` by category for the scope. Access: organiser role (`is_organiser()`). Realtime: `organiser:entries` (`payment`, `refund`, `review`).
+- **`entries.checkIn`** Match-day check-in (ORG-070): marks an entry present at the desk today, or takes it back. It changes no result and starts no clock; both are logged. Safe to repeat. Organiser only.
+  - Backend: RPC: `check_in(entry_id, is_present)` sets or clears `entries.checked_in_at`; writes `audit_log` (`check_in`). Access: organiser role (`is_organiser()`). Realtime: `organiser:today` (`board`); `tournament:{tournamentId}` (`updated`).
 
 ### players
 
@@ -153,6 +162,9 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `players.listTournaments` | read | anyone | { playerId: PlayerId } & PageRequest | Page<PlayerTournament> |  |
 | `players.getMe` | read | player | nothing | MyProfile |  |
 | `players.updateMe` | write | player | UpdateMyProfileInput | MyProfile |  |
+| `players.listAll` | read | organiser | { query?: string } & PageRequest | Page<MyProfile> |  |
+| `players.update` | write | organiser | UpdatePlayerInput | MyProfile |  |
+| `players.changeMobile` | write | organiser | ChangeMobileInput | MyProfile | `conflict` |
 
 - **`players.list`** Public profiles, searchable by name and area.
   - Backend: Tables: `players`. View `player_views` adds form and the live match. Access: RLS select for anyone; contact columns live in `player_contacts`, never here. Realtime: none.
@@ -166,6 +178,12 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: Tables: `players`, `player_contacts`. Access: RLS: own rows (`user_id = auth.uid()`). Realtime: none.
 - **`players.updateMe`** Changes the logged-in player's details; only the fields sent change. The mobile is not editable. Player: own.
   - Backend: Tables: `players`, `player_contacts` (update). The mobile column is not updatable. Access: RLS: own rows. Realtime: none.
+- **`players.listAll`** The organiser's players directory (ORG-064): every profile with its private details, by name, mobile or area. Organiser only.
+  - Backend: View: `player_directory` (`players` joined with `player_contacts`), searched by name, mobile or area. Access: organiser role only (`is_organiser()`); `player_contacts` has no other select policy. Realtime: none.
+- **`players.update`** Changes a player's details; only the fields sent change; the old and new values are logged. Organiser only.
+  - Backend: Tables: `players`, `player_contacts` (only the fields sent), `users.name`; writes `audit_log` (`player_edit`) with before and after. Access: organiser role (`is_organiser()`). Realtime: none.
+- **`players.changeMobile`** Gives a player a new login mobile with a reason (ORG-064 step 4): the old number no longer logs in, and the change is logged. A mobile another player has is `conflict`. Safe to repeat. Organiser only.
+  - Backend: Edge Function: `change-mobile` checks no other `player_contacts.mobile` has the number (`conflict`), updates `player_contacts.mobile`, `users.mobile` and the auth identity, ends that user's sessions, writes `audit_log` (`player_edit`, reason). Access: organiser role (`is_organiser()`). Realtime: none.
 
 ### teams
 
@@ -174,6 +192,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `teams.list` | read | anyone | { tournamentId: TournamentId } & PageRequest | Page<TeamView> |  |
 | `teams.get` | read | anyone | TeamRefInput | TeamView |  |
 | `teams.listMine` | read | owner | nothing | TeamView[] |  |
+| `teams.listOwnedBy` | read | organiser | OwnedTeamsInput | TeamView[] |  |
 | `teams.create` | write | organiser | CreateTeamInput | TeamView | `conflict`, `category_full` |
 | `teams.update` | write | owner, organiser | UpdateTeamInput | TeamView | `conflict`, `access_paused` |
 | `teams.remove` | write | organiser | TeamRefInput | Done | `invalid_state` |
@@ -191,6 +210,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `teams.getLineup` | read | anyone | TieTeamInput | Lineup \| null |  |
 | `teams.submitLineup` | write | owner | SubmitLineupInput | Lineup | `window_closed`, `lineup_invalid`, `access_paused` |
 | `teams.rejectLineup` | write | organiser | RejectLineupInput | Lineup | `window_closed` |
+| `teams.approveLineup` | write | organiser | TieTeamInput | Lineup | `lineup_invalid`, `window_closed` |
 | `teams.getTable` | read | anyone | TournamentRefInput | LeagueTable |  |
 
 - **`teams.list`** The teams of a league. Mobiles are null unless the caller is the team's owner or an organiser.
@@ -199,6 +219,8 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: Tables: as `list`. Access: RLS as `list`. Realtime: `team:{teamId}`.
 - **`teams.listMine`** The teams the logged-in owner's mobile is registered for. Owner: own teams.
   - Backend: Tables: `teams` where `owner_user_id = auth.uid()` and `is_access_on`. Access: owner role, own teams. Realtime: `team:{teamId}` (`access`).
+- **`teams.listOwnedBy`** The teams a player owns, by their account or the mobile the organiser registered (the players directory). Organiser only.
+  - Backend: Tables: `teams` where `owner_user_id` is the player's user or `owner_mobile` is the player's `player_contacts.mobile`. Access: organiser role (`is_organiser()`). Realtime: `team:{teamId}`.
 - **`teams.create`** Adds a team, with or without an owner. Organiser only.
   - Backend: RPC: `create_team(input)` inserts `teams` and its `entries` row within the league's team limit; queues the owner invite in `outbox`; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`places`).
 - **`teams.update`** Changes a team's name or crest. Owner: own team. Organiser: any.
@@ -233,6 +255,8 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: Edge Function: `submit-lineup` (the window and lineup engines) checks the window at `now()`, access and eligibility, upserts `lineups`; writes `audit_log`. Access: `owns_team(team_id)` with access on. Realtime: `team:{teamId}` (`lineup`); `organiser:entries` (`review`).
 - **`teams.rejectLineup`** Sends a lineup back while the window is open; the owner is alerted (C-25). Organiser only.
   - Backend: RPC: `reject_lineup(tie_id, team_id, reason)` while the window is open; alerts the owner; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `team:{teamId}` (`lineup`); `alerts:{userId}`.
+- **`teams.approveLineup`** Approves a submitted lineup (C-25 oversight): it leaves "To review" and is logged. An incomplete lineup (a player left the squad) is `lineup_invalid`. Safe to repeat. Organiser only.
+  - Backend: RPC: `approve_lineup(tie_id, team_id)` sets `lineups.approved_at`, `approved_by` (refused while `cleared_match_ids` is not empty); writes `audit_log` (`lineup_approve`). Access: organiser role (`is_organiser()`). Realtime: `organiser:entries` (`review`); `team:{teamId}` (`lineup`).
 - **`teams.getTable`** The league table, computed from tie results (C-30), with the tie-break order in use (D-21); a withdrawn team is listed last, `removed`.
   - Backend: Edge Function: `league-table` (the standings engine over completed `ties` and `matches`, withdrawn teams as `removed`); cached per tournament. Access: anyone. Realtime: `tournament:{tournamentId}` (`standings`).
 
@@ -240,7 +264,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 
 | Method | Kind | Who | Input | Output | Adds errors |
 |---|---|---|---|---|---|
-| `matches.list` | read | anyone | { tournamentId?: TournamentId; categoryId?: CategoryId; status?: MatchStatus; court?: CourtNumber; playerId?: PlayerId; tieId?: TieId; day?: LocalDate; isFollowed?: boolean; query?: string } & PageRequest | Page<MatchView> |  |
+| `matches.list` | read | anyone | { tournamentId?: TournamentId; categoryId?: CategoryId; status?: MatchStatus; court?: CourtNumber; playerId?: PlayerId; tieId?: TieId; day?: LocalDate; isFollowed?: boolean; query?: string; sort?: 'live_first' \| 'newest' } & PageRequest | Page<MatchView> |  |
 | `matches.get` | read | anyone | MatchRefInput | MatchView |  |
 | `matches.getFeed` | read | anyone | { matchId: MatchId } & PageRequest | Page<FeedItem> |  |
 | `matches.getStats` | read | anyone | MatchRefInput | MatchStatsView |  |
@@ -253,6 +277,9 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `matches.awardGameForfeit` | write | organiser | ForfeitInput | MatchView | `invalid_state`, `conflict` |
 | `matches.awardMatchForfeit` | write | organiser | ForfeitInput | MatchView | `invalid_state` |
 | `matches.correctResult` | write | organiser | CorrectResultInput | MatchView | `invalid_state` |
+| `matches.suspend` | write | organiser | SuspendMatchInput | MatchView | `invalid_state` |
+| `matches.resume` | write | organiser | MatchRefInput | MatchView | `invalid_state` |
+| `matches.extendCall` | write | organiser | ExtendCallInput | MatchView | `invalid_state` |
 
 - **`matches.list`** Matches by tournament, category, court, player, tie, day or "following"; live first, then by time.
   - Backend: Tables: `matches`, `match_events`, `entries`, `players`, `teams`, `courts`, `follows`. RPC `match_views(filter, cursor, limit)`; the score is the scoring engine's replay, kept in `matches.score_cache` by `submit-score`. Access: RLS select for anyone. Realtime: `tournament:{tournamentId}` (`match`, `schedule`); `match:{matchId}`.
@@ -280,6 +307,12 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: Edge Function: `award-forfeit` with `match`: the same check, a `match_forfeit` row in `match_events`, the scoring engine's result stored and the winner advanced as `confirm-result` does, no rating change; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `match:{matchId}` (`result`, `status`); `tournament:{tournamentId}` (`standings`); `alerts:{userId}`.
 - **`matches.correctResult`** Corrects the games of a completed match with a reason; standings and bracket follow; the change is logged (L-12). Organiser only.
   - Backend: Edge Function: `correct-result` (the scoring engine's `resultFromGames`) appends to `matches.corrections`, recomputes standings, bracket and ratings; writes `audit_log`. Access: organiser role (`is_organiser()`). Realtime: `match:{matchId}` (`result`); `tournament:{tournamentId}` (`standings`); `alerts:{userId}`.
+- **`matches.suspend`** Stops play on a live match with a reason (ORG-075, 21.H): status `suspended`, the score, server and time-outs kept; the scorer takes no tap and the result cannot be confirmed. Safe to repeat. Organiser only.
+  - Backend: RPC: `suspend_match(id, reason)` sets `matches.status = 'suspended'`, `suspended_at`, `suspended_reason`; writes `audit_log` (`match_suspend`); `submit-score` refuses events while suspended. Access: organiser role (`is_organiser()`). Realtime: `match:{matchId}` and `court:{n}` (`status`, `suspension`); `tournament:{tournamentId}` (`match`).
+- **`matches.resume`** Resumes a suspended match: `live` again from the same score, server and time-outs. Safe to repeat. Organiser only.
+  - Backend: RPC: `resume_match(id)` sets `status = 'live'` and clears the suspension; writes `audit_log` (`match_resume`). Access: organiser role (`is_organiser()`). Realtime: as `suspend`.
+- **`matches.extendCall`** Extends the late-arrival clock of a called match (D-22, 16.M): both forfeit steps move to `extendedMinutes` after their usual time, and the extension is logged. Only while the match is `called`. Organiser only.
+  - Backend: RPC: `extend_call(id, extended_minutes, reason)` sets `matches.call_extended_minutes` while `status = 'called'`; the forfeit offers come from the window engine's `forfeitState` with `extendedMinutes`. Writes `audit_log` (`call_extend`). Access: organiser role (`is_organiser()`). Realtime: `organiser:today` (`board`); `match:{matchId}`.
 
 ### scoring
 
@@ -314,7 +347,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 |---|---|---|---|---|---|
 | `draw.get` | read | anyone | CategoryRefInput | DrawView \| null |  |
 | `draw.generate` | write | organiser | GenerateDrawInput | DrawView | `invalid_state` |
-| `draw.setSeeds` | write | organiser | SetSeedsInput | DrawView \| null |  |
+| `draw.setSeeds` | write | organiser | SetSeedsInput | DrawView \| null | `invalid_state` |
 | `draw.swap` | write | organiser | SwapDrawInput | DrawView | `invalid_state` |
 | `draw.confirm` | write | organiser | CategoryRefInput | DrawView | `invalid_state` |
 | `draw.getStandings` | read | anyone | CategoryRefInput | Standings |  |
@@ -326,8 +359,8 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: Tables: `draws`, `entries`. Access: RLS select for anyone where `status = 'confirmed'`; drafts for the organiser role. Realtime: `tournament:{tournamentId}` (`draw`).
 - **`draw.generate`** Makes a new draft draw from the confirmed entries and their seeds; `thirdPlace` adds a third-place match or a consolation bracket (15.B.2). Organiser only.
   - Backend: Edge Function: `generate-draw` (the draw engine's `makeGroups` over confirmed entries and their seeds) upserts a draft row in `draws` with `third_place` (`groupKnockout` and `seededKnockout` read it). Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`draw`).
-- **`draw.setSeeds`** Sets the seeding order used by the next `generate`. Organiser only. Safe to repeat.
-  - Backend: Tables: `entries.seed` (update). Access: organiser role (`is_organiser()`). Realtime: none.
+- **`draw.setSeeds`** Sets the seeding order used by the next `generate`, and the entries' `seed`; logged. Refused once the draw is confirmed. Organiser only. Safe to repeat.
+  - Backend: RPC: `set_seeds(category_id, entry_ids)` updates `entries.seed`, refused once `draws.status = 'confirmed'`; writes `audit_log` (`draw_edit`, seeds before and after). Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`updated`).
 - **`draw.swap`** Swaps two entries of a draft draw. Organiser only.
   - Backend: Edge Function: `swap-draw` (the draw engine's `swapEntries`) on a draft row of `draws`. Access: organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`draw`).
 - **`draw.confirm`** Confirms the draw; standings and bracket appear. Organiser only. Safe to repeat.
@@ -487,12 +520,15 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | Method | Kind | Who | Input | Output | Adds errors |
 |---|---|---|---|---|---|
 | `enquiries.create` | write | anyone | CreateEnquiryInput | Enquiry |  |
-| `enquiries.list` | read | organiser | { pillar?: EnquiryPillar } & PageRequest | Page<Enquiry> |  |
+| `enquiries.list` | read | organiser | { pillar?: EnquiryPillar; isNew?: boolean } & PageRequest | Page<Enquiry> |  |
+| `enquiries.markRead` | write | organiser | MarkEnquiriesReadInput | NewEnquiryCount |  |
 
 - **`enquiries.create`** Sends an enquiry from Builds, Events or Venues (L-01). Anyone; limited per device. Safe to repeat: the same `clientId` is saved once.
   - Backend: Edge Function: `create-enquiry` (rate limit by device and IP) inserts into `enquiries`, unique on `client_id`. Access: anyone. Realtime: `organiser:entries` (`enquiry`).
-- **`enquiries.list`** The enquiries received, newest first. Organiser only.
+- **`enquiries.list`** The enquiries received, newest first; `isNew` until an organiser marks them read. Organiser only.
   - Backend: Tables: `enquiries`. Access: organiser role (`is_organiser()`). Realtime: `organiser:entries` (`enquiry`).
+- **`enquiries.markRead`** Marks enquiries read, so they are no longer `isNew`; answers how many are still new. Safe to repeat. Organiser only.
+  - Backend: Tables: `enquiries.read_at` set for the ids (or every unread row); answers the count still unread; writes `audit_log` (`enquiry_read`). Access: organiser role (`is_organiser()`). Realtime: `organiser:entries` (`enquiry`).
 
 ### audit
 
@@ -530,6 +566,15 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 - **`organiser.listNeedsYou`** Only the "needs you" list, for the badge. Organiser only.
   - Backend: Edge Function: `day-board` with `only = needs_you`. Access: organiser role (`is_organiser()`). Realtime: `organiser:today` (`needs_you`).
 
+### system
+
+| Method | Kind | Who | Input | Output | Adds errors |
+|---|---|---|---|---|---|
+| `system.now` | read | anyone | nothing | ServerClock |  |
+
+- **`system.now`** The backend's clock and the venue's day: views count down and say "today" from this, not the device's clock.
+  - Backend: RPC: `server_clock()` answers `now()` and the venue's day in `app_settings.time_zone`. Access: anyone (no table is read). Realtime: none; views read it again every few minutes and count from it.
+
 ### Mock only
 
 Methods the mock adapter has and the Supabase adapter never offers. A view shows its demo helper only when the method is there.
@@ -566,6 +611,8 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `tournaments.setEntriesClosed` | no | no | no | no | yes |
 | `tournaments.publishResults` | no | no | no | no | yes |
 | `tournaments.cancel` | no | no | no | no | yes |
+| `tournaments.previewAnnouncement` | no | no | no | no | yes |
+| `tournaments.announce` | no | no | no | no | yes |
 | `entries.list` | no | yes | yes | no | yes |
 | `entries.get` | no | yes | yes | no | yes |
 | `entries.create` | no | yes | no | no | no |
@@ -580,15 +627,20 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `entries.pair` | no | no | no | no | yes |
 | `entries.listReviews` | no | no | no | no | yes |
 | `entries.getSummary` | no | no | no | no | yes |
+| `entries.checkIn` | no | no | no | no | yes |
 | `players.list` | yes | yes | yes | yes | yes |
 | `players.get` | yes | yes | yes | yes | yes |
 | `players.listResults` | yes | yes | yes | yes | yes |
 | `players.listTournaments` | yes | yes | yes | yes | yes |
 | `players.getMe` | no | yes | no | no | no |
 | `players.updateMe` | no | yes | no | no | no |
+| `players.listAll` | no | no | no | no | yes |
+| `players.update` | no | no | no | no | yes |
+| `players.changeMobile` | no | no | no | no | yes |
 | `teams.list` | yes | yes | yes | yes | yes |
 | `teams.get` | yes | yes | yes | yes | yes |
 | `teams.listMine` | no | no | yes | no | no |
+| `teams.listOwnedBy` | no | no | no | no | yes |
 | `teams.create` | no | no | no | no | yes |
 | `teams.update` | no | no | yes | no | yes |
 | `teams.remove` | no | no | no | no | yes |
@@ -606,6 +658,7 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `teams.getLineup` | yes | yes | yes | yes | yes |
 | `teams.submitLineup` | no | no | yes | no | no |
 | `teams.rejectLineup` | no | no | no | no | yes |
+| `teams.approveLineup` | no | no | no | no | yes |
 | `teams.getTable` | yes | yes | yes | yes | yes |
 | `matches.list` | yes | yes | yes | yes | yes |
 | `matches.get` | yes | yes | yes | yes | yes |
@@ -620,6 +673,9 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `matches.awardGameForfeit` | no | no | no | no | yes |
 | `matches.awardMatchForfeit` | no | no | no | no | yes |
 | `matches.correctResult` | no | no | no | no | yes |
+| `matches.suspend` | no | no | no | no | yes |
+| `matches.resume` | no | no | no | no | yes |
+| `matches.extendCall` | no | no | no | no | yes |
 | `scoring.getCourt` | no | no | no | yes | yes |
 | `scoring.claim` | no | no | no | yes | yes |
 | `scoring.release` | no | no | no | yes | yes |
@@ -677,12 +733,14 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `setup.removeOrganiser` | no | no | no | no | yes |
 | `enquiries.create` | yes | yes | yes | yes | yes |
 | `enquiries.list` | no | no | no | no | yes |
+| `enquiries.markRead` | no | no | no | no | yes |
 | `audit.list` | no | no | no | no | yes |
 | `media.upload` | no | yes | yes | no | yes |
 | `media.remove` | no | yes | yes | no | yes |
 | `media.list` | yes | yes | yes | yes | yes |
 | `organiser.getDayBoard` | no | no | no | no | yes |
 | `organiser.listNeedsYou` | no | no | no | no | yes |
+| `system.now` | yes | yes | yes | yes | yes |
 
 ## Realtime
 
@@ -700,6 +758,7 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `result` | `{ matchId: MatchId; result: ConfirmedResult; isCorrection: boolean }` |
 | `moved` | `{ matchId: MatchId; from: MatchSlot; to: MatchSlot }` |
 | `scorer` | `{ matchId: MatchId; lockedBy: DeviceId \| null }` |
+| `suspension` | `{ matchId: MatchId; suspension: Suspension \| null }` |
 
 ### `court:{courtNumber}`
 
@@ -713,6 +772,7 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `result` | `{ matchId: MatchId; result: ConfirmedResult; isCorrection: boolean }` |
 | `moved` | `{ matchId: MatchId; from: MatchSlot; to: MatchSlot }` |
 | `scorer` | `{ matchId: MatchId; lockedBy: DeviceId \| null }` |
+| `suspension` | `{ matchId: MatchId; suspension: Suspension \| null }` |
 | `assignment` | `{ court: CourtNumber; state: CourtState; matchId: MatchId \| null; nextMatchId: MatchId \| null }` |
 
 ### `tournament:{tournamentId}`
@@ -807,10 +867,19 @@ Every schema exported from `src/contract`, by name. `?` marks a field that may b
 }
 ```
 
+#### `AgeGroup`
+
+```ts
+{
+  minAge: number | null;
+  maxAge: number | null;
+}
+```
+
 #### `AlertBody`
 
 ```ts
-{ kind: 'schedule_change'; matchId: MatchId; round: Round; from: { startsAt: Instant; court: CourtNumber }; to: { startsAt: Instant; court: CourtNumber } } | { kind: 'court_change'; matchId: MatchId; round: Round; from: { startsAt: Instant; court: CourtNumber }; to: { startsAt: Instant; court: CourtNumber } } | { kind: 'entries_closing'; closesAt: Instant; placesLeft: number } | { kind: 'match_starting'; matchId: MatchId; round: Round; at: { startsAt: Instant; court: CourtNumber } } | { kind: 'game_won'; matchId: MatchId; winner: Side; games: Pair[] } | { kind: 'result'; matchId: MatchId; winner: Side; games: Pair[]; isWalkover: boolean; isCorrection?: boolean } | { kind: 'schedule_published' } | { kind: 'entry_update'; entryId: EntryId; status: EntryState } | { kind: 'tie_moved'; tieId: TieId; from: { startsAt: Instant; court: CourtNumber }; to: { startsAt: Instant; court: CourtNumber } } | { kind: 'lineup_window'; tieId: TieId; opensAt: Instant; closesAt: Instant } | { kind: 'lineup_rejected'; tieId: TieId; reason: string } | { kind: 'lineup_incomplete'; tieId: TieId; reason: 'missing' | 'player_removed' } | { kind: 'refund_update'; entryId: EntryId; status: RefundStatus; amountPaise: Paise } | { kind: 'results_published' }
+{ kind: 'schedule_change'; matchId: MatchId; round: Round; from: { startsAt: Instant; court: CourtNumber }; to: { startsAt: Instant; court: CourtNumber } } | { kind: 'court_change'; matchId: MatchId; round: Round; from: { startsAt: Instant; court: CourtNumber }; to: { startsAt: Instant; court: CourtNumber } } | { kind: 'entries_closing'; closesAt: Instant; placesLeft: number } | { kind: 'match_starting'; matchId: MatchId; round: Round; at: { startsAt: Instant; court: CourtNumber } } | { kind: 'game_won'; matchId: MatchId; winner: Side; games: Pair[] } | { kind: 'result'; matchId: MatchId; winner: Side; games: Pair[]; isWalkover: boolean; isCorrection?: boolean } | { kind: 'schedule_published' } | { kind: 'entry_update'; entryId: EntryId; status: EntryState } | { kind: 'tie_moved'; tieId: TieId; from: { startsAt: Instant; court: CourtNumber }; to: { startsAt: Instant; court: CourtNumber } } | { kind: 'lineup_window'; tieId: TieId; opensAt: Instant; closesAt: Instant } | { kind: 'lineup_rejected'; tieId: TieId; reason: string } | { kind: 'lineup_incomplete'; tieId: TieId; reason: 'missing' | 'player_removed' } | { kind: 'refund_update'; entryId: EntryId; status: RefundStatus; amountPaise: Paise } | { kind: 'results_published' } | { kind: 'announcement'; message: string } | { kind: 'tournament_dates'; from: { startsOn: LocalDate; endsOn: LocalDate }; to: { startsOn: LocalDate; endsOn: LocalDate } }
 ```
 
 #### `AlertFilter`
@@ -831,7 +900,7 @@ string
 #### `AlertKind`
 
 ```ts
-'schedule_change' | 'court_change' | 'entries_closing' | 'match_starting' | 'game_won' | 'result' | 'schedule_published' | 'entry_update' | 'tie_moved' | 'lineup_window' | 'lineup_rejected' | 'lineup_incomplete' | 'refund_update' | 'results_published'
+'schedule_change' | 'court_change' | 'entries_closing' | 'match_starting' | 'game_won' | 'result' | 'schedule_published' | 'entry_update' | 'tie_moved' | 'lineup_window' | 'lineup_rejected' | 'lineup_incomplete' | 'refund_update' | 'results_published' | 'announcement' | 'tournament_dates'
 ```
 
 #### `AlertLink`
@@ -861,6 +930,25 @@ string
 
 ```ts
 { type: 'alert'; alert: Alert; unread: number } | { type: 'read'; alertIds: AlertId[]; unread: number }
+```
+
+#### `AnnouncementInput`
+
+```ts
+{
+  tournamentId: TournamentId;
+  categoryIds: 'all' | CategoryId[];
+  message: string;
+}
+```
+
+#### `AnnouncementResult`
+
+```ts
+{
+  recipientCount: number;
+  isSent: boolean;
+}
 ```
 
 #### `ApiErrorCode`
@@ -898,7 +986,7 @@ string
 #### `AuditAction`
 
 ```ts
-'match_call' | 'match_start' | 'scorer_takeover' | 'undo' | 'timeout' | 'confirm' | 'correct' | 'move' | 'walkover' | 'penalty' | 'retirement' | 'forfeit' | 'entry_approve' | 'entry_reject' | 'entry_withdraw' | 'entry_edit' | 'entry_add' | 'waitlist_promote' | 'refund_request' | 'refund' | 'payment_desk' | 'pin_reset' | 'court_change' | 'access_change' | 'owner_assign' | 'squad_change' | 'team_edit' | 'lineup_submit' | 'lineup_reject' | 'tournament_publish' | 'tournament_edit' | 'tournament_cancel' | 'entries_close' | 'entries_reopen' | 'draw_confirm' | 'draw_edit' | 'ties_generate' | 'tie_move' | 'schedule_publish' | 'results_publish' | 'settings_change'
+'match_call' | 'match_start' | 'scorer_takeover' | 'undo' | 'timeout' | 'confirm' | 'correct' | 'move' | 'walkover' | 'penalty' | 'retirement' | 'forfeit' | 'entry_approve' | 'entry_reject' | 'entry_withdraw' | 'entry_edit' | 'entry_add' | 'waitlist_promote' | 'refund_request' | 'refund' | 'payment_desk' | 'pin_reset' | 'court_change' | 'access_change' | 'owner_assign' | 'squad_change' | 'team_edit' | 'lineup_submit' | 'lineup_reject' | 'tournament_publish' | 'tournament_edit' | 'tournament_cancel' | 'entries_close' | 'entries_reopen' | 'draw_confirm' | 'draw_edit' | 'ties_generate' | 'tie_move' | 'schedule_publish' | 'results_publish' | 'settings_change' | 'announcement' | 'match_suspend' | 'match_resume' | 'call_extend' | 'check_in' | 'lineup_approve' | 'player_edit' | 'enquiry_read'
 ```
 
 #### `AuditEntry`
@@ -1012,6 +1100,8 @@ Blob
   feeUnit: FeeUnit;
   isOffered?: boolean;
   rules?: ScoringRules;
+  ratingCeiling?: number | null;
+  ageGroup?: AgeGroup | null;
 }
 ```
 
@@ -1043,6 +1133,8 @@ string
   feeUnit: FeeUnit;
   isOffered: boolean;
   rules: ScoringRules;
+  ratingCeiling?: number | null;
+  ageGroup?: AgeGroup | null;
 }
 ```
 
@@ -1060,9 +1152,12 @@ string
   feeUnit: FeeUnit;
   isOffered: boolean;
   rules: ScoringRules;
+  ratingCeiling?: number | null;
+  ageGroup?: AgeGroup | null;
   places: Places;
   offer: EntryOffer;
   hasDraw: boolean;
+  ineligibleReason: IneligibleReason | null;
 }
 ```
 
@@ -1074,6 +1169,39 @@ string
   entryId: EntryId;
   playerIds: PlayerId[];
   teamId: TeamId | null;
+}
+```
+
+#### `ChampionView`
+
+```ts
+{
+  categoryId: CategoryId;
+  entryId: EntryId;
+  playerIds: PlayerId[];
+  teamId: TeamId | null;
+  categoryName: string;
+  players: PlayerRef[];
+  teamName: string | null;
+}
+```
+
+#### `ChangeMobileInput`
+
+```ts
+{
+  playerId: PlayerId;
+  mobile: Phone;
+  reason: string;
+}
+```
+
+#### `CheckInInput`
+
+```ts
+{
+  entryId: EntryId;
+  isPresent: boolean;
 }
 ```
 
@@ -1110,6 +1238,7 @@ string
   resendAvailableAt: Instant;
   attemptsLeft: number;
   resendsLeft: number;
+  isNewAccount?: boolean (default false);
 }
 ```
 
@@ -1170,7 +1299,7 @@ string
 #### `CourtEvent`
 
 ```ts
-{ type: 'score'; matchId: MatchId; score: MatchState; eventCount: number; last: MatchEvent | null } | { type: 'status'; matchId: MatchId; status: MatchStatus; at: Instant } | { type: 'result'; matchId: MatchId; result: ConfirmedResult; isCorrection: boolean } | { type: 'moved'; matchId: MatchId; from: MatchSlot; to: MatchSlot } | { type: 'scorer'; matchId: MatchId; lockedBy: DeviceId | null } | { type: 'assignment'; court: CourtNumber; state: CourtState; matchId: MatchId | null; nextMatchId: MatchId | null }
+{ type: 'score'; matchId: MatchId; score: MatchState; eventCount: number; last: MatchEvent | null } | { type: 'status'; matchId: MatchId; status: MatchStatus; at: Instant } | { type: 'result'; matchId: MatchId; result: ConfirmedResult; isCorrection: boolean } | { type: 'moved'; matchId: MatchId; from: MatchSlot; to: MatchSlot } | { type: 'scorer'; matchId: MatchId; lockedBy: DeviceId | null } | { type: 'suspension'; matchId: MatchId; suspension: Suspension | null } | { type: 'assignment'; court: CourtNumber; state: CourtState; matchId: MatchId | null; nextMatchId: MatchId | null }
 ```
 
 #### `CourtNumber`
@@ -1364,6 +1493,7 @@ string
   players: { name: string; mobile: Phone }[];
   teamName: string | null;
   isPaidAtDesk: boolean;
+  allowException?: boolean;
 }
 ```
 
@@ -1466,6 +1596,7 @@ string (email)
 ```ts
 {
   pillar?: EnquiryPillar;
+  isNew?: boolean;
 }
 ```
 
@@ -1492,6 +1623,7 @@ string
   pillar: EnquiryPillar;
   id: EnquiryId;
   createdAt: Instant;
+  isNew?: boolean (default true);
 }
 ```
 
@@ -1539,6 +1671,7 @@ string
   status?: EntryState;
   playerId?: PlayerId;
   query?: string;
+  matchDay?: LocalDate;
 }
 ```
 
@@ -1575,6 +1708,7 @@ string
   paymentId: PaymentId | null;
   paidAt: Instant | null;
   isPaidAtDesk: boolean;
+  checkedInAt?: Instant | null (default null);
   createdBy: UserId;
   createdAt: Instant;
   updatedAt: Instant;
@@ -1606,6 +1740,7 @@ string
   paymentId: PaymentId | null;
   paidAt: Instant | null;
   isPaidAtDesk: boolean;
+  checkedInAt?: Instant | null (default null);
   createdBy: UserId;
   createdAt: Instant;
   updatedAt: Instant;
@@ -1615,6 +1750,19 @@ string
   categoryName: string;
   feePaise: Paise;
   waitlistPosition: number | null;
+  tournamentStatus: TournamentStatus;
+  mobiles: (Phone | null)[];
+  isCheckedIn: boolean;
+}
+```
+
+#### `ExtendCallInput`
+
+```ts
+{
+  matchId: MatchId;
+  extendedMinutes: number;
+  reason?: string;
 }
 ```
 
@@ -1642,7 +1790,7 @@ string
 #### `FollowInput`
 
 ```ts
-{ type: 'match'; matchId: MatchId } | { type: 'tournament'; tournamentId: TournamentId; categories: 'all' | CategoryId[] }
+{ type: 'match'; matchId: MatchId } | { type: 'tournament'; tournamentId: TournamentId; categories: 'all' | CategoryId[]; mode?: 'add' | 'set' }
 ```
 
 #### `FollowResult`
@@ -1710,6 +1858,8 @@ string
   pointsPerWin: number;
   firstMatchTime: LocalTime;
   walkoverAfterMinutes: number;
+  thirdPlace?: ThirdPlace;
+  minRestMinutes?: number;
 }
 ```
 
@@ -1758,6 +1908,12 @@ string
   deviceId: DeviceId;
   queuedCount: number;
 }
+```
+
+#### `IneligibleReason`
+
+```ts
+'men_only' | 'women_only' | 'mixed_needs_man_and_woman' | 'rating_above_ceiling' | 'age_below_minimum' | 'age_above_maximum' | 'date_of_birth_missing'
 ```
 
 #### `Instant`
@@ -1813,6 +1969,9 @@ string (datetime)
   submittedBy: UserId;
   rejectedAt: Instant | null;
   rejectedReason: string | null;
+  approvedAt?: Instant | null (default null);
+  approvedBy?: UserId | null (default null);
+  clearedMatchIds?: string[] (default []);
 }
 ```
 
@@ -1854,6 +2013,14 @@ string
 }
 ```
 
+#### `MarkEnquiriesReadInput`
+
+```ts
+{
+  enquiryIds: 'all' | EnquiryId[];
+}
+```
+
 #### `MarkReadInput`
 
 ```ts
@@ -1865,7 +2032,7 @@ string
 #### `MatchChannelEvent`
 
 ```ts
-{ type: 'score'; matchId: MatchId; score: MatchState; eventCount: number; last: MatchEvent | null } | { type: 'status'; matchId: MatchId; status: MatchStatus; at: Instant } | { type: 'result'; matchId: MatchId; result: ConfirmedResult; isCorrection: boolean } | { type: 'moved'; matchId: MatchId; from: MatchSlot; to: MatchSlot } | { type: 'scorer'; matchId: MatchId; lockedBy: DeviceId | null }
+{ type: 'score'; matchId: MatchId; score: MatchState; eventCount: number; last: MatchEvent | null } | { type: 'status'; matchId: MatchId; status: MatchStatus; at: Instant } | { type: 'result'; matchId: MatchId; result: ConfirmedResult; isCorrection: boolean } | { type: 'moved'; matchId: MatchId; from: MatchSlot; to: MatchSlot } | { type: 'scorer'; matchId: MatchId; lockedBy: DeviceId | null } | { type: 'suspension'; matchId: MatchId; suspension: Suspension | null }
 ```
 
 #### `MatchFilter`
@@ -1881,6 +2048,7 @@ string
   day?: LocalDate;
   isFollowed?: boolean;
   query?: string;
+  sort?: 'live_first' | 'newest';
 }
 ```
 
@@ -1916,6 +2084,8 @@ string
   rules: ScoringRules;
   firstServer: Side;
   calledAt: Instant | null;
+  callExtendedMinutes?: number (default 0);
+  suspension?: Suspension | null (default null);
   startedAt: Instant | null;
   completedAt: Instant | null;
   result: ConfirmedResult | null;
@@ -1960,7 +2130,7 @@ string
 #### `MatchStatus`
 
 ```ts
-'scheduled' | 'called' | 'live' | 'completed'
+'scheduled' | 'called' | 'live' | 'suspended' | 'completed'
 ```
 
 #### `MatchView`
@@ -1981,6 +2151,8 @@ string
   rules: ScoringRules;
   firstServer: Side;
   calledAt: Instant | null;
+  callExtendedMinutes?: number (default 0);
+  suspension?: Suspension | null (default null);
   startedAt: Instant | null;
   completedAt: Instant | null;
   result: ConfirmedResult | null;
@@ -1999,6 +2171,7 @@ string
   walkover: WalkoverState | null;
   forfeit: ForfeitState | null;
   isFollowed: boolean;
+  checkIn: [boolean, boolean];
 }
 ```
 
@@ -2097,7 +2270,7 @@ string
 #### `MessageKind`
 
 ```ts
-'login_code' | 'court_pin' | 'receipt' | 'invoice' | 'entry_confirmation' | 'partner_link' | 'owner_invite' | 'player_invite' | 'refund'
+'login_code' | 'court_pin' | 'receipt' | 'invoice' | 'entry_confirmation' | 'entry_received' | 'partner_link' | 'owner_invite' | 'player_invite' | 'refund'
 ```
 
 #### `MoneyScope`
@@ -2165,6 +2338,14 @@ string
 
 ```ts
 { kind: 'entry_review'; id: string; since: Instant; entryId: EntryId; tournamentId: TournamentId; names: string[] } | { kind: 'partner_hold_ended'; id: string; since: Instant; entryId: EntryId; tournamentId: TournamentId; names: string[] } | { kind: 'referee_offline'; id: string; since: Instant; court: CourtNumber; refereeName: string; matchId: MatchId | null; queuedCount: number } | { kind: 'court_idle'; id: string; since: Instant; court: CourtNumber; nextMatchId: MatchId | null } | { kind: 'lineup_missing'; id: string; since: Instant; tieId: TieId; teamId: TeamId; teamName: string; startsAt: Instant } | { kind: 'walkover_available'; id: string; since: Instant; matchId: MatchId; court: CourtNumber } | { kind: 'game_forfeit_available'; id: string; since: Instant; matchId: MatchId; court: CourtNumber } | { kind: 'match_forfeit_available'; id: string; since: Instant; matchId: MatchId; court: CourtNumber }
+```
+
+#### `NewEnquiryCount`
+
+```ts
+{
+  newCount: number;
+}
 ```
 
 #### `NextTie`
@@ -2261,6 +2442,14 @@ string
   answerType: 'short' | 'list';
   options: string[];
   isRequired: boolean;
+}
+```
+
+#### `OwnedTeamsInput`
+
+```ts
+{
+  playerId: PlayerId;
 }
 ```
 
@@ -2463,6 +2652,14 @@ string
 }
 ```
 
+#### `PlayerDirectoryFilter`
+
+```ts
+{
+  query?: string;
+}
+```
+
 #### `PlayerFilter`
 
 ```ts
@@ -2636,6 +2833,7 @@ string
   paidByName: string;
   tournamentName: string;
   categoryName: string;
+  teamName: string | null;
   lines: { description: string; amountPaise: Paise }[];
   totalPaise: Paise;
   method: PaymentMethod;
@@ -2830,7 +3028,7 @@ string
 ```ts
 {
   tournamentId: TournamentId;
-  categories: { name: string; discipline: Discipline; eligibility: Eligibility; maxEntries: number; feePaise: Paise; feeUnit: FeeUnit; isOffered?: boolean; rules?: ScoringRules; id?: CategoryId }[];
+  categories: ({ name: string; discipline: Discipline; eligibility: Eligibility; maxEntries: number; feePaise: Paise; feeUnit: FeeUnit; isOffered?: boolean; rules?: ScoringRules; ratingCeiling?: number | null; ageGroup?: AgeGroup | null; id?: CategoryId })[];
 }
 ```
 
@@ -2875,6 +3073,16 @@ RallyEvent | TimeoutEvent | { type: 'setup'; tossWinner: Side; choice: 'serve' |
   score: MatchState;
   eventCount: number;
   lastSeq: number | null;
+}
+```
+
+#### `ServerClock`
+
+```ts
+{
+  now: Instant;
+  venueDate: LocalDate;
+  timeZone: TimeZone;
 }
 ```
 
@@ -3049,6 +3257,24 @@ string (url)
   matchId: MatchId;
   deviceId: DeviceId;
   events: ScoreEvent[];
+}
+```
+
+#### `SuspendMatchInput`
+
+```ts
+{
+  matchId: MatchId;
+  reason: string;
+}
+```
+
+#### `Suspension`
+
+```ts
+{
+  at: Instant;
+  reason: string;
 }
 ```
 
@@ -3385,7 +3611,7 @@ string
   league: LeagueSettings | null;
   categories: CategoryView[];
   extraRules: { label: string; text: string }[];
-  champions: Champion[];
+  champions: ChampionView[];
   publishedAt: Instant | null;
   schedulePublishedAt: Instant | null;
   resultsPublishedAt: Instant | null;
@@ -3502,6 +3728,15 @@ string
   tshirtSize?: TshirtSize | null;
   club?: string | null;
   emergencyContact?: string | null;
+}
+```
+
+#### `UpdatePlayerInput`
+
+```ts
+{
+  playerId: PlayerId;
+  patch: Json;
 }
 ```
 

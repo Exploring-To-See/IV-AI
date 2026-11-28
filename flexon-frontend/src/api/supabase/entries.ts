@@ -61,8 +61,10 @@ export const entries = {
     throw new NotImplemented('entries.listPartnerRequests');
   },
   /**
-   * RPC: `add_desk_entry(input)` inserts `players` as needed, `entries`, `entry_players` and, when paid, a
-   * `payments` row with the method `desk`; queues the confirmation in `outbox`; writes `audit_log`. Access:
+   * RPC: `add_desk_entry(input)` checks the category's eligibility (gender, `rating_ceiling`, `age_group`; an
+   * `allow_exception` is logged) and `registration_forms.when_full = 'close'`, inserts `players` as needed, `entries`,
+   * `entry_players` and, when paid, a `payments` row with the method `desk`; queues a confirmation in `outbox` for
+   * each player's mobile; writes `audit_log`. Access:
    * organiser role (`is_organiser()`). Realtime: `tournament:{tournamentId}` (`places`).
    */
   addAtDesk: () => {
@@ -112,5 +114,12 @@ export const entries = {
    */
   getSummary: () => {
     throw new NotImplemented('entries.getSummary');
+  },
+  /**
+   * RPC: `check_in(entry_id, is_present)` sets or clears `entries.checked_in_at`; writes `audit_log` (`check_in`).
+   * Access: organiser role (`is_organiser()`). Realtime: `organiser:today` (`board`); `tournament:{tournamentId}` (`updated`).
+   */
+  checkIn: () => {
+    throw new NotImplemented('entries.checkIn');
   },
 } satisfies EntriesApi;

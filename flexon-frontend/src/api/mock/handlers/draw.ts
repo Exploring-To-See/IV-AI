@@ -4,7 +4,7 @@ import type { z } from 'zod';
 import { type BracketMatchViewSchema, type Category, type Draw, DrawSchema, TIE_BREAK_ORDER, type Tournament, channels } from '../../../contract';
 import type { BracketMatch } from '../../../contract/rules';
 import { makeGroups, swapEntries } from '../../../lib/draw';
-import { type Ctx, audit, categoryOf, emit, entryOf, fail, isOrganiser, need, nextNumber } from '../ctx';
+import { type Ctx, audit, categoryOf, emit, entryOf, fail, isOnCourt, isOrganiser, need, nextNumber } from '../ctx';
 import { voidMatch } from '../domain/play';
 import { EMPTY_BRACKET, bracketOf, downstreamOf, drawOf, groupTables, playoffTies, roundOfSlot, syncBracket } from '../domain/tables';
 import { entryNameById, phaseOf } from '../views';
@@ -86,7 +86,9 @@ export const draw: Handlers<'draw'> = {
     const groupCount = tournament.format.stage === 'ko' ? 1 : input.groupCount;
     if (entered.length < groupCount * 2) fail('invalid_state', 'There are not enough entries for that many groups', undefined, { entries: entered.length });
     const groups = makeGroups(entered.map((e) => ({ id: e.id, seed: seedOf(e) })), groupCount, nextNumber(db, 'draw') * 104729);
-    const made = DrawSchema.parse({ tournamentId: tournament.id, categoryId: category.id, groupCount, qualifiersPerGroup: input.qualifiersPerGroup, groups, manualOrder: [], status: 'draft', ...(input.thirdPlace ? { thirdPlace: input.thirdPlace } : {}), generatedAt: ctx.at, confirmedAt: null });
+    // G-16: the tournament's format sets third place for a draw that does not say.
+    const thirdPlace = input.thirdPlace ?? tournament.format.thirdPlace;
+    const made = DrawSchema.parse({ tournamentId: tournament.id, categoryId: category.id, groupCount, qualifiersPerGroup: input.qualifiersPerGroup, groups, manualOrder: [], status: 'draft', ...(thirdPlace ? { thirdPlace } : {}), generatedAt: ctx.at, confirmedAt: null });
     db.draws = [...db.draws.filter((d) => d.categoryId !== category.id), made];
     audit(ctx, 'draw_edit', { tournamentId: tournament.id, after: { category: category.name, groups: groupCount } });
     return drawView(ctx, made);
@@ -94,11 +96,19 @@ export const draw: Handlers<'draw'> = {
 
   setSeeds: (input, ctx) => {
     const { db } = ctx;
-    const { category } = categoryOf(db, input.categoryId);
+    const { tournament, category } = categoryOf(db, input.categoryId);
+    if (drawOf(db, category.id)?.status === 'confirmed') fail('invalid_state', 'The draw is confirmed: the seed order can no longer change');
     const entered = confirmedEntries(ctx, category.id);
     if (new Set(input.entryIds).size !== input.entryIds.length || input.entryIds.some((id) => !entered.some((e) => e.id === id))) fail('validation', 'Seeds must be confirmed entries of this category, each once', 'entryIds');
+    const before = db.runtime.seeds[category.id] ?? entered.filter((e) => e.seed !== null).sort((a, b) => (a.seed ?? 0) - (b.seed ?? 0)).map((e) => e.id);
     db.runtime.seeds[category.id] = input.entryIds;
-    for (const entry of entered) entry.seed = input.entryIds.indexOf(entry.id) + 1 || null;
+    for (const entry of entered) {
+      entry.seed = input.entryIds.indexOf(entry.id) + 1 || null;
+      entry.updatedAt = ctx.at;
+    }
+    // ORG-071: the history names who reseeded, and entry reads show the new seeds.
+    audit(ctx, 'draw_edit', { tournamentId: tournament.id, before: { category: category.name, seeds: before }, after: { category: category.name, seeds: input.entryIds } });
+    emit(ctx, channels.tournament(tournament.id), { type: 'updated', tournamentId: tournament.id });
     const found = drawOf(db, category.id);
     return found ? drawView(ctx, found) : null;
   },
@@ -157,7 +167,7 @@ export const draw: Handlers<'draw'> = {
     if (entry.categoryId !== category.id || entry.status !== 'confirmed') fail('validation', 'Only a confirmed entry of this category can be placed', 'entryId');
     // A result that depended on the slot no longer stands, here and in every round it fed.
     const affected = [match, ...downstreamOf(bracketOf(db, tournament, category), input.bracketMatchId).flatMap((id) => stored(id) ?? [])];
-    if (affected.some((m) => m.status === 'live')) fail('invalid_state', 'A match that depends on this slot is live');
+    if (affected.some(isOnCourt)) fail('invalid_state', 'A match that depends on this slot is live');
     for (const played of affected.filter((m) => m.status === 'completed')) voidMatch(ctx, played);
     match.sides[input.side] = { entryId: entry.id, playerIds: [...entry.playerIds], source: null };
     syncBracket(ctx, category.id);

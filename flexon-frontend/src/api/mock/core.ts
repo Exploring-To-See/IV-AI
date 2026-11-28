@@ -38,7 +38,7 @@ import { draw } from './handlers/draw';
 import { entries } from './handlers/entries';
 import { matches } from './handlers/matches';
 import { media, readUpload } from './handlers/media';
-import { audit, enquiries, organiser } from './handlers/misc';
+import { audit, enquiries, organiser, system } from './handlers/misc';
 import { payments } from './handlers/payments';
 import { players } from './handlers/players';
 import { schedule } from './handlers/schedule';
@@ -91,7 +91,10 @@ export interface MockControls {
   ready(): Promise<void>;
   /** Back to the seed: every table, every session, the clock at 12:06 PM and running. */
   reset(): Promise<void>;
-  /** Resolves once everything changed so far is saved through the storage interface. */
+  /**
+   * Resolves once every call the client has sent so far has answered and everything it changed is saved through
+   * the storage interface (a write still waiting out its latency is waited for, so a read after `flush` sees it).
+   */
   flush(): Promise<void>;
   clock: {
     now(): Promise<string>;
@@ -135,6 +138,11 @@ export interface MockControls {
   session: {
     /** Makes this tab act in another of the browser's sessions (one is kept for each role), or in none. */
     actAs(role: Role | null): Promise<void>;
+    /**
+     * One call (`'matches.suspend'`) in the browser's session for `role` (null: nobody logged in), without changing
+     * the role this tab acts in: "a referee calling this is refused" in one step. Answers the typed `Result`.
+     */
+    call(role: Role | null, method: string, input?: unknown): Promise<Result<unknown>>;
   };
   /** The tokens of the links that go out by WhatsApp, which no API method reads. */
   links: {
@@ -207,7 +215,7 @@ function sessionMemory(): TabMemory {
   };
 }
 
-const handlers = { auth, tournaments, entries, players, teams, matches, scoring, draw, schedule, alerts, payments, setup, enquiries, audit, media, organiser } satisfies { [N in ApiNamespace]: Handlers<N> };
+const handlers = { auth, tournaments, entries, players, teams, matches, scoring, draw, schedule, alerts, payments, setup, enquiries, audit, media, organiser, system } satisfies { [N in ApiNamespace]: Handlers<N> };
 type AnyHandler = (input: unknown, ctx: Ctx) => unknown;
 
 let tabCount = 0;
@@ -387,6 +395,7 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
 
   function currentSession(): Session | null {
     // A tab acts in one role. A new tab takes the role this browser logged in as last, as one shared login would.
+    if (roleOverride !== null) return roleOverride === 'none' ? null : refreshSession(db, db.runtime.sessions[roleOverride], clock.now());
     if (tabRole === null) {
       const remembered = TabRoleSchema.safeParse(tabMemory.get());
       tabRole = remembered.success ? remembered.data : (db.runtime.lastRole ?? 'none');
@@ -394,6 +403,8 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     }
     return tabRole === 'none' ? null : refreshSession(db, db.runtime.sessions[tabRole], clock.now());
   }
+  /** A call made through `session.call`: the role it runs as, instead of the tab's. */
+  let roleOverride: Role | 'none' | null = null;
   function actAs(role: Role | null): void {
     tabRole = role ?? 'none';
     tabMemory.set(tabRole);
@@ -510,7 +521,15 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     console.error(message, detail);
   }
 
-  async function call(id: string, spec: MethodSpec, handler: AnyHandler, raw: unknown): Promise<Result<unknown>> {
+  /** Calls the client has sent that have not answered yet: `flush` waits for them. */
+  const inFlight = new Set<Promise<unknown>>();
+  function call(id: string, spec: MethodSpec, handler: AnyHandler, raw: unknown, as?: Role | 'none'): Promise<Result<unknown>> {
+    const running = run(id, spec, handler, raw, as);
+    inFlight.add(running);
+    void running.finally(() => inFlight.delete(running));
+    return running;
+  }
+  async function run(id: string, spec: MethodSpec, handler: AnyHandler, raw: unknown, as?: Role | 'none'): Promise<Result<unknown>> {
     await ready();
     if (network.latencyMs > 0) await sleep(network.latencyMs);
     if (network.isOffline) return err('network', 'This device is offline');
@@ -520,7 +539,14 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     const input = spec.input.safeParse(raw);
     if (!input.success) return validationError(input.error);
     asSystem(sweep);
-    const ctx = context();
+    // Handlers are synchronous: the override holds for exactly this call, whatever else is waiting.
+    roleOverride = as ?? null;
+    let ctx: Ctx;
+    try {
+      ctx = context();
+    } finally {
+      roleOverride = null;
+    }
     if (!allows(spec.access, ctx.session)) return ctx.session ? err('forbidden', `A ${ctx.session.role} may not call ${id}`) : err('unauthenticated', 'Log in first');
     try {
       const output = spec.output.safeParse(handler(input.data, ctx));
@@ -584,6 +610,7 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     },
     flush: async () => {
       await ready();
+      while (inFlight.size > 0) await Promise.allSettled([...inFlight]);
       if (saveTimer !== null) {
         clearTimeout(saveTimer);
         save();
@@ -650,6 +677,14 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
         await ready();
         actAs(role);
         blip();
+      },
+      call: async (role, method, input) => {
+        const [namespace = '', name = ''] = method.split('.');
+        const specs = { ...apiSpec, auth: { ...apiSpec.auth, ...mockOnlySpec.auth } } as unknown as Record<string, Record<string, MethodSpec | undefined>>;
+        const spec = specs[namespace]?.[name];
+        const handler = table[namespace]?.[name];
+        if (!spec || !handler) return err('not_found', `There is no method ${method}`);
+        return call(method, spec, handler, input, role ?? 'none');
       },
     },
     links: {

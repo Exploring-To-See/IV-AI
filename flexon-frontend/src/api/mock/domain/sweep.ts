@@ -6,10 +6,9 @@
  */
 import { channels } from '../../../contract';
 import { places } from '../../../lib/entries';
-import { forfeitState } from '../../../lib/window';
 import { type Ctx, alertUsers, audit, emit, formOf, notStarted, ownerOf, tournamentFollowers } from '../ctx';
 import { DAY, venueInstant } from '../time';
-import { HEARTBEAT_MS, holdEndedFlag, limitOf, placeEntries, windowOf } from '../views';
+import { HEARTBEAT_MS, holdEndedFlag, lateArrivalOf, limitOf, placeEntries, windowOf } from '../views';
 
 import { capture, emitPlaces, setStatus } from './entries';
 import { SCORER_LOCK_MS, lockTie } from './play';
@@ -88,13 +87,13 @@ export function sweep(ctx: Ctx): boolean {
   for (const match of db.matches) {
     if (!notStarted(match)) continue;
     // The board shows a match due to start, and a game or match forfeit as it becomes available (D-22).
-    const forfeit = match.status === 'called' && match.calledAt ? forfeitState(ctx.at, match.calledAt, match.rules) : null;
+    const forfeit = lateArrivalOf(ctx, match);
     if (due(match.scheduledAt) || (forfeit && ((forfeit.gameForfeitAt && due(forfeit.gameForfeitAt)) || due(forfeit.matchForfeitAt)))) board();
   }
-  // The seed's scoring devices are the ticker's: while it is on they keep sending heartbeats, so a court
-  // reads offline only when a real device took it over and then went quiet.
+  // The seed's scoring devices stand for referees at their courts: they keep sending heartbeats whether the
+  // ticker is on or not, so a court reads offline only when a real device took it over and then went quiet.
   for (const seen of db.presence) {
-    if (!db.runtime.ticker.isOn || !seen.deviceId.startsWith('device-court-') || now - Date.parse(seen.lastSeenAt) <= 2 * HEARTBEAT_MS) continue;
+    if (!seen.deviceId.startsWith('device-court-') || now - Date.parse(seen.lastSeenAt) <= 2 * HEARTBEAT_MS) continue;
     seen.lastSeenAt = ctx.at;
     changed = true;
   }

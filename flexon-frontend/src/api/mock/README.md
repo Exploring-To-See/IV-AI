@@ -57,12 +57,13 @@ Set by `src/api/index.ts` only while the mock is the active adapter. For Playwri
 ```ts
 ready(): Promise<void>                    // store loaded
 reset(): Promise<void>                    // back to the seed, 12:06 PM, every session ended, every tab
-flush(): Promise<void>                    // everything saved through the storage interface
+flush(): Promise<void>                    // every call in flight answered, then everything saved through the storage interface
 clock.now() / freeze(at?) / set(at) / setVenueTime('14:41:18', dayOffset?) / advance(ms) / resume() / reset()
 ticker.state() / enable() / disable() / pause() / resume() / step(count?) / setSeed(seed)
 network.setLatency(ms) / setOffline(bool) / setServerError(bool) / failNext('matches.move', code?) / state()
 payments.setNextOutcome('captured' | 'failed' | 'pending') / setNextRefundOutcome('processed' | 'failed')
 session.actAs(role | null)                // this tab acts in another of the browser's sessions
+session.call(role | null, 'matches.suspend', input)   // one call in another role's session; the tab's role stays
 links.partner(entryId) / links.squadInvite(teamId, playerId)   // the tokens of links that go out by WhatsApp
 snapshot.export() / snapshot.import(snapshot)
 ```

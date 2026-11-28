@@ -2,10 +2,9 @@
 import type { z } from 'zod';
 
 import type { Match, NeedsYouItemSchema } from '../../../contract';
-import { forfeitState } from '../../../lib/window';
 
-import type { Ctx } from '../ctx';
-import { entryName, isHoldEnded, refereeConnection } from '../views';
+import { type Ctx, isOnCourt } from '../ctx';
+import { entryName, isHoldEnded, lateArrivalOf, refereeConnection } from '../views';
 
 import { courtState } from './play';
 
@@ -25,7 +24,7 @@ export function needsYou(ctx: Ctx): Item[] {
   for (const court of db.courts) {
     const { state, match, next } = courtState(ctx, court.number);
     const referee = refereeConnection(ctx, court.number);
-    if (match?.status === 'live' && referee.state === 'offline' && referee.lastSeenAt) {
+    if (match && isOnCourt(match) && referee.state === 'offline' && referee.lastSeenAt) {
       items.push({ kind: 'referee_offline', id: `referee_offline:${court.number}`, since: referee.lastSeenAt, court: court.number, refereeName: court.refereeName, matchId: match.id, queuedCount: referee.queuedCount });
     }
     if (state === 'free' && next && isDecided(next) && Date.parse(next.scheduledAt) <= now) {
@@ -42,8 +41,8 @@ export function needsYou(ctx: Ctx): Item[] {
   }
   // D-22: a called side that has not reported; the organiser decides, nothing is automatic.
   for (const match of db.matches) {
-    if (match.status !== 'called' || !match.calledAt || !isDecided(match)) continue;
-    const forfeit = forfeitState(ctx.at, match.calledAt, match.rules);
+    const forfeit = isDecided(match) ? lateArrivalOf(ctx, match) : null;
+    if (!forfeit) continue;
     const since = forfeit.available === 'match_forfeit' ? forfeit.matchForfeitAt : forfeit.gameForfeitAt;
     if (forfeit.available !== 'none' && since) items.push({ kind: `${forfeit.available}_available`, id: `${forfeit.available}_available:${match.id}`, since, matchId: match.id, court: match.court });
   }

@@ -17,4 +17,11 @@ export const enquiries = {
   list: () => {
     throw new NotImplemented('enquiries.list');
   },
+  /**
+   * Tables: `enquiries.read_at` set for the ids (or every unread row); answers the count still unread; writes
+   * `audit_log` (`enquiry_read`). Access: organiser role (`is_organiser()`). Realtime: `organiser:entries` (`enquiry`).
+   */
+  markRead: () => {
+    throw new NotImplemented('enquiries.markRead');
+  },
 } satisfies EnquiriesApi;

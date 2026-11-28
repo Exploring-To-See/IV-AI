@@ -336,3 +336,21 @@ export function seedKolkata(b: Builder): void {
     })),
   );
 }
+
+/**
+ * REF-015 step 5 (D-C31): a Kolkata Open category played to 21, one game, three standard time-outs a game, with
+ * one match on Court 4 tomorrow that a test can start today. Seeded after everything else, so no other id moves.
+ */
+export function seedPlayedTo21(b: Builder): void {
+  const { clock, seed } = b;
+  const tournament = seed.tournaments.find((t) => t.id === T);
+  if (!tournament) return;
+  const rules: ScoringRules = { ...DOUBLES_RULES, target: 21, bestOf: 1, timeoutsPerGame: 3 };
+  const md21: Category = { id: cid('kol26-md21'), tournamentId: T, name: "Men's doubles to 21", discipline: 'doubles', eligibility: 'men', maxEntries: 8, feePaise: 140_000, feeUnit: 'pair', isOffered: true, rules };
+  tournament.categories.push(md21);
+  const [a, c] = [
+    ['joy-paul', 'ritwik-sarkar'],
+    ['karan-bhatt', 'nikhil-lal'],
+  ].map((players) => b.addEntry({ tournamentId: T, category: md21, players, made: [-20, '11:00'], paid: 'desk' }));
+  b.addMatch({ id: 'm201', tournamentId: T, category: md21, round: FINAL, court: 4, startMs: clock.ms(1, '17:30'), sides: [{ entryId: a ?? null }, { entryId: c ?? null }], play: { state: 'scheduled' } });
+}

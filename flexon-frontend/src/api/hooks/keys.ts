@@ -59,19 +59,21 @@ export const STALE_AFTER: Record<ApiNamespace, readonly ApiNamespace[]> = {
   auth: [],
   tournaments: ['tournaments', 'entries', 'draw', 'schedule', 'matches', 'teams', 'payments', 'organiser', 'audit'],
   entries: ['entries', 'tournaments', 'payments', 'teams', 'players', 'alerts', 'organiser', 'audit'],
-  players: ['players'],
+  players: ['players', 'entries', 'teams', 'audit'],
   teams: ['teams', 'matches', 'entries', 'tournaments', 'alerts', 'organiser', 'audit'],
   matches: ['matches', 'scoring', 'draw', 'teams', 'players', 'tournaments', 'alerts', 'organiser', 'audit'],
   scoring: ['matches', 'scoring', 'draw', 'teams', 'players', 'tournaments', 'organiser', 'audit'],
-  draw: ['draw', 'matches', 'tournaments', 'audit'],
+  // Seeds are on the entries (`seed`): a seeding change refreshes entry reads too (ORG-071).
+  draw: ['draw', 'matches', 'tournaments', 'entries', 'audit'],
   schedule: ['schedule', 'matches', 'teams', 'tournaments', 'organiser', 'audit'],
   alerts: ['alerts'],
   payments: ['payments', 'entries', 'teams', 'tournaments', 'alerts', 'organiser', 'audit'],
   setup: ['setup', 'matches', 'organiser', 'audit'],
-  enquiries: ['enquiries'],
+  enquiries: ['enquiries', 'audit'],
   audit: [],
   media: ['media', 'tournaments', 'teams', 'players'],
   organiser: [],
+  system: [],
 };
 /** Writes that happen many times a minute and are told by realtime: they make nothing stale by themselves. */
 export const QUIET_WRITES: ReadonlySet<string> = new Set(['scoring.submit', 'scoring.heartbeat', 'scoring.claim', 'scoring.release', 'alerts.setPush']);

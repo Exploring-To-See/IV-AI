@@ -2,7 +2,7 @@ import { createBuilder } from './builder';
 import { seedAlerts } from './alerts';
 import { seedDiwali } from './diwali';
 import { seedHistory } from './history';
-import { seedKolkata } from './kolkata';
+import { seedKolkata, seedPlayedTo21 } from './kolkata';
 import { seedLeague } from './league';
 import type { Seed } from './schema';
 import { seedVenue } from './venue';
@@ -25,5 +25,6 @@ export function buildSeed(now: Date): Seed {
   seedLeague(builder);
   seedHistory(builder);
   seedAlerts(builder);
+  seedPlayedTo21(builder);
   return builder.seed;
 }

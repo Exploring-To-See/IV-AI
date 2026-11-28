@@ -2,11 +2,11 @@
 import { type Match, channels } from '../../../contract';
 import type { MatchEvent } from '../../../contract/rules';
 import { replay, resultFromGames, resultOf, stats, walkoverResult } from '../../../lib/scoring';
-import { forfeitState, walkoverState } from '../../../lib/window';
+import { walkoverState } from '../../../lib/window';
 import { type Ctx, actorOf, audit, emit, fail, includesText, logOf, matchOf, need, notStarted, page, requireCourt, tournamentOf } from '../ctx';
 import { applyScore, completeMatch, correctMatch, emitCourt, moveMatch, previewMove, startMatch } from '../domain/play';
 import { venueDate } from '../time';
-import { byLiveThenTime, isMatchFollowed, matchView } from '../views';
+import { byLiveThenTime, isMatchFollowed, lateArrivalOf, matchView, scoreOf } from '../views';
 
 import type { Handlers } from './types';
 
@@ -14,7 +14,19 @@ import type { Handlers } from './types';
 function lateArrival(ctx: Ctx, match: Match) {
   if (match.status !== 'called' || !match.calledAt) fail('invalid_state', 'Call the match to its court first: the late-arrival clock runs from the call');
   if (match.sides.some((side) => side.entryId === null)) fail('invalid_state', 'A side of this match is not decided yet');
-  return forfeitState(ctx.at, match.calledAt, match.rules);
+  return need(lateArrivalOf(ctx, match), 'late-arrival clock');
+}
+
+/** Newest first: a finished match by when it finished, any other by when it is due. */
+const byNewest = (a: Match, b: Match): number => Date.parse(b.completedAt ?? b.scheduledAt) - Date.parse(a.completedAt ?? a.scheduledAt) || (a.id < b.id ? 1 : -1);
+
+/** Tells the match, its court, the tournament and the board that play stopped or went on (ORG-075). */
+function emitSuspension(ctx: Ctx, match: Match): void {
+  emit(ctx, channels.match(match.id), { type: 'status', matchId: match.id, status: match.status, at: ctx.at });
+  emit(ctx, channels.match(match.id), { type: 'suspension', matchId: match.id, suspension: match.suspension });
+  emit(ctx, channels.court(match.court), { type: 'suspension', matchId: match.id, suspension: match.suspension });
+  emit(ctx, channels.tournament(match.tournamentId), { type: 'match', tournamentId: match.tournamentId, matchId: match.id, status: match.status, score: scoreOf(ctx.db, match) });
+  emitCourt(ctx, match.court);
 }
 /** A late-arrival forfeit as an event of the match's log, in the organiser's name. */
 const forfeitEvent = (ctx: Ctx, match: Match, type: 'game_forfeit' | 'match_forfeit', side: 0 | 1, reason: string, seq: number): MatchEvent => ({
@@ -38,7 +50,7 @@ export const matches: Handlers<'matches'> = {
       .filter((m) => input.playerId === undefined || m.sides.some((s) => s.playerIds.includes(input.playerId as (typeof s.playerIds)[number])))
       .filter((m) => input.day === undefined || venueDate(m.scheduledAt, zoneOf(m.tournamentId)) === input.day)
       .filter((m) => input.isFollowed === undefined || isMatchFollowed(ctx, m) === input.isFollowed)
-      .sort(byLiveThenTime);
+      .sort(input.sort === 'newest' ? byNewest : byLiveThenTime);
     // The text filter reads names, so it runs on the views.
     const views = (input.query ? found.map((m) => matchView(ctx, m)).filter((v) => includesText(`${v.sideNames.join(' ')} ${v.teams?.map((t) => t.name).join(' ') ?? ''} ${v.id}`, input.query)) : null);
     if (views) return page(views, input);
@@ -145,6 +157,41 @@ export const matches: Handlers<'matches'> = {
     if (!check.ok) fail('validation', 'These game scores are not a result the rules allow', 'games', { reason: check.code, ...(check.game === null ? {} : { game: check.game }) });
     correctMatch(ctx, match, check.result, input.reason);
     emit(ctx, channels.organiserToday, { type: 'board' });
+    return matchView(ctx, match);
+  },
+
+  suspend: (input, ctx) => {
+    const match = matchOf(ctx.db, input.matchId);
+    if (match.status === 'suspended') return matchView(ctx, match);
+    if (match.status !== 'live') fail('invalid_state', 'Only a live match can be suspended');
+    // 21.H: play stops where it is; the log, and with it the score, server and time-outs, is kept as it is.
+    Object.assign(match, { status: 'suspended', suspension: { at: ctx.at, reason: input.reason } } satisfies Partial<Match>);
+    audit(ctx, 'match_suspend', { tournamentId: match.tournamentId, matchId: match.id, tieId: match.tieId, reason: input.reason });
+    emitSuspension(ctx, match);
+    return matchView(ctx, match);
+  },
+
+  resume: (input, ctx) => {
+    const match = matchOf(ctx.db, input.matchId);
+    if (match.status === 'live') return matchView(ctx, match);
+    if (match.status !== 'suspended') fail('invalid_state', 'Only a suspended match can be resumed');
+    const reason = match.suspension?.reason ?? null;
+    Object.assign(match, { status: 'live', suspension: null } satisfies Partial<Match>);
+    audit(ctx, 'match_resume', { tournamentId: match.tournamentId, matchId: match.id, tieId: match.tieId, reason });
+    emitSuspension(ctx, match);
+    return matchView(ctx, match);
+  },
+
+  extendCall: (input, ctx) => {
+    const match = matchOf(ctx.db, input.matchId);
+    if (match.status !== 'called' || !match.calledAt) fail('invalid_state', 'Only a called match has a late-arrival clock to extend');
+    if (match.callExtendedMinutes === input.extendedMinutes) return matchView(ctx, match);
+    const before = { extendedMinutes: match.callExtendedMinutes };
+    match.callExtendedMinutes = input.extendedMinutes;
+    const forfeit = lateArrivalOf(ctx, match);
+    audit(ctx, 'call_extend', { tournamentId: match.tournamentId, matchId: match.id, reason: input.reason ?? null, before, after: { extendedMinutes: input.extendedMinutes, gameForfeitAt: forfeit?.gameForfeitAt ?? null, matchForfeitAt: forfeit?.matchForfeitAt ?? null } });
+    emit(ctx, channels.organiserToday, { type: 'board' });
+    emit(ctx, channels.match(match.id), { type: 'status', matchId: match.id, status: match.status, at: ctx.at });
     return matchView(ctx, match);
   },
 };
