@@ -43,16 +43,25 @@ function PlayerRow({ p, rank }: { p: PlayerView; rank: number }) {
         </Text>
         {/* Only the words may be cut; the numbers have their own columns (never truncate a number). */}
         <Text variant="meta" tone="muted" numberOfLines={1}>
+          {rated ? null : <Text variant="meta" tone="muted" className="md:hidden">{`${play.player.unrated}, `}</Text>}
           {`${p.area}`}
-          {rated ? null : <Text variant="meta" tone="muted" testID={`player-unrated-${p.id}`}>{`, ${play.player.unrated}`}</Text>}
-          <Text variant="meta" tone="muted" className="md:hidden">{`, ${play.players.titles(p.stats.titles)}`}</Text>
+          {rated ? <Text variant="meta" tone="muted" className="md:hidden">{`, ${play.players.titles(p.stats.titles)}`}</Text> : null}
         </Text>
       </View>
       <View className="w-12 items-end md:w-24">
-        {/* Not rated yet: the words are in the line under the name; a dash keeps the column. */}
-        <Text variant="display-sm" aria-hidden={!rated}>
-          {rated ? p.rating.toFixed(2) : '–'}
-        </Text>
+        {/* Not rated yet (D-28): on phones the words are in the line under the name and a dash keeps the column. */}
+        {rated ? (
+          <Text variant="display-sm">{p.rating.toFixed(2)}</Text>
+        ) : (
+          <>
+            <Text variant="display-sm" aria-hidden className="md:hidden">
+              –
+            </Text>
+            <Text variant="label-strong" className="hidden text-right md:flex" testID={`player-unrated-${p.id}`}>
+              {play.player.unrated}
+            </Text>
+          </>
+        )}
         <Text variant="caption" tone="muted" className="md:hidden">
           {play.players.ratingShort}
         </Text>

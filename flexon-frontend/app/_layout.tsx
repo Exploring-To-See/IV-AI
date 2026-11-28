@@ -10,6 +10,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ApiProvider } from '@/api/hooks';
+import { DemoDock } from '@/features/demo';
 import { ThemeProvider, fontMap, fonts, useTheme } from '@/theme';
 
 // Native: hold the splash until the fonts are in. Web never waits (fonts swap in).
@@ -71,6 +72,8 @@ export default function RootLayout() {
           <ThemeProvider>
             <Navigation>
               <Stack screenOptions={{ headerShown: false }} />
+              {/* D-27: mock builds only; on the scorer it sits in the header instead. */}
+              <DemoDock where="float" />
             </Navigation>
           </ThemeProvider>
         </ApiProvider>

@@ -44,8 +44,8 @@ EXPO_PUBLIC_API_ADAPTER=mock npm run --silent build:web
 banner "5/5  Supabase export carries no mock (SEC-08)"
 supabase_dir="${DIST_DIR:-dist}-supabase-check"
 EXPO_PUBLIC_API_ADAPTER=supabase DIST_DIR="$supabase_dir" npm run --silent build:web
-# Strings only the mock has: the demo login code, the test hook, the mock store's leader lock.
-for needle in 482913 __FLEXON_MOCK__ flexon-mock-leader; do
+# Strings only the mock has: the demo login code, the test hook, the mock store's leader lock, the Demo dock (D-27).
+for needle in 482913 __FLEXON_MOCK__ flexon-mock-leader demo-sheet; do
   if grep -rlq -- "$needle" "$supabase_dir/_expo" "$supabase_dir"/*.html; then
     printf 'The Supabase bundle contains the mock-only string "%s"\n' "$needle"
     exit 1

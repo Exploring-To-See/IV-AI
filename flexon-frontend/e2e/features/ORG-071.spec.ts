@@ -15,8 +15,10 @@ test('ORG-071 Seeding: Flexon rating by default, reorder by hand, before the dra
 
   await page.getByTestId('seed-by-rating').click();
   const ratings = await sheet.locator('[data-testid^="seed-rating-"]').allInnerTexts();
-  const nums = ratings.map(Number);
+  // D-28: rated pairs by rating, then the unseeded pairs (a player not rated yet), last.
+  const nums = ratings.filter((r) => r !== 'Not rated yet').map(Number);
   expect(nums).toEqual([...nums].sort((a, b) => b - a));
+  expect(ratings.slice(nums.length).every((r) => r === 'Not rated yet')).toBe(true);
   await evidence(page, info, 'ORG-071', 'by-rating', { full: true });
 
   // Move the pair at 3 up by two places: it is seed 1.

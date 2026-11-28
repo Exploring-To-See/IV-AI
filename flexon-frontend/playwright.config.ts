@@ -24,8 +24,9 @@ const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: './e2e',
-  // e2e/tmp holds agents' scratch specs: never part of the suite.
-  testIgnore: ['tmp/**'],
+  // e2e/tmp holds agents' scratch specs: never part of the suite. e2e/artifact runs on its own config
+  // (playwright.artifact.config.ts) against the one-file review artifact.
+  testIgnore: ['tmp/**', 'artifact/**'],
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,

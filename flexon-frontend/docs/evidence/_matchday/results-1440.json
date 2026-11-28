@@ -1,0 +1,92 @@
+{
+  "width": 1440,
+  "results": [
+    {
+      "step": "1. The organiser creates a doubles event (with a cover photo) and a league in the wizard and publishes both",
+      "status": "PASS",
+      "checks": [
+        "Organiser login lands on /organiser/today with the day tiles",
+        "Cover photo from e2e/fixtures/cover.jpg cropped and shown (photos-cover)",
+        "\"Registration is open\" with the entry link http://127.0.0.1:4970/play/enter/matchday-doubles-cup (published-links-entry)",
+        "League published: \"Registration is open\" with http://127.0.0.1:4970/play/enter/matchday-team-league",
+        "Public page of the cup (player tab) offers Enter and reads \"places left\"",
+        "Viewer tab: both new tournaments listed under Upcoming on /play/tournaments"
+      ]
+    },
+    {
+      "step": "2. Players enter and pay through the entry link; find-me-a-partner, a desk entry, the category fills, a waitlist",
+      "status": "PASS",
+      "checks": [
+        "Pair 1 paid by UPI, ticket #FX-2643: \"Waiting for the partner\"",
+        "Pair 1: Vikram Rao confirmed from the partner link (\"You are paired\")",
+        "Pair 2 paid by card, ticket #FX-2644",
+        "Kiran Bose, find me a partner, ticket #FX-2645: \"Waiting for the partner\"",
+        "Manoj Kar, find me a partner, net banking, ticket #FX-2646",
+        "Entry step 1 reads \"4 of 4\" and \"Join the waitlist\" (category full)",
+        "Organiser pairs Bose / Kar: \"Paired: Bose / Kar\", places 3 of 4",
+        "Desk entry Malik / Malik \"added, paid at the desk\"; places 4 of 4",
+        "Tarun Ghosh / Amit Ghosh: ticket reads \"Waitlist, position 1\"",
+        "Organiser Players tab: Ghosh on the waitlist, \"Waitlist, position 1, waiting for its partner\"; places 4 of 4"
+      ]
+    },
+    {
+      "step": "3. The organiser approves, closes entries, makes the draw with one swap, builds and publishes the schedule",
+      "status": "PASS",
+      "checks": [
+        "Entries > To review: Rao, Das and Bose / Kar approved; each row leaves the list",
+        "Overview: Close entries done; Make the draw is next",
+        "Public page: \"Entries closed\", no Enter",
+        "Draw: 2 groups of 2; swap \"Swapped Das / Das and Malik / Malik\"",
+        "Draw confirmed: \"Confirmed and in use\"",
+        "Schedule built: \"4 courts. 3 matches fit into 2 rounds.\"",
+        "Draft slots moved to Court 4 at 8:00, 9:00 and 10:00 AM; no clash",
+        "Schedule published (\"Published\")",
+        "Public schedule (viewer) lists Court 4 at 8:00 AM",
+        "Matches: matchday-doubles-cup-m001 (Malik / Malik v Rao / Rao), matchday-doubles-cup-m002 (Das / Das v Bose / Kar), final matchday-doubles-cup-m003"
+      ]
+    },
+    {
+      "step": "4. A team owner submits a lineup inside the 30-minute window; the other lineup stays hidden until the start",
+      "status": "PASS",
+      "checks": [
+        "2:29 PM: \"Lineup window opens at 2:30 PM\", Pick lineup disabled",
+        "2:35 PM: Salt Lake Smashers lineup \"Submitted 2:35 PM\", \"Hidden from New Town Dinks until 3:00 PM\"",
+        "New Town Dinks' owner submits; no opponent rows, none of Salt Lake Smashers' pairs on screen",
+        "Aarav (Salt Lake Smashers) sees no New Town Dinks lineup before the start",
+        "Organiser Entries, To review (Flexon Team League 2026): both lineups listed (\"Lineup v New Town Dinks\", \"Lineup v Salt Lake Smashers\")"
+      ]
+    },
+    {
+      "step": "5. The organiser moves the tie: the window moves with it; the owner and a follower see the alert",
+      "status": "FAIL",
+      "checks": [
+        "Aarav (player tab) follows l07, the tie's first match: \"Following\"",
+        "Move sheet: \"The lineup window moves to 3:00 PM to 3:30 PM.\"",
+        "Match control: \"Moved from 3:00 PM, Court 4\"",
+        "Owner tab, no reload: \"Today, 3:30 PM, Court 4\", the moved notice, \"Lineup window opens at 3:00 PM\", lineup kept",
+        "Owner's alert list holds tie_moved (API read)",
+        "Follower's /play/alerts, newest: \"Kolkata Open 2026, Men's doubles open Quarter-final 3 moved from 1:15 PM on Court 1 to 3:00 PM on Court 2 28 Nov, 12:05 PM\"",
+        "3:30 PM: lineup locked; New Town Dinks lineup now shown (\"Arnab Ghosh and Sourav Dutta\")"
+      ],
+      "error": "Error: follower of l07 has an alert about the tie move\n\nexpect(locator).toContainText(expected) failed\n\nLocator: getByTestId('alerts-list').locator('[data-testid^=\"alert-a\"]').first()\nExpected substring: \"3:30 PM\"\nReceived string:    \"Kolkata Open 2026, Men's doubles openQuarter-final 3 moved from 1:15 PM on Court 1 to 3:00 PM on Court 228 Nov, 12:05 PM\"\nTimeout: 5000ms\n\nCall log:\n  - follower of l07 has an alert about the tie move getByTestId('alerts-list').locator('[data-testid^=\"alert-a\"]').first() with timeout 5000ms\n  - waiting for getByTestId('alerts-list').locator('[data-testid^=\"alert-a\"]').first()\n    14 × locator resolved to <div role=\"link\" tabindex=\"0\" data-testid=\"alert-alert-002\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 min-h-[72px] flex-row items-start gap-3 border-b border-lin"
+    },
+    {
+      "step": "6. Matchday: the organiser calls and starts a match; the referee scores, goes offline, keeps scoring, syncs in order",
+      "status": "FAIL",
+      "checks": [
+        "Next morning the organiser logs in again (session ended overnight)",
+        "Referee logs in for Court 4 with PIN 2580; locked state: \"Court 4 is waiting Court 4 opens for scoring when the organiser starts the 12:30 PM match. Mixed dou\"",
+        "Viewer: \"Starts at 8:00 AM on Court 4\""
+      ],
+      "error": "second load of /organiser/match/matchday-doubles-cup-m001\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"/organiser/match/matchday-doubles-cup-m001\"\nReceived: \"/organiser\""
+    }
+  ],
+  "problems": [],
+  "bounces": [
+    "/organiser/t/matchday-doubles-cup?tab=players -> /organiser/today",
+    "/organiser/t/matchday-doubles-cup?tab=draw -> /organiser/today",
+    "/organiser/entries -> /organiser/today",
+    "/organiser/match/l07 -> /organiser/today",
+    "/organiser/match/matchday-doubles-cup-m001 -> /organiser"
+  ]
+}

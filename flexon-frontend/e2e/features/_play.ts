@@ -215,16 +215,21 @@ export async function fillDetails(
   const email = page.getByTestId('field-email').locator('input');
   if ((await email.count()) > 0 && !(await email.inputValue()))
     await email.fill('player@example.com');
-  const gender = page.getByTestId('field-gender-trigger');
-  if (
-    (await gender.count()) > 0 &&
-    (await gender.getAttribute('aria-label'))?.endsWith('Choose one')
-  ) {
-    await gender.click();
-    await page.getByRole('radio', { name: 'Woman', exact: true }).click();
-  }
-  await page.getByTestId('enter-continue').click();
-  await expect(page.getByTestId('enter-step-of')).toHaveText(/Step 3 of/);
+  // The form's optional fields (gender) can render a moment after the name
+  // field on a loaded machine; retry the last fill and Continue until step 3.
+  await expect(async () => {
+    const gender = page.getByTestId('field-gender-trigger');
+    if (
+      (await gender.count()) > 0 &&
+      (await gender.getAttribute('aria-label'))?.endsWith('Choose one')
+    ) {
+      await gender.click();
+      await page.getByRole('radio', { name: 'Woman', exact: true }).click();
+    }
+    if ((await page.getByTestId('enter-step-of').textContent())?.startsWith('Step 2'))
+      await page.getByTestId('enter-continue').click();
+    await expect(page.getByTestId('enter-step-of')).toHaveText(/Step 3 of/, { timeout: 2000 });
+  }).toPass({ timeout: 15000 });
 }
 
 /** Step 3: continue when verified, or paste the demo code and verify. */

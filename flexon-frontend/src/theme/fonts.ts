@@ -25,10 +25,17 @@ const BigShouldersDisplay_900Black: number = require('@expo-google-fonts/big-sho
 
 const swap = (file: number): FontSource => ({ uri: file, display: FontDisplay.SWAP });
 
-export const fontMap: Record<string, FontSource> = {
-  [fonts.display]: swap(BigShouldersDisplay_700Bold),
-  [fonts.displayBlack]: swap(BigShouldersDisplay_900Black),
-  [fonts.text]: swap(InstrumentSans_400Regular),
-  [fonts.textSemibold]: swap(InstrumentSans_600SemiBold),
-  [fonts.textBold]: swap(InstrumentSans_700Bold),
-};
+/**
+ * The review artifact (D-27, `scripts/build-artifact.mjs`) inlines the same five files as base64 `@font-face` rules
+ * under these family names and cannot fetch a font file, so expo-font loads nothing there.
+ */
+export const fontMap: Record<string, FontSource> =
+  process.env.EXPO_PUBLIC_FLEXON_ARTIFACT === '1'
+    ? {}
+    : {
+        [fonts.display]: swap(BigShouldersDisplay_700Bold),
+        [fonts.displayBlack]: swap(BigShouldersDisplay_900Black),
+        [fonts.text]: swap(InstrumentSans_400Regular),
+        [fonts.textSemibold]: swap(InstrumentSans_600SemiBold),
+        [fonts.textBold]: swap(InstrumentSans_700Bold),
+      };

@@ -10,8 +10,11 @@ test('PLAY-022 Players list and search', async ({ page }, info) => {
   const rows = page.locator('[data-testid^="player-"][role="link"]');
   await expect(rows).toHaveCount(68);
   const names = await rows.evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? ''));
-  const rates = names.map((n) => Number(/win rate (\d+)%/.exec(n)?.[1] ?? -1));
+  // D-28: rated players by win rate, then those not rated yet (fewer than 5 matches), last.
+  const rated = names.filter((n) => !n.includes('Not rated yet'));
+  const rates = rated.map((n) => Number(/win rate (\d+)%/.exec(n)?.[1] ?? -1));
   expect(rates).toEqual([...rates].sort((a, b) => b - a));
+  expect(names.slice(rated.length).every((n) => n.includes('Not rated yet'))).toBe(true);
   expect(names[0]).toMatch(/^1\. Riya Kapoor, Alipore\. Flexon rating 4\.02, win rate 78%, 2 titles$/);
   await evidence(page, info, 'PLAY-022', 'list');
 

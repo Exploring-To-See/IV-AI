@@ -12,6 +12,7 @@ import { motion, useReducedMotion } from '@/theme';
 import { AnimatedView, Button, ConnectionPill, Icon, PressScale, RollingNumber, ServeDot, Text, cssEasing, cx, type IconName, type RollDirection } from '@/ui';
 
 import type { QueueStatus } from '@/api/hooks';
+import { DemoDock } from '@/features/demo';
 
 // ---------- header ----------
 
@@ -35,6 +36,7 @@ export function Header({ title, sub, status, onMenu, menuLabel, extra }: HeaderP
         </Text>
       </View>
       {extra}
+      <DemoDock where="header" />
       {status ? (
         <ConnectionPill
           online={status === 'online' || status === 'synced' || status === 'conflict'}

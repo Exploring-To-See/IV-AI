@@ -27,7 +27,14 @@ interface Container {
   addEventListener(type: 'controllerchange', run: () => void, options?: { once: boolean }): void;
 }
 
-const containerOf = (): Container | null => (globalThis.navigator as { serviceWorker?: Container } | undefined)?.serviceWorker ?? null;
+// Reading `serviceWorker` throws in a sandboxed frame with an opaque origin (the review artifact, D-27): no updates there.
+const containerOf = (): Container | null => {
+  try {
+    return (globalThis.navigator as { serviceWorker?: Container } | undefined)?.serviceWorker ?? null;
+  } catch {
+    return null;
+  }
+};
 
 export function useAppUpdate(): { isAvailable: boolean; apply: () => void } {
   const [waiting, setWaiting] = useState<Worker | null>(null);
