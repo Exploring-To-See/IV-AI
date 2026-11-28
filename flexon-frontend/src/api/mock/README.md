@@ -10,7 +10,7 @@ Wait (latency) → fail if a network switch says so → check the input against 
 |---|---|
 | `core.ts` | The edge above, realtime, tab sync, saving, `mockControls` |
 | `clock.ts` | The only place that reads the device's clock (D-04) |
-| `db.ts` | The store: the seed's tables plus `runtime` (sessions, code requests, link tokens, scorer locks, drafts) |
+| `db.ts` | The store: the seed's tables, `sessions` (one per login, by secret key) and `runtime` (code requests, link tokens, scorer locks, drafts) |
 | `ctx.ts` | What a handler works with: lookups, permission checks, `audit`, `alertUsers`, `notify`, `emit`, `page` |
 | `views.ts` | Read shapes: score (replay of the log), places, entry state, progress, windows. All numbers come from `src/lib` |
 | `domain/` | `play` (start, the one scoring path, results, moves), `entries` (status, capture, refunds), `tables` (standings, brackets, winners advancing), `sweep` (what the clock does by itself), `board`, `session` |
@@ -34,7 +34,7 @@ While it is on, every live match that no scoring device holds gets a plausible r
 
 ## Realtime, tabs, snapshots (D-09)
 
-`subscribe(channel, handler, onError?)` delivers the typed events of `src/contract/realtime.ts` after each write. Who may listen follows the tab's current session. Tabs of one browser share the store through `BroadcastChannel('flexon-mock')`; the store is cut into cells (one for each table, match log, photo's bytes and runtime part) and a write sends and saves only the cells it changed. One session is kept for each role and a tab acts in one of them (remembered in `sessionStorage`), so a referee tab, an organiser tab and a public tab work side by side (D-C14). A reload keeps the store, the sessions and the clock.
+`subscribe(channel, handler, onError?)` delivers the typed events of `src/contract/realtime.ts` after each write. Who may listen follows the tab's current session. Tabs of one browser share the store through `BroadcastChannel('flexon-mock')`; the store is cut into cells (one for each table, match log, photo's bytes and runtime part) and a write sends and saves only the cells it changed. All data is shared; **the signed-in session is per tab (a mock-only choice)**. Each login is a row of `db.sessions` under its own secret key, one cell per session, so two tabs that log in at once never write over each other. Each tab keeps the key of its own session in its `sessionStorage` (memory where there is none), so a referee tab, an organiser tab, an owner tab and a player tab work side by side (D-C14), a login or logout in one tab never changes another, a reload keeps that tab's session, and a new tab starts with nobody logged in. `client.tabId` names the tab, so `useSession` keeps its saved copy per tab as well. Supabase auth keeps one session for every tab of a browser (open question D-15). A reload keeps the store, the sessions and the clock.
 
 Nothing touches storage, `BroadcastChannel` or a timer until the first call, so rendering on the server for the static export is safe.
 
@@ -62,8 +62,8 @@ clock.now() / freeze(at?) / set(at) / setVenueTime('14:41:18', dayOffset?) / adv
 ticker.state() / enable() / disable() / pause() / resume() / step(count?) / setSeed(seed)
 network.setLatency(ms) / setOffline(bool) / setServerError(bool) / failNext('matches.move', code?) / state()
 payments.setNextOutcome('captured' | 'failed' | 'pending') / setNextRefundOutcome('processed' | 'failed')
-session.actAs(role | null)                // this tab acts in another of the browser's sessions
-session.call(role | null, 'matches.suspend', input)   // one call in another role's session; the tab's role stays
+session.actAs(role | null)                // this tab acts in the newest session of that role, from any tab
+session.call(role | null, 'matches.suspend', input)   // one call in the newest session of that role; the tab's stays
 links.partner(entryId) / links.squadInvite(teamId, playerId)   // the tokens of links that go out by WhatsApp
 snapshot.export() / snapshot.import(snapshot)
 ```
@@ -72,7 +72,7 @@ Typical Playwright set-up: `await page.evaluate(async () => { const m = globalTh
 
 ## Tests
 
-`createTestMock()` in `__tests__/harness.ts` gives a mock with zero latency, the clock frozen at 12:10 PM on 30 Sep 2026 and `strict` on (an answer that does not fit its schema, an unlisted error code or a bug in a handler throws). Pass `channel: createHub()` and one `storage` to several mocks to make tabs.
+`createTestMock()` in `__tests__/harness.ts` gives a mock with zero latency, the clock frozen at 12:10 PM on 30 Sep 2026 and `strict` on (an answer that does not fit its schema, an unlisted error code or a bug in a handler throws). Pass `channel: createHub()` and one `storage` to several mocks to make tabs, and `tabMemory: createTabMemory()` to give a tab a memory a later mock (its reload) shares.
 
 ## Known limits
 

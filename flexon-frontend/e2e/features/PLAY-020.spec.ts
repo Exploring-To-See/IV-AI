@@ -7,7 +7,7 @@ test('PLAY-020 watch: the stream with the score beside it', async ({ page }, inf
   // 1. Court 1's player, the score under it and never over it (C-38).
   await start(page, '/play/match/m101?tab=watch');
   const player = page.getByTestId('stream-player');
-  await expect(player).toHaveAccessibleName(/Court 1 live stream/);
+  await expect(player).toHaveAccessibleName(/Court 1 live on YouTube/);
   const score = page.getByTestId('stream-score');
   await expect(score).toHaveAccessibleName('Sen / Mehta 6, Rao / Nair 6');
   const p = await player.boundingBox();

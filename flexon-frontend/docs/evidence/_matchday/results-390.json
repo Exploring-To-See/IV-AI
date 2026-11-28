@@ -7,8 +7,8 @@
       "checks": [
         "Organiser login lands on /organiser/today with the day tiles",
         "Cover photo from e2e/fixtures/cover.jpg cropped and shown (photos-cover)",
-        "\"Registration is open\" with the entry link http://127.0.0.1:4970/play/enter/matchday-doubles-cup (published-links-entry)",
-        "League published: \"Registration is open\" with http://127.0.0.1:4970/play/enter/matchday-team-league",
+        "\"Registration is open\" with the entry link http://127.0.0.1:4991/play/enter/matchday-doubles-cup (published-links-entry)",
+        "League published: \"Registration is open\" with http://127.0.0.1:4991/play/enter/matchday-team-league",
         "Public page of the cup (player tab) offers Enter and reads \"places left\"",
         "Viewer tab: both new tournaments listed under Upcoming on /play/tournaments"
       ]
@@ -112,13 +112,6 @@
       ]
     }
   ],
-  "problems": [
-    "owner at http://127.0.0.1:4970/owner/tie: Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
-  ],
-  "bounces": [
-    "/organiser/t/matchday-doubles-cup?tab=players -> /organiser/today",
-    "/organiser/t/matchday-doubles-cup?tab=draw -> /organiser/today",
-    "/organiser/entries -> /organiser/today",
-    "/organiser/match/l07 -> /organiser/today"
-  ]
+  "problems": [],
+  "bounces": []
 }

@@ -6,11 +6,12 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, type ReactNode } from 'react';
 import { Platform, View } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ApiProvider } from '@/api/hooks';
 import { DemoDock } from '@/features/demo';
+import { GestureRoot } from '@/ui/GestureRoot';
+import { useLinkKeys } from '@/ui/useLinkKeys';
 import { ThemeProvider, fontMap, fonts, useTheme } from '@/theme';
 
 // Native: hold the splash until the fonts are in. Web never waits (fonts swap in).
@@ -54,6 +55,7 @@ function Navigation({ children }: { children: ReactNode }) {
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontMap);
   const ready = fontsLoaded || fontError !== null;
+  useLinkKeys();
 
   useEffect(() => {
     if (ready) {
@@ -66,7 +68,7 @@ export default function RootLayout() {
   }
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureRoot style={{ flex: 1 }}>
       <SafeAreaProvider>
         <ApiProvider>
           <ThemeProvider>
@@ -78,6 +80,6 @@ export default function RootLayout() {
           </ThemeProvider>
         </ApiProvider>
       </SafeAreaProvider>
-    </GestureHandlerRootView>
+    </GestureRoot>
   );
 }

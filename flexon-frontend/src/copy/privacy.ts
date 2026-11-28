@@ -10,7 +10,8 @@ export const privacyCopy = {
     enquiry: 'Flexon uses these details only to answer your enquiry.',
   },
   link: 'Privacy',
-  linkLabel: 'Read how FLEXON uses your details',
+  // Starts with the visible word, so a voice user who says "Privacy" reaches it (WCAG 2.5.3).
+  linkLabel: 'Privacy: how FLEXON uses your details',
   pageTitle: 'Privacy, FLEXON',
   title: 'Privacy',
   draft: 'Draft for Flexon’s legal review. It describes what the web app does today and is not yet a legal policy.',

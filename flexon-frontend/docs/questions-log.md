@@ -34,3 +34,8 @@ Every multiple-choice question asked during the build, with the answer. Target: 
 | 28 | 11 | Handover format | HANDOVER.md + PDF. It is prototype 1: the engineer studies the backend demo, answers the engineer questions at the end, then expands the document and its questionnaire for a founder demo, so the founder approves and supplies the missing data |
 
 Unprompted instructions from Ishan (not questions): 27 Nov, "when a tournament is created it will have a photo upload section … a registration page with a link" → D-25; "read the documents carefully" → `docs/coverage-check.md`. 27 Nov, "download official pickleball rules … make a pickleball guide" and "don't add meaningless motion graphics" → D-19, D-20. 26 Nov, "you have the permission to redesign the entire platform ... get it approved by me via photo or artifact demo" → decision L-16.
+
+| 29 | Where does the live Kolkata Open banner go once home opens on the four businesses? | Ishan: home is the first thing that opens; players click PLAY to enter Play; referees, captains and the organiser console get separate links. → D-31 |
+| 30 | How should the first-screen animation behave? | Once per visit, skippable (recommended). → D-31 |
+| 31 | Who edits the four businesses? | Organiser login, in Set-up (recommended). → D-31 |
+| 32 | Code-drawn art only, or also paid image generators? | Also generate images (paid). → D-31 |

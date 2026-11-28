@@ -477,7 +477,7 @@ function NextTieView() {
 
   if (!teamId || team.isPending || next.isPending) {
     return (
-      <Screen testID="owner-tie" className="pb-16">
+      <Screen testID="owner-tie" keyboardScroll className="pb-16">
         <PageTitle title={owner.tie.title} />
         <Loading rows={3} tall />
       </Screen>
@@ -485,7 +485,7 @@ function NextTieView() {
   }
   if (team.isError || next.isError) {
     return (
-      <Screen testID="owner-tie" className="pb-16">
+      <Screen testID="owner-tie" keyboardScroll className="pb-16">
         <PageTitle title={owner.tie.title} />
         <Failed
           error={team.error ?? next.error}
@@ -522,7 +522,7 @@ function NextTieView() {
     ) : null;
 
   return (
-    <Screen testID="owner-tie" className="pb-16">
+    <Screen testID="owner-tie" keyboardScroll className="pb-16">
       <PageTitle
         title={owner.tie.title}
         sub={tournament.data ? owner.tie.sub(team.data.name, tournament.data.name) : team.data.name}

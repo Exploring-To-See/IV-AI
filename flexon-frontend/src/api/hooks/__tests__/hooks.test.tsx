@@ -186,11 +186,13 @@ describe('the session and writes', () => {
     const wrap = (mock: TestMock) => {
       const queryClient = createQueryClient();
       made.push(queryClient);
-      return ({ children }: { children: ReactNode }) => (
-        <ApiProvider client={mock.client} storage={shared} queryClient={queryClient}>
-          {children}
-        </ApiProvider>
-      );
+      return function Tab({ children }: { children: ReactNode }) {
+        return (
+          <ApiProvider client={mock.client} storage={shared} queryClient={queryClient}>
+            {children}
+          </ApiProvider>
+        );
+      };
     };
     const refMock = createTestMock({ channel, storage: createMemoryStorage(), tabMemory: createTabMemory() });
     const ref = await renderHook(() => useSession(), { wrapper: wrap(refMock) });

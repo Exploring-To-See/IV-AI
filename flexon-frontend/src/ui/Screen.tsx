@@ -8,6 +8,8 @@ export type ScreenProps = {
   children: ReactNode;
   /** Scrolls by default. Set false for views that manage their own scrolling. */
   scroll?: boolean;
+  /** The page can hold no control (a read-only state): the scroller takes keyboard focus so arrow keys can scroll it. */
+  keyboardScroll?: boolean;
   /** Extra classes for the content container (not the page background). */
   className?: string;
   testID?: string;
@@ -17,7 +19,7 @@ export type ScreenProps = {
  * Page shell for every view: theme background, safe-area padding, the
  * responsive page gutter and a centred maximum content width.
  */
-export function Screen({ children, scroll = true, className, testID }: ScreenProps) {
+export function Screen({ children, scroll = true, keyboardScroll = false, className, testID }: ScreenProps) {
   const insets = useSafeAreaInsets();
   const content = (
     <View className={cx('w-full max-w-content flex-1 self-center px-4 md:px-6 lg:px-8', className)}>
@@ -37,7 +39,7 @@ export function Screen({ children, scroll = true, className, testID }: ScreenPro
       }}
     >
       {scroll ? (
-        <ScrollView contentContainerClassName="grow" keyboardShouldPersistTaps="handled">
+        <ScrollView tabIndex={keyboardScroll ? 0 : undefined} contentContainerClassName="grow" keyboardShouldPersistTaps="handled">
           {content}
         </ScrollView>
       ) : (

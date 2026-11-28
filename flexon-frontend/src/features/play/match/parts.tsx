@@ -128,7 +128,7 @@ export function StreamBlock({ match, names, offline, direction }: { match: Match
       <Pressable
         testID="stream-player"
         role="button"
-        accessibilityLabel={`${matchCopy.playStream}: ${matchCopy.streamLabel(match.court)}`}
+        accessibilityLabel={`${matchCopy.playStream}: ${matchCopy.streamLive(match.court)}`}
         onPress={() => setPlaying(true)}
         className="relative aspect-video w-full overflow-hidden bg-court"
       >

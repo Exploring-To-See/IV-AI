@@ -348,8 +348,9 @@ export function DiagramDoubles() {
       <Text variant="meta" tone="muted">
         {copy.d6.receiving}
       </Text>
+      {/* The strip is wider than a phone: it takes keyboard focus so arrow keys can scroll it. */}
       <View role="img" accessibilityLabel={copy.d6.altB}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2 pb-1">
+        <ScrollView horizontal tabIndex={0} showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2 pb-1">
           {sequence.map((p, i) => {
             const pos = { A: { x: near(p.asha), y: 400 }, B: { x: near(other(p.asha)), y: 400 }, C: { x: far(p.chetan), y: 40 }, D: { x: far(other(p.chetan)), y: 40 } };
             return (

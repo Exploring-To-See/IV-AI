@@ -427,7 +427,9 @@ function DemoSheet({ onClose }: { onClose: () => void }) {
 export function DemoDock({ where }: DemoDockProps) {
   const pathname = usePathname();
   const client = useApi();
-  const { demoCodeHint } = useSession();
+  // Not `useSession()`: this sits in the root layout, and a session read there lands before the views under it
+  // have hydrated, which then render differently from the static HTML (React error 418).
+  const demoCodeHint = client.auth.demoCodeHint;
   const hydrated = useHydrated();
   const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);

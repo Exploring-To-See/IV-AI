@@ -17,9 +17,10 @@ test('REF-012 resume after a reload; one device scores a match', async ({ page, 
   await expectCall(page, 'Score call 7–6–2, game 2');
   await expect(page.getByTestId('ref-zone-0-status')).toHaveText('Serving, second server');
 
-  // 3. A second tab of the scorer only shows the match; its tap areas do nothing.
+  // 3. A second tab of the scorer only shows the match; its tap areas do nothing. Each tab has its own
+  // session in the mock (matchday D2, D3), so the second tab logs in to the court with the PIN too.
   const second = await context.newPage();
-  await second.goto('/ref/court/1');
+  await refLogin(second, 1);
   await expect(second.getByTestId('ref-readonly')).toBeVisible();
   // The zones look read-only too: dimmed, each saying scoring is on another device.
   await expect(second.getByTestId('ref-zone-0-readonly')).toHaveText('Scoring is on another device');

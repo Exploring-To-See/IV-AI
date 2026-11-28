@@ -219,6 +219,8 @@ export function OtpInput({ label, value, onChange, onComplete, digits = 6, error
         <Pressable
           onPress={() => ref.current?.focus()}
           accessible={false}
+          // Not a tab stop of its own: the code input inside it takes focus.
+          focusable={false}
           className="relative flex-row gap-2 self-start"
         >
           {Array.from({ length: digits }, (_, i) => (

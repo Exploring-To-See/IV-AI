@@ -1,0 +1,75 @@
+# Performance (hardening, phase 10)
+
+Budget, what was measured, what changed and what is left. Every number here was measured in this pass unless the row says otherwise.
+
+## Budget
+
+The first load of the home route `/` should be about **620 KB of gzipped JavaScript** or less: the scripts its HTML loads before anything else. The brief's starting figure was 888 KB.
+
+## How it was measured
+
+- **First-load JavaScript:** the `<script src>` tags of the exported `index.html`, each file compressed with gzip level 9 and brotli quality 11 (a small Node script in the pass's scratch folder; not part of the repository). KiB = 1,024 bytes.
+- **Builds:** "before" is commit d72d873, the last commit before the hardening work, exported from a clean copy with the same `node_modules`. "now" is this working tree. Both use the mock adapter (what e2e and the demo use) and the Supabase adapter (what production ships). Both ran `npm run build:web`.
+- **LCP, TBT, CLS:** Playwright's Chromium with CDP throttling: 4x CPU slowdown, and Fast 3G as Chrome DevTools and Puppeteer define it (562.5 ms latency, 1.44 Mbit/s down, 675 kbit/s up). 390x844 mobile viewport, DPR 2, cache off, service worker blocked, so every load is cold. Served by `scripts/serve-dist.mjs` behind a gzip level 6 proxy, because nginx compresses and `serve-dist` does not. LCP and CLS come from `PerformanceObserver`. TBT is the sum over long tasks after FCP of the time past 50 ms, until the main thread has been quiet for 5 s. Each figure is the median of 3 cold loads. The whole set was run twice (round 1, round 2) to show how much it moves. The machine is a shared 4-core container: another agent's lint run was going during round 1, so TBT carries noise.
+
+## First-load JavaScript of `/`
+
+| Build | Files | gzip | brotli | Fonts preloaded |
+|---|---|---|---|---|
+| Before (d72d873), mock | 3 | 805 KiB | 641 KiB | 5 TTF, 404 KiB |
+| Before (d72d873), Supabase | 3 | 731 KiB | 582 KiB | 5 TTF, 404 KiB |
+| Start of this pass (cd92774: self-hosted WOFF2 subsets, granular chunks, zod with English only), mock | 16 | 773 KiB | n/a | 5 WOFF2, 83 KiB |
+| Gesture handler off the web (this pass), mock | 16 | 706 KiB | 575 KiB | 83 KiB |
+| **Now: slim Reanimated entry (this pass), mock** | 16 | **681 KiB** | 557 KiB | 83 KiB |
+| **Now, Supabase (production)** | 19 | **614 KiB** | 498 KiB | 83 KiB |
+
+What the browser downloaded on a cold load of `/` (encoded bytes, gzip level 6, from the LCP runs below): before, JS 881 KiB, fonts 412 KiB, 1,308 KiB in all. Now, JS 711 KiB, fonts 91 KiB, 827 KiB in all. The before figure matches the brief's 888 KB (881 KiB is about 902 KB).
+
+**Against the budget:** the production (Supabase) build is at 614 KiB, inside about 620. The mock build is at 681 KiB, about 60 KiB over. 79 KiB of that is the mock backend and its seed data, which only the mock build carries (see "What is left").
+
+## LCP, TBT and CLS at 390 (Fast 3G, 4x CPU)
+
+| Route | Build | Round | Load event | FCP | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| `/` | before | 1 | 8,860 ms | 1,436 ms | 12,408 ms | 1,862 ms | 1.059 |
+| `/` | before | 2 | 8,647 ms | 1,368 ms | 12,192 ms | 1,660 ms | 1.059 |
+| `/` | now | 1 | 6,228 ms | 1,660 ms | 1,660 ms | 1,687 ms | 0.420 |
+| `/` | now | 2 | 6,231 ms | 1,592 ms | 1,592 ms | 1,606 ms | 0.420 |
+| `/play` | before | 1 | 8,658 ms | 1,396 ms | 11,116 ms | 2,049 ms | 0.044 |
+| `/play` | before | 2 | 8,541 ms | 1,348 ms | 10,988 ms | 2,333 ms | 0.044 |
+| `/play` | now | 1 | 6,319 ms | 1,588 ms | 8,828 ms | 2,057 ms | 0.052 |
+| `/play` | now | 2 | 6,232 ms | 1,568 ms | 8,908 ms | 2,437 ms | 0.052 |
+
+Mock builds (the demo is what is deployed for review today). Reading the numbers:
+- The load event comes about 2.4 s sooner on both routes: about 480 KiB less to download.
+- On `/`, LCP is now the first paint of the static HTML. Before, it was a paint about 12 s in, after the fonts (412 KiB) and the JavaScript had arrived.
+- On `/play`, LCP moved from about 11 s to about 8.9 s. The LCP element there is drawn after hydration and the first data read, so the JavaScript still sets it.
+- TBT did not move: about 1.6 to 2.4 s in both builds. It is hydration and first render on a 4x slower CPU, and the code that runs is about the same. Less code downloaded is not less code run.
+- CLS on `/` is still 0.42 (it was 1.06). The one remaining shift is at hydration (about 8 s): the "on now" band's placeholder is 420 px tall at 390 (`HomeScreen.tsx`, the `holding` view), and the hero, the on-court strip and the open entries that replace it are taller, so the pillars below drop out of view. A placeholder as tall as the real band would remove most of it. Not changed here: it is a design call, and the band's height depends on the data.
+
+## What changed
+
+| Change | Effect on `/`, mock, gzip | Files |
+|---|---|---|
+| Fonts: WOFF2 subsets in place of the package TTFs on the web (previous pass) | Fonts 404 KiB to 83 KiB | `assets/fonts/`, `src/theme/fontFiles*.ts`, `src/theme/fonts.ts` |
+| Granular chunks: `experiments.chunking.mode: granular` (previous pass) | The 3 scripts of `/` (3.3 MiB raw) become 16 smaller shared chunks | `app.json` |
+| zod's error-message locales: English only (previous pass) | About 290 KB of minified JS out of every bundle (the previous pass's figure) | `metro.config.js`, `scripts/metro/zod-locales-en.js` |
+| Memoised live cards and rally rows (previous pass) | Render work only, no bytes | `src/features/play/shared/cards.tsx`, `src/ui/RallyFeedRow.tsx` |
+| **Gesture handler not on the web** (this pass). Nothing in the web app uses a gesture-handler gesture; its root view was the only import. The web gets a plain view, iOS and Android keep the real root | 773 to 706 KiB (-67) | `src/ui/GestureRoot.tsx`, `src/ui/GestureRoot.web.tsx`, `app/_layout.tsx` |
+| **Slim Reanimated entry on the web** (this pass). The package index is marked as having side effects, so the bundler kept every export (layout-animation presets, sensors, screen transitions). On the web, imports from `src/` and `app/` resolve to a file that re-exports only the six names the code uses, after the same start-up as the index. Native builds and other packages still use the package index | 706 to 681 KiB (-25) | `scripts/metro/reanimated-web.js`, `metro.config.js` |
+
+The slim entry imports the package's internal files by path (`lib/module/...`). Check it after any Reanimated upgrade. A name used in `src` but missing from the entry fails at import time in the web build. All of it is covered by `npm run verify` and the e2e suite.
+
+## What is left (first load of `/`, now, mock; each part gzipped on its own)
+
+| Part | gzip | What could be done |
+|---|---|---|
+| The web app's own code (`src/`) | 166 KiB | 79 KiB of it is the mock backend and seed (`src/api`), in the mock build only. Loading the mock adapter with a dynamic `import()` would take it off the first load. That is a `src/api` change for the contract keeper |
+| Reanimated (core, CSS animations, web layout animations) | 103 KiB | The web app uses Reanimated only for CSS keyframes and transitions plus one `withTiming`. A web-only animated view built on React Native Web's own `animationKeyframes` style could replace it on the web. That touches about 20 components and their motion, so it needs a design check |
+| expo-router | 112 KiB | Mostly its barrel export (tabs, native tabs, link previews, the sitemap). Nothing to trim without deep imports into the router |
+| react-native-web | 83 KiB | Platform |
+| react-dom | 63 KiB | Platform |
+| zod | 55 KiB | The schemas parse every API answer. `zod/mini` would be smaller, but it rewrites every schema |
+| react-native-svg, TanStack Query | 15 KiB each | Needed |
+
+Also: TBT (about 1.6 to 2.4 s at 4x CPU) and LCP on `/play` (about 8.9 s on Fast 3G) both come from running the JavaScript before the live view can draw. Less JavaScript on the first load (the mock and Reanimated rows above) is the lever for both.
