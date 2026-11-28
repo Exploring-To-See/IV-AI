@@ -17,7 +17,9 @@ import { NotImplemented } from './not-implemented';
  *   player (`my_player_id() = playerId`) or `is_organiser()`. Read through signed URLs only.
  * - `profile-photos`, path `players/{playerId}/{mediaId}.{ext}`. Insert and delete: the player
  *   (`my_player_id() = playerId`) or `is_organiser()`. Select: anyone (profiles are public).
- * URLs: public object URLs for the tournament, squad and profile buckets (behind the select policy), signed URLs for entry photos.
+ * - `site-media`, path `site/{business key}/{mediaId}.{ext}` (FLEXON home pictures, D-31). Insert and delete:
+ *   `is_organiser()`. Select: anyone (the home is public).
+ * URLs: public object URLs for the tournament, squad, profile and site buckets (behind the select policy), signed URLs for entry photos.
  */
 export const media = {
   /**

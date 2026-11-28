@@ -27,3 +27,7 @@ describe('Demo dock placement (D-27)', () => {
     );
   });
 });
+
+test('the venue board never shows the dock', () => {
+  expect(dockPlacement({ adapter: 'mock', hasDemoHelper: true, pathname: '/organiser/board' })).toBe('none');
+});

@@ -1,8 +1,8 @@
 import { Link, useRouter } from 'expo-router';
-import { useCallback, useRef } from 'react';
+import { useCallback, useRef, type ReactNode } from 'react';
 import { Pressable, View, type ScrollViewInstance } from 'react-native';
 
-import { useApiQuery, useChannel, type OutputOf } from '@/api/hooks';
+import { useApiQuery, useChannel, useHome, type OutputOf } from '@/api/hooks';
 import { eco, type ServicePillar } from '@/copy/eco';
 import { kit } from '@/copy/en';
 import { play } from '@/copy/play';
@@ -255,77 +255,98 @@ function ActionPill({ label, tone }: { label: string; tone: 'paper' | 'text' }) 
   );
 }
 
-function PlayPillar() {
-  const p = eco.pillars.play;
+type Business = OutputOf<'site', 'getHome'>['businesses'][number];
+
+/** The tile's button: the organiser's own label, or the status's (D-31). */
+const actionOf = (b: Business): string =>
+  b.actionLabel ?? (b.status === 'active' ? (b.key === 'play' ? eco.home.action.play : eco.home.action.active) : eco.home.action[b.status]);
+
+/** A tile that opens its view, or, while its business is coming soon, the same tile opening nothing. */
+function TileLink({ b, className, children }: { b: Business; className: string; children: ReactNode }) {
+  const label = eco.pillarLink(b.title, b.line, actionOf(b));
+  if (b.status === 'coming_soon') {
+    return (
+      <View testID={`pillar-${b.key}`} accessibilityLabel={label} className={className}>
+        {children}
+      </View>
+    );
+  }
   return (
-    <Link href={pillarHref.play} asChild>
-      <Pressable
-        role="link"
-        testID="pillar-play"
-        accessibilityLabel={eco.pillarLink(p.title, p.line, p.action)}
-        className="overflow-hidden bg-court md:min-h-[280px] md:flex-row-reverse"
-      >
-        <View aria-hidden className="relative h-[150px] bg-court-deep md:h-auto md:w-[42%]">
-          <CourtTopDown pillar="play" crop="full" />
-        </View>
-        <View className="flex-1 gap-3 p-5 md:justify-center md:p-8 lg:p-10">
-          <Text variant="overline" tone="ball">
-            {p.kind}
-          </Text>
-          <Text
-            variant="hero"
-            tone="on-court"
-            className="text-[52px] leading-[48px] md:text-[72px] md:leading-[66px] xl:text-[88px] xl:leading-[80px]"
-          >
-            {p.title}
-          </Text>
-          <Text variant="body-lg" tone="on-court" className="max-w-[40ch]">
-            {p.line}
-          </Text>
-          <View className="pt-1">
-            <ActionPill label={p.action} tone="paper" />
-          </View>
-        </View>
+    <Link href={pillarHref[b.key]} asChild>
+      <Pressable role="link" testID={`pillar-${b.key}`} accessibilityLabel={label} className={className}>
+        {children}
       </Pressable>
     </Link>
   );
 }
 
-function ServicePillarCard({ pillar }: { pillar: ServicePillar }) {
-  const p = eco.pillars[pillar];
+function PlayPillar({ b }: { b: Business }) {
+  return (
+    <TileLink b={b} className="overflow-hidden bg-court md:min-h-[280px] md:flex-row-reverse">
+      <View aria-hidden className="relative h-[150px] bg-court-deep md:h-auto md:w-[42%]">
+        <CourtTopDown pillar="play" crop="full" />
+      </View>
+      <View className="flex-1 gap-3 p-5 md:justify-center md:p-8 lg:p-10">
+        <Text variant="overline" tone="ball">
+          {eco.pillars.play.kind}
+        </Text>
+        <Text
+          variant="hero"
+          tone="on-court"
+          className="text-[52px] leading-[48px] md:text-[72px] md:leading-[66px] xl:text-[88px] xl:leading-[80px]"
+        >
+          {b.title}
+        </Text>
+        <Text variant="body-lg" tone="on-court" className="max-w-[40ch]">
+          {b.line}
+        </Text>
+        <View className="pt-1">
+          <ActionPill label={actionOf(b)} tone="paper" />
+        </View>
+      </View>
+    </TileLink>
+  );
+}
+
+function ServicePillarCard({ b, pillar }: { b: Business; pillar: ServicePillar }) {
   const c = pillarClass[pillar];
   return (
-    <Link href={pillarHref[pillar]} asChild>
-      <Pressable
-        role="link"
-        testID={`pillar-${pillar}`}
-        accessibilityLabel={eco.pillarLink(p.title, p.line, p.action)}
-        className="flex-row overflow-hidden bg-surface md:flex-1 md:flex-col"
-      >
-        <View aria-hidden className="relative w-[34%] md:h-[132px] md:w-full lg:h-[150px]">
-          <CourtTopDown pillar={pillar} crop="close" motif={pillar} />
+    <TileLink b={b} className="flex-row overflow-hidden bg-surface md:flex-1 md:flex-col">
+      <View aria-hidden className="relative w-[34%] md:h-[132px] md:w-full lg:h-[150px]">
+        <CourtTopDown pillar={pillar} crop="close" motif={pillar} />
+      </View>
+      <View className="flex-1 gap-2 p-4 md:p-5">
+        <Text variant="overline" className={c.text}>
+          {eco.pillars[pillar].kind}
+        </Text>
+        <Text variant="display-lg" heading={3}>
+          {b.title}
+        </Text>
+        <Text variant="body-sm" tone="muted" className="mb-1">
+          {b.line}
+        </Text>
+        <View className="mt-auto">
+          <ActionPill label={actionOf(b)} tone="text" />
         </View>
-        <View className="flex-1 gap-2 p-4 md:p-5">
-          <Text variant="overline" className={c.text}>
-            {p.kind}
-          </Text>
-          <Text variant="display-lg" heading={3}>
-            {p.title}
-          </Text>
-          <Text variant="body-sm" tone="muted" className="mb-1">
-            {p.line}
-          </Text>
-          <View className="mt-auto">
-            <ActionPill label={p.action} tone="text" />
-          </View>
-        </View>
-      </Pressable>
-    </Link>
+      </View>
+    </TileLink>
   );
+}
+
+/** The businesses in the organiser's order: PLAY as the wide tile, the services side by side between it. */
+function groupsOf(list: readonly Business[]): (Business | Business[])[] {
+  const groups: (Business | Business[])[] = [];
+  for (const b of list) {
+    const last = groups[groups.length - 1];
+    if (b.key === 'play') groups.push(b);
+    else if (Array.isArray(last)) last.push(b);
+    else groups.push([b]);
+  }
+  return groups;
 }
 
 function Pillars() {
-  const services: ServicePillar[] = ['builds', 'events', 'venues'];
+  const home = useHome();
   return (
     <Column className="pt-12 md:pt-16" testID="pillars">
       <Text
@@ -338,25 +359,40 @@ function Pillars() {
       <Text variant="body-lg" tone="muted" className="mb-6 mt-3">
         {eco.home.ecosystemSub}
       </Text>
-      <View role="list" accessibilityLabel={eco.home.ecosystem} className="gap-2.5">
-        <View role="listitem">
-          <PlayPillar />
+      {home.isError ? (
+        <ErrorState error={home.error} onRetry={() => void home.refetch()} testID="pillars-error" />
+      ) : !home.data ? (
+        <View role="progressbar" accessibilityLabel={eco.home.businessesLoading} aria-busy className="gap-2.5">
+          <View className="h-[300px] bg-surface md:h-[280px]" />
+          <View className="h-[150px] bg-surface md:h-[300px]" />
         </View>
-        <View className="gap-2.5 md:flex-row">
-          {services.map((s) => (
-            <View key={s} role="listitem" className="md:flex-1 md:flex-row">
-              <ServicePillarCard pillar={s} />
-            </View>
-          ))}
+      ) : (
+        <View role="list" accessibilityLabel={eco.home.ecosystem} className="gap-2.5" testID="pillars-list">
+          {groupsOf(home.data.businesses).map((group) =>
+            Array.isArray(group) ? (
+              <View key={group.map((b) => b.key).join()} className="gap-2.5 md:flex-row">
+                {group.map((b) => (
+                  <View key={b.key} role="listitem" className="md:flex-1 md:flex-row">
+                    {b.key === 'play' ? null : <ServicePillarCard b={b} pillar={b.key} />}
+                  </View>
+                ))}
+              </View>
+            ) : (
+              <View key={group.key} role="listitem">
+                <PlayPillar b={group} />
+              </View>
+            ),
+          )}
         </View>
-      </View>
+      )}
     </Column>
   );
 }
 
 /**
  * FLEXON home (`/`): no splash, no intro motion (D-19). Three bands: what is on now from the live API
- * (NEW-005), the four pillars (ECO-002), and the enquiry band (ECO-008).
+ * (NEW-005), the four businesses as the organiser set them (ECO-002, D-31: `site.getHome`, kept current by
+ * `site:home`), and the enquiry band (ECO-008).
  */
 export function HomeScreen() {
   const scroll = useRef<ScrollViewInstance>(null);

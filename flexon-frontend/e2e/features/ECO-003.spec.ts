@@ -40,7 +40,9 @@ test('ECO-003 Home links to the role logins and to live scores', async ({ page }
 
   // 4. Negative: no demo role picker and no text about demo data on /.
   await page.goto('/');
-  await expect(page.getByTestId('pillars')).toBeVisible();
+  await expect(page.getByTestId('pillars-list')).toBeVisible();
+  // The mock-only Demo dock (D-27; the Supabase build has none) is not part of the page: hide it before reading.
+  await page.getByTestId('demo-dock').evaluateAll((els) => els.forEach((el) => ((el as HTMLElement).style.display = 'none')));
   expect(await page.locator('body').innerText()).not.toMatch(/demo/i);
   expect(errors).toEqual([]);
 });

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import {
   AlertSchema,
   AuditEntrySchema,
+  BusinessSchema,
   CourtNumberSchema,
   CourtSchema,
   DataUrlSchema,
@@ -52,6 +53,10 @@ export const RefereePresenceSchema = z.object({
   queuedCount: z.number().int().min(0),
 });
 
+/** A business of the FLEXON home as the backend keeps it (D-31): the read shape with the picture's id instead of the picture. Order is the array's. */
+export const BusinessRecordSchema = BusinessSchema.omit({ photo: true }).extend({ photoId: MediaIdSchema.nullable() });
+export type BusinessRecord = z.infer<typeof BusinessRecordSchema>;
+
 /** Everything the mock backend holds: one array per table, in the shapes of the contract. */
 export const SeedSchema = z.object({
   /** The rolling matchday (D-04): the venue's calendar day, and the instant the snapshot below is true at. */
@@ -81,7 +86,9 @@ export const SeedSchema = z.object({
   audit: z.array(AuditEntrySchema),
   enquiries: z.array(EnquirySchema),
   settings: z.object({ loginCodes: LoginCodeSettingsSchema, payments: PaymentsSetupSchema }),
-  /** Uploaded photos (D-25). The seed has none: tiles show the court art. */
+  /** The FLEXON home's four businesses, in order (D-31). */
+  site: z.array(BusinessRecordSchema),
+  /** Uploaded photos (D-25). The seed's are the FLEXON home's four pictures (`seed/site.ts`); tournament tiles show the court art. */
   media: z.array(MediaSchema),
   /** The bytes of each photo as a data URL, by media id: one storage cell each, like a match log. */
   mediaData: z.record(MediaIdSchema, DataUrlSchema),

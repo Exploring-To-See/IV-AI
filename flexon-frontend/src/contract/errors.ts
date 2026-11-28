@@ -43,6 +43,8 @@ export const ApiErrorCodeSchema = z.enum([
   // photos
   'unsupported_type',
   'too_large',
+  // FLEXON home (D-31): PLAY is the live product and stays active
+  'play_status_locked',
   // system
   'not_implemented',
   'network',

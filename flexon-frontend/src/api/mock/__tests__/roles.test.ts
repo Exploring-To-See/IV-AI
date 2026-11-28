@@ -205,6 +205,9 @@ function inputsFor(role: RoleName, made: Made): Record<string, unknown> {
     'organiser.getDayBoard': {},
     'organiser.listNeedsYou': undefined,
     'system.now': undefined,
+    'site.getHome': undefined,
+    'site.updateBusiness': { key: 'events', title: 'FLEXON EVENTS', line: 'Tournament planning, leagues, competitions and sports events.', status: 'coming_soon', photoId: 'media-home-events' },
+    'site.reorderBusinesses': { keys: ['builds', 'play', 'events', 'venues'] },
   };
 }
 

@@ -36,7 +36,7 @@ const messageOf = (error: unknown) => {
     : oc.photos.errors.other;
 };
 
-type Picked = { file: File; url: string; width: number; height: number };
+export type Picked = { file: File; url: string; width: number; height: number };
 type Place = 'start' | 'centre' | 'end';
 
 /** The 16:9 crop at the start, the centre or the end of the long side. */
@@ -48,7 +48,8 @@ export function cropAt(width: number, height: number, place: Place): CropRect {
   return wide ? { ...centred, x: offset } : { ...centred, y: offset };
 }
 
-function CropSheet({
+/** The cover's 16:9 crop, also used for the FLEXON home's pictures (D-31). */
+export function CropSheet({
   picked,
   busy,
   onCancel,

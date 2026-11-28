@@ -4,7 +4,7 @@
 
 Every view of the web app reads and writes through one typed client, `ApiClient` (`src/api/client.ts`), with two adapters: the mock (in memory, seeded with the Kolkata data) and Supabase (a stub: every method signed and documented, none written yet). This file lists every method and realtime channel with its request and response shapes. The Zod schemas in `src/contract` are the source of truth; this file is generated from them, and a test fails when it is out of date.
 
-153 methods in 17 namespaces, 1 mock-only method, 6 realtime channel families, 340 schemas, 34 error codes.
+156 methods in 18 namespaces, 1 mock-only method, 7 realtime channel families, 350 schemas, 35 error codes.
 
 ## Conventions
 
@@ -19,7 +19,7 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 
 ## Error codes
 
-`validation`, `unauthenticated`, `forbidden`, `not_found`, `conflict`, `rate_limited`, `code_invalid`, `code_expired`, `too_many_attempts`, `pin_invalid`, `not_registered`, `access_paused`, `entries_closed`, `category_full`, `duplicate_entry`, `not_eligible`, `window_closed`, `lineup_invalid`, `squad_limit`, `schedule_clash`, `invalid_state`, `match_locked`, `scorer_locked`, `idempotency_mismatch`, `sequence_gap`, `payment_failed`, `payment_cancelled`, `payment_pending`, `refund_not_allowed`, `unsupported_type`, `too_large`, `not_implemented`, `network`, `internal`
+`validation`, `unauthenticated`, `forbidden`, `not_found`, `conflict`, `rate_limited`, `code_invalid`, `code_expired`, `too_many_attempts`, `pin_invalid`, `not_registered`, `access_paused`, `entries_closed`, `category_full`, `duplicate_entry`, `not_eligible`, `window_closed`, `lineup_invalid`, `squad_limit`, `schedule_clash`, `invalid_state`, `match_locked`, `scorer_locked`, `idempotency_mismatch`, `sequence_gap`, `payment_failed`, `payment_cancelled`, `payment_pending`, `refund_not_allowed`, `unsupported_type`, `too_large`, `play_status_locked`, `not_implemented`, `network`, `internal`
 
 ## Methods
 
@@ -556,11 +556,11 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `media.remove` | write | player, owner, organiser | MediaRefInput | Done | `access_paused` |
 | `media.list` | read | anyone | { ownerId: string; purpose?: MediaPurpose } & PageRequest | Page<MediaRef> |  |
 
-- **`media.upload`** Stores one photo (D-25) for a purpose and an owner and answers it with its URL; resize it first with `resizeImage` (`src/api/media`). JPEG, PNG or WebP only (`unsupported_type`, also when the bytes are not the type they say), up to 8 MB (`too_large`). Covers and gallery photos: organiser only, for a tournament or a wizard draft's `clientId`. Entry photos: the player for themselves (owner: own player id), or an organiser. Squad photos: the team's owner for own team, or an organiser. Profile photos: the player for themselves, or an organiser, for a player id. A photo is used by passing its id on.
+- **`media.upload`** Stores one photo (D-25) for a purpose and an owner and answers it with its URL; resize it first with `resizeImage` (`src/api/media`). JPEG, PNG or WebP only (`unsupported_type`, also when the bytes are not the type they say), up to 8 MB (`too_large`). Covers and gallery photos: organiser only, for a tournament or a wizard draft's `clientId`. Entry photos: the player for themselves (owner: own player id), or an organiser. Squad photos: the team's owner for own team, or an organiser. Profile photos: the player for themselves, or an organiser, for a player id. FLEXON home pictures (`site_photo`): organiser only, for a business key (D-31). A photo is used by passing its id on.
   - Backend: Edge Function `media-upload` (multipart: the file and the input): checks type, size (8 MB on the request and the bucket) and magic bytes (never SVG), decodes and re-encodes the image so no EXIF or GPS survives (SEC-13), stores it under a generated name, serves it with the sniffed `Content-Type`, `nosniff` and `Content-Disposition: inline`; entry photos stay in a private bucket behind signed URLs. Writes the object to the purpose's bucket at the path above and inserts the `media` row in one step; answers the row with its URL. Access: per purpose as above (organiser for tournaments, the player for own entry and profile photos, the owner for own team). Realtime: none (the photo is used by passing its id on).
 - **`media.remove`** Deletes a photo and takes it off the tournament, gallery or player it was on. Who may: as `upload` for the same photo. Safe to repeat: a photo already gone is `not_found`.
   - Backend: RPC `remove_media(id)`: deletes the `media` row, clears `tournaments.cover_photo_id`, the row in `tournament_photos` and `players.photo_media_id` that point at it, then removes the Storage object. Access: as `upload` for the same purpose and owner. Realtime: `tournament:{tournamentId}` (`updated`) when a tournament photo goes.
-- **`media.list`** An owner's photos, newest first. Tournament photos: anyone once the tournament is published (organisers also drafts). Squad and profile photos: anyone. Entry photos: the player themselves and organisers.
+- **`media.list`** An owner's photos, newest first. Tournament photos: anyone once the tournament is published (organisers also drafts). Squad, profile and FLEXON home photos: anyone. Entry photos: the player themselves and organisers.
   - Backend: Table: `media` where `owner_id` (and `purpose`) match, newest first, with URLs made from `bucket` and `path`. Access: RLS select as the bucket's select policy above. Realtime: none.
 
 ### organiser
@@ -583,6 +583,21 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 
 - **`system.now`** The backend's clock and the venue's day: views count down and say "today" from this, not the device's clock.
   - Backend: RPC: `server_clock()` answers `now()` and the venue's day in `app_settings.time_zone`. Access: anyone (no table is read). Realtime: none; views read it again every few minutes and count from it.
+
+### site
+
+| Method | Kind | Who | Input | Output | Adds errors |
+|---|---|---|---|---|---|
+| `site.getHome` | read | anyone | nothing | SiteHome |  |
+| `site.updateBusiness` | write | organiser | UpdateBusinessInput | Business | `play_status_locked` |
+| `site.reorderBusinesses` | write | organiser | ReorderBusinessesInput | SiteHome |  |
+
+- **`site.getHome`** The FLEXON home's four businesses in the organiser's order (D-31): name, one line, status, picture, action label. Anyone, no login.
+  - Backend: Tables: `site_businesses` ordered by `position`, with each `photo_media_id`'s public URL from the `site-media` bucket. Access: anyone (`select` for `anon` and `authenticated`). Realtime: `site:home` (`home`).
+- **`site.updateBusiness`** Saves one business's fields and answers it. FLEXON PLAY stays `active` (it is the live product): any other status for `play` is `play_status_locked`. A `photoId` must be a `site_photo` of this business (`validation`, field `photoId`). Logged (`site_edit`) and told on `site:home`. Safe to repeat. Organiser only.
+  - Backend: RPC `update_site_business(key, title, line, status, photo_id, action_label)` (security definer): refuses a status other than `active` for `play` (`play_status_locked`, also a check constraint), checks the photo is a `site_photo` of the key, updates the row and writes `audit_log` (`site_edit`, before and after). Access: organiser role (`is_organiser()`). Realtime: `site:home` (`home`, from the table's trigger).
+- **`site.reorderBusinesses`** Puts the four businesses in a new order (each key once) and answers the home. Logged (`site_edit`) and told on `site:home`. Safe to repeat. Organiser only.
+  - Backend: RPC `reorder_site_businesses(keys)` (security definer): sets `position` for the four keys in one statement (each key once) and writes `audit_log` (`site_edit`, the order before and after). Access: organiser role (`is_organiser()`). Realtime: `site:home` (`home`, from the table's trigger).
 
 ### Mock only
 
@@ -753,6 +768,9 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `organiser.getDayBoard` | no | no | no | no | yes |
 | `organiser.listNeedsYou` | no | no | no | no | yes |
 | `system.now` | yes | yes | yes | yes | yes |
+| `site.getHome` | yes | yes | yes | yes | yes |
+| `site.updateBusiness` | no | no | no | no | yes |
+| `site.reorderBusinesses` | no | no | no | no | yes |
 
 ## Realtime
 
@@ -842,6 +860,15 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `refund` | `{ refundId: RefundId }` |
 | `enquiry` | `{ enquiryId: EnquiryId }` |
 | `pin_lockout` | `{ court: CourtNumber; failedToday: number; lockedUntil: Instant \| null }` |
+
+### `site:home`
+
+- Who may listen: Anyone may listen (`select` for `anon` and `authenticated` on the topic `site:home`). Nobody may send.
+- Backend: Private channel. Broadcast from a trigger on `site_businesses` (`realtime.broadcast_changes`) after `site.updateBusiness` or `site.reorderBusinesses`.
+
+| Event | Payload |
+|---|---|
+| `home` | none |
 
 ## Schemas
 
@@ -969,7 +996,7 @@ string
 #### `ApiErrorCode`
 
 ```ts
-'validation' | 'unauthenticated' | 'forbidden' | 'not_found' | 'conflict' | 'rate_limited' | 'code_invalid' | 'code_expired' | 'too_many_attempts' | 'pin_invalid' | 'not_registered' | 'access_paused' | 'entries_closed' | 'category_full' | 'duplicate_entry' | 'not_eligible' | 'window_closed' | 'lineup_invalid' | 'squad_limit' | 'schedule_clash' | 'invalid_state' | 'match_locked' | 'scorer_locked' | 'idempotency_mismatch' | 'sequence_gap' | 'payment_failed' | 'payment_cancelled' | 'payment_pending' | 'refund_not_allowed' | 'unsupported_type' | 'too_large' | 'not_implemented' | 'network' | 'internal'
+'validation' | 'unauthenticated' | 'forbidden' | 'not_found' | 'conflict' | 'rate_limited' | 'code_invalid' | 'code_expired' | 'too_many_attempts' | 'pin_invalid' | 'not_registered' | 'access_paused' | 'entries_closed' | 'category_full' | 'duplicate_entry' | 'not_eligible' | 'window_closed' | 'lineup_invalid' | 'squad_limit' | 'schedule_clash' | 'invalid_state' | 'match_locked' | 'scorer_locked' | 'idempotency_mismatch' | 'sequence_gap' | 'payment_failed' | 'payment_cancelled' | 'payment_pending' | 'refund_not_allowed' | 'unsupported_type' | 'too_large' | 'play_status_locked' | 'not_implemented' | 'network' | 'internal'
 ```
 
 #### `ApiError`
@@ -1001,7 +1028,7 @@ string
 #### `AuditAction`
 
 ```ts
-'match_call' | 'match_start' | 'scorer_takeover' | 'undo' | 'timeout' | 'confirm' | 'correct' | 'move' | 'walkover' | 'penalty' | 'retirement' | 'forfeit' | 'entry_approve' | 'entry_reject' | 'entry_withdraw' | 'entry_edit' | 'entry_add' | 'waitlist_promote' | 'refund_request' | 'refund' | 'payment_desk' | 'pin_reset' | 'court_change' | 'access_change' | 'owner_assign' | 'squad_change' | 'team_edit' | 'lineup_submit' | 'lineup_reject' | 'tournament_publish' | 'tournament_edit' | 'tournament_cancel' | 'entries_close' | 'entries_reopen' | 'draw_confirm' | 'draw_edit' | 'ties_generate' | 'tie_move' | 'schedule_publish' | 'results_publish' | 'settings_change' | 'announcement' | 'match_suspend' | 'match_resume' | 'call_extend' | 'check_in' | 'lineup_approve' | 'player_edit' | 'enquiry_read'
+'match_call' | 'match_start' | 'scorer_takeover' | 'undo' | 'timeout' | 'confirm' | 'correct' | 'move' | 'walkover' | 'penalty' | 'retirement' | 'forfeit' | 'entry_approve' | 'entry_reject' | 'entry_withdraw' | 'entry_edit' | 'entry_add' | 'waitlist_promote' | 'refund_request' | 'refund' | 'payment_desk' | 'pin_reset' | 'court_change' | 'access_change' | 'owner_assign' | 'squad_change' | 'team_edit' | 'lineup_submit' | 'lineup_reject' | 'tournament_publish' | 'tournament_edit' | 'tournament_cancel' | 'entries_close' | 'entries_reopen' | 'draw_confirm' | 'draw_edit' | 'ties_generate' | 'tie_move' | 'schedule_publish' | 'results_publish' | 'settings_change' | 'announcement' | 'match_suspend' | 'match_resume' | 'call_extend' | 'check_in' | 'lineup_approve' | 'player_edit' | 'enquiry_read' | 'site_edit'
 ```
 
 #### `AuditEntry`
@@ -1092,6 +1119,50 @@ Blob
   matchMinutes: number;
   minRestMinutes?: number;
 }
+```
+
+#### `BusinessAction`
+
+```ts
+string
+```
+
+#### `BusinessKey`
+
+```ts
+'play' | 'builds' | 'events' | 'venues'
+```
+
+#### `BusinessLine`
+
+```ts
+string
+```
+
+#### `Business`
+
+```ts
+{
+  key: BusinessKey;
+  title: BusinessTitle;
+  line: BusinessLine;
+  status: BusinessStatus;
+  photo: MediaRef | null;
+  actionLabel: BusinessAction | null;
+  updatedAt: Instant;
+}
+```
+
+#### `BusinessStatus`
+
+```ts
+'active' | 'enquire' | 'coming_soon'
+```
+
+#### `BusinessTitle`
+
+```ts
+string
 ```
 
 #### `CancelTournamentInput`
@@ -2230,7 +2301,7 @@ string
 #### `MediaPurpose`
 
 ```ts
-'tournament_cover' | 'tournament_gallery' | 'entry_photo' | 'squad_photo' | 'profile_photo'
+'tournament_cover' | 'tournament_gallery' | 'entry_photo' | 'squad_photo' | 'profile_photo' | 'site_photo'
 ```
 
 #### `MediaRefInput`
@@ -2995,6 +3066,14 @@ string
 }
 ```
 
+#### `ReorderBusinessesInput`
+
+```ts
+{
+  keys: BusinessKey[];
+}
+```
+
 #### `RequestCodeInput`
 
 ```ts
@@ -3205,6 +3284,20 @@ string
 {
   teamId: TeamId;
   isAccessOn: boolean;
+}
+```
+
+#### `SiteEvent`
+
+```ts
+{ type: 'home' }
+```
+
+#### `SiteHome`
+
+```ts
+{
+  businesses: Business[];
 }
 ```
 
@@ -3748,6 +3841,19 @@ string
 ```ts
 {
   unread: number;
+}
+```
+
+#### `UpdateBusinessInput`
+
+```ts
+{
+  key: BusinessKey;
+  title: BusinessTitle;
+  line: BusinessLine;
+  status: BusinessStatus;
+  photoId: MediaId | null;
+  actionLabel?: BusinessAction | null;
 }
 ```
 

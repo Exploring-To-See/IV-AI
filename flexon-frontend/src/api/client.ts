@@ -181,6 +181,10 @@ import {
   UpdateLoginCodeSettingsInputSchema,
   UpdateMyProfileInputSchema,
   RequestMobileChangeInputSchema,
+  ReorderBusinessesInputSchema,
+  BusinessSchema,
+  SiteHomeSchema,
+  UpdateBusinessInputSchema,
   UpdatePlayerInputSchema,
   UpdateSquadPlayerInputSchema,
   UpdateStreamsInputSchema,
@@ -718,7 +722,8 @@ export const apiSpec = {
      * the type they say), up to 8 MB (`too_large`). Covers and gallery photos: organiser only, for a tournament
      * or a wizard draft's `clientId`. Entry photos: the player for themselves (owner: own player id), or an
      * organiser. Squad photos: the team's owner for own team, or an organiser. Profile photos: the player for
-     * themselves, or an organiser, for a player id. A photo is used by passing its id on.
+     * themselves, or an organiser, for a player id. FLEXON home pictures (`site_photo`): organiser only, for a
+     * business key (D-31). A photo is used by passing its id on.
      */
     upload: write(UploadMediaInputSchema, MediaRefSchema, payer, ['unsupported_type', 'too_large', 'access_paused']),
     /**
@@ -728,7 +733,7 @@ export const apiSpec = {
     remove: write(MediaRefInputSchema, DoneSchema, payer, ['access_paused']),
     /**
      * An owner's photos, newest first. Tournament photos: anyone once the tournament is published (organisers
-     * also drafts). Squad and profile photos: anyone. Entry photos: the player themselves and organisers.
+     * also drafts). Squad, profile and FLEXON home photos: anyone. Entry photos: the player themselves and organisers.
      */
     list: read(paged(MediaFilterSchema.shape), pageOf(MediaRefSchema), anyone),
   },
@@ -746,6 +751,19 @@ export const apiSpec = {
   system: {
     /** The backend's clock and the venue's day: views count down and say "today" from this, not the device's clock. */
     now: read(None, ServerClockSchema, anyone),
+  },
+
+  site: {
+    /** The FLEXON home's four businesses in the organiser's order (D-31): name, one line, status, picture, action label. Anyone, no login. */
+    getHome: read(None, SiteHomeSchema, anyone),
+    /**
+     * Saves one business's fields and answers it. FLEXON PLAY stays `active` (it is the live product):
+     * any other status for `play` is `play_status_locked`. A `photoId` must be a `site_photo` of this business
+     * (`validation`, field `photoId`). Logged (`site_edit`) and told on `site:home`. Safe to repeat. Organiser only.
+     */
+    updateBusiness: write(UpdateBusinessInputSchema, BusinessSchema, organiser, ['play_status_locked']),
+    /** Puts the four businesses in a new order (each key once) and answers the home. Logged (`site_edit`) and told on `site:home`. Safe to repeat. Organiser only. */
+    reorderBusinesses: write(ReorderBusinessesInputSchema, SiteHomeSchema, organiser),
   },
 } as const satisfies Record<string, Record<string, MethodSpec>>;
 
@@ -798,6 +816,7 @@ export type AuditApi = Namespace<ApiSpec['audit']>;
 export type MediaApi = Namespace<ApiSpec['media']>;
 export type OrganiserApi = Namespace<ApiSpec['organiser']>;
 export type SystemApi = Namespace<ApiSpec['system']>;
+export type SiteApi = Namespace<ApiSpec['site']>;
 
 export interface ApiClient {
   /** Which adapter this is. Views do not branch on it; demo helpers key off `auth.demoCodeHint` being there. */
@@ -824,5 +843,6 @@ export interface ApiClient {
   readonly media: MediaApi;
   readonly organiser: OrganiserApi;
   readonly system: SystemApi;
+  readonly site: SiteApi;
   readonly realtime: RealtimeApi;
 }

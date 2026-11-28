@@ -51,6 +51,7 @@ export function channelsFor(namespace: ApiNamespace, input: unknown, session: Se
   if (namespace === 'alerts' && session?.userId) found.push(channels.alerts(session.userId));
   if (isOrganiser && ['organiser', 'audit', 'setup', 'matches'].includes(namespace)) found.push(channels.organiserToday);
   if (isOrganiser && ['organiser', 'entries', 'payments', 'enquiries'].includes(namespace)) found.push(channels.organiserEntries);
+  if (namespace === 'site') found.push(channels.siteHome);
   return found;
 }
 
@@ -71,9 +72,10 @@ export const STALE_AFTER: Record<ApiNamespace, readonly ApiNamespace[]> = {
   setup: ['setup', 'matches', 'organiser', 'audit'],
   enquiries: ['enquiries', 'audit'],
   audit: [],
-  media: ['media', 'tournaments', 'teams', 'players'],
+  media: ['media', 'tournaments', 'teams', 'players', 'site'],
   organiser: [],
   system: [],
+  site: ['site', 'audit'],
 };
 /** Writes that happen many times a minute and are told by realtime: they make nothing stale by themselves. */
 export const QUIET_WRITES: ReadonlySet<string> = new Set(['scoring.submit', 'scoring.heartbeat', 'scoring.claim', 'scoring.release', 'alerts.setPush']);

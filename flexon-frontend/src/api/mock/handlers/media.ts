@@ -67,6 +67,12 @@ export const media: Handlers<'media'> = {
       emit(ctx, channels.tournament(tournament.id), { type: 'updated', tournamentId: tournament.id });
     }
     for (const player of db.players) if (player.photoUrl === storedPhoto(record.id)) player.photoUrl = null;
+    for (const business of db.site) {
+      if (business.photoId !== record.id) continue;
+      business.photoId = null;
+      business.updatedAt = ctx.at;
+      emit(ctx, channels.siteHome, { type: 'home' });
+    }
     return { done: true };
   },
 

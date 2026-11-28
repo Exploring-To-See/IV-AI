@@ -128,6 +128,10 @@ export function auditSentence(entry: Pick<AuditEntry, 'action' | 'before' | 'aft
     detail = typeof minutes === 'number' ? orgOps.audit.extendBy(minutes, typeof at === 'string' ? formatTime(at) : null) : null;
   } else if (entry.action === 'check_in') {
     detail = field(entry.after, 'isPresent') === true ? orgOps.audit.present : orgOps.audit.notPresent;
+  } else if (entry.action === 'site_edit') {
+    // D-31: the business that changed, or the new order.
+    const title = field(entry.after, 'title');
+    detail = typeof title === 'string' ? title : field(entry.after, 'order') ? orgOps.audit.siteOrder : null;
   } else if (entry.action === 'forfeit') {
     const kind = field(entry.after, 'kind');
     detail = kind === 'game_forfeit' || kind === 'match_forfeit' ? orgOps.match.outcome[kind] : null;

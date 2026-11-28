@@ -50,6 +50,10 @@ describe('auditSentence', () => {
       auditSentence({ action: 'correct', before: { games: [[11, 7], [11, 9]] }, after: { games: [[7, 11], [9, 11]] }, reason: 'Scoresheet check' }),
     ).toBe('Result corrected: 11–7, 11–9 to 7–11, 9–11. Scoresheet check');
   });
+  it('names the FLEXON home business that changed, or says the order changed', () => {
+    expect(auditSentence({ action: 'site_edit', before: { key: 'events', title: 'FLEXON EVENTS' }, after: { key: 'events', title: 'FLEXON EVENTS' }, reason: null })).toBe('FLEXON home changed: FLEXON EVENTS');
+    expect(auditSentence({ action: 'site_edit', before: { order: ['play', 'builds'] }, after: { order: ['builds', 'play'] }, reason: null })).toBe('FLEXON home changed: new order');
+  });
   it('is the action alone when there is nothing more', () => {
     expect(auditSentence({ action: 'match_start', before: null, after: null, reason: null })).toBe('Started');
   });

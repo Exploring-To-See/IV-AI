@@ -5,11 +5,12 @@ import { seedHistory } from './history';
 import { seedKolkata, seedPlayedTo21 } from './kolkata';
 import { seedLeague } from './league';
 import type { Seed } from './schema';
+import { seedSite } from './site';
 import { seedVenue } from './venue';
 
 export { SNAPSHOT_TIME, VENUE_TIME_ZONE, seedClock } from './clock';
-export { SeedSchema, CourtRecordSchema, RefereePresenceSchema } from './schema';
-export type { Seed, CourtRecord } from './schema';
+export { SeedSchema, CourtRecordSchema, RefereePresenceSchema, BusinessRecordSchema } from './schema';
+export type { Seed, CourtRecord, BusinessRecord } from './schema';
 export { DEMO, hashPin } from './venue';
 
 /**
@@ -26,5 +27,6 @@ export function buildSeed(now: Date): Seed {
   seedHistory(builder);
   seedAlerts(builder);
   seedPlayedTo21(builder);
+  seedSite(builder);
   return builder.seed;
 }

@@ -187,12 +187,12 @@ create table player_contacts (
 -- file); this row says what the photo is, whose it is and where it lives.
 create table media (
   id app_id primary key default gen_random_uuid()::text,
-  purpose text not null check (purpose in ('tournament_cover', 'tournament_gallery', 'entry_photo', 'squad_photo')),
+  purpose text not null check (purpose in ('tournament_cover', 'tournament_gallery', 'entry_photo', 'squad_photo', 'site_photo')),
   -- A tournament id (or the wizard draft's clientId before publishing), a
-  -- player id (entry_photo) or a team id (squad_photo). Not a foreign key:
-  -- it points at one of three tables.
+  -- player id (entry_photo), a team id (squad_photo) or a FLEXON home business
+  -- key (site_photo, D-31). Not a foreign key: it points at one of four tables.
   owner_id text not null check (char_length(owner_id) between 1 and 80),
-  bucket text not null check (bucket in ('tournament-media', 'squad-photos', 'entry-photos')),
+  bucket text not null check (bucket in ('tournament-media', 'squad-photos', 'entry-photos', 'site-media')),
   path text not null unique,
   mime text not null check (mime in ('image/jpeg', 'image/png', 'image/webp')),
   -- MEDIA_MAX_BYTES: 8 MB.
@@ -205,6 +205,7 @@ create table media (
     (purpose in ('tournament_cover', 'tournament_gallery') and bucket = 'tournament-media')
     or (purpose = 'squad_photo' and bucket = 'squad-photos')
     or (purpose = 'entry_photo' and bucket = 'entry-photos')
+    or (purpose = 'site_photo' and bucket = 'site-media')
   )
 );
 create index media_owner_idx on media (owner_id, purpose, created_at desc);
@@ -1029,7 +1030,8 @@ create table audit_log (
     'lineup_submit', 'lineup_reject', 'tournament_publish', 'tournament_edit', 'tournament_cancel',
     'entries_close', 'entries_reopen', 'draw_confirm', 'draw_edit', 'ties_generate', 'tie_move',
     'schedule_publish', 'results_publish', 'settings_change', 'announcement', 'match_suspend',
-    'match_resume', 'call_extend', 'check_in', 'lineup_approve', 'player_edit', 'enquiry_read'
+    'match_resume', 'call_extend', 'check_in', 'lineup_approve', 'player_edit', 'enquiry_read',
+    'site_edit'
   )),
   tournament_id app_id,
   match_id app_id,
@@ -1075,6 +1077,30 @@ create table enquiries (
 );
 create index enquiries_pillar_idx on enquiries (pillar, created_at desc);
 create index enquiries_new_idx on enquiries (created_at desc) where read_at is null;
+
+-- BusinessSchema (D-31): the FLEXON home's four businesses, in `position`
+-- order. Edited by an organiser through update_site_business and
+-- reorder_site_businesses (security definer, both write audit_log site_edit).
+-- Seeded with the four of reference/docs/ecosystem.jpg; their pictures are
+-- site_photo rows in the site-media bucket.
+create table site_businesses (
+  key text primary key check (key in ('play', 'builds', 'events', 'venues')),
+  -- Deferred, so a reorder swaps positions in one statement.
+  position smallint not null check (position between 1 and 4) unique deferrable initially deferred,
+  title text not null check (char_length(title) between 2 and 40),
+  -- One sentence: BUSINESS_LINE_MAX.
+  line text not null check (char_length(line) between 10 and 140),
+  status text not null check (status in ('active', 'enquire', 'coming_soon')),
+  photo_media_id app_id references media (id) on delete set null,
+  action_label text check (action_label is null or char_length(action_label) between 2 and 30),
+  updated_at timestamptz not null default now(),
+  updated_by uuid references users (id) on delete set null,
+  -- FLEXON PLAY is the live product (play_status_locked).
+  check (key <> 'play' or status = 'active')
+);
+create trigger site_businesses_updated_at before update on site_businesses for each row execute function set_updated_at();
+-- TODO(engineer): an AFTER trigger broadcasts `home` on the site:home topic
+-- (realtime.broadcast_changes or realtime.send), as for matches.
 
 -- =============================================================================
 -- Keeping derived columns in step
@@ -1312,6 +1338,7 @@ alter table refunds enable row level security;
 alter table razorpay_events enable row level security;
 alter table audit_log enable row level security;
 alter table enquiries enable row level security;
+alter table site_businesses enable row level security;
 
 -- Service-role-only tables get no policy at all, so no client role can read
 -- or write them: court_pins, court_pin_attempts, referee_sessions,
@@ -1412,7 +1439,13 @@ create policy media_read on media for select to anon, authenticated
     (purpose in ('tournament_cover', 'tournament_gallery') and (is_published(owner_id) or is_organiser()))
     or purpose = 'squad_photo'
     or (purpose = 'entry_photo' and (owner_id = my_player_id() or is_organiser()))
+    or purpose = 'site_photo'
   );
+
+-- The FLEXON home (D-31): anyone reads it, only organisers change it.
+create policy site_businesses_read on site_businesses for select to anon, authenticated using (true);
+create policy site_businesses_write on site_businesses for update to authenticated
+  using (is_organiser()) with check (is_organiser());
 
 -- ---------- organiser only ----------
 
@@ -1452,7 +1485,8 @@ create policy scorer_locks_read on scorer_locks for select to authenticated
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
   ('tournament-media', 'tournament-media', true, 8388608, array['image/jpeg', 'image/png', 'image/webp']),
   ('squad-photos', 'squad-photos', true, 8388608, array['image/jpeg', 'image/png', 'image/webp']),
-  ('entry-photos', 'entry-photos', false, 8388608, array['image/jpeg', 'image/png', 'image/webp']);
+  ('entry-photos', 'entry-photos', false, 8388608, array['image/jpeg', 'image/png', 'image/webp']),
+  ('site-media', 'site-media', true, 8388608, array['image/jpeg', 'image/png', 'image/webp']);
 
 -- Paths: tournaments/{tournamentId or draft clientId}/{mediaId}.{ext},
 --        teams/{teamId}/{mediaId}.{ext}, players/{playerId}/{mediaId}.{ext}.
@@ -1460,6 +1494,11 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 -- second line, for any direct use of the Storage API.
 create policy tournament_media_write on storage.objects for insert to authenticated
   with check (bucket_id = 'tournament-media' and is_organiser());
+-- site/{business key}/{mediaId}.{ext}: the FLEXON home's pictures (D-31).
+create policy site_media_write on storage.objects for insert to authenticated
+  with check (bucket_id = 'site-media' and is_organiser());
+create policy site_media_delete on storage.objects for delete to authenticated
+  using (bucket_id = 'site-media' and is_organiser());
 create policy tournament_media_delete on storage.objects for delete to authenticated
   using (bucket_id = 'tournament-media' and is_organiser());
 create policy squad_photos_write on storage.objects for insert to authenticated
@@ -1494,7 +1533,7 @@ create policy entry_photos_own on storage.objects for all to authenticated
 -- and draws.
 -- TODO(engineer): send from the database with realtime.send(...) or
 -- realtime.broadcast_changes(...); check the current Supabase Realtime API.
--- match:{matchId}, court:{n}, tournament:{tournamentId}: anyone may listen.
+-- match:{matchId}, court:{n}, tournament:{tournamentId}, site:home: anyone may listen.
 -- alerts:{userId}: that user only.
 -- team:{teamId}: the owner and organisers. organiser:*: organisers.
 -- Referee connection (scoring.heartbeat): with no client insert, the
@@ -1512,6 +1551,7 @@ create policy realtime_public_topics on realtime.messages for select to anon, au
     realtime.topic() like 'match:%'
     or realtime.topic() like 'court:%'
     or realtime.topic() like 'tournament:%'
+    or realtime.topic() = 'site:home'
   );
 create policy realtime_alerts_channel on realtime.messages for select to authenticated
   using (realtime.topic() = 'alerts:' || auth.uid()::text);

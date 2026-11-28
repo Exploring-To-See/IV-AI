@@ -634,6 +634,7 @@ export const oc = {
       lineup_approve: 'Lineup approved',
       player_edit: 'Player changed',
       enquiry_read: 'Enquiry read',
+      site_edit: 'FLEXON home changed',
     },
     keys: {
       name: 'Name',

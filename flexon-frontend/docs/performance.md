@@ -9,50 +9,50 @@ The first load of the home route `/` should be about **620 KB of gzipped JavaScr
 ## How it was measured
 
 - **First-load JavaScript:** the `<script src>` tags of the exported `index.html`, each file compressed with gzip level 9 and brotli quality 11 (a small Node script in the pass's scratch folder; not part of the repository). KiB = 1,024 bytes.
-- **Builds:** "before" is commit d72d873, the last commit before the hardening work, exported from a clean copy with the same `node_modules`. "now" is this working tree. Both use the mock adapter (what e2e and the demo use) and the Supabase adapter (what production ships). Both ran `npm run build:web`.
-- **LCP, TBT, CLS:** Playwright's Chromium with CDP throttling: 4x CPU slowdown, and Fast 3G as Chrome DevTools and Puppeteer define it (562.5 ms latency, 1.44 Mbit/s down, 675 kbit/s up). 390x844 mobile viewport, DPR 2, cache off, service worker blocked, so every load is cold. Served by `scripts/serve-dist.mjs` behind a gzip level 6 proxy, because nginx compresses and `serve-dist` does not. LCP and CLS come from `PerformanceObserver`. TBT is the sum over long tasks after FCP of the time past 50 ms, until the main thread has been quiet for 5 s. Each figure is the median of 3 cold loads. The whole set was run twice (round 1, round 2) to show how much it moves. The machine is a shared 4-core container: another agent's lint run was going during round 1, so TBT carries noise.
+- **Builds:** "before" is commit d72d873, the last commit before the hardening work, exported from a clean copy (`git archive`) with a hard-linked copy of the same `node_modules`. A first attempt with a symlinked `node_modules` gave a broken export (Tailwind unprocessed, unstyled pages), and its numbers were thrown away. "now" is this working tree. Both use the mock adapter (what e2e and the demo use) and the Supabase adapter (what production ships). Both ran `npm run build:web`.
+- **LCP, TBT, CLS:** Playwright's Chromium with CDP throttling: 4x CPU slowdown, and Fast 3G as Chrome DevTools and Puppeteer define it (562.5 ms latency, 1.44 Mbit/s down, 675 kbit/s up). 390x844 mobile viewport, DPR 2, cache off, service worker blocked, so every load is cold. Served by `scripts/serve-dist.mjs` behind a gzip level 6 proxy, because nginx compresses and `serve-dist` does not. LCP and CLS come from `PerformanceObserver`. TBT is the sum over long tasks after FCP of the time past 50 ms, until the main thread has been quiet for 5 s. Each figure is the median of 3 cold loads. The whole set was run twice (round 1, round 2) to show how much it moves. The machine is a shared 4-core container that other agents were also using, so TBT carries noise.
 
 ## First-load JavaScript of `/`
 
 | Build | Files | gzip | brotli | Fonts preloaded |
 |---|---|---|---|---|
-| Before (d72d873), mock | 3 | 805 KiB | 641 KiB | 5 TTF, 404 KiB |
-| Before (d72d873), Supabase | 3 | 731 KiB | 582 KiB | 5 TTF, 404 KiB |
+| Before (d72d873), mock | 5 | 868 KiB | 692 KiB | 5 TTF, 404 KiB |
+| Before (d72d873), Supabase | 5 | 795 KiB | 634 KiB | 5 TTF, 404 KiB |
 | Start of this pass (cd92774: self-hosted WOFF2 subsets, granular chunks, zod with English only), mock | 16 | 773 KiB | n/a | 5 WOFF2, 83 KiB |
 | Gesture handler off the web (this pass), mock | 16 | 706 KiB | 575 KiB | 83 KiB |
 | **Now: slim Reanimated entry (this pass), mock** | 16 | **681 KiB** | 557 KiB | 83 KiB |
 | **Now, Supabase (production)** | 19 | **614 KiB** | 498 KiB | 83 KiB |
 
-What the browser downloaded on a cold load of `/` (encoded bytes, gzip level 6, from the LCP runs below): before, JS 881 KiB, fonts 412 KiB, 1,308 KiB in all. Now, JS 711 KiB, fonts 91 KiB, 827 KiB in all. The before figure matches the brief's 888 KB (881 KiB is about 902 KB).
+What the browser downloaded on a cold load of `/` (encoded bytes, gzip level 6, from the LCP runs below): before, JS 881 KiB, fonts 412 KiB, 1,317 KiB in all. Now, JS 711 KiB, fonts 91 KiB, 827 KiB in all. The before figure matches the brief's 888 KB (881 KiB is about 902 KB).
 
-**Against the budget:** the production (Supabase) build is at 614 KiB, inside about 620. The mock build is at 681 KiB, about 60 KiB over. 79 KiB of that is the mock backend and its seed data, which only the mock build carries (see "What is left").
+**Against the budget:** first-load JavaScript is down 187 KiB (22%) in the mock build and 181 KiB (23%) in the Supabase build, and fonts are down from 404 KiB to 83 KiB. The production (Supabase) build is at 614 KiB, inside about 620. The mock build is at 681 KiB, about 60 KiB over. 79 KiB of that is the mock backend and its seed data, which only the mock build carries (see "What is left").
 
 ## LCP, TBT and CLS at 390 (Fast 3G, 4x CPU)
 
 | Route | Build | Round | Load event | FCP | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|
-| `/` | before | 1 | 8,860 ms | 1,436 ms | 12,408 ms | 1,862 ms | 1.059 |
-| `/` | before | 2 | 8,647 ms | 1,368 ms | 12,192 ms | 1,660 ms | 1.059 |
-| `/` | now | 1 | 6,228 ms | 1,660 ms | 1,660 ms | 1,687 ms | 0.420 |
-| `/` | now | 2 | 6,231 ms | 1,592 ms | 1,592 ms | 1,606 ms | 0.420 |
-| `/play` | before | 1 | 8,658 ms | 1,396 ms | 11,116 ms | 2,049 ms | 0.044 |
-| `/play` | before | 2 | 8,541 ms | 1,348 ms | 10,988 ms | 2,333 ms | 0.044 |
-| `/play` | now | 1 | 6,319 ms | 1,588 ms | 8,828 ms | 2,057 ms | 0.052 |
-| `/play` | now | 2 | 6,232 ms | 1,568 ms | 8,908 ms | 2,437 ms | 0.052 |
+| `/` | before | 1 | 9,118 ms | 1,652 ms | 1,652 ms | 2,005 ms | 0.420 |
+| `/` | before | 2 | 8,998 ms | 1,652 ms | 1,652 ms | 1,650 ms | 0.420 |
+| `/` | now | 1 | 6,204 ms | 1,624 ms | 1,624 ms | 1,324 ms | 0.420 |
+| `/` | now | 2 | 6,273 ms | 1,612 ms | 1,612 ms | 1,412 ms | 0.420 |
+| `/play` | before | 1 | 9,103 ms | 1,580 ms | 11,752 ms | 2,598 ms | 0.052 |
+| `/play` | before | 2 | 9,090 ms | 1,572 ms | 11,920 ms | 2,530 ms | 0.052 |
+| `/play` | now | 1 | 6,244 ms | 1,584 ms | 8,360 ms | 1,781 ms | 0.052 |
+| `/play` | now | 2 | 6,242 ms | 1,576 ms | 8,224 ms | 1,477 ms | 0.052 |
 
 Mock builds (the demo is what is deployed for review today). Reading the numbers:
-- The load event comes about 2.4 s sooner on both routes: about 480 KiB less to download.
-- On `/`, LCP is now the first paint of the static HTML. Before, it was a paint about 12 s in, after the fonts (412 KiB) and the JavaScript had arrived.
-- On `/play`, LCP moved from about 11 s to about 8.9 s. The LCP element there is drawn after hydration and the first data read, so the JavaScript still sets it.
-- TBT did not move: about 1.6 to 2.4 s in both builds. It is hydration and first render on a 4x slower CPU, and the code that runs is about the same. Less code downloaded is not less code run.
-- CLS on `/` is still 0.42 (it was 1.06). The one remaining shift is at hydration (about 8 s): the "on now" band's placeholder is 420 px tall at 390 (`HomeScreen.tsx`, the `holding` view), and the hero, the on-court strip and the open entries that replace it are taller, so the pillars below drop out of view. A placeholder as tall as the real band would remove most of it. Not changed here: it is a design call, and the band's height depends on the data.
+- The load event comes about 2.9 s sooner on both routes (about 9.1 s to about 6.2 s): about 490 KiB less to download.
+- On `/`, LCP is the first paint of the static HTML in both builds (about 1.6 s), so it did not change.
+- On `/play`, LCP moved from about 11.8 s to about 8.3 s. The LCP element there is drawn after hydration and the first data read, so the JavaScript still sets it.
+- TBT fell from about 1.7 to 2.0 s to about 1.3 to 1.4 s on `/`, and from about 2.5 to 2.6 s to about 1.5 to 1.8 s on `/play`. It is still high: hydration and first render on a 4x slower CPU. Treat these as rough; the machine was shared.
+- CLS on `/` is 0.42 in both builds. The one shift is at hydration: the "on now" band's placeholder is 420 px tall at 390 (`HomeScreen.tsx`, the `holding` view), and the hero, the on-court strip and the open entries that replace it are taller, so the pillars below drop out of view. A placeholder as tall as the real band would remove most of it. Not changed here: `/` is being redesigned by another agent, and the band's height depends on the data.
 
 ## What changed
 
 | Change | Effect on `/`, mock, gzip | Files |
 |---|---|---|
 | Fonts: WOFF2 subsets in place of the package TTFs on the web (previous pass) | Fonts 404 KiB to 83 KiB | `assets/fonts/`, `src/theme/fontFiles*.ts`, `src/theme/fonts.ts` |
-| Granular chunks: `experiments.chunking.mode: granular` (previous pass) | The 3 scripts of `/` (3.3 MiB raw) become 16 smaller shared chunks | `app.json` |
+| Granular chunks: `experiments.chunking.mode: granular` (previous pass) | The 5 scripts of `/` (3.6 MiB raw) become 16 smaller shared chunks | `app.json` |
 | zod's error-message locales: English only (previous pass) | About 290 KB of minified JS out of every bundle (the previous pass's figure) | `metro.config.js`, `scripts/metro/zod-locales-en.js` |
 | Memoised live cards and rally rows (previous pass) | Render work only, no bytes | `src/features/play/shared/cards.tsx`, `src/ui/RallyFeedRow.tsx` |
 | **Gesture handler not on the web** (this pass). Nothing in the web app uses a gesture-handler gesture; its root view was the only import. The web gets a plain view, iOS and Android keep the real root | 773 to 706 KiB (-67) | `src/ui/GestureRoot.tsx`, `src/ui/GestureRoot.web.tsx`, `app/_layout.tsx` |
@@ -72,4 +72,4 @@ The slim entry imports the package's internal files by path (`lib/module/...`). 
 | zod | 55 KiB | The schemas parse every API answer. `zod/mini` would be smaller, but it rewrites every schema |
 | react-native-svg, TanStack Query | 15 KiB each | Needed |
 
-Also: TBT (about 1.6 to 2.4 s at 4x CPU) and LCP on `/play` (about 8.9 s on Fast 3G) both come from running the JavaScript before the live view can draw. Less JavaScript on the first load (the mock and Reanimated rows above) is the lever for both.
+Also: TBT (about 1.3 to 1.8 s at 4x CPU) and LCP on `/play` (about 8.3 s on Fast 3G) both come from running the JavaScript before the live view can draw. Less JavaScript on the first load (the mock and Reanimated rows above) is the lever for both.

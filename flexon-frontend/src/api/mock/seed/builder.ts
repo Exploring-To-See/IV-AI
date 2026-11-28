@@ -133,6 +133,7 @@ export function createBuilder(now: Date) {
     outbox: [],
     audit: [],
     enquiries: [],
+    site: [],
     media: [],
     mediaData: {},
     settings: {

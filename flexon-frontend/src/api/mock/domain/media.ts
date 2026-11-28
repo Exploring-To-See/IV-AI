@@ -6,6 +6,7 @@
 import type { Media, MediaId, MediaMime, MediaPurpose, MediaRef, Tournament } from '../../../contract';
 import { type Ctx, fail, isOrganiser, need, playerOf, requireTeamAccess, teamOf } from '../ctx';
 import type { Db } from '../db';
+import { sitePhotoUrl } from '../seed/site-photos';
 
 /** How a squad or profile photo is kept in `player.photoUrl` inside the mock: read methods turn it into the photo's URL. */
 const STORED = 'media:';
@@ -36,7 +37,9 @@ function urlOf(id: string, data: string): string {
 
 export function mediaRef(db: Db, media: Media): MediaRef | null {
   const data = db.mediaData[media.id];
-  return data ? { id: media.id, url: urlOf(media.id, data), width: media.width, height: media.height, mime: media.mime, bytes: media.bytes, createdAt: media.createdAt } : null;
+  // The FLEXON home's seed pictures are files the web app ships: the store has their rows, not their bytes.
+  const url = data ? urlOf(media.id, data) : sitePhotoUrl(media.id);
+  return url ? { id: media.id, url, width: media.width, height: media.height, mime: media.mime, bytes: media.bytes, createdAt: media.createdAt } : null;
 }
 export const mediaRefById = (db: Db, id: string | null): MediaRef | null => {
   const media = db.media.find((m) => m.id === id);
@@ -109,15 +112,17 @@ export function requirePhotoOwner(ctx: Ctx, purpose: MediaPurpose, ownerId: stri
   if (purpose === 'squad_photo') return requireTeamAccess(ctx, teamOf(ctx.db, ownerId));
   if (isOrganiser(ctx)) {
     if (purpose === 'entry_photo' || purpose === 'profile_photo') playerOf(ctx.db, ownerId);
+    if (purpose === 'site_photo') need(ctx.db.site.find((b) => b.key === ownerId), `business ${ownerId}`);
     return;
   }
   if (isTournamentPhoto(purpose)) fail('forbidden', 'Only an organiser adds tournament photos');
+  if (purpose === 'site_photo') fail('forbidden', 'Only an organiser changes the FLEXON home');
   if (session?.role !== 'player' || session.playerId !== ownerId) fail('forbidden', 'A player adds only their own photo');
 }
 
-/** Who may see a photo in `media.list`: tournament photos once published, squad photos always, entry photos their player. */
+/** Who may see a photo in `media.list`: tournament photos once published, squad, profile and FLEXON home photos always, entry photos their player. */
 export function maySeePhoto(ctx: Ctx, media: Media): boolean {
-  if (isOrganiser(ctx) || media.purpose === 'squad_photo' || media.purpose === 'profile_photo') return true;
+  if (isOrganiser(ctx) || media.purpose === 'squad_photo' || media.purpose === 'profile_photo' || media.purpose === 'site_photo') return true;
   if (media.purpose === 'entry_photo') return ctx.session?.role === 'player' && ctx.session.playerId === media.ownerId;
   return ctx.db.tournaments.some((t) => t.id === media.ownerId && t.publishedAt !== null);
 }

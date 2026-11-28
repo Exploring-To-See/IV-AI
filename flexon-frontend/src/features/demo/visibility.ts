@@ -15,5 +15,7 @@ export function dockPlacement({
   pathname: string;
 }): DockPlacement {
   if (adapter !== 'mock' || !hasDemoHelper) return 'none';
+  // The venue board is a TV on the wall: no controls of any kind (NEW-019).
+  if (/^\/organiser\/board\/?$/.test(pathname)) return 'none';
   return /^\/ref\/court\/[^/]+\/?$/.test(pathname) ? 'header' : 'float';
 }

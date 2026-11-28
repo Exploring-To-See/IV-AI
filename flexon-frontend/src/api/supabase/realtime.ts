@@ -8,7 +8,7 @@ import { NotImplemented } from './not-implemented';
  *
  * SEC-05: public channels are read-only for clients. Every channel, public or not, is joined as a private
  * channel (`supabase.channel(name, { config: { private: true } })`) and Realtime Authorization decides: RLS on
- * `realtime.messages` has `select` policies by topic (`match:%`, `court:%`, `tournament:%` for `anon` and
+ * `realtime.messages` has `select` policies by topic (`match:%`, `court:%`, `tournament:%`, `site:home` for `anon` and
  * `authenticated`; `alerts:<auth.uid()>`; `team:%` for the team's owner and organisers; `organiser:%` for the
  * organiser role) and no `insert` policy for any client role, so a client's `send()` is refused on every topic.
  * Events come only from the database (`postgres_changes`, triggers calling `realtime.broadcast_changes`) and from

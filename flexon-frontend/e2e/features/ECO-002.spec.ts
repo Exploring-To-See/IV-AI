@@ -4,7 +4,7 @@ import { start, watchErrors } from './_browse';
 import { shoot } from './_eco';
 
 const pillars = [
-  { key: 'play', title: 'FLEXON PLAY', line: 'Web app, tournaments, player profiles, registrations, scores and rankings.', url: /\/play$/ },
+  { key: 'play', title: 'FLEXON PLAY', line: 'Tournaments, player profiles, registrations, live scores and rankings.', url: /\/play$/ },
   { key: 'builds', title: 'FLEXON BUILDS', line: 'Sports court construction, design, flooring, lighting and infrastructure.', url: /\/builds$/ },
   { key: 'events', title: 'FLEXON EVENTS', line: 'Tournament planning, leagues, competitions and sports events.', url: /\/events$/ },
   { key: 'venues', title: 'FLEXON VENUES', line: 'Venue listings, court discovery, bookings and venue partnerships.', url: /\/venues$/ },
@@ -14,7 +14,7 @@ test('ECO-002 Four pillars with their lines and links', async ({ page }, info) =
   const errors = watchErrors(page);
   await start(page, '/');
   const band = page.getByTestId('pillars');
-  // 1. The four titles, each with its line; Play's line as C-06 rewrites it.
+  // 1. The four titles, each with its line, as the seeded FLEXON home has them (D-31, D-32: no "App").
   for (const p of pillars) {
     const card = band.getByTestId(`pillar-${p.key}`);
     await expect(card).toContainText(p.title);

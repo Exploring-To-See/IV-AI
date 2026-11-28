@@ -1155,7 +1155,7 @@
       "SYS-030"
     ],
     "acceptance": [
-      "1. Open /: four pillars are named FLEXON PLAY, FLEXON BUILDS, FLEXON EVENTS and FLEXON VENUES, each with its line; Play's reads \"Web app, tournaments, player profiles, registrations, scores and rankings.\" (C-06).",
+      "1. Open /: four pillars are named FLEXON PLAY, FLEXON BUILDS, FLEXON EVENTS and FLEXON VENUES, each with its line as the FLEXON home has it (site.getHome); Play's seeded line reads \"Tournaments, player profiles, registrations, live scores and rankings.\" (D-32).",
       "2. Activate each pillar in turn: the URL is /play, /builds, /events and /venues.",
       "3. Each pillar link has an accessible name that includes its title and works with the keyboard.",
       "4. Negative: the single word \"App\" appears nowhere on / (L-15)."
@@ -4135,6 +4135,40 @@
       "audit question 28",
       "audit 9.4",
       "decision L-01"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
+    "id": "ORG-HOME",
+    "view": "organiser",
+    "route": "/organiser/setup/home",
+    "title": "Setup: the organiser edits the FLEXON home's four businesses (name, one line, status, picture, order), logged and live on the home",
+    "phase": 8,
+    "deps": [
+      "ORG-049",
+      "ECO-002",
+      "SYS-060"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the labelled demo helper). Open / in another tab of the same browser (the home tab): FLEXON PLAY, BUILDS, EVENTS and VENUES in that order; PLAY says Enter PLAY, the other three Enquire.",
+      "2. Setup offers FLEXON home; it opens /organiser/setup/home with the four businesses in order, each with its picture, status, line, Edit and move up and move down buttons of at least 44 px.",
+      "3. Edit FLEXON PLAY: the status shows Active, locked, with the note that PLAY is the live product; no other status can be chosen.",
+      "4. Edit FLEXON EVENTS: type a line of 150 characters; the count reads \"150 of 140 characters, 10 too many\" and Save announces \"Keep it to 140 characters.\". Type a new line under 140: the count follows and the tile preview shows it. Save: \"Saved\" shows, the list has the new line, and the home tab shows it without a reload.",
+      "5. Edit FLEXON VENUES, choose Coming soon: the preview's button says Coming soon. Save: the home tab's VENUES tile says Coming soon and is no longer a link.",
+      "6. Move FLEXON BUILDS up: it leads the list (its move up button is unavailable) and leads the businesses on the home tab without a reload.",
+      "7. Recent changes lists the three changes newest first, and the activity log (test hook audit.list, action site_edit) holds the new order, VENUES and EVENTS with before and after.",
+      "8. Negative: a visitor, a player, a team owner and a referee are refused site.updateBusiness and site.reorderBusinesses (unauthenticated or forbidden, test hook), and site.updateBusiness with PLAY set to Enquire or Coming soon answers play_status_locked."
+    ],
+    "status": "built",
+    "evidence": "docs/evidence/ORG-HOME/",
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-31",
+      "decision D-32",
+      "decision L-01",
+      "decision L-15",
+      "ecosystem.jpg"
     ],
     "prototypeStatus": "missing",
     "proposed": false

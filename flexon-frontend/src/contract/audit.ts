@@ -60,6 +60,8 @@ export const AuditActionSchema = z.enum([
   'lineup_approve',
   'player_edit',
   'enquiry_read',
+  // D-31: a business on the FLEXON home changed (name, line, status, picture, action) or the order did
+  'site_edit',
 ]);
 export type AuditAction = z.infer<typeof AuditActionSchema>;
 

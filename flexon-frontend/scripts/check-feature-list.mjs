@@ -70,7 +70,8 @@ features.forEach((f, index) => {
   for (const key of FIELDS) if (!(key in f)) fail(where, `missing field "${key}"`);
   for (const key of Object.keys(f)) if (!FIELDS.includes(key)) fail(where, `unknown field "${key}"`);
 
-  if (typeof f.id !== 'string' || !/^[A-Z]{2,4}-\d{3}$/.test(f.id)) fail(where, 'id must look like ABC-123');
+  // ABC-123, or a named feature of a decision (ORG-HOME, D-31).
+  if (typeof f.id !== 'string' || !/^[A-Z]{2,4}-(\d{3}|[A-Z]{3,8})$/.test(f.id)) fail(where, 'id must look like ABC-123 or ABC-NAME');
   else if (byId.has(f.id)) fail(where, 'duplicate id');
   else byId.set(f.id, f);
 

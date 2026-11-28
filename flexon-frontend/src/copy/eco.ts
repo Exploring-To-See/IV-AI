@@ -2,8 +2,8 @@
  * Copy of the FLEXON home (`/`), the three information views (`/builds`, `/events`, `/venues`), the enquiry
  * form and the organiser's enquiry list. Sentence case, Indian formats, "web app", never "app".
  *
- * Facts only from the documents: the four pillar lines are `reference/docs/ecosystem.jpg` (Play's line as
- * C-06 rewrites it); L-01 makes Builds, Events and Venues information and enquiry only. Nothing here names
+ * Facts only from the documents: the four pillar lines are `reference/docs/ecosystem.jpg` (Play's line without
+ * "App", D-32; the home reads the organiser's edited lines from `site.getHome`); L-01 makes Builds, Events and Venues information and enquiry only. Nothing here names
  * a client, a price, a number or a testimonial that the documents do not give.
  */
 export type ServicePillar = 'builds' | 'events' | 'venues';
@@ -22,7 +22,7 @@ export const eco = {
   pillars: {
     play: {
       title: 'FLEXON PLAY',
-      line: 'Web app, tournaments, player profiles, registrations, scores and rankings.',
+      line: 'Tournaments, player profiles, registrations, live scores and rankings.',
       kind: 'The product',
       action: 'Open FLEXON PLAY',
     },
@@ -70,6 +70,9 @@ export const eco = {
     loading: 'Loading what is on now',
     onNowError: 'What is on now did not load.',
     retry: 'Try again',
+    /** What a business's tile says on its button, by status (D-31), unless the organiser named it. */
+    action: { play: 'Enter PLAY', active: 'Find out more', enquire: 'Enquire', coming_soon: 'Coming soon' },
+    businessesLoading: 'Loading the FLEXON businesses',
     enquiryTitle: 'Send an enquiry',
     enquirySub: 'Courts, events or venues: tell Flexon what you need.',
   },

@@ -11,6 +11,7 @@ export const LONGEST_EDGE: Record<MediaPurpose, number> = {
   entry_photo: 1024,
   squad_photo: 1024,
   profile_photo: 1024,
+  site_photo: 1600,
 };
 /** Encoder quality for WebP and JPEG. */
 export const QUALITY = 0.85;

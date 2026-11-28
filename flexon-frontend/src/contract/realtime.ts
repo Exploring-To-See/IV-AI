@@ -111,6 +111,10 @@ export const OrganiserEventSchema = z.discriminatedUnion('type', [
 ]);
 export type OrganiserEvent = z.infer<typeof OrganiserEventSchema>;
 
+/** `site:home`: the FLEXON home's businesses changed (D-31); `site.getHome` reads them again. */
+export const SiteEventSchema = z.discriminatedUnion('type', [z.object({ type: z.literal('home') })]);
+export type SiteEvent = z.infer<typeof SiteEventSchema>;
+
 /** Event schema by channel prefix (the part before the colon). */
 export const channelEventSchemas = {
   match: MatchChannelEventSchema,
@@ -119,6 +123,7 @@ export const channelEventSchemas = {
   alerts: AlertsEventSchema,
   team: TeamEventSchema,
   organiser: OrganiserEventSchema,
+  site: SiteEventSchema,
 } as const;
 export type ChannelPrefix = keyof typeof channelEventSchemas;
 
@@ -163,6 +168,11 @@ export const channelCatalogue: { [P in ChannelPrefix]: { pattern: string; access
     access: 'Organisers only. Nobody may send.',
     backend: 'Private channel; `select` on `realtime.messages` for the organiser role. `referee` comes from the `heartbeat` Edge Function (presence is not used: a client could fake it), `pin_lockout` from `referee-login`.',
   },
+  site: {
+    pattern: 'site:home',
+    access: 'Anyone may listen (`select` for `anon` and `authenticated` on the topic `site:home`). Nobody may send.',
+    backend: 'Private channel. Broadcast from a trigger on `site_businesses` (`realtime.broadcast_changes`) after `site.updateBusiness` or `site.reorderBusinesses`.',
+  },
 };
 
 export type ChannelName =
@@ -172,7 +182,8 @@ export type ChannelName =
   | `alerts:${string}`
   | `team:${string}`
   | 'organiser:today'
-  | 'organiser:entries';
+  | 'organiser:entries'
+  | 'site:home';
 
 export type ChannelEvent<C extends ChannelName> = C extends `${infer P}:${string}`
   ? P extends ChannelPrefix
@@ -189,6 +200,7 @@ export const channels = {
   team: (teamId: string): `team:${string}` => `team:${teamId}`,
   organiserToday: 'organiser:today',
   organiserEntries: 'organiser:entries',
+  siteHome: 'site:home',
 } as const;
 
 export type Unsubscribe = () => void;

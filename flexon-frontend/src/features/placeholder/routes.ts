@@ -105,6 +105,7 @@ export const routes: readonly RouteEntry[] = [
   { path: '/organiser/setup/logins', view: 'organiser', title: 'Setup: logins' },
   { path: '/organiser/setup/payments', view: 'organiser', title: 'Setup: payments' },
   { path: '/organiser/setup/enquiries', view: 'organiser', title: 'Setup: enquiries' },
+  { path: '/organiser/setup/home', view: 'organiser', title: 'Setup: FLEXON home' },
   { path: '/organiser/setup/qr', view: 'organiser', title: 'Printable court QR' },
   { path: '/organiser/board', view: 'organiser', title: 'Venue court board' },
   { path: '/ref', view: 'ref', title: 'Referee login (court and PIN)' },

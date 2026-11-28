@@ -102,6 +102,10 @@ describe('the mock adapter: every response', () => {
     expect((await must(api.enquiries.list({ isNew: true }))).total).toBe(1);
     expect((await must(api.enquiries.markRead({ enquiryIds: 'all' }))).newCount).toBe(0);
     expect((await must(api.system.now())).timeZone).toBe('Asia/Kolkata');
+    // D-31: the FLEXON home's businesses.
+    expect((await must(api.site.getHome())).businesses).toHaveLength(4);
+    expect((await must(api.site.updateBusiness({ key: 'venues', title: 'FLEXON VENUES', line: 'Venue listings, court discovery, bookings and venue partnerships.', status: 'coming_soon', photoId: 'media-home-venues' }))).status).toBe('coming_soon');
+    expect((await must(api.site.reorderBusinesses({ keys: ['builds', 'play', 'events', 'venues'] }))).businesses[0]?.key).toBe('builds');
     expect((await must(api.audit.list({ action: 'move' }))).total).toBe(2);
     const board = await must(api.organiser.getDayBoard({}));
     expect([board.tournamentId, board.summary.played, board.summary.total, board.courts.map((c) => c.state)]).toEqual(['kol26', 19, 42, ['live', 'live', 'live', 'free']]);
@@ -325,6 +329,6 @@ describe('the mock adapter: every response', () => {
 
     expect(misfits).toEqual([]);
     expect([...specs.keys()].filter((id) => !succeeded.has(id))).toEqual([]);
-    expect(specs.size).toBe(154);
+    expect(specs.size).toBe(157);
   });
 });

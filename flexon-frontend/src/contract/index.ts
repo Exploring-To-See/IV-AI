@@ -26,6 +26,7 @@ export * from './payment';
 export * from './auth';
 export * from './audit';
 export * from './enquiry';
+export * from './site';
 export * from './settings';
 export * from './system';
 export * from './realtime';
