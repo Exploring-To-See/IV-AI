@@ -68,13 +68,16 @@ export async function open(page: Page, url: string): Promise<void> {
   await page.waitForTimeout(300);
   await page.goto(url);
   const want = new URL(url, page.url()).pathname;
-  await page.waitForTimeout(900);
-  const got = new URL(page.url()).pathname;
-  if (got === want) return;
-  bounces.push(`${url} -> ${got}`);
+  const path = () => new URL(page.url()).pathname;
+  await page.waitForTimeout(1500);
+  if (path() === want) return;
+  // The guard sends the tab to the login first and the login on to Today once the tab's own session lands.
+  await page.waitForTimeout(1500);
+  bounces.push(`${url} -> ${path()}`);
   await page.goto(url);
-  await page.waitForTimeout(900);
-  expect(new URL(page.url()).pathname, `second load of ${url}`).toBe(want);
+  await expect.poll(path, { message: `second load of ${url}`, timeout: 5000 }).toBe(want);
+  await page.waitForTimeout(1000);
+  expect(path(), `second load of ${url} stays`).toBe(want);
 }
 
 /** Moves the mock's frozen clock to a venue time, `day` days after the matchday. */

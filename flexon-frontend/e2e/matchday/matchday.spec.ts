@@ -46,7 +46,6 @@ const P5: Who = { name: 'Tarun Ghosh', mobile: '9811120009' };
 const P5B: Who = { name: 'Amit Ghosh', mobile: '9811120010' };
 
 /** Error text without the terminal colour codes. */
-// eslint-disable-next-line no-control-regex
 const plain = (t: string) => t.replace(/\u001b\[[0-9;]*m/g, '');
 
 /** Step results for the report: PASS, or FAIL with the error; steps never reached stay NOT RUN. */
@@ -87,6 +86,25 @@ test('matchday: one tournament from the wizard to the champions', async ({ page 
   let owner!: Page;
   let ref!: Page;
   let viewer!: Page;
+  const shown: string[] = [];
+  /** The organiser tab on Today: true when it shows the login (after the session read has landed). */
+  const orgLoggedOut = async () => {
+    await org.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
+    await org.goto('/organiser/today');
+    const email = org.getByTestId('login-email');
+    await expect(email.or(org.getByTestId('today-tiles'))).toBeVisible();
+    // The view paints the session saved on the device first; give the adapter's answer a moment to land.
+    await org.waitForTimeout(2500);
+    return email.isVisible();
+  };
+  const orgLogin = async () => {
+    await org.getByTestId('login-email').locator('input').fill(ORGANISER_EMAIL);
+    await org.getByTestId('login-send').click();
+    await org.getByTestId('demo-paste').click();
+    await org.getByTestId('code-verify').click();
+    await org.waitForURL(/\/organiser\/today/);
+    await expect(org.getByTestId('today-tiles')).toBeVisible();
+  };
   const ids = { g1: '', g2: '', final: '', g1Sides: ['', ''] as [string, string], g2Sides: ['', ''] as [string, string] };
 
   try {
@@ -511,20 +529,18 @@ test('matchday: one tournament from the wizard to the champions', async ({ page 
     await step(6, 'Matchday: the organiser calls and starts a match; the referee scores, goes offline, keeps scoring, syncs in order', async (checks) => {
       await at(org, '07:55:00', 1);
       // A new morning: the organiser's session ended overnight (12 hours idle, SEC-11); log in again.
-      await org.goto('/organiser/today');
-      const email = org.getByTestId('login-email');
-      await expect(email.or(org.getByTestId('today-tiles'))).toBeVisible();
-      // The view paints the session saved on the device first; give the adapter's answer a moment to land.
-      await org.waitForTimeout(2000);
-      if (await email.isVisible()) {
-        await email.locator('input').fill(ORGANISER_EMAIL);
-        await org.getByTestId('login-send').click();
-        await org.getByTestId('demo-paste').click();
-        await org.getByTestId('code-verify').click();
-        await org.waitForURL(/\/organiser\/today/);
-        checks.push('Next morning the organiser logs in again (session ended overnight)');
+      if (await orgLoggedOut()) {
+        await orgLogin();
+        checks.push('Next morning the organiser logs in again (session ended overnight, SEC-11)');
       }
       await refLogin(ref, 4);
+      // DEFECT: the referee's login in its own tab must not end the organiser's session in another tab.
+      const lost = await orgLoggedOut();
+      expect.soft(lost, "organiser still logged in after the referee's login in another tab").toBe(false);
+      if (lost) {
+        await orgLogin();
+        checks.push("DEFECT reproduced: the referee's login in the referee tab logged the organiser tab out; the organiser logged in again");
+      }
       await expect(ref.getByTestId('ref-locked-state')).toBeVisible();
       checks.push(`Referee logs in for Court 4 with PIN 2580; locked state: "${(await ref.getByTestId('ref-locked-state').innerText()).replace(/\s+/g, ' ').slice(0, 100)}"`);
       await shot(ref, 's6a-ref-locked', 'referee');
@@ -557,22 +573,30 @@ test('matchday: one tournament from the wizard to the champions', async ({ page 
       await expect(org.getByTestId('match-status')).toHaveText('Live, scoring open');
 
       const points = viewer.getByTestId('scoreboard-points-a');
-      await rally(ref, 0, 3);
-      await expect(points).toHaveText('3');
+      // Every call the scorer showed, in order, to compare with the public feed after the sync.
+      const tap = async (side: 0 | 1, n: number) => {
+        for (let i = 0; i < n; i += 1) {
+          await rally(ref, side, 1);
+          const label = (await ref.getByTestId('ref-call').getAttribute('aria-label')) ?? '';
+          shown.push(label.replace(/^Score call /, '').replace(/, game \d+$/, ''));
+        }
+      };
+      await tap(0, 3);
+      await expect(points).toHaveAttribute('aria-label', '3');
       checks.push('3 rallies online: viewer side A points read 3');
       await shot(ref, 's6c-ref-scoring', 'referee');
       await shot(viewer, 's6d-viewer-live', 'viewer');
 
       await goOffline(ref);
       await expect(ref.getByTestId('ref-connection')).toHaveText('Offline');
-      await rally(ref, 0, 4);
-      await rally(ref, 1, 1);
-      await rally(ref, 0, 1);
+      await tap(0, 4);
+      await tap(1, 1);
+      await tap(0, 1);
       await expect(ref.getByTestId('ref-offline')).toContainText('6 rallies saved');
       checks.push('Offline (context offline + network.setOffline): 6 taps, "6 rallies saved"');
       await shot(ref, 's6e-ref-offline', 'referee');
       await viewer.waitForTimeout(1500);
-      await expect(points).toHaveText('3');
+      await expect(points).toHaveAttribute('aria-label', '3');
       checks.push('Viewer still reads 3 while the referee is offline');
       const callOffline = await ref.getByTestId('ref-call').getAttribute('aria-label');
 
@@ -589,13 +613,22 @@ test('matchday: one tournament from the wizard to the champions', async ({ page 
         const r = await mock.api.matches.getFeed({ matchId: ids.g1, limit: 100 });
         return r.ok ? r.data.items.filter((i) => i.event.type === 'rally').map((i) => i.state.call) : [];
       });
-      expect(feed.length).toBe(9);
-      checks.push(`Feed holds 9 rallies, newest first: ${feed.join(', ')}`);
-      const sideA = await viewer.getByTestId('scoreboard-points-a').innerText();
-      const call = (await ref.getByTestId('ref-call').getAttribute('aria-label')) ?? '';
-      expect(call).toContain(feed[0] ?? '?');
-      checks.push(`Viewer, no reload, after the sync: side A ${sideA}; scorer call "${call}" equals the newest feed call ${feed[0]}`);
-      await expect(viewer.getByTestId('feed-rows').or(viewer.getByTestId('feed-rally').first())).toBeVisible();
+      // Exactly the 9 rallies, once each, in the order the referee tapped them (3 online, 6 synced).
+      expect([...feed].reverse()).toEqual(shown);
+      checks.push(`Feed (oldest first) equals the scorer's calls in tap order: ${shown.join(', ')}`);
+      // The viewer's board, no reload: side A's and side B's points match the scorer's last call.
+      const pa = viewer.getByTestId('scoreboard-points-a');
+      const pb = viewer.getByTestId('scoreboard-points-b');
+      const want = await peek(org, async (mock) => {
+        const m = await mock.api.matches.get({ matchId: ids.g1 });
+        return m.ok ? m.data.score.points : [-1, -1];
+      });
+      await expect(pa).toHaveAttribute('aria-label', String(want[0]));
+      await expect(pb).toHaveAttribute('aria-label', String(want[1]));
+      checks.push(`Viewer board after the sync, no reload: ${want[0]}–${want[1]}, the scorer's last call ${shown.at(-1)}`);
+      // The viewer's rally feed, no reload: the newest row is the last synced rally.
+      await expect(viewer.getByTestId('feed-rally').first()).toHaveAttribute('aria-label', new RegExp(`^${(shown.at(-1) ?? '?').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\.`));
+      checks.push(`Viewer feed, newest row: "${await viewer.getByTestId('feed-rally').first().getAttribute('aria-label')}"`);
       await shot(viewer, 's7a-viewer-after-sync', 'viewer');
       // The rest of the match, online: the viewer keeps up.
       await playOut(ref, 0);
@@ -616,8 +649,11 @@ test('matchday: one tournament from the wizard to the champions', async ({ page 
       checks.push('Viewer: match header reads final/completed with no reload');
 
       await open(viewer, `/play/t/${TID}?tab=standings`);
-      await expect(viewer.locator('body')).toContainText(ids.g1Sides[0]);
-      checks.push(`Public standings list ${ids.g1Sides[0]}`);
+      const group = viewer.locator('[data-testid^="standings-group-"]').filter({ hasText: ids.g1Sides[0] });
+      // The winner's row: played 1, won 1, lost 0.
+      await expect(group).toContainText(new RegExp(`${ids.g1Sides[0]}\\s*1\\s*1\\s*0`));
+      await expect(group).toContainText(new RegExp(`${ids.g1Sides[1]}\\s*1\\s*0\\s*1`));
+      checks.push(`Public standings: ${ids.g1Sides[0]} P1 W1 L0, ${ids.g1Sides[1]} P1 W0 L1`);
       await shot(viewer, 's8b-standings', 'viewer');
 
       // Group match 2: one pair is late. Called at 9:00, at 9:15 the organiser awards a match forfeit.
@@ -658,24 +694,30 @@ test('matchday: one tournament from the wizard to the champions', async ({ page 
       await expect(viewer.getByTestId('match-header')).toContainText(/Final|Completed/i);
       checks.push('Final scored on Court 4 and confirmed; viewer follows with no reload');
 
-      await open(viewer, `/play/t/${TID}?tab=bracket`);
-      await shot(viewer, 's8e-bracket-done', 'viewer');
       const champion = await peek(org, async (mock) => {
         const r = await mock.api.matches.get({ matchId: ids.final });
         return r.ok ? (r.data.sideNames[1] ?? '') : '';
       });
+      await open(viewer, `/play/t/${TID}?tab=bracket`);
+      await expect(viewer.getByTestId('bracket')).toContainText(new RegExp(`${champion}\\s*11\\s*11`));
+      checks.push(`Public bracket after the final: "${(await viewer.getByTestId('bracket').innerText()).replace(/\s+/g, ' ').slice(0, 160)}"`);
+      await shot(viewer, 's8e-bracket-done', 'viewer');
       await open(org, `/organiser/t/${TID}`);
       await expect(org.getByTestId('step-results')).toHaveAccessibleName('Results published, next step');
       await org.getByTestId('step-results').getByTestId('step-action').click();
       await org.getByTestId('results-sheet-confirm').click();
       await expect(org.getByTestId('step-results')).toHaveAccessibleName('Results published, done');
-      await expect(org.getByTestId('champions')).toContainText(champion);
-      checks.push(`Results published: "Results published, done"; champions ${champion}`);
+      // The champions read in full names: "Rahul Das / Sanjay Das".
+      const full = [P1, P1B, P2, P2B, P3, P4, ...DESK].filter((p) => champion.split(' / ').includes(p.name.split(' ').at(-1) ?? '')).map((p) => p.name);
+      expect(full).toHaveLength(2);
+      for (const name of full) await expect(org.getByTestId('champions')).toContainText(name);
+      checks.push(`Results published: "Results published, done"; Champions, Men's doubles: ${full.join(' / ')}`);
       await shot(org, 's8f-results-published', 'organiser');
       await open(viewer, '/play');
       const card = viewer.getByTestId(`champions-${TID}`).filter({ visible: true }).first();
-      await expect(card).toContainText(champion);
-      checks.push(`Play home: Champions card champions-${TID} names ${champion}`);
+      await expect(card).toContainText(CUP);
+      await expect(card).toContainText(champion.split(' / ')[0] ?? '?');
+      checks.push(`Play home: Champions card champions-${TID}: "${(await card.innerText()).replace(/\s+/g, ' ')}"`);
       await card.scrollIntoViewIfNeeded();
       await shot(viewer, 's8g-play-home-champions', 'viewer');
     });

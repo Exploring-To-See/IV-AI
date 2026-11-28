@@ -72,13 +72,42 @@
     },
     {
       "step": "6. Matchday: the organiser calls and starts a match; the referee scores, goes offline, keeps scoring, syncs in order",
+      "status": "PASS",
+      "checks": [
+        "Next morning the organiser logs in again (session ended overnight, SEC-11)",
+        "Referee logs in for Court 4 with PIN 2580; locked state: \"Court 4 is waiting Court 4 opens for scoring when the organiser starts the 12:30 PM match. Mixed dou\"",
+        "Viewer: \"Starts at 8:00 AM on Court 4\"",
+        "Called at 8:00 AM; at 8:10 AM (mock clock) \"Game forfeit available\"",
+        "Start match and score: the organiser tab opens the Court 4 scorer",
+        "Referee: pre-match check, then \"0–0–2, game 1\"; viewer shows the scoreboard with no reload",
+        "3 rallies online: viewer side A points read 3",
+        "Offline (context offline + network.setOffline): 6 taps, \"6 rallies saved\"",
+        "Viewer still reads 3 while the referee is offline",
+        "Back online: \"Sent 6 saved rallies\", Synced; scorer call Score call 0–7–2, game 1"
+      ]
+    },
+    {
+      "step": "7. The public viewer sees live scores update without reload, including after the sync",
+      "status": "PASS",
+      "checks": [
+        "Feed (oldest first) equals the scorer's calls in tap order: 1–0–2, 2–0–2, 3–0–2, 4–0–2, 5–0–2, 6–0–2, 7–0–2, 0–7–1, 0–7–2",
+        "Viewer board after the sync, no reload: 7–0, the scorer's last call 0–7–2",
+        "Viewer feed, newest row: \"0–7–2. Rally to Malik / Malik. Second server. 8:10 AM\"",
+        "Referee plays the match out; viewer scoreboard shows the 11 with no reload"
+      ]
+    },
+    {
+      "step": "8. The referee confirms; the result locks; standings and bracket update; results published; champions on Play home",
       "status": "FAIL",
       "checks": [
-        "Next morning the organiser logs in again (session ended overnight)",
-        "Referee logs in for Court 4 with PIN 2580; locked state: \"Court 4 is waiting Court 4 opens for scoring when the organiser starts the 12:30 PM match. Mixed dou\"",
-        "Viewer: \"Starts at 8:00 AM on Court 4\""
+        "Referee slides to confirm: \"Result locked\", taps disabled",
+        "Viewer: match header reads final/completed with no reload",
+        "Public standings list Malik / Malik",
+        "matchday-doubles-cup-m002: called 9:00 AM, at 9:15 AM \"Match forfeit available\", forfeit to Das / Das; Completed",
+        "Public bracket: the final names Malik / Malik and Das / Das",
+        "Final scored on Court 4 and confirmed; viewer follows with no reload"
       ],
-      "error": "second load of /organiser/match/matchday-doubles-cup-m001\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"/organiser/match/matchday-doubles-cup-m001\"\nReceived: \"/organiser\""
+      "error": "expect(locator).toContainText(expected) failed\n\nLocator: getByTestId('champions')\nExpected substring: \"Das / Das\"\nReceived string:    \"ChampionsMen's doublesRahul Das / Sanjay Das\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toContainText\" getByTestId('champions') with timeout 5000ms\n  - waiting for getByTestId('champions')\n    14 × locator resolved to <div class=\"css-g5y9jx\" data-testid=\"champions\">…</div>\n       - unexpected value \"ChampionsMen's doublesRahul Das / Sanjay Das\"\n"
     }
   ],
   "problems": [],
@@ -86,7 +115,6 @@
     "/organiser/t/matchday-doubles-cup?tab=players -> /organiser/today",
     "/organiser/t/matchday-doubles-cup?tab=draw -> /organiser/today",
     "/organiser/entries -> /organiser/today",
-    "/organiser/match/l07 -> /organiser/today",
-    "/organiser/match/matchday-doubles-cup-m001 -> /organiser"
+    "/organiser/match/l07 -> /organiser/today"
   ]
 }
