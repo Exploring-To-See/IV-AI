@@ -50,7 +50,7 @@ test('ORG-077 category eligibility: gender, rating ceiling and age group, checke
     const wd = view.data.categories.find((c) => c.name === "Women's doubles");
     const xd = view.data.categories.find((c) => c.name === 'Mixed doubles');
     // 3. A mixed category refuses a pair of two men.
-    const twoMen = await mock.api.entries.create({ tournamentId: 'winter-open', categoryId: xd?.id ?? '', answers: { email: 'player@example.com', gender: 'M' }, partner: { name: 'Kabir Mehta', mobile: '+919830012399' }, wantsPartner: false, team: null, acceptsRules: true });
+    const twoMen = await mock.api.entries.create({ tournamentId: 'winter-open', categoryId: xd?.id ?? '', answers: { email: 'player@example.com', gender: 'M' }, partner: { name: 'Kabir Mehta', mobile: '+919830022211' }, wantsPartner: false, team: null, acceptsRules: true });
     return {
       md: [md?.ratingCeiling, md?.ineligibleReason],
       wd: wd?.ageGroup,
