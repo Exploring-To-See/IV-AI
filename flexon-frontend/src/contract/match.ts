@@ -48,6 +48,14 @@ export const MatchSideSchema = z.object({
 });
 export type MatchSide = z.infer<typeof MatchSideSchema>;
 
+/**
+ * ORG-075, rulebook 21.H: play stopped by the organiser (rain, light, safety). The match stays `live`, so the
+ * score, the server and the time-outs are kept as the log has them; the scorer takes no tap and the result
+ * cannot be confirmed until `matches.resume`.
+ */
+export const SuspensionSchema = z.object({ at: InstantSchema, reason: z.string().min(3).max(200) });
+export type Suspension = z.infer<typeof SuspensionSchema>;
+
 /** When and where a match is due. */
 export const MatchSlotSchema = z.object({ scheduledAt: InstantSchema, court: CourtNumberSchema });
 
@@ -92,6 +100,10 @@ export const MatchSchema = z.object({
   firstServer: SideSchema,
   /** When the organiser called the match to its court; the late-arrival clock runs from here (D-22). */
   calledAt: InstantSchema.nullable(),
+  /** D-22, 16.M: minutes the organiser added to the late-arrival clock; both forfeit steps move by this much. */
+  callExtendedMinutes: z.number().int().min(0).max(120).default(0),
+  /** Set while play is suspended (ORG-075); null otherwise. */
+  suspension: SuspensionSchema.nullable().default(null),
   startedAt: InstantSchema.nullable(),
   completedAt: InstantSchema.nullable(),
   result: ConfirmedResultSchema.nullable(),
@@ -125,6 +137,8 @@ export const MatchViewSchema = MatchSchema.extend({
    */
   forfeit: ForfeitStateSchema.nullable(),
   isFollowed: z.boolean(),
+  /** ORG-070: whether each side's entry is checked in at the desk today; both true reads "ready to call". */
+  checkIn: z.tuple([z.boolean(), z.boolean()]),
 });
 export type MatchView = z.infer<typeof MatchViewSchema>;
 
@@ -145,6 +159,8 @@ export const MatchFilterSchema = z.object({
   isFollowed: z.boolean().optional(),
   /** Case-insensitive match on player and team names and the match id. */
   query: z.string().max(60).optional(),
+  /** `live_first` (the default): live first, then by time. `newest`: the latest first (finished by when they finished), for Results. */
+  sort: z.enum(['live_first', 'newest']).optional(),
 });
 export const MatchRefInputSchema = z.object({ matchId: MatchIdSchema });
 
@@ -279,6 +295,18 @@ export const ForfeitInputSchema = z.object({
   side: SideSchema,
   reason: z.string().min(3).max(200),
 });
+/** ORG-075: stops play on a live match with a reason; `matches.resume` goes on from the same score. */
+export const SuspendMatchInputSchema = z.object({ matchId: MatchIdSchema, reason: SuspensionSchema.shape.reason });
+/**
+ * ORG-066, D-22, 16.M: gives a called side more time to report. `extendedMinutes` is the whole extension from the
+ * call (set, not added), so sending it again changes nothing.
+ */
+export const ExtendCallInputSchema = z.object({
+  matchId: MatchIdSchema,
+  extendedMinutes: z.number().int().min(1).max(120),
+  reason: z.string().max(200).optional(),
+});
+
 /** What "Undo to" would remove: from the rally with this `clientId` to the end. */
 export const UndoToInputSchema = z.object({ matchId: MatchIdSchema, from: z.string().min(1) });
 /** The referee's confirm step: the score calls that go, and the sentence ("Remove 2 rallies: 4–2–2, 5–2–2"). */

@@ -1,4 +1,4 @@
-import type { Pair, ScoringRules, TimeoutKind } from '@/contract/rules';
+import type { MatchState, Pair, ScoringRules, Side, TimeoutKind } from '@/contract/rules';
 
 type GameRules = Pick<ScoringRules, 'target' | 'winBy' | 'goldenPointAt'>;
 
@@ -52,4 +52,26 @@ export function isGameWon(points: Pair, rules: GameRules): boolean {
 export function winningScore(loser: number, rules: GameRules): number {
   const golden = rules.goldenPointAt !== undefined && loser >= rules.goldenPointAt;
   return Math.max(rules.target, loser + (golden ? 1 : rules.winBy));
+}
+
+type PointState = Pick<MatchState, 'points' | 'server' | 'gamesWon' | 'matchOver'>;
+
+/**
+ * The sides on game point: the next rally they win ends the game. Under
+ * side-out scoring only the serving side scores (4.A), so only it can be on
+ * game point; under rally scoring either side can (14.A), and at a golden
+ * point or with win by 1 both are. Empty once the match is over.
+ */
+export function gamePoint(state: PointState, rules: GameRules & Pick<ScoringRules, 'scoring'>): Side[] {
+  if (state.matchOver) return [];
+  const sides: Side[] = rules.scoring === 'sideout' ? [state.server] : [0, 1];
+  return sides.filter((side) => {
+    const points: Pair = side === 0 ? [state.points[0] + 1, state.points[1]] : [state.points[0], state.points[1] + 1];
+    return points[side] > points[side === 0 ? 1 : 0] && isGameWon(points, rules);
+  });
+}
+
+/** The sides on match point: game point in a game that, won, wins them the match. */
+export function matchPoint(state: PointState, rules: GameRules & Pick<ScoringRules, 'scoring' | 'bestOf'>): Side[] {
+  return gamePoint(state, rules).filter((side) => state.gamesWon[side] + 1 >= gamesNeeded(rules));
 }

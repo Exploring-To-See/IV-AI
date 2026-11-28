@@ -51,6 +51,15 @@ export const AuditActionSchema = z.enum([
   'schedule_publish',
   'results_publish',
   'settings_change',
+  // D-26 and the organiser's running tabs
+  'announcement',
+  'match_suspend',
+  'match_resume',
+  'call_extend',
+  'check_in',
+  'lineup_approve',
+  'player_edit',
+  'enquiry_read',
 ]);
 export type AuditAction = z.infer<typeof AuditActionSchema>;
 

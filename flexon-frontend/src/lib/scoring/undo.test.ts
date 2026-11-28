@@ -201,6 +201,7 @@ describe('describeUndo names what Undo removes', () => {
 
   it('a time-out by the side that took it, with its kind', () => {
     expect(text(script('0', timeout(0)))).toBe('Undo: time-out by Sen / Mehta');
+    expect(text(log('0b'))).toBe('Undo: time-out by Rao / Nair');
     expect(text(script('0', timeout(1, 'medical', 0)))).toBe('Undo: medical time-out by Rao / Nair');
     expect(text(script('0', timeout(1, 'equipment')))).toBe('Undo: equipment time-out by Rao / Nair');
     expect(text(script('0', timeout(1, 'referee')))).toBe('Undo: referee time-out');
@@ -288,6 +289,12 @@ describe('undo to an event (Case 3-26)', () => {
 
   it('names the sides "side A" and "side B" when no names are given', () => {
     expect(describeUndoTo(script('0', timeout(1)), 1, DOUBLES).text).toBe('Remove time-out by side B');
+  });
+
+  it('chosen at the first event of the log, a setup: it goes with every rally', () => {
+    const events = script(setup({ firstServer: 0 }), '0', timeout(1));
+    expect(undoTo(events, 0)).toEqual([events[2]]);
+    expect(describeUndoTo(events, 0, DOUBLES, { names }).text).toBe('Remove toss and starting servers and 1 rally: 1–0–2');
   });
 
   it('chosen at a rally, names no other event', () => {

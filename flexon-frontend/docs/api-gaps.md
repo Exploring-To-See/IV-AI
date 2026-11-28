@@ -53,6 +53,11 @@ Collected by the conductor from each builder's report. A contract-keeper pass fi
 - [ ] Undo cannot remove a penalty or time-out (REF-016 step 5); decide with the engine whether `undo` covers them (rulebook: penalties can be rescinded by the referee).
 - [ ] Seed has no category played to 21 (REF-015 step 5 untested).
 
+## After the engine's undo change (D-E26)
+- [ ] **Bug:** `src/api/mock/domain/play.ts` around line 190 checks that the undo names the last rally, then removes the last event; with a time-out after that rally it removes the time-out instead. Use `describeUndo(...).event`.
+- [ ] `src/api/hooks/rally-queue.ts` around line 257 picks the last rally; use `describeUndo(...).event`.
+- [ ] `undo_to` accepts only rallies; accept any event (the engine's `undoTo` handles it).
+
 ## UI follow-ups (not API)
 - [ ] Play tiles and the tournament header should pass `cover` to `TournamentTile` (ORG-060 step 4).
 - [ ] Play shell: link to the FLEXON home below 1024 px (ECO-003 step 3).
@@ -60,4 +65,6 @@ Collected by the conductor from each builder's report. A contract-keeper pass fi
 - [ ] Home live band shows its loading block for about 100 ms after a reload (ECO-001 step 2).
 - [ ] Theme: the default theme shows briefly before the saved one on reload.
 - [ ] Referee: the named Undo label truncates at 768.
+- [ ] Match control and seed test: handle the new `suspended` status (MatchControlScreen.tsx lines 92, 128).
+- [ ] Play match model: replace `gamePointOf` and `isMatchPoint` with the engine's `gamePoint` and `matchPoint` (return arrays of sides; both at golden point).
 - [ ] REF-011: return to organiser match control on closing the scorer opened from there (`?from=`).

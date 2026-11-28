@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+/** A tournament's place in its life: shown under Upcoming, Live and Past (cancelled is listed under Past). */
+export const TournamentStatusSchema = z.enum(['upcoming', 'live', 'completed', 'cancelled']);
+export type TournamentStatus = z.infer<typeof TournamentStatusSchema>;
+
 /** Money is always an integer number of paise (₹1 = 100 paise). Never a float, never rupees. */
 export const PaiseSchema = z.number().int().min(0);
 export type Paise = z.infer<typeof PaiseSchema>;

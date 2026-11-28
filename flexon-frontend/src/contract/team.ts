@@ -120,6 +120,14 @@ export const LineupSchema = z.object({
   /** Set when the organiser sent it back while the window was open; cleared by the next submit. */
   rejectedAt: InstantSchema.nullable(),
   rejectedReason: z.string().max(200).nullable(),
+  /** Set when an organiser approved it (C-25 oversight); cleared by the next submit. */
+  approvedAt: InstantSchema.nullable().default(null),
+  approvedBy: UserIdSchema.nullable().default(null),
+  /**
+   * Tie matches whose pick was taken out because the player left the squad (audit question 32): the lineup is
+   * incomplete until the owner submits again. Empty when complete.
+   */
+  clearedMatchIds: z.array(z.string().max(40)).default([]),
 });
 export type Lineup = z.infer<typeof LineupSchema>;
 
@@ -147,6 +155,8 @@ export const TieTeamInputSchema = z.object({ tieId: TieIdSchema, teamId: TeamIdS
 /** A refused lineup answers `lineup_invalid` with the tie match id in `field` and the engine's code in `params.reason`. */
 export const SubmitLineupInputSchema = LineupSchema.pick({ tieId: true, teamId: true, picks: true });
 export const RejectLineupInputSchema = TieTeamInputSchema.extend({ reason: z.string().min(3).max(200) });
+/** The teams a player owns, found by the player's account or the mobile the organiser registered. */
+export const OwnedTeamsInputSchema = z.object({ playerId: PlayerIdSchema });
 
 /** C-30: computed from tie results by the league engine. */
 export const LeagueTableSchema = z.object({

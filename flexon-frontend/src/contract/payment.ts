@@ -62,6 +62,8 @@ export const ReceiptSchema = z.object({
   paidByName: z.string(),
   tournamentName: z.string(),
   categoryName: z.string(),
+  /** A league team's fee: the team it was paid for (OWN-016); null for other entries. */
+  teamName: z.string().nullable(),
   lines: z.array(LineSchema),
   totalPaise: PaiseSchema,
   method: PaymentMethodSchema,

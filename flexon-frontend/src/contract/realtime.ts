@@ -16,7 +16,7 @@ import {
   TieIdSchema,
   TournamentIdSchema,
 } from './ids';
-import { ConfirmedResultSchema, MatchSlotSchema, MatchStatusSchema, RefereeConnectionSchema } from './match';
+import { ConfirmedResultSchema, MatchSlotSchema, MatchStatusSchema, RefereeConnectionSchema, SuspensionSchema } from './match';
 import { CourtStateSchema } from './organiser';
 import { LineupStatusSchema, MatchEventSchema, MatchStateSchema, PlacesSchema, WindowStateSchema } from './rules';
 
@@ -36,6 +36,8 @@ export const MatchChannelEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('moved'), matchId: MatchIdSchema, from: MatchSlotSchema, to: MatchSlotSchema }),
   /** The scoring device changed (REF-012). */
   z.object({ type: z.literal('scorer'), matchId: MatchIdSchema, lockedBy: DeviceIdSchema.nullable() }),
+  /** Play was suspended (`suspension`) or resumed (null) by the organiser (ORG-075). */
+  z.object({ type: z.literal('suspension'), matchId: MatchIdSchema, suspension: SuspensionSchema.nullable() }),
 ]);
 export type MatchChannelEvent = z.infer<typeof MatchChannelEventSchema>;
 

@@ -49,6 +49,8 @@ export const CodeRequestSchema = z.object({
   resendAvailableAt: InstantSchema,
   attemptsLeft: z.number().int().min(0),
   resendsLeft: z.number().int().min(0),
+  /** No account has this mobile or email yet: ask for the name before the code, and send it with `verifyCode`. */
+  isNewAccount: z.boolean().default(false),
 });
 export type CodeRequest = z.infer<typeof CodeRequestSchema>;
 

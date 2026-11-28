@@ -91,6 +91,13 @@ export const PlayerTournamentSchema = z.object({
 });
 
 export const MyProfileSchema = z.object({ player: PlayerSchema, contact: PlayerContactSchema });
+
+/** ORG-064: the organiser's directory, by name, mobile or area. */
+export const PlayerDirectoryFilterSchema = z.object({ query: z.string().max(60).optional() });
+/** ORG-064: the organiser changes a player's details; only the fields sent change. The mobile has its own method. */
+export const UpdatePlayerInputSchema = z.object({ playerId: PlayerIdSchema, patch: z.lazy(() => UpdateMyProfileInputSchema) });
+/** ORG-064 step 4: a new login mobile for a player, with a reason; the old number no longer logs in. */
+export const ChangeMobileInputSchema = z.object({ playerId: PlayerIdSchema, mobile: PhoneSchema, reason: z.string().trim().min(3).max(200) });
 export type MyProfile = z.infer<typeof MyProfileSchema>;
 
 /** The mobile is the login and is not editable here. */

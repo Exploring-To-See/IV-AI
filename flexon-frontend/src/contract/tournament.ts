@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { InstantSchema, LocalDateSchema, LocalTimeSchema, PaiseSchema, SportKeySchema, TimeZoneSchema } from './common';
+import { InstantSchema, LocalDateSchema, LocalTimeSchema, PaiseSchema, SportKeySchema, TimeZoneSchema, TournamentStatusSchema } from './common';
 import { EntryStateSchema } from './entry';
 import { RegistrationFormSchema } from './form';
 import {
@@ -14,18 +14,18 @@ import {
   TournamentIdSchema,
 } from './ids';
 import { GALLERY_MAX, MediaRefSchema } from './media';
+import { PlayerRefSchema } from './player';
 import { RoundSchema } from './round';
 import {
   EntryOfferSchema,
   EntryPhaseSchema,
   PlacesSchema,
   ScoringRulesSchema,
+  ThirdPlaceSchema,
   TieMatchSpecSchema,
   TournamentProgressSchema,
 } from './rules';
 
-export const TournamentStatusSchema = z.enum(['upcoming', 'live', 'completed', 'cancelled']);
-export type TournamentStatus = z.infer<typeof TournamentStatusSchema>;
 export const TournamentTypeSchema = z.enum(['singles', 'doubles', 'league']);
 export type TournamentType = z.infer<typeof TournamentTypeSchema>;
 /** C-19: `rr_playoffs` is "Round robin, then playoffs" for leagues. */
@@ -39,6 +39,30 @@ export type Eligibility = z.infer<typeof EligibilitySchema>;
 export const FeeUnitSchema = z.enum(['player', 'pair', 'team']);
 export type FeeUnit = z.infer<typeof FeeUnitSchema>;
 
+/**
+ * G-22, D-26 (15.A.3.c, 15.A.4): an age group by date of birth. Ages are full years on 1 January of the year
+ * the tournament starts (the IPA cut-off), and both bounds are inclusive. Every player of the entry must be in
+ * range, so the younger partner sets an adult group ("35+": `minAge` 35) and the older one a junior group
+ * ("U18": `maxAge` 18). A player with no date of birth cannot enter an age group.
+ */
+export const AgeGroupSchema = z
+  .object({ minAge: z.number().int().min(5).max(99).nullable(), maxAge: z.number().int().min(5).max(99).nullable() })
+  .refine((g) => g.minAge !== null || g.maxAge !== null, { message: 'Give a lowest or a highest age', path: ['minAge'] })
+  .refine((g) => g.minAge === null || g.maxAge === null || g.minAge <= g.maxAge, { message: 'The lowest age is above the highest', path: ['maxAge'] });
+export type AgeGroup = z.infer<typeof AgeGroupSchema>;
+
+/** Why a category does not admit a player or an entry (`not_eligible` and `CategoryView.ineligibleReason`). */
+export const IneligibleReasonSchema = z.enum([
+  'men_only',
+  'women_only',
+  'mixed_needs_man_and_woman',
+  'rating_above_ceiling',
+  'age_below_minimum',
+  'age_above_maximum',
+  'date_of_birth_missing',
+]);
+export type IneligibleReason = z.infer<typeof IneligibleReasonSchema>;
+
 /** C-17: every category carries its own scoring rules. Counts are never stored here (C-13). */
 export const CategorySchema = z.object({
   id: CategoryIdSchema,
@@ -51,6 +75,10 @@ export const CategorySchema = z.object({
   feeUnit: FeeUnitSchema,
   isOffered: z.boolean(),
   rules: ScoringRulesSchema,
+  /** G-22 (15.A.3.b): the highest Flexon rating the higher-rated player of an entry may have. Absent or null: no ceiling. */
+  ratingCeiling: z.number().min(2).max(6).nullable().optional(),
+  /** G-22: who may enter by age. Absent or null: any age. */
+  ageGroup: AgeGroupSchema.nullable().optional(),
 });
 export type Category = z.infer<typeof CategorySchema>;
 
@@ -63,7 +91,13 @@ export const CategoryViewSchema = CategorySchema.extend({
   places: PlacesSchema,
   /** What a player is offered right now: enter, join the waitlist, full, not open or closed. */
   offer: EntryOfferSchema,
+  /** Standings and bracket exist: a confirmed draw, or for a league its ties. */
   hasDraw: z.boolean(),
+  /**
+   * Why the logged-in player may not enter this category (gender, rating ceiling, age group), for the greyed
+   * row and its reason; null when they may, and for anyone who is not a logged-in player.
+   */
+  ineligibleReason: IneligibleReasonSchema.nullable(),
 });
 export type CategoryView = z.infer<typeof CategoryViewSchema>;
 
@@ -80,6 +114,10 @@ export const FormatSchema = z.object({
   pointsPerWin: z.number().int().min(1).max(3),
   firstMatchTime: LocalTimeSchema,
   walkoverAfterMinutes: z.number().int().min(0).max(60),
+  /** G-16: what follows the knockout; the default for a new draw (`draw.generate` takes it when it is not given). Absent: none. */
+  thirdPlace: ThirdPlaceSchema.optional(),
+  /** G-14, 21.G: the least rest between a side's matches, 0 to 60 minutes; `schedule.build` takes it when it is not given. Absent: 10. */
+  minRestMinutes: z.number().int().min(0).max(60).optional(),
 });
 export type Format = z.infer<typeof FormatSchema>;
 
@@ -105,6 +143,12 @@ export const ChampionSchema = z.object({
   teamId: TeamIdSchema.nullable(),
 });
 export type Champion = z.infer<typeof ChampionSchema>;
+/** A champion as read methods give it: with the category's name, the players and the team, ready to show. */
+export const ChampionViewSchema = ChampionSchema.extend({
+  categoryName: z.string(),
+  players: z.array(PlayerRefSchema),
+  teamName: z.string().nullable(),
+});
 
 /**
  * The stored tournament. Dates are calendar days at the venue; every instant elsewhere is UTC and is shown
@@ -195,6 +239,7 @@ export const TournamentViewSchema = TournamentSchema.omit({ coverPhotoId: true, 
   links: TournamentLinksSchema,
   share: TournamentShareSchema,
   categories: z.array(CategoryViewSchema),
+  champions: z.array(ChampionViewSchema),
   /** The whole tournament: the sum of its categories. */
   places: PlacesSchema,
   /** C-36: one entry state for every view. */
@@ -276,6 +321,18 @@ export const CancelTournamentInputSchema = z.object({
   reason: z.string().min(3).max(200),
 });
 export const TournamentRefInputSchema = z.object({ tournamentId: TournamentIdSchema });
+
+/**
+ * ORG-074: an announcement to the entered players and followers of a tournament, or of chosen categories. It
+ * is an in-site and browser alert only, never a WhatsApp message (C-22).
+ */
+export const AnnouncementInputSchema = z.object({
+  tournamentId: TournamentIdSchema,
+  categoryIds: z.union([z.literal('all'), z.array(CategoryIdSchema).min(1)]),
+  message: z.string().trim().min(1).max(500),
+});
+/** How many people get the announcement; `isSent` is false for the preview. */
+export const AnnouncementResultSchema = z.object({ recipientCount: z.number().int().min(0), isSent: z.boolean() });
 export const CategoryRefInputSchema = z.object({ categoryId: CategoryIdSchema });
 
 export const FormatCountSchema = z.object({ type: TournamentTypeSchema, tournamentCount: z.number().int().min(0) });

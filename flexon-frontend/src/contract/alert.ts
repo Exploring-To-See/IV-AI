@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { InstantSchema, PaiseSchema, PhoneSchema } from './common';
+import { InstantSchema, LocalDateSchema, PaiseSchema, PhoneSchema } from './common';
 import { EntryStateSchema } from './entry';
 import {
   AlertIdSchema,
@@ -43,6 +43,14 @@ export const AlertBodySchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('refund_update'), entryId: EntryIdSchema, status: RefundStatusSchema, amountPaise: PaiseSchema }),
   /** Step six: the results are published and the champions are on the tournament. */
   z.object({ kind: z.literal('results_published') }),
+  /** ORG-074: the organiser's own words to the entered players and followers. */
+  z.object({ kind: z.literal('announcement'), message: z.string().max(500) }),
+  /** ORG-076: the tournament was postponed or its dates changed. */
+  z.object({
+    kind: z.literal('tournament_dates'),
+    from: z.object({ startsOn: LocalDateSchema, endsOn: LocalDateSchema }),
+    to: z.object({ startsOn: LocalDateSchema, endsOn: LocalDateSchema }),
+  }),
 ]);
 export type AlertBody = z.infer<typeof AlertBodySchema>;
 export const AlertKindSchema = z.enum(AlertBodySchema.options.map((o) => o.shape.kind.value));
@@ -87,6 +95,8 @@ export const FollowInputSchema = z.discriminatedUnion('type', [
     type: z.literal('tournament'),
     tournamentId: TournamentIdSchema,
     categories: TournamentFollowSchema.shape.categories,
+    /** `add` (the default) adds to what is followed; `set` makes the follow exactly these categories, so narrowing is one call. */
+    mode: z.enum(['add', 'set']).optional(),
   }),
 ]);
 export const UnfollowInputSchema = z.discriminatedUnion('type', [
@@ -127,6 +137,8 @@ export const MessageKindSchema = z.enum([
   'receipt',
   'invoice',
   'entry_confirmation',
+  /** PLAY-032 step 5: the entry is in and waits for the partner or the organiser's review. */
+  'entry_received',
   'partner_link',
   'owner_invite',
   'player_invite',

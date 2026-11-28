@@ -436,13 +436,11 @@ export function replay(
 }
 
 /**
- * Undo: the log without its last rally. Replaying it gives the state before
- * that rally, across game and match boundaries too. Every other event stays.
+ * Undo: the log without its last event, whatever its kind (a rally, a
+ * time-out, a penalty, an end change, a setup step). Replaying it gives the
+ * state before that event, across game and match boundaries too, and drops
+ * whatever the event caused: a penalty's escalation and its point change.
  */
 export function undo(events: readonly MatchEvent[]): MatchEvent[] {
-  let last = -1;
-  events.forEach((event, i) => {
-    if (event.type === 'rally') last = i;
-  });
-  return events.filter((_, i) => i !== last);
+  return events.slice(0, -1);
 }

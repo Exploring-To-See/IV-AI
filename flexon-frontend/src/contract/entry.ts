@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { InstantSchema, PaiseSchema, PhoneSchema } from './common';
+import { InstantSchema, LocalDateSchema, PaiseSchema, PhoneSchema, TournamentStatusSchema } from './common';
 import { ApiErrorSchema } from './errors';
 import {
   CategoryIdSchema,
@@ -53,6 +53,8 @@ export const EntrySchema = z
     /** When the fee was paid, online or at the desk; orders the waitlist (audit question 19). */
     paidAt: InstantSchema.nullable(),
     isPaidAtDesk: z.boolean(),
+    /** ORG-070: when the entry was marked present at the desk; null when it is not checked in. A check-in counts on its own venue day. */
+    checkedInAt: InstantSchema.nullable().default(null),
     createdBy: UserIdSchema,
     createdAt: InstantSchema,
     updatedAt: InstantSchema,
@@ -70,6 +72,12 @@ export const EntryViewSchema = EntrySchema.extend({
   categoryName: z.string(),
   feePaise: PaiseSchema,
   waitlistPosition: z.number().int().min(1).nullable(),
+  /** The tournament's status, so a view knows whether Withdraw is still offered. */
+  tournamentStatus: TournamentStatusSchema,
+  /** The mobile of each player, in `players` order: organisers only (exports, the desk); null for everyone else. */
+  mobiles: z.array(PhoneSchema.nullable()),
+  /** ORG-070: checked in at the desk today (the venue's day). */
+  isCheckedIn: z.boolean(),
 });
 export type EntryView = z.infer<typeof EntryViewSchema>;
 
@@ -78,8 +86,10 @@ export const EntryFilterSchema = z.object({
   categoryId: CategoryIdSchema.optional(),
   status: EntryStateSchema.optional(),
   playerId: PlayerIdSchema.optional(),
-  /** Case-insensitive match on player names, the team name and the entry number. */
+  /** Case-insensitive match on player names, the team name and the entry number; for organisers also a mobile. */
   query: z.string().max(60).optional(),
+  /** Only entries with a match on this day at the venue (the check-in list). */
+  matchDay: LocalDateSchema.optional(),
 });
 export const EntryRefInputSchema = z.object({ entryId: EntryIdSchema });
 
@@ -110,7 +120,15 @@ export const DeskEntryInputSchema = z.object({
   players: z.array(PersonSchema).max(2),
   teamName: z.string().min(2).max(60).nullable(),
   isPaidAtDesk: z.boolean(),
+  /**
+   * ORG-077 step 4: the organiser confirmed an exception to the category's eligibility (gender, rating, age).
+   * Without it a desk entry that breaks a rule is `not_eligible` with `params.reason`; with it the entry is taken
+   * and the exception is logged.
+   */
+  allowException: z.boolean().optional(),
 });
+/** ORG-070: marks an entry present at the desk for today, or takes the check-in back. Both are logged. */
+export const CheckInInputSchema = z.object({ entryId: EntryIdSchema, isPresent: z.boolean() });
 
 export const EditEntryInputSchema = z.object({
   entryId: EntryIdSchema,

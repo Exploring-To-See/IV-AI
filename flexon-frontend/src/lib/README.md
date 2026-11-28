@@ -30,8 +30,8 @@ Players are indexes into a side's `playerIds` (0 in singles). Refused events (a 
 |---|---|
 | `replay(events, rules, opts?)` | `{ initial, states, final }`: `states[i]` is the state after `events[i]`. `opts.firstServer` picks who serves first in game 1 (default side A) |
 | `applyEvent(state, event, rules, opts?)`, `initialState(rules, opts?)` | One step of the fold, for a live scorer |
-| `undo(events)` | The log without its last rally (every other event stays). Replay it for the state before, across game and match boundaries |
-| `undoTo(events, index)`, `describeUndoTo(events, index, rules)` | "Undo to …" (Case 3-26): every rally from `index` on removed, penalties and time-outs kept; "Remove 2 rallies: 4–2–2, 5–2–2" |
+| `undo(events)`, `describeUndo(events, rules, names, opts?)` | The log without its last event of any kind (Case 3-22, 21.C.4, 22.A): a rally, time-out, penalty with its escalation and point change, end change or setup step. Replay it for the state before, across game and match boundaries. "Undo: technical warning to Rao / Nair", "Undo: rally to Sen / Mehta at 6–5–2" |
+| `undoTo(events, index)`, `describeUndoTo(events, index, rules, opts?)` | "Undo to …" (Case 3-26): the event at `index` and every rally after it removed, penalties and time-outs taken meanwhile kept; "Remove 2 rallies: 4–2–2, 5–2–2", "Remove time-out by Rao / Nair and 1 rally: 5–2–2" (`opts.names`, default "side A", "side B") |
 | `withoutEvent(events, clientId)` | The log without one event of any kind (a mistaken penalty or time-out) |
 | `scoreCall(state, rules)` | "6–6–2" (side-out doubles), "7–4" (everything else), "Final" |
 | `resultOf(state)` | The result "Confirm result" stores, or null while live |
@@ -45,6 +45,7 @@ Players are indexes into a side's `playerIds` (0 in singles). Refused events (a 
 | `defaultRules(format)` | L-10 defaults: doubles side-out to 11, best of 3; singles rally to 15, one game |
 | `gamesNeeded(rules)`, `firstServerOfGame(i, opts?)`, `usesServerNumber(rules)` | Small helpers |
 | `endChangeAtFor(target)`, `timeoutsForTarget(target)`, `timeoutSecondsFor(kind, rules)` | 21.B (4, 6, 8, 11), 21.A (2, 2, 3), 21.A.5 to 21.F.1 (60 s, 15 min, as needed, 1 and 2 min) |
+| `gamePoint(state, rules)`, `matchPoint(state, rules)` | The sides the next rally can give the game (or the match) to: under side-out scoring only the server (4.A), under rally scoring either, both at a golden point or with win by 1; `[]` when nobody or the match is over |
 | `isGameWon(points, rules)`, `winningScore(loser, rules)` | Win by `winBy` or the golden point (`goldenPointAt`, IPA FAQ Q16); the score a retirement gives the opponent (23.A.4) |
 
 ```ts
@@ -55,7 +56,7 @@ const log = mergeQueue(serverLog, offlineQueue);   // safe to call twice
 const { final } = replay(log, rules, { firstServer: 0 });
 final.call;                                        // "6–6–2"
 final.matchOver ? resultOf(final) : null;          // what "Confirm result" stores
-const before = replay(undo(log), rules).final;     // undo is replay of n-1
+const before = replay(undo(log), rules).final;     // undo is replay of n-1, any kind of event
 ```
 
 State after each event carries: `points`, `gamesWon`, `games`, `gameNumber`, `server`, `serverNumber`, `serviceCourt`, `call`, `sideOuts`, `gameOver`, `gameEnded`, `matchOver`, `winner`, `timeouts`, `timeoutsLeft`, `counted`, `note`; players and positions `gameFirstServer`, `startingServers`, `servingPlayer`, `receivingPlayer`, `courtSides[side][player]`, `offCourt`, `setup`; ends `ends` (side at the referee's left), `endChangeAt`, `endChangeDue`, `endChangePassed`, `gameRallies`; time-outs `timeoutsUsed[kind]`, `medicalTimeoutsLeft[side][player]`, `activeTimeout`; conduct and outcome `penalties`, `conduct[side]`, `forfeits`, `outcome`, `outcomeReason`. The engine reproduces all 22 browser-verified vectors (377 states) of `reference/prototype-data/scoring-golden.json`.
