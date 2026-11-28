@@ -52,6 +52,8 @@ test('OWN-003 next tie card: crests, time and court, the moved notice', async ({
     }
     void last;
   });
+  // The clock jump ended the owner's session too (SEC-11): log in again.
+  await ownerLogin(page);
   await expect(page.getByTestId('tie-none')).toContainText('No tie is scheduled for your team.');
   await evidence(page, info, 'OWN-003', 'no-tie');
   expect(errors).toEqual([]);

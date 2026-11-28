@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import { ORGANISER_EMAIL } from './_org';
-import { AARAV, evidence, start, watchErrors } from './_play';
+import { AARAV, evidence, start, TANVI, watchErrors } from './_play';
 
 /** The code field of the code step: one input, numeric, one-time-code autofill. */
 async function expectOneInput(page: Page) {
@@ -46,7 +46,7 @@ test('NEW-020 the code field is one input with one-time-code autofill, on every 
 
   // Player login.
   await page.goto('/play/login');
-  await page.getByTestId('login-mobile').locator('input').fill(AARAV.mobile);
+  await page.getByTestId('login-mobile').locator('input').fill(TANVI.mobile);
   await page.getByTestId('login-send').click();
   await expectOneInput(page);
   await evidence(page, info, 'NEW-020', 'player');

@@ -24,6 +24,7 @@ test('PLAY-044 entering a singles category: four steps, no partner step', async 
       venueName: 'Flexon Arena, Salt Lake',
       courtCount: 4,
       format: { stage: 'ko', groupCount: 1, qualifiersPerGroup: 2, matchMinutes: 30, pointsPerWin: 2, firstMatchTime: '10:00', walkoverAfterMinutes: 10 },
+      league: null,
       categories: [{ name: "Men's singles open", discipline: 'singles', eligibility: 'men', maxEntries: 32, feePaise: 80_000, feeUnit: 'player' }],
       form: {
         fields: [field('name', 'required', true), field('mobile', 'required', true), field('email', 'off'), field('rules', 'required', true)],

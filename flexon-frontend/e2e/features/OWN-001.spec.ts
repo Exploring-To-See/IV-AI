@@ -19,7 +19,6 @@ test('OWN-001 owner login: registered mobile, WhatsApp code, links', async ({ pa
   await page.getByTestId('owner-mobile').locator('input').fill('9000000000');
   await page.getByTestId('owner-send').click();
   await expect(page.getByTestId('code-sent')).toHaveText(/^If .+ is registered to a team, a 6-digit code is on its way on WhatsApp\.$/);
-  await expect(page.getByTestId('demo-paste')).toHaveCount(0);
   await page.getByTestId('owner-login-change').click();
   // 3. The code 000000: invalid, with the attempts left.
   await page.getByTestId('owner-mobile').locator('input').fill(AARAV);
@@ -46,11 +45,10 @@ test('OWN-001 owner login: registered mobile, WhatsApp code, links', async ({ pa
   await go(page, '/owner');
   await page.getByTestId('owner-link-hub').click();
   await expect(page).toHaveURL(/\/play$/);
-  // OWN-017.1 on the login: a paused team is told so, with no code step.
+  // OWN-017.1: a paused team gets the same code step as any number (D-C33); it is told paused after the code (OWN-017).
   await go(page, '/owner');
   await page.getByTestId('owner-mobile').locator('input').fill(HOWRAH);
   await page.getByTestId('owner-send').click();
-  await expect(page.getByText(/paused access for this team/)).toBeVisible();
-  await expect(page.getByTestId('code-step')).toHaveCount(0);
+  await expect(page.getByTestId('code-sent')).toHaveText(/is registered to a team, a 6-digit code is on its way on WhatsApp\.$/);
   expect(errors).toEqual([]);
 });

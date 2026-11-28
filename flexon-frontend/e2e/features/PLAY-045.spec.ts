@@ -32,7 +32,7 @@ test('PLAY-045 Me: edit my details', async ({ page }, info) => {
   // 5. Negative: no other player's details can be edited from a player session.
   const refused = await peek(page, async (mock) => {
     await mock.player();
-    const r = await mock.api.players.update({ playerId: 'rk', area: 'Elsewhere' } as never);
+    const r = await mock.api.players.update({ playerId: 'rk', patch: { area: 'Elsewhere' } } as never);
     return r.ok ? 'ok' : r.error.code;
   });
   expect(refused).toBe('forbidden');

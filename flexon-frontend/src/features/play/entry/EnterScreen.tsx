@@ -112,7 +112,8 @@ function Flow({ tournament: t, form }: { tournament: TournamentView; form: Regis
 
   const category = categories.find((c) => c.id === draft.categoryId) ?? null;
   const isTeam = category?.discipline === 'team';
-  const isPair = category ? category.discipline !== 'singles' && !isTeam : true;
+  // Before a category is chosen, a tournament with only singles categories already shows its four steps (PLAY-044).
+  const isPair = category ? category.discipline !== 'singles' && !isTeam : categories.some((c) => c.discipline !== 'singles' && c.discipline !== 'team');
   const stepTitles = [entryCopy.steps[0], entryCopy.steps[1], entryCopy.steps[2], ...(isTeam ? [entryCopy.teamStep] : isPair ? [entryCopy.steps[3]] : []), entryCopy.steps[4]];
   const payIndex = stepTitles.length - 1;
   const active = new Set((mine.data?.items ?? []).filter((e) => !['withdrawn', 'rejected'].includes(e.status)).map((e) => e.categoryId as string));
