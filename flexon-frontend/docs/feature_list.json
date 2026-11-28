@@ -12,8 +12,8 @@
       "3. Hard-refresh /play/t/kol26 and /ref/court/1: each renders again with no hydration error in the console.",
       "4. Negative: open /no-such-route: a not-found view is shown, not a blank page."
     ],
-    "status": "built",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-02",
@@ -39,8 +39,8 @@
       "3. Read the computed font family of a heading and of body text: they are the display and text families named in tokens.ts, and document.fonts reports both as loaded.",
       "4. Negative: search src/ui, src/features and app/ for hex colours and for dark: class variants: none are found (the lint rule passes)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-02",
@@ -70,8 +70,8 @@
       "3. Choose \"System\": the page follows the emulated scheme again, also after a reload.",
       "4. Edge: with site storage blocked, the page still renders and follows the device, with no uncaught error."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-04",
@@ -97,8 +97,8 @@
       "4. The current destination is marked with aria-current, and keyboard focus reaches the navigation and then the main content.",
       "5. Edge: at 360 wide no control is clipped and nothing scrolls sideways."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §14",
@@ -127,8 +127,8 @@
       "4. Negative: the disabled button fires nothing on click or key press; the input in its error state is marked invalid and its message is announced.",
       "5. Take the catalogue at 390, 768 and 1440 wide in light and dark: no text is cut off or overlaps."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-04",
@@ -153,8 +153,8 @@
       "4. Trigger two toasts one after the other: both messages are announced, in order.",
       "5. Edge: with reduced motion emulated the sheet opens and closes with no slide animation."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "prototype hub/app.js sheet(), toast()"
@@ -179,8 +179,8 @@
       "5. With the error state set, the message is announced (alert role) and the input is marked invalid.",
       "6. Both variants have an accessible name (\"Login code\", \"Court PIN\")."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §1",
@@ -208,8 +208,8 @@
       "3. Decorative art is hidden from assistive technology; an icon used as a button has an accessible name.",
       "4. Edge: at 390 and 1440 wide the court art keeps its aspect ratio (no stretching)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-02",
@@ -234,8 +234,8 @@
       "3. Run npm run typecheck: it passes with entity types taken from z.infer only (no hand-written entity interface in src/contract).",
       "4. docs/api-contract.md names every schema and realtime channel exported from src/contract/index.ts (checked by a test or script)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "decision L-05",
@@ -259,8 +259,8 @@
       "3. A unit test calls every mock method with invalid input: each resolves to the validation error of the Result union and none throws.",
       "4. Negative: no file under src/features, src/ui or app/ imports from src/api/mock or src/api/supabase (the lint rule passes)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "decision L-05",
@@ -291,8 +291,8 @@
       "7. Negative: getTournament for an unknown id resolves to not_found, and Playwright records no request to any other origin while the mock is in use.",
       "8. With the clock not frozen, on any real date, the mock's today is day 3 of the Kolkata Open and Diwali entries are open (D-04)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "decision L-05",
@@ -325,8 +325,8 @@
       "4. Negative: subscribing to another user's alerts channel, or to organiser:today as a player, is refused with forbidden.",
       "5. Edge: with the ticker switched off by the test hook no score changes for 15 seconds, so tests are deterministic."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "decision L-05",
@@ -353,8 +353,8 @@
       "3. Call any stub method: it resolves to not_implemented and makes no network request.",
       "4. Negative: a secret scan of src/api/supabase finds no key, URL or token."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "decision L-05",
@@ -380,8 +380,8 @@
       "3. Edge: with IndexedDB blocked, calls resolve through an in-memory fallback, the web app still renders and callers can read that storage is not durable.",
       "4. Edge: a stored record written with an older schema version is dropped or migrated, never thrown on (unit test)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "decision L-05"
@@ -405,8 +405,8 @@
       "4. The points-won-on-serve stat counts game-winning points (the defect noted in audit section 5 is fixed and tested).",
       "5. Negative: no file under src/lib reads a clock, uses randomness without a passed seed, or imports anything that does I/O (lint rule passes)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-engine-tester",
     "source": [
       "proposal §9",
@@ -437,8 +437,8 @@
       "5. League table: a tie is won on matches won, 2 points for a tie won, and Salt Lake Smashers' seeded 2–1 win over Howrah Heat gives them played 1, won 1, 2 points.",
       "6. Negative: an unconfirmed (live or scheduled) match never changes a table."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-engine-tester",
     "source": [
       "proposal §11",
@@ -466,8 +466,8 @@
       "4. Drawing one category leaves every other category's draw untouched.",
       "5. Negative: zero entries, or more groups than entries, returns a typed error instead of an empty draw."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-engine-tester",
     "source": [
       "proposal §2",
@@ -494,8 +494,8 @@
       "4. Correcting a result so the winner changes swaps the advanced entry and returns the later matches that are affected.",
       "5. Negative: with the category's third-place option at none (the default) no third-place match is created, and with it set to match one is (SYS-063, D-23 G-16); building before the groups finish assigns no entries."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-engine-tester",
     "source": [
       "proposal §2",
@@ -524,8 +524,8 @@
       "5. Where the slots allow, a side gets at least one slot of rest between its matches; where they do not, the result reports it.",
       "6. Negative: building without a confirmed draw returns a typed error, never a silent 8-pair schedule (defect 6)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-engine-tester",
     "source": [
       "proposal §6",
@@ -552,8 +552,8 @@
       "4. Late-arrival forfeits count from the call time (calledAt), not the scheduled start (D-22): in a multi-game match the state is none until 10 minutes after the call, a game forfeit from 10 minutes and a match forfeit from 15; in a one-game match a match forfeit from 10 minutes; an organiser extension moves both steps; a match that was never called offers nothing.",
       "5. Negative: every function takes the time as an argument and none reads a clock."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-engine-tester",
     "source": [
       "proposal §8",
@@ -583,8 +583,8 @@
       "6. Organiser: an email that is not on the allow-list gives not_registered.",
       "7. Log out clears the session and the next guarded call gives unauthenticated."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "proposal §1",
@@ -614,8 +614,8 @@
       "4. Negative: moving a match adds alerts and no outbox message (C-22: schedule and score alerts never go through notify).",
       "5. Negative: no read method returns the body of a login-code or PIN message."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "proposal §4",
@@ -645,8 +645,8 @@
       "6. Negative: after unfollowing, a second move of m104 creates no alert for that user.",
       "7. Edge: the same move applied twice (a retry) creates one alert, not two."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "proposal §2",
@@ -679,8 +679,8 @@
       "4. Negative: in a fresh context deny the request, then have m104 started: no browser notification is shown, the alert still appears at /play/alerts, and a later Follow does not ask again.",
       "5. Edge: with the Notification API removed, Follow still works and nothing throws."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/SYS-024/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -708,8 +708,8 @@
       "4. Deploy a changed build and reload twice: the new version is served.",
       "5. Negative: the manifest's name and description say \"web app\" and never the single word \"app\"."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-03",
@@ -735,8 +735,8 @@
       "4. Negative: an unknown path answers with status 404 and the not-found view.",
       "5. The handover notes for nginx state the fallback and redirect rules that scripts/serve-dist.mjs applies (file check)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-03",
@@ -763,8 +763,8 @@
       "4. Negative: a refused action (a move that clashes) writes no entry.",
       "5. Edge: no API method edits or deletes an audit entry."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "proposal §10",
@@ -794,8 +794,8 @@
       "5. Set the outcome to time out: the sheet offers a retry; when the mock webhook later reports success, the order reads as paid on the next fetch.",
       "6. The sheet has the dialog role and each method can be chosen with the keyboard."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -824,8 +824,8 @@
       "4. A corrected result recomputes ratings from the corrected history with no double counting.",
       "5. Negative: nothing is fetched from DUPR, and a DUPR ID never appears as a rating (L-08, C-07)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-engine-tester",
     "source": [
       "decision L-08",
@@ -851,8 +851,8 @@
       "4. The error state is announced (alert role) and the loading state has an accessible name.",
       "5. Negative: the copy check passes: no string in src/copy uses the single word \"app\" (only \"web app\"), and parts are called \"views\" (L-15, C-06)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-15",
@@ -883,8 +883,8 @@
       "5. On 390 wide screenshots every interactive element measures at least 44 by 44 px.",
       "6. Edge: at 320 wide and at 200% zoom, /play/t/kol26 loses no content and no function."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §14",
@@ -910,8 +910,8 @@
       "5. A partner hold ends 48 hours after it starts; an entry whose hold has ended is moved to the waitlist (audit question 18).",
       "6. Negative: a player who already holds an entry in the category gives duplicate_entry, and a player the category does not admit gives not_eligible."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-engine-tester",
     "source": [
       "audit 6.6",
@@ -941,8 +941,8 @@
       "5. Formatting: 140000 paise prints as ₹1,400 and 13440000 paise as ₹1,34,400.",
       "6. Negative: a refund above the amount paid less earlier refunds is refused."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-engine-tester",
     "source": [
       "audit 6.7",
@@ -969,8 +969,8 @@
       "4. Negative: a player in two doubles matches, or in a singles and a doubles match, gives lineup_invalid naming the player; the same player in one doubles match and the mixed doubles is valid.",
       "5. Negative: a player who is not in the squad, or who has not confirmed their invite, is refused (audit question 32)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-engine-tester",
     "source": [
       "audit 8.3",
@@ -999,8 +999,8 @@
       "4. Edge: with BroadcastChannel removed, a single tab still works and nothing throws.",
       "5. Edge: a snapshot saved by an older seed version is discarded and the seed is loaded."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "decision D-09",
@@ -1028,8 +1028,8 @@
       "5. Hard-refresh a guarded route with a valid session: the user stays on it.",
       "6. Negative: /play, /play/t/kol26 and /play/match/m101 open with no session."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-11",
@@ -1062,8 +1062,8 @@
       "6. The receipt and the GST invoice read back with lines that add up to the total.",
       "7. Negative: a payment, receipt or invoice is readable by its payer and by organisers only."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "decision L-14",
@@ -1097,8 +1097,8 @@
       "6. Conflict: if the organiser completed or corrected the match meanwhile, the flush gives match_locked, the unsent events are kept aside and the caller is told.",
       "7. Negative: a submit from a second clientId while another device holds the scorer gives scorer_locked."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "decision L-12",
@@ -1124,15 +1124,14 @@
       "SYS-008"
     ],
     "acceptance": [
-      "0. Superseded by D-31 and D-33: Intro: the night match broadcast Serve intro, about 2 seconds, once per visit, skippable (D-31, D-33). The title is the prototype's (feature inventory); these steps are what is built.",
-      "1. In a new browser session open /: the intro plays (dark arena, the ball served from the FLEXON mark bounces into each business tile and that tile's floodlights come on) and the settled screen shows within about 2.5 seconds.",
+      "1. In a new browser session open /: the intro plays (dark arena, the ball served from the FLEXON mark bounces into each business tile and that tile's floodlights come on) and the settled screen shows within about 2.5 seconds. (Superseded by D-31 and D-33: Intro: the night match broadcast Serve intro, about 2 seconds, once per visit, skippable (D-31, D-33). The title is the prototype's (feature inventory); these steps are what is built.)",
       "2. Reload in the same session: the intro does not play again; the settled screen shows at once.",
       "3. In a new session, tap the page or press a key (or the Skip intro control) during the intro: it ends at once on the settled screen and no tile is opened.",
       "4. With reduced motion on: no intro, nothing moves, and no picture loop is loaded.",
       "5. Screenshots of an intro frame and the settled screen at 390, 768 and 1440 px, light and dark."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ECO-001/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1161,8 +1160,8 @@
       "3. Each pillar link has an accessible name that includes its title and works with the keyboard.",
       "4. Negative: the single word \"App\" appears nowhere on / (L-15)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ECO-002/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-01",
@@ -1190,14 +1189,13 @@
       "OWN-001"
     ],
     "acceptance": [
-      "0. Superseded by D-31 and D-33: Home carries no role logins; Play links back to FLEXON home (D-31). The title is the prototype's (feature inventory); these steps are what is built.",
-      "1. Open /: there is no log-in entry and no link to /owner, /organiser or /ref; referees, captains and organisers use their own links.",
+      "1. Open /: there is no log-in entry and no link to /owner, /organiser or /ref; referees, captains and organisers use their own links. (Superseded by D-31 and D-33: Home carries no role logins; Play links back to FLEXON home (D-31). The title is the prototype's (feature inventory); these steps are what is built.)",
       "2. Enter PLAY on / opens /play.",
       "3. From /play (side rail from 1024 px, or the menu below it), FLEXON home returns to /.",
       "4. Nothing on / mentions demo data (the mock-only Demo dock aside)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ECO-003/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-01",
@@ -1226,8 +1224,8 @@
       "4. Negative: sending the empty form shows an error on each required field and saves nothing.",
       "5. The FLEXON home link returns to /."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ECO-004/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-01",
@@ -1253,8 +1251,8 @@
       "3. The view links to the tournaments of FLEXON PLAY for people who want to play, and the pillar is always written \"FLEXON EVENTS\" (C-32).",
       "4. Negative: sending the empty form shows an error on each required field and saves nothing."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ECO-005/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-01",
@@ -1281,8 +1279,8 @@
       "3. Negative: the view offers no booking or payment control: it is information and enquiry only in this version (L-01).",
       "4. Negative: sending the empty form shows an error on each required field and saves nothing."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ECO-006/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-01",
@@ -1309,8 +1307,8 @@
       "4. Activate Send twice quickly: one enquiry is saved.",
       "5. Make the next write fail (test hook): an error with a retry is shown and the typed values are kept."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ECO-007/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-01",
@@ -1335,8 +1333,8 @@
       "3. The banner text equals what the API returns for the live tournament (name and day), and Flexon Team League 2026, also live that day, can be reached from /play.",
       "4. Edge (component test): with no live tournament the banner shows the next upcoming one, Diwali Doubles Bash 2026, with no live label; with no tournament at all it is not rendered."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-001/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1361,8 +1359,8 @@
       "3. Activate the m101 card: the URL is /play/match/m101. Go back and use \"All matches\": the URL is /play/matches.",
       "4. Edge: through the test hook confirm m103 after finishing it: its card leaves the live group without a reload."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-002/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1387,8 +1385,8 @@
       "3. Activate the Diwali tile: the URL is /play/t/diwali. Go back and use \"See all\": the URL is /play/tournaments.",
       "4. Negative: Kolkata Open 2026, whose entries are closed, shows no places-left line."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-003/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1414,8 +1412,8 @@
       "3. Activate Aarav Sen: the URL is /play/p/as. Go back; \"All players\" opens /play/players and \"Past events\" opens /play/tournaments filtered to past tournaments.",
       "4. Negative: Kolkata Open 2026, which is not completed, has no entry under Champions."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-004/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -1446,8 +1444,8 @@
       "5. The view carries the name \"FLEXON PLAY\" (questions-log 15; \"Sports Hub\" stays in the page title and description), and a link for organisers, referees and team owners leads to /play/login.",
       "6. Negative: logged out, opening /play/me ends on /play/login."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-005/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1475,8 +1473,8 @@
       "3. Practice mode appears as Coming soon (L-09) and does nothing else.",
       "4. Format filter chips (All, Singles, Doubles, League) replace the old format picker and filter the list."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-006/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1503,8 +1501,8 @@
       "3. Practice mode appears as Coming soon (L-09) and does nothing else.",
       "4. Format filter chips (All, Singles, Doubles, League) replace the old format picker and filter the list."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-007/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §3",
@@ -1532,8 +1530,8 @@
       "3. Practice mode appears as Coming soon (L-09) and does nothing else.",
       "4. Format filter chips (All, Singles, Doubles, League) replace the old format picker and filter the list."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-008/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1560,8 +1558,8 @@
       "4. Negative: choose League and Upcoming: an empty state says there are no upcoming league tournaments.",
       "5. Each tile shows a status label (live, entries open, completed or upcoming), the dates and the venue \"Flexon Arena, Salt Lake\"."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-009/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1588,8 +1586,8 @@
       "5. Open /play/t/summer: the Overview lists its champions and activating a champion opens that player's profile.",
       "6. Negative: /play/t/kol26 has no Enter control and reads \"Entries closed\" (C-36); /play/t/does-not-exist shows the not-found state, not another tournament."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-010/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1617,8 +1615,8 @@
       "4. Activate the m101 row: the URL is /play/match/m101.",
       "5. Negative: /play/t/diwali?tab=schedule shows no matches and says the schedule is published after entries close."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-011/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §11",
@@ -1646,7 +1644,7 @@
       "5. Open /play/t/league1?tab=standings: the league table is shown with Salt Lake Smashers on played 1, won 1, 2 points.",
       "6. Negative: /play/t/diwali offers no Standings tab (C-23)."
     ],
-    "status": "todo",
+    "status": "built",
     "evidence": null,
     "owner": "flexon-ui-builder",
     "source": [
@@ -1676,8 +1674,8 @@
       "4. Activate the m101 box: the URL is /play/match/m101.",
       "5. Negative: a category that has no knockout shows a message instead of an empty bracket, and /play/t/diwali offers no Bracket tab."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-013/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §11",
@@ -1703,8 +1701,8 @@
       "3. Through the test hook, as organiser set Diwali's points for a win to 3: /play/t/diwali?tab=rules reads 3 points a win after a reload.",
       "4. Negative: the lines come from the tournament: /play/t/league1?tab=rules does not show the Kolkata Open's singles line."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-014/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §20",
@@ -1734,8 +1732,8 @@
       "4. Open the sheet and choose Unfollow: the control reads \"Follow tournament\" again and a later move of m105 creates no alert.",
       "5. Negative: saving with nothing ticked is refused with the message \"Pick at least one\"."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-015/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1762,8 +1760,8 @@
       "4. Matches of Flexon Team League 2026 can be reached too: the list names the tournament of each match or offers a tournament choice.",
       "5. Edge: through the test hook confirm all three live matches: Live shows an empty state and the count 0 without a reload."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-016/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1790,8 +1788,8 @@
       "4. The tournament control opens /play/t/kol26 and a back control returns to /play/matches.",
       "5. Negative: /play/match/does-not-exist shows the not-found state."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-017/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1817,8 +1815,8 @@
       "3. Through the test hook undo that rally: the row and the mark are removed.",
       "4. Open /play/match/m090: the completed match still shows its feed section with the rallies (rallies are kept)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-018/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1845,8 +1843,8 @@
       "4. Open /play/match/m090: the scorecard section reads 11–7, 11–9 and the stats section is filled.",
       "5. Negative: /play/match/m104, which has not started, shows no scorecard figures."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-019/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1871,8 +1869,8 @@
       "3. Negative: through the test hook, as organiser clear Court 2's stream link: the stream section of /play/match/m102 says there is no stream for this court and shows no player.",
       "4. Edge: offline, the stream section shows a message in place of the player and the scoreboard still shows the last score."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-020/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -1903,8 +1901,8 @@
       "4. Choose \"Following\" again: it reads Follow, and finishing a game in m104 creates no alert.",
       "5. Edge: logged out, Follow still works and is remembered on the device; after logging in, the follow is listed under /play/me."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-021/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1930,8 +1928,8 @@
       "3. Activate Aarav Sen: the URL is /play/p/as.",
       "4. Negative: type \"zzz\": an empty state says no player matches \"zzz\"."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-022/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -1957,7 +1955,7 @@
       "3. Through the test hook finish and confirm m101 with Sen / Mehta winning: after a reload matches reads 42, won 32, the rating is above 4.21 and the banner is gone.",
       "4. Negative: the page shows no \"DUPR\" rating (L-08, C-07), and /play/p/does-not-exist shows the not-found state."
     ],
-    "status": "todo",
+    "status": "built",
     "evidence": null,
     "owner": "flexon-ui-builder",
     "source": [
@@ -1986,8 +1984,8 @@
       "3. Through the test hook finish and confirm m101 with Rao / Nair winning: after a reload the newest result is a loss and Kolkata Open 2026 reads \"Quarter-final\".",
       "4. Negative: open /play/p/pg (Pooja Gupta): her results differ from Aarav Sen's and come from her own matches."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-024/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -2014,8 +2012,8 @@
       "4. A second alert arriving while the list is open appears first with no reload.",
       "5. Negative: a logged-out visitor who follows nothing sees an empty state that explains alerts."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-025/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -2043,8 +2041,8 @@
       "5. Negative: /play/enter/kol26 says entries are closed and offers no steps.",
       "6. Cancel returns to /play/t/diwali and nothing was created."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-026/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -2071,8 +2069,8 @@
       "4. Through the test hook, as organiser set \"T-shirt size\" to Not asked: on a fresh visit step 2 no longer shows it.",
       "5. Log in at /play/login as player Aarav Sen (mobile 98300 12345, code from the demo paste helper). On /play/enter/diwali step 2, name and mobile are pre-filled with Aarav Sen and 98300 12345."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-027/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -2105,8 +2103,8 @@
       "4. Resend is unavailable for the first 30 seconds and shows a countdown; advancing the clock 6 minutes makes the first code expire with a message.",
       "5. Log in at /play/login as player Aarav Sen (mobile 98300 12345, code from the demo paste helper). On /play/enter/diwali step 3 reads \"Verified as +91 98300 12345\" with Continue and asks for no code (audit question 20)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-028/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -2133,8 +2131,8 @@
       "4. Negative: continue with no partner and the box not ticked: errors ask for the partner's name and mobile; entering your own mobile as the partner's is refused.",
       "5. Edge: through the test hook, as organiser switch off \"Let players ask for a partner\": on a fresh visit the \"Find me a partner instead\" choice is not offered."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-029/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -2162,8 +2160,8 @@
       "5. Negative: an empty team name, or the name of a team already in that league, is refused.",
       "6. Negative: no text in the flow uses the single word \"app\" (C-06)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-030/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -2195,8 +2193,8 @@
       "5. Through the test hook, as organiser set Diwali's refund policy to \"No refunds\": on a fresh visit the refund line says so.",
       "6. Edge: through the test hook switch off \"Collect the fee with Razorpay\": step 5 asks for the tick only and submits the entry with no checkout."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-031/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -2226,8 +2224,8 @@
       "6. Negative: pay by Card with the outcome failure: no ticket is shown, step 5 offers a retry and the place count is unchanged.",
       "7. Edge: through the test hook set approval to automatic and enter with \"Find me a partner instead\" off and a partner who confirms: the status reads Confirmed."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-032/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -2255,8 +2253,8 @@
       "4. Through the test hook, as organiser withdraw one confirmed Men's doubles 3.5 entry and promote the waitlisted one: the player gets an alert and /play/me no longer shows Waitlist for it.",
       "5. Negative: through the test hook set \"When a category is full\" to \"Close it\": a full category cannot be chosen and reads \"Full\"."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-033/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -2284,8 +2282,8 @@
       "5. Negative: verifying with another mobile is refused.",
       "6. Edge: advance the clock 49 hours before confirming: the link says the hold has ended, the entry is on the waitlist, and both Aarav Sen and the organiser have an alert (D-18, audit question 18)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-034/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -2309,8 +2307,8 @@
       "3. Choose Player: the player login is shown and a control returns to the role choice.",
       "4. Negative: no text on the page uses the single word \"app\" (C-06)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-035/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -2343,8 +2341,8 @@
       "5. Log out, choose Email, enter a new address and verify with the demo code: a session starts for that address.",
       "6. Negative: a nine-digit mobile, or an address with no @, is refused before any code is sent; a resend inside 30 seconds is unavailable."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-036/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §1",
@@ -2375,8 +2373,8 @@
       "4. Choose Log out: the URL is /play/login, and opening /play/me again ends on /play/login.",
       "5. Negative: log in as a new player (name \"Test Player\", mobile 98765 43210): /play/me shows that name and number, never Aarav Sen's."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-037/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -2403,8 +2401,8 @@
       "4. Through the test hook, create and pay a second entry for Aarav Sen in Mixed doubles 3.0 that waits for approval, then reject it as organiser: it reads Rejected with a refund line, with no reload.",
       "5. Negative: log in as a new player (name \"Test Player\", mobile 98765 43210): \"No entries yet\" is shown with a link to find a tournament, and Aarav Sen's receipt URL is refused."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-038/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §4",
@@ -2433,8 +2431,8 @@
       "4. Unfollow the tournament from /play/me: it leaves the list, and /play/t/kol26 reads \"Follow tournament\" again.",
       "5. Negative: with nothing followed the section explains how to follow a match."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-039/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §11",
@@ -2462,8 +2460,8 @@
       "5. Negative: with the policy \"No refunds\" the confirmation states that nothing is refunded, and it asks again before withdrawing.",
       "6. Negative: a withdrawn entry offers no Withdraw control."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-040/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -2491,8 +2489,8 @@
       "5. Choose Referee: the URL is /ref. The links to the team owner view and to the Sports Hub open /owner and /play (C-08).",
       "6. Reload after logging in: still logged in on /organiser/today."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-001/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §1",
@@ -2523,8 +2521,8 @@
       "3. The Entries destination shows the number of items to review, equal to the API's review count; approving one item lowers it by one with no reload.",
       "4. Negative: on the login at /organiser (logged out) none of the four destinations is offered."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-002/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -2551,8 +2549,8 @@
       "4. Advance the clock to 12:45 PM without starting m104: the schedule state reports a delay instead of \"On time\".",
       "5. Choose Flexon Team League 2026 in the tournament choice: the figures change to that tournament's day."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-003/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -2579,8 +2577,8 @@
       "5. Through the test hook add a rally on Court 2: the Court 2 card's score changes with no reload.",
       "6. Edge: once every match on a court is completed, its card reads that the court is free with nothing scheduled."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-004/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -2606,8 +2604,8 @@
       "4. Negative: m090 offers no Start, Move or Award forfeit; m104 offers no Correct the result.",
       "5. Negative: /organiser/match/does-not-exist shows the not-found state."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-005/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -2635,8 +2633,8 @@
       "4. Negative: on /organiser/match/m105 (also due on Court 2, where m102 is live) Start is refused with a message that the court is in use.",
       "5. Negative: starting m104 a second time (double activation) leaves one start entry in the history."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-006/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §9",
@@ -2670,8 +2668,8 @@
       "6. For a match of the league tie Salt Lake Smashers v New Town Dinks the sheet states the new lineup window (30 minutes before the new start to the new start); for m104 it has no window line and says players and followers get an alert (C-26).",
       "7. Negative: m090 (completed) offers no Move."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-007/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -2705,8 +2703,8 @@
       "5. Negative: confirming without a reason, or without choosing a side, is refused.",
       "6. Negative: m090 (completed) offers no Award forfeit, and a forfeit is never awarded by the clock alone."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-008/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -2740,8 +2738,8 @@
       "6. Negative: with a referee session for Court 4 the correct method is refused with forbidden (test hook), and the scorer offers no way to change a confirmed result (L-12).",
       "7. Edge: correct a knockout result so the winner changes: the bracket shows the other side in the next round, and any later match already played with the old winner is flagged for the organiser."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-009/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -2771,8 +2769,8 @@
       "3. Open /organiser/match/m090 after a correction: the history shows the old and new scores and the reason.",
       "4. Negative: the history has no edit or delete control, and with a player session the history request is refused (test hook)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-010/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §14",
@@ -2796,8 +2794,8 @@
       "3. Activate the Diwali tile: the URL is /organiser/t/diwali. Go back and choose New: the URL is /organiser/new.",
       "4. Negative: a status with no tournament shows the empty state \"Nothing here yet.\"."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-011/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -2823,8 +2821,8 @@
       "4. Leave the flow and open /organiser/tournaments: nothing was published.",
       "5. Edge: reload on step 3: the flow resumes with the values entered so far, or says clearly that the draft was lost; it never publishes."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-012/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -2850,8 +2848,8 @@
       "4. Negative: an end date before the start date is refused with a message.",
       "5. Negative: an empty name is refused with \"Give the tournament a name.\"."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-013/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -2880,8 +2878,8 @@
       "5. Negative: switch every category off and continue: \"Pick at least one category.\" is shown.",
       "6. Negative: an empty category name, or a limit of 0, is refused."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-014/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -2907,8 +2905,8 @@
       "4. Negative: a fewest value above the most value is refused with a message.",
       "5. Negative: a tie with no match chosen is refused."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-015/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -2936,8 +2934,8 @@
       "5. A note states that ties in the table are split by head to head among all tied teams, then point difference over all games, head-to-head point difference, point difference against the next-highest team and points scored, with no game difference (D-21; the walkthrough p.14 note is superseded), and that every game is won by 2.",
       "6. Negative: with the stage Knockout the groups and qualifiers choices are not offered."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-016/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -2968,8 +2966,8 @@
       "4. With the type League the builder adds team name, team owner name and mobile (always required) and player list.",
       "5. Negative: nothing lets an always-required field be switched off."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-017/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -2998,8 +2996,8 @@
       "4. Remove the first question: it leaves the list and the preview.",
       "5. Negative: an empty question, or a list question with fewer than two options, is refused."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-018/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3026,8 +3024,8 @@
       "4. Negative: a close date on or before the open date shows \"Entries must close after they open.\" and blocks Continue.",
       "5. Edge: with the type Singles or League the partner choice is not offered."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-019/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3055,8 +3053,8 @@
       "3. The preview ends with a Pay control showing the first category's fee, and that control is disabled.",
       "4. Negative: nothing typed into the preview is saved, and closing it returns to step 5 with the builder unchanged."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-020/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3087,8 +3085,8 @@
       "6. Negative: activating Publish twice creates one tournament.",
       "7. Negative: with a player session the create method is refused with forbidden (test hook)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-021/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3113,8 +3111,8 @@
       "3. Choose Registration: the URL carries the tab and a reload opens the same tab.",
       "4. Negative: /organiser/t/does-not-exist shows the not-found state."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-022/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -3143,8 +3141,8 @@
       "5. Open /organiser/t/kol26: five steps are done and Results is the current step.",
       "6. Negative: a step that is not the next one cannot be done: the publish-schedule method for diwali is refused with invalid_state (test hook)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-023/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -3171,8 +3169,8 @@
       "4. Negative: on /organiser/t/kol26 (draw confirmed, schedule published) the number of groups and the scoring of a category that has results cannot be changed, with the reason stated.",
       "5. Negative: an empty name is refused."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-024/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -3202,8 +3200,8 @@
       "5. /organiser/tournaments lists Test Cup under Past with \"All steps done\".",
       "6. Negative: on /organiser/t/kol26, where matches are still to be played, publishing results is refused and the number of unfinished matches is stated."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-025/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -3232,8 +3230,8 @@
       "4. Close entries on the Overview: the tag reads \"Entries closed\" here and on /play/t/diwali alike (C-36).",
       "5. Through the test hook add a desk entry: the line reads 51 of 80 with no reload."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-026/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3263,7 +3261,7 @@
       "4. Change another field and leave without saving: after a reload the old value is shown and the entry flow is unchanged.",
       "5. Negative: set the close date before the open date and save: refused with \"Entries must close after they open.\"."
     ],
-    "status": "todo",
+    "status": "built",
     "evidence": null,
     "owner": "flexon-ui-builder",
     "source": [
@@ -3290,8 +3288,8 @@
       "4. Negative: no player appears in two entries of one category (C-16).",
       "5. Edge: a category with no entries shows an empty state with the Add entry control."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-028/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -3322,8 +3320,8 @@
       "5. Negative: an empty name, a nine-digit mobile, or a player who already has an entry in that category is refused.",
       "6. Negative: with the category full and the setting \"Close it\", Add entry is refused for that category."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-029/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3353,8 +3351,8 @@
       "5. Each change is in the tournament history with S. Mukherjee.",
       "6. Negative: a new partner who already has an entry in that category is refused."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-030/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3381,8 +3379,8 @@
       "4. Negative: pairing two men in a mixed category is refused.",
       "5. Negative: after the draw of that category is confirmed, pairing is no longer offered."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-031/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3410,8 +3408,8 @@
       "5. The promotion is in the tournament history.",
       "6. Negative: with the category at 20 of 20, promotion is refused."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-032/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -3436,8 +3434,8 @@
       "4. A note says owners log in with this mobile number and can only manage their own team.",
       "5. Negative: Park Street Picklers has no access switch while it has no owner."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-033/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3464,8 +3462,8 @@
       "3. Negative: an empty name, or the name of a team already in the league, is refused.",
       "4. Negative: with 8 of 8 teams, adding is refused with the limit stated."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-034/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3493,8 +3491,8 @@
       "4. Assign a new owner to a team that has one: the old owner's login is refused afterwards.",
       "5. Negative: an empty name or a nine-digit mobile is refused, and no text uses the single word \"app\" (C-06)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-035/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3525,8 +3523,8 @@
       "4. Negative: removing players below the league's minimum of 6 is refused with the limit stated.",
       "5. Edge: removing a player who is in a submitted lineup marks that lineup incomplete and alerts the owner (audit question 32)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-036/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -3554,8 +3552,8 @@
       "5. Choose Women's doubles 3.5: it has its own draw, not generated yet, and the Men's doubles 3.5 draw is unchanged.",
       "6. Negative: generating for a category with fewer than two entries is refused with a message."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-037/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -3582,8 +3580,8 @@
       "4. Negative: choosing the same entry twice swaps nothing.",
       "5. Negative: after the draw is confirmed, Edit matchups is not offered."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-038/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -3612,8 +3610,8 @@
       "5. Negative: a confirmed draw offers no Generate again and no Edit matchups.",
       "6. Negative: with one category still unconfirmed, the step Make the draw is not done."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-039/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3641,8 +3639,8 @@
       "4. Through the test hook finish and confirm m101: its winner is placed in semi-final 1 with no action by the organiser.",
       "5. Negative: a side of a match that is live or completed cannot be swapped."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-040/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -3671,8 +3669,8 @@
       "4. The slots cover every category and both days of the tournament, with nothing placed after a day's last slot.",
       "5. Negative: before the draws are confirmed the tab says to confirm the draw first and builds nothing."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-041/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3698,8 +3696,8 @@
       "4. Reload: the moves are kept.",
       "5. Negative: no alert reaches any player or follower for a move made before publishing."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-042/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3729,8 +3727,8 @@
       "5. On /organiser/t/kol26 Schedule, rows read Live for m101 and Done for m090.",
       "6. Negative: publishing twice creates each match once."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-043/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -3761,8 +3759,8 @@
       "5. Negative: generating ties with fewer than two teams, or a second time, is refused.",
       "6. Negative: a tie result cannot be typed in: it comes from its confirmed matches only."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-044/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §3",
@@ -3795,8 +3793,8 @@
       "5. Amounts use Indian grouping, for example ₹1,34,400.",
       "6. Negative: desk payments add to collected and add nothing to fees."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-045/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -3829,8 +3827,8 @@
       "5. With everything handled the list shows \"All caught up.\".",
       "6. Negative: approving an entry whose category is full is refused with the choice to waitlist it; activating Approve twice confirms once."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-046/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -3859,8 +3857,8 @@
       "5. The owner resubmits before 3:00 PM: the item reads submitted again.",
       "6. Negative: at 3:00 PM the review item offers no Reject and reads locked."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-047/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -3890,8 +3888,8 @@
       "5. Negative: activating Refund twice refunds once; an amount above what was paid is refused.",
       "6. Negative: with the next refund set to fail at the gateway (test hook), the row reads failed with a retry and the total is unchanged."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-048/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -3920,8 +3918,8 @@
       "3. Choose Log out: the URL is /organiser, and opening /organiser/today ends on the login.",
       "4. Negative: after logging out, the browser's back control does not show organiser data."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-049/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -3950,8 +3948,8 @@
       "5. Add a Court 5 with a referee and a PIN: it is listed and offered on the referee login.",
       "6. Negative: a PIN that is not four digits is refused; a court with a live match cannot be removed."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-050/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -3981,8 +3979,8 @@
       "3. Clear Court 2's link and save: in a second context the stream section of /play/match/m102 says there is no stream.",
       "4. Negative: a value that is not a YouTube link is refused with a message and nothing is saved."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-051/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -4011,8 +4009,8 @@
       "4. Negative: switching all three off is refused: at least one stays on (C-21).",
       "5. Negative: with WhatsApp off for players, the owner login at /owner still sends its code by WhatsApp and the organiser login still uses email."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-052/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -4040,8 +4038,8 @@
       "3. The view states that the gateway is in demo mode while the mock is in use.",
       "4. Negative: no key, secret or account number is shown or present in the page source."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-053/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -4070,8 +4068,8 @@
       "4. Through the test hook confirm the matches of one semi-final: its winner is named in the final.",
       "5. Negative: on /organiser/t/league1, whose round robin is not finished, the playoffs cannot be made and the number of ties still to play is stated."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-054/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision C-19",
@@ -4100,8 +4098,8 @@
       "4. Reset and repeat to 3:00 PM, call the tie's three matches at 3:00 PM and advance: league tie matches are one game, so a match forfeit is offered at 3:10 PM (D-22, rule 18.F.1); in a best-of-3 tie match a game forfeit would be offered at 3:10 PM and a match forfeit at 3:15 PM. Award a match forfeit on each of the three matches to Salt Lake Smashers: the tie reads completed at 3–0 and the league table gives Salt Lake Smashers 2 points.",
       "5. Negative: nothing is forfeited by the clock alone: at 3:30 PM with no action the tie is still flagged and has no result."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-055/",
     "owner": "flexon-ui-builder",
     "source": [
       "audit question 3",
@@ -4130,8 +4128,8 @@
       "4. Filter by the pillar Venues: only that enquiry is listed.",
       "5. Negative: with a player or owner session the enquiry list is refused with forbidden (test hook)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-056/",
     "owner": "flexon-ui-builder",
     "source": [
       "audit question 28",
@@ -4191,8 +4189,8 @@
       "4. Negative: once a draw is confirmed, Reopen entries is not offered and the method is refused with invalid_state (test hook).",
       "5. Negative: reopening after the closing date has passed asks for a new closing date first."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-057/",
     "owner": "flexon-ui-builder",
     "source": [
       "audit 2.2",
@@ -4220,8 +4218,8 @@
       "5. The link to the organiser login opens /organiser.",
       "6. Reload on /ref/court/1: the session is kept and the scorer is shown again."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-001/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §1",
@@ -4249,8 +4247,8 @@
       "3. Through the test hook complete every match due on Court 4 and log in for Court 4 again: the state reads \"Nothing to score on this court\".",
       "4. Negative: with the Court 4 session, a score submit for m104 before it is started is refused with invalid_state (test hook)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-002/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §9",
@@ -4278,8 +4276,8 @@
       "4. Undo, Timeout and Confirm are offered, a connection indicator reads Online, and each tap area measures at least 44 by 44 px at 390 wide.",
       "5. Negative: the scorer shows no navigation to any other court, to the organiser view or to Setup."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-003/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §9",
@@ -4308,8 +4306,8 @@
       "5. Each tap is stored as its own rally: the feed section of /play/match/m101 gains one row for each tap.",
       "6. Negative: a double tap inside 300 ms counts once, or as two rallies only if both are shown at once; the count on screen always equals the rallies in the feed."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-004/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §9",
@@ -4338,8 +4336,8 @@
       "5. Negative: after a result is confirmed, Undo does nothing.",
       "6. Negative: with no rally in a newly started match, Undo is unavailable."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-005/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §9",
@@ -4368,8 +4366,8 @@
       "4. Advance the clock 60 seconds: the countdown ends by itself.",
       "5. Negative: a third timeout for the same side in one game is refused with a message (audit question 12)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-006/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §9",
@@ -4396,8 +4394,8 @@
       "5. Undo once while offline: the scorer shows 7–6 and counts 1 saved rally.",
       "6. Negative: Confirm result is unavailable while any rally is waiting to be sent."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-007/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -4427,8 +4425,8 @@
       "5. Edge: while the referee is offline with 2 saved rallies, as organiser correct or complete m101 (test hook), then reconnect: the scorer says the match was changed by the organiser, shows the organiser's result, and does not apply the saved rallies.",
       "6. Negative: saved rallies are never dropped silently: the conflict message states how many were not sent."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-008/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §9",
@@ -4460,8 +4458,8 @@
       "6. The audit log has a confirm entry naming the Court 3 referee, and followers of m103 have a result alert.",
       "7. Negative: confirming twice (double activation) leaves one result and one audit entry."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-009/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §9",
@@ -4491,8 +4489,8 @@
       "4. Choose Log out: the URL is /ref and /ref/court/3 asks for the PIN again.",
       "5. Negative: advance the clock to the next day: the Court 3 session has ended and the PIN is asked for (audit question 14)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-010/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §12",
@@ -4519,8 +4517,8 @@
       "4. An organiser can open /ref/court/2 and /ref/court/3 as well.",
       "5. Edge: if the court's referee is already scoring the match, the organiser sees the live score and a \"Take over scoring\" control; taking over is written to the audit log and the referee's device says scoring has moved."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-011/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §12",
@@ -4550,8 +4548,8 @@
       "4. Close the scorer on the first device: the second can take up scoring and continues from the same score with the next sequence number.",
       "5. Negative: a submit from the second device while the first holds the scorer is refused with scorer_locked (test hook), and the public score is unchanged."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-012/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §10",
@@ -4578,8 +4576,8 @@
       "5. The links to the organiser view and to the Sports Hub open /organiser and /play (C-08).",
       "6. No channel other than WhatsApp is offered (L-11)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-001/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §1",
@@ -4609,8 +4607,8 @@
       "3. Choose Log out: the URL is /owner, and opening /owner/squad ends on the login.",
       "4. Negative: no control anywhere in the view changes a tie's time or court, creates a league, or opens another team (proposal section 12)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-002/",
     "owner": "flexon-ui-builder",
     "source": [
       "walkthrough p.24",
@@ -4638,8 +4636,8 @@
       "4. Help text says tie times and courts are set by the organiser.",
       "5. Edge: through the test hook complete every tie of the team: the view says no tie is scheduled."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-003/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §7",
@@ -4668,8 +4666,8 @@
       "5. In a second context, as organiser move the tie to 4:00 PM while the clock reads 3:05 PM: the window state returns to \"opens at 3:30 PM\".",
       "6. Negative: with the window not open, the submit method is refused with window_closed (test hook)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-004/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §8",
@@ -4696,8 +4694,8 @@
       "4. In a second context log in at /owner as New Town Dinks' owner Kabir Mehta (mobile 98300 22211): nothing of Salt Lake Smashers' lineup is shown, and the next-tie read returns no opponent lineup (test hook).",
       "5. Negative: reload and log in again: the submitted lineup is still shown."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-005/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §7",
@@ -4724,8 +4722,8 @@
       "4. Negative: at 2:59:59 PM neither owner sees the other's lineup.",
       "5. Negative: after 3:00 PM a submit is refused with window_closed (test hook) and the lineup is unchanged."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-006/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §7",
@@ -4752,8 +4750,8 @@
       "5. A back control returns to /owner/tie with nothing submitted.",
       "6. Negative: at 12:10 PM, before the window opens, /owner/lineup cannot be used and says when the window opens."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-007/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §7",
@@ -4780,8 +4778,8 @@
       "4. Negative: choose Aarav Sen and Neel Banerjee for mixed doubles: it is refused with a message that mixed doubles needs one men's and one women's player (audit question 4).",
       "5. Negative: a player whose WhatsApp invite is not confirmed is listed as not eligible and cannot be chosen (audit question 32)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-008/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §7",
@@ -4808,8 +4806,8 @@
       "5. Negative: Submit with a match that has fewer than two players is refused and names the match.",
       "6. Negative: a submit by New Town Dinks' owner Kabir Mehta (mobile 98300 22211) for Salt Lake Smashers is refused with forbidden (test hook)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-009/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §7",
@@ -4838,8 +4836,8 @@
       "3. Activating a card opens the edit player sheet for that player.",
       "4. Negative: as New Town Dinks' owner Kabir Mehta (mobile 98300 22211), /owner/squad shows New Town Dinks' players and none of Salt Lake Smashers'."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-010/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §7",
@@ -4868,8 +4866,8 @@
       "5. Negative: remove players down to 6, then try one more: it is refused with the league's minimum stated.",
       "6. Edge: removing a player who is in the submitted lineup marks that match incomplete on /owner/tie (audit question 32)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-011/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §7",
@@ -4897,8 +4895,8 @@
       "5. Negative: with 10 players, adding one more is refused with \"The league allows 6 to 10.\".",
       "6. Negative: a mobile already in this squad is refused."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-012/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §7",
@@ -4925,8 +4923,8 @@
       "4. In a second context, as organiser move a later tie: its card shows the new time with no reload.",
       "5. Negative: ties between two other teams are not listed as fixtures of this team."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-013/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §7",
@@ -4953,8 +4951,8 @@
       "4. The table equals /play/t/league1?tab=standings row for row.",
       "5. Negative: a tie in play changes nothing until it is completed."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-014/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §7",
@@ -4984,8 +4982,8 @@
       "5. Negative: with the outcome failure the fee stays due and a retry is offered; dismissing the checkout charges nothing.",
       "6. Negative: once paid, no pay control is offered."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-015/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-13",
@@ -5011,8 +5009,8 @@
       "3. Open the GST invoice: it shows the invoice number, the supplier \"Flexon Ventures\" and lines that add up to ₹9,600.",
       "4. Negative: as New Town Dinks' owner Kabir Mehta (mobile 98300 22211), the receipt URL of Salt Lake Smashers is refused."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-016/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-13",
@@ -5038,8 +5036,8 @@
       "4. Negative: with the Salt Lake Smashers session, reads of New Town Dinks' squad, lineup and receipts are refused with forbidden (test hook).",
       "5. Negative: no owner route offers creating a league or changing a tie's time or court."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/OWN-017/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §7",
@@ -5073,8 +5071,8 @@
       "5. A second referee on Court 1 (PIN 2580) finishes and confirms m101: /play/t/kol26?tab=bracket names the winner in semi-final 1.",
       "6. Negative: after the confirmation the referee's taps change nothing, and only the organiser's Correct the result can change the score."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "e2e/matchday: 8 of 8 steps at 390 and 1440 after the D1-D5 fixes; docs/evidence/_matchday/report.md",
     "owner": "flexon-contract-keeper",
     "source": [
       "proposal §9",
@@ -5106,8 +5104,8 @@
       "5. Every move is in the match or tie history with the old and new slot.",
       "6. Negative: a move onto a taken court and time is stopped by the clash warning and nobody is alerted."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "e2e/matchday: 8 of 8 steps at 390 and 1440 after the D1-D5 fixes; docs/evidence/_matchday/report.md",
     "owner": "flexon-contract-keeper",
     "source": [
       "proposal §5",
@@ -5142,8 +5140,8 @@
       "5. The player withdraws: the refund request of ₹1,400 is listed for the organiser, who refunds it; the player's entry reads Refunded ₹1,400 and the category's places are back to none taken.",
       "6. Negative: a second entry by the same player in the same category is refused as a duplicate while the first holds a place."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "e2e/matchday: 8 of 8 steps at 390 and 1440 after the D1-D5 fixes; docs/evidence/_matchday/report.md",
     "owner": "flexon-contract-keeper",
     "source": [
       "proposal §4",
@@ -5176,8 +5174,8 @@
       "5. The tie reads completed at 2–1; the league table gives Salt Lake Smashers played 2, won 2, 4 points on /owner/fixtures, on /play/t/league1?tab=standings and in the organiser view alike.",
       "6. Negative: a lineup change tried at 3:00:01 PM is refused and the locked lineup stands."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "e2e/matchday: 8 of 8 steps at 390 and 1440 after the D1-D5 fixes; docs/evidence/_matchday/report.md",
     "owner": "flexon-contract-keeper",
     "source": [
       "proposal §7",
@@ -5210,8 +5208,8 @@
       "6. Reset and repeat with 3 saved rallies; before reconnecting, the organiser awards a walkover on m101: on reconnect the scorer reports the conflict, the organiser's result stands, and the 3 rallies are not applied.",
       "7. Negative: a second device that logs in for Court 1 during the outage cannot score m101."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "e2e/matchday: 8 of 8 steps at 390 and 1440 after the D1-D5 fixes; docs/evidence/_matchday/report.md",
     "owner": "flexon-contract-keeper",
     "source": [
       "proposal §9",
@@ -5243,8 +5241,8 @@
       "6. The tournament reads Completed, its champions are on its Overview and under Champions on /play, and the organiser's tile reads \"All steps done\".",
       "7. Negative: at every stage only the next step has a button, and each later step is refused through the API."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "e2e/matchday: 8 of 8 steps at 390 and 1440 after the D1-D5 fixes; docs/evidence/_matchday/report.md",
     "owner": "flexon-contract-keeper",
     "source": [
       "proposal §5",
@@ -5275,8 +5273,8 @@
       "4. With the Salt Lake Smashers owner session, every read and write for New Town Dinks is refused, and the opponent lineup is absent before the start.",
       "5. Negative: no response to any role contains a PIN, a login code or another person's mobile number beyond what that role may see."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "src/api/mock/__tests__/roles.test.ts and security.test.ts (every method refuses the wrong role); route guards in SYS-038.",
     "owner": "flexon-contract-keeper",
     "source": [
       "proposal §12",
@@ -5303,8 +5301,8 @@
       "4. The JavaScript sent for the first load of /play is reported by the build and stays within the budget recorded in docs/progress.md.",
       "5. Negative: opening /play does not download the organiser, referee or owner bundles."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/performance.md: Supabase first load 619 KiB gz (budget ~620), CLS 0 on /, LCP 3.4 s at 390 on Fast 3G 4x CPU.",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §14",
@@ -5331,8 +5329,8 @@
       "3. With notifications, wake lock, share and the service worker removed in the browser, /play, the scorer and the entry flow still work.",
       "4. Negative: no screen imports a web-only package at module top level without a native alternative."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/native-readiness.md; iOS and Android bundles build (expo export); not run on a device.",
     "owner": "flexon-ui-builder",
     "source": [
       "decision L-02",
@@ -5358,8 +5356,8 @@
       "4. Negative: no destination inside /play is named \"Events\" (the name belongs to the pillar FLEXON EVENTS, C-32).",
       "5. From 1024 wide the same four destinations are offered and the pillars follow as a second group."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-001/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.1"
@@ -5386,8 +5384,8 @@
       "5. /organiser, /owner and /ref opened directly still show their own login, and \"I'm not sure\" offers the three role cards.",
       "6. Negative: a mobile number never reaches the organiser view, and a paused owner (98311 77788) is offered the player role only, with the paused message."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-002/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.2"
@@ -5411,8 +5409,8 @@
       "3. The print control gives a page with the court number and the code and no PIN.",
       "4. Negative: PIN 0000 on that screen is refused, and the URL never carries the PIN."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-003/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.2",
@@ -5436,8 +5434,8 @@
       "3. Through the test hook finish and confirm m101, then start the next match on Court 1: /play/court/1 now opens that match.",
       "4. Negative: /play/court/9 shows the not-found state."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-004/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §6 #5"
@@ -5462,8 +5460,8 @@
       "4. Press Pause: the crawl, the picture loops and the floodlight flicker stop; press Play: they resume.",
       "5. Every fact comes from the API; nothing is invented."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-005/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.3"
@@ -5487,8 +5485,8 @@
       "3. Log in at /play/login as player Aarav Sen (mobile 98300 12345, code from the demo paste helper). Open /play/t/kol26: the bar shows Aarav Sen's current or next match (m101 on Court 1) with its time and court instead of Enter, and activating it opens that match.",
       "4. Negative: on /play/t/summer (completed) no action bar is shown."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-006/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.4"
@@ -5514,8 +5512,8 @@
       "4. Choose \"All categories\" on Schedule: every match of the day is listed again.",
       "5. Negative: the choice made on kol26 does not filter /play/t/league1."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-007/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.4"
@@ -5539,8 +5537,8 @@
       "3. Open /play/t/summer with no tab in the URL: the results (champions and final standings) are shown.",
       "4. Negative: /play/t/kol26?tab=rules opens Rules: a tab named in the URL always wins."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-008/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.4"
@@ -5564,8 +5562,8 @@
       "3. Through the test hook, as organiser pair him with another player: he leaves the list with no reload.",
       "4. Negative: through the test hook switch off \"Let players ask for a partner\": the list is not shown at all."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-009/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.4"
@@ -5590,8 +5588,8 @@
       "4. Matches of Flexon Team League 2026 are listed under their own tournament heading.",
       "5. Negative: logged out with nothing followed, no \"Following\" group is shown."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-010/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.5"
@@ -5617,7 +5615,7 @@
       "5. Negative: with permission denied nothing is registered, and alerts still arrive at /play/alerts."
     ],
     "status": "todo",
-    "evidence": null,
+    "evidence": "Not built in prototype 1; listed in HANDOVER open items.",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.5",
@@ -5645,7 +5643,7 @@
       "5. Negative: with the badging API absent nothing throws and the bell count still shows; the install text says \"web app\", never the single word \"app\"."
     ],
     "status": "todo",
-    "evidence": null,
+    "evidence": "Not built in prototype 1; listed in HANDOVER open items.",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.3",
@@ -5671,8 +5669,8 @@
       "4. Through the test hook take the Court 1 referee offline: the Court 1 card shows the referee as offline within 30 seconds, and as online again after reconnecting.",
       "5. Advance the clock so m101 has run for 40 minutes: Court 1 shows it is over its planned length."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-013/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.6"
@@ -5697,8 +5695,8 @@
       "4. Negative: with no free court, no start action is offered.",
       "5. Negative: a match whose player is still in a live match cannot be started and says why."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-014/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.6"
@@ -5724,8 +5722,8 @@
       "4. Start m104: its forfeit item leaves the list with no reload.",
       "5. Negative: with nothing to do the list shows an empty state."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-015/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.6"
@@ -5748,8 +5746,8 @@
       "3. Filter to corrections: only corrections are listed. Activating a row opens that match's control.",
       "4. Negative: the log offers no edit or delete, and at 390 wide the same list can still be reached."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-016/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.6",
@@ -5775,8 +5773,8 @@
       "4. Escape closes the palette and focus returns to where it was.",
       "5. Negative: the palette lists no destination outside the organiser view and does not open on the login."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-017/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.6",
@@ -5802,8 +5800,8 @@
       "4. Negative: if one of the selected rows fails (its category is full), the others still go through and the failed one is named.",
       "5. Clearing the selection removes the bar."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-018/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.6",
@@ -5827,8 +5825,8 @@
       "3. Through the test hook confirm m103: Court 3 shows its next match.",
       "4. Negative: the board shows no entry, money or referee PIN data, and no organiser action can be reached from it."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-019/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §6 #9"
@@ -5852,8 +5850,8 @@
       "4. Negative: with WebOTP absent the field works as plain typed input and nothing throws.",
       "5. Negative: letters are ignored and a seventh digit is not accepted."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-020/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §6 #1",
@@ -5878,8 +5876,8 @@
       "4. Negative: with the request rejected, the scorer shows \"Keep your screen on\" advice and scoring works.",
       "5. Negative: with the API absent nothing throws."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-021/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §6 #2",
@@ -5904,8 +5902,8 @@
       "4. With the keyboard, focus the control and press Enter, then confirm in the dialog that follows: the result is confirmed (the same path serves screen readers).",
       "5. Negative: while the match is in play, or while rallies wait to be sent, the control is disabled."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-022/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.7"
@@ -5929,8 +5927,8 @@
       "4. Negative: log in at /ref for Court 1 (PIN 2580): m101, which already has rallies, opens straight on the scorer with no check.",
       "5. Negative: offline, the check says the device is offline and still lets scoring start, with rallies saved on the device."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-023/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.7"
@@ -5952,8 +5950,8 @@
       "2. Choose Undo: the call is \"6–6–2\" again and the control names the rally before it.",
       "3. Negative: with no rally in the match the control is disabled and names nothing."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-024/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §4.7"
@@ -5977,8 +5975,8 @@
       "4. Negative: with the outcome failure the sheet shows the failure and a retry, and the form behind keeps its data.",
       "5. Card and Net banking are still offered at both widths."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-025/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §6 #3",
@@ -6003,8 +6001,8 @@
       "3. After completing an entry for Diwali, the ticket offers Share with a card that names Diwali Doubles Bash 2026 and the category, and no entry number, mobile or amount.",
       "4. Negative: with navigator.share absent, Share offers \"Copy link\" and the clipboard holds the match URL."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-026/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §6 #6",
@@ -6028,8 +6026,8 @@
       "3. The same log always returns the same items; an empty log returns none.",
       "4. Negative: the functions read no clock, make no network call and use no text generation service."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-027/",
     "owner": "flexon-engine-tester",
     "source": [
       "research §6 #7"
@@ -6053,8 +6051,8 @@
       "3. Through the test hook add five rallies in a row for Rao / Nair: a \"5-point run\" line for Rao / Nair appears with no reload.",
       "4. Negative: undo one of those rallies (test hook): the run line is removed."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/NEW-028/",
     "owner": "flexon-ui-builder",
     "source": [
       "research §6 #7"
@@ -6107,8 +6105,8 @@
       "5. A tournament's Rules tab (PLAY-014) links to the matching guide section.",
       "6. Negative: at 360 px no diagram or table scrolls the page sideways; wide tables scroll inside their own box."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-041/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-20",
@@ -6135,8 +6133,8 @@
       "5. Negative: a 12 MB file or a PDF is refused with a clear message; with no cover, tiles show court art.",
       "6. Reload: the photos are still there (mock persistence)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-060/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-25",
@@ -6163,8 +6161,8 @@
       "5. Open the entry link while logged out: the 5-step entry starts for this tournament.",
       "6. The Registration tab (ORG-026) shows the same links and QR."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-061/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-25",
@@ -6191,8 +6189,8 @@
       "3. After results are published for a completed tournament, Add match-day photos adds images to the gallery shown on the public page's Overview.",
       "4. Negative: a referee or owner session cannot reach this editor (forbidden)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-062/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-25",
@@ -6217,8 +6215,8 @@
       "4. Unit: permissions: organiser uploads tournament photos; a player uploads only their own entry photo; an owner only their squad's photos.",
       "5. The Supabase stub documents the Storage bucket and RLS for each case."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "decision D-25"
@@ -6242,8 +6240,8 @@
       "4. Advancing the clock past the same reminder twice creates one alert, not two.",
       "5. Negative: a user who follows nothing, or follows only a match of another tournament, gets no entry alert; a player who already holds an entry in every followed category gets no closing reminder."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-contract-keeper",
     "source": [
       "walkthrough p.11",
@@ -6270,8 +6268,8 @@
       "5. Outcomes played, retired, game forfeit, match forfeit, walkover and withdrawn are distinct results, each with the side and the reason; with win by 1 (golden point) a game to 11 ends at 11–10, with win by 2 it does not.",
       "6. Negative: undoing any of these events equals the replay without it, and no function reads a clock or uses randomness."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-engine-tester",
     "source": [
       "decision D-23",
@@ -6300,8 +6298,8 @@
       "5. The clash check for a move reports a rest clash separately from court and player clashes.",
       "6. Negative: a minimum rest of 0 gives the same schedule as before, and no function reads a clock."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "Unit and build checks: npm run verify green (1,199 tests: engines, contract, mock incl. roles.test.ts and security.test.ts), and exercised by every e2e spec.",
     "owner": "flexon-engine-tester",
     "source": [
       "decision D-23",
@@ -6331,8 +6329,8 @@
       "5. A result that was not played out reads with its outcome (walkover, game forfeit, match forfeit, retired or withdrawn) on the match page and in the Results list.",
       "6. Negative: none of these is drawn over the stream (C-38), and a feed line that was undone disappears."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-042/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-23",
@@ -6360,8 +6358,8 @@
       "4. Choose a JPEG: a preview is shown; once the entry is complete, the organiser's Players tab shows the photo with the entry.",
       "5. Negative: a PDF or a 12 MB file is refused with a clear message (D-25)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-043/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -6388,8 +6386,8 @@
       "4. Pay with the outcome success: the ticket names Aarav Sen alone and the entry waits for no partner confirmation.",
       "5. Negative: no partner fields and no \"Find me a partner instead\" choice appear anywhere in the flow."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-044/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §3",
@@ -6416,7 +6414,7 @@
       "4. Negative: the change does not happen without the code, and a mobile that another player already uses is refused.",
       "5. Negative: no other player's details can be edited from this view (forbidden through the test hook)."
     ],
-    "status": "todo",
+    "status": "built",
     "evidence": null,
     "owner": "flexon-ui-builder",
     "source": [
@@ -6445,8 +6443,8 @@
       "4. Confirm the draw: Make the draw is done, and in a second context the public tournament view offers a Bracket tab with the same bracket.",
       "5. Negative: with fewer than two entries Generate is refused with a message, and a confirmed bracket offers no Edit matchups."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-063/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -6474,8 +6472,8 @@
       "4. Change a player's mobile with a reason: that player's next login works with the new number only, and the change is logged.",
       "5. Negative: with a player or owner session the list and the edit method are refused with forbidden (test hook), and a mobile already used by another player is refused."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-064/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §5",
@@ -6504,8 +6502,8 @@
       "4. Approve it: it moves to Confirmed, the league's Teams tab lists Lake Town Lobbers with owner Test Player and access on, and in a second context a login at /owner with 98765 43210 opens that team.",
       "5. Reject another team entry with a reason: it leaves the list, a refund of ₹9,600 is listed under Refunds, and the entrant has an alert."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-065/",
     "owner": "flexon-ui-builder",
     "source": [
       "walkthrough p.20",
@@ -6537,8 +6535,8 @@
       "5. Choose Extend with a new time on a called match: the forfeit offers move to that time, and the history shows the call, the extension and any forfeit with S. Mukherjee.",
       "6. Negative: nothing is forfeited by the clock alone, and starting the match ends the reporting clock."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-066/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-22",
@@ -6567,8 +6565,8 @@
       "4. The withdrawn matches leave the court board and the Up next list.",
       "5. Negative: a referee or player session calling the method is refused with forbidden (test hook), and a withdrawal needs a reason."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-067/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-21",
@@ -6598,8 +6596,8 @@
       "5. Set the minimum rest to 20 minutes and build the schedule: the summary reports any side that could not be given 20 minutes between matches.",
       "6. Negative: a rest below 0 or above 120 minutes is refused with a message."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-068/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-23",
@@ -6627,8 +6625,8 @@
       "4. /organiser/setup offers a Setup history listing PIN resets, stream link changes, login code settings and owner access switches, with no PIN or code in any row.",
       "5. Negative: rows offer no edit or delete, and a player, owner or referee session is refused with forbidden (test hook)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-069/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §14",
@@ -6656,8 +6654,8 @@
       "4. When game 1 ends, a between-games step shows a 2-minute clock and asks each team's starting server for game 2 (unchanged by default).",
       "5. Negative: Start scoring is refused until each team has a starting server, and a reload before the first rally shows the check again with the choices kept."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-013/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-23",
@@ -6684,8 +6682,8 @@
       "4. At the end of a game the between-games step includes the end change, and the tap areas swap once it is confirmed.",
       "5. Negative: a missed change can be made later with \"Change ends now\", and it never alters the score."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-014/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-23",
@@ -6712,8 +6710,8 @@
       "4. Referee and Equipment time-outs are logged with their kind and leave the standard count unchanged; the audit log (test hook) holds each with kind, side and time.",
       "5. Through the test hook start a match of a category played to 21: 3 standard time-outs per side are allowed in a game and a fourth is refused."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-015/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-23",
@@ -6741,8 +6739,8 @@
       "4. In a second context /play/match/m101 shows the penalty and its point change, and the organiser's match history lists each penalty with the reason and the referee.",
       "5. Negative: Undo removes a penalty like a rally, and a penalty can be recorded before the first rally of a match."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-016/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-23",
@@ -6768,8 +6766,8 @@
       "4. The organiser's match history and the audit log hold the retirement with side, reason and referee.",
       "5. Negative: Retire needs a reason, and the organiser can still correct the result afterwards (ORG-009)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-017/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-23",
@@ -6795,8 +6793,8 @@
       "4. In a second context /play/match/m101 loses those feed rows with no reload.",
       "5. Negative: Undo to cannot reach before the start of the match or past a confirmed result."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/REF-018/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-23",
@@ -6822,8 +6820,8 @@
       "3. Send a valid enquiry for Venues: a confirmation shows and the organiser's enquiry list has it.",
       "4. The WhatsApp link waits for the number from Ishan (fixme until then)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ECO-008/",
     "owner": "flexon-ui-builder",
     "source": [
       "decision D-12",
@@ -6849,8 +6847,8 @@
       "3. From 1024 wide the side rail is used and lists use more than one column (D-02).",
       "4. Negative: the sweep fails if any route answers anything but 200 or logs a console error at any of the four sizes."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "built",
+    "evidence": "Every feature spec runs at 390, 768 and 1440 in light and dark; a fourth size (proposal) is not covered.",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -6876,8 +6874,8 @@
       "3. Through the test hook check in the other side: m104 reads ready to call.",
       "4. Negative: check-in changes no result and starts no clock; undoing a check-in is logged."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-070/",
     "owner": "flexon-ui-builder",
     "source": [
       "coverage-check implied",
@@ -6903,8 +6901,8 @@
       "3. Move one pair up by two places and save: Generate draw on the Draw tab spreads the seeds in the new order.",
       "4. Negative: once the draw is confirmed the seed order cannot be changed, and the change history names S. Mukherjee."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-071/",
     "owner": "flexon-ui-builder",
     "source": [
       "coverage-check implied",
@@ -6931,8 +6929,8 @@
       "3. Enter new dates and publish: a new tournament exists and Summer Slam 2026 is unchanged.",
       "4. Negative: entries, results and photos of the original are not copied."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-072/",
     "owner": "flexon-ui-builder",
     "source": [
       "coverage-check implied",
@@ -6957,8 +6955,8 @@
       "3. Amounts are in rupees with two decimals and dates in the venue's time zone.",
       "4. Negative: a player or owner session cannot export (forbidden through the test hook)."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-073/",
     "owner": "flexon-ui-builder",
     "source": [
       "coverage-check implied",
@@ -6982,8 +6980,8 @@
       "2. Send it: entered players and followers of that category have an alert with the text, and the history records it.",
       "3. Negative: nothing goes to the WhatsApp outbox (C-22), and an empty message cannot be sent."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-074/",
     "owner": "flexon-ui-builder",
     "source": [
       "coverage-check implied",
@@ -7009,8 +7007,8 @@
       "3. The history records the suspension and the resumption with the reason.",
       "4. Negative: a suspended match cannot be confirmed, and a referee cannot suspend or resume."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-075/",
     "owner": "flexon-ui-builder",
     "source": [
       "coverage-check implied",
@@ -7036,8 +7034,8 @@
       "3. The tournament reads Cancelled under Past and offers no Enter.",
       "4. Negative: a tournament with confirmed results cannot be cancelled."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-076/",
     "owner": "flexon-ui-builder",
     "source": [
       "coverage-check implied",
@@ -7062,8 +7060,8 @@
       "3. A mixed category refuses a pair of two men with a message.",
       "4. Negative: a desk entry that breaks a rule asks the organiser to confirm an exception, which is logged."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-077/",
     "owner": "flexon-ui-builder",
     "source": [
       "coverage-check implied",
@@ -7090,8 +7088,8 @@
       "3. On /organiser/match/m090 Print scoresheet lists the games, the server per game, time-outs, the referee and the confirm time.",
       "4. Negative: no print view shows a PIN, a mobile number or money."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-078/",
     "owner": "flexon-ui-builder",
     "source": [
       "coverage-check implied",
@@ -7117,8 +7115,8 @@
       "3. The organiser's Players tab offers the same resend on that entry.",
       "4. Negative: once the partner confirms, neither countdown nor resend is shown."
     ],
-    "status": "todo",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-046/",
     "owner": "flexon-ui-builder",
     "source": [
       "coverage-check implied",

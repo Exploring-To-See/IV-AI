@@ -328,8 +328,8 @@ flowchart LR
     ECO_004["ECO-004<br/>FLEXON BUILDS information view with enquiry…"]
     ECO_005["ECO-005<br/>FLEXON EVENTS information view with enquiry…"]
     ECO_006["ECO-006<br/>FLEXON VENUES information view with enquiry…"]
-    NEW_005["NEW-005<br/>FLEXON home shows what is on now: the live…"]
-    ECO_008["ECO-008<br/>FLEXON home third band: enquiry with WhatsA…"]
+    NEW_005["NEW-005<br/>Home ticker of real facts: live courts, mat…"]
+    ECO_008["ECO-008<br/>FLEXON home enquiry band below the four bus…"]
   end
   ECO_007(["ECO-007"])
   ORG_001(["ORG-001"])
@@ -1358,8 +1358,8 @@ Topological: every feature comes after everything it depends on. Inside a phase 
 229. `ECO-006` FLEXON VENUES information view with enquiry form. Owner: ui-builder. After: ECO-002, ECO-007.
 230. `ORG-056` Setup: enquiries from FLEXON BUILDS, EVENTS and VENUES listed for the organiser. Owner: ui-builder. After: ORG-049, ECO-007.
 231. `ORG-HOME` Setup: the organiser edits the FLEXON home's four businesses (name, one line, status, picture, order), logged and live on the home. Owner: ui-builder. After: ORG-049, ECO-002, SYS-060.
-232. `NEW-005` FLEXON home shows what is on now: the live tournament, or entries open with fee and places left. Owner: ui-builder. After: ECO-002, PLAY-003.
-233. `ECO-008` FLEXON home third band: enquiry with WhatsApp and call links (D-12 three-band home). Owner: ui-builder. After: ECO-002, ECO-007, NEW-005.
+232. `NEW-005` Home ticker of real facts: live courts, matches played, entries open with fee and places left; Pause stops all motion (D-33). Owner: ui-builder. After: ECO-002, PLAY-003.
+233. `ECO-008` FLEXON home enquiry band below the four businesses, with WhatsApp and call links. Owner: ui-builder. After: ECO-002, ECO-007, NEW-005.
 
 #### Phase 9: matchday (6)
 
