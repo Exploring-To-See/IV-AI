@@ -145,7 +145,7 @@ export function AppBar({
               <Avatar name={user.name} tone={user.tone ?? 'green'} size="sm" />
             </Pressable>
           ) : onLogin ? (
-            <Button label={kit.appBar.logIn} variant="outline-light" size="sm" onPress={onLogin} />
+            <Button label={kit.appBar.logIn} variant="outline-light" size="sm" align="center" onPress={onLogin} testID={testID ? `${testID}-login` : undefined} />
           ) : null}
         </>
       )}

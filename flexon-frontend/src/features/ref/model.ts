@@ -1,12 +1,12 @@
 /**
- * Pure helpers of the referee views: labels from API shapes, the Undo label, the rallies "Undo to" lists,
- * the time-out clock and the penalty preview. Rules maths stays in `src/lib/scoring`; this only reads the
+ * Pure helpers of the referee views: labels from API shapes, the time-out clock and what a penalty's preview
+ * means. Rules maths stays in `src/lib/scoring`; this only reads the
  * state the API and the rally queue return.
  */
 import { roundCopyRef, scorerCopy } from '@/copy/ref';
-import type { FeedItem, MatchView, Round } from '@/contract';
-import type { MatchState, PenaltyApplied, PenaltyLevel, PlayerIndex, ScoringRules, Side, TimeoutRecord } from '@/contract/rules';
-import { applyEvent, summary, usesServerNumber } from '@/lib/scoring';
+import type { MatchView, Round } from '@/contract';
+import type { MatchState, PenaltyApplied, PenaltyLevel, ScoringRules, Side, TimeoutRecord } from '@/contract/rules';
+import { summary, usesServerNumber } from '@/lib/scoring';
 
 export const other = (side: Side): Side => (side === 0 ? 1 : 0);
 
@@ -74,53 +74,6 @@ export function resultLine(score: Pick<MatchState, 'winner' | 'games' | 'gamesWo
 export const stateKey = (s: MatchState): string =>
   JSON.stringify([s.counted, s.points, s.games, s.gameNumber, s.server, s.serverNumber, s.ends, s.penalties.length, s.timeouts.length, s.matchOver, s.offCourt]);
 
-export type RallyRow = {
-  clientId: string;
-  winner: Side;
-  /** The call before the rally: "at 6–6–2". Null when it is the first event loaded. */
-  before: string | null;
-  /** The call after it, or "11–5, game 1" when it ended a game. */
-  after: string;
-  at: string;
-  /** The state after it, as `stateKey`. */
-  key: string;
-};
-
-/** The rallies of a feed page (newest first), each with the call before and after it. */
-export function rallyRows(items: readonly FeedItem[]): RallyRow[] {
-  const rows: RallyRow[] = [];
-  items.forEach((item, i) => {
-    if (item.event.type !== 'rally') return;
-    const older = items[i + 1];
-    const ended = item.state.gameEnded;
-    const after = ended ? `${scorerCopy.pair(ended.score[0], ended.score[1])}, game ${ended.number}` : item.state.call;
-    rows.push({ clientId: item.event.clientId, winner: item.event.winner, before: older ? older.state.call : null, after, at: item.event.at, key: stateKey(item.state) });
-  });
-  return rows;
-}
-
-export type TapRecord = { winner: Side; before: string; key: string };
-
-/**
- * What Undo removes, named: the last rally from the feed when the feed is at the score on screen, or the
- * last rally tapped on this screen when that one gave the score; otherwise a plain "Undo last rally".
- */
-export function undoLabel(opts: { score: MatchState | null; feed: readonly FeedItem[]; taps: readonly TapRecord[]; names: readonly [string, string] }): { text: string; enabled: boolean } {
-  const { score, feed, taps, names } = opts;
-  if (!score) return { text: scorerCopy.undoNone, enabled: false };
-  const now = stateKey(score);
-  const newest = feed[0];
-  if (newest && stateKey(newest.state) === now) {
-    const last = rallyRows(feed)[0];
-    if (!last) return { text: scorerCopy.undoNone, enabled: false };
-    return { text: scorerCopy.undoNamed(names[last.winner], last.before), enabled: true };
-  }
-  const tap = taps[taps.length - 1];
-  if (tap && tap.key === now) return { text: scorerCopy.undoNamed(names[tap.winner], tap.before), enabled: true };
-  if (feed.length === 0 && score.counted === 0) return { text: scorerCopy.undoNone, enabled: false };
-  return { text: scorerCopy.undoLast, enabled: true };
-}
-
 export type ClockPhase = 'running' | 'warning' | 'time_in' | 'open';
 /** The time-out clock: seconds left (or elapsed for one with no limit) and its phase (17.D.16: "15 seconds", "time in"). */
 export function timeoutClock(active: Pick<TimeoutRecord, 'at' | 'seconds'>, nowMs: number): { seconds: number; phase: ClockPhase } {
@@ -146,12 +99,11 @@ export const standardUsed = (score: Pick<MatchState, 'timeoutsLeft'>, rules: Pic
 });
 
 /**
- * What a penalty would become and the call after it, before it is given: the engine's own step on the state
- * on screen, so the escalations of 22.B to 22.I are never written again here.
+ * What a penalty would become and the call after it, from the rally queue's preview of the tap (`after`): the
+ * engine's escalations (22.B to 22.I) are never written again here, and the preview works offline.
  */
-export function previewPenalty(score: MatchState, rules: ScoringRules, penalty: { side: Side; level: PenaltyLevel; reason: string; player?: PlayerIndex }): { applied: PenaltyApplied; call: string; changesScore: boolean } {
-  const after = applyEvent(score, { type: 'penalty', ...penalty, clientId: 'preview', seq: 0, at: new Date(0).toISOString() }, rules);
-  const applied = after.penalties[after.penalties.length - 1]?.applied ?? penalty.level;
+export function penaltyEffect(score: MatchState, after: MatchState, level: PenaltyLevel): { applied: PenaltyApplied; call: string; changesScore: boolean } {
+  const applied = after.penalties[after.penalties.length - 1]?.applied ?? level;
   const changesScore = stateKey({ ...after, penalties: score.penalties }) !== stateKey(score);
   return { applied, call: after.call, changesScore };
 }

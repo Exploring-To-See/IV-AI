@@ -1,7 +1,7 @@
 import type { Href } from 'expo-router';
 
 import { play } from '@/copy/play';
-import { formatDate, formatTime } from '@/lib/format';
+import { formatDate, formatDateRange, formatTime } from '@/lib/format';
 import { formatInr } from '@/lib/money';
 
 import { roundName } from '../shared/format';
@@ -43,6 +43,10 @@ export function alertText(alert: Pick<AlertItem, 'body'>): string {
       return t.refund_update(formatInr(b.amountPaise), b.status);
     case 'results_published':
       return t.results_published;
+    case 'announcement':
+      return t.announcement(b.message);
+    case 'tournament_dates':
+      return t.tournament_dates(formatDateRange(b.from.startsOn, b.from.endsOn), formatDateRange(b.to.startsOn, b.to.endsOn));
   }
 }
 

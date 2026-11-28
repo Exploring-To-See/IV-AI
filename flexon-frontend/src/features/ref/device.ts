@@ -5,8 +5,6 @@
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
-import { MatchViewSchema, type MatchView } from '@/contract';
-
 type Sentinel = { release: () => Promise<void>; addEventListener?: (type: 'release', run: () => void) => void };
 type WakeLockApi = { request: (type: 'screen') => Promise<Sentinel> };
 
@@ -102,19 +100,4 @@ export function writeDraft(key: string, value: unknown | null): void {
   } catch {
     // A device that cannot keep the draft only loses the choices on reload.
   }
-}
-
-/**
- * The live match on a court as last read, kept on the device so the scorer opens after a reload with no
- * signal (REF-007 step 4): the rally queue keeps the score, this keeps the names and the rules.
- */
-const courtKey = (court: number) => `flexon-ref-court/${court}`;
-export function rememberCourtMatch(court: number, match: MatchView): void {
-  writeDraft(courtKey(court), match);
-}
-export function rememberedCourtMatch(court: number): MatchView | null {
-  return readDraft(courtKey(court), (raw) => {
-    const parsed = MatchViewSchema.safeParse(raw);
-    return parsed.success && parsed.data.status === 'live' ? parsed.data : null;
-  });
 }

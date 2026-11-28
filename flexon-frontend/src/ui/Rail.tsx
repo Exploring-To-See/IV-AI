@@ -87,22 +87,28 @@ export function Rail<T>({
       />
       {overflow ? (
         <View aria-hidden className="h-[18px] flex-row gap-[5px] pt-3" style={{ paddingLeft: inset }}>
-          {data.map((item, i) => (
-            <AnimatedView
-              key={keyExtractor(item, i)}
-              testID={testID ? `${testID}-dot-${i}${i === index ? '-on' : ''}` : undefined}
-              className={cx(
-                'h-1.5 rounded-pill',
-                i === index ? (onSlab ? 'bg-ball' : 'bg-text') : onSlab ? 'bg-slab-line' : 'bg-line',
-              )}
-              style={{
-                width: i === index ? 18 : 6,
-                transitionProperty: 'width',
-                transitionDuration: reduced ? 0 : motion.duration.medium,
-                transitionTimingFunction: cssEasing.out,
-              }}
-            />
-          ))}
+          {data.map((item, i) => {
+            const on = i === index;
+            // The width steps at once; only the fill fades (opacity), so no layout property animates.
+            return (
+              <View
+                key={keyExtractor(item, i)}
+                testID={testID ? `${testID}-dot-${i}${on ? '-on' : ''}` : undefined}
+                className={cx('h-1.5 overflow-hidden rounded-pill', onSlab ? 'bg-slab-line' : 'bg-line')}
+                style={{ width: on ? 18 : 6 }}
+              >
+                <AnimatedView
+                  className={cx('h-full w-full rounded-pill', onSlab ? 'bg-ball' : 'bg-text')}
+                  style={{
+                    opacity: on ? 1 : 0,
+                    transitionProperty: 'opacity',
+                    transitionDuration: reduced ? 0 : motion.duration.medium,
+                    transitionTimingFunction: cssEasing.out,
+                  }}
+                />
+              </View>
+            );
+          })}
         </View>
       ) : null}
     </View>

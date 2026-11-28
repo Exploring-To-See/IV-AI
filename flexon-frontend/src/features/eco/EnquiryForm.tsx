@@ -286,9 +286,11 @@ export function EnquiryForm({ pillar, testID = 'enquiry-form' }: EnquiryFormProp
         <View
           role="alert"
           testID="enquiry-failed"
-          className="flex-row flex-wrap items-center gap-3 border-l-4 border-live-slab bg-slab-2 px-4 py-3"
+          className="flex-row flex-wrap items-center gap-3 bg-slab-2 px-3 py-3"
         >
-          <Icon name="warn" size={20} tone="live-slab" />
+          <View aria-hidden className="h-9 w-9 items-center justify-center bg-live-fill">
+            <Icon name="warn" size={20} tone="on-live" />
+          </View>
           <Text variant="body" tone="on-slab" className="min-w-0 flex-1">
             {failure.code === 'network' ? eco.form.offline : eco.form.failed}
           </Text>

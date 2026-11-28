@@ -31,10 +31,8 @@ function spoken(item: NavItem): string {
 
 /** The phone tab bar: four tabs, a 3 px bar slides over the active one. Hidden from lg (SideRail takes over). */
 export function TabBar({ items, activeKey, onChange, testID }: NavProps) {
-  const index = Math.max(
-    0,
-    items.findIndex((i) => i.key === activeKey),
-  );
+  // A route that is not a tab (alerts, log in, rules) marks no tab.
+  const index = items.findIndex((i) => i.key === activeKey);
   return (
     <View testID={testID} role="navigation" accessibilityLabel={kit.nav.sections} className="border-t border-line bg-bg lg:hidden">
       <View role="tablist" className="relative mx-auto w-full max-w-[640px] flex-row">
@@ -51,7 +49,7 @@ export function TabBar({ items, activeKey, onChange, testID }: NavProps) {
               className="h-[60px] flex-1 items-center justify-center gap-[3px]"
             >
               <Icon name={item.icon} size={23} tone={active ? 'text' : 'muted'} />
-              <Text variant="caption" tone={active ? 'default' : 'muted'} className={cx('text-[11.5px]', active ? 'font-sans-bold' : 'font-sans-semibold')}>
+              <Text variant="caption" tone={active ? 'default' : 'muted'} className={cx('text-[12px]', active ? 'font-sans-bold' : 'font-sans-semibold')}>
                 {item.label}
               </Text>
               {item.badge ? (
@@ -62,12 +60,15 @@ export function TabBar({ items, activeKey, onChange, testID }: NavProps) {
             </Pressable>
           );
         })}
-        <SlidingIndicator
-          index={index}
-          count={items.length}
-          trackClassName="left-0 right-0 -top-px h-[3px]"
-          innerClassName="mx-[30%] bg-text"
-        />
+        {index >= 0 ? (
+          <SlidingIndicator
+            index={index}
+            count={items.length}
+            trackClassName="left-0 right-0 -top-px h-[3px]"
+            innerClassName="mx-[30%] bg-text"
+            testID={testID ? `${testID}-indicator` : undefined}
+          />
+        ) : null}
       </View>
     </View>
   );

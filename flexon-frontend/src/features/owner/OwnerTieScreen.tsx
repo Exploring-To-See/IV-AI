@@ -5,14 +5,15 @@
  * from the start both lineups with the tie's matches linking to the match centre.
  */
 import { useRouter, type Href } from 'expo-router';
-import { useCallback } from 'react';
-import { View } from 'react-native';
+import { useCallback, useEffect, type ReactNode } from 'react';
+import { View, useWindowDimensions } from 'react-native';
 
-import { useApiQuery, type OutputOf } from '@/api/hooks';
+import { useApiMutation, useApiQuery, type OutputOf } from '@/api/hooks';
 import { owner } from '@/copy/owner';
 import type { Lineup, TeamRef, TeamView, TieView } from '@/contract';
 import { formatTime, formatWhen } from '@/lib/format';
 import { formatInr } from '@/lib/money';
+import { breakpoints } from '@/theme';
 import { Button, CountdownRing, Crest, Empty, Row, Screen, Tag, Text, cx } from '@/ui';
 
 import { OwnerGate } from './OwnerShell';
@@ -145,8 +146,8 @@ function WindowPanel({
           state={live.state === 'not_open' ? 'next' : 'done'}
         />
         <TrackCell
-          title={live.state === 'not_open' ? owner.tie.track.open : owner.tie.track.openNow}
-          note={owner.tie.track.openNowNote}
+          title={live.state === 'open' ? owner.tie.track.openNow : closed ? owner.tie.track.wasOpen : owner.tie.track.open}
+          note={live.state === 'open' ? owner.tie.track.openNowNote : owner.tie.track.span(opens, start)}
           state={live.state === 'open' ? 'now' : closed ? 'done' : 'next'}
         />
         <TrackCell
@@ -165,12 +166,15 @@ export function TieCard({
   live,
   hasLineup,
   now,
+  action,
 }: {
   tie: TieView;
   teamId: string;
   live: LiveWindow;
   hasLineup: boolean;
   now: string;
+  /** Phones: the one action of the window (Pick lineup, Change lineup) inside the card, above the fold. */
+  action?: ReactNode;
 }) {
   const mineFirst = tie.teamAId === teamId;
   const [left, right] = mineFirst ? [tie.teamA, tie.teamB] : [tie.teamB, tie.teamA];
@@ -195,6 +199,7 @@ export function TieCard({
         <Side team={right} mine={false} />
       </View>
       <WindowPanel tie={tie} live={live} hasLineup={hasLineup} />
+      {action ? <View className="mt-5">{action}</View> : null}
     </View>
   );
 }
@@ -243,12 +248,15 @@ function LineupPart({
   opponent,
   specs,
   live,
+  inCard,
 }: {
   next: NextTie;
   team: TeamView;
   opponent: TeamView | undefined;
   specs: readonly TieMatch[];
   live: LiveWindow;
+  /** The window's action is in the tie card (phones, window open): not repeated here. */
+  inCard: boolean;
 }) {
   const router = useRouter();
   const tie = next.tie;
@@ -278,14 +286,16 @@ function LineupPart({
             {owner.tie.lineupSideNote}
           </Text>
         </View>
-        <Button
-          label={owner.tie.pick}
-          variant="primary"
-          fullWidth
-          disabled={!open}
-          onPress={() => router.push('/owner/lineup')}
-          testID="tie-pick-lineup"
-        />
+        {inCard ? null : (
+          <Button
+            label={owner.tie.pick}
+            variant="primary"
+            fullWidth
+            disabled={!open}
+            onPress={() => router.push('/owner/lineup')}
+            testID="tie-pick-lineup"
+          />
+        )}
         <Text variant="meta" tone="muted">
           {open
             ? owner.tie.pickNote(specs.length)
@@ -329,15 +339,17 @@ function LineupPart({
           <Text variant="body-sm" tone="muted">
             {owner.tie.hidden(opponentName, start)}
           </Text>
-          <View className="self-start">
-            <Button
-              label={owner.tie.change}
-              variant="outline"
-              disabled={!open}
-              onPress={() => router.push('/owner/lineup')}
-              testID="tie-change"
-            />
-          </View>
+          {inCard ? null : (
+            <View className="self-start">
+              <Button
+                label={owner.tie.change}
+                variant="outline"
+                disabled={!open}
+                onPress={() => router.push('/owner/lineup')}
+                testID="tie-change"
+              />
+            </View>
+          )}
         </>
       ) : null}
       {closed ? (
@@ -415,6 +427,13 @@ function Started({
   );
 }
 
+type Slot = { startsAt: string; court: number };
+/** The two times of a move, with the courts when the court changed too. */
+function slots(from: Slot, to: Slot): [string, string] {
+  if (from.court === to.court) return [formatTime(from.startsAt), formatTime(to.startsAt)];
+  return [owner.tie.slot(formatTime(from.startsAt), from.court), owner.tie.slot(formatTime(to.startsAt), to.court)];
+}
+
 export function OwnerTieScreen() {
   return (
     <OwnerGate>
@@ -437,6 +456,20 @@ function NextTieView() {
     { teamId: opponentId ?? '' },
     { enabled: opponentId !== null && live?.state === 'closed' },
   );
+  const { width } = useWindowDimensions();
+  // The organiser's moved-tie alert for this tie (audience owner): shown as the notice, and read once shown.
+  const alerts = useApiQuery('alerts', 'list', { audience: 'owner', limit: 20 }, { enabled: teamId !== null });
+  const markRead = useApiMutation('alerts', 'markRead').mutate;
+  const movedAlert =
+    tie === null
+      ? null
+      : (alerts.data?.items
+          .map((a) => (a.body.kind === 'tie_moved' && a.body.tieId === tie.id ? { id: a.id, isRead: a.isRead, from: a.body.from, to: a.body.to } : null))
+          .find((a) => a !== null) ?? null);
+  const unreadMoved = movedAlert && !movedAlert.isRead ? movedAlert.id : null;
+  useEffect(() => {
+    if (unreadMoved) markRead({ alertIds: [unreadMoved] });
+  }, [unreadMoved, markRead]);
 
   const specs: TieMatch[] = tournament.data?.league?.tieMatches ?? [];
   const fee = tournament.data?.categories[0]?.feePaise ?? 0;
@@ -463,6 +496,7 @@ function NextTieView() {
   }
 
   const now = nowFrom(tie?.window, next.dataUpdatedAt);
+  const inCard = width < breakpoints.lg && live?.state === 'open';
   const feeNotice =
     feeState === 'due' || feeState === 'overdue' ? (
       <Notice
@@ -503,9 +537,12 @@ function NextTieView() {
         <View className="lg:flex-row lg:items-start lg:gap-12">
           <View className="w-full gap-3 lg:w-[440px]">
             {feeNotice}
-            {tie.movedFrom ? (
+            {/* Once the tie has started the move no longer matters to the owner. */}
+            {live.state !== 'closed' && (movedAlert || tie.movedFrom) ? (
               <Notice testID="tie-moved">
-                {owner.tie.moved(formatTime(tie.movedFrom.startsAt), formatTime(tie.startsAt))}
+                {movedAlert
+                  ? owner.tie.moved(...slots(movedAlert.from, movedAlert.to))
+                  : owner.tie.moved(formatTime(tie.movedFrom?.startsAt ?? tie.startsAt), formatTime(tie.startsAt))}
               </Notice>
             ) : null}
             <TieCard
@@ -514,6 +551,18 @@ function NextTieView() {
               live={live}
               hasLineup={next.data.lineup !== null}
               now={now}
+              action={
+                inCard ? (
+                  <Button
+                    label={next.data.lineup ? owner.tie.change : owner.tie.pick}
+                    variant="yellow"
+                    size="lg"
+                    fullWidth
+                    onPress={() => router.push('/owner/lineup')}
+                    testID={next.data.lineup ? 'tie-change' : 'tie-pick-lineup'}
+                  />
+                ) : undefined
+              }
             />
             <Text variant="body-sm" tone="muted" className="mt-1" testID="tie-help">
               {owner.tie.help}
@@ -526,6 +575,7 @@ function NextTieView() {
               opponent={opponent.data}
               specs={specs}
               live={live}
+              inCard={inCard}
             />
           </View>
         </View>

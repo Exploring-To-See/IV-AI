@@ -336,7 +336,7 @@ function TournamentGroup({
           {tournament.name}
         </Text>
         <Text variant="meta" tone="muted" className="pb-1">
-          {show === 'live' ? matchesCopy.liveIn(matches.length) : String(matches.length)}
+          {show === 'live' ? matchesCopy.liveIn(matches.length) : matchesCopy.count(matches.length)}
         </Text>
       </View>
       {body}

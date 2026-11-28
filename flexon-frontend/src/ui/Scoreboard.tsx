@@ -34,8 +34,8 @@ export type ScoreboardProps = {
   call: string;
   /** Status line: "Game 2. Sen / Mehta serving, second server". */
   status: string;
-  /** Side on game point (or match point). */
-  gamePoint?: Side | null;
+  /** Side on game point (or match point); `both` at a golden point under rally scoring. */
+  gamePoint?: Side | 'both' | null;
   matchPoint?: boolean;
   /** Set when the match is over. */
   winner?: Side | null;

@@ -1,26 +1,30 @@
 import type { MatchState, ScoringRules } from '@/contract/rules';
 import { initialState } from '@/lib/scoring';
 
-import { embedUrlOf, gamePointOf, isMatchPoint, roundText } from './model';
+import { embedUrlOf, pointFlag, roundText } from './model';
 
 const doubles: ScoringRules = { scoring: 'sideout', target: 11, winBy: 2, bestOf: 3, format: 'doubles', timeoutsPerGame: 2, timeoutSeconds: 60 };
 const singles: ScoringRules = { ...doubles, scoring: 'rally', target: 15, bestOf: 1, format: 'singles' };
 const at = (patch: Partial<MatchState>, rules = doubles): MatchState => ({ ...initialState(rules), ...patch });
 
-describe('gamePointOf', () => {
+describe('pointFlag', () => {
   it('is the serving side at 10 under side-out scoring, never the receiver', () => {
-    expect(gamePointOf(at({ points: [10, 4], server: 0 }), doubles)).toBe(0);
-    expect(gamePointOf(at({ points: [10, 4], server: 1 }), doubles)).toBeNull();
-    expect(gamePointOf(at({ points: [10, 10], server: 0 }), doubles)).toBeNull();
-    expect(gamePointOf(at({ points: [11, 10], server: 0 }), doubles)).toBe(0);
+    expect(pointFlag(at({ points: [10, 4], server: 0 }), doubles).gamePoint).toBe('a');
+    expect(pointFlag(at({ points: [10, 4], server: 1 }), doubles).gamePoint).toBeNull();
+    expect(pointFlag(at({ points: [10, 10], server: 0 }), doubles).gamePoint).toBeNull();
+    expect(pointFlag(at({ points: [11, 10], server: 0 }), doubles).gamePoint).toBe('a');
   });
   it('is either side under rally scoring, and nobody once the match is over', () => {
-    expect(gamePointOf(at({ points: [7, 14], server: 0 }, singles), singles)).toBe(1);
-    expect(gamePointOf(at({ points: [7, 14], server: 0, matchOver: true }, singles), singles)).toBeNull();
+    expect(pointFlag(at({ points: [7, 14], server: 0 }, singles), singles)).toEqual({ gamePoint: 'b', matchPoint: true });
+    expect(pointFlag(at({ points: [7, 14], server: 0, matchOver: true }, singles), singles).gamePoint).toBeNull();
+  });
+  it('is both sides at a golden point under rally scoring', () => {
+    const golden: ScoringRules = { ...singles, winBy: 1, goldenPointAt: 14 };
+    expect(pointFlag(at({ points: [14, 14], server: 0 }, golden), golden).gamePoint).toBe('both');
   });
   it('knows a match point', () => {
-    expect(isMatchPoint(at({ gamesWon: [1, 0] }), 0, doubles)).toBe(true);
-    expect(isMatchPoint(at({ gamesWon: [0, 1] }), 0, doubles)).toBe(false);
+    expect(pointFlag(at({ points: [10, 4], server: 0, gamesWon: [1, 0] }), doubles).matchPoint).toBe(true);
+    expect(pointFlag(at({ points: [10, 4], server: 0, gamesWon: [0, 1] }), doubles).matchPoint).toBe(false);
   });
 });
 

@@ -30,8 +30,10 @@ import {
 } from '@/ui';
 
 import { FollowButton } from './FollowButton';
-import { categoryLine, clockOf, gameOfItem, gamePointOf, gameScore, gamesText, isMatchPoint, sideKey, sideNamesOf, statusLine } from './model';
+import { categoryLine, clockOf, gameOfItem, gameScore, gamesText, pointFlag, sideKey, sideNamesOf, statusLine } from './model';
 import { ScorecardTable, Section, StatCompare, StickyScore, StreamBlock } from './parts';
+import { BeforeMatch } from './BeforeMatch';
+import { RuleEvents } from './RuleEvents';
 import { ShareButton } from './ShareButton';
 import { summarise, type SummaryItem } from './summary';
 import { useConnection } from './useConnection';
@@ -81,7 +83,8 @@ function MatchCentre({ matchId, tab }: { matchId: string; tab: string | null }) 
   const connection = useConnection();
   const query = useApiQuery('matches', 'get', { matchId });
   const match = query.data;
-  const started = match !== undefined && match.status !== 'scheduled';
+  // Called to court is still before the start: the scoreboard waits for the first rally (D-22).
+  const started = match !== undefined && match.status !== 'scheduled' && match.status !== 'called';
   const feed = useWholeFeed(matchId, started);
   const stats = useApiQuery('matches', 'getStats', { matchId }, { enabled: started });
 
@@ -171,8 +174,8 @@ function MatchCentre({ matchId, tab }: { matchId: string; tab: string | null }) 
                         <StatCompare label={matchCopy.sideOuts} a={stats.data.sideOuts[0]} b={stats.data.sideOuts[1]} testID="stat-sideouts" />
                       </View>
                     ) : (
-                      <Text variant="body-sm" tone="muted">
-                        {stats.isError ? matchCopy.error : matchCopy.loading}
+                      <Text variant="body-sm" tone="muted" testID="stats-waiting">
+                        {offline ? matchCopy.backOnline : stats.isError ? matchCopy.error : matchCopy.loading}
                       </Text>
                     )}
                   </Section>
@@ -186,10 +189,10 @@ function MatchCentre({ matchId, tab }: { matchId: string; tab: string | null }) 
                   {stats.data?.durationSeconds ? <Fact label={matchCopy.duration} value={matchCopy.minutes(Math.round(stats.data.durationSeconds / 60))} /> : null}
                 </View>
               </Section>
-              <FeedBlock match={match} items={feed.items} names={names} isPending={feed.isPending} />
+              <FeedBlock match={match} items={feed.items} names={names} isPending={feed.isPending} offline={offline} />
             </View>
           ) : (
-            <View className="hidden min-w-0 flex-1 lg:flex" />
+            <BeforeMatch match={match} names={names} />
           )}
         </View>
       </ScrollView>
@@ -215,7 +218,7 @@ function Header({ match, names, motion, onBoardBottom }: { match: MatchView; nam
   const live = status === 'live';
   const done = status === 'completed';
   const players = match.players.map((side, i) => (side.length > 0 ? side.map((p) => p.name) : [names[i] ?? '—']));
-  const gp = live ? gamePointOf(score, match.rules) : null;
+  const flag = live ? pointFlag(score, match.rules) : { gamePoint: null, matchPoint: false };
   const result = match.result;
   const finalLine = result ? resultSummary(result, names) : null;
   const gameLine = live && score.gameEnded ? matchCopy.gameTo(score.gameEnded.number, names[score.gameEnded.winner], Math.max(...score.gameEnded.score), Math.min(...score.gameEnded.score)) : null;
@@ -239,7 +242,7 @@ function Header({ match, names, motion, onBoardBottom }: { match: MatchView; nam
         </Text>
       </View>
 
-      {status === 'scheduled' ? (
+      {status === 'scheduled' || status === 'called' ? (
         <Upcoming match={match} players={players} />
       ) : (
         <View onLayout={(e) => onBoardBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}>
@@ -253,21 +256,21 @@ function Header({ match, names, motion, onBoardBottom }: { match: MatchView; nam
             server={usesServerNumber(match.rules) ? score.serverNumber : 0}
             call={done || score.matchOver ? matchCopy.final : score.call}
             status={done ? (finalLine ?? matchCopy.final) : statusLine(match, names)}
-            gamePoint={gp === null ? null : sideKey(gp)}
-            matchPoint={gp !== null && isMatchPoint(score, gp, match.rules)}
+            gamePoint={flag.gamePoint}
+            matchPoint={flag.matchPoint}
             winner={result ? sideKey(result.winner) : score.winner === null ? null : sideKey(score.winner)}
             newGame={motion.newGame}
             result={gameLine}
             direction={motion.direction}
           />
-          {/* TODO(rules): show ends, time-outs left and penalties here once the engine returns them. */}
+          <RuleEvents match={match} names={names} />
         </View>
       )}
 
       <View className="mt-4 flex-row flex-wrap items-start gap-2.5">
         <FollowButton matchId={match.id} />
         <Button label={match.tournamentName} variant="slab" size="sm" accessibilityLabel={matchCopy.tournamentLabel(match.tournamentName)} onPress={() => router.push(`/play/t/${match.tournamentId}`)} testID="match-tournament" />
-        {status !== 'scheduled' ? (
+        {status !== 'scheduled' && status !== 'called' ? (
           <ShareButton
             variant="slab"
             testID="match-share"
@@ -302,6 +305,14 @@ function Upcoming({ match, players }: { match: MatchView; players: string[][] })
           </Text>
         </View>
       ))}
+      {match.status === 'called' ? (
+        <View role="status" testID="match-called" className="mt-4 flex-row items-center gap-2.5 bg-ball px-3 py-2.5">
+          <Icon name="whistle" size={20} tone="on-ball" />
+          <Text variant="label-strong" tone="on-ball" className="min-w-0 flex-1">
+            {matchCopy.rules.called(match.court)}
+          </Text>
+        </View>
+      ) : null}
       <Text variant="display-md" tone="ball" className="mt-4" testID="match-starts">
         {matchCopy.startsAt(time, match.court)}
       </Text>
@@ -354,7 +365,7 @@ function MomentumBlock({ items, names }: { items: readonly FeedItem[]; names: re
 
 type Line = { key: string; kind: 'rally' | 'game'; call: string; text: string; outcome?: string; time: string };
 
-function FeedBlock({ match, items, names, isPending }: { match: MatchView; items: readonly FeedItem[]; names: readonly [string, string]; isPending: boolean }) {
+function FeedBlock({ match, items, names, isPending, offline }: { match: MatchView; items: readonly FeedItem[]; names: readonly [string, string]; isPending: boolean; offline: boolean }) {
   const [all, setAll] = useState(false);
   const oldestFirst = useMemo(() => [...items].reverse(), [items]);
   const summaryItems = useMemo(() => summarise(oldestFirst.map((i) => i.event), match.rules, names, { firstServer: match.firstServer }), [oldestFirst, match.rules, match.firstServer, names]);
@@ -372,15 +383,8 @@ function FeedBlock({ match, items, names, isPending }: { match: MatchView; items
         out.push({ rally: oldestFirst.length - 1 - i, line: { key: `${item.event.clientId}-${s.kind}`, kind: 'game', call: s.kind === 'match' ? matchCopy.final : summaryCall(s), text: s.text, time } }),
       );
       const { event, state } = item;
-      out.push({
-        rally: oldestFirst.length - 1 - i,
-        line:
-          event.type === 'rally'
-            ? { key: event.clientId, kind: 'rally', call: state.call, text: matchCopy.rallyTo(names[event.winner]), outcome: state.note ? (matchCopy.outcome as Record<string, string>)[state.note] : undefined, time }
-            : event.type === 'timeout'
-              ? { key: event.clientId, kind: 'rally', call: state.call, text: matchCopy.timeoutBy(names[event.side]), outcome: state.note === 'timeout_refused' ? matchCopy.outcome.timeout_refused : undefined, time }
-              : { key: event.clientId, kind: 'rally', call: state.call, text: matchCopy.otherEvent[event.type] ?? matchCopy.refereeEntry, time },
-      });
+      const before = oldestFirst[i - 1]?.state.points ?? ([0, 0] as const);
+      out.push({ rally: oldestFirst.length - 1 - i, line: feedLine(item, before, names, time) });
     }
     return out;
   }, [oldestFirst, summaryItems, names]);
@@ -401,8 +405,8 @@ function FeedBlock({ match, items, names, isPending }: { match: MatchView; items
   return (
     <Section title={matchCopy.feed} note={matchCopy.newestFirst} testID="match-feed">
       {isPending ? (
-        <Text variant="body-sm" tone="muted" role="status">
-          {matchCopy.loading}
+        <Text variant="body-sm" tone="muted" role="status" testID="feed-waiting">
+          {offline ? matchCopy.backOnline : matchCopy.loading}
         </Text>
       ) : lines.length === 0 ? (
         <Text variant="body-sm" tone="muted">
@@ -422,6 +426,40 @@ function FeedBlock({ match, items, names, isPending }: { match: MatchView; items
       ) : null}
     </Section>
   );
+}
+
+/** One feed row for one event of the log: rallies, time-outs with their kind, penalties with the point change. */
+function feedLine(item: FeedItem, before: readonly [number, number], names: readonly [string, string], time: string): Line {
+  const { event, state } = item;
+  const base = { key: event.clientId, kind: 'rally' as const, call: state.call, time };
+  switch (event.type) {
+    case 'rally':
+      return { ...base, text: matchCopy.rallyTo(names[event.winner]), outcome: state.note ? (matchCopy.outcome as Record<string, string>)[state.note] : undefined };
+    case 'timeout': {
+      const kind = matchCopy.rules.timeoutKind[event.kind ?? 'standard'] ?? matchCopy.timeoutBy(names[event.side]);
+      return { ...base, text: matchCopy.timeoutOf(kind, names[event.side]), outcome: state.note === 'timeout_refused' ? matchCopy.outcome.timeout_refused : undefined };
+    }
+    case 'penalty': {
+      const applied = state.penalties[state.penalties.length - 1]?.applied ?? event.level;
+      const label = matchCopy.rules.penalty[applied] ?? matchCopy.otherEvent.penalty ?? '';
+      const [a, b] = state.points;
+      const changed = a !== before[0] || b !== before[1];
+      const gainer = a > before[0] ? 0 : b > before[1] ? 1 : null;
+      return {
+        ...base,
+        text: matchCopy.penaltyBy(label, names[event.side], event.reason),
+        outcome: changed ? (gainer === null ? matchCopy.rules.scoreChange(a, b) : matchCopy.rules.pointChange(names[gainer], a, b)) : undefined,
+      };
+    }
+    case 'retirement':
+      return { ...base, text: matchCopy.retiredBy(names[event.side]) };
+    case 'game_forfeit':
+      return { ...base, text: matchCopy.forfeitBy(matchCopy.rules.timeoutKind.standard === '' ? '' : matchCopy.outcomeLabel.game_forfeit ?? '', names[event.side]) };
+    case 'match_forfeit':
+      return { ...base, text: matchCopy.forfeitBy(matchCopy.outcomeLabel.match_forfeit ?? '', names[event.side]) };
+    default:
+      return { ...base, text: matchCopy.otherEvent[event.type] ?? matchCopy.refereeEntry };
+  }
 }
 
 /** The score a summary line shows in the call column, its side's points first. */

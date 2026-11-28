@@ -8,6 +8,7 @@ import { Ball, BallTexture } from './art/Ball';
 import { CourtPerspective } from './art/CourtPerspective';
 import { Button } from './Button';
 import { cx } from './cx';
+import { PressScale } from './motion/PressScale';
 import { LivePill } from './Tag';
 import { Text } from './Text';
 
@@ -39,16 +40,19 @@ export type HeroProps = {
   body: string;
   primary: HeroAction;
   secondary?: HeroAction;
+  /** A live match to open, shown as a static link at the court's right edge: "Court 1, live" (APPROVED weak spot 1). */
+  liveLink?: HeroAction;
   testID?: string;
 };
 
 /**
  * The big blue hero: condensed headline with the holed ball, Live pill and day
- * line, two pills, and the perspective court at its foot with a ball resting on
- * it. Static by design (D-19): no brand moment, no rally animation; the Live
+ * line, two pills, and the perspective court at its foot. Only the brand ball is
+ * drawn; when a match is live, a static link to it sits at the court's right
+ * edge. Static by design (D-19): no brand moment, no rally animation; the Live
  * pill's dot is the only thing that moves.
  */
-export function Hero({ lines, title, kicker, live = true, body, primary, secondary, testID }: HeroProps) {
+export function Hero({ lines, title, kicker, live = true, body, primary, secondary, liveLink, testID }: HeroProps) {
   const { width: vw } = useWindowDimensions();
   const isWeb = Platform.OS === 'web';
   const fontSize = heroFontSize(vw);
@@ -68,7 +72,23 @@ export function Hero({ lines, title, kicker, live = true, body, primary, seconda
       <View aria-hidden pointerEvents="none" className={cx('absolute', isWeb ? web.tex : undefined)} style={nativeTex}>
         <BallTexture />
       </View>
-      <CourtPerspective fit="hero" ball={{ x: 9, d: 11 }} />
+      <CourtPerspective fit="hero" ball={null} />
+      {liveLink ? (
+        <View className="absolute bottom-2 right-4 z-10 md:right-6 lg:bottom-4 lg:right-8">
+          <PressScale
+            role="link"
+            accessibilityLabel={liveLink.label}
+            onPress={liveLink.onPress}
+            testID={testID ? `${testID}-live-link` : undefined}
+            className="min-h-[44px] flex-row items-center gap-2 rounded-pill bg-court-deep px-3.5"
+          >
+            <View aria-hidden className="h-2 w-2 rounded-full bg-live-fill" />
+            <Text variant="label-strong" tone="on-court" className="text-[14px] underline">
+              {liveLink.label}
+            </Text>
+          </PressScale>
+        </View>
+      ) : null}
 
       <View className={cx('w-full max-w-content self-center px-4 pt-5 md:px-6 md:pt-9 lg:px-8 lg:pt-10', isWeb ? web.inner : undefined)} style={nativeInner}>
         <View className="flex-row flex-wrap items-center gap-2.5">

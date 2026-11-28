@@ -62,6 +62,8 @@ export const owner = {
     sub: (team: string, league: string) => `${team}, ${league}`,
     moved: (from: string, to: string) =>
       `The organiser moved this tie from ${from} to ${to}. Your lineup window moved with it.`,
+    /** "3:00 PM on Court 2": a slot of the moved-tie alert when the court changed too. */
+    slot: (time: string, court: number) => `${time} on Court ${court}`,
     none: 'No tie is scheduled for your team. The organiser sets the fixtures.',
     vs: 'v',
     ringCaption: { open: 'left to submit', notOpen: (at: string) => `from ${at}`, closed: 'closed' },
@@ -87,6 +89,8 @@ export const owner = {
       openNow: 'Open now',
       open: 'Open',
       openNowNote: 'You can submit or change',
+      wasOpen: 'Was open',
+      span: (from: string, to: string) => `${from} to ${to}`,
       closes: 'Closes',
       closesNote: (at: string) => `${at}, the lineup then stands`,
       closed: 'Closed',
@@ -166,7 +170,7 @@ export const owner = {
     playsIn: { mens: 'Men’s and mixed', womens: 'Women’s and mixed' },
     inLineup: 'In lineup',
     waiting: 'Invite waiting',
-    tapToEdit: 'Tap to edit',
+    editHint: 'Edit player',
     add: 'Add player',
     addNote: 'Invite on WhatsApp',
     edit: (name: string) => `Edit ${name}`,
@@ -207,7 +211,7 @@ export const owner = {
 
   fixtures: {
     title: 'Fixtures',
-    sub: 'Swipe through your season.',
+    sub: 'Your season, tie by tie.',
     season: 'Season',
     v: (team: string) => `v ${team}`,
     tbd: 'To be decided',
@@ -250,6 +254,7 @@ export const owner = {
     receipts: 'Receipts',
     noReceipts: 'No payments yet.',
     receipt: 'Receipt',
+    team: 'Team',
     invoice: 'GST invoice',
     line: (date: string, method: string) => `${date}, ${method}`,
     methods: { upi: 'UPI', card: 'Card', netbanking: 'Net banking', desk: 'At the desk' },

@@ -1,10 +1,10 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { ScrollView, View } from 'react-native';
+import { Image, ScrollView, View } from 'react-native';
 
 import { useApiQuery } from '@/api/hooks';
 import { play } from '@/copy/play';
 import { formatDate, formatDateRange } from '@/lib/format';
-import { CourtTopDown, Tabs, Tag, Text, useHydrated, type TabItem } from '@/ui';
+import { CourtTopDown, Tabs, Tag, Text, useHydrated, webStyle, type TabItem } from '@/ui';
 
 import { formatTime, tileStatus } from './shared/format';
 import type { TournamentView } from './shared/types';
@@ -34,7 +34,15 @@ function Header({ t }: { t: TournamentView }) {
   return (
     <View testID="tournament-header">
       <View className="relative h-[132px] overflow-hidden bg-court-deep md:h-[168px]">
-        <CourtTopDown crop={t.status === 'live' ? 'close' : 'full'} />
+        {t.coverPhoto ? (
+          <Image testID="tournament-cover" source={{ uri: t.coverPhoto.url }} resizeMode="cover" className="absolute inset-0 h-full w-full" accessibilityIgnoresInvertColors />
+        ) : null}
+        {t.coverPhoto ? (
+          // Keeps the date stamp readable over any photo.
+          <View aria-hidden pointerEvents="none" className="absolute inset-0" style={webStyle({ backgroundImage: 'linear-gradient(to bottom, transparent 35%, rgb(var(--color-slab) / 0.72))' })} />
+        ) : (
+          <CourtTopDown crop={t.status === 'live' ? 'close' : 'full'} />
+        )}
         <View className="absolute left-4 top-3 z-10 md:left-6 lg:left-8">
           <Tag label={status.label} tone={status.tone} raised />
         </View>
@@ -94,12 +102,8 @@ function Loaded({ t, tabParam }: { t: TournamentView; tabParam: string | null })
       <ScrollView testID="tournament-scroll" className="flex-1" contentContainerClassName="pb-10">
         <Header t={t} />
         <Wrap className="mt-5">
-          <View className="-mx-4 overflow-hidden md:mx-0">
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="min-w-full px-4 md:px-0">
-              <View className="min-w-full flex-1">
-                <Tabs testID="tournament-tabs" accessibilityLabel={play.tournament.tabsLabel} items={items} value={tab} onChange={(next) => router.setParams({ tab: next })} />
-              </View>
-            </ScrollView>
+          <View className="-mx-4 md:mx-0">
+            <Tabs testID="tournament-tabs" accessibilityLabel={play.tournament.tabsLabel} items={items} value={tab} onChange={(next) => router.setParams({ tab: next })} />
           </View>
           <View className="pt-5">
             {tab === 'overview' ? <Overview t={t} /> : null}

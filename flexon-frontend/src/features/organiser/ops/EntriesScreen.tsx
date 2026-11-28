@@ -9,7 +9,7 @@ import { View } from 'react-native';
 
 import { useApiInfiniteQuery, useApiMutation, useApiQuery, type ApiFailure } from '@/api/hooks';
 import { orgOps } from '@/copy/organiser-ops';
-import { formatDate } from '@/lib/format';
+import { formatDate, formatTime } from '@/lib/format';
 import { formatInr } from '@/lib/money';
 import { Button, Checkbox, Empty, Field, KV, ProgressBar, Screen, SectionHead, Select, Sheet, Tabs, Tag, Text, useHydrated } from '@/ui';
 
@@ -182,21 +182,40 @@ function ConfirmedTab({ scope, onNotice }: { scope: string | undefined; onNotice
   const list = useApiInfiniteQuery('entries', 'list', { tournamentId: scope, status: 'confirmed', limit: 25 });
   const notify = useApiMutation('alerts', 'notify');
   const sel = useSelection();
+  const [limited, setLimited] = useState<{ count: number; retryAt: string | null } | null>(null);
   const items: EntryView[] = list.data?.pages.flatMap((p) => p.items) ?? [];
   const resend = async () => {
     let sent = 0;
+    let held = 0;
+    let retryAt: string | null = null;
     for (const id of sel.ids) {
-      const ok = await notify.mutateAsync({ kind: 'entry_confirmation', entryId: id, channel: 'whatsapp' }).then(() => true, () => false);
-      if (ok) sent += 1;
+      // SEC-14: the API limits resends; a refused one is reported with the time it may be sent again.
+      const out = await notify.mutateAsync({ kind: 'entry_confirmation', entryId: id, channel: 'whatsapp' }).then(
+        () => 'sent' as const,
+        (e: ApiFailure) => {
+          if (e.code !== 'rate_limited') return 'failed' as const;
+          const at = e.params?.retryAt;
+          if (typeof at === 'string' && (!retryAt || at > retryAt)) retryAt = at;
+          return 'limited' as const;
+        },
+      );
+      if (out === 'sent') sent += 1;
+      if (out === 'limited') held += 1;
     }
     sel.clear();
-    onNotice(orgOps.entries.messaged(sent));
+    setLimited(held ? { count: held, retryAt } : null);
+    onNotice(orgOps.entries.messaged(sent), held ? 'live' : 'ok');
   };
   return (
     <Loadable isPending={list.isPending} error={list.error} onRetry={() => void list.refetch()} loading={orgOps.entries.loading} failed={orgOps.entries.error} testID="confirmed">
       <BatchBar count={sel.ids.length} onClear={sel.clear}>
         <Button label={orgOps.entries.message} variant="yellow" size="sm" loading={notify.isPending} onPress={() => void resend()} testID="batch-message" />
       </BatchBar>
+      {limited ? (
+        <Text variant="label" tone="live" role="alert" className="mb-3" testID="resend-limited">
+          {orgOps.entries.coolDown(limited.count, limited.retryAt ? formatTime(limited.retryAt) : null)}
+        </Text>
+      ) : null}
       {items.length === 0 ? (
         <Empty icon="list" message={orgOps.entries.noConfirmed} />
       ) : (

@@ -42,7 +42,10 @@ export const kit = {
     otpDigit: (n: number, of: number) => `Digit ${n} of ${of}`,
   },
   date: {
-    placeholder: 'YYYY-MM-DD',
+    /** Indian order everywhere (D/M/Y). */
+    placeholder: 'DD/MM/YYYY',
+    choose: 'Choose a date',
+    months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as readonly string[],
   },
   select: {
     placeholder: 'Choose one',
@@ -69,6 +72,7 @@ export const kit = {
   },
   hero: {
     ball: 'Pickleball',
+    courtLive: (court: number) => `Court ${court}, live`,
   },
   score: {
     serving: (team: string, server: '' | 'first' | 'second') =>

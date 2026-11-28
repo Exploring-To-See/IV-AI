@@ -14,7 +14,7 @@ export type SegProps<T extends string> = {
   testID?: string;
 };
 
-/** A segmented pill control: equal segments on a surface track, a white thumb slides to the choice. */
+/** A segmented pill control: equal segments on a surface track, a thumb with a control outline (3:1 on the track in both themes) slides to the choice. */
 export function Seg<T extends string>({ options, value, onChange, accessibilityLabel, testID }: SegProps<T>) {
   const index = Math.max(
     0,
@@ -31,7 +31,7 @@ export function Seg<T extends string>({ options, value, onChange, accessibilityL
         index={index}
         count={options.length}
         trackClassName="top-1 bottom-1 left-1 right-1"
-        className="rounded-pill bg-bg shadow-sm"
+        className="rounded-pill border-control border-outline bg-bg shadow-sm"
         testID={testID ? `${testID}-thumb` : undefined}
       />
       {options.map((option) => {

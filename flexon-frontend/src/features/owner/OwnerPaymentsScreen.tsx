@@ -10,12 +10,13 @@ import { View } from 'react-native';
 import { useApiMutation, useApiQuery } from '@/api/hooks';
 import { owner } from '@/copy/owner';
 import type { Order } from '@/contract';
-import { InvoiceSheet, ReceiptSheet } from '@/features/play/account/PaperSheets';
+import { InvoiceSheet } from '@/features/play/account/PaperSheets';
 import { Checkout } from '@/features/play/entry/Checkout';
 import { formatDate } from '@/lib/format';
 import { formatInr } from '@/lib/money';
 import { Button, Empty, Screen, SectionHead, Tag, Text, Toast, useHydrated } from '@/ui';
 
+import { OwnerReceiptSheet } from './OwnerReceiptSheet';
 import { OwnerGate } from './OwnerShell';
 import { Failed, Loading, PageTitle } from './parts';
 import { useOwnerTeam } from './useOwner';
@@ -183,7 +184,7 @@ function PaymentsView() {
             )}
           </View>
         </View>
-        {receipt ? <ReceiptSheet paymentId={receipt} onClose={close} /> : null}
+        {receipt ? <OwnerReceiptSheet paymentId={receipt} onClose={close} /> : null}
         {invoice ? <InvoiceSheet paymentId={invoice} onClose={close} /> : null}
         {order ? (
           <Checkout

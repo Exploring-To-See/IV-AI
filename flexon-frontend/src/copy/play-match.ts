@@ -28,6 +28,7 @@ export const matchesCopy = {
   startsAt: (time: string) => time,
   tbd: 'To be decided',
   liveIn: (n: number) => `${n} live`,
+  count: (n: number) => (n === 1 ? '1 match' : `${n} matches`),
 };
 
 export const roundCopy = {
@@ -58,7 +59,48 @@ export const matchCopy = {
   gameStatus: (game: number, serving: string) => `Game ${game}. ${serving}`,
   wonLine: (line: string) => line,
   gameTo: (game: number, name: string, a: number, b: number) => `Game ${game} to ${name}, ${pair(a, b)}`,
-  // TODO(rules): ends, time-outs left and penalties join the status line when the engine returns them.
+  // rule events (PLAY-042)
+  rules: {
+    serving: (server: string, receiver: string) => `Serving: ${server}. Receiving: ${receiver}.`,
+    servingLabel: 'Serving',
+    receivingLabel: 'Receiving',
+    timeoutsLeft: (a: string, na: number, b: string, nb: number) => `Time-outs left: ${a} ${na}, ${b} ${nb}`,
+    timeoutKind: {
+      standard: 'Time-out',
+      medical: 'Medical time-out',
+      referee: 'Referee time-out',
+      equipment: 'Equipment time-out',
+      end_change: 'Change of ends',
+      between_games: 'Break between games',
+    } as Record<string, string>,
+    timeoutOn: (kind: string, side: string) => `${kind}, ${side}`,
+    clockLeft: (clock: string) => `${clock} left`,
+    clockOver: 'Time is up',
+    clockReferee: 'The referee decides when play goes on',
+    changeEnds: 'Change of ends due',
+    penalty: {
+      verbal: 'Verbal warning',
+      technical_warning: 'Technical warning',
+      technical_foul: 'Technical foul',
+      game_forfeit: 'Game forfeit for conduct',
+      match_forfeit: 'Match forfeit for conduct',
+    } as Record<string, string>,
+    penaltyLine: (label: string, side: string, game: number, reason: string) => `${label}, ${side}, game ${game}: ${reason}`,
+    pointChange: (side: string, a: number, b: number) => `Point to ${side}, ${pair(a, b)}`,
+    scoreChange: (a: number, b: number) => `Score now ${pair(a, b)}`,
+    penaltiesTitle: 'Warnings and fouls',
+    called: (court: number) => `Called to Court ${court}. Players, go to the court now.`,
+    suspended: (reason: string) => `Play is suspended: ${reason}`,
+    suspendedNote: 'The score is kept and play goes on from here.',
+  },
+  outcomeLabel: {
+    played: '',
+    retired: 'Retired',
+    game_forfeit: 'Game forfeit',
+    match_forfeit: 'Match forfeit',
+    walkover: 'Walkover',
+    withdrawn: 'Withdrawn',
+  } as Record<string, string>,
   // upcoming
   startsAt: (time: string, court: number) => `Starts at ${time} on Court ${court}`,
   startsNote: 'The scoreboard, the stream and the stats appear here when the referee starts the match.',
@@ -110,7 +152,10 @@ export const matchCopy = {
   // feed
   rallyTo: (name: string) => `Rally to ${name}.`,
   timeoutBy: (name: string) => `Time-out, ${name}.`,
-  // TODO(rules): the engines are adding these events; the feed names them until it can say more.
+  timeoutOf: (kind: string, name: string) => `${kind}, ${name}.`,
+  penaltyBy: (label: string, name: string, reason: string) => `${label}, ${name}: ${reason}.`,
+  retiredBy: (name: string) => `${name} retired.`,
+  forfeitBy: (what: string, name: string) => `${what} forfeited by ${name}.`,
   otherEvent: {
     setup: 'Toss and first serve set.',
     game_setup: 'Next game set up.',
@@ -149,6 +194,12 @@ export const matchCopy = {
   shareLive: (a: string, b: string, call: string, tournament: string) => `Live: ${a} v ${b}, ${call}. ${tournament} on FLEXON PLAY`,
   cardFooter: 'FLEXON PLAY',
   offline: 'You are offline. The score shows the last one received.',
+  backOnline: 'Shows when you are back online.',
+  // before the match (lg right pane)
+  before: 'Before the match',
+  players: 'Players',
+  playerLine: (rating: string, rate: number) => `Flexon rating ${rating}, win rate ${rate}%`,
+  form: 'Last five results',
 };
 
 export const entryStatusCopy: Record<EntryState, string> = {

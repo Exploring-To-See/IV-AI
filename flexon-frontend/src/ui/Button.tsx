@@ -62,6 +62,8 @@ export type ButtonProps = {
   disabled?: boolean;
   loading?: boolean;
   fullWidth?: boolean;
+  /** Where a button that is not full width sits on the cross axis of its row: `start` (default) or `center` (the top bar). */
+  align?: 'start' | 'center';
   /** Spoken label when it differs from the visible one. */
   accessibilityLabel?: string;
   accessibilityHint?: string;
@@ -80,6 +82,7 @@ export function Button({
   disabled = false,
   loading = false,
   fullWidth = false,
+  align = 'start',
   accessibilityLabel,
   accessibilityHint,
   className,
@@ -105,7 +108,7 @@ export function Button({
         'flex-row items-center justify-center rounded-pill',
         sizes[size].box,
         on ? 'bg-paper' : box[variant],
-        fullWidth ? 'w-full' : 'self-start',
+        fullWidth ? 'w-full' : align === 'center' ? 'self-center' : 'self-start',
         disabled ? 'opacity-[0.38]' : undefined,
         className,
       )}

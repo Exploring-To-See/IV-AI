@@ -330,7 +330,8 @@ function LineupView() {
           <Button
             label={owner.lineup.submit}
             variant="primary"
-            disabled={!open}
+            disabled={!open || left > 0}
+            accessibilityHint={left > 0 ? owner.lineup.toGo(left) : undefined}
             loading={submit.isPending}
             onPress={() => void send()}
             testID="lineup-submit"

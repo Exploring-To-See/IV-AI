@@ -90,6 +90,13 @@ export const matchHref = (id: string) => `/play/match/${id}` as Href;
 export const playerHref = (id: string) => `/play/p/${id}` as Href;
 export const enterHref = (id: string) => `/play/enter/${id}` as Href;
 
+/** The live match on the lowest court of a tournament, for the hero's "Court 1, live" link. */
+export function firstLiveCourt(items: readonly Pick<MatchView, 'id' | 'court' | 'status' | 'tournamentId'>[], tournamentId: string): { id: string; court: number } | null {
+  const live = items.filter((m) => m.status === 'live' && m.tournamentId === tournamentId).sort((a, b) => a.court - b.court);
+  const first = live[0];
+  return first ? { id: first.id, court: first.court } : null;
+}
+
 /** Everything a tournament tile shows, from the API's tournament. */
 export function tileProps(t: TournamentView, onPress: () => void, onEnter: () => void): TournamentTileProps {
   const dates = formatDateRange(t.startsOn, t.endsOn);
@@ -102,6 +109,7 @@ export function tileProps(t: TournamentView, onPress: () => void, onEnter: () =>
     status: tileStatus(t),
     stamp: t.status === 'live' && t.day ? { dayOfEvent: String(t.day.number) } : { day: day ?? '', month: month ?? '' },
     art: t.status === 'live' ? 'perspective' : t.type === 'league' ? 'close' : 'full',
+    cover: t.coverPhoto?.url,
     places: open && t.places.max > 0 ? t.places.taken / t.places.max : undefined,
     placesLabel: open ? placesLine(t) : t.status === 'live' && t.day ? play.day.ofEvent(t.day.number, t.day.of) : undefined,
     cta: lowest ? { label: lowest.offer === 'waitlist' ? play.tournaments.waitlist : play.tournaments.enter(fee(lowest.feeFromPaise, lowest.feeUnit)), onPress: onEnter } : undefined,

@@ -3,11 +3,13 @@ import { useCallback } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { useApiQuery, useChannel, useFollows } from '@/api/hooks';
+import { kit } from '@/copy/en';
 import { play } from '@/copy/play';
 import { pairName } from '@/lib/format';
 import {
   Avatar,
   Band,
+  Button,
   Empty,
   FormSquares,
   Hero,
@@ -23,7 +25,7 @@ import {
 } from '@/ui';
 
 import { LiveMatchCard, LiveMatchRow, LiveTournamentTile, RailOrGrid } from './shared/cards';
-import { formatDate, formatDateRange, heroLines, pickHeroTournament, placesLine, playerHref, tournamentHref, winRate } from './shared/format';
+import { firstLiveCourt, formatDate, formatDateRange, heroLines, matchHref, pickHeroTournament, placesLine, playerHref, tournamentHref, winRate } from './shared/format';
 import type { PlayerView, TournamentView } from './shared/types';
 import { ErrorState, Skeleton, Wrap } from './shared/ui';
 
@@ -41,9 +43,12 @@ function StatusListener({ tournamentId, onChange }: { tournamentId: string; onCh
 
 function PlayHero({ tournaments }: { tournaments: readonly TournamentView[] }) {
   const router = useRouter();
+  // The same read as "On court now" below, so it is one request.
+  const live = useApiQuery('matches', 'list', { status: 'live', limit: 20 });
   const pick = pickHeroTournament(tournaments);
   if (!pick) return null;
   const t = pick.tournament;
+  const court = pick.live ? firstLiveCourt(live.data?.items ?? [], t.id) : null;
   const day = t.day ? play.day.ofEvent(t.day.number, t.day.of) : formatDateRange(t.startsOn, t.endsOn);
   return (
     <Hero
@@ -55,6 +60,7 @@ function PlayHero({ tournaments }: { tournaments: readonly TournamentView[] }) {
       body={pick.live ? play.home.heroLiveBody(t.venue.name) : play.home.heroUpcomingBody(t.venue.name, placesLine(t) ?? '')}
       primary={pick.live ? { label: play.home.liveMatches, onPress: () => router.push('/play/matches') } : { label: play.tournament.enter, onPress: () => router.push(`/play/enter/${t.id}` as Href) }}
       secondary={{ label: play.home.tournamentPage, onPress: () => router.push(tournamentHref(t.id)) }}
+      liveLink={court ? { label: kit.hero.courtLive(court.court), onPress: () => router.push(matchHref(court.id)) } : undefined}
     />
   );
 }
@@ -379,6 +385,20 @@ export function PlayHomeScreen() {
             {play.shell.roleLogin}
           </Text>
           <TextLink label={play.shell.roleLoginLink} onPress={() => router.push('/play/login')} testID="role-login" />
+        </View>
+      </Wrap>
+      {/* Below 1024 px the side rail with the FLEXON pillars is hidden: the same links close the page. */}
+      <Wrap className="pt-6 lg:hidden">
+        <View role="navigation" accessibilityLabel={play.shell.pillars} testID="play-pillars" className="border-t border-line pt-5">
+          <Text variant="label-strong" tone="muted" className="mb-2.5 text-center">
+            {play.shell.moreFromFlexon}
+          </Text>
+          <View className="flex-row flex-wrap justify-center gap-2">
+            <Button label={play.shell.pillarNames.home} icon="home" variant="outline" size="sm" onPress={() => router.navigate('/')} testID="play-flexon-home" />
+            <Button label={play.shell.pillarNames.builds} variant="secondary" size="sm" onPress={() => router.navigate('/builds')} />
+            <Button label={play.shell.pillarNames.events} variant="secondary" size="sm" onPress={() => router.navigate('/events')} />
+            <Button label={play.shell.pillarNames.venues} variant="secondary" size="sm" onPress={() => router.navigate('/venues')} />
+          </View>
         </View>
       </Wrap>
     </ScrollView>

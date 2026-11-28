@@ -15,11 +15,12 @@ import type { QueueStatus } from '@/api/hooks';
 
 // ---------- header ----------
 
-export type HeaderProps = { title: string; sub: string; status: QueueStatus | null; onMenu: () => void; menuLabel: string };
+export type HeaderProps = { title: string; sub: string; status: QueueStatus | null; onMenu: () => void; menuLabel: string; extra?: ReactNode };
 
-const statusText: Record<QueueStatus, string> = { online: copy.online, offline: copy.offline, syncing: copy.syncing, synced: copy.synced, conflict: copy.offline };
+// A conflict is only known from the backend's answer, so the device is online then (REF-008).
+const statusText: Record<QueueStatus, string> = { online: copy.online, offline: copy.offline, syncing: copy.syncing, synced: copy.synced, conflict: copy.online };
 
-export function Header({ title, sub, status, onMenu, menuLabel }: HeaderProps) {
+export function Header({ title, sub, status, onMenu, menuLabel, extra }: HeaderProps) {
   return (
     <View className="min-h-[56px] flex-row items-center gap-1.5 border-b border-slab-line py-1 pl-1.5 pr-3 md:pl-4 md:pr-6" testID="ref-header">
       <Pressable role="button" accessibilityLabel={menuLabel} onPress={onMenu} className="h-11 w-11 items-center justify-center rounded-full" testID="ref-menu">
@@ -33,9 +34,10 @@ export function Header({ title, sub, status, onMenu, menuLabel }: HeaderProps) {
           {sub}
         </Text>
       </View>
+      {extra}
       {status ? (
         <ConnectionPill
-          online={status === 'online' || status === 'synced'}
+          online={status === 'online' || status === 'synced' || status === 'conflict'}
           label={statusText[status]}
           accessibilityLabel={copy.connection(statusText[status])}
           testID="ref-connection"
@@ -112,9 +114,8 @@ export function Strip({ tone, icon, text, action, onAction, onDismiss, testID, c
 
 export type ZoneLayout = 'stack' | 'row';
 
-/** The points size for the zone's height: big enough to read at arm's length in sunlight. */
-function pointsClass(height: number, layout: ZoneLayout): string {
-  const room = layout === 'stack' ? height * 0.62 : height * 0.42;
+/** The points size for the room the digit has: big enough to read at arm's length in sunlight. */
+function pointsClass(room: number): string {
   if (room >= 200) return 'text-[200px] leading-[184px]';
   if (room >= 148) return 'text-[148px] leading-[136px]';
   if (room >= 112) return 'text-[112px] leading-[104px]';
@@ -145,6 +146,8 @@ export type ZoneProps = {
   /** Match over: the winner stays lit, the loser dims. */
   result: 'won' | 'lost' | null;
   disabled: boolean;
+  /** Another device or tab holds the scorer: the zone dims and says so (REF-012). */
+  readOnly?: boolean;
   direction: RollDirection;
   onPress: () => void;
   testID: string;
@@ -158,7 +161,48 @@ export function Zone(p: ZoneProps) {
   const stack = p.layout === 'stack';
   // Short zones (a phone on its side) keep names beside the points, as on a phone held upright.
   const inline = stack || (height > 0 && height < 320);
+  // Court lines only where they cannot cross a name or the digit: none on a short zone, and the
+  // content keeps to the back court, away from the kitchen line (critique items 5).
+  const lines = !(height > 0 && height < 220);
+  const room = stack ? (lines ? Math.min(height * 0.62, height * 0.73 - 24) : height * 0.62) : inline ? height * 0.62 : Math.min(height * 0.42, height / 2 - 24);
+  const area = !lines ? 'inset-0' : stack ? (first ? 'left-0 right-0 top-0 bottom-[27%]' : 'left-0 right-0 bottom-0 top-[27%]') : first ? 'bottom-0 top-0 left-0 right-[27%]' : 'bottom-0 top-0 left-[27%] right-0';
   const transition = { transitionProperty: 'backgroundColor', transitionDuration: reduced ? 0 : motion.duration.medium, transitionTimingFunction: cssEasing.out } as const;
+  const names = (
+    <View className={cx('min-w-0', inline ? 'flex-1 pr-2' : 'items-center')}>
+      {p.names.map((name, i) => {
+        const serves = p.servingPlayer === i;
+        const off = p.offCourt.includes(i);
+        return (
+          <View key={name + i} className={cx('flex-row items-center gap-2', !inline && 'justify-center')}>
+            <Text variant="body-strong" tone="on-court" numberOfLines={1} className={cx('min-w-0 flex-shrink text-[17px] leading-[22px] md:text-[20px] md:leading-[26px]', off && 'line-through opacity-60')}>
+              {name}
+            </Text>
+            {serves ? (
+              <AnimatedView
+                key={`${p.testID}-${i}`}
+                testID={`${p.testID}-ball`}
+                style={reduced ? undefined : { animationName: ballIn, animationDuration: motion.duration.medium, animationTimingFunction: cssEasing.spring }}
+              >
+                <ServeDot size={14} />
+              </AnimatedView>
+            ) : null}
+          </View>
+        );
+      })}
+      <Text variant="label" tone="on-court-muted" className="mt-1 min-h-[18px] text-[13px]" numberOfLines={1} testID={`${p.testID}-status`}>
+        {p.status}
+      </Text>
+      <View className={cx('mt-1.5 flex-row items-center gap-1.5', !inline && 'justify-center')} testID={`${p.testID}-games`}>
+        <Text variant="meta" tone="on-court-muted" className="mr-0.5 text-[12px] leading-[14px]">
+          {copy.games}
+        </Text>
+        {Array.from({ length: p.gamesNeeded }, (_, i) => (
+          <View key={i} className={cx('h-3 w-3 rounded-full', i < p.gamesWon ? 'bg-ball' : 'border-2 border-on-court-muted')} />
+        ))}
+      </View>
+    </View>
+  );
+  const digit = <RollingNumber value={p.points} direction={p.direction} variant="score" tone="on-court" textClassName={pointsClass(room)} clipPad={6} testID={`${p.testID}-points`} />;
   return (
     <PressScale
       testID={p.testID}
@@ -169,12 +213,12 @@ export function Zone(p: ZoneProps) {
       onPress={p.onPress}
       scaleTo={0.985}
       onLayout={(e: LayoutChangeEvent) => setHeight(e.nativeEvent.layout.height)}
-      className={cx('relative min-h-[88px] flex-1 overflow-hidden', p.result === 'lost' && 'opacity-60')}
+      className={cx('relative min-h-[88px] flex-1 overflow-hidden', (p.result === 'lost' || p.readOnly) && 'opacity-60')}
       style={{ touchAction: 'manipulation', userSelect: 'none' } as object}
     >
       <AnimatedView aria-hidden className={cx('absolute inset-0', lit ? 'bg-court' : 'bg-zone-b')} style={transition} />
       {/* court lines: the kitchen line near the net and the centre line to the baseline */}
-      {stack ? (
+      {!lines ? null : stack ? (
         <>
           <View aria-hidden className={cx('absolute left-0 right-0 h-0.5 bg-court-line opacity-40', first ? 'bottom-[27%]' : 'top-[27%]')} />
           <View aria-hidden className={cx('absolute left-1/2 w-0.5 bg-court-line opacity-40', first ? 'bottom-[27%] top-0' : 'bottom-0 top-[27%]')} />
@@ -182,10 +226,10 @@ export function Zone(p: ZoneProps) {
       ) : (
         <>
           <View aria-hidden className={cx('absolute bottom-0 top-0 w-0.5 bg-court-line opacity-40', first ? 'right-[27%]' : 'left-[27%]')} />
-          <View aria-hidden className={cx('absolute top-1/2 h-0.5 bg-court-line opacity-40', first ? 'left-0 right-[27%]' : 'left-[27%] right-0')} />
+          {inline ? null : <View aria-hidden className={cx('absolute top-1/2 h-0.5 bg-court-line opacity-40', first ? 'left-0 right-[27%]' : 'left-[27%] right-0')} />}
         </>
       )}
-      <View aria-hidden pointerEvents="none" className={cx('absolute inset-0 border-[3px]', lit ? 'border-ball' : 'border-slab-line')} />
+      <View aria-hidden pointerEvents="none" className={cx('absolute inset-0 border-[3px]', lit ? 'border-ball' : 'border-zone-edge')} />
       {p.disabled ? null : (
         <Text
           aria-hidden
@@ -196,52 +240,28 @@ export function Zone(p: ZoneProps) {
           {copy.zoneHint}
         </Text>
       )}
-      <View
-        aria-hidden
-        pointerEvents="none"
-        className={cx('absolute inset-0', inline ? 'flex-row items-center pl-[18px] pr-3' : 'items-center justify-center gap-2 px-4')}
-      >
-        <View className={cx('min-w-0', inline ? 'flex-1 pr-2' : 'items-center')}>
-          {p.names.map((name, i) => {
-            const serves = p.servingPlayer === i;
-            const off = p.offCourt.includes(i);
-            return (
-              <View key={name + i} className={cx('flex-row items-center gap-2', !inline && 'justify-center')}>
-                <Text variant="body-strong" tone="on-court" numberOfLines={1} className={cx('min-w-0 flex-shrink text-[17px] leading-[22px] md:text-[20px] md:leading-[26px]', off && 'line-through opacity-60')}>
-                  {name}
-                </Text>
-                {serves ? (
-                  <AnimatedView
-                    key={`${p.testID}-${i}`}
-                    testID={`${p.testID}-ball`}
-                    style={reduced ? undefined : { animationName: ballIn, animationDuration: motion.duration.medium, animationTimingFunction: cssEasing.spring }}
-                  >
-                    <ServeDot size={14} />
-                  </AnimatedView>
-                ) : null}
-              </View>
-            );
-          })}
-          <Text variant="label" tone="on-court-muted" className="mt-1 min-h-[18px] text-[13px]" numberOfLines={1} testID={`${p.testID}-status`}>
-            {p.status}
-          </Text>
-          <View className={cx('mt-1.5 flex-row gap-1.5', !inline && 'justify-center')} testID={`${p.testID}-games`}>
-            {Array.from({ length: p.gamesNeeded }, (_, i) => (
-              <View key={i} className={cx('h-3 w-3 rounded-full', i < p.gamesWon ? 'bg-ball' : 'border-2 border-on-court-muted')} />
-            ))}
+      {inline ? (
+        <View aria-hidden pointerEvents="none" className={cx('absolute flex-row items-center pl-[18px] pr-3', area)}>
+          {names}
+          {digit}
+        </View>
+      ) : (
+        // Tall zones on wide screens: names above the centre line, the digit below it.
+        <View aria-hidden pointerEvents="none" className={cx('absolute px-4', area)}>
+          <View className="flex-1 items-center justify-end pb-4">{names}</View>
+          <View className="flex-1 items-center justify-start pt-3">{digit}</View>
+        </View>
+      )}
+      {p.readOnly ? (
+        <View pointerEvents="none" className="absolute left-0 right-0 top-2.5 items-center px-3" testID={`${p.testID}-readonly`}>
+          <View className="flex-row items-center gap-1.5 rounded-pill bg-slab px-3 py-1.5">
+            <Icon name="lock" size={14} tone="on-slab" />
+            <Text variant="meta-strong" tone="on-slab" className="text-[12.5px]">
+              {copy.zoneReadOnly}
+            </Text>
           </View>
         </View>
-        <RollingNumber
-          value={p.points}
-          direction={p.direction}
-          variant="score"
-          tone="on-court"
-          textClassName={pointsClass(height, inline ? 'stack' : p.layout)}
-          clipPad={6}
-          className={inline ? undefined : 'mt-1'}
-          testID={`${p.testID}-points`}
-        />
-      </View>
+      ) : null}
     </PressScale>
   );
 }
@@ -273,7 +293,7 @@ export function Zones({ layout, swapKey, children }: { layout: ZoneLayout; swapK
 
 export function Panel({ title, body, clock, testID, children }: { title: string; body?: string; clock?: string | null; testID: string; children?: ReactNode }) {
   return (
-    <View className="mx-4 min-h-0 flex-1 justify-center gap-3 border-2 border-ball bg-slab-2 p-4 md:mx-6 md:p-6" testID={testID} role="region" accessibilityLabel={title}>
+    <View className="mx-4 min-h-0 flex-1 justify-center gap-3 border-2 border-ball bg-slab-2 p-4 md:mx-6 md:w-full md:max-w-[640px] md:self-center md:p-6" testID={testID} role="region" accessibilityLabel={title}>
       <Text variant="display-lg" tone="on-slab" heading={2} className="md:text-display-xl">
         {title}
       </Text>
@@ -304,8 +324,38 @@ export function SlabButton(props: { label: string; icon?: IconName; onPress: () 
       disabled={props.disabled}
       selected={props.selected}
       accessibilityLabel={props.accessibilityLabel}
-      className={cx('min-w-0 px-3', props.flex === 'wide' ? 'flex-[2.2]' : props.flex === 'none' ? undefined : 'flex-1', props.tall && 'min-h-[52px]')}
+      className={cx('min-w-0 px-3', slabEdge(props.selected), props.flex === 'wide' ? 'flex-[2.2]' : props.flex === 'none' ? undefined : 'flex-1', props.tall && 'min-h-[52px]')}
       testID={props.testID}
     />
+  );
+}
+
+/** The 3:1 outline every control on the slab gets, so it shows in sunlight (critique items 3 and 6). */
+export const slabEdge = (selected?: boolean) => cx('border-[1.5px]', selected ? 'border-paper' : 'border-slab-control-edge');
+
+/**
+ * The scorer's Undo: a slab pill whose label wraps to two lines instead of being cut, because it names what it
+ * removes ("Undo: technical warning to Rao / Nair, counted as a technical foul"). Local to the scorer: the
+ * kit's Button keeps one line.
+ */
+export function UndoButton({ label, onPress, disabled, accessibilityLabel, iconOnly, className, testID }: { label: string; onPress: () => void; disabled: boolean; accessibilityLabel: string; iconOnly?: boolean; className?: string; testID: string }) {
+  return (
+    <PressScale
+      testID={testID}
+      role="button"
+      accessibilityLabel={accessibilityLabel}
+      aria-disabled={disabled}
+      disabled={disabled}
+      onPress={onPress}
+      scaleTo={motion.pressScale}
+      className={cx('min-h-[52px] min-w-0 flex-row items-center justify-center gap-2 rounded-pill bg-slab-2 py-1.5', iconOnly ? 'px-4' : 'px-5', slabEdge(false), disabled && 'opacity-[0.38]', className)}
+    >
+      <Icon name="undo" size={18} tone="on-slab" />
+      <View className="min-w-0 flex-shrink">
+        <Text variant="label" tone="on-slab" numberOfLines={2} className="text-center font-sans-semibold text-md leading-[19px]">
+          {label}
+        </Text>
+      </View>
+    </PressScale>
   );
 }

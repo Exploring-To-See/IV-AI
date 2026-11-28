@@ -12,7 +12,9 @@
  *
  * The override is kept through `src/storage` (key `theme/preference`): read after
  * the first render, so the static export never touches storage, and written on
- * every change. A choice made before the stored one arrives wins.
+ * every change. A choice made before the stored one arrives wins. On the web it
+ * is mirrored to `localStorage` (`THEME_LOCAL_KEY`), which the inline script in
+ * `app/+html.tsx` reads to set `data-theme` before the first paint.
  */
 import { vars } from 'nativewind';
 import {
@@ -21,6 +23,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -88,7 +91,34 @@ export type ThemeProviderProps = {
 
 /** Where the theme choice is kept in `src/storage`. */
 export const THEME_PREFERENCE_KEY = 'theme/preference';
+/**
+ * A copy of the choice in `localStorage` (web only), so the inline script in `app/+html.tsx` can set
+ * `data-theme` before the first paint; IndexedDB cannot be read that early. Keep the two in step.
+ */
+export const THEME_LOCAL_KEY = 'flexon/theme';
 const PreferenceSchema = z.enum(['system', 'light', 'dark']);
+
+function readLocal(): ThemePreference | null {
+  if (Platform.OS !== 'web') return null;
+  try {
+    const kept = PreferenceSchema.safeParse(globalThis.localStorage?.getItem(THEME_LOCAL_KEY));
+    return kept.success ? kept.data : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeLocal(preference: ThemePreference): void {
+  if (Platform.OS !== 'web') return;
+  try {
+    globalThis.localStorage?.setItem(THEME_LOCAL_KEY, preference);
+  } catch {
+    // Private mode or storage full: the IndexedDB copy still holds the choice.
+  }
+}
+
+// Runs before paint on the web; on the server (static export) it never runs.
+const useBeforePaint = Platform.OS === 'web' && typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 export function ThemeProvider({
   children,
@@ -101,16 +131,35 @@ export function ThemeProvider({
   const scheme: ColorScheme = preference === 'system' ? deviceScheme : preference;
   const chosen = useRef(false);
 
-  // Restore the kept choice after the first render (never during the static export's server render).
-  useEffect(() => {
-    if (!storage) return;
+  // Until the kept choice is known, leave the `data-theme` the inline script set alone.
+  const restored = useRef(false);
+
+  // Restore the kept choice after the first render (never during the static export's server render):
+  // the localStorage copy at once, before paint; then the stored one, which wins and refreshes the copy.
+  useBeforePaint(() => {
+    if (!storage) {
+      restored.current = true;
+      return;
+    }
+    const local = readLocal();
+    if (local && !chosen.current) {
+      restored.current = true;
+      setPreferenceState(local);
+    }
     let live = true;
     void storage
       .get(THEME_PREFERENCE_KEY, PreferenceSchema)
       .then((kept) => {
-        if (live && kept && !chosen.current) setPreferenceState(kept);
+        restored.current = true;
+        if (!live || chosen.current) return;
+        if (kept) {
+          setPreferenceState(kept);
+          writeLocal(kept);
+        }
       })
-      .catch(() => undefined);
+      .catch(() => {
+        restored.current = true;
+      });
     return () => {
       live = false;
     };
@@ -121,16 +170,19 @@ export function ThemeProvider({
       chosen.current = true;
       setPreferenceState(next);
       onPreferenceChange?.(next);
+      if (storage) writeLocal(next);
       void storage?.set(THEME_PREFERENCE_KEY, next).catch(() => undefined);
     },
     [onPreferenceChange, storage],
   );
 
   // Web: the stylesheet does the work; the override is one attribute on <html>.
-  useEffect(() => {
+  useBeforePaint(() => {
     if (Platform.OS !== 'web') return;
     const root = document.documentElement;
     if (preference === 'system') {
+      // Before the kept choice is read, `system` is only the default: keep what the inline script set.
+      if (!restored.current && !chosen.current) return;
       root.removeAttribute('data-theme');
     } else {
       root.setAttribute('data-theme', preference);

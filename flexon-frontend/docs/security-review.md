@@ -130,3 +130,5 @@ Each line points to the finding with the detail.
 ## Fixed in the frontend
 
 <!-- For the conductor: list each SEC id fixed here, with the commit and the evidence. -->
+- **SEC-10** (organiser fixer): `src/features/organiser/create/csv.ts` prefixes `'` to any cell that starts with `=`, `+`, `-`, `@`, tab or CR before quoting; unit test "neutralises cells a spreadsheet would run as a formula" in `csv.test.ts`. Commit: not committed yet (conductor).
+- **SEC-14** (organiser fixer, UI part): Entries, Confirmed, "Resend confirmation" reports `rate_limited` refusals with the time from `params.retryAt` ("sent recently and not sent again. Try again after …", `resend-limited`) instead of counting them as sent. The limit itself is the API's (contract keeper). Commit: not committed yet (conductor).

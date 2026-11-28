@@ -69,7 +69,7 @@ export function StandingsTable({ title, rows, showPointDiff = false, testID }: S
           <Text role="cell" variant="display-xs" tone="muted" className="w-6">
             {row.rank}
           </Text>
-          <Text role="cell" variant="body" numberOfLines={1} className={cx('min-w-0 flex-1 text-[14.5px]', row.mine && 'font-sans-bold')}>
+          <Text role="cell" variant="body" numberOfLines={2} className={cx('min-w-0 flex-1 text-[14.5px]', row.mine && 'font-sans-bold')}>
             {row.team}
           </Text>
           {shown.map((c) => (

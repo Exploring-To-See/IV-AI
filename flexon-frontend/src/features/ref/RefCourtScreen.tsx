@@ -4,17 +4,17 @@
  * state (the next match is not started yet) or "Nothing to score on this court". After a confirm the
  * referee stays here and sees the next match; when the organiser starts it, its scorer opens by itself.
  */
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
+import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
-import { useApiQuery, useSession } from '@/api/hooks';
+import { useCourtMatch, useSession } from '@/api/hooks';
 import { refLoginCopy, scorerCopy as copy } from '@/copy/ref';
 import type { MatchView, Session } from '@/contract';
 import { formatDate, formatTime, formatWhen } from '@/lib/format';
 import { Button, Text, useHydrated } from '@/ui';
 
-import { rememberCourtMatch, rememberedCourtMatch, useTicker } from './device';
+import { useTicker } from './device';
 import { Header } from './parts';
 import { PinForm } from './PinForm';
 import { Scorer } from './Scorer';
@@ -23,11 +23,16 @@ import { fullLine, roundText, sideName } from './model';
 
 export function RefCourtScreen() {
   const hydrated = useHydrated();
-  const params = useLocalSearchParams<{ n?: string }>();
+  const params = useLocalSearchParams<{ n?: string; from?: string }>();
   // Static export: the shared [n] shell must not render the court on the first pass (CLAUDE.md rule 11).
   const court = hydrated && typeof params.n === 'string' ? Number(params.n) : NaN;
   if (!Number.isInteger(court) || court < 1) return <Blank />;
-  return <Court key={court} court={court} />;
+  return <Court key={court} court={court} from={backTo(params.from)} />;
+}
+
+/** Where an organiser who opened the scorer from Today or match control goes back to (`?from=`, REF-011). Organiser paths only. */
+function backTo(from: string | undefined): string | null {
+  return typeof from === 'string' && /^\/organiser\/[\w/-]*$/.test(from) ? from : null;
 }
 
 function Blank() {
@@ -53,12 +58,12 @@ function useLogOut() {
   };
 }
 
-function Court({ court }: { court: number }) {
+function Court({ court, from }: { court: number; from: string | null }) {
   const { session } = useSession();
   if (session === undefined) return <Blank />;
   if (!session || (session.role !== 'referee' && session.role !== 'organiser')) return <PinGate court={court} />;
   if (session.role === 'referee' && session.court !== court) return <NotYours court={court} own={session.court} />;
-  return <CourtView court={court} session={session} />;
+  return <CourtView court={court} session={session} from={from} />;
 }
 
 /** The PIN for this court, asked in place (no session, or the session ended). */
@@ -102,18 +107,16 @@ function NotYours({ court, own }: { court: number; own: number | null }) {
   );
 }
 
-function CourtView({ court, session }: { court: number; session: Session }) {
+function CourtView({ court, session, from }: { court: number; session: Session; from: string | null }) {
   const router = useRouter();
   const out = useLogOut();
-  const query = useApiQuery('scoring', 'getCourt', { court });
+  // The court's match is kept on the device by the API layer, so the scorer opens after a reload with no signal (REF-007).
+  const { match: kept, isCached, query } = useCourtMatch(court);
   const data = query.data;
   const current = data?.current ?? null;
-  useEffect(() => {
-    if (current) rememberCourtMatch(court, current);
-  }, [court, current]);
-  // No signal: the match this device was scoring, so its saved rallies still show (REF-007).
   const failed = query.error ?? (query.failureCount > 0 ? query.failureReason : null);
-  const offline = !current && failed && failed.code !== 'unauthenticated' && failed.code !== 'forbidden' ? rememberedCourtMatch(court) : null;
+  const offline = !data && isCached && failed && failed.code !== 'unauthenticated' && failed.code !== 'forbidden' ? kept : null;
+  const close = (fallback: string) => router.push((from ?? fallback) as Href);
   const currentId = current?.id ?? offline?.id ?? null;
   // The match the scorer is on stays on screen after it is confirmed, until a new one goes live here.
   const [shown, setShown] = useState<{ id: string; gen: number } | null>(null);
@@ -135,7 +138,7 @@ function CourtView({ court, session }: { court: number; session: Session }) {
         next={data?.next ?? null}
         onLogOut={out.run}
         loggingOut={out.busy}
-        onClose={(id) => router.push(`/organiser/match/${id}`)}
+        onClose={(id) => close(`/organiser/match/${id}`)}
         onRetake={() => setShown((s) => (s ? { id: s.id, gen: s.gen + 1 } : s))}
       />
     );
@@ -144,7 +147,7 @@ function CourtView({ court, session }: { court: number; session: Session }) {
   const isReferee = session.role === 'referee';
   const header = <Header title={copy.courtOnly(court)} sub={data?.refereeName ?? ''} status={null} onMenu={() => setMenu(true)} menuLabel={isReferee ? copy.close : copy.closeOrganiser} />;
   const menuSheet = (
-    <MenuSheet visible={menu} onClose={() => setMenu(false)} savedCount={0} isOrganiser={!isReferee} onLogOut={out.run} onCloseScorer={() => router.push('/organiser/today')} busy={out.busy} />
+    <MenuSheet visible={menu} onClose={() => setMenu(false)} savedCount={0} isOrganiser={!isReferee} onLogOut={out.run} onCloseScorer={() => close('/organiser/today')} busy={out.busy} />
   );
 
   if (!data) {
@@ -177,7 +180,7 @@ function CourtView({ court, session }: { court: number; session: Session }) {
       </ScrollView>
       <View className="px-4 pb-4 md:px-6">
         <View className="w-full max-w-[640px] self-center">
-          <Button label={isReferee ? copy.logOut : copy.closeScorer} variant="slab" fullWidth onPress={isReferee ? out.run : () => router.push('/organiser/today')} loading={out.busy} testID={isReferee ? 'ref-logout' : 'ref-close-scorer'} />
+          <Button label={isReferee ? copy.logOut : copy.closeScorer} variant="slab" fullWidth onPress={isReferee ? out.run : () => close('/organiser/today')} loading={out.busy} testID={isReferee ? 'ref-logout' : 'ref-close-scorer'} />
         </View>
       </View>
       {menuSheet}
@@ -196,8 +199,8 @@ function Locked({ court, next }: { court: number; next: MatchView }) {
         {copy.lockedBody(court, time)}
       </Text>
       <View className="gap-1 border border-slab-line bg-slab-2 p-4" testID="ref-locked-match">
-        <Text variant="overline" tone="on-slab-muted">
-          {`${next.id} · ${next.categoryName}, ${roundText(next.round)}`}
+        <Text variant="meta-strong" tone="on-slab-muted">
+          {`${next.categoryName}, ${roundText(next.round)}`}
         </Text>
         <Text variant="body-strong" tone="on-slab">
           {fullLine(next, 0)}

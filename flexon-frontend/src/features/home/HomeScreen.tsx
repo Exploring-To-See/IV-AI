@@ -4,6 +4,7 @@ import { Pressable, View, type ScrollViewInstance } from 'react-native';
 
 import { useApiQuery, useChannel, type OutputOf } from '@/api/hooks';
 import { eco, type ServicePillar } from '@/copy/eco';
+import { kit } from '@/copy/en';
 import { play } from '@/copy/play';
 import { Column, EcoShell, pillarClass, pillarHref } from '@/features/eco/EcoShell';
 import { EnquiryBand } from '@/features/eco/PillarScreen';
@@ -12,8 +13,10 @@ import {
   enterHref,
   fee,
   formatDate,
+  firstLiveCourt,
   formatDateRange,
   heroLines,
+  matchHref,
   tournamentHref,
 } from '@/features/play/shared/format';
 import { ErrorState } from '@/features/play/shared/ui';
@@ -35,8 +38,17 @@ import { onNowOf } from './onNow';
 
 type TournamentView = OutputOf<'tournaments', 'get'>;
 
+/**
+ * Every live match, read once for the hero's court link and the "On court now" band. The page starts it
+ * with the tournaments read, and holds the top until both are in, so a reload never flashes a loading block.
+ */
+const LIVE_READ = { status: 'live', limit: 20 } as const;
+
 function LiveHero({ t, onEnquire }: { t: TournamentView; onEnquire: () => void }) {
   const router = useRouter();
+  // The same read as "On court now" and the page, so it is one request.
+  const live = useApiQuery('matches', 'list', LIVE_READ);
+  const court = firstLiveCourt(live.data?.items ?? [], t.id);
   const day = t.day
     ? play.day.ofEvent(t.day.number, t.day.of)
     : formatDateRange(t.startsOn, t.endsOn);
@@ -50,6 +62,7 @@ function LiveHero({ t, onEnquire }: { t: TournamentView; onEnquire: () => void }
       body={eco.home.heroBody(t.name)}
       primary={{ label: eco.home.liveMatches, onPress: () => router.push('/play/matches') }}
       secondary={{ label: eco.home.enquire, onPress: onEnquire }}
+      liveLink={court ? { label: kit.hero.courtLive(court.court), onPress: () => router.push(matchHref(court.id)) } : undefined}
     />
   );
 }
@@ -57,7 +70,7 @@ function LiveHero({ t, onEnquire }: { t: TournamentView; onEnquire: () => void }
 /** The live tournament's courts, kept current: scores patch in place, a status change reads the list again. */
 function OnCourtNow({ t }: { t: TournamentView }) {
   const router = useRouter();
-  const live = useApiQuery('matches', 'list', { tournamentId: t.id, status: 'live', limit: 12 });
+  const live = useApiQuery('matches', 'list', LIVE_READ);
   const refetch = live.refetch;
   const onEvent = useCallback(
     (event: { type: string }) => {
@@ -66,7 +79,7 @@ function OnCourtNow({ t }: { t: TournamentView }) {
     [refetch],
   );
   useChannel(`tournament:${t.id}` as const, onEvent);
-  const cards = (live.data?.items ?? []).filter((m) => m.status === 'live');
+  const cards = (live.data?.items ?? []).filter((m) => m.status === 'live' && m.tournamentId === t.id);
   return (
     <Band testID="on-court-now">
       <Column>
@@ -350,12 +363,14 @@ export function HomeScreen() {
   const enquiryY = useRef(0);
   const reduced = useReducedMotion();
   const tournaments = useApiQuery('tournaments', 'list', { limit: 50 });
+  const live = useApiQuery('matches', 'list', LIVE_READ);
   const pick = onNowOf(tournaments.data?.items ?? []);
+  const holding = tournaments.isPending || (pick?.live != null && live.isPending);
   const toEnquiry = () => scroll.current?.scrollTo({ y: enquiryY.current, animated: !reduced });
 
   return (
     <EcoShell scrollRef={scroll} title={eco.pageTitle.home} testID="flexon-home">
-      {tournaments.isPending ? (
+      {holding ? (
         <View
           role="progressbar"
           accessibilityLabel={eco.home.loading}

@@ -97,6 +97,10 @@ export type SemanticColors = {
   'side-b': string;
   /** Referee: the side that is not serving. */
   'zone-b': string;
+  /** Referee: edge of the receiving zone, 3:1 or better on the slab so it shows in sunlight. */
+  'zone-edge': string;
+  /** Referee: outline of a control on the slab (3:1 or better on the slab). */
+  'slab-control-edge': string;
   /** Focus ring. */
   focus: string;
   /** Pillar accents: text or icon colour on bg and on the pillar's own tint. */
@@ -202,6 +206,8 @@ const originalLight: SemanticColors = {
   'side-a': '#3C6CF0',
   'side-b': '#FFFFFF',
   'zone-b': '#2A2D2E',
+  'zone-edge': '#8A8E91',
+  'slab-control-edge': '#6C7074',
   focus: '#1F4FD1',
   play: '#1F4FD1',
   'play-tint': '#E6EDFD',
@@ -334,7 +340,7 @@ const original = {
       /** Digits rolling on a score change. */
       roll: 280,
       /** The serving ball moving to the other side on a side out. */
-      serve: 300,
+      serve: 280,
     },
     easing: {
       out: [0.23, 1, 0.32, 1],

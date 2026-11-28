@@ -9,8 +9,10 @@ import type { PropsWithChildren } from 'react';
  * bundles, and expo-font's `@font-face` rules and preloads. They must be
  * rendered or the page ships without styles and scripts.
  *
- * Theme colours need nothing here: the stylesheet follows `prefers-color-scheme`
- * on its own. `scripts/postexport-pwa.mjs` adds the manifest, theme-color and
+ * Theme colours: the stylesheet follows `prefers-color-scheme` on its own; a
+ * saved light or dark choice is applied by `applySavedTheme` before the first
+ * paint (the ThemeProvider mirrors it to localStorage as `flexon/theme`), so a
+ * reload never shows the other theme first. `scripts/postexport-pwa.mjs` adds the manifest, theme-color and
  * touch icon links after the export.
  */
 
@@ -21,6 +23,13 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(function () {});
   });
 }`;
+
+// Keep the key in step with THEME_LOCAL_KEY in src/theme/ThemeProvider.tsx.
+const applySavedTheme = `
+try {
+  var t = window.localStorage.getItem('flexon/theme');
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+} catch (e) {}`;
 
 export default function Root({ children }: PropsWithChildren) {
   const { htmlAttributes, bodyAttributes, headNodes, bodyNodes } = useServerDocumentContext();
@@ -39,6 +48,7 @@ export default function Root({ children }: PropsWithChildren) {
           content="FLEXON, the sports ecosystem: live scores, tournaments, entries, courts, events and venues."
         />
         <title>FLEXON</title>
+        <script dangerouslySetInnerHTML={{ __html: applySavedTheme }} />
         <ScrollViewStyleReset />
         {process.env.NODE_ENV === 'production' ? (
           <script dangerouslySetInnerHTML={{ __html: registerServiceWorker }} />

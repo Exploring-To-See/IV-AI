@@ -45,11 +45,17 @@ test('ECO-003 Home links to the role logins and to live scores', async ({ page }
   expect(errors).toEqual([]);
 });
 
-// 3, /play below 1024 px: the Play view's top bar goes to /play and its side rail (with FLEXON home) shows
-// only from 1024, so phones and tablets have no way back to /. Owned by the Play view (PlayShell).
-test('ECO-003 /play offers the FLEXON home link on every width', async ({ page }) => {
-  test.fixme(!isWide(page), 'PlayShell shows FLEXON home only in the side rail from 1024 px');
+// 3, /play below 1024 px: the side rail (with FLEXON home) shows only from 1024, so the Play home closes
+// with the same FLEXON links.
+test('ECO-003 /play offers the FLEXON home link on every width', async ({ page }, info) => {
   await start(page, '/play');
-  await page.getByText('FLEXON home').first().click();
+  if (isWide(page)) {
+    await expect(page.getByTestId('play-pillars')).toBeHidden();
+    return;
+  }
+  const link = page.getByTestId('play-flexon-home');
+  await link.scrollIntoViewIfNeeded();
+  await shoot(page, info, 'ECO-003', 'play-flexon-links', page.getByTestId('play-pillars'));
+  await link.click();
   await expect(page).toHaveURL(/\/$/);
 });

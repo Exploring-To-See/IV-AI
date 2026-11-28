@@ -18,6 +18,7 @@ export type MatchHeadProps = {
 };
 
 /** "Live  Court 1  Men's doubles open": the head of a match card or row. */
+/** The state, the court and the category; only the category is ever cut short. */
 export function MatchHead({ state = 'live', court, category, onSlab = false, strongCourt = false }: MatchHeadProps) {
   const muted = onSlab ? 'on-slab-muted' : 'muted';
   return (
@@ -25,11 +26,11 @@ export function MatchHead({ state = 'live', court, category, onSlab = false, str
       {state === 'live' ? (
         <LiveStatus onSlab={onSlab} />
       ) : (
-        <Text variant="meta-strong" tone={onSlab ? 'on-slab' : 'default'} className="text-[12.5px]">
+        <Text variant="meta-strong" tone={onSlab ? 'on-slab' : 'default'} className="shrink-0 text-[12.5px]">
           {state === 'final' ? kit.status.final : kit.status.next}
         </Text>
       )}
-      <Text variant="meta" tone={strongCourt ? (onSlab ? 'on-slab' : 'default') : muted} className={cx('text-[12.5px]', strongCourt && 'font-sans-bold')} numberOfLines={1}>
+      <Text variant="meta" tone={strongCourt ? (onSlab ? 'on-slab' : 'default') : muted} className={cx('shrink-0 text-[12.5px]', strongCourt && 'font-sans-bold')} numberOfLines={1}>
         {typeof court === 'number' ? `Court ${court}` : court}
       </Text>
       <Text variant="meta" tone={muted} className="min-w-0 flex-shrink text-[12.5px]" numberOfLines={1}>

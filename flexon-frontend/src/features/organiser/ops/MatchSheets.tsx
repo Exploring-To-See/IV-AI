@@ -11,6 +11,8 @@ import { orgOps } from '@/copy/organiser-ops';
 import { formatTime } from '@/lib/format';
 import { Button, Chip, Field, Select, Seg, Sheet, Text } from '@/ui';
 
+import { useFormErrors } from '../errors';
+
 import { moveSlots, sideNames, versus, type MatchView } from './model';
 
 type SheetBase = { match: MatchView; visible: boolean; onClose: () => void };
@@ -116,12 +118,24 @@ export function MoveSheet({ match, visible, onClose, onMoved }: SheetBase & { on
         <Text variant="body-strong" testID="move-current">
           {orgOps.move.current(formatTime(match.scheduledAt), match.court)}
         </Text>
-        <Select label={orgOps.move.time} options={moveSlots(match.scheduledAt)} value={at} onChange={setAt} testID="move-time" />
+        <Select
+          label={orgOps.move.time}
+          options={moveSlots(match.scheduledAt)}
+          value={at}
+          onChange={(v) => {
+            setAt(v);
+            setError(null);
+          }}
+          testID="move-time"
+        />
         <Select
           label={orgOps.move.court}
           options={(courts.data ?? [{ number: match.court }]).map((c) => ({ value: String(c.number), label: orgOps.move.courtOption(c.number) }))}
           value={court}
-          onChange={setCourt}
+          onChange={(v) => {
+            setCourt(v);
+            setError(null);
+          }}
           testID="move-court"
         />
         <View testID="move-preview" aria-live="polite">
@@ -174,7 +188,7 @@ export function ForfeitSheet({ match, visible, onClose, onDone }: SheetBase & { 
   const chosenKind = kind && offered.includes(kind) ? kind : (offered[0] ?? null);
   const [winner, setWinner] = useState<0 | 1 | null>(null);
   const [reason, setReason] = useState('');
-  const [errors, setErrors] = useState<{ winner?: string; reason?: string; form?: string }>({});
+  const [errors, setErrors, clearError] = useFormErrors<'winner' | 'reason' | 'form'>();
   const game = useApiMutation('matches', 'awardGameForfeit');
   const whole = useApiMutation('matches', 'awardMatchForfeit');
   const walkover = useApiMutation('matches', 'awardWalkover');
@@ -227,8 +241,22 @@ export function ForfeitSheet({ match, visible, onClose, onDone }: SheetBase & { 
               />
             </View>
           ) : null}
-          <SidePicker match={match} value={winner} onChange={setWinner} label={orgOps.forfeit.winner} error={errors.winner} testID="forfeit-winner" />
-          <Field label={orgOps.forfeit.reason} value={reason} onChangeText={setReason} error={errors.reason} maxLength={200} testID="forfeit-reason" />
+          <SidePicker
+            match={match}
+            value={winner}
+            onChange={(side) => {
+              setWinner(side);
+              clearError('winner', 'form');
+            }}
+            label={orgOps.forfeit.winner} error={errors.winner} testID="forfeit-winner" />
+          <Field
+            label={orgOps.forfeit.reason}
+            value={reason}
+            onChangeText={(v) => {
+              setReason(v);
+              clearError('reason', 'form');
+            }}
+            error={errors.reason} maxLength={200} testID="forfeit-reason" />
           <ErrorLine text={errors.form ?? null} testID="forfeit-error" />
         </View>
       )}
@@ -241,10 +269,13 @@ export function CorrectSheet({ match, visible, onClose, onDone }: SheetBase & { 
   const start = (match.result?.games ?? match.score.games).map(([x, y]) => [String(x), String(y)] as [string, string]);
   const [rows, setRows] = useState<[string, string][]>(start.length ? start : [['', '']]);
   const [reason, setReason] = useState('');
-  const [errors, setErrors] = useState<{ reason?: string; form?: string }>({});
+  const [errors, setErrors, clearError] = useFormErrors<'reason' | 'form'>();
   const correct = useApiMutation('matches', 'correctResult');
 
-  const set = (i: number, side: 0 | 1, v: string) => setRows((r) => r.map((row, j) => (j === i ? ((side === 0 ? [v.replace(/\D/g, ''), row[1]] : [row[0], v.replace(/\D/g, '')]) as [string, string]) : row)));
+  const set = (i: number, side: 0 | 1, v: string) => {
+    clearError('form');
+    setRows((r) => r.map((row, j) => (j === i ? ((side === 0 ? [v.replace(/\D/g, ''), row[1]] : [row[0], v.replace(/\D/g, '')]) as [string, string]) : row)));
+  };
   const save = async () => {
     const next = { reason: reason.trim().length < 3 ? orgOps.correct.reasonError : undefined };
     const gamesIn = rows.map(([x, y]) => [Number(x), Number(y)] as [number, number]);
@@ -297,8 +328,116 @@ export function CorrectSheet({ match, visible, onClose, onDone }: SheetBase & { 
           {rows.length < match.rules.bestOf ? <Button label={orgOps.correct.addGame} variant="outline" size="sm" icon="plus" onPress={() => setRows((r) => [...r, ['', '']])} testID="correct-add" /> : null}
           {rows.length > 1 ? <Button label={orgOps.correct.removeGame} variant="ghost" size="sm" onPress={() => setRows((r) => r.slice(0, -1))} testID="correct-remove" /> : null}
         </View>
-        <Field label={orgOps.correct.reason} value={reason} onChangeText={setReason} error={errors.reason} maxLength={200} testID="correct-reason" />
+        <Field
+          label={orgOps.correct.reason}
+          value={reason}
+          onChangeText={(v) => {
+            setReason(v);
+            clearError('reason', 'form');
+          }}
+          error={errors.reason} maxLength={200} testID="correct-reason" />
         <ErrorLine text={errors.form ?? null} testID="correct-error" />
+      </View>
+    </Sheet>
+  );
+}
+
+/** ORG-075: stops play on a live match with a reason; the score, server and time-outs are kept. */
+export function SuspendSheet({ match, visible, onClose, onDone }: SheetBase & { onDone: (m: MatchView) => void }) {
+  const [reason, setReason] = useState('');
+  const [errors, setErrors, clearError] = useFormErrors<'reason' | 'form'>();
+  const suspend = useApiMutation('matches', 'suspend');
+  const change = (v: string) => {
+    setReason(v);
+    clearError('reason', 'form');
+  };
+  const go = async () => {
+    if (reason.trim().length < 3) return setErrors({ reason: orgOps.suspend.reasonError });
+    try {
+      onDone(await suspend.mutateAsync({ matchId: match.id, reason: reason.trim() }));
+    } catch (e) {
+      setErrors({ form: (e as ApiFailure).message });
+    }
+  };
+  return (
+    <Sheet
+      visible={visible}
+      onClose={onClose}
+      title={orgOps.suspend.title}
+      testID="suspend-sheet"
+      footer={<Button label={orgOps.suspend.confirm} variant="danger" fullWidth loading={suspend.isPending} onPress={() => void go()} testID="suspend-confirm" />}
+    >
+      <View className="gap-4">
+        <Text variant="body">{orgOps.suspend.lead}</Text>
+        <View role="radiogroup" accessibilityLabel={orgOps.suspend.quick} className="flex-row flex-wrap gap-2" testID="suspend-quick">
+          {orgOps.suspend.reasons.map((r) => (
+            <Chip key={r} label={r} selected={reason === r} onPress={() => change(r)} />
+          ))}
+        </View>
+        <Field label={orgOps.suspend.reason} value={reason} onChangeText={change} error={errors.reason} maxLength={200} testID="suspend-reason" />
+        <ErrorLine text={errors.form ?? null} testID="suspend-error" />
+      </View>
+    </Sheet>
+  );
+}
+
+const EXTEND_OPTIONS = [5, 10, 15, 20] as const;
+const plusMinutes = (instant: string, minutes: number) => new Date(Date.parse(instant) + minutes * 60_000).toISOString();
+
+/** ORG-066 step 5, D-22, 16.M: gives a called side more time; both forfeit steps move by the extension. */
+export function ExtendSheet({ match, visible, onClose, onDone }: SheetBase & { onDone: (m: MatchView) => void }) {
+  const f = match.forfeit;
+  const current = match.callExtendedMinutes;
+  const [minutes, setMinutes] = useState<number | null>(null);
+  const [reason, setReason] = useState('');
+  const [errors, setErrors, clearError] = useFormErrors<'minutes' | 'form'>();
+  const extend = useApiMutation('matches', 'extendCall');
+  // The first forfeit step without any extension: the time the API answers less what is already given.
+  const baseAt = f ? plusMinutes(f.gameForfeitAt ?? f.matchForfeitAt, -current) : null;
+  const go = async () => {
+    if (minutes === null) return setErrors({ minutes: orgOps.extend.pickError });
+    try {
+      onDone(await extend.mutateAsync({ matchId: match.id, extendedMinutes: minutes, ...(reason.trim() ? { reason: reason.trim() } : {}) }));
+    } catch (e) {
+      setErrors({ form: (e as ApiFailure).message });
+    }
+  };
+  return (
+    <Sheet
+      visible={visible}
+      onClose={onClose}
+      title={orgOps.extend.title}
+      testID="extend-sheet"
+      footer={<Button label={orgOps.extend.confirm} fullWidth loading={extend.isPending} onPress={() => void go()} testID="extend-confirm" />}
+    >
+      <View className="gap-4">
+        <Text variant="body">{current > 0 ? orgOps.extend.leadExtended(current) : orgOps.extend.lead}</Text>
+        <View className="gap-1.5">
+          <Text variant="label-strong" className="text-[13px]">
+            {orgOps.extend.newTime}
+          </Text>
+          <View role="radiogroup" accessibilityLabel={orgOps.extend.newTime} className="flex-row flex-wrap gap-2" testID="extend-options">
+            {EXTEND_OPTIONS.map((n) => (
+              <Chip
+                key={n}
+                label={baseAt ? orgOps.extend.option(formatTime(plusMinutes(baseAt, n)), n) : orgOps.extend.minutes(n)}
+                selected={minutes === n}
+                onPress={() => {
+                  setMinutes(n);
+                  clearError('minutes', 'form');
+                }}
+                testID={`extend-${n}`}
+              />
+            ))}
+          </View>
+          {errors.minutes ? (
+            <Text variant="label" tone="live" role="alert">
+              {errors.minutes}
+            </Text>
+          ) : null}
+        </View>
+        <Field label={orgOps.extend.reason} value={reason} onChangeText={setReason} maxLength={200} testID="extend-reason" />
+        <ErrorLine text={errors.form ?? null} testID="extend-error" />
       </View>
     </Sheet>
   );

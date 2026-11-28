@@ -6,24 +6,26 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, View, useWindowDimensions } from 'react-native';
 
-import { useApiInfiniteQuery, useApiQuery, useChannel, useRallyQueue, type Tap } from '@/api/hooks';
+import { useApiQuery, useChannel, useRallyQueue, type Tap } from '@/api/hooks';
 import { scorerCopy as copy, timeoutKindText } from '@/copy/ref';
 import { channels, type MatchView, type Session } from '@/contract';
 import type { Side } from '@/contract/rules';
 import { formatTime } from '@/lib/format';
 import { gamesNeeded } from '@/lib/scoring';
 import { breakpoints } from '@/theme';
-import { Button, OfflineStrip, Sheet, SlideToConfirm, Text, Toast, cx, type RollDirection, type ToastTone } from '@/ui';
+import { Button, OfflineStrip, Sheet, SlideToConfirm, Text, cx, type RollDirection, type TextTone, type ToastTone } from '@/ui';
 
 import { markShown, shownAtOf, useTicker, useWakeLock } from './device';
-import { clockText, earlierGames, fullLine, fullNames, leaderOf, other, phaseOf, playerName, resultLine, roundText, servingText, sideName, standardUsed, stateKey, timeoutClock, undoLabel, type TapRecord } from './model';
-import { Call, Header, Panel, SlabButton, Strip, Zone, Zones, type ZoneLayout } from './parts';
+import { clockText, earlierGames, fullLine, fullNames, leaderOf, other, phaseOf, playerName, resultLine, roundText, servingText, sideName, standardUsed, timeoutClock } from './model';
+import { Call, Header, Panel, SlabButton, Strip, UndoButton, Zone, Zones, slabEdge, type ZoneLayout } from './parts';
 import { PinForm } from './PinForm';
 import { PreMatchCheck } from './PreMatchCheck';
 import { ConfirmDialog, MenuSheet, MoreSheet, PenaltySheet, RetireSheet, TimeoutSheet, UndoToSheet, type Send } from './sheets';
 
 const TAP_GAP_MS = 300;
 const TOAST_MS = 3500;
+/** Feedback shows in the hint line between the zones and the controls, never over a tap zone (critique P0). */
+const toastTone: Record<ToastTone, TextTone> = { default: 'on-slab', ok: 'ok-slab', live: 'live-slab' };
 type SheetName = 'timeout' | 'penalty' | 'retire' | 'undoto' | 'menu' | 'confirm' | 'pin' | 'more' | null;
 
 export type ScorerProps = {
@@ -43,11 +45,8 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
   const isReferee = session.role === 'referee';
   const matchQ = useApiQuery('matches', 'get', { matchId });
   const q = useRallyQueue({ matchId, court: isReferee ? court : undefined });
-  const feedQ = useApiInfiniteQuery('matches', 'getFeed', { matchId, limit: 40 });
-  const feed = feedQ.data?.pages[0]?.items ?? [];
   const { width, height } = useWindowDimensions();
 
-  const [taps, setTaps] = useState<TapRecord[]>([]);
   const [direction, setDirection] = useState<RollDirection>('up');
   const [toast, setToast] = useState<{ text: string; tone: ToastTone; id: number } | null>(null);
   const [sheet, setSheet] = useState<SheetName>(null);
@@ -55,6 +54,8 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
   const [confirming, setConfirming] = useState(false);
   const [wakeDismissed, setWakeDismissed] = useState(false);
   const [laterKey, setLaterKey] = useState<string | null>(null);
+  /** The rallies of the game when the referee chose Later on an end change: the reminder turns yellow 2 rallies on. */
+  const [laterAt, setLaterAt] = useState<number | null>(null);
   const [nextServers, setNextServers] = useState<[number, number] | null>(null);
   const guard = useRef({ last: 0, busy: false });
 
@@ -67,7 +68,7 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
 
   /** A rally to `winner`. A second tap inside 300 ms, or while the first is being saved, counts once (REF-004). */
   const rally = useCallback(
-    async (winner: Side, before: string) => {
+    async (winner: Side) => {
       const t = Date.now();
       if (t - guard.current.last < TAP_GAP_MS || guard.current.busy) return;
       guard.current = { last: t, busy: true };
@@ -75,8 +76,6 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
       guard.current = { last: guard.current.last, busy: false };
       if (!r.ok) return say(r.error.message, 'live');
       setDirection('up');
-      const after = r.data.score;
-      if (after) setTaps((list) => [...list.slice(-40), { winner, before, key: stateKey(after) }]);
     },
     [q, say],
   );
@@ -120,9 +119,10 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
   const title = copy.title(court, match.categoryName);
   const sub = copy.sub(roundText(match.round), score ? earlierGames(score) : null);
   const status = completed && q.status !== 'conflict' ? null : q.status;
-  const header = (
-    <Header title={title} sub={sub} status={status} onMenu={() => setSheet('menu')} menuLabel={isReferee ? copy.close : copy.closeOrganiser} />
+  const headerWith = (extra?: React.ReactNode) => (
+    <Header title={title} sub={sub} status={status} onMenu={() => setSheet('menu')} menuLabel={isReferee ? copy.close : copy.closeOrganiser} extra={extra} />
   );
+  const header = headerWith();
 
   const send: Send = async (tap: Tap) => {
     const r = await q.tap(tap);
@@ -140,6 +140,11 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
     );
   }
 
+  const wide = width >= breakpoints.md;
+  const landscape = width > height && height < 560;
+  const layout: ZoneLayout = wide || landscape ? 'row' : 'stack';
+  const compact = landscape;
+
   // NEW-023: before the first event of the match, the check comes before any tap area.
   if (score.note === null && !completed && !q.isReadOnly && match.status === 'live' && q.status !== 'conflict') {
     return (
@@ -151,23 +156,22 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
     );
   }
 
-  const wide = width >= breakpoints.md;
-  const landscape = width > height && height < 560;
-  const layout: ZoneLayout = wide || landscape ? 'row' : 'stack';
-  const compact = landscape;
   const over = score.matchOver;
   const locked = completed;
   const canTap = !locked && !over && !q.isReadOnly && q.status !== 'conflict' && q.isReady;
   const line = resultLine(score, rules, names);
-  const undo = undoLabel({ score, feed, taps, names });
+  // D-E26: Undo takes back the last event of any kind, named by the queue (queued ones too, offline).
+  // The toss belongs to the pre-match check, so a match with only the toss has nothing to undo here.
+  const last = q.describeUndo(names);
+  const undo = last && last.event.type !== 'setup' ? { text: last.text, enabled: true } : { text: copy.undoNone, enabled: false };
 
   const doUndo = async () => {
-    const was = stateKey(score);
+    const what = last;
     const r = await q.undo();
     if (!r.ok) return say(r.error.message, 'live');
     setDirection('down');
-    setTaps((list) => (list[list.length - 1]?.key === was ? list.slice(0, -1) : list));
-    say(copy.undone(r.data.score?.call ?? ''), 'ok');
+    const call = r.data.score?.call ?? '';
+    say(what && what.event.type !== 'rally' ? copy.undoneEvent(what.text.replace(/^Undo: /, ''), call) : copy.undone(call), 'ok');
   };
   const doUndoTo = async (from: string) => {
     const count = q.describeUndoTo(from)?.removedCount ?? 0;
@@ -238,8 +242,12 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
   if ((wake === 'refused' || wake === 'unsupported') && !wakeDismissed && !locked)
     strips.push(<Strip key="wake" tone="slab" icon="info" text={copy.wakeAdvice} onDismiss={() => setWakeDismissed(true)} testID="ref-wake" />);
   const dueLater = phase !== 'play' && phase !== 'over' && laterKey === stepKey;
-  if (score.endChangeDue && !locked && (dueLater || phase === 'play'))
-    strips.push(<Strip key="ends" tone="slab" icon="arrow" text={copy.changeEndsDue} action={copy.changeEndsNow} onAction={() => void endChange()} testID="ref-ends-due" />);
+  const endsDue = score.endChangeDue && !locked && (dueLater || phase === 'play');
+  // A deferred change of ends turns yellow 2 rallies after "Later", so it is not missed.
+  const endsLate = laterAt !== null && score.gameRallies - laterAt >= 2;
+  // A phone on its side has no height for a strip: the reminder is a pill in the header instead.
+  if (endsDue && !compact)
+    strips.push(<Strip key="ends" tone={endsLate ? 'ball' : 'slab'} icon="arrow" text={copy.changeEndsDue} action={copy.changeEndsNow} onAction={() => void endChange()} testID="ref-ends-due" />);
 
   // ---- the time-out bar ----
   let timeoutBar: React.ReactNode = null;
@@ -284,18 +292,24 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
         offCourt={score.offCourt[side]}
         result={over || locked ? (score.winner === side ? 'won' : 'lost') : null}
         disabled={!canTap}
+        readOnly={q.isReadOnly}
         direction={direction}
-        onPress={() => void rally(side, score.call)}
+        onPress={() => void rally(side)}
         testID={`ref-zone-${side}`}
       />
     );
   };
   const left = score.ends;
-  let main: React.ReactNode = (
+  const zonesMain = (
     <Zones layout={layout} swapKey={ends.gen === 0 ? 'start' : String(ends.gen)}>
       {[zone(left, 0), zone(other(left), 1)]}
     </Zones>
   );
+  let main: React.ReactNode = zonesMain;
+  const later = () => {
+    setLaterKey(stepKey);
+    setLaterAt(score.gameRallies);
+  };
   const stepClock = (seconds: number) => {
     const elapsed = shownAt === null ? 0 : Math.max(0, Math.floor((now - shownAt) / 1000));
     const leftS = Math.max(0, seconds - elapsed);
@@ -306,7 +320,7 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
       <Panel title={copy.changeEnds} body={copy.changeEndsBody(sideName(match, leaderOf(score)), score.endChangeAt ?? Math.max(...score.points))} clock={stepClock(60)} testID="ref-change-ends">
         <View className="flex-row flex-wrap gap-3">
           <Button label={copy.endsChanged} variant="yellow" size="lg" onPress={() => void endChange()} testID="ref-ends-changed" />
-          <Button label={copy.later} variant="slab" size="lg" onPress={() => setLaterKey(stepKey)} testID="ref-ends-later" />
+          <Button label={copy.later} variant="slab" size="lg" className={slabEdge()} onPress={() => later()} testID="ref-ends-later" />
         </View>
       </Panel>
     );
@@ -336,6 +350,7 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
                       variant="slab"
                       size="sm"
                       selected={chosen[s] === i}
+                      className={slabEdge(chosen[s] === i)}
                       onPress={() => setNextServers(s === 0 ? [i, chosen[1]] : [chosen[0], i])}
                       testID={`ref-between-server-${s}-${i}`}
                     />
@@ -349,7 +364,7 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
         </Text>
         <View className="flex-row flex-wrap gap-3">
           <Button label={copy.startGame(score.gameNumber)} variant="yellow" size="lg" onPress={() => void startNextGame()} testID="ref-start-game" />
-          <Button label={copy.later} variant="slab" size="lg" onPress={() => setLaterKey(stepKey)} testID="ref-between-later" />
+          <Button label={copy.later} variant="slab" size="lg" className={slabEdge()} onPress={() => later()} testID="ref-between-later" />
         </View>
       </Panel>
     );
@@ -363,13 +378,13 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
 
   // ---- the controls ----
   const oneRow = layout === 'row';
-  const hint = q.isReadOnly ? copy.hintReadOnly : locked ? copy.hintLocked : over ? copy.hintOver : copy.hint;
+  const stepShown = main !== zonesMain;
+  const hint = q.isReadOnly ? copy.hintReadOnly : locked ? copy.hintLocked : over ? copy.hintOver : stepShown ? '' : copy.hint;
   const undoButton = (iconOnly: boolean) => (
-    <SlabButton
+    <UndoButton
       label={iconOnly ? copy.undo : undo.text}
-      icon="undo"
-      tall
-      flex={iconOnly ? 'none' : 'wide'}
+      iconOnly={iconOnly}
+      className={iconOnly ? undefined : 'flex-[2.2]'}
       disabled={!undo.enabled || locked || q.isReadOnly || q.status === 'conflict' || !q.isReady}
       onPress={() => void doUndo()}
       accessibilityLabel={undo.text}
@@ -400,13 +415,13 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
       <View className="gap-2">
         <SlideToConfirm label={copy.slide} lockedLabel={copy.locked} locked onConfirm={() => undefined} testID="ref-locked" />
         <View className="gap-0.5 border border-slab-line bg-slab-2 px-3 py-2" testID="ref-next">
-          <Text variant="overline" tone="on-slab-muted">
+          <Text variant="meta-strong" tone="on-slab-muted">
             {copy.next}
           </Text>
           {next ? (
             <>
               <Text variant="body-strong" tone="on-slab" numberOfLines={1}>
-                {`${next.id}, ${copy.versus(sideName(next, 0), sideName(next, 1))}`}
+                {copy.versus(sideName(next, 0), sideName(next, 1))}
               </Text>
               <Text variant="meta" tone="on-slab-muted" numberOfLines={2}>
                 {`${next.categoryName}. ${copy.nextLine(formatTime(next.scheduledAt))}`}
@@ -441,8 +456,19 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
         <View className="flex-row gap-2">{undoToButton}</View>
       </View>
     );
+  } else if (compact) {
+    // A phone on its side: Undo at the far right, away from the serving zone on the left, as an icon pill
+    // with its full name spoken; Penalty, Retire and Confirm under More.
+    controls = (
+      <View className="flex-row gap-2">
+        {timeoutButton}
+        {undoToButton}
+        <SlabButton label={copy.more} tall onPress={() => setSheet('more')} disabled={q.isReadOnly || locked} testID="ref-more" />
+        {undoButton(true)}
+      </View>
+    );
   } else if (oneRow) {
-    // Every control in one row on big screens; a phone on its side keeps Penalty, Retire and Confirm under More.
+    // Every control in one row on big screens; a tablet keeps Penalty, Retire and Confirm under More.
     const all = width >= breakpoints.lg;
     controls = (
       <View className="flex-row gap-2">
@@ -471,31 +497,34 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
 
   return (
     <View className="flex-1 bg-slab" testID="ref-scorer" style={Platform.OS === 'web' ? ({ height: '100%', overflow: 'hidden' } as object) : undefined}>
-      {header}
+      {compact && endsDue ? headerWith(<Button label={copy.changeEndsPill} icon="arrow" variant="yellow" size="sm" onPress={() => void endChange()} testID="ref-ends-due" />) : header}
       {strips}
       <Call call={callText} sub={callSub} direction={direction} compact={compact} label={locked || over ? `${copy.final}. ${line ?? ''}` : copy.callLabel(score.call, score.gameNumber)} />
       {timeoutBar}
       {main}
-      {compact ? null : (
-        <Text variant="body-sm" tone="on-slab-muted" className="px-4 py-2 text-center text-[13px]" testID="ref-hint">
-          {hint}
-        </Text>
-      )}
-      <View className={cx('w-full self-center px-4 pb-3 md:px-6', compact && 'pt-2', wide && 'max-w-[1240px]')}>{controls}</View>
-      {toast ? (
-        <View pointerEvents="box-none" className="absolute bottom-32 left-0 right-0 items-center px-4" testID="ref-toast-wrap">
-          <Toast key={toast.id} message={toast.text} tone={toast.tone} testID="ref-toast" />
-        </View>
-      ) : null}
+      {/* The hint line is also where every message shows: it never covers a tap zone, and it keeps at least
+          24 px between the zones and the controls, in landscape too. */}
+      <View className={cx('items-center justify-center px-4', compact ? 'h-8' : 'h-11')} testID="ref-hint-slot">
+        {toast ? (
+          <Text key={toast.id} variant="label-strong" tone={toastTone[toast.tone]} role="status" aria-live="polite" numberOfLines={compact ? 1 : 2} className="text-center text-[13px] leading-[17px]" testID="ref-toast">
+            {toast.text}
+          </Text>
+        ) : (
+          <Text variant="body-sm" tone="on-slab-muted" numberOfLines={compact ? 1 : 2} className="text-center text-[13px] leading-[17px]" testID="ref-hint">
+            {hint}
+          </Text>
+        )}
+      </View>
+      <View className={cx('w-full self-center px-4 pb-3 md:px-6', wide && 'max-w-[1240px]')}>{controls}</View>
       {menu()}
       <TimeoutSheet visible={sheet === 'timeout'} onClose={() => setSheet(null)} match={match} score={score} rules={rules} send={async (tap) => {
         const refused = await send(tap);
         if (!refused && tap.type === 'timeout') say(copy.timeoutStarted(`${timeoutKindText[tap.kind ?? 'standard']} time-out, ${sideName(match, tap.side)}`), 'ok');
         return refused;
       }} />
-      <PenaltySheet visible={sheet === 'penalty'} onClose={() => setSheet(null)} match={match} score={score} rules={rules} send={send} onDone={(t) => say(t, 'live')} />
+      <PenaltySheet visible={sheet === 'penalty'} onClose={() => setSheet(null)} match={match} score={score} preview={q.preview} send={send} onDone={(t) => say(t, 'live')} />
       <RetireSheet visible={sheet === 'retire'} onClose={() => setSheet(null)} match={match} send={send} onDone={(t) => say(t)} />
-      <UndoToSheet visible={sheet === 'undoto'} onClose={() => setSheet(null)} match={match} feed={feed} savedCount={q.savedCount} describe={q.describeUndoTo} undoTo={doUndoTo} />
+      <UndoToSheet visible={sheet === 'undoto'} onClose={() => setSheet(null)} match={match} log={q.log} savedCount={q.savedCount} describe={q.describeUndoTo} undoTo={doUndoTo} />
       <MoreSheet visible={sheet === 'more'} onClose={() => setSheet(null)} items={moreItems} />
       <ConfirmDialog visible={sheet === 'confirm'} onClose={() => setSheet(null)} line={line ?? ''} onConfirm={() => void doConfirm()} busy={confirming} />
       <Sheet visible={sheet === 'pin'} onClose={() => setSheet(null)} title={copy.pinAgainAction} variant="dialog" testID="ref-pin-sheet">

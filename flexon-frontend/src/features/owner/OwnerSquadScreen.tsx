@@ -109,19 +109,11 @@ function PlayerCard({ member, onPress }: { member: Member; onPress: () => void }
     <Pressable
       role="button"
       accessibilityLabel={owner.squad.edit(member.name)}
+      accessibilityHint={owner.squad.editHint}
       onPress={onPress}
       testID={`squad-card-${member.playerId}`}
       className="min-h-[188px] items-center gap-1 rounded-tile bg-surface px-3 pb-3.5 pt-5"
     >
-      {member.isInNextLineup ? (
-        <View className="absolute right-2 top-2">
-          <Tag
-            label={owner.squad.inLineup}
-            tone="ok"
-            testID={`squad-inlineup-${member.playerId}`}
-          />
-        </View>
-      ) : null}
       <Avatar
         name={member.name}
         size="xl"
@@ -140,6 +132,15 @@ function PlayerCard({ member, onPress }: { member: Member; onPress: () => void }
       <Text variant="meta" tone="muted" className="text-center">
         {owner.squad.playsIn[member.playsIn]}
       </Text>
+      {member.isInNextLineup ? (
+        <View className="mt-1">
+          <Tag
+            label={owner.squad.inLineup}
+            tone="ok"
+            testID={`squad-inlineup-${member.playerId}`}
+          />
+        </View>
+      ) : null}
       {member.inviteStatus === 'sent' ? (
         <View className="mt-1">
           <Tag
@@ -149,9 +150,6 @@ function PlayerCard({ member, onPress }: { member: Member; onPress: () => void }
           />
         </View>
       ) : null}
-      <Text variant="caption" tone="muted" className="mt-auto pt-1.5 underline">
-        {owner.squad.tapToEdit}
-      </Text>
     </Pressable>
   );
 }

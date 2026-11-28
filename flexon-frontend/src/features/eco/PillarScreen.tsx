@@ -2,6 +2,7 @@ import { Link, useRouter } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import Svg, { Rect } from 'react-native-svg';
 
+import { useSession } from '@/api/hooks';
 import { eco, type ServicePillar } from '@/copy/eco';
 import { pillarArt } from '@/theme';
 import {
@@ -182,37 +183,44 @@ function PillarNote({ pillar }: { pillar: ServicePillar }) {
   );
 }
 
-/** Where Flexon's own photos go: labelled placeholders in the pillar's court colours. */
+/**
+ * "Our work": framed photo slots in the pillar's court art. Flexon has sent no photos yet, so the section is
+ * shown only in the demo build, each frame captioned as a photo to come; the real build shows it once
+ * photos exist (rule 5: nothing pretends).
+ */
 function Photos({ pillar }: { pillar: ServicePillar }) {
+  const { demoCodeHint } = useSession();
+  if (!demoCodeHint) return null;
   const c = pillarClass[pillar];
+  const frames = [
+    { crop: 'full' as const, margin: 3, motif: pillar },
+    { crop: 'close' as const, margin: -6, motif: 'none' as const },
+    { crop: 'full' as const, margin: 9, motif: pillar },
+  ];
   return (
     <Column className="pt-10 md:pt-14" testID="photos">
-      <SectionHead
-        title={eco.views.photos}
-        trailing={
-          <Text variant="meta" tone="muted">
-            {eco.views.photosNote}
-          </Text>
-        }
-      />
+      <SectionHead title={eco.views.photos} />
       <View className="-mx-1.5 flex-row flex-wrap">
-        {[0, 1, 2].map((i) => (
+        {frames.map((f, i) => (
           <View key={i} className={cx('p-1.5', i === 0 ? 'w-full md:w-1/2' : 'w-1/2 md:w-1/4')}>
             <View
               role="img"
               accessibilityLabel={eco.views.photoPlaceholder}
               testID="photo-placeholder"
               className={cx(
-                'relative aspect-[4/3] items-center justify-center gap-2 overflow-hidden border border-dashed',
-                c.tint,
+                'relative aspect-[4/3] overflow-hidden border-control',
                 c.border,
                 i === 0 ? 'md:aspect-auto md:h-full md:min-h-[260px]' : 'md:aspect-[3/4]',
               )}
             >
-              <Icon name="grid" size={26} tone={pillar} />
-              <Text variant="label" className={cx('px-3 text-center', c.text)}>
-                {eco.views.photoPlaceholder}
-              </Text>
+              <PillarFill pillar={pillar} />
+              <CourtTopDown pillar={pillar} crop={f.crop} margin={f.margin} motif={f.motif} />
+              <View className="absolute bottom-0 left-0 flex-row items-center gap-1.5 bg-slab px-2.5 py-1.5">
+                <Icon name="grid" size={14} tone="on-slab" />
+                <Text variant="meta-strong" tone="on-slab" className="text-[12px]">
+                  {eco.views.photoPlaceholder}
+                </Text>
+              </View>
             </View>
           </View>
         ))}

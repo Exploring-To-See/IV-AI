@@ -6,7 +6,7 @@ import { matchCopy, roundCopy } from '@/copy/play-match';
 import type { FeedItem, MatchView, Round } from '@/contract';
 import type { MatchState, Pair, ScoringRules, Side as EngineSide } from '@/contract/rules';
 import { formatTime } from '@/lib/format';
-import { gamesNeeded, usesServerNumber } from '@/lib/scoring';
+import { gamePoint, matchPoint, usesServerNumber } from '@/lib/scoring';
 import type { GameScore, Side } from '@/ui';
 
 export const sideKey = (s: EngineSide): Side => (s === 0 ? 'a' : 'b');
@@ -37,22 +37,21 @@ export const categoryLine = (m: Pick<MatchView, 'categoryName' | 'round'>) => `$
 export const sideNamesOf = (m: Pick<MatchView, 'sideNames'>, tbd: string): [string, string] => [m.sideNames[0] ?? tbd, m.sideNames[1] ?? tbd];
 
 /**
- * The side on game point: the next rally it wins ends the game. Under side-out scoring only the serving side
- * can score, so only it can be on game point. Null while nobody is, or once the match is over.
+ * The game-point flag, from the engine's `gamePoint` and `matchPoint`: the side the next rally can give the
+ * game to (under side-out scoring only the server), `both` at a golden point under rally scoring, or null;
+ * and whether that game would win the match. Nothing once the match is over.
  */
-export function gamePointOf(state: MatchState, rules: Pick<ScoringRules, 'scoring' | 'target' | 'winBy'>): EngineSide | null {
-  if (state.matchOver) return null;
-  const wins = (s: EngineSide) => {
-    const mine = state.points[s] + 1;
-    const theirs = state.points[s === 0 ? 1 : 0];
-    return mine >= rules.target && mine - theirs >= rules.winBy;
+export function pointFlag(
+  state: MatchState,
+  rules: Pick<ScoringRules, 'scoring' | 'target' | 'winBy' | 'goldenPointAt' | 'bestOf'>,
+): { gamePoint: Side | 'both' | null; matchPoint: boolean } {
+  const sides = gamePoint(state, rules);
+  const first = sides[0];
+  return {
+    gamePoint: sides.length > 1 ? 'both' : first === undefined ? null : sideKey(first),
+    matchPoint: matchPoint(state, rules).length > 0,
   };
-  if (rules.scoring === 'sideout') return wins(state.server) ? state.server : null;
-  return wins(0) ? 0 : wins(1) ? 1 : null;
 }
-
-/** True when winning the game on game point also wins the match. */
-export const isMatchPoint = (state: MatchState, side: EngineSide, rules: Pick<ScoringRules, 'bestOf'>) => state.gamesWon[side] + 1 >= gamesNeeded(rules);
 
 /** "Game 2. Sen / Mehta serving, second server". */
 export function statusLine(m: Pick<MatchView, 'score' | 'rules'>, names: readonly [string, string]): string {

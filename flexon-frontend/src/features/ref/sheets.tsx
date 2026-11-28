@@ -4,19 +4,29 @@
  * and the keyboard path of the slide to confirm (NEW-022). Every action goes through the rally queue.
  */
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, View, useWindowDimensions } from 'react-native';
 
 import type { Tap } from '@/api/hooks';
 import { penaltyAppliedText, penaltyLevelText, scorerCopy as copy, timeoutKindText } from '@/copy/ref';
-import type { FeedItem, MatchView } from '@/contract';
-import type { MatchState, PenaltyLevel, PlayerIndex, ScoringRules, Side, TimeoutKind } from '@/contract/rules';
+import type { MatchView } from '@/contract';
+import type { MatchEvent, MatchState, PenaltyLevel, PlayerIndex, ScoringRules, Side, TimeoutKind } from '@/contract/rules';
 import { formatTime } from '@/lib/format';
 import { Button, Chip, Field, Sheet, Switch, Text, cx } from '@/ui';
 
-import { fullNames, playerName, previewPenalty, rallyRows, sideName, standardUsed } from './model';
+import { fullNames, penaltyEffect, playerName, sideName, standardUsed } from './model';
 
 export type Send = (tap: Tap) => Promise<string | null>;
 const SIDES: Side[] = [0, 1];
+
+/**
+ * The footer of a review step: Back and the red action side by side, or stacked below 480 px (the action full
+ * width on top), so the action always says in full what it does.
+ */
+function ReviewFooter({ children }: { children: (fit: { fullWidth: boolean; back?: string; action?: string }) => [React.ReactNode, React.ReactNode] }) {
+  const { width } = useWindowDimensions();
+  const narrow = width < 480;
+  return <View className={narrow ? 'flex-col-reverse gap-2' : 'flex-row gap-3'}>{children(narrow ? { fullWidth: true } : { fullWidth: false, back: 'flex-1', action: 'flex-[2]' })}</View>;
+}
 
 function Group({ label, children, testID }: { label: string; children: React.ReactNode; testID?: string }) {
   return (
@@ -138,7 +148,7 @@ export function TimeoutSheet({ visible, onClose, match, score, rules, send }: { 
 
 const LEVELS: PenaltyLevel[] = ['verbal', 'technical_warning', 'technical_foul'];
 
-export function PenaltySheet({ visible, onClose, match, score, rules, send, onDone }: { visible: boolean; onClose: () => void; match: MatchView; score: MatchState; rules: ScoringRules; send: Send; onDone: (text: string) => void }) {
+export function PenaltySheet({ visible, onClose, match, score, preview: previewTap, send, onDone }: { visible: boolean; onClose: () => void; match: MatchView; score: MatchState; preview: (tap: Tap) => MatchState | null; send: Send; onDone: (text: string) => void }) {
   const [step, setStep] = useState<'form' | 'confirm'>('form');
   const [level, setLevel] = useState<PenaltyLevel>('verbal');
   const [side, setSide] = useState<Side | null>(null);
@@ -153,7 +163,9 @@ export function PenaltySheet({ visible, onClose, match, score, rules, send, onDo
     onClose();
   };
   const penalty = side === null ? null : { side, level, reason: reason.trim(), ...(player === null ? {} : { player }) };
-  const preview = penalty && penalty.reason ? previewPenalty(score, rules, penalty) : null;
+  // The queue's own preview of the tap (escalation and point change), offline too: no rules maths here.
+  const after = penalty && penalty.reason ? previewTap({ type: 'penalty', ...penalty }) : null;
+  const preview = penalty && after ? penaltyEffect(score, after, penalty.level) : null;
 
   const review = () => {
     if (side === null) return setError(copy.penaltySideNeeded);
@@ -184,10 +196,12 @@ export function PenaltySheet({ visible, onClose, match, score, rules, send, onDo
         step === 'form' ? (
           <Button label={copy.penaltyReview} variant="primary" fullWidth onPress={review} testID="penalty-review" />
         ) : (
-          <View className="flex-row gap-3">
-            <Button label={copy.back} variant="outline" onPress={() => setStep('form')} className="flex-1" testID="penalty-back" />
-            <Button label={copy.penaltyGive(penaltyLevelText[level], side === null ? '' : sideName(match, side))} variant="danger" onPress={() => void give()} loading={busy} className="flex-[2]" testID="penalty-give" />
-          </View>
+          <ReviewFooter>
+            {(fit) => [
+              <Button key="back" label={copy.back} variant="outline" onPress={() => setStep('form')} fullWidth={fit.fullWidth} className={fit.back} testID="penalty-back" />,
+              <Button key="give" label={copy.penaltyGive(penaltyLevelText[level])} accessibilityLabel={`${copy.penaltyGive(penaltyLevelText[level])}, ${side === null ? '' : sideName(match, side)}`} variant="danger" onPress={() => void give()} loading={busy} fullWidth={fit.fullWidth} className={fit.action} testID="penalty-give" />,
+            ]}
+          </ReviewFooter>
         )
       }
     >
@@ -235,7 +249,7 @@ export function PenaltySheet({ visible, onClose, match, score, rules, send, onDo
               />
             ))}
           </Group>
-          <Field label={copy.penaltyReason} hint={copy.penaltyReasonHint} value={reason} onChangeText={setReason} maxLength={200} testID="penalty-reason" />
+          <Field label={copy.penaltyReasonField} hint={copy.penaltyReasonHint} value={reason} onChangeText={setReason} maxLength={200} testID="penalty-reason" />
           <ErrorLine text={error} testID="penalty-error" />
         </View>
       ) : penalty && preview ? (
@@ -307,14 +321,16 @@ export function RetireSheet({ visible, onClose, match, send, onDone }: { visible
         step === 'form' ? (
           <Button label={copy.retireReview} variant="primary" fullWidth onPress={review} testID="retire-review" />
         ) : (
-          <View className="flex-row gap-3">
-            <Button label={copy.back} variant="outline" onPress={() => setStep('form')} className="flex-1" testID="retire-back" />
-            {step === 'sure' ? (
-              <Button label={copy.retireYes} variant="danger" onPress={() => (continues ? void retire() : setStep('final'))} loading={busy} className="flex-[2]" testID="retire-yes" />
-            ) : (
-              <Button label={copy.retireFinal} variant="danger" onPress={() => void retire()} loading={busy} className="flex-[2]" testID="retire-final" />
-            )}
-          </View>
+          <ReviewFooter>
+            {(fit) => [
+              <Button key="back" label={copy.back} variant="outline" onPress={() => setStep('form')} fullWidth={fit.fullWidth} className={fit.back} testID="retire-back" />,
+              step === 'sure' ? (
+                <Button key="yes" label={copy.retireYes} variant="danger" onPress={() => (continues ? void retire() : setStep('final'))} loading={busy} fullWidth={fit.fullWidth} className={fit.action} testID="retire-yes" />
+              ) : (
+                <Button key="final" label={copy.retireFinal} variant="danger" onPress={() => void retire()} loading={busy} fullWidth={fit.fullWidth} className={fit.action} testID="retire-final" />
+              ),
+            ]}
+          </ReviewFooter>
         )
       }
     >
@@ -391,7 +407,7 @@ export function UndoToSheet({
   visible,
   onClose,
   match,
-  feed,
+  log,
   savedCount,
   describe,
   undoTo,
@@ -399,15 +415,23 @@ export function UndoToSheet({
   visible: boolean;
   onClose: () => void;
   match: MatchView;
-  feed: readonly FeedItem[];
+  /** The queue's log, accepted and saved: rallies saved on this phone are listed too (after an offline reload). */
+  log: readonly MatchEvent[];
   savedCount: number;
-  describe: (from: string) => { removedCount: number; text: string } | null;
+  describe: (from: string) => { removedCount: number; calls: string[]; text: string } | null;
   undoTo: (from: string) => Promise<string | null>;
 }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const rows = rallyRows(feed).slice(0, 20);
+  // Newest first; each rally is named by the call after it, which the queue's description gives.
+  const rows = visible
+    ? log
+        .filter((e): e is Extract<MatchEvent, { type: 'rally' }> => e.type === 'rally')
+        .slice(-20)
+        .reverse()
+        .map((e) => ({ clientId: e.clientId, winner: e.winner, at: e.at, after: describe(e.clientId)?.calls[0] ?? '' }))
+    : [];
   const description = picked ? describe(picked) : null;
   const close = () => {
     setPicked(null);

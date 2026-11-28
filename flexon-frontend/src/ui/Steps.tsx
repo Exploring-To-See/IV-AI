@@ -16,7 +16,7 @@ export type StepsProps = {
   testID?: string;
 };
 
-/** A wizard or window progress: one bar per step, green done, yellow now, grey to come. */
+/** A wizard or window progress: one bar per step, green done, blue now (yellow on the slab), grey to come. */
 export function Steps({ steps, current, onSlab = false, testID }: StepsProps) {
   return (
     <View
@@ -33,7 +33,9 @@ export function Steps({ steps, current, onSlab = false, testID }: StepsProps) {
               ? 'border-ok-slab'
               : 'border-ok-fill'
             : state === 'current'
-              ? 'border-ball'
+              ? onSlab
+                ? 'border-ball'
+                : 'border-court-ink'
               : onSlab
                 ? 'border-slab-3'
                 : 'border-line';

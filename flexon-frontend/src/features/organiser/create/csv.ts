@@ -19,7 +19,10 @@ type FormLike = {
   questions: readonly { id: string; label: string }[];
 };
 
-const cell = (value: string) => (/[",\n\r]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value);
+/** SEC-10: a cell starting with = + - @ tab or CR would run as a formula in a spreadsheet; a leading ' keeps it text. */
+const safe = (value: string) => (/^[=+\-@\t\r]/.test(value) ? `'${value}` : value);
+const quote = (value: string) => (/[",\n\r]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value);
+const cell = (value: string) => quote(safe(value));
 /** "2026-10-24 15:00", venue time (IST, no daylight saving). */
 export const venueStamp = (instant: string) =>
   new Date(Date.parse(instant) + 330 * 60_000).toISOString().slice(0, 16).replace('T', ' ');

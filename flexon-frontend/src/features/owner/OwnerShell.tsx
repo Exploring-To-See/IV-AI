@@ -100,7 +100,9 @@ export function OwnerShell({ children }: { children: ReactNode }) {
 
   const active = ownerTabOf(pathname) ?? '';
   const go = (key: string) => router.navigate(tabHref[key as OwnerTab]);
-  const user = isOwner && !isLogin && session ? { name: session.displayName } : undefined;
+  // An owner the organiser registered with no name shows the team's name, never a masked mobile.
+  const name = session && team.data && /^\+?\d|•/.test(session.displayName) ? team.data.name : (session?.displayName ?? '');
+  const user = isOwner && !isLogin && session ? { name } : undefined;
   const footer =
     team.data && tournament.data && !paused
       ? owner.railFooter(team.data.name, tournament.data.name)
@@ -138,7 +140,7 @@ export function OwnerShell({ children }: { children: ReactNode }) {
           <View className="gap-4">
             <View>
               <Text variant="card" testID="owner-account-name">
-                {session.displayName}
+                {name}
               </Text>
               {team.data && !paused ? (
                 <Text variant="body" tone="muted">

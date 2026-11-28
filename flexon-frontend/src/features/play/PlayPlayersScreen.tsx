@@ -39,14 +39,18 @@ function PlayerRow({ p, rank }: { p: PlayerView; rank: number }) {
         <Text variant="body-strong" numberOfLines={1}>
           {p.name}
         </Text>
+        {/* Only the words may be cut; the numbers have their own columns (never truncate a number). */}
         <Text variant="meta" tone="muted" numberOfLines={1}>
           {`${p.area}`}
-          <Text variant="meta" tone="muted" className="md:hidden">{`, ${play.players.rating} ${p.rating.toFixed(2)}, ${play.players.titles(p.stats.titles)}`}</Text>
+          <Text variant="meta" tone="muted" className="md:hidden">{`, ${play.players.titles(p.stats.titles)}`}</Text>
         </Text>
       </View>
-      <View className="hidden w-24 items-end md:flex">
+      <View className="w-12 items-end md:w-24">
         <Text variant="display-sm">{p.rating.toFixed(2)}</Text>
-        <Text variant="caption" tone="muted">
+        <Text variant="caption" tone="muted" className="md:hidden">
+          {play.players.ratingShort}
+        </Text>
+        <Text variant="caption" tone="muted" className="hidden md:flex">
           {play.players.rating}
         </Text>
       </View>
@@ -56,7 +60,7 @@ function PlayerRow({ p, rank }: { p: PlayerView; rank: number }) {
           {play.players.titles(p.stats.titles).replace(/^\d+ /, '')}
         </Text>
       </View>
-      <View className="w-16 items-end">
+      <View className="w-14 items-end md:w-16">
         <Text variant="display-md">{`${rate}%`}</Text>
         <Text variant="caption" tone="muted">
           {play.players.winRate}

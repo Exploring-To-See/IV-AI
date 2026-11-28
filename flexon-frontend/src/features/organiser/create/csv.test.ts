@@ -35,6 +35,28 @@ describe('entries CSV', () => {
     );
   });
 
+  it('neutralises cells a spreadsheet would run as a formula (SEC-10)', () => {
+    const csv = entriesCsv(
+      [
+        {
+          number: 'FX-1',
+          categoryName: '+Open',
+          players: [{ name: '=HYPERLINK("http://x","y")' }],
+          teamName: '@team',
+          status: 'confirmed',
+          feePaise: 0,
+          paidAt: null,
+          isPaidAtDesk: false,
+          createdAt: '2026-10-01T03:55:00.000Z',
+          answers: { 'q-1': '-2+3', 'q-2': '\tcmd', 'q-3': '\rx', 'q-4': 'safe - text' },
+        },
+      ],
+      { fields: [], questions: ['q-1', 'q-2', 'q-3', 'q-4'].map((id) => ({ id, label: id })) },
+    );
+    const row = csv.split('\r\n')[1];
+    expect(row).toBe(`FX-1,'+Open,"'=HYPERLINK(""http://x"",""y"")",'@team,confirmed,0.00,,no,2026-10-01 09:25,'-2+3,'\tcmd,"'\rx",safe - text`);
+  });
+
   it('formats amounts and times', () => {
     expect(rupeesCell(140_050)).toBe('1400.50');
     expect(venueStamp('2026-12-12T18:29:00.000Z')).toBe('2026-12-12 23:59');

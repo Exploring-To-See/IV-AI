@@ -80,8 +80,7 @@ export const eco = {
     whatWeDo: 'What we do',
     howItWorks: 'How it works',
     photos: 'Our work',
-    photoPlaceholder: 'Project photo from Flexon',
-    photosNote: 'Flexon’s own photos go here.',
+    photoPlaceholder: 'Photo from Flexon’s projects',
     enquiry: 'Enquiry',
     enquirySub: (short: string) => `Tell Flexon about your plan. The form is set to ${short}; change it if your question is about something else.`,
     steps: [

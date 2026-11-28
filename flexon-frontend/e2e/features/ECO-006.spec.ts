@@ -12,7 +12,7 @@ test('ECO-006 FLEXON VENUES information view with enquiry form', async ({ page }
   await expect(page.getByRole('heading', { name: 'What we do' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How it works' })).toBeAttached();
   await expect(page.getByRole('heading', { name: 'Enquiry', exact: true })).toBeAttached();
-  await expect(page.getByTestId('photo-placeholder').first()).toHaveAccessibleName('Project photo from Flexon');
+  await expect(page.getByTestId('photo-placeholder').first()).toHaveAccessibleName('Photo from Flexon’s projects');
   await shoot(page, info, 'ECO-006', 'top');
   await shoot(page, info, 'ECO-006', 'how', page.getByTestId('how-it-works'));
 

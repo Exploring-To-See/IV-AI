@@ -122,6 +122,12 @@ export function auditSentence(entry: Pick<AuditEntry, 'action' | 'before' | 'aft
     detail = a && b ? orgOps.audit.games(a, b) : null;
   } else if (entry.action === 'match_call') {
     detail = slotText(entry.after);
+  } else if (entry.action === 'call_extend') {
+    const minutes = field(entry.after, 'extendedMinutes');
+    const at = field(entry.after, 'gameForfeitAt') ?? field(entry.after, 'matchForfeitAt');
+    detail = typeof minutes === 'number' ? orgOps.audit.extendBy(minutes, typeof at === 'string' ? formatTime(at) : null) : null;
+  } else if (entry.action === 'check_in') {
+    detail = field(entry.after, 'isPresent') === true ? orgOps.audit.present : orgOps.audit.notPresent;
   } else if (entry.action === 'forfeit') {
     const kind = field(entry.after, 'kind');
     detail = kind === 'game_forfeit' || kind === 'match_forfeit' ? orgOps.match.outcome[kind] : null;
