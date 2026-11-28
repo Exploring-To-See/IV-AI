@@ -177,6 +177,8 @@ export const run = {
     confirmed: 'Confirmed and in use',
     draft: 'Draft, not confirmed',
     notYet: 'Not generated yet. Choose the groups and how many go through, then Generate draw.',
+    notYetKo: 'Not generated yet. Generate draw makes the bracket from the seed order.',
+    notGenerated: 'Not generated yet',
     tapHint: 'Tap one entry, then another, to swap them.',
     swapped: (a: string, b: string) => `Swapped ${a} and ${b}`,
     selected: (name: string) => `${name} chosen. Tap another entry to swap.`,

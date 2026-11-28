@@ -38,7 +38,7 @@ test('OWN-015 team fee payment with the Razorpay flow', async ({ page }, info) =
   // 5. Negative: dismissing the checkout charges nothing; a failed payment keeps the fee due and offers a retry.
   await page.getByTestId('fee-pay').click();
   await expect(page.getByTestId('checkout-amount')).toHaveText('₹9,600');
-  await page.keyboard.press('Escape');
+  await page.getByTestId('checkout-close').click();
   await expect(page.getByTestId('checkout')).toHaveCount(0);
   await expect(page.getByTestId('fee-state')).toHaveText('Due');
   await page.evaluate(() => globalThis.__FLEXON_MOCK__?.payments.setNextOutcome('failed'));
@@ -47,7 +47,7 @@ test('OWN-015 team fee payment with the Razorpay flow', async ({ page }, info) =
   await expect(page.getByTestId('checkout-failed')).toBeVisible();
   await expect(page.getByTestId('checkout-retry')).toBeVisible();
   await evidence(page, info, 'OWN-015', 'failed');
-  await page.keyboard.press('Escape');
+  await page.getByTestId('checkout-close').click();
   await expect(page.getByTestId('fee-state')).toHaveText('Due');
   expect(await collected(page)).toBe(before);
   // 3. Pay by net banking, success: the fee reads paid, and the notice on /owner/tie is gone.

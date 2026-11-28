@@ -43,9 +43,17 @@ export async function advance(page: Page, ms: number): Promise<void> {
 /** Logs in at /owner with a registered mobile and the demo helper; lands on /owner/tie. */
 export async function ownerLogin(page: Page, mobile = AARAV): Promise<void> {
   await go(page, '/owner');
-  await page.getByTestId('owner-mobile').locator('input').fill(mobile);
-  await page.getByTestId('owner-send').click();
-  await expect(page.getByTestId('demo-helper')).toBeVisible();
+  const input = page.getByTestId('owner-mobile').locator('input');
+  const helper = page.getByTestId('demo-helper');
+  // The form can re-render once the session read settles after a load: type again if the number was lost.
+  await expect(async () => {
+    if (!(await helper.isVisible())) {
+      await input.fill(mobile);
+      await expect(input).toHaveValue(/^\d{5} \d{5}$/);
+      await page.getByTestId('owner-send').click();
+    }
+    await expect(helper).toBeVisible({ timeout: 2000 });
+  }).toPass({ timeout: 15_000 });
   await page.getByTestId('demo-paste').click();
   await page.getByTestId('code-verify').click();
   await page.waitForURL(/\/owner\/tie$/);

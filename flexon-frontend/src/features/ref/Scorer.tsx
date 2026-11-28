@@ -15,7 +15,7 @@ import { gamesNeeded } from '@/lib/scoring';
 import { breakpoints } from '@/theme';
 import { Button, OfflineStrip, Sheet, SlideToConfirm, Text, Toast, cx, type RollDirection, type ToastTone } from '@/ui';
 
-import { stepShownAt, useTicker, useWakeLock } from './device';
+import { markShown, shownAtOf, useTicker, useWakeLock } from './device';
 import { clockText, earlierGames, fullLine, fullNames, leaderOf, other, phaseOf, playerName, resultLine, roundText, servingText, sideName, standardUsed, stateKey, timeoutClock, undoLabel, type TapRecord } from './model';
 import { Call, Header, Panel, SlabButton, Strip, Zone, Zones, type ZoneLayout } from './parts';
 import { PinForm } from './PinForm';
@@ -98,7 +98,8 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
   const phase = score ? phaseOf(score) : 'play';
   const stepKey = score && (phase === 'between_games' || phase === 'end_change') ? `${matchId}:${phase}:${score.gameNumber}:${score.gameRallies}` : null;
   const now = useTicker(Boolean(active && !score?.matchOver) || stepKey !== null);
-  const shownAt = stepShownAt(stepKey, now);
+  useEffect(() => markShown(stepKey), [stepKey]);
+  const shownAt = shownAtOf(stepKey);
 
   // The zones swap when the ends change; the first ends seen do not animate.
   const [ends, setEnds] = useState<{ side: Side | null; gen: number }>({ side: null, gen: 0 });
@@ -296,7 +297,7 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
     </Zones>
   );
   const stepClock = (seconds: number) => {
-    const elapsed = shownAt === null ? 0 : Math.floor((now - shownAt) / 1000);
+    const elapsed = shownAt === null ? 0 : Math.max(0, Math.floor((now - shownAt) / 1000));
     const leftS = Math.max(0, seconds - elapsed);
     return leftS > 0 ? copy.clockLeft(clockText(leftS)) : copy.clockOver;
   };

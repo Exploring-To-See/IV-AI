@@ -27,10 +27,12 @@ export async function startAsOrganiser(page: Page, tournamentId: string, tab: 'p
   await openTab(page, tournamentId, tab);
 }
 
-/** The tournament view's tab, through the dev preview route until the tab shell imports the tabs. */
+/** A tab of the organiser's tournament view. */
 export async function openTab(page: Page, tournamentId: string, tab: 'players' | 'teams' | 'draw' | 'schedule'): Promise<void> {
   await page.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
-  await page.goto(`/organiser/run-preview/${tournamentId}?tab=${tab}`);
+  const url = `/organiser/t/${tournamentId}?tab=${tab}`;
+  // A navigation the web app starts on its own (a redirect after login) can abort the first try.
+  await page.goto(url).catch(() => page.goto(url));
 }
 
 /** Publishes a small tournament through the API as organiser, dated from the mock's clock; answers its id. */

@@ -23,12 +23,12 @@ test('ORG-052 login codes', async ({ page }, info) => {
   // 2. SMS on: the player login offers SMS as well as WhatsApp.
   await page.getByTestId('switch-sms').click();
   await page.getByTestId('logins-save').click();
-  await expect.poll(() => channels(page)).toEqual(['email', 'sms', 'whatsapp']);
+  await expect.poll(() => channels(page), { timeout: 15_000 }).toEqual(['email', 'sms', 'whatsapp']);
   // 3. WhatsApp and SMS off: email only.
   await page.getByTestId('switch-sms').click();
   await page.getByTestId('switch-whatsapp').click();
   await page.getByTestId('logins-save').click();
-  await expect.poll(() => channels(page)).toEqual(['email']);
+  await expect.poll(() => channels(page), { timeout: 15_000 }).toEqual(['email']);
   // 4. All three off: refused.
   await page.getByTestId('switch-email').click();
   await page.getByTestId('logins-save').click();

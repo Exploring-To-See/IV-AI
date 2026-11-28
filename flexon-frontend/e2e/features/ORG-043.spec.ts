@@ -40,6 +40,7 @@ test('ORG-043 Schedule tab: Publish schedule, then the published list with Move,
   // Move on a published row opens the Move match sheet for that match.
   await page.locator('[data-testid^="move-diwali-m"]').first().click();
   await expect(page.getByTestId('move-match-sheet')).toBeVisible();
+  await page.getByTestId('move-time-20:30').click();
   await expect(page.getByTestId('move-match-sheet')).toContainText(/\d+ (person is|people are) alerted/);
   await evidence(page, info, 'ORG-043', 'move');
   await page.getByTestId('move-match-sheet-close').click();

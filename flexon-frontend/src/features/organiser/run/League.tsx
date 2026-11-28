@@ -140,7 +140,7 @@ export function LeagueDraw({ tournament }: { tournament: TournamentView }) {
   );
 }
 
-function TieCard({ tie, matches }: { tie: TieView; matches: MatchView[] }) {
+function TieCard({ tie, matches, names }: { tie: TieView; matches: MatchView[]; names: Map<string, string> }) {
   const router = useRouter();
   const result = tie.result;
   return (
@@ -163,14 +163,14 @@ function TieCard({ tie, matches }: { tie: TieView; matches: MatchView[] }) {
           <PressScale
             key={m.id}
             role="link"
-            accessibilityLabel={run.league.openMatch(m.categoryName)}
+            accessibilityLabel={run.league.openMatch(names.get(m.tieMatchId ?? '') ?? m.categoryName)}
             onPress={() => router.push(`/organiser/match/${m.id}` as Href)}
             scaleTo={0.98}
             testID={`tie-match-${m.id}`}
             className="min-h-touch flex-row items-center gap-2 border-t border-line-soft px-3"
           >
             <Text variant="body-sm" className="min-w-0 flex-1" numberOfLines={1}>
-              {m.categoryName}
+              {names.get(m.tieMatchId ?? '') ?? m.categoryName}
             </Text>
             <Text variant="meta-strong" tone={m.status === 'live' ? 'live' : 'muted'} numeric>
               {m.status === 'completed' && m.result ? m.result.games.map((g) => `${g[0]}–${g[1]}`).join(', ') : m.status === 'live' ? run.schedule.live : roundText(m.round)}
@@ -191,6 +191,7 @@ export function LeagueTies({ tournament }: { tournament: TournamentView }) {
     for (const m of matches) if (m.tieId) map.set(m.tieId, [...(map.get(m.tieId) ?? []), m]);
     return map;
   }, [matches]);
+  const tieNames = useMemo(() => new Map((tournament.league?.tieMatches ?? []).map((m) => [m.id as string, m.name])), [tournament.league]);
   const rounds = useMemo(() => {
     const map = new Map<string, TieView[]>();
     for (const tie of [...ties].sort((a, b) => a.startsAt.localeCompare(b.startsAt))) {
@@ -220,7 +221,7 @@ export function LeagueTies({ tournament }: { tournament: TournamentView }) {
             </Text>
             <View role="list" className="gap-3 md:grid md:grid-cols-2 xl:grid-cols-3">
               {list.map((tie) => (
-                <TieCard key={tie.id} tie={tie} matches={byTie.get(tie.id) ?? []} />
+                <TieCard key={tie.id} tie={tie} matches={byTie.get(tie.id) ?? []} names={tieNames} />
               ))}
             </View>
           </View>

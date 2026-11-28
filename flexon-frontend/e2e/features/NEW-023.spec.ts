@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-import { evidence, go, start, watchErrors } from './_play';
-import { expectCall, goOffline, goOnline, orgStart, refLogin, stubWakeLock, tapSide, reopen } from './_ref';
+import { evidence, start, watchErrors } from './_play';
+import { expectCall, goOffline, goOnline, orgStart, refLogin, reopen, stubWakeLock, switchCourt, tapSide } from './_ref';
 
 test('NEW-023 pre-match check before the first rally', async ({ page }, info) => {
   const errors = watchErrors(page);
@@ -15,9 +15,7 @@ test('NEW-023 pre-match check before the first rally', async ({ page }, info) =>
 
   // 1. m104 started: the check lists court, category, sides, format, first server and connection, before any tap area.
   await orgStart(page, 'm104');
-  await go(page, '/ref');
-  await page.getByTestId('ref-logout').click();
-  await refLogin(page, 4);
+  await switchCourt(page, 4);
   await expect(page.getByTestId('check-court')).toContainText('Court 4');
   await expect(page.getByTestId('check-category')).toContainText('Mixed doubles 3.5, Group A');
   await expect(page.getByTestId('check-sides')).toContainText('Aditya Jain and Kavya Pillai v Sana Qureshi and Rohit Gupta');

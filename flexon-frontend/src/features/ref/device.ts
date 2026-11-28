@@ -71,12 +71,11 @@ export function useTicker(active: boolean): number {
 
 /** When a step (between games, change ends) first showed on this device, so its clock survives a re-render. */
 const shownAt = new Map<string, number>();
-export function stepShownAt(key: string | null, now: number): number | null {
-  if (!key) return null;
-  const known = shownAt.get(key) ?? now;
-  shownAt.set(key, known);
-  return known;
+/** Notes the moment a step first shows (call from an effect). */
+export function markShown(key: string | null): void {
+  if (key && !shownAt.has(key)) shownAt.set(key, Date.now());
 }
+export const shownAtOf = (key: string | null): number | null => (key ? (shownAt.get(key) ?? null) : null);
 
 type Store = { getItem: (k: string) => string | null; setItem: (k: string, v: string) => void; removeItem: (k: string) => void };
 const local = (): Store | null => {

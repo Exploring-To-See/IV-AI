@@ -220,7 +220,7 @@ function CategoryDraw({ tournament, category, locked, show }: { tournament: Tour
   return (
     <View className="mt-5" testID={`draw-${category.id}`}>
       <View className="mb-4 flex-row flex-wrap items-center gap-2">
-        <Tag label={confirmed ? run.draw.confirmed : draw ? run.draw.draft : run.draw.notYet.split('.')[0] ?? ''} tone={confirmed ? 'ok' : 'line'} testID="draw-status" />
+        <Tag label={confirmed ? run.draw.confirmed : draw ? run.draw.draft : run.draw.notGenerated} tone={confirmed ? 'ok' : 'line'} testID="draw-status" />
       </View>
       {confirmed ? null : (
         <View className="gap-4 lg:flex-row">
@@ -290,7 +290,7 @@ function CategoryDraw({ tournament, category, locked, show }: { tournament: Tour
             <Groups draw={draw} seeds={seeds} through={confirmed ? 0 : draw.qualifiersPerGroup} editing={editing} selected={selected} swapped={swapped} onPick={pick} />
           )
         ) : (
-          <Note testID="draw-empty">{run.draw.notYet}</Note>
+          <Note testID="draw-empty">{ko ? run.draw.notYetKo : run.draw.notYet}</Note>
         )}
       </View>
       {draw ? <Knockout tournament={tournament} category={category} draw={draw} koEditing={editing} show={show} /> : null}

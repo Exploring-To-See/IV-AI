@@ -4094,8 +4094,8 @@
     "acceptance": [
       "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday (mock test hook). Log in at /organiser as organiser (work email ops@flexonventures.in, code from the demo paste helper). Advance the clock to 3:00 PM with no lineup from New Town Dinks: /organiser/today flags the tie Salt Lake Smashers v New Town Dinks as \"Lineup missing\" and names the team.",
       "2. The tie's matches cannot be started while a lineup is missing, and the reason is stated.",
-      "3. Move the tie to 4:00 PM: the flag clears, both owners have an alert, and /owner/tie for New Town Dinks says the window opens at 3:30 PM; a lineup Salt Lake Smashers had submitted is kept.",
-      "4. Reset and repeat to 3:00 PM, call the tie's three matches at 3:00 PM and advance: a game forfeit is offered at 3:10 PM and a match forfeit at 3:15 PM (D-22). Award a match forfeit on each of the three matches to Salt Lake Smashers: the tie reads completed at 3–0 and the league table gives Salt Lake Smashers 2 points.",
+      "3. Move the tie to a later time: a time that clashes with a player's other match (4:00 PM clashes with m110 at 5:00 PM for a Salt Lake Smashers lineup player under the 10-minute rest rule) is refused with the clash named; move it to the first time the clash check accepts. The flag clears, both owners have an alert, and /owner/tie for New Town Dinks says the window opens 30 minutes before the new time; a lineup Salt Lake Smashers had submitted is kept.",
+      "4. Reset and repeat to 3:00 PM, call the tie's three matches at 3:00 PM and advance: league tie matches are one game, so a match forfeit is offered at 3:10 PM (D-22, rule 18.F.1); in a best-of-3 tie match a game forfeit would be offered at 3:10 PM and a match forfeit at 3:15 PM. Award a match forfeit on each of the three matches to Salt Lake Smashers: the tie reads completed at 3–0 and the league table gives Salt Lake Smashers 2 points.",
       "5. Negative: nothing is forfeited by the clock alone: at 3:30 PM with no action the tie is still flagged and has no result."
     ],
     "status": "todo",

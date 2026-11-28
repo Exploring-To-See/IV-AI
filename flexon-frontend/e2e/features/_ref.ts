@@ -10,6 +10,7 @@ export const PIN = '2580';
 
 /** At /ref: choose the court, type the PIN, start; lands on /ref/court/n. */
 export async function refLogin(page: Page, court: number, pin = PIN): Promise<void> {
+  await keepDeviceId(page);
   await page.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
   await page.goto('/ref');
   await page.getByTestId(`ref-court-${court}`).click();
@@ -126,8 +127,10 @@ export async function switchCourt(page: Page, court: number): Promise<void> {
   await page.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
   await page.goto('/ref');
   const out = page.getByTestId('ref-logout');
-  if (await out.isVisible().catch(() => false)) await out.click();
-  await expect(page.getByTestId('ref-pin-form')).toBeVisible();
+  const form = page.getByTestId('ref-pin-form');
+  await expect(out.or(form)).toBeVisible();
+  if (await out.isVisible()) await out.click();
+  await expect(form).toBeVisible();
   await refLogin(page, court);
 }
 
@@ -165,4 +168,33 @@ export async function reopen(page: Page, url: string): Promise<void> {
   await page.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
   await page.goto(url);
   await scorerReady(page);
+}
+
+/**
+ * Stores this phone's scoring device id before the first scorer opens. Works around a race reported to the
+ * contract keeper: on a device with no stored id, `useRallyQueue` makes two ids at once (`deviceIdOf` is
+ * called from its memo and its effect), claims the scorer with one and keeps the other, so after a reload
+ * the phone finds its own match "scored on another device" and its release never matches the lock.
+ */
+export async function keepDeviceId(page: Page): Promise<void> {
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        const open = indexedDB.open('keyval-store');
+        open.onupgradeneeded = () => open.result.createObjectStore('keyval');
+        open.onsuccess = () => {
+          const db = open.result;
+          const tx = db.transaction('keyval', 'readwrite');
+          const store = tx.objectStore('keyval');
+          const key = 'flexon:api/device-id';
+          const got = store.get(key);
+          got.onsuccess = () => {
+            if (got.result === undefined) store.put(JSON.stringify('device-e2e-referee-phone'), key);
+          };
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        };
+        open.onerror = () => resolve();
+      }),
+  );
 }

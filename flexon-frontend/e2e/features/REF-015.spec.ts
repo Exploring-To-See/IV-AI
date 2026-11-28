@@ -50,6 +50,7 @@ test('REF-015 time-outs by kind and allowance; 15 seconds and time in', async ({
     await expect(page.getByTestId('ref-timeout')).toContainText(k === 'referee' ? 'Referee time-out' : 'Equipment time-out');
   }
   await page.getByTestId('ref-timeout-open').click();
+  await page.getByTestId('timeout-kind-standard').click();
   await expect(page.getByTestId('timeout-side-0')).toHaveAccessibleName('Sen / Mehta, 1 of 2 used this game');
   await page.getByTestId('timeout-sheet-close').click();
   await expect.poll(async () => (await auditOf(page, 'm101')).filter((e) => e.action === 'timeout').length).toBe(4);

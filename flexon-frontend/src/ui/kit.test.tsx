@@ -399,7 +399,7 @@ describe('match pieces', () => {
     );
     await fireEvent.press(screen.getByRole('button', { name: 'Score, Court 1' }));
     expect(onScore).toHaveBeenCalled();
-    await fireEvent.press(screen.getByRole('button', { name: 'Start match' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Start match, Court 4' }));
     expect(onStart).toHaveBeenCalled();
     expect(screen.getByText('Offline for 2 min')).toBeTruthy();
   });

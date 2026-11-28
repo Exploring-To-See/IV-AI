@@ -9,7 +9,7 @@ test('REF-014 change ends at 6 in game 3: a step with a 1-minute clock, and the 
   await start(page, '/ref');
   // Each side has won one game (side-out: game 1 to Jain / Pillai 11–0, game 2 to Qureshi / Gupta 11–0).
   await orgStart(page, 'm104');
-  await orgScore(page, 'm104', [...Array(11).fill(0), ...Array(12).fill(1)]);
+  await orgScore(page, 'm104', [...Array(11).fill(0), ...Array(11).fill(1)]);
   await refLogin(page, 4);
   await expectCall(page, 'Score call 0–0–2, game 3');
   const firstBefore = await page.getByTestId('ref-zones').locator('[data-testid^="ref-zone-"][role="button"]').first().getAttribute('data-testid');
