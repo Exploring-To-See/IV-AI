@@ -156,6 +156,8 @@ export function Zone(p: ZoneProps) {
   const lit = p.result === 'won' || (p.result === null && p.serving);
   const first = p.position === 0;
   const stack = p.layout === 'stack';
+  // Short zones (a phone on its side) keep names beside the points, as on a phone held upright.
+  const inline = stack || (height > 0 && height < 320);
   const transition = { transitionProperty: 'backgroundColor', transitionDuration: reduced ? 0 : motion.duration.medium, transitionTimingFunction: cssEasing.out } as const;
   return (
     <PressScale
@@ -189,7 +191,7 @@ export function Zone(p: ZoneProps) {
           aria-hidden
           variant="meta-strong"
           tone="on-court-muted"
-          className={cx('absolute text-[12px]', stack ? (first ? 'right-3 top-2.5' : 'bottom-2.5 right-3') : 'left-3.5 top-3')}
+          className={cx('absolute text-[12px]', inline ? (first || !stack ? 'right-3 top-2.5' : 'bottom-2.5 right-3') : 'left-3.5 top-3')}
         >
           {copy.zoneHint}
         </Text>
@@ -197,14 +199,14 @@ export function Zone(p: ZoneProps) {
       <View
         aria-hidden
         pointerEvents="none"
-        className={cx('absolute inset-0', stack ? 'flex-row items-center pl-[18px] pr-3' : 'items-center justify-center gap-2 px-4')}
+        className={cx('absolute inset-0', inline ? 'flex-row items-center pl-[18px] pr-3' : 'items-center justify-center gap-2 px-4')}
       >
-        <View className={cx('min-w-0', stack ? 'flex-1 pr-2' : 'items-center')}>
+        <View className={cx('min-w-0', inline ? 'flex-1 pr-2' : 'items-center')}>
           {p.names.map((name, i) => {
             const serves = p.servingPlayer === i;
             const off = p.offCourt.includes(i);
             return (
-              <View key={name + i} className={cx('flex-row items-center gap-2', !stack && 'justify-center')}>
+              <View key={name + i} className={cx('flex-row items-center gap-2', !inline && 'justify-center')}>
                 <Text variant="body-strong" tone="on-court" numberOfLines={1} className={cx('min-w-0 flex-shrink text-[17px] leading-[22px] md:text-[20px] md:leading-[26px]', off && 'line-through opacity-60')}>
                   {name}
                 </Text>
@@ -223,7 +225,7 @@ export function Zone(p: ZoneProps) {
           <Text variant="label" tone="on-court-muted" className="mt-1 min-h-[18px] text-[13px]" numberOfLines={1} testID={`${p.testID}-status`}>
             {p.status}
           </Text>
-          <View className={cx('mt-1.5 flex-row gap-1.5', !stack && 'justify-center')} testID={`${p.testID}-games`}>
+          <View className={cx('mt-1.5 flex-row gap-1.5', !inline && 'justify-center')} testID={`${p.testID}-games`}>
             {Array.from({ length: p.gamesNeeded }, (_, i) => (
               <View key={i} className={cx('h-3 w-3 rounded-full', i < p.gamesWon ? 'bg-ball' : 'border-2 border-on-court-muted')} />
             ))}
@@ -234,9 +236,9 @@ export function Zone(p: ZoneProps) {
           direction={p.direction}
           variant="score"
           tone="on-court"
-          textClassName={pointsClass(height, p.layout)}
+          textClassName={pointsClass(height, inline ? 'stack' : p.layout)}
           clipPad={6}
-          className={stack ? undefined : 'mt-1'}
+          className={inline ? undefined : 'mt-1'}
           testID={`${p.testID}-points`}
         />
       </View>

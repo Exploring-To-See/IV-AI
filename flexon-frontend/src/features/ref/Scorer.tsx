@@ -442,14 +442,18 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
       </View>
     );
   } else if (oneRow) {
+    // Every control in one row on big screens; a phone on its side keeps Penalty, Retire and Confirm under More.
+    const all = width >= breakpoints.lg;
     controls = (
       <View className="flex-row gap-2">
         {undoButton(false)}
         {timeoutButton}
         {undoToButton}
-        {moreItems.map((item) => (
-          <SlabButton key={item.testID} label={item.label} onPress={item.onPress} disabled={item.disabled} tall testID={item.testID} />
-        ))}
+        {all ? (
+          moreItems.map((item) => <SlabButton key={item.testID} label={item.label} onPress={item.onPress} disabled={item.disabled} tall testID={item.testID} />)
+        ) : (
+          <SlabButton label={copy.more} tall onPress={() => setSheet('more')} disabled={q.isReadOnly || locked} testID="ref-more" />
+        )}
       </View>
     );
   } else {

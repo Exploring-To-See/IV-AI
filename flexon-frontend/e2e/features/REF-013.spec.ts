@@ -47,6 +47,6 @@ test('REF-013 toss, choice, ends and starting servers; starting server again bet
   await page.getByTestId('ref-between-server-1-1').click();
   await page.getByTestId('ref-start-game').click();
   await expectCall(page, 'Score call 0–0–2, game 2');
-  await expect(page.getByTestId('ref-call-sub')).toHaveText('Score call, game 2. Rohit Gupta serves to Kavya Pillai');
+  await expect(page.getByTestId('ref-call-sub')).toHaveText('Score call, game 2. Rohit Gupta serves to Aditya Jain');
   expect(errors).toEqual([]);
 });

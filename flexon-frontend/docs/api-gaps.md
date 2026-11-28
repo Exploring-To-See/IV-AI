@@ -28,6 +28,14 @@ Collected by the conductor from each builder's report. A contract-keeper pass fi
 - [ ] Golden point not shown on the public Rules tab.
 - [ ] ORG-062: a mock read through the test hook saw the old cover id after a change (investigate store vs hook snapshot).
 
+## Organiser: operations
+- [ ] Match-day check-in API (ORG-070 failed for this reason).
+- [ ] Suspend and resume a match: `MatchStatus` `suspended` (ORG-075 failed for this reason).
+- [ ] Extend the late-arrival clock (state machine 2 lists an `extend` audit entry; ORG-066 has no Extend).
+- [ ] Approve a lineup (only Send back exists).
+- [ ] Enquiries have no "new" flag (Setup row counts all received).
+- [ ] With the ticker off, the seed shows referees as offline (seed heartbeat).
+
 ## UI follow-ups (not API)
 - [ ] Play tiles and the tournament header should pass `cover` to `TournamentTile` (ORG-060 step 4).
 - [ ] Play shell: link to the FLEXON home below 1024 px (ECO-003 step 3).
