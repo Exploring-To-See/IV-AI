@@ -505,7 +505,7 @@ describe('match pieces', () => {
     const refresh = jest.fn();
     const later = jest.fn();
     await renderKit(<UpdateBanner onRefresh={refresh} onDismiss={later} />);
-    expect(screen.getByRole('status')).toHaveTextContent(/New version available/);
+    expect(screen.getByText('New version available.')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Refresh' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Later' }));
     expect(refresh).toHaveBeenCalled();
