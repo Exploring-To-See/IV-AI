@@ -6,10 +6,10 @@
  * with the tournament choice on the title row so all four courts fit a 900 px screen.
  */
 import { useRouter, type Href } from 'expo-router';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 
-import { useApiMutation, useApiQuery, type ApiFailure } from '@/api/hooks';
+import { useApiMutation, useApiQuery, useChannel, type ApiFailure } from '@/api/hooks';
 import { orgOps } from '@/copy/organiser-ops';
 import { formatTime } from '@/lib/format';
 import { breakpoints } from '@/theme';
@@ -117,9 +117,22 @@ function needsRow(item: NeedsYouItem): { key: string; title: string; meta: strin
   }
 }
 
-function NeedsYou({ items, go }: { items: DayBoard['needsYou']; go: (href: Href) => void }) {
+type PinLockout = { court: number; failedToday: number; lockedUntil: string | null };
+
+function NeedsYou({ items, lockouts, go }: { items: DayBoard['needsYou']; lockouts: PinLockout[]; go: (href: Href) => void }) {
   const reviews = items.filter((i) => i.kind === 'entry_review');
-  const rows = items.filter((i) => i.kind !== 'entry_review').map(needsRow);
+  const rows = [
+    // SEC-03: a court's PIN locked by wrong tries; a new PIN in Setup unlocks it.
+    ...lockouts.map((l) => ({
+      key: `pin_lockout:${l.court}`,
+      title: orgOps.needs.pinLocked(l.court),
+      meta: orgOps.needs.pinLockedMeta(l.lockedUntil ? formatTime(l.lockedUntil) : null, l.failedToday),
+      icon: 'lock' as IconName,
+      attention: true,
+      href: '/organiser/setup/courts' as Href,
+    })),
+    ...items.filter((i) => i.kind !== 'entry_review').map(needsRow),
+  ];
   if (reviews.length > 0) rows.unshift({ key: 'reviews', title: orgOps.needs.reviews(reviews.length), meta: orgOps.needs.reviewsMeta, icon: 'money', attention: true, href: '/organiser/entries' });
   return (
     <View testID="needs-you">
@@ -176,6 +189,13 @@ export function TodayScreen() {
   const [starting, setStarting] = useState<string | null>(null);
   const [refusal, setRefusal] = useState<{ matchId: string; message: string } | null>(null);
   const [checkIn, setCheckIn] = useState(false);
+  const [lockouts, setLockouts] = useState<PinLockout[]>([]);
+  const onOrganiserEvent = useCallback((event: { type: string } & Partial<PinLockout>) => {
+    if (event.type !== 'pin_lockout' || typeof event.court !== 'number') return;
+    const lock: PinLockout = { court: event.court, failedToday: event.failedToday ?? 0, lockedUntil: event.lockedUntil ?? null };
+    setLockouts((list) => [lock, ...list.filter((l) => l.court !== lock.court)]);
+  }, []);
+  useChannel('organiser:today', onOrganiserEvent);
   const notice = useNotice();
   const d = board.data;
 
@@ -277,7 +297,7 @@ export function TodayScreen() {
                 </View>
 
                 <View className="gap-8 lg:w-[360px] xl:w-[380px]">
-                  <NeedsYou items={d.needsYou} go={go} />
+                  <NeedsYou items={d.needsYou} lockouts={lockouts} go={go} />
                   <View testID="up-next">
                     <SectionHead title={orgOps.upNext.title} />
                     <View className="border-t border-line">

@@ -9,6 +9,7 @@ import { View } from 'react-native';
 
 import { useApiQuery, useSession, type ApiFailure } from '@/api/hooks';
 import { loginCopy } from '@/copy/play-match';
+import { formatTime } from '@/lib/format';
 import type { CodeRequest, LoginChannel, Session } from '@/contract';
 import { Button, Field, PhoneInput, Row, Screen, Seg, Text, useHydrated } from '@/ui';
 
@@ -33,7 +34,10 @@ export function homeOf(session: Session): Href {
 function refusal(error: ApiFailure): string {
   if (error.code === 'not_registered') return loginCopy.notRegistered;
   if (error.code === 'access_paused') return loginCopy.paused;
-  if (error.code === 'rate_limited') return loginCopy.rateLimited;
+  // A wait names the time it ends (D-C34): a destination locked after wrong codes, or too many requests.
+  const retryAt = typeof error.params?.retryAt === 'string' ? formatTime(error.params.retryAt) : null;
+  if (error.code === 'too_many_attempts') return retryAt ? loginCopy.lockedUntil(retryAt) : loginCopy.blocked;
+  if (error.code === 'rate_limited') return retryAt ? loginCopy.rateLimitedUntil(retryAt) : loginCopy.rateLimited;
   if (error.code === 'validation')
     return error.field === 'email' ? loginCopy.emailInvalid : loginCopy.mobileInvalid;
   return loginCopy.failed;

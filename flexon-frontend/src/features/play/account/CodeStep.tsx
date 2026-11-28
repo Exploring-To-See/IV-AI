@@ -9,6 +9,7 @@ import { useSession, type ApiFailure } from '@/api/hooks';
 import { loginCopy } from '@/copy/play-match';
 import type { CodeRequest, Session } from '@/contract';
 import { CODE_POLICY } from '@/contract';
+import { formatTime } from '@/lib/format';
 import { Button, OtpInput, Text } from '@/ui';
 
 /** Seconds until a resend is allowed, measured from when the request came back (no server clock is read). */
@@ -29,7 +30,8 @@ export function errorText(error: ApiFailure | null): string | null {
     case 'code_invalid':
       return loginCopy.invalid(Number(error.params?.attemptsLeft ?? 0));
     case 'too_many_attempts':
-      return loginCopy.blocked;
+      // The lock names when it ends (critique P2: "a few minutes" was vague).
+      return typeof error.params?.retryAt === 'string' ? loginCopy.lockedUntil(formatTime(error.params.retryAt)) : loginCopy.blocked;
     case 'code_expired':
       return loginCopy.expired;
     case 'rate_limited':

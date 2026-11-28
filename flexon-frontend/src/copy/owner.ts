@@ -36,6 +36,8 @@ export const owner = {
       'No team is registered with this number. Check it, or ask the organiser which number they registered.',
     paused: 'The organiser has paused access for this team. Ask them to switch it on again.',
     rateLimited: 'A code was just sent. Wait a moment before asking for another.',
+    tooManyAttempts: (time: string | null) =>
+      time ? `Too many wrong codes for this number. Try again after ${time}.` : 'Too many wrong codes for this number. Try again later.',
     failed: 'That did not work. Try again.',
     codeTitle: 'Enter the code',
     /** D-C33: the same answer whether or not a team is registered to the number (no enumeration). */

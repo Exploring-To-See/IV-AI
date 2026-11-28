@@ -59,6 +59,8 @@ Collected by the conductor from each builder's report. A contract-keeper pass fi
 - [ ] Taps are stamped with the device clock (`createRallyQueue` `now`), the seed with the mock clock, so "Undo to" times can run out of order (critique P2 15). Stamp taps with the backend's now (`system.now`) or the mock clock.
 - [x] Seed has no category played to 21 (REF-015 step 5 untested). Done: `kol26-md21`, match `m201`.
 
+- [ ] Takeover with the PIN (SEC-04, D-C3x): "Take up scoring" on a second phone while another phone holds the scorer now needs `scoring.claim({ force: true, pin })` with the queue's own device id, which only `useRallyQueue` knows. Add `useRallyQueue().takeOver(pin)` (claims with force and the PIN, then starts sending); the scorer then shows a PIN step for "Score on this phone instead". Until then "Take up scoring" works once the other phone has let go (REF-012 step 4).
+
 ## After the engine's undo change (D-E26)
 - [x] **Bug:** `src/api/mock/domain/play.ts` around line 190 checks that the undo names the last rally, then removes the last event; with a time-out after that rally it removes the time-out instead. Use `describeUndo(...).event`. Done: `describeUndo(...).event`.
 - [x] `src/api/hooks/rally-queue.ts` around line 257 picks the last rally; use `describeUndo(...).event`. Done: `describeUndo`; also `useRallyQueue().describeUndo(names)`.

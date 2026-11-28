@@ -16,6 +16,12 @@ test('NEW-015 Needs you', async ({ page }, info) => {
   await venueTime(page, '12:11:00');
   await open(page, '/organiser/today');
   await expect(needs).toContainText(/Referee on Court 2 offline/);
+  // SEC-03: five wrong PINs on Court 2 lock it, and Needs you says so.
+  await page.evaluate(async () => {
+    const m = globalThis.__FLEXON_MOCK__;
+    for (let i = 0; i < 5; i += 1) await m?.session.call(null, 'auth.loginReferee', { court: 2, pin: '9137' });
+  });
+  await expect(needs.getByTestId('needs-pin_lockout:2')).toContainText('Court 2 PIN locked after repeated wrong tries');
   // Back to 12:10 PM for the late-arrival steps.
   await venueTime(page, '12:10:00');
   await evidence(page, info, 'NEW-015', 'list');

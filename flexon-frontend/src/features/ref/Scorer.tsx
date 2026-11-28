@@ -65,11 +65,6 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
     const t = setTimeout(() => setToast(null), TOAST_MS);
     return () => clearTimeout(t);
   }, [toast]);
-  // A message from play ("Only confirm once the match is over") must not linger on the Final screen.
-  const isOver = q.score?.matchOver === true;
-  useEffect(() => {
-    if (isOver) setToast(null);
-  }, [isOver]);
 
   /** A rally to `winner`. A second tap inside 300 ms, or while the first is being saved, counts once (REF-004). */
   const rally = useCallback(
@@ -384,6 +379,8 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
   // ---- the controls ----
   const oneRow = layout === 'row';
   const stepShown = main !== zonesMain;
+  // A message from play ("Only confirm once the match is over") must not linger on the Final screen.
+  const shownToast = toast && !(over && toast.text === copy.confirmTooEarly) ? toast : null;
   const hint = q.isReadOnly ? copy.hintReadOnly : locked ? copy.hintLocked : over ? copy.hintOver : stepShown ? '' : copy.hint;
   const undoButton = (iconOnly: boolean) => (
     <UndoButton
@@ -511,9 +508,9 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
       {/* The hint line is also where every message shows: it never covers a tap zone, and it keeps at least
           24 px between the zones and the controls, in landscape too. */}
       <View className={cx('items-center justify-center px-4', compact ? 'h-8' : 'h-11')} testID="ref-hint-slot">
-        {toast ? (
-          <Text key={toast.id} variant="label-strong" tone={toastTone[toast.tone]} role="status" aria-live="polite" numberOfLines={compact ? 1 : 2} className="text-center text-[13px] leading-[17px]" testID="ref-toast">
-            {toast.text}
+        {shownToast ? (
+          <Text key={shownToast.id} variant="label-strong" tone={toastTone[shownToast.tone]} role="status" aria-live="polite" numberOfLines={compact ? 1 : 2} className="text-center text-[13px] leading-[17px]" testID="ref-toast">
+            {shownToast.text}
           </Text>
         ) : (
           <Text variant="body-sm" tone="on-slab-muted" numberOfLines={compact ? 1 : 2} className="text-center text-[13px] leading-[17px]" testID="ref-hint">

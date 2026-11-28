@@ -70,6 +70,11 @@ export const kit = {
     swipe: (title: string) => `${title}, swipe sideways`,
     position: (n: number, of: number) => `${n} of ${of}`,
   },
+  update: {
+    message: 'New version available.',
+    refresh: 'Refresh',
+    later: 'Later',
+  },
   hero: {
     ball: 'Pickleball',
     courtLive: (court: number) => `Court ${court}, live`,

@@ -419,6 +419,8 @@ export const loginCopy = {
   blocked: 'Too many wrong codes. This login is blocked; start again in a few minutes.',
   expired: 'This code has expired. Send a new one.',
   rateLimited: 'Wait a moment before asking for another code.',
+  rateLimitedUntil: (time: string) => `Too many codes asked for. Ask again after ${time}.`,
+  lockedUntil: (time: string) => `Too many wrong codes. Try again after ${time}.`,
   notRegistered: 'This is not registered. Check it, or choose how you log in below.',
   paused: 'The organiser has paused access for this team.',
   failed: 'That did not work. Try again.',

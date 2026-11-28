@@ -52,6 +52,7 @@ import {
   Tag,
   TextLink,
   Toast,
+  UpdateBanner,
   TournamentTile,
   formatCountdown,
   formatIndianMobile,
@@ -498,6 +499,17 @@ describe('match pieces', () => {
     expect(open).toHaveBeenCalled();
     await renderKit(<Hero {...props} testID="h2" />);
     expect(screen.queryByRole('link', { name: 'Court 1, live' })).toBeNull();
+  });
+
+  it('UpdateBanner: Refresh and Later act', async () => {
+    const refresh = jest.fn();
+    const later = jest.fn();
+    await renderKit(<UpdateBanner onRefresh={refresh} onDismiss={later} />);
+    expect(screen.getByRole('status')).toHaveTextContent(/New version available/);
+    await fireEvent.press(screen.getByRole('button', { name: 'Refresh' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Later' }));
+    expect(refresh).toHaveBeenCalled();
+    expect(later).toHaveBeenCalled();
   });
 
   it('OfflineStrip and ConnectionPill', async () => {

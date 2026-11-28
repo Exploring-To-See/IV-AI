@@ -51,7 +51,12 @@ test('ORG-050 courts and referees', async ({ page }, info) => {
   await page.getByTestId('add-court').click();
   await page.getByTestId('referee-name').locator('input').fill('M. Roy');
   await page.getByTestId('referee-mobile').locator('input').fill('9831160555');
+  // A repeated-digit PIN is refused with the reason (SEC-02); a stronger one is kept.
   await page.getByTestId('referee-pin').locator('input').fill('5555');
+  await page.getByTestId('referee-save').click();
+  await expect(page.getByText(/harder to guess/)).toBeVisible();
+  await page.getByTestId('referee-pin').locator('input').fill('5182');
+  await expect(page.getByText(/harder to guess/)).toHaveCount(0);
   await page.getByTestId('referee-save').click();
   await expect(page.getByTestId('referee-5')).toHaveText('M. Roy');
   const offered = await peek(page, async (mock) => {

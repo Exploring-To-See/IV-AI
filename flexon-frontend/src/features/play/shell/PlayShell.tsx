@@ -1,11 +1,11 @@
 import { usePathname, useRouter, type Href } from 'expo-router';
 import Head from 'expo-router/head';
-import { useCallback, type ReactNode } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 
-import { useApiQuery, useChannel, useSession } from '@/api/hooks';
+import { useApiQuery, useAppUpdate, useChannel, useSession } from '@/api/hooks';
 import { play } from '@/copy/play';
-import { AppBar, SideRail, TabBar, type NavItem } from '@/ui';
+import { AppBar, SideRail, TabBar, UpdateBanner, type NavItem } from '@/ui';
 
 import { NotificationBridge } from '../notifications';
 
@@ -50,6 +50,8 @@ export function PlayShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { session } = useSession();
   const isPlayer = session?.role === 'player';
+  const update = useAppUpdate();
+  const [updateLater, setUpdateLater] = useState(false);
 
   const unread = useApiQuery('alerts', 'getUnreadCount', { audience: 'player' }, { enabled: isPlayer });
   const live = useApiQuery('matches', 'list', { status: 'live', limit: 1 });
@@ -89,6 +91,7 @@ export function PlayShell({ children }: { children: ReactNode }) {
         onLogin={() => router.navigate('/play/login')}
         onAccount={() => router.navigate('/play/me')}
       />
+      {update.isAvailable && !updateLater ? <UpdateBanner testID="play-update" onRefresh={update.apply} onDismiss={() => setUpdateLater(true)} /> : null}
       <View className="flex-1 flex-row">
         <SideRail
           testID="play-siderail"

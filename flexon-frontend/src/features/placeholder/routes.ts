@@ -58,6 +58,7 @@ export const routes: readonly RouteEntry[] = [
   { path: '/builds', view: 'builds', title: 'FLEXON BUILDS' },
   { path: '/events', view: 'events', title: 'FLEXON EVENTS' },
   { path: '/venues', view: 'venues', title: 'FLEXON VENUES' },
+  { path: '/privacy', view: 'home', title: 'Privacy' },
   { path: '/_catalogue', view: 'catalogue', title: 'Component catalogue' },
   { path: '/play', view: 'play', title: 'Play home' },
   { path: '/play/sports', view: 'play', title: 'Sports' },

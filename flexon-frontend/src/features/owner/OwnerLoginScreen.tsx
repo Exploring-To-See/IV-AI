@@ -12,6 +12,7 @@ import { useSession, type ApiFailure } from '@/api/hooks';
 import { owner } from '@/copy/owner';
 import type { CodeRequest } from '@/contract';
 import { CodeStep } from '@/features/play/account/CodeStep';
+import { formatTime } from '@/lib/format';
 import { Button, CourtPerspective, PhoneInput, Text, TextLink } from '@/ui';
 
 const MOBILE = /^[6-9]\d{9}$/;
@@ -20,6 +21,10 @@ function refusal(error: ApiFailure): string {
   if (error.code === 'not_registered') return owner.login.notRegistered;
   if (error.code === 'access_paused') return owner.login.paused;
   if (error.code === 'rate_limited') return owner.login.rateLimited;
+  if (error.code === 'too_many_attempts') {
+    const at = typeof error.params?.retryAt === 'string' ? error.params.retryAt : null;
+    return owner.login.tooManyAttempts(at ? formatTime(at) : null);
+  }
   if (error.code === 'validation') return owner.login.mobileInvalid;
   return owner.login.failed;
 }

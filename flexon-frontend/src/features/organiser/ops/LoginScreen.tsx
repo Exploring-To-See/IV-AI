@@ -11,6 +11,7 @@ import { View } from 'react-native';
 import { useSession, type ApiFailure } from '@/api/hooks';
 import { orgOps } from '@/copy/organiser-ops';
 import type { CodeRequest } from '@/contract';
+import { formatTime } from '@/lib/format';
 import { CodeStep } from '@/features/play/account/CodeStep';
 import { Ball, Button, CourtPerspective, Field, Screen, Seg, Text, TextLink } from '@/ui';
 
@@ -43,7 +44,15 @@ export function LoginScreen() {
       setRequest({ request: sent, at: Date.now() });
     } catch (e) {
       const failure = e as ApiFailure;
-      setError(failure.code === 'not_registered' || failure.code === 'forbidden' ? orgOps.login.notAllowed : failure.code === 'validation' ? orgOps.login.emailInvalid : orgOps.login.failed);
+      // SEC-06: Send code answers every email alike, so a refusal here is a limit or a typing slip, never "not listed".
+      const retryAt = typeof failure.params?.retryAt === 'string' ? formatTime(failure.params.retryAt) : null;
+      setError(
+        failure.code === 'too_many_attempts' || failure.code === 'rate_limited'
+          ? orgOps.login.tooMany(retryAt)
+          : failure.code === 'validation'
+            ? orgOps.login.emailInvalid
+            : orgOps.login.failed,
+      );
     }
   };
 
@@ -100,6 +109,9 @@ export function LoginScreen() {
             </View>
           ) : request ? (
             <View className="gap-3">
+              <Text variant="body" tone="muted" role="status" testID="login-sent-any">
+                {orgOps.login.sentAny}
+              </Text>
               <CodeStep
                 key={request.request.id}
                 request={request.request}

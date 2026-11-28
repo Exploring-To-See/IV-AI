@@ -11,6 +11,7 @@ import {
   MatchRow,
   MomentumStrip,
   OfflineStrip,
+  UpdateBanner,
   Rail,
   RallyFeedRow,
   Scoreboard,
@@ -487,6 +488,12 @@ export function RefereeSection({ onLayoutY }: SectionHook) {
             <ConnectionPill online label="Synced" />
           </Wrap>
           <View className="-mx-3 mt-3">{online ? <OfflineStrip state="sent" count={2} /> : <OfflineStrip state="offline" count={2} />}</View>
+        </Specimen>
+        <Specimen label="UpdateBanner: a new version is ready (with Later, and without)">
+          <View className="-mx-3 gap-3">
+            <UpdateBanner onRefresh={() => {}} onDismiss={() => {}} testID="cmp-update" />
+            <UpdateBanner onRefresh={() => {}} />
+          </View>
         </Specimen>
       </Grid>
     </Section>

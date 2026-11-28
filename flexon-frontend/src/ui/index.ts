@@ -46,3 +46,4 @@ export { Toast, type ToastProps, type ToastTone } from './Toast';
 export { TournamentTile, type DateStamp, type TileArt, type TournamentTileProps } from './TournamentTile';
 export { useHydrated } from './useHydrated';
 export { webStyle } from './webStyle';
+export { UpdateBanner, type UpdateBannerProps } from './UpdateBanner';

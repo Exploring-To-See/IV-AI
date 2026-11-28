@@ -28,6 +28,7 @@ test('ORG-001 organiser login', async ({ page }, info) => {
   await page.getByTestId('login-email').locator('input').fill('someone@example.com');
   await page.getByTestId('login-send').click();
   await expect(page.getByTestId('code-input-input')).toBeVisible();
+  await expect(page.getByTestId('login-sent-any')).toHaveText('If this email is registered, a code is on its way.');
   await page.getByTestId('code-input-input').fill('482913');
   await expect(page.getByText(/That code is wrong/)).toBeVisible();
   await expect(page).toHaveURL(/\/organiser$/);
