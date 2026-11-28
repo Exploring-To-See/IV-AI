@@ -30,7 +30,6 @@ import {
   type User,
   channels,
 } from '../../contract';
-import { createRandom } from '../../lib/random';
 
 import type { Db } from './db';
 
@@ -74,6 +73,8 @@ export interface Ctx {
   /** Realtime events of this call, delivered once it has succeeded. */
   events: Outgoing[];
   gateway: GatewaySwitches;
+  /** The device that is calling, as the backend sees it (its IP address): set by the adapter, never by the caller. */
+  origin: string;
   /** Sets the role this tab acts in (login, switch, logout). */
   actAs(role: Session['role'] | null): void;
 }
@@ -90,11 +91,18 @@ export function nextNumber(db: Db, kind: string): number {
   return next;
 }
 export const nextId = (db: Db, kind: string, prefix = kind, width = 4): string => `${prefix}-${String(nextNumber(db, kind)).padStart(width, '0')}`;
-/** A link token: long, and the same for the same store history, so tests are repeatable. Mock only. */
-export function nextToken(db: Db, kind: string): string {
-  const random = createRandom(nextNumber(db, 'token') * 7919 + kind.length);
-  return `${kind}-${Array.from({ length: 4 }, () => Math.floor(random() * 0xffffff).toString(16).padStart(6, '0')).join('')}`;
+/**
+ * `bytes` random bytes as hex, from the platform's CSPRNG (SEC-18). Where there is none (an old native runtime)
+ * the mock falls back to `Math.random`: it only ever stands in for the backend's `gen_random_bytes`.
+ */
+export function randomHex(bytes = 16): string {
+  const out = new Uint8Array(bytes);
+  if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(out);
+  else for (let i = 0; i < bytes; i += 1) out[i] = Math.floor(Math.random() * 256);
+  return Array.from(out, (b) => b.toString(16).padStart(2, '0')).join('');
 }
+/** A link token (partner, squad invite): 128 random bits, never a counter (SEC-18). */
+export const nextToken = (_db: Db, kind: string): string => `${kind}-${randomHex(16)}`;
 
 // ---------- lookups ----------
 

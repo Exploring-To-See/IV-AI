@@ -66,6 +66,11 @@ const CategoryItemSchema = z.object({
   isOffered: z.boolean(),
   /** C-17: this category's own scoring; null plays the tournament's. */
   override: OverrideSchema.nullable(),
+  /** ORG-077: the highest Flexon rating of the higher-rated player, as typed ('' for none). */
+  ceiling: z.string().max(5).default(''),
+  /** ORG-077: the age group in full years, as typed ('' for no bound). */
+  minAge: z.string().max(3).default(''),
+  maxAge: z.string().max(3).default(''),
 });
 export type CategoryItem = z.infer<typeof CategoryItemSchema>;
 
@@ -192,6 +197,9 @@ const category = (
   feeUnit,
   isOffered: true,
   override: null,
+  ceiling: '',
+  minAge: '',
+  maxAge: '',
 });
 
 function defaultsFor(
@@ -306,6 +314,28 @@ export function setType(draft: WizardDraft, type: TournamentType): WizardDraft {
 
 const isWhole = (text: string) => /^\d{1,6}$/.test(text.trim());
 const wholeOf = (text: string) => Number.parseInt(text.trim(), 10);
+/** D-C27: the contract takes 0 to 60 minutes of rest. */
+const MAX_REST = 60;
+/** A typed rating ceiling: null when empty, undefined when not a rating from 2.00 to 6.00. */
+export function ceilingOf(text: string): number | null | undefined {
+  const t = text.trim();
+  if (!t) return null;
+  if (!/^\d(\.\d{1,2})?$/.test(t)) return undefined;
+  const n = Number(t);
+  return n >= 2 && n <= 6 ? n : undefined;
+}
+/** A typed age bound: null when empty, undefined when not a whole age from 5 to 99. */
+export function ageOf(text: string): number | null | undefined {
+  const t = text.trim();
+  if (!t) return null;
+  if (!/^\d{1,2}$/.test(t)) return undefined;
+  const n = wholeOf(t);
+  return n >= 5 && n <= 99 ? n : undefined;
+}
+const ageGroupOf = (c: Pick<CategoryItem, 'minAge' | 'maxAge'>) => {
+  const [minAge, maxAge] = [ageOf(c.minAge) ?? null, ageOf(c.maxAge) ?? null];
+  return minAge === null && maxAge === null ? null : { minAge, maxAge };
+};
 
 /** The errors of one step (empty when it may continue), keyed by field. */
 export function validateStep(draft: WizardDraft, step: number): WizardErrors {
@@ -334,12 +364,17 @@ export function validateStep(draft: WizardDraft, step: number): WizardErrors {
         if (!c.name.trim()) errors[`cat.${c.key}.name`] = e.categoryName;
         if (!isWhole(c.limit) || wholeOf(c.limit) < 1) errors[`cat.${c.key}.limit`] = e.limit;
         if (!isWhole(c.fee)) errors[`cat.${c.key}.fee`] = e.fee;
+        const ceiling = ceilingOf(c.ceiling);
+        if (ceiling === undefined) errors[`cat.${c.key}.ceiling`] = e.ceiling;
+        const [min, max] = [ageOf(c.minAge), ageOf(c.maxAge)];
+        if (min === undefined || max === undefined) errors[`cat.${c.key}.age`] = e.age;
+        else if (min !== null && max !== null && min > max) errors[`cat.${c.key}.age`] = e.ageOrder;
       }
     }
   }
   if (step === 3) {
     const rest = draft.restMinutes.trim();
-    if (!/^-?\d{1,4}$/.test(rest) || wholeOf(rest) < 0 || wholeOf(rest) > 120)
+    if (!/^-?\d{1,4}$/.test(rest) || wholeOf(rest) < 0 || wholeOf(rest) > MAX_REST)
       errors.restMinutes = e.rest;
   }
   if (step === 4) {
@@ -386,12 +421,32 @@ export const venueInstant = (date: string, time: string) =>
 export const venueDate = (instant: string) =>
   new Date(Date.parse(instant) + 330 * 60_000).toISOString().slice(0, 10);
 
-/** Third place and the minimum rest have no field in the format yet: they travel as rules lines (`extraRules`). */
+/**
+ * The public rules lines (`extraRules`) the players read on the Rules tab: third place, the minimum rest (both
+ * also in the format, D-C27) and the golden point when it is chosen.
+ */
 export function extraRulesOf(
-  draft: Pick<WizardDraft, 'thirdPlace' | 'restMinutes' | 'format'>,
+  draft: Pick<WizardDraft, 'thirdPlace' | 'restMinutes' | 'format'> &
+    Partial<Pick<WizardDraft, 'golden' | 'rules' | 'categories'>>,
 ): { label: string; text: string }[] {
   const lines: { label: string; text: string }[] = [];
   const r = oc.rulesLines;
+  if (draft.golden && draft.rules) {
+    const targets = [
+      draft.rules.target,
+      ...(draft.categories ?? []).flatMap((c) =>
+        c.isOffered && c.override ? [c.override.target] : [],
+      ),
+    ];
+    const distinct = [...new Set(targets)];
+    lines.push({
+      label: r.goldenLabel,
+      text:
+        distinct.length === 1
+          ? r.golden(draft.rules.target - 1)
+          : distinct.map((t) => r.goldenTo(t - 1, t)).join(' '),
+    });
+  }
   if (draft.format.stage !== 'rr' && draft.thirdPlace !== 'none')
     lines.push({ label: r.thirdPlaceLabel, text: r.thirdPlace[draft.thirdPlace] });
   const rest = wholeOf(draft.restMinutes);
@@ -427,9 +482,14 @@ export function toForm(form: FormItem): FormInput {
 export function toPayload(draft: WizardDraft): TournamentDraft {
   const league = draft.type === 'league' ? draft.league : null;
   const playoffs = draft.format.stage === 'rr_playoffs';
+  const rest = wholeOf(draft.restMinutes);
+  const extras = {
+    thirdPlace: draft.format.stage === 'rr' ? ('none' as const) : draft.thirdPlace,
+    minRestMinutes: Number.isFinite(rest) ? Math.min(MAX_REST, Math.max(0, rest)) : 10,
+  };
   const format: Format = league
-    ? { ...draft.format, groupCount: 1, qualifiersPerGroup: playoffs ? 4 : 1 }
-    : draft.format;
+    ? { ...draft.format, ...extras, groupCount: 1, qualifiersPerGroup: playoffs ? 4 : 1 }
+    : { ...draft.format, ...extras };
   const categories: TournamentDraft['categories'] = league
     ? [
         {
@@ -454,6 +514,8 @@ export function toPayload(draft: WizardDraft): TournamentDraft {
           feeUnit: c.feeUnit,
           isOffered: true,
           rules: finalRules(draft, c.override),
+          ratingCeiling: ceilingOf(c.ceiling) ?? null,
+          ageGroup: ageGroupOf(c),
         }));
   return {
     clientId: draft.clientId,
@@ -512,7 +574,7 @@ type Source = {
     tieMatches: readonly Omit<LeagueTieMatch, 'name'>[];
   } | null;
   extraRules: readonly { label: string; text: string }[];
-  categories: readonly Pick<
+  categories: readonly (Pick<
     Category,
     | 'name'
     | 'discipline'
@@ -522,7 +584,8 @@ type Source = {
     | 'feeUnit'
     | 'isOffered'
     | 'rules'
-  >[];
+  > &
+    Partial<Pick<Category, 'ratingCeiling' | 'ageGroup'>>)[];
 };
 
 /**
@@ -558,12 +621,17 @@ export function draftFromTournament(
     rules,
     golden: first.goldenPointAt !== undefined,
     thirdPlace:
-      third === oc.rulesLines.thirdPlace.match
-        ? 'match'
-        : third === oc.rulesLines.thirdPlace.consolation
-          ? 'consolation'
-          : 'none',
-    restMinutes: rest ?? '0',
+      source.format.thirdPlace && source.format.thirdPlace !== 'none'
+        ? source.format.thirdPlace
+        : third === oc.rulesLines.thirdPlace.match
+          ? 'match'
+          : third === oc.rulesLines.thirdPlace.consolation
+            ? 'consolation'
+            : 'none',
+    restMinutes:
+      source.format.minRestMinutes !== undefined
+        ? String(source.format.minRestMinutes)
+        : (rest ?? '0'),
     categories:
       source.type === 'league'
         ? []
@@ -577,6 +645,9 @@ export function draftFromTournament(
             feeUnit: c.feeUnit,
             isOffered: c.isOffered,
             override: overrideOf(c.rules),
+            ceiling: c.ratingCeiling ? c.ratingCeiling.toFixed(2) : '',
+            minAge: c.ageGroup?.minAge ? String(c.ageGroup.minAge) : '',
+            maxAge: c.ageGroup?.maxAge ? String(c.ageGroup.maxAge) : '',
           })),
     league:
       source.type === 'league' && source.league

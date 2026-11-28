@@ -26,6 +26,9 @@ test('OWN-007 pick lineup: two players per tie match, with a counter', async ({ 
   await page.getByTestId('pick-md-as').click();
   await page.getByTestId('pick-md-km').click();
   await expect(page.getByTestId('lineup-count-md')).toHaveText('2 of 2');
+  // Submit waits until every match has its picks; the dock says how many are left.
+  await expect(page.getByTestId('lineup-left')).toHaveText('4 picks to go');
+  await expect(page.getByTestId('lineup-submit')).toBeDisabled();
   await evidence(page, info, 'OWN-007', 'picking');
   // 4. Negative: a third player does not raise the count.
   await page.getByTestId('pick-md-aj').click();

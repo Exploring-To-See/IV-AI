@@ -27,6 +27,8 @@ test('OWN-016 receipts and the GST invoice for the team fee', async ({ page }, i
   await expect(page.getByTestId('receipt-number')).toContainText(payment.receiptNumber);
   await expect(receipt).toContainText('Flexon Team League 2026');
   await expect(receipt).toContainText('Team league');
+  await expect(page.getByTestId('receipt-team')).toContainText('Salt Lake Smashers');
+  await expect(page.getByTestId('receipt-paid-by')).toContainText('Aarav Sen');
   await expect(page.getByTestId('receipt-total')).toContainText('₹9,600');
   await evidence(page, info, 'OWN-016', 'receipt');
   await page.keyboard.press('Escape');

@@ -51,7 +51,7 @@ test('PLAY-021 follow a match; the upcoming state', async ({ page }, info) => {
     const at = await mock.controls.clock.now();
     const base = (claim.data.lastSeq ?? -1) + 1;
     const events = Array.from({ length: 11 }, (_, i) => ({ type: 'rally' as const, winner: 0 as const, clientId: `g-${i}`, seq: base + i, at }));
-    const r = await mock.api.scoring.submit({ matchId: 'm104', deviceId, events });
+    const r = await mock.api.scoring.submit({ matchId: 'm104', scorerToken: claim.data.scorerToken, events });
     if (!r.ok) throw new Error(r.error.message);
     if (r.data.score.games.length !== 1) throw new Error('game 1 did not end');
   });

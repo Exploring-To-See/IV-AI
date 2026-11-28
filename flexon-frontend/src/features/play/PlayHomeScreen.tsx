@@ -177,7 +177,7 @@ function TournamentsRail({ tournaments }: { tournaments: readonly TournamentView
   );
 }
 
-function ChampionCard({ t, names }: { t: TournamentView; names: Map<string, string> }) {
+function ChampionCard({ t }: { t: TournamentView }) {
   const router = useRouter();
   return (
     <Pressable
@@ -200,12 +200,11 @@ function ChampionCard({ t, names }: { t: TournamentView; names: Map<string, stri
         {play.home.entriesCount(t.places.taken)}
       </Text>
       {t.champions.map((c) => {
-        const category = t.categories.find((k) => k.id === c.categoryId);
-        const winner = pairName(c.playerIds.map((id) => names.get(id) ?? ''));
+        const winner = c.teamName ?? pairName(c.players.map((p) => p.name));
         return (
           <View key={c.categoryId} className="min-h-[36px] flex-row items-center justify-between gap-3 border-t border-line-soft">
             <Text variant="body-sm" numberOfLines={1} className="min-w-0 flex-shrink">
-              {category?.name ?? ''}
+              {c.categoryName}
             </Text>
             <Text variant="label-strong" numberOfLines={1}>
               {winner}
@@ -220,16 +219,13 @@ function ChampionCard({ t, names }: { t: TournamentView; names: Map<string, stri
 function Champions({ tournaments }: { tournaments: readonly TournamentView[] }) {
   const router = useRouter();
   const completed = tournaments.filter((t) => t.status === 'completed' && t.champions.length > 0);
-  // The API gives champions as player ids; the public player list names them.
-  const people = useApiQuery('players', 'list', { limit: 100 }, { enabled: completed.length > 0 });
-  const names = new Map((people.data?.items ?? []).map((p) => [p.id as string, p.name]));
   if (completed.length === 0) return null;
   return (
     <View className="pt-10" testID="champions">
       <Wrap>
         <SectionHead title={play.home.champions} trailing={<TextLink label={play.home.pastEvents} onPress={() => router.push('/play/tournaments?status=past' as Href)} testID="past-events" />} />
       </Wrap>
-      <RailOrGrid title={play.home.champions} data={completed} keyOf={(t) => t.id} itemWidth={300} columns="md:w-1/2 lg:w-1/3" render={(t) => <ChampionCard t={t} names={names} />} />
+      <RailOrGrid title={play.home.champions} data={completed} keyOf={(t) => t.id} itemWidth={300} columns="md:w-1/2 lg:w-1/3" render={(t) => <ChampionCard t={t} />} />
     </View>
   );
 }

@@ -12,9 +12,12 @@ import { loginCopy } from '@/copy/play-match';
 import type { CodeRequest, LoginChannel, Session } from '@/contract';
 import { Button, Field, PhoneInput, Row, Screen, Seg, Text, useHydrated } from '@/ui';
 
+import { PrivacyNotice } from '@/features/privacy/PrivacyNotice';
+
 import { RoleChoice } from '../../owner/RoleChoice';
 
 import { CodeStep } from './CodeStep';
+import { safeNext } from './next';
 
 type Method = 'mobile' | 'email';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,8 +43,8 @@ export function LoginScreen() {
   const router = useRouter();
   const hydrated = useHydrated();
   const params = useLocalSearchParams<{ next?: string }>();
-  const next =
-    hydrated && typeof params.next === 'string' && params.next.startsWith('/') ? params.next : null;
+  // SEC-16: only a path of this web app, never another site.
+  const next = hydrated ? safeNext(params.next) : null;
   const { session, requestCode } = useSession();
   const channels = useApiQuery('auth', 'getLoginChannels');
   const offered = channels.data?.channels ?? [];
@@ -54,6 +57,8 @@ export function LoginScreen() {
   const [chosen, setChosen] = useState<Exclude<LoginChannel, 'email'> | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [request, setRequest] = useState<{ request: CodeRequest; at: number } | null>(null);
+  // A new mobile or email: the name for the profile is asked before the code is checked (D-C30).
+  const [newName, setNewName] = useState('');
   // NEW-002: a player who also owns a team chooses the role to act in.
   const [choosing, setChoosing] = useState<Session | null>(null);
   const channel =
@@ -130,10 +135,24 @@ export function LoginScreen() {
             <Text variant="card" heading={2} className="mb-3">
               {loginCopy.codeTitle}
             </Text>
+            {request.request.isNewAccount ? (
+              <View className="mb-4">
+                <Field
+                  label={loginCopy.newName}
+                  hint={loginCopy.newNameHint}
+                  value={newName}
+                  onChangeText={setNewName}
+                  autoComplete="name"
+                  testID="login-name"
+                />
+              </View>
+            ) : null}
             <CodeStep
               key={request.request.id}
               request={request.request}
               receivedAt={request.at}
+              name={request.request.isNewAccount ? newName.trim() : undefined}
+              needsName={request.request.isNewAccount}
               channelName={loginCopy.channels[request.request.channel]}
               onRequest={(r) => setRequest({ request: r, at: Date.now() })}
               onVerified={done}
@@ -209,6 +228,7 @@ export function LoginScreen() {
                 testID="login-email"
               />
             )}
+            <PrivacyNotice what="login" />
             <View className="self-start">
               <Button
                 label={loginCopy.send}

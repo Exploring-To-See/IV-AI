@@ -48,3 +48,30 @@ test('REF-005 undo the last rally, across a game and match boundary', async ({ p
   await expect(page.getByTestId('ref-slide')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('REF-005 a rally tapped on the lower zone right after Undo counts (no message over a tap zone)', async ({ page }, info) => {
+  test.setTimeout(60_000);
+  const errors = watchErrors(page);
+  await stubWakeLock(page);
+  await start(page, '/ref');
+  await refLogin(page, 1);
+  const before = (await ralliesOf(page, 'm101')).length;
+  await tapSide(page, 0);
+  await page.getByTestId('ref-undo').click();
+  await expect(page.getByTestId('ref-toast')).toContainText('Last rally removed. 6–6–2');
+  // While the message shows, tap the bottom edge of the lower (or right-hand) zone, where the old toast sat.
+  const lower = page.getByTestId('ref-zones').getByRole('button').nth(1);
+  const box = await lower.boundingBox();
+  if (!box) throw new Error('no zone');
+  await lower.click({ position: { x: box.width / 2, y: box.height - 8 }, timeout: 2000 });
+  await expect(page.getByTestId('ref-toast')).toBeVisible();
+  await expect(page.getByTestId('ref-call')).not.toHaveAttribute('aria-label', 'Score call 6–6–2, game 2');
+  // The message sits in the hint line between the zones and the controls, never over a zone.
+  const zones = await page.getByTestId('ref-zones').boundingBox();
+  const message = await page.getByTestId('ref-toast').boundingBox();
+  if (!zones || !message) throw new Error('no layout');
+  expect(message.y).toBeGreaterThanOrEqual(zones.y + zones.height);
+  await expect.poll(async () => (await ralliesOf(page, 'm101')).length).toBe(before + 1);
+  expect(errors).toEqual([]);
+  void info;
+});

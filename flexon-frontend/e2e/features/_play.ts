@@ -90,9 +90,9 @@ export async function rallies(
       seq: seq++,
       at,
     }));
-    const sent = await mock.api.scoring.submit({ matchId, deviceId, events });
+    const sent = await mock.api.scoring.submit({ matchId, scorerToken: claim.data.scorerToken, events });
     if (!sent.ok) throw new Error(sent.error.message);
-    await mock.api.scoring.release({ matchId, deviceId });
+    await mock.api.scoring.release({ matchId, scorerToken: claim.data.scorerToken });
   });
 }
 
@@ -109,7 +109,7 @@ export async function undoLast(page: Page, matchId: string, court: number): Prom
     const seq = (claim.data.lastSeq ?? -1) + 1;
     const sent = await mock.api.scoring.submit({
       matchId,
-      deviceId,
+      scorerToken: claim.data.scorerToken,
       events: [
         {
           type: 'undo',
@@ -121,7 +121,7 @@ export async function undoLast(page: Page, matchId: string, court: number): Prom
       ],
     });
     if (!sent.ok) throw new Error(sent.error.message);
-    await mock.api.scoring.release({ matchId, deviceId });
+    await mock.api.scoring.release({ matchId, scorerToken: claim.data.scorerToken });
   });
 }
 

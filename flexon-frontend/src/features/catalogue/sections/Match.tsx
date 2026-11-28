@@ -59,6 +59,7 @@ export function HeroSection({ onLayoutY }: SectionHook) {
           body="Follow every rally from Flexon Arena, Salt Lake. Scores update the moment the referee taps."
           primary={{ label: 'Live matches', onPress: () => setPressed('Live matches') }}
           secondary={{ label: 'Tournament page', onPress: () => setPressed('Tournament page') }}
+          liveLink={{ label: 'Court 1, live', onPress: () => setPressed('Court 1, live') }}
         />
       </View>
     </Section>

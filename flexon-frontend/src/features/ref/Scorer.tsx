@@ -394,7 +394,8 @@ export function Scorer({ matchId, fallback, court, session, next, onLogOut, logg
   const undoToButton = (
     <SlabButton label={copy.undoTo} tall={oneRow} onPress={() => setSheet('undoto')} disabled={locked || q.isReadOnly || q.status === 'conflict' || !undo.enabled} testID="ref-undoto" />
   );
-  const timeoutButton = <SlabButton label={copy.timeout} icon="time" tall={oneRow} onPress={() => setSheet('timeout')} disabled={!canTap} testID="ref-timeout-open" />;
+  // Below 380 px the clock icon would cut "Time-out" short: the label alone.
+  const timeoutButton = <SlabButton label={copy.timeout} icon={width < 380 ? undefined : 'time'} tall={oneRow} onPress={() => setSheet('timeout')} disabled={!canTap} testID="ref-timeout-open" />;
   const moreItems = [
     { label: copy.penalty, onPress: () => setSheet('penalty'), disabled: !canTap, testID: 'ref-penalty' },
     { label: copy.retire, onPress: () => setSheet('retire'), disabled: !canTap, testID: 'ref-retire' },

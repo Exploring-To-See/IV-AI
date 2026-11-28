@@ -13,6 +13,8 @@ import { formatDate, formatDateRange } from '@/lib/format';
 import { Button, Icon, Sheet, Steps, Text, TextLink, TournamentTile, cx } from '@/ui';
 
 import {
+  ageOf,
+  ceilingOf,
   extraRulesOf,
   finalRules,
   firstBadStep,
@@ -94,18 +96,27 @@ function StepReview({ draft, go }: { draft: WizardDraft; go: (step: number) => v
           ),
           r.tie(draft.league.tieMatches.map((k) => oc.categories.league.tieNames[k]).join(', ')),
         ]
-      : on.map((c) =>
-          r.category(
+      : on.map((c) => {
+          const line = r.category(
             c.name,
             `${c.limit} ${unitWord(c.feeUnit)}`,
             feeText(Number(c.fee) * 100, c.feeUnit).replace(/ per \w+$/, ''),
-          ),
-        );
+          );
+          const who = oc.categories.eligible.line(
+            ceilingOf(c.ceiling) ?? null,
+            ageOf(c.minAge) ?? null,
+            ageOf(c.maxAge) ?? null,
+          );
+          return who ? `${line}. ${who}` : line;
+        });
   const rules =
     draft.type === 'league'
       ? [rulesText(finalRules(draft, null))]
       : scoringLines(on.map((c) => ({ name: c.name, rules: finalRules(draft, c.override) })));
-  const extra = extraRulesOf(draft).map((l) => l.text);
+  // The golden point is already in the scoring line.
+  const extra = extraRulesOf(draft)
+    .filter((l) => l.label !== oc.rulesLines.goldenLabel)
+    .map((l) => l.text);
   const c = draft.form.controls;
   const asked =
     draft.form.fields.filter((f) => f.state !== 'off').length + draft.form.questions.length;
@@ -232,7 +243,7 @@ function LivePreview({ draft, cover }: { draft: WizardDraft; cover?: string }) {
   const on = draft.type === 'league' ? 1 : draft.categories.filter((c) => c.isOffered).length;
   return (
     <View testID="wizard-preview" className="gap-3">
-      <Text variant="overline" tone="muted">
+      <Text variant="meta-strong" tone="muted">
         {w.preview}
       </Text>
       <TournamentTile

@@ -27,6 +27,11 @@ test('OWN-004 countdown ring and the window states', async ({ page }, info) => {
   await expect(ring(page)).toHaveText('18:42');
   await expect(page.getByTestId('tie-window-state')).toHaveText('Lineup window open');
   await expect(page.getByTestId('tie-pick-lineup')).toBeEnabled();
+  await expect(page.getByTestId('tie-window')).toContainText('Open now');
+  // Below 1024 px the one action sits in the tie card, above the fold.
+  if ((page.viewportSize()?.width ?? 0) < 1024) {
+    await expect(page.getByTestId('tie-card').getByTestId('tie-pick-lineup')).toBeInViewport();
+  }
   await evidence(page, info, 'OWN-004', 'open');
   // 3. One second at a time: 18:41, 18:40, 18:39.
   for (const left of ['18:41', '18:40', '18:39']) {
@@ -40,6 +45,9 @@ test('OWN-004 countdown ring and the window states', async ({ page }, info) => {
   await expect(page.getByTestId('tie-window-state')).toHaveText('Window closed, lineup missed');
   await expect(page.getByTestId('tie-window-detail')).toContainText('The organiser can reschedule the tie and a new window opens.');
   await expect(page.getByTestId('tie-pick-lineup')).toBeDisabled();
+  // The window steps no longer say "Open now" once it has closed.
+  await expect(page.getByTestId('tie-window')).toContainText('Was open');
+  await expect(page.getByTestId('tie-window')).not.toContainText('Open now');
   await evidence(page, info, 'OWN-004', 'missed');
   // 5. At 3:05 PM the organiser moves the tie to 4:00 PM: "opens at 3:30 PM" again, with no reload.
   await setTime(page, '15:05:00');

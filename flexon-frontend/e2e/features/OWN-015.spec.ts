@@ -28,6 +28,11 @@ test('OWN-015 team fee payment with the Razorpay flow', async ({ page }, info) =
     if (!r.ok) throw new Error(r.error.message);
   });
   await ownerLogin(page, '9876500001');
+  // The account is named as the organiser registered the owner, not by the masked mobile.
+  await page.getByTestId('owner-appbar').getByRole('button', { name: /^Account/ }).click();
+  await expect(page.getByTestId('owner-account-name')).toHaveText('Test Owner');
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('owner-account')).toHaveCount(0);
   // 2. The fee of ₹9,600 is due on /owner/payments, and /owner/tie says so.
   await expect(page.getByTestId('tie-fee')).toContainText('Your team fee of ₹9,600 is due.');
   await go(page, '/owner/payments');

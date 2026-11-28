@@ -46,6 +46,18 @@ export type MediaId = z.infer<typeof MediaIdSchema>;
  */
 export const DeviceIdSchema = id('DeviceId');
 export type DeviceId = z.infer<typeof DeviceIdSchema>;
+/**
+ * SEC-04: who holds a match's scorer, as everyone may see it: an opaque id of the lock, new each time the
+ * scorer moves to another device. Never a device id.
+ */
+export const ScorerLockIdSchema = id('ScorerLockId');
+export type ScorerLockId = z.infer<typeof ScorerLockIdSchema>;
+/**
+ * SEC-04: the secret that lets one device write to a match it holds. Made by the backend on `scoring.claim`,
+ * bound to the session that claimed it, and given only to that caller; never sent on a channel or kept on the device.
+ */
+export const ScorerTokenSchema = z.string().min(20).max(120).brand<'ScorerToken'>();
+export type ScorerToken = z.infer<typeof ScorerTokenSchema>;
 
 /** Courts are numbered from 1 at the venue (L-07: one venue, one organiser). */
 export const CourtNumberSchema = z.number().int().min(1).max(99);

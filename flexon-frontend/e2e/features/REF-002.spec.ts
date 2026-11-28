@@ -20,7 +20,7 @@ test('REF-002 locked and empty states', async ({ page }, info) => {
   // 1. Court 4: locked, opens when the 12:30 PM match starts, names m104's sides, no tap areas.
   await refLogin(page, 4);
   await expect(page.getByTestId('ref-locked-body')).toHaveText('Court 4 opens for scoring when the organiser starts the 12:30 PM match.');
-  await expect(page.getByTestId('ref-locked-match')).toContainText('m104');
+  await expect(page.getByTestId('ref-locked-match')).toContainText('Mixed doubles');
   await expect(page.getByTestId('ref-zone-0')).toHaveCount(0);
   await evidence(page, info, 'REF-002', 'locked');
 

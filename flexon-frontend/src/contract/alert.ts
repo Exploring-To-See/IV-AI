@@ -143,6 +143,8 @@ export const MessageKindSchema = z.enum([
   'owner_invite',
   'player_invite',
   'refund',
+  /** SEC-17: a player's login mobile was changed by an organiser; sent to the old and the new number. */
+  'login_changed',
 ]);
 export const MessageChannelSchema = z.enum(['whatsapp', 'sms', 'email']);
 export const OutboxMessageSchema = z.object({

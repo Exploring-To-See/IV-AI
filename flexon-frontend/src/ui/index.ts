@@ -11,6 +11,7 @@ export { Bracket, type BracketEntry, type BracketMatch, type BracketProps, type 
 export { Button, TextLink, type ButtonProps, type ButtonSize, type ButtonVariant, type TextLinkProps } from './Button';
 export { Checkbox, Switch, type CheckboxProps, type SwitchProps } from './Checkbox';
 export { Chip, type ChipProps } from './Chip';
+export { ChipRow, type ChipRowProps } from './ChipRow';
 export { CourtCard, type CourtCardProps, type CourtCardState } from './CourtCard';
 export { cx } from './cx';
 export { DateField, type DateFieldProps } from './DateField';

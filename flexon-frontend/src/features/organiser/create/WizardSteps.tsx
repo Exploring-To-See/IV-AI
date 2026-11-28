@@ -15,6 +15,8 @@ import {
   type WizardDraft,
   type WizardErrors,
 } from './draft';
+import { useFormErrors } from '../errors';
+
 import { Heading, Note, Panel } from './parts';
 import { PhotosEditor } from './PhotosEditor';
 
@@ -206,7 +208,7 @@ function CategorySheet({
 }) {
   const [name, setName] = useState(initial.name);
   const [limit, setLimit] = useState(initial.limit);
-  const [errors, setErrors] = useState<{ name?: string; limit?: string }>({});
+  const [errors, setErrors, clearError] = useFormErrors<'name' | 'limit'>();
   const save = () => {
     const next = {
       name: name.trim() ? undefined : oc.errors.categoryName,
@@ -229,7 +231,10 @@ function CategorySheet({
           testID="category-name"
           label={oc.categories.name}
           value={name}
-          onChangeText={setName}
+          onChangeText={(v) => {
+            setName(v);
+            clearError('name');
+          }}
           error={errors.name}
           maxLength={80}
         />
@@ -237,13 +242,82 @@ function CategorySheet({
           testID="category-limit"
           label={oc.categories.limit[unit]}
           value={limit}
-          onChangeText={setLimit}
+          onChangeText={(v) => {
+            setLimit(v);
+            clearError('limit');
+          }}
           error={errors.limit}
           inputMode="numeric"
           keyboardType="number-pad"
         />
       </View>
     </Sheet>
+  );
+}
+
+/** ORG-077: a rating ceiling for the higher-rated player and an age group by date of birth. */
+export function EligibilityFields({
+  c,
+  errors,
+  onChange,
+}: {
+  c: Pick<CategoryItem, 'key' | 'name' | 'ceiling' | 'minAge' | 'maxAge'>;
+  errors: WizardErrors;
+  onChange: (patch: Partial<CategoryItem>) => void;
+}) {
+  const k = `cat.${c.key}`;
+  const e = oc.categories.eligible;
+  return (
+    <View className="gap-3" testID={`cat-${c.key}-eligible`}>
+      <Field
+        testID={`cat-${c.key}-ceiling`}
+        label={e.ceiling}
+        hint={e.ceilingHint}
+        placeholder={e.ceilingPlaceholder}
+        value={c.ceiling}
+        onChangeText={(ceiling) => onChange({ ceiling })}
+        error={errors[`${k}.ceiling`]}
+        inputMode="decimal"
+        keyboardType="decimal-pad"
+        maxLength={4}
+      />
+      <View className="gap-1.5">
+        <Label text={e.age} />
+        <View className="flex-row gap-2.5">
+          <View className="flex-1">
+            <Field
+              testID={`cat-${c.key}-min-age`}
+              label={e.minAge}
+              value={c.minAge}
+              onChangeText={(minAge) => onChange({ minAge })}
+              inputMode="numeric"
+              keyboardType="number-pad"
+              maxLength={2}
+            />
+          </View>
+          <View className="flex-1">
+            <Field
+              testID={`cat-${c.key}-max-age`}
+              label={e.maxAge}
+              value={c.maxAge}
+              onChangeText={(maxAge) => onChange({ maxAge })}
+              inputMode="numeric"
+              keyboardType="number-pad"
+              maxLength={2}
+            />
+          </View>
+        </View>
+        {errors[`${k}.age`] ? (
+          <Text variant="label" tone="live" role="alert" testID={`cat-${c.key}-age-error`}>
+            {errors[`${k}.age`]}
+          </Text>
+        ) : (
+          <Text variant="meta" tone="muted">
+            {e.ageHint}
+          </Text>
+        )}
+      </View>
+    </View>
   );
 }
 
@@ -342,6 +416,11 @@ function CategoryPanel({
               ).map((v) => ({ value: v, label: oc.categories.eligibility[v] }))}
             />
           </View>
+          <EligibilityFields
+            c={c}
+            errors={errors}
+            onChange={(patch) => onChange({ ...c, ...patch })}
+          />
         </View>
       ) : null}
     </Panel>
@@ -701,7 +780,6 @@ export function StepFormat({ draft, update, errors }: StepProps) {
           label={f.matchLength}
           value={format.matchMinutes}
           options={[20, 30, 40]}
-          format={f.minutes}
           onChange={(matchMinutes) => setFormat({ matchMinutes })}
         />
         <NumberSeg

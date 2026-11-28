@@ -16,7 +16,9 @@ import { Button, DateField, Icon, Text, cx } from '@/ui';
 import { entriesCsv } from './csv';
 import { HistorySheet } from './HistorySheet';
 import {
+  AnnouncementSheet,
   CancelSheet,
+  CategoriesSheet,
   ConfirmSheet,
   PhotosSheet,
   PostponeSheet,
@@ -30,7 +32,17 @@ import { download } from './web';
 type TournamentView = OutputOf<'tournaments', 'get'>;
 type StepKey = TournamentView['progress']['steps'][number]['key'];
 type Sheet =
-  'close' | 'reopen' | 'results' | 'setup' | 'photos' | 'history' | 'postpone' | 'cancel' | null;
+  | 'close'
+  | 'reopen'
+  | 'results'
+  | 'setup'
+  | 'categories'
+  | 'photos'
+  | 'history'
+  | 'announce'
+  | 'postpone'
+  | 'cancel'
+  | null;
 
 const failOf = (e: unknown) => (e instanceof ApiFailure ? e : null);
 
@@ -445,6 +457,26 @@ export function Overview({
 
           <Heading title={o.tools} />
           <View className="gap-2 pt-2">
+            {t.status !== 'cancelled' ? (
+              <Button
+                testID="announce-open"
+                label={oc.announce.open}
+                icon="bell"
+                variant="secondary"
+                fullWidth
+                onPress={() => open('announce')}
+              />
+            ) : null}
+            {t.status !== 'cancelled' && t.status !== 'completed' && t.type !== 'league' ? (
+              <Button
+                testID="categories-open"
+                label={oc.editCategories.open}
+                icon="list"
+                variant="secondary"
+                fullWidth
+                onPress={() => open('categories')}
+              />
+            ) : null}
             <Button
               testID="history-open"
               label={o.history}
@@ -484,7 +516,7 @@ export function Overview({
                   testID="cancel-open"
                   label={o.cancelTournament}
                   icon="x"
-                  variant="danger"
+                  variant="outline"
                   fullWidth
                   onPress={() => open('cancel')}
                 />
@@ -540,6 +572,18 @@ export function Overview({
       />
       <SetupSheet t={t} visible={sheet === 'setup'} onClose={() => setSheet(null)} onDone={done} />
       <PhotosSheet t={t} visible={sheet === 'photos'} onClose={() => setSheet(null)} />
+      <CategoriesSheet
+        t={t}
+        visible={sheet === 'categories'}
+        onClose={() => setSheet(null)}
+        onDone={done}
+      />
+      <AnnouncementSheet
+        t={t}
+        visible={sheet === 'announce'}
+        onClose={() => setSheet(null)}
+        onDone={done}
+      />
       <PostponeSheet
         t={t}
         visible={sheet === 'postpone'}

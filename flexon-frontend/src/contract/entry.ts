@@ -30,6 +30,9 @@ export const PartnerInviteSchema = z.object({
   confirmedAt: InstantSchema.nullable(),
 });
 
+/** The most answers one entry form takes (SEC-22): every field and question of the largest form, with room. */
+export const ANSWERS_MAX = 40;
+
 /**
  * One entry of one category: a player (singles), a pair (doubles, mixed) or a league team (`teamId`, no players).
  * A pair has one player until the partner confirms. `answers` is keyed by form field key or own question id.
@@ -47,7 +50,8 @@ export const EntrySchema = z
     status: EntryStateSchema,
     partnerInvite: PartnerInviteSchema.nullable(),
     wantsPartner: z.boolean(),
-    answers: z.record(z.string(), z.string().max(500)),
+    /** SEC-22: at most `ANSWERS_MAX` answers, keyed as the form's fields and questions are (80 characters at most). */
+    answers: z.record(z.string().min(1).max(80), z.string().max(500)).refine((answers) => Object.keys(answers).length <= ANSWERS_MAX, { message: 'Too many answers' }),
     acceptedRulesAt: InstantSchema.nullable(),
     paymentId: PaymentIdSchema.nullable(),
     /** When the fee was paid, online or at the desk; orders the waitlist (audit question 19). */

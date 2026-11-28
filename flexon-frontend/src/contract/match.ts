@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { InstantSchema, LocalDateSchema, UrlSchema } from './common';
+import { PinSchema } from './court';
 import {
   CategoryIdSchema,
   CourtNumberSchema,
@@ -8,6 +9,8 @@ import {
   EntryIdSchema,
   MatchIdSchema,
   PlayerIdSchema,
+  ScorerLockIdSchema,
+  ScorerTokenSchema,
   TieIdSchema,
   TournamentIdSchema,
   UserIdSchema,
@@ -179,11 +182,11 @@ export const MatchStatsViewSchema = MatchStatsSchema.extend({
 /** Takes the last rally `undoes` out of the log. Sending it again changes nothing. */
 export const UndoEventSchema = z.object({
   type: z.literal('undo'),
-  clientId: z.string().min(1),
+  clientId: z.string().min(1).max(120),
   seq: z.number().int().min(0),
   at: InstantSchema,
   /** `clientId` of the rally to remove. */
-  undoes: z.string().min(1),
+  undoes: z.string().min(1).max(120),
 });
 
 /**
@@ -192,10 +195,10 @@ export const UndoEventSchema = z.object({
  */
 export const UndoToEventSchema = z.object({
   type: z.literal('undo_to'),
-  clientId: z.string().min(1),
+  clientId: z.string().min(1).max(120),
   seq: z.number().int().min(0),
   at: InstantSchema,
-  from: z.string().min(1),
+  from: z.string().min(1).max(120),
 });
 
 /**
@@ -208,14 +211,27 @@ export const UndoToEventSchema = z.object({
 export const ScoreEventSchema = z.discriminatedUnion('type', [...MatchEventSchema.options, UndoEventSchema, UndoToEventSchema]);
 export type ScoreEvent = z.infer<typeof ScoreEventSchema>;
 
+/** A score event's `clientId` is at most 120 characters (SEC-20); it never holds a device id (SEC-04). */
+export const CLIENT_ID_MAX = 120;
+
+/**
+ * SEC-04: `scorerToken` is what `scoring.claim` gave this caller. Without it a write is taken only while nobody
+ * holds the scorer, as a claim would be; with it, the token must be the lock's and the session the one that claimed it.
+ */
+const ScorerTokenField = ScorerTokenSchema.optional();
+
 /**
  * A batch from one scoring device. The same `clientId` with a different body is `idempotency_mismatch`;
  * an undone `clientId` is never accepted again.
  */
 export const SubmitScoreInputSchema = z.object({
   matchId: MatchIdSchema,
-  deviceId: DeviceIdSchema,
-  events: z.array(ScoreEventSchema).min(1).max(200),
+  scorerToken: ScorerTokenField,
+  events: z
+    .array(ScoreEventSchema)
+    .min(1)
+    .max(200)
+    .refine((events) => events.every((e) => e.clientId.length <= CLIENT_ID_MAX), { message: `A clientId is at most ${CLIENT_ID_MAX} characters` }),
 });
 export type SubmitScoreInput = z.infer<typeof SubmitScoreInputSchema>;
 
@@ -223,8 +239,8 @@ export const ScorerStateSchema = z.object({
   matchId: MatchIdSchema,
   court: CourtNumberSchema,
   status: MatchStatusSchema,
-  /** The one device that may score this match; null when nobody holds it (REF-012). */
-  lockedBy: DeviceIdSchema.nullable(),
+  /** The lock of the one device that may score this match, as an opaque id; null when nobody holds it (REF-012, SEC-04). */
+  lockedBy: ScorerLockIdSchema.nullable(),
   score: MatchStateSchema,
   eventCount: z.number().int().min(0),
   /** `seq` of the last event in the log; the device numbers its next event after it. Null for an empty log. */
@@ -243,9 +259,16 @@ export const CourtScorerSchema = z.object({
 });
 
 export const CourtRefInputSchema = z.object({ court: CourtNumberSchema });
-export const ScorerInputSchema = z.object({ matchId: MatchIdSchema, deviceId: DeviceIdSchema });
-/** `force` lets an organiser take the scorer from another device. */
-export const ClaimScorerInputSchema = ScorerInputSchema.extend({ force: z.boolean().optional() });
+export const ScorerInputSchema = z.object({ matchId: MatchIdSchema, scorerToken: ScorerTokenField });
+/**
+ * `deviceId` names the device (a label: the organiser's court board shows it, it is never broadcast). `force`
+ * takes the scorer from another device: an organiser may; a referee must also send the court's `pin` again
+ * (SEC-04), which counts against the PIN lock like a login.
+ */
+export const ClaimScorerInputSchema = z.object({ matchId: MatchIdSchema, deviceId: DeviceIdSchema, force: z.boolean().optional(), pin: PinSchema.optional() });
+/** What `scoring.claim` answers: the scorer, and the token for this caller's writes. Kept in memory only. */
+export const ScorerClaimSchema = ScorerStateSchema.extend({ scorerToken: ScorerTokenSchema });
+export type ScorerClaim = z.infer<typeof ScorerClaimSchema>;
 
 /** Sent by the scorer every few seconds while it is open, with the size of its offline queue. */
 export const HeartbeatInputSchema = z.object({

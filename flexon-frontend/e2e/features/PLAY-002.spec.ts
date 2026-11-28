@@ -20,10 +20,10 @@ test('PLAY-002 On court now rail updates live', async ({ page }, info) => {
   // 2. The Court 1 referee adds a rally won by Sen / Mehta: 7-6 in game 2 within 2 s, no reload.
   const ref = await actor(page, { referee: 1 });
   const deviceId = 'e2e-court-1';
-  const claim = await ref.call<{ lastSeq: number }>('scoring', 'claim', { matchId: 'm101', deviceId });
+  const claim = await ref.call<{ lastSeq: number; scorerToken: string }>('scoring', 'claim', { matchId: 'm101', deviceId });
   const at = await page.evaluate(() => globalThis.__FLEXON_MOCK__?.clock.now());
-  await ref.call('scoring', 'submit', { matchId: 'm101', deviceId, events: [{ type: 'rally', winner: 0, clientId: 'e2e-r1', seq: claim.lastSeq + 1, at }] });
-  await ref.call('scoring', 'release', { matchId: 'm101', deviceId });
+  await ref.call('scoring', 'submit', { matchId: 'm101', scorerToken: claim.scorerToken, events: [{ type: 'rally', winner: 0, clientId: 'e2e-r1', seq: claim.lastSeq + 1, at }] });
+  await ref.call('scoring', 'release', { matchId: 'm101', scorerToken: claim.scorerToken });
   await expect(m101).toHaveAccessibleName(/Sen \/ Mehta 7, Rao \/ Nair 6/, { timeout: 2000 });
   await expect(m101).toContainText('Game 2');
 

@@ -12,6 +12,12 @@ import {
 } from './draft';
 
 const make = () => createDraft('doubles', 'client-123456', '2026-11-27');
+/** A draft that can become a payload: entry dates set. */
+const ready = () => {
+  const d = make();
+  d.form.controls = { ...d.form.controls, opensOn: '2026-11-27', closesOn: '2026-12-12' };
+  return d;
+};
 
 describe('wizard draft', () => {
   it('starts a doubles draft with the three doubles categories and the doubles defaults', () => {
@@ -107,11 +113,11 @@ describe('wizard draft', () => {
 
   it('checks the rest and the entry dates', () => {
     const d = make();
-    expect(validateStep({ ...d, restMinutes: '121' }, 3).restMinutes).toBe(
-      'Rest must be between 0 and 120 minutes.',
+    expect(validateStep({ ...d, restMinutes: '61' }, 3).restMinutes).toBe(
+      'Rest must be between 0 and 60 minutes.',
     );
     expect(validateStep({ ...d, restMinutes: '-1' }, 3).restMinutes).toBe(
-      'Rest must be between 0 and 120 minutes.',
+      'Rest must be between 0 and 60 minutes.',
     );
     const same = {
       ...d,
@@ -162,6 +168,49 @@ describe('wizard draft', () => {
     expect(
       extraRulesOf({ ...d, format: { ...d.format, stage: 'rr' } }).map((l) => l.label),
     ).toEqual(['Rest between matches']);
+  });
+
+  it('puts third place and the minimum rest in the format (ORG-068, D-C27)', () => {
+    const d = { ...ready(), thirdPlace: 'consolation' as const, restMinutes: '20' };
+    expect(toPayload(d).format).toMatchObject({ thirdPlace: 'consolation', minRestMinutes: 20 });
+    const rr = { ...d, format: { ...d.format, stage: 'rr' as const } };
+    expect(toPayload(rr).format).toMatchObject({ thirdPlace: 'none', minRestMinutes: 20 });
+  });
+
+  it('allows a rest of 0 to 60 minutes only', () => {
+    expect(validateStep({ ...make(), restMinutes: '60' }, 3)).toEqual({});
+    expect(validateStep({ ...make(), restMinutes: '0' }, 3)).toEqual({});
+    expect(validateStep({ ...make(), restMinutes: '61' }, 3).restMinutes).toBe(
+      'Rest must be between 0 and 60 minutes.',
+    );
+    expect(validateStep({ ...make(), restMinutes: '-5' }, 3).restMinutes).toBeDefined();
+  });
+
+  it('writes the golden point as a public rules line', () => {
+    const lines = extraRulesOf({ ...make(), golden: true });
+    expect(lines.find((l) => l.label === 'Golden point')?.text).toBe('Golden point at 10–10.');
+    expect(extraRulesOf(make()).some((l) => l.label === 'Golden point')).toBe(false);
+  });
+
+  it('carries a rating ceiling and an age group, and checks them (ORG-077)', () => {
+    const d = ready();
+    d.categories[0] = { ...d.categories[0]!, ceiling: '3.50', minAge: '', maxAge: '' };
+    d.categories[1] = { ...d.categories[1]!, ceiling: '', minAge: '35', maxAge: '' };
+    const p = toPayload({ ...d, startsOn: '2026-12-13', endsOn: '2026-12-14' });
+    expect(p.categories[0]).toMatchObject({ ratingCeiling: 3.5, ageGroup: null });
+    expect(p.categories[1]).toMatchObject({
+      ratingCeiling: null,
+      ageGroup: { minAge: 35, maxAge: null },
+    });
+    expect(p.categories[2]).toMatchObject({ ratingCeiling: null, ageGroup: null });
+    const bad = make();
+    const key0 = bad.categories[0]!.key;
+    const key1 = bad.categories[1]!.key;
+    bad.categories[0] = { ...bad.categories[0]!, ceiling: '7' };
+    bad.categories[1] = { ...bad.categories[1]!, minAge: '40', maxAge: '30' };
+    const errors = validateStep(bad, 2);
+    expect(errors[`cat.${key0}.ceiling`]).toBe('A rating ceiling is a number from 2.00 to 6.00.');
+    expect(errors[`cat.${key1}.age`]).toBe('The lowest age is above the highest.');
   });
 
   it('duplicates a tournament without its dates and photos (ORG-072)', () => {

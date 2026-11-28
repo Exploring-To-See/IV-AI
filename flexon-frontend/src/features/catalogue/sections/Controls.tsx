@@ -6,6 +6,7 @@ import {
   Button,
   Checkbox,
   Chip,
+  ChipRow,
   DateField,
   Empty,
   Field,
@@ -156,6 +157,7 @@ export function ChoiceSection({ onLayoutY }: SectionHook) {
   const [seg, setSeg] = useState<'live' | 'upcoming'>('live');
   const [tab, setTab] = useState<'next' | 'squad' | 'fixtures' | 'payments'>('next');
   const [slabTab, setSlabTab] = useState<'live' | 'scorecard'>('live');
+  const [longTab, setLongTab] = useState<'overview' | 'schedule' | 'standings' | 'bracket' | 'rules'>('overview');
   return (
     <Section id="choice" title="Chips, segments and tabs" onLayoutY={onLayoutY}>
       <Grid>
@@ -196,6 +198,13 @@ export function ChoiceSection({ onLayoutY }: SectionHook) {
             ]}
           />
         </Specimen>
+        <Specimen label="ChipRow: one scrolling row, edge fade while more is hidden">
+          <ChipRow accessibilityLabel="Category" testID="cmp-chiprow">
+            {["Men's doubles open", "Women's doubles open", 'Mixed doubles 3.5', 'Mixed doubles 3.0', "Men's singles open"].map((c) => (
+              <Chip key={c} label={c} selected={c === fmt} onPress={() => setFmt(c)} />
+            ))}
+          </ChipRow>
+        </Specimen>
         <Specimen label="Tabs: underline slides">
           <Tabs
             accessibilityLabel="Team"
@@ -207,6 +216,21 @@ export function ChoiceSection({ onLayoutY }: SectionHook) {
               { value: 'fixtures', label: 'Fixtures' },
               { value: 'payments', label: 'Payments' },
             ]}
+          />
+        </Specimen>
+        <Specimen label="Tabs: five long labels, scroll sideways with an edge fade below md">
+          <Tabs
+            accessibilityLabel="Tournament"
+            value={longTab}
+            onChange={setLongTab}
+            items={[
+              { value: 'overview', label: 'Overview' },
+              { value: 'schedule', label: 'Schedule' },
+              { value: 'standings', label: 'Standings' },
+              { value: 'bracket', label: 'Bracket' },
+              { value: 'rules', label: 'Rules' },
+            ]}
+            testID="cmp-tabs-long"
           />
         </Specimen>
         <Specimen label="Tabs on the slab" slab>

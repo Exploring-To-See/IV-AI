@@ -30,7 +30,7 @@ import { type Access, type ApiClient, type ApiNamespace, type MethodSpec, type R
 import { type Clock, createClock } from './clock';
 import { type Ctx, Fail, type GatewaySwitches, type Outgoing } from './ctx';
 import { type Db, DbSchema, RuntimeSchema, applyCell, cellSchema, cellsOf, dbFromSeed } from './db';
-import { refreshSession } from './domain/session';
+import { refreshSession, sessionEnd } from './domain/session';
 import { sweep } from './domain/sweep';
 import { alerts } from './handlers/alerts';
 import { auth } from './handlers/auth';
@@ -77,6 +77,12 @@ export interface MockOptions {
   /** Throw on an answer that does not fit its schema, an error code a method does not list, or a bug in a handler. */
   strict?: boolean;
   tickerSeed?: number;
+  /**
+   * The device this adapter calls from, as the backend sees it (its IP address to a real one): what the per-device
+   * limits of code requests, PIN tries and enquiries count by (SEC-01, SEC-03, SEC-15). One per browser by default;
+   * tests give two tabs on one store different ones to stand for two devices.
+   */
+  deviceId?: string;
 }
 
 export interface MockSnapshot {
@@ -163,6 +169,8 @@ const TICK_MS = 4000;
 const SWEEP_MS = 2000;
 const SAVE_MS = 250;
 const HEARTBEAT_MS = 15_000;
+/** A session's end moves on with use (SEC-11) in steps of at least this, so reads do not save on every call. */
+const SLIDE_MS = 5 * 60_000;
 /** A saved clock younger than this belongs to a tab that is still open, or to this tab before a reload. */
 const ALIVE_MS = 2 * HEARTBEAT_MS;
 
@@ -410,7 +418,19 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
     tabMemory.set(tabRole);
   }
 
-  const context = (): Ctx => ({ db, now: clock.now(), at: clock.iso(), session: currentSession(), events: [], gateway, actAs });
+  const origin = options.deviceId ?? 'this-device';
+  const context = (): Ctx => ({ db, now: clock.now(), at: clock.iso(), session: currentSession(), events: [], gateway, origin, actAs });
+
+  /** SEC-11: an organiser's or owner's session ends `idleHours` after its last call, and never later than its absolute limit. */
+  function slide(ctx: Ctx): void {
+    const stored = ctx.session ? db.runtime.sessions[ctx.session.role] : undefined;
+    if (!ctx.session || !stored || stored.role === 'referee') return;
+    const next = sessionEnd(stored.role, stored.startedAt, ctx.now);
+    if (Date.parse(next) - Date.parse(stored.expiresAt) < SLIDE_MS) return;
+    stored.expiresAt = next;
+    ctx.session = { ...ctx.session, expiresAt: next };
+    commit([]);
+  }
   /** The clock's own work and the ticker run as the system, with nobody logged in. */
   function asSystem(run: (ctx: Ctx) => boolean | void): void {
     const ctx: Ctx = { ...context(), session: null };
@@ -548,6 +568,7 @@ export function createMockApi(options: MockOptions = {}): { client: ApiClient; c
       roleOverride = null;
     }
     if (!allows(spec.access, ctx.session)) return ctx.session ? err('forbidden', `A ${ctx.session.role} may not call ${id}`) : err('unauthenticated', 'Log in first');
+    slide(ctx);
     try {
       const output = spec.output.safeParse(handler(input.data, ctx));
       if (!output.success) {

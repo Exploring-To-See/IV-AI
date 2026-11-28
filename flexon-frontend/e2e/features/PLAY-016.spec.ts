@@ -47,12 +47,12 @@ test('PLAY-016 matches: live with count, upcoming, results', async ({ page }, in
         let seq = (claim.data.lastSeq ?? -1) + 1;
         let over = false;
         while (!over) {
-          const s = await mock.api.scoring.submit({ matchId, deviceId, events: [{ type: 'rally', winner: 0, clientId: `${deviceId}-${seq}`, seq, at: await mock.controls.clock.now() }] });
+          const s = await mock.api.scoring.submit({ matchId, scorerToken: claim.data.scorerToken, events: [{ type: 'rally', winner: 0, clientId: `e2e-${matchId}-${seq}`, seq, at: await mock.controls.clock.now() }] });
           if (!s.ok) throw new Error(s.error.message);
           seq += 1;
           over = s.data.score.matchOver;
         }
-        const c = await mock.api.scoring.confirm({ matchId, deviceId });
+        const c = await mock.api.scoring.confirm({ matchId, scorerToken: claim.data.scorerToken });
         if (!c.ok) throw new Error(c.error.message);
         await mock.organiser();
       }

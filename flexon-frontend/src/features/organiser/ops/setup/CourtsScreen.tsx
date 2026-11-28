@@ -123,7 +123,7 @@ function CourtTile({ c, onPin, onEdit, onRemove, removing, error }: { c: Court; 
         ) : null}
       </View>
       <View className="items-start gap-2">
-        <Text variant="overline" tone="muted">
+        <Text variant="meta-strong" tone="muted">
           {orgOps.courts.qr}
         </Text>
         {hydrated ? <QrCode value={refereeUrl(c.number)} accessibilityLabel={orgOps.courts.qrLabel(c.number)} size={128} testID={`qr-${c.number}`} /> : <View className="h-32 w-32 bg-paper" />}

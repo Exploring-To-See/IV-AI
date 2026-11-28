@@ -45,8 +45,10 @@ export type CodeStepProps = {
   request: CodeRequest;
   receivedAt: number;
   channelName: string;
-  /** A new player's name for their profile (entry step 2). */
+  /** A new player's name for their profile (entry step 2, or Log in for a new mobile). */
   name?: string;
+  /** The account is new: the code is not checked until `name` is filled in. */
+  needsName?: boolean;
   onRequest: (request: CodeRequest) => void;
   onVerified: (session: Session) => void;
   submitLabel: string;
@@ -56,7 +58,7 @@ export type CodeStepProps = {
   onRenew?: () => void;
 };
 
-export function CodeStep({ request, receivedAt, channelName, name, onRequest, onVerified, submitLabel, sentLine, onRenew }: CodeStepProps) {
+export function CodeStep({ request, receivedAt, channelName, name, needsName = false, onRequest, onVerified, submitLabel, sentLine, onRenew }: CodeStepProps) {
   const { verifyCode, resendCode, demoCodeHint } = useSession();
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -66,6 +68,7 @@ export function CodeStep({ request, receivedAt, channelName, name, onRequest, on
 
   const verify = async (value: string) => {
     if (value.length !== CODE_POLICY.codeLength || blocked) return;
+    if (needsName && !name) return setError(loginCopy.newNameMissing);
     setError(null);
     try {
       const session = await verifyCode.mutateAsync({ requestId: request.id, code: value, ...(name ? { name } : {}) });

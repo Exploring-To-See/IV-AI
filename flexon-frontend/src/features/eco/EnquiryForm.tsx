@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { ApiFailure, useApiMutation, type OutputOf } from '@/api/hooks';
 import { eco, type ServicePillar } from '@/copy/eco';
+import { PrivacyNotice } from '@/features/privacy/PrivacyNotice';
 import { formatPhone } from '@/lib/format';
 import { Button, Field, Icon, PhoneInput, PressScale, Text, cx } from '@/ui';
 
@@ -282,6 +283,7 @@ export function EnquiryForm({ pillar, testID = 'enquiry-form' }: EnquiryFormProp
         placeholder={eco.form.messagePlaceholder}
         testID="enquiry-message"
       />
+      <PrivacyNotice what="enquiry" onSlab />
       {failure ? (
         <View
           role="alert"

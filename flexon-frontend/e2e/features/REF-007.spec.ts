@@ -32,6 +32,14 @@ test('REF-007 no signal: Offline, each rally saved on the phone and counted', as
   await expectCall(page, 'Score call 8–6–2, game 2');
   await expect(page.getByTestId('ref-offline')).toContainText('2 rallies saved on this phone');
   await expect(page.getByTestId('ref-connection')).toHaveText('Offline');
+  // After the reload Undo and "Undo to…" still name the rallies saved on this phone.
+  await expect(page.getByTestId('ref-undo')).toHaveAccessibleName('Undo: rally to Sen / Mehta at 7–6–2');
+  await page.getByTestId('ref-undoto').click();
+  await expect(page.getByTestId('undoto-queued')).toContainText('2 events saved on this phone');
+  await expect(page.getByTestId('undoto-row-0')).toHaveAccessibleName('8–6–2, rally to Sen / Mehta');
+  await expect(page.getByTestId('undoto-row-1')).toHaveAccessibleName('7–6–2, rally to Sen / Mehta');
+  await evidence(page, info, 'REF-007', 'offline-undo-to');
+  await page.getByTestId('undoto-sheet-close').click();
 
   // 5. Undo offline: 7–6, 1 saved.
   await page.getByTestId('ref-undo').click();

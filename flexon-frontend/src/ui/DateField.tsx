@@ -1,4 +1,4 @@
-import { createElement, useEffect, useId, useState } from 'react';
+import { createElement, useId, useState } from 'react';
 import { Platform, View } from 'react-native';
 
 import { kit } from '@/copy/en';
@@ -117,11 +117,12 @@ export function DateField({ label, value, onChange, min, max, hint, error, testI
 /** Native: typed in Indian order; the value changes once the text is a real date (or is cleared). */
 function NativeDateField({ label, value, onChange, hint, error, testID }: Omit<DateFieldProps, 'min' | 'max'>) {
   const [text, setText] = useState(toTyped(value));
-  useEffect(() => {
+  // Follow a change from outside (React's "adjust state while rendering" pattern).
+  const [seen, setSeen] = useState(value);
+  if (seen !== value) {
+    setSeen(value);
     if (fromTyped(text) !== value) setText(toTyped(value));
-    // Follow outside changes only.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value]);
+  }
   return (
     <Field
       label={label}

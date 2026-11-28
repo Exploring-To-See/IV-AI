@@ -46,11 +46,12 @@ Collected by the conductor from each builder's report. A contract-keeper pass fi
 - [x] ORG-036 step 5 (lineup marked incomplete, owner alerted when a squad player is removed) unchecked. Done: `Lineup.clearedMatchIds`, owner alert `lineup_incomplete` (tested).
 
 ## Referee
-- [x] (`deviceIdOf` single flight, saved before first use; regression tests in `hooks.test.tsx`) **Bug, P0:** `rally-queue.ts` `deviceIdOf` races and makes two device ids on a fresh device; after a reload the referee's own phone reads "scored on another device", saved rallies are dropped and the lock is never released. Specs work around it with `keepDeviceId` in `e2e/features/_ref.ts`; remove the workaround after the fix.
+- [x] (`deviceIdOf` single flight, saved before first use; regression tests in `hooks.test.tsx`) **Bug, P0:** `rally-queue.ts` `deviceIdOf` races and makes two device ids on a fresh device; after a reload the referee's own phone reads "scored on another device", saved rallies are dropped and the lock is never released. Specs worked around it with `keepDeviceId` in `e2e/features/_ref.ts`; the workaround is removed.
 - [x] `useRallyQueue` should expose the saved (unsent) log so "Undo to…" can name queued rallies after an offline reload. Done: `RallyQueueState.log`, `saved`.
 - [x] Penalty preview calls the engine's `applyEvent` from `src/features/ref/model.ts`: expose a preview through the hook or contract instead. Done: `useRallyQueue().preview(tap)`.
-- [x] Cache the match for offline reloads in the API layer; then drop the local copy in `src/features/ref/device.ts`. Done: `useCourtMatch(court)`; dropping the copy in `src/features/ref/device.ts` is UI work.
-- [ ] Undo cannot remove a penalty or time-out (REF-016 step 5); decide with the engine whether `undo` covers them (rulebook: penalties can be rescinded by the referee).
+- [x] Cache the match for offline reloads in the API layer; then drop the local copy in `src/features/ref/device.ts`. Done: `useCourtMatch(court)`; the court view uses it and the local copy is gone.
+- [x] Undo cannot remove a penalty or time-out (REF-016 step 5); decide with the engine whether `undo` covers them (rulebook: penalties can be rescinded by the referee). Done (D-E26): the scorer's Undo names and removes the last event of any kind through `useRallyQueue().describeUndo`; REF-016 step 5 undoes a technical foul and a time-out.
+- [ ] Taps are stamped with the device clock (`createRallyQueue` `now`), the seed with the mock clock, so "Undo to" times can run out of order (critique P2 15). Stamp taps with the backend's now (`system.now`) or the mock clock.
 - [x] Seed has no category played to 21 (REF-015 step 5 untested). Done: `kol26-md21`, match `m201`.
 
 ## After the engine's undo change (D-E26)
@@ -64,7 +65,7 @@ Collected by the conductor from each builder's report. A contract-keeper pass fi
 - [ ] Editing categories after publishing is not built.
 - [ ] Home live band shows its loading block for about 100 ms after a reload (ECO-001 step 2).
 - [ ] Theme: the default theme shows briefly before the saved one on reload.
-- [ ] Referee: the named Undo label truncates at 768.
+- [x] Referee: the named Undo label truncates at 768. Done: the scorer's Undo wraps to two lines (`UndoButton` in `src/features/ref/parts.tsx`); REF-003 checks no scorer label is cut.
 - [ ] Match control and seed test: handle the new `suspended` status (MatchControlScreen.tsx lines 92, 128).
 - [ ] Play match model: replace `gamePointOf` and `isMatchPoint` with the engine's `gamePoint` and `matchPoint` (return arrays of sides; both at golden point).
-- [ ] REF-011: return to organiser match control on closing the scorer opened from there (`?from=`).
+- [x] REF-011: return to organiser match control on closing the scorer opened from there (`?from=`). Done: `/ref/court/[n]?from=/organiser/...` closes back there (organiser paths only).

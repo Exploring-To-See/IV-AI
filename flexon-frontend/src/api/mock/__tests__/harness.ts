@@ -2,7 +2,7 @@
 import type { z } from 'zod';
 
 import type { ApiError, FormFieldKey, Result, TournamentDraftSchema } from '../../../contract';
-import type { ApiNamespace, ApiSpec, MethodSpec, mockOnlySpec } from '../../client';
+import type { ApiClient, ApiNamespace, ApiSpec, MethodSpec, mockOnlySpec } from '../../client';
 import { type MockOptions, type TabChannel, createMockApi } from '..';
 
 /**
@@ -10,7 +10,14 @@ import { type MockOptions, type TabChannel, createMockApi } from '..';
  * write `{ matchId: 'm101' }`. The adapter parses every input, which is what brands the ids.
  */
 type Loose<S> = S extends MethodSpec<infer I, infer O> ? (input: z.input<I>) => Promise<Result<z.output<O>>> : never;
-export type TestClient = { [N in ApiNamespace]: { [K in keyof ApiSpec[N]]: Loose<ApiSpec[N][K]> } } & {
+/**
+ * Tests and the e2e helpers name the device on every scorer write, as they did before SEC-04. The harness keeps
+ * the token each claim answered, by match and device, and sends it with the writes of that device.
+ */
+type ScorerWrite = 'submit' | 'confirm' | 'release';
+type WithDevice<F> = F extends (input: infer I) => infer R ? (input: I & { deviceId?: string }) => R : never;
+type Methods<N extends ApiNamespace> = { [K in keyof ApiSpec[N]]: N extends 'scoring' ? (K extends ScorerWrite ? WithDevice<Loose<ApiSpec[N][K]>> : Loose<ApiSpec[N][K]>) : Loose<ApiSpec[N][K]> };
+export type TestClient = { [N in ApiNamespace]: Methods<N> } & {
   auth: { demoCodeHint: Loose<(typeof mockOnlySpec)['auth']['demoCodeHint']> };
   realtime: import('../../client').RealtimeApi;
 };
@@ -75,9 +82,41 @@ export async function loginWithCode(api: TestClient, input: Parameters<TestClien
   return must(api.auth.verifyCode({ requestId: request.id, code: hint.code, ...(name ? { name } : {}) }));
 }
 
+type ScorerInput = { matchId: string; deviceId?: string; scorerToken?: string };
+type ScorerCall = (input: ScorerInput) => Promise<Result<unknown>>;
+
+/** The client with scorer tokens kept by (match, device), as a scoring device keeps its own in memory. */
+function withScorerTokens(client: ApiClient): TestClient {
+  const tokens = new Map<string, string>();
+  const keyOf = (input: ScorerInput) => `${input.matchId}|${input.deviceId ?? ''}`;
+  const scoring = client.scoring as unknown as Record<'claim' | ScorerWrite, ScorerCall>;
+  const withToken = (input: ScorerInput): ScorerInput => {
+    const { deviceId: _deviceId, ...rest } = input;
+    const token = input.scorerToken ?? tokens.get(keyOf(input));
+    return token ? { ...rest, scorerToken: token } : rest;
+  };
+  const wrapped: Record<'claim' | ScorerWrite, ScorerCall> = {
+    claim: async (input) => {
+      const claimed = await scoring.claim(input);
+      const token = claimed.ok ? (claimed.data as { scorerToken?: string }).scorerToken : undefined;
+      if (token) tokens.set(keyOf(input), token);
+      else tokens.delete(keyOf(input));
+      return claimed;
+    },
+    submit: (input) => scoring.submit(withToken(input)),
+    confirm: (input) => scoring.confirm(withToken(input)),
+    release: async (input) => {
+      const released = await scoring.release(withToken(input));
+      tokens.delete(keyOf(input));
+      return released;
+    },
+  };
+  return { ...client, scoring: { ...client.scoring, ...wrapped } } as unknown as TestClient;
+}
+
 export function createTestMock(options: MockOptions = {}) {
   const { client, controls } = createMockApi({ frozenAt: NOON, strict: true, ...options });
-  const api = client as unknown as TestClient;
+  const api = withScorerTokens(client);
   return {
     client,
     api,

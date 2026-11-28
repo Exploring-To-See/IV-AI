@@ -31,8 +31,23 @@ export const UpsertCourtInputSchema = z.object({
   refereeMobile: PhoneSchema.nullable(),
 });
 
-/** With `pin`: set it. Without: the backend makes one and sends it to the referee's mobile (C-22). */
-export const SetPinInputSchema = z.object({ court: CourtNumberSchema, pin: PinSchema.optional() });
+/**
+ * SEC-02: a PIN an organiser may set. Refused: one digit four times (0000), a run up or down (1234, 9876),
+ * two digits taken in turn (1212) and a year (1900 to 2099). Four digits stay (L-11).
+ */
+export function isGuessablePin(pin: string): boolean {
+  const d = [...pin].map(Number);
+  const steps = d.slice(1).map((digit, i) => digit - (d[i] ?? 0));
+  const isRun = steps.every((step) => step === 1) || steps.every((step) => step === -1);
+  const isSame = steps.every((step) => step === 0);
+  const isTurns = pin[0] === pin[2] && pin[1] === pin[3];
+  const isYear = /^(19|20)\d\d$/.test(pin);
+  return isRun || isSame || isTurns || isYear;
+}
+export const StrongPinSchema = PinSchema.refine((pin) => !isGuessablePin(pin), { message: 'Choose a PIN that is harder to guess: no repeated digits, runs like 1234, or years' });
+
+/** With `pin`: set it (a guessable one is `validation` on `pin`). Without: the backend makes one and sends it to the referee's mobile (C-22). */
+export const SetPinInputSchema = z.object({ court: CourtNumberSchema, pin: StrongPinSchema.optional() });
 
 export const RemoveCourtInputSchema = z.object({ court: CourtNumberSchema });
 

@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-import { AARAV, LEAGUE, SLS, TIE, ownerLogin, pickLineup, restoreAarav, setTime } from './_owner';
+import { ORGANISER_EMAIL } from './_org';
+import { AARAV, LEAGUE, SLS, TIE, ownerLogin, ownerLogout, pickLineup, restoreAarav, setTime } from './_owner';
 import { asOrganiser, backend, evidence, go, peek, start, watchErrors } from './_play';
 
-/** The organiser view of Entries is not built yet: its reads and the Reject action run through the API as the organiser. */
+/** The organiser's review list as the API has it; the organiser's Entries view is captured in step 2. */
 const lineupReviews = (page: import('@playwright/test').Page) =>
   peek(page, async (mock) => {
     const api = await asOrganiser(mock);
@@ -11,7 +12,18 @@ const lineupReviews = (page: import('@playwright/test').Page) =>
     return r.ok ? r.data.items.filter((i) => i.kind === 'lineup') : [];
   });
 
-test('ORG-047 entries: review owners’ lineups (organiser through the API, owner in the view)', async ({ page }, info) => {
+/** Logs in at /organiser without resetting the mock (the lineup stays). */
+async function organiserLogin(page: import('@playwright/test').Page): Promise<void> {
+  await go(page, '/organiser');
+  await page.getByTestId('login-email').locator('input').fill(ORGANISER_EMAIL);
+  await page.getByTestId('login-send').click();
+  await expect(page.getByTestId('demo-helper')).toBeVisible();
+  await page.getByTestId('demo-paste').click();
+  await page.getByTestId('code-verify').click();
+  await page.waitForURL(/\/organiser\/today$/);
+}
+
+test('ORG-047 entries: review owners’ lineups (the organiser in Entries, the owner in Next tie)', async ({ page }, info) => {
   test.setTimeout(120_000);
   const errors = watchErrors(page);
   // 1. 2:41:18 PM: Aarav Sen submits the lineup.
@@ -53,6 +65,18 @@ test('ORG-047 entries: review owners’ lineups (organiser through the API, owne
   await pickLineup(page);
   await expect(page.getByTestId('tie-rejected')).toHaveCount(0);
   expect((await lineupReviews(page)).map((i) => i.names[0])).toEqual(['Salt Lake Smashers']);
+  // 2 (in the view). The organiser's Entries, To review, lists the lineup against New Town Dinks with no amount.
+  await ownerLogout(page);
+  await organiserLogin(page);
+  await go(page, '/organiser/entries');
+  await page.getByTestId('entries-scope-trigger').click();
+  await page.getByTestId('entries-scope-sheet').getByRole('radio', { name: 'Flexon Team League 2026', exact: true }).click();
+  const row = page.getByRole('listitem').filter({ hasText: 'Lineup v New Town Dinks' });
+  await expect(row).toContainText('Salt Lake Smashers');
+  await expect(row).not.toContainText('₹');
+  await expect(row.getByRole('button', { name: 'Send back' })).toBeVisible();
+  await row.scrollIntoViewIfNeeded();
+  await evidence(page, info, 'ORG-047', 'review');
   // 6. Negative: at 3:00 PM no Reject is possible: the window is closed and the item has left To review (locked).
   await setTime(page, '15:00:00');
   const late = await peek(page, async (mock) => {
@@ -62,8 +86,8 @@ test('ORG-047 entries: review owners’ lineups (organiser through the API, owne
   });
   expect(late).toBe('window_closed');
   expect(await lineupReviews(page)).toEqual([]);
-  await go(page, '/owner/tie');
-  await expect(page.getByTestId('tie-locked')).toBeVisible();
+  await go(page, '/organiser/entries');
+  await expect(page.getByRole('listitem').filter({ hasText: 'Lineup v New Town Dinks' })).toHaveCount(0);
   void restoreAarav;
   expect(errors).toEqual([]);
 });

@@ -16,11 +16,11 @@ test('REF-010 after confirming, the referee stays on the court and sees the next
   }
   await drag(page, 1);
 
-  // 1. Still /ref/court/3, the confirmed result, and Next on this court: m107, Banerjee v Jain, 2:00 PM.
+  // 1. Still /ref/court/3, the confirmed result, and Next on this court: Banerjee v Jain, 2:00 PM (m107, no internal code shown).
   await expect(page.getByTestId('ref-locked')).toContainText('Result locked');
   await expect(page).toHaveURL(/\/ref\/court\/3$/);
   await expect(page.getByTestId('ref-next')).toContainText('Next on this court');
-  await expect(page.getByTestId('ref-next')).toContainText('m107');
+  await expect(page.getByTestId('ref-next')).not.toContainText('m107');
   await expect(page.getByTestId('ref-next')).toContainText('Banerjee v Jain');
   await expect(page.getByTestId('ref-next')).toContainText('2:00 PM');
   await evidence(page, info, 'REF-010', 'next');

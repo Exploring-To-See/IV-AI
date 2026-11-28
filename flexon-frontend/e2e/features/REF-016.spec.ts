@@ -57,6 +57,21 @@ test('REF-016 conduct penalties with the point change and escalation', async ({ 
   await page.getByTestId('penalty-give').click();
   // A foul at nil gives the opponent the point (22.E.1).
   await expectCall(page, 'Score call 1–0–2, game 1');
+
+  // 5. Undo removes a penalty like a rally (D-E26): named first, then the point goes back.
+  await expect(page.getByTestId('ref-undo')).toHaveAccessibleName('Undo: technical foul to Qureshi / Gupta');
+  await page.getByTestId('ref-undo').click();
+  await expectCall(page, 'Score call 0–0–2, game 1');
+  await expect(page.getByTestId('ref-toast')).toContainText('Removed: technical foul to Qureshi / Gupta. 0–0–2');
+  // ...and a time-out too: the time-out bar goes and the side's allowance is back.
+  await page.getByTestId('ref-timeout-open').click();
+  await page.getByTestId('timeout-side-0').click();
+  await page.getByTestId('timeout-start').click();
+  await expect(page.getByTestId('ref-timeout')).toBeVisible();
+  await expect(page.getByTestId('ref-undo')).toHaveAccessibleName(/^Undo: time-out by /);
+  await page.getByTestId('ref-undo').click();
+  await expect(page.getByTestId('ref-timeout')).toHaveCount(0);
+  await expect(page.getByTestId('ref-undo')).toBeDisabled();
   expect(errors).toEqual([]);
 });
 

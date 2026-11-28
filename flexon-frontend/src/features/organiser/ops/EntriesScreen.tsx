@@ -5,19 +5,24 @@
  */
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
 import { useApiInfiniteQuery, useApiMutation, useApiQuery, type ApiFailure } from '@/api/hooks';
 import { orgOps } from '@/copy/organiser-ops';
 import { formatDate, formatTime } from '@/lib/format';
 import { formatInr } from '@/lib/money';
-import { Button, Checkbox, Empty, Field, KV, ProgressBar, Screen, SectionHead, Select, Sheet, Tabs, Tag, Text, useHydrated } from '@/ui';
+import { breakpoints } from '@/theme';
+import { Button, Checkbox, Empty, Field, KV, ProgressBar, Screen, SectionHead, Select, Sheet, Tabs, Tag, Text, TextLink, useHydrated } from '@/ui';
+
+import { useFormErrors } from '../errors';
 
 import type { EntryView, RefundView, ReviewItem } from './model';
 import { Loadable, useNotice } from './parts';
 
 type Tab = 'review' | 'confirmed' | 'refunds';
 const ALL = 'all';
+/** Phones: the work (To review) comes first; Places taken follows, its first rows only. */
+const PHONE_PLACES = 3;
 const inr = (paise: number) => formatInr(paise);
 const namesOf = (names: readonly string[]) => names.join(' and ');
 const reviewKey = (r: ReviewItem) => r.entryId ?? `${r.tieId ?? ''}:${r.teamId ?? ''}`;
@@ -43,19 +48,55 @@ function BatchBar({ count, children, onClear }: { count: number; children: React
 
 function ReasonSheet({ title, lead, confirm, visible, busy, onClose, onConfirm }: { title: string; lead: string; confirm: string; visible: boolean; busy: boolean; onClose: () => void; onConfirm: (reason: string) => void }) {
   const [reason, setReason] = useState('');
-  const [error, setError] = useState<string | undefined>();
+  const [errors, setErrors, clearError] = useFormErrors<'reason'>();
   const go = () => {
-    if (reason.trim().length < 3) return setError(orgOps.entries.reasonError);
-    setError(undefined);
+    if (reason.trim().length < 3) return setErrors({ reason: orgOps.entries.reasonError });
     onConfirm(reason.trim());
   };
   return (
     <Sheet visible={visible} onClose={onClose} title={title} testID="reason-sheet" footer={<Button label={confirm} variant="danger" fullWidth loading={busy} onPress={go} testID="reason-confirm" />}>
       <View className="gap-4">
         <Text variant="body">{lead}</Text>
-        <Field label={orgOps.entries.reason} value={reason} onChangeText={setReason} error={error} maxLength={200} testID="reason-field" />
+        <Field
+          label={orgOps.entries.reason}
+          value={reason}
+          onChangeText={(v) => {
+            setReason(v);
+            clearError('reason');
+          }}
+          error={errors.reason}
+          maxLength={200}
+          testID="reason-field"
+        />
       </View>
     </Sheet>
+  );
+}
+
+/** ORG-047: the three tie matches of a submitted lineup with the players picked for each. */
+function LineupDetail({ tieId, teamId }: { tieId: string; teamId: string }) {
+  const lineup = useApiQuery('teams', 'getLineup', { tieId, teamId });
+  const team = useApiQuery('teams', 'get', { teamId }, { live: false });
+  const names = new Map((team.data?.squad ?? []).map((p) => [p.playerId as string, p.name]));
+  const picks = Object.entries(lineup.data?.picks ?? {});
+  return (
+    <Loadable isPending={lineup.isPending || team.isPending} error={lineup.error ?? team.error} onRetry={() => void lineup.refetch()} loading={orgOps.entries.loading} failed={orgOps.entries.error}>
+      <View className="gap-1 bg-surface px-4 py-3" testID={`lineup-${tieId}-${teamId}`}>
+        {picks.map(([matchId, ids]) => (
+          <LineupMatch key={matchId} matchId={matchId} players={ids.map((id) => names.get(id) ?? id)} />
+        ))}
+      </View>
+    </Loadable>
+  );
+}
+
+function LineupMatch({ matchId, players }: { matchId: string; players: string[] }) {
+  const m = useApiQuery('matches', 'get', { matchId }, { live: false });
+  return (
+    <Text variant="body-sm">
+      <Text variant="label-strong">{`${m.data?.categoryName ?? orgOps.entries.tieMatch}: `}</Text>
+      {players.join(' and ')}
+    </Text>
   );
 }
 
@@ -63,6 +104,8 @@ function ReviewTab({ scope, onNotice }: { scope: string | undefined; onNotice: (
   const list = useApiQuery('entries', 'listReviews', { tournamentId: scope, limit: 100 });
   const decide = useApiMutation('entries', 'decide');
   const reject = useApiMutation('teams', 'rejectLineup');
+  const approveLineup = useApiMutation('teams', 'approveLineup');
+  const [shown, setShown] = useState<string | null>(null);
   const edit = useApiMutation('entries', 'edit');
   const sel = useSelection();
   const [rejecting, setRejecting] = useState<ReviewItem[] | null>(null);
@@ -100,6 +143,15 @@ function ReviewTab({ scope, onNotice }: { scope: string | undefined; onNotice: (
       await edit.mutateAsync({ entryId: id, status: 'waitlist' });
       setFull((f) => f.filter((x) => x.id !== id));
       onNotice(orgOps.entries.waitlisted);
+    } catch (e) {
+      onNotice((e as ApiFailure).message, 'live');
+    }
+  };
+  const approveOne = async (r: ReviewItem) => {
+    if (!r.tieId || !r.teamId) return;
+    try {
+      await approveLineup.mutateAsync({ tieId: r.tieId, teamId: r.teamId });
+      onNotice(orgOps.entries.lineupApproved(namesOf(r.names)));
     } catch (e) {
       onNotice((e as ApiFailure).message, 'live');
     }
@@ -148,9 +200,13 @@ function ReviewTab({ scope, onNotice }: { scope: string | undefined; onNotice: (
                     </Text>
                   ) : null}
                 </View>
-                <View className="flex-row gap-2 pl-10 md:pl-0">
+                <View className="flex-row flex-wrap items-center gap-2 pl-10 md:pl-0">
                   {r.kind === 'lineup' ? (
-                    <Button label={orgOps.entries.sendBack} variant="outline" size="sm" onPress={() => setRejecting([r])} testID={`sendback-${key}`} />
+                    <>
+                      <TextLink label={shown === key ? orgOps.entries.hideLineup : orgOps.entries.showLineup} onPress={() => setShown(shown === key ? null : key)} testID={`show-${key}`} />
+                      <Button label={orgOps.entries.approve} size="sm" accessibilityLabel={`${orgOps.entries.approve}, ${namesOf(r.names)}`} loading={approveLineup.isPending && approveLineup.variables?.teamId === r.teamId} onPress={() => void approveOne(r)} testID={`approve-${key}`} />
+                      <Button label={orgOps.entries.sendBack} variant="outline" size="sm" onPress={() => setRejecting([r])} testID={`sendback-${key}`} />
+                    </>
                   ) : (
                     <>
                       <Button label={orgOps.entries.approve} size="sm" accessibilityLabel={`${orgOps.entries.approve}, ${namesOf(r.names)}`} disabled={decide.isPending} onPress={() => r.entryId && void run([r.entryId], 'approve')} testID={`approve-${key}`} />
@@ -158,6 +214,11 @@ function ReviewTab({ scope, onNotice }: { scope: string | undefined; onNotice: (
                     </>
                   )}
                 </View>
+                {r.kind === 'lineup' && shown === key && r.tieId && r.teamId ? (
+                  <View className="pl-10 md:w-full md:pl-0">
+                    <LineupDetail tieId={r.tieId} teamId={r.teamId} />
+                  </View>
+                ) : null}
               </View>
             );
           })}
@@ -405,6 +466,30 @@ export function EntriesScreen() {
   const notice = useNotice();
   const s = summary.data;
   const open = (tournaments.data?.items ?? []).filter((t) => t.status === 'live' || t.status === 'upcoming');
+  const { width } = useWindowDimensions();
+  const wide = hydrated && width >= breakpoints.lg;
+  const [allPlaces, setAllPlaces] = useState(false);
+  const placeRows = s ? (wide || allPlaces ? s.places : s.places.slice(0, PHONE_PLACES)) : [];
+  const places = s ? (
+    <View className={wide ? 'mt-6' : 'mt-8'} testID="places">
+      <SectionHead title={orgOps.entries.places} level={3} />
+      <View className="gap-x-6 gap-y-3 md:flex-row md:flex-wrap">
+        {placeRows.map((p) => (
+          <View key={p.categoryId} className="md:w-[calc(50%-12px)] xl:w-[calc(33%-16px)]" testID={`places-${p.categoryId}`}>
+            <Text variant="label-strong" numberOfLines={1}>
+              {tournamentId ? p.categoryName : `${p.categoryName}, ${p.tournamentName}`}
+            </Text>
+            <ProgressBar value={p.places.max ? p.places.taken / p.places.max : 0} label={orgOps.entries.placesLine(p.places.taken, p.places.max)} tone={p.places.isFull ? 'ok' : 'court'} />
+          </View>
+        ))}
+      </View>
+      {!wide && s.places.length > PHONE_PLACES ? (
+        <View className="mt-3 self-start">
+          <Button label={allPlaces ? orgOps.entries.fewerPlaces : orgOps.entries.allPlaces(s.places.length)} variant="outline" size="sm" onPress={() => setAllPlaces((v) => !v)} testID="places-all" />
+        </View>
+      ) : null}
+    </View>
+  ) : null;
 
   return (
     <View className="flex-1">
@@ -437,19 +522,7 @@ export function EntriesScreen() {
                   ]}
                 />
               </View>
-              <View className="mt-6" testID="places">
-                <SectionHead title={orgOps.entries.places} level={3} />
-                <View className="gap-x-6 gap-y-3 md:flex-row md:flex-wrap">
-                  {s.places.map((p) => (
-                    <View key={p.categoryId} className="md:w-[calc(50%-12px)] xl:w-[calc(33%-16px)]" testID={`places-${p.categoryId}`}>
-                      <Text variant="label-strong" numberOfLines={1}>
-                        {tournamentId ? p.categoryName : `${p.categoryName}, ${p.tournamentName}`}
-                      </Text>
-                      <ProgressBar value={p.places.max ? p.places.taken / p.places.max : 0} label={orgOps.entries.placesLine(p.places.taken, p.places.max)} tone={p.places.isFull ? 'ok' : 'court'} />
-                    </View>
-                  ))}
-                </View>
-              </View>
+              {wide ? places : null}
             </>
           ) : null}
         </Loadable>
@@ -472,6 +545,7 @@ export function EntriesScreen() {
             {tab === 'refunds' ? <RefundsTab key={scope} scope={tournamentId} onNotice={notice.show} /> : null}
           </View>
         </View>
+        {wide ? null : places}
       </Screen>
       {notice.view}
     </View>

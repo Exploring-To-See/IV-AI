@@ -1,5 +1,5 @@
 /** Who a session is, read again from the store on every call: roles, teams and access can change under it. */
-import type { Role, Session, User } from '../../../contract';
+import { type Instant, type Role, SESSION_POLICY, type Session, type User } from '../../../contract';
 
 import type { Db } from '../db';
 
@@ -32,4 +32,11 @@ export function refreshSession(db: Db, session: Session | undefined, now: number
   const availableRoles = rolesOf(db, user);
   if (!availableRoles.includes(session.role)) return null;
   return { ...session, availableRoles, displayName: user.name, playerId: user.playerId, ...ownerTeams(db, user) };
+}
+
+const HOUR = 3_600_000;
+/** When a session of `role` that started at `startedAt` ends if it is next used at `now` (SEC-11). Not for referees. */
+export function sessionEnd(role: Exclude<Role, 'referee'>, startedAt: Instant, now: number): Instant {
+  const policy = SESSION_POLICY[role];
+  return new Date(Math.min(Date.parse(startedAt) + policy.absoluteDays * 24 * HOUR, now + policy.idleHours * HOUR)).toISOString();
 }

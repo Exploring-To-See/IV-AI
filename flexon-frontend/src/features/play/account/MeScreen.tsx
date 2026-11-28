@@ -10,13 +10,15 @@ import { View } from 'react-native';
 import { useApiQuery, useChannel, useFollows, useSession } from '@/api/hooks';
 import { entryStatusCopy, matchCopy, meCopy } from '@/copy/play-match';
 import type { EntryView, Session } from '@/contract';
-import { formatPhone } from '@/lib/format';
+import { formatCountdown, formatDate, formatPhone, formatTime } from '@/lib/format';
 import { formatInr } from '@/lib/money';
 import { useTheme, type ThemePreference } from '@/theme';
-import { Button, Empty, Screen, Seg, Tag, Text, TextLink, cx, useHydrated, type TagTone } from '@/ui';
+import { Button, Empty, Icon, Screen, Seg, Tag, Text, TextLink, cx, useHydrated, type TagTone } from '@/ui';
 
 import { categoryLine, clockOf } from '../match/model';
+import { useServerNow } from '../shared/clock';
 
+import { EditDetailsSheet } from './EditDetailsSheet';
 import { InvoiceSheet, ReceiptSheet } from './PaperSheets';
 import { WithdrawSheet } from './WithdrawSheet';
 
@@ -80,10 +82,8 @@ function Me({ session }: { session: Session }) {
   const me = useApiQuery('players', 'getMe');
   const entries = useApiQuery('entries', 'list', { limit: 100 });
   const refunds = useApiQuery('payments', 'listRefunds', { limit: 100 });
-  // Withdraw only before a tournament starts: a live or finished one has nothing left to withdraw from.
-  const tournaments = useApiQuery('tournaments', 'list', { limit: 50 });
-  const upcoming = useMemo(() => new Set((tournaments.data?.items ?? []).filter((t) => t.status === 'upcoming').map((t) => t.id as string)), [tournaments.data]);
   const [withdrawing, setWithdrawing] = useState<EntryView | null>(null);
+  const [editing, setEditing] = useState(false);
 
   // Entry and refund changes reach the player as alerts: read again when one arrives.
   const { refetch: refetchEntries } = entries;
@@ -126,6 +126,7 @@ function Me({ session }: { session: Session }) {
           ) : null}
           <View className="mt-5 flex-row flex-wrap gap-2.5">
             {session.playerId ? <Button label={meCopy.profile} icon="user" variant="primary" size="sm" onPress={() => router.push(`/play/p/${session.playerId}`)} testID="me-profile" /> : null}
+            {profile ? <Button label={meCopy.editDetails} variant="outline" size="sm" onPress={() => setEditing(true)} testID="me-edit" /> : null}
             <Button label={meCopy.logOut} variant="outline" size="sm" loading={logout.isPending} onPress={() => void out()} testID="me-logout" />
           </View>
           <ThemeChoice />
@@ -157,7 +158,7 @@ function Me({ session }: { session: Session }) {
             <View className="md:-mx-3 md:flex-row md:flex-wrap">
               {list.map((e) => (
                 <View key={e.id} className="md:w-1/2 md:px-3 2xl:w-1/3">
-                  <EntryCard entry={e} refund={refundOf.get(e.id) ?? null} canWithdraw={upcoming.has(e.tournamentId)} onWithdraw={() => setWithdrawing(e)} />
+                  <EntryCard entry={e} refund={refundOf.get(e.id) ?? null} canWithdraw={e.tournamentStatus === 'upcoming'} onWithdraw={() => setWithdrawing(e)} />
                 </View>
               ))}
             </View>
@@ -168,6 +169,7 @@ function Me({ session }: { session: Session }) {
       {receipt ? <ReceiptSheet paymentId={receipt} onClose={close} /> : null}
       {invoice ? <InvoiceSheet paymentId={invoice} onClose={close} /> : null}
       {withdrawing ? <WithdrawSheet entry={withdrawing} onClose={() => setWithdrawing(null)} /> : null}
+      {editing && profile ? <EditDetailsSheet name={profile.player.name} area={profile.player.area} onClose={() => setEditing(false)} /> : null}
     </Screen>
   );
 }
@@ -192,6 +194,7 @@ function ThemeChoice() {
 
 type Refund = { amountPaise: number; status: 'requested' | 'processed' | 'declined' };
 
+// Withdraw only before a tournament starts (`tournamentStatus`): a live or finished one has nothing left to withdraw from.
 function EntryCard({ entry, refund, canWithdraw, onWithdraw }: { entry: EntryView; refund: Refund | null; canWithdraw: boolean; onWithdraw: () => void }) {
   const router = useRouter();
   const status = entry.status === 'waitlist' ? meCopy.waitlist(entry.waitlistPosition) : entryStatusCopy[entry.status];
@@ -214,6 +217,7 @@ function EntryCard({ entry, refund, canWithdraw, onWithdraw }: { entry: EntryVie
       </View>
       <View className="mt-2.5 flex-row flex-wrap items-center gap-2">
         <Tag label={status} tone={tone[entry.status]} testID={`entry-status-${entry.number}`} />
+        {entry.status === 'pending_partner' && entry.partnerInvite && !entry.partnerInvite.confirmedAt ? <PartnerHold holdUntil={entry.partnerInvite.holdUntil} testID={`entry-hold-${entry.number}`} /> : null}
         {refund ? (
           <Text variant="meta-strong" tone={refund.status === 'processed' ? 'ok' : 'muted'} testID={`entry-refund-${entry.number}`}>
             {refund.amountPaise > 0 || refund.status !== 'requested' ? meCopy.refundLine(formatInr(refund.amountPaise), refund.status) : meCopy.refundAsked}
@@ -229,6 +233,25 @@ function EntryCard({ entry, refund, canWithdraw, onWithdraw }: { entry: EntryVie
         ) : null}
         {canWithdraw && ACTIVE.has(entry.status) ? <Button label={meCopy.withdraw} variant="ghost" size="sm" onPress={onWithdraw} testID={`entry-withdraw-${entry.number}`} /> : null}
       </View>
+    </View>
+  );
+}
+
+/** PLAY-046: the time left on the partner hold, counted on the backend's clock (`system.now`). */
+function PartnerHold({ holdUntil, testID }: { holdUntil: string; testID: string }) {
+  const now = useServerNow(1000);
+  const left = now === null ? null : Date.parse(holdUntil) - now;
+  return (
+    <View testID={testID} className="w-full flex-row items-center gap-2 pt-1">
+      <Icon name="time" size={16} tone="muted" />
+      <Text variant="meta-strong" numeric testID={`${testID}-left`}>
+        {left === null ? meCopy.hold.until(`${formatDate(holdUntil)}, ${formatTime(holdUntil)}`) : left > 0 ? meCopy.hold.left(formatCountdown(left)) : meCopy.hold.over}
+      </Text>
+      {left !== null && left > 0 ? (
+        <Text variant="meta" tone="muted">
+          {`(${meCopy.hold.until(`${formatDate(holdUntil)}, ${formatTime(holdUntil)}`)})`}
+        </Text>
+      ) : null}
     </View>
   );
 }

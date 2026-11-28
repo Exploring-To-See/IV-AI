@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { KABIR, LEAGUE, SLS, SLS_LINEUP, TIE, advance, ownerLogin, setTime } from './_owner';
+import { AARAV, KABIR, LEAGUE, SLS, SLS_LINEUP, TIE, advance, ownerLogin, setTime } from './_owner';
 import { asOrganiser, evidence, go, peek, start, watchErrors } from './_play';
 
 test('OWN-009 submit lineup, change until the start, locked at the start', async ({ page }, info) => {
@@ -10,12 +10,20 @@ test('OWN-009 submit lineup, change until the start, locked at the start', async
   await setTime(page, '14:41:18');
   await ownerLogin(page);
   await go(page, '/owner/lineup');
-  // 5. Negative: a match with fewer than two players is refused, and the match is named.
+  // 5. Negative: with a match short of two players Submit cannot be used and says what is missing;
+  // the backend refuses such a lineup too, naming the match (test hook).
   await page.getByTestId('pick-md-as').click();
   for (const id of ['ab', 'ir']) await page.getByTestId(`pick-wd-${id}`).click();
   for (const id of ['nb', 'kp']) await page.getByTestId(`pick-xd-${id}`).click();
-  await page.getByTestId('lineup-submit').click();
-  await expect(page.getByTestId('lineup-form-error')).toHaveText("Men's doubles needs 2 players.");
+  await expect(page.getByTestId('lineup-left')).toHaveText('1 pick to go');
+  await expect(page.getByTestId('lineup-submit')).toBeDisabled();
+  await evidence(page, info, 'OWN-009', 'short');
+  const refused = await peek(page, async (mock) => {
+    await mock.owner(`+91${AARAV}`);
+    const r = await mock.api.teams.submitLineup({ tieId: TIE, teamId: SLS, picks: { md: ['as'], wd: ['ab', 'ir'], xd: ['nb', 'kp'] } });
+    return r.ok ? 'ok' : `${r.error.code}:${r.error.field ?? ''}`;
+  });
+  expect(refused).toBe('lineup_invalid:md');
   await expect(page).toHaveURL(/\/owner\/lineup$/);
   // 1. The full lineup: /owner/tie reads submitted.
   await page.getByTestId('pick-md-km').click();

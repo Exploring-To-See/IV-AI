@@ -12,11 +12,13 @@ import {
   DeviceIdSchema,
   EntryIdSchema,
   InstantSchema,
+  LocalDateSchema,
   MatchEventSchema,
   OrderIdSchema,
   PlayerIdSchema,
   RoleSchema,
   ScheduleDraftSchema,
+  ScorerLockIdSchema,
   SessionSchema,
   TeamIdSchema,
   UserIdSchema,
@@ -29,8 +31,16 @@ const CodeRequestRecordSchema = CodeRequestSchema.extend({
   role: z.enum(['player', 'owner', 'organiser']),
   /** The mobile or email the code went to, in full. */
   destination: z.string(),
+  /** Empty for a destination that is not registered for the role (SEC-06): nothing was sent and no code matches. */
   code: z.string(),
   isUsed: z.boolean(),
+  /** A right code ended this request: it no longer counts against the destination's or the device's limits (SEC-01). */
+  isVerified: z.boolean(),
+  /** Wrong codes this request took. */
+  failed: z.number().int().min(0),
+  /** The device that asked (to a real backend: the IP address), and when. */
+  origin: z.string(),
+  requestedAt: InstantSchema,
 });
 export type CodeRequestRecord = z.infer<typeof CodeRequestRecordSchema>;
 
@@ -41,14 +51,25 @@ export const RuntimeSchema = z.object({
   sessions: z.partialRecord(RoleSchema, SessionSchema),
   /** The role a new tab acts in: the one this browser logged in as last. */
   lastRole: RoleSchema.nullable(),
+  /** The secret id of each role's session, which the backend reads from the session's token: a scorer lock is bound to it (SEC-04). */
+  sessionKeys: z.partialRecord(RoleSchema, z.string()),
   codeRequests: z.array(CodeRequestRecordSchema),
-  pinAttempts: z.record(z.string(), z.object({ failed: z.number().int(), lockedUntil: InstantSchema.nullable() })),
+  /** A destination locked after too many wrong codes, and until when (SEC-01). */
+  codeLocks: z.record(z.string(), InstantSchema),
+  /**
+   * Wrong PINs on the venue day `day`: "<court>|<device>" for one device's lock, "<court>" for the court's total
+   * that alerts organisers (SEC-02, SEC-03). A lock never resets the count.
+   */
+  pinAttempts: z.record(z.string(), z.object({ failed: z.number().int(), lockedUntil: InstantSchema.nullable(), day: LocalDateSchema })),
   /** The PIN each court was last given, for `auth.demoCodeHint` only: the court itself holds a hash. */
   demoPins: z.record(z.string(), z.string()),
   partnerTokens: z.record(z.string(), EntryIdSchema),
   squadTokens: z.record(z.string(), z.object({ teamId: TeamIdSchema, playerId: PlayerIdSchema })),
-  /** The device that holds the scorer of a match, and when it was last heard from. */
-  scorers: z.record(z.string(), z.object({ deviceId: DeviceIdSchema, at: InstantSchema })),
+  /**
+   * The lock on the scorer of a match (SEC-04): the device it names, when it was last heard from, the opaque id
+   * everyone sees, and the token only its holder has, bound to the session that claimed it.
+   */
+  scorers: z.record(z.string(), z.object({ deviceId: DeviceIdSchema, at: InstantSchema, lockId: ScorerLockIdSchema, token: z.string(), sessionKey: z.string() })),
   /** Idempotency of score events: the last sequence number accepted and the body of every event seen, by `clientId`. */
   scoring: z.record(z.string(), z.object({ lastSeq: z.number().int().nullable(), seen: z.record(z.string(), z.string()) })),
   /** What a confirmed result moved each player's rating by, so that a correction can take it back. */
@@ -93,7 +114,9 @@ export function dbFromSeed(seed: Seed, tickerSeed = 2026): Db {
       },
       sessions: {},
       lastRole: null,
+      sessionKeys: {},
       codeRequests: [],
+      codeLocks: {},
       pinAttempts: {},
       demoPins: {},
       // The links of the invites the seed left open, so they can be opened like any other.

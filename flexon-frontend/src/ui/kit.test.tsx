@@ -2,6 +2,8 @@ import { fireEvent, screen } from '@testing-library/react-native';
 
 import { renderKit } from '@/test/render';
 
+import { displayDate, fromTyped, toTyped } from './DateField';
+
 import {
   AppBar,
   Avatar,
@@ -12,6 +14,8 @@ import {
   Button,
   Checkbox,
   Chip,
+  ChipRow,
+  DateField,
   ConnectionPill,
   CountdownRing,
   CourtCard,
@@ -140,6 +144,40 @@ describe('controls', () => {
     expect(screen.getByRole('tab', { name: 'Next tie' })).toBeSelected();
     await fireEvent.press(screen.getByRole('tab', { name: 'Squad' }));
     expect(onChange).toHaveBeenCalledWith('squad');
+  });
+
+  it('Tabs: five tabs, every label whole, each selectable', async () => {
+    const onChange = jest.fn();
+    const items = ['Overview', 'Schedule', 'Standings', 'Bracket', 'Rules'].map((label) => ({ value: label.toLowerCase(), label }));
+    await renderKit(<Tabs accessibilityLabel="Tournament" value="overview" onChange={onChange} items={items} />);
+    for (const item of items) expect(screen.getByRole('tab', { name: item.label })).toBeTruthy();
+    await fireEvent.press(screen.getByRole('tab', { name: 'Standings' }));
+    expect(onChange).toHaveBeenCalledWith('standings');
+  });
+
+  it('ChipRow groups its chips under one name', async () => {
+    await renderKit(
+      <ChipRow accessibilityLabel="Category" testID="row">
+        <Chip label="Open" selected onPress={() => {}} />
+        <Chip label="3.5" onPress={() => {}} />
+      </ChipRow>,
+    );
+    expect(screen.getByTestId('row').props.accessibilityLabel).toBe('Category');
+    expect(screen.getByRole('button', { name: '3.5' })).toBeTruthy();
+  });
+
+  it('DateField writes dates in Indian order', async () => {
+    expect(displayDate('2026-12-13')).toBe('13 Dec 2026');
+    expect(displayDate('')).toBe('');
+    expect(toTyped('2026-01-05')).toBe('05/01/2026');
+    expect(fromTyped('5/1/2026')).toBe('2026-01-05');
+    expect(fromTyped('31/02/2026')).toBeNull();
+    expect(fromTyped('2026-01-05')).toBeNull();
+    const onChange = jest.fn();
+    await renderKit(<DateField label="Starts" value="2026-12-13" onChange={onChange} testID="d" />);
+    expect(screen.getByDisplayValue('13/12/2026')).toBeTruthy();
+    await fireEvent.changeText(screen.getByDisplayValue('13/12/2026'), '14/12/2026');
+    expect(onChange).toHaveBeenCalledWith('2026-12-14');
   });
 
   it('Row: pressable with title and meta; read-only without action', async () => {
@@ -282,6 +320,18 @@ describe('navigation', () => {
     expect(onChange).toHaveBeenCalledWith('matches');
     await fireEvent.press(screen.getByRole('link', { name: 'Matches, 3 live' }));
     expect(onChange).toHaveBeenCalledTimes(2);
+  });
+
+  it('TabBar marks no tab on a view that is not a tab', async () => {
+    await renderKit(
+      <>
+        <TabBar items={nav} activeKey="home" onChange={() => {}} testID="on" />
+        <TabBar items={nav} activeKey="" onChange={() => {}} testID="off" />
+      </>,
+    );
+    expect(screen.getByTestId('on-indicator')).toBeTruthy();
+    expect(screen.queryByTestId('off-indicator')).toBeNull();
+    expect(screen.getAllByRole('tab', { selected: true })).toHaveLength(1);
   });
 
   it('SectionHead and Band', async () => {
@@ -438,6 +488,16 @@ describe('match pieces', () => {
     expect(screen.getByText('Live')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Live matches' }));
     expect(primary).toHaveBeenCalled();
+  });
+
+  it('Hero: a static live link when a match is live, none otherwise', async () => {
+    const open = jest.fn();
+    const props = { lines: ['Kolkata', 'Open'] as const, title: 'Kolkata Open 2026', kicker: 'Day 3 of 4', body: 'Follow every rally.', primary: { label: 'Live matches', onPress: () => {} } };
+    await renderKit(<Hero {...props} liveLink={{ label: 'Court 1, live', onPress: open }} testID="h" />);
+    await fireEvent.press(screen.getByRole('link', { name: 'Court 1, live' }));
+    expect(open).toHaveBeenCalled();
+    await renderKit(<Hero {...props} testID="h2" />);
+    expect(screen.queryByRole('link', { name: 'Court 1, live' })).toBeNull();
   });
 
   it('OfflineStrip and ConnectionPill', async () => {

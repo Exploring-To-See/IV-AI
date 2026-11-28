@@ -81,6 +81,10 @@ export function NavSection({ onLayoutY }: SectionHook) {
           className="px-4 md:px-6 lg:px-8"
         >
           <TabBar items={playNav} activeKey={tab} onChange={setTab} />
+          <Text variant="meta" tone="muted" className="px-4 pt-3">
+            On a view that is not a tab (alerts, log in): no tab is marked.
+          </Text>
+          <TabBar items={playNav} activeKey="" onChange={setTab} testID="cmp-tabbar-none" />
           <View className="mt-3">
             <TabBar items={orgNav} activeKey={orgTab} onChange={setOrgTab} />
           </View>

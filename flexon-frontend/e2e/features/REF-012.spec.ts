@@ -21,6 +21,8 @@ test('REF-012 resume after a reload; one device scores a match', async ({ page, 
   const second = await context.newPage();
   await second.goto('/ref/court/1');
   await expect(second.getByTestId('ref-readonly')).toBeVisible();
+  // The zones look read-only too: dimmed, each saying scoring is on another device.
+  await expect(second.getByTestId('ref-zone-0-readonly')).toHaveText('Scoring is on another device');
   await expect(second.getByTestId('ref-zone-0')).toBeDisabled();
   await evidence(second, info, 'REF-012', 'read-only');
   await second.close();

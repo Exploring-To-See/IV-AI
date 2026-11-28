@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { useChannel } from '@/api/hooks';
 import { play } from '@/copy/play';
 import { storage } from '@/storage';
-import { Chip, Empty, Text, useHydrated } from '@/ui';
+import { Chip, ChipRow, Empty, Text, useHydrated } from '@/ui';
 
 import type { CategoryView } from '../shared/types';
 
@@ -50,7 +50,7 @@ export function useCategoryChoice(tournamentId: string | null, categories: reado
   return { value, isAll: value === ALL, choose, isReady: stored !== null || fromUrl !== null };
 }
 
-/** The picker itself: "All categories" (Schedule only) and one chip for each category. */
+/** The picker itself: "All categories" (Schedule only) and one chip for each category, in one scrolling row. */
 export function CategoryPicker({
   categories,
   value,
@@ -63,12 +63,12 @@ export function CategoryPicker({
   allowAll: boolean;
 }) {
   return (
-    <View role="group" accessibilityLabel={play.tournament.category} testID="category-picker" className="mb-4 flex-row flex-wrap gap-2">
+    <ChipRow accessibilityLabel={play.tournament.category} testID="category-picker" className="mb-4">
       {allowAll ? <Chip testID="cat-all" label={play.tournament.allCategories} selected={value === ALL} onPress={() => onChange(ALL)} /> : null}
       {categories.map((c) => (
         <Chip key={c.id} testID={`cat-${c.id}`} label={c.name} selected={value === c.id} onPress={() => onChange(c.id)} />
       ))}
-    </View>
+    </ChipRow>
   );
 }
 

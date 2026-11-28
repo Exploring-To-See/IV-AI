@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { View } from 'react-native';
 
 import { useApiQuery, useFollows } from '@/api/hooks';
-import { matchesCopy } from '@/copy/play-match';
+import { matchCopy, matchesCopy } from '@/copy/play-match';
 import type { MatchView, TournamentView } from '@/contract';
 import {
   Button,
@@ -51,6 +51,13 @@ export function rowProps(m: MatchView): Omit<ScoreLinesProps, 'size'> {
       winner: m.result ? sideKey(m.result.winner) : null,
     };
   return { a, b, state: 'next', nextTime: clockOf(m.scheduledAt) };
+}
+
+/** A result that was not played out says how it was decided, before the category (which may be cut short). */
+function outcomeFirst(m: MatchView, category: string): string {
+  const outcome = m.result?.outcome ?? (m.result?.walkover ? 'walkover' : 'played');
+  const label = matchCopy.outcomeLabel[outcome];
+  return label ? `${label}. ${category}` : category;
 }
 
 export function MatchesScreen() {
@@ -226,6 +233,8 @@ function TournamentGroup({
     tournamentId: tournament.id,
     status: STATUS[show],
     limit: 100,
+    // Results come newest first from the API, so the first page is the latest day.
+    ...(show === 'results' ? { sort: 'newest' as const } : {}),
   });
   const [more, setMore] = useState(false);
   const matches = useMemo(() => {
@@ -260,7 +269,7 @@ function TournamentGroup({
         key={m.id}
         testID={`match-row-${m.id}`}
         court={m.court}
-        category={categoryLine(m)}
+        category={outcomeFirst(m, categoryLine(m))}
         onPress={() => open(m)}
         size="row"
         {...props}

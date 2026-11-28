@@ -108,7 +108,7 @@ export function CommandPalette({ visible, onClose }: { visible: boolean; onClose
             return (
               <View key={hit.key} role="listitem">
                 {head ? (
-                  <Text variant="overline" tone="muted" className="mt-2">
+                  <Text variant="meta-strong" tone="muted" className="mt-2">
                     {head}
                   </Text>
                 ) : null}

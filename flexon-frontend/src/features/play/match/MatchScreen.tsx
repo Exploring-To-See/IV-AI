@@ -220,7 +220,9 @@ function Header({ match, names, motion, onBoardBottom }: { match: MatchView; nam
   const players = match.players.map((side, i) => (side.length > 0 ? side.map((p) => p.name) : [names[i] ?? '—']));
   const flag = live ? pointFlag(score, match.rules) : { gamePoint: null, matchPoint: false };
   const result = match.result;
-  const finalLine = result ? resultSummary(result, names) : null;
+  const summaryLine = result ? resultSummary(result, names) : null;
+  // The engine's line names walkovers, forfeits, retirements and withdrawals; a game forfeit is added here.
+  const finalLine = summaryLine && result?.outcome === 'game_forfeit' ? `${summaryLine}, ${matchCopy.outcomeLabel.game_forfeit?.toLowerCase()}` : summaryLine;
   const gameLine = live && score.gameEnded ? matchCopy.gameTo(score.gameEnded.number, names[score.gameEnded.winner], Math.max(...score.gameEnded.score), Math.min(...score.gameEnded.score)) : null;
   const url = () => (Platform.OS === 'web' && typeof window !== 'undefined' ? `${window.location.origin}/play/match/${match.id}` : `/play/match/${match.id}`);
 
@@ -382,7 +384,6 @@ function FeedBlock({ match, items, names, isPending, offline }: { match: MatchVi
       (after.get(i) ?? []).slice().reverse().forEach((s) =>
         out.push({ rally: oldestFirst.length - 1 - i, line: { key: `${item.event.clientId}-${s.kind}`, kind: 'game', call: s.kind === 'match' ? matchCopy.final : summaryCall(s), text: s.text, time } }),
       );
-      const { event, state } = item;
       const before = oldestFirst[i - 1]?.state.points ?? ([0, 0] as const);
       out.push({ rally: oldestFirst.length - 1 - i, line: feedLine(item, before, names, time) });
     }
@@ -454,9 +455,9 @@ function feedLine(item: FeedItem, before: readonly [number, number], names: read
     case 'retirement':
       return { ...base, text: matchCopy.retiredBy(names[event.side]) };
     case 'game_forfeit':
-      return { ...base, text: matchCopy.forfeitBy(matchCopy.rules.timeoutKind.standard === '' ? '' : matchCopy.outcomeLabel.game_forfeit ?? '', names[event.side]) };
+      return { ...base, text: matchCopy.forfeitBy('game', names[event.side]) };
     case 'match_forfeit':
-      return { ...base, text: matchCopy.forfeitBy(matchCopy.outcomeLabel.match_forfeit ?? '', names[event.side]) };
+      return { ...base, text: matchCopy.forfeitBy('match', names[event.side]) };
     default:
       return { ...base, text: matchCopy.otherEvent[event.type] ?? matchCopy.refereeEntry };
   }

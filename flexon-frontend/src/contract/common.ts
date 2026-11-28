@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+// SEC-09: the Content-Security-Policy has no 'unsafe-eval', so Zod must not test for or compile with `new Function`.
+z.config({ jitless: true });
+
 /** A tournament's place in its life: shown under Upcoming, Live and Past (cancelled is listed under Past). */
 export const TournamentStatusSchema = z.enum(['upcoming', 'live', 'completed', 'cancelled']);
 export type TournamentStatus = z.infer<typeof TournamentStatusSchema>;

@@ -7,11 +7,11 @@ import {
   AlertIdSchema,
   CategoryIdSchema,
   CourtNumberSchema,
-  DeviceIdSchema,
   EnquiryIdSchema,
   MatchIdSchema,
   PaymentIdSchema,
   RefundIdSchema,
+  ScorerLockIdSchema,
   TeamIdSchema,
   TieIdSchema,
   TournamentIdSchema,
@@ -34,8 +34,8 @@ export const MatchChannelEventSchema = z.discriminatedUnion('type', [
   /** Confirmed, awarded as a walkover, or corrected. */
   z.object({ type: z.literal('result'), matchId: MatchIdSchema, result: ConfirmedResultSchema, isCorrection: z.boolean() }),
   z.object({ type: z.literal('moved'), matchId: MatchIdSchema, from: MatchSlotSchema, to: MatchSlotSchema }),
-  /** The scoring device changed (REF-012). */
-  z.object({ type: z.literal('scorer'), matchId: MatchIdSchema, lockedBy: DeviceIdSchema.nullable() }),
+  /** The scoring device changed (REF-012): the new lock's opaque id, or null. Never a device id (SEC-04). */
+  z.object({ type: z.literal('scorer'), matchId: MatchIdSchema, lockedBy: ScorerLockIdSchema.nullable() }),
   /** Play was suspended (`suspension`) or resumed (null) by the organiser (ORG-075). */
   z.object({ type: z.literal('suspension'), matchId: MatchIdSchema, suspension: SuspensionSchema.nullable() }),
 ]);
@@ -102,6 +102,12 @@ export const OrganiserEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('payment'), paymentId: PaymentIdSchema }),
   z.object({ type: z.literal('refund'), refundId: RefundIdSchema }),
   z.object({ type: z.literal('enquiry'), enquiryId: EnquiryIdSchema }),
+  /**
+   * SEC-02, SEC-03: wrong PINs on a court. Sent when a device's login for the court locks (`lockedUntil`), and at
+   * every `CODE_POLICY.pinAlertEvery` wrong PINs from all devices that day (`lockedUntil` null). A live
+   * session is never ended by it; a new PIN (`setup.setPin`) clears every lock of the court.
+   */
+  z.object({ type: z.literal('pin_lockout'), court: CourtNumberSchema, failedToday: z.number().int().min(1), lockedUntil: InstantSchema.nullable() }),
 ]);
 export type OrganiserEvent = z.infer<typeof OrganiserEventSchema>;
 
@@ -116,25 +122,46 @@ export const channelEventSchemas = {
 } as const;
 export type ChannelPrefix = keyof typeof channelEventSchemas;
 
-/** Who may subscribe, and what the name looks like. Printed in docs/api-contract.md. */
+/**
+ * Who may subscribe, and what the name looks like. Printed in docs/api-contract.md.
+ *
+ * SEC-05: every channel is read-only for clients. Events come only from the backend: database changes
+ * (`postgres_changes`, `realtime.broadcast_changes` in a trigger) or a broadcast sent server-side by an Edge
+ * Function with `realtime.send`. Every channel is a private Realtime channel (`config: { private: true }`);
+ * RLS on `realtime.messages` gives `select` by topic as `access` says and has no `insert` policy for `anon` or
+ * `authenticated`, so a client cannot send on any topic, public ones included. The web app still checks every
+ * payload against `channelEventSchemas` before a handler sees it.
+ */
 export const channelCatalogue: { [P in ChannelPrefix]: { pattern: string; access: string; backend: string } } = {
-  match: { pattern: 'match:{matchId}', access: 'Anyone.', backend: 'Realtime broadcast from the `submit-score` Edge Function and triggers on `matches`.' },
+  match: {
+    pattern: 'match:{matchId}',
+    access: 'Anyone may listen (`select` for `anon` and `authenticated` on topics `match:%`). Nobody may send.',
+    backend: 'Private channel. Broadcast by the `submit-score` and `confirm-result` Edge Functions (`realtime.send`) and a trigger on `matches` (`realtime.broadcast_changes`). `scorer` carries the lock id, never a device id.',
+  },
   court: {
     pattern: 'court:{courtNumber}',
-    access: "Anyone. A referee's scorer listens to its own court.",
-    backend: 'Realtime broadcast; `assignment` from a trigger on `matches` (status, court, called_at).',
+    access: "Anyone may listen (`select` on topics `court:%`); a referee's scorer listens to its own court. Nobody may send.",
+    backend: 'Private channel. Broadcast server-side like `match`; `assignment` from a trigger on `matches` (status, court, called_at).',
   },
-  tournament: { pattern: 'tournament:{tournamentId}', access: 'Anyone.', backend: 'Realtime broadcast from triggers on `entries`, `draws`, `matches`.' },
-  alerts: { pattern: 'alerts:{userId}', access: 'That user only.', backend: 'Postgres changes on `alerts`, RLS `user_id = auth.uid()`.' },
+  tournament: {
+    pattern: 'tournament:{tournamentId}',
+    access: 'Anyone may listen (`select` on topics `tournament:%`). Nobody may send.',
+    backend: 'Private channel. Broadcast from triggers on `entries`, `draws`, `matches` (`realtime.broadcast_changes`).',
+  },
+  alerts: {
+    pattern: 'alerts:{userId}',
+    access: 'That user only (`select` where the topic is `alerts:` and `auth.uid()`). Nobody may send.',
+    backend: 'Postgres changes on `alerts`, RLS `user_id = auth.uid()`.',
+  },
   team: {
     pattern: 'team:{teamId}',
-    access: "The team's owner, and organisers.",
-    backend: 'Private Realtime channel; authorised by `teams.owner_user_id = auth.uid()` or the organiser role.',
+    access: "The team's owner, and organisers. Nobody may send.",
+    backend: 'Private channel; `select` on `realtime.messages` when `teams.owner_user_id = auth.uid()` or the organiser role. Broadcast from triggers and Edge Functions only.',
   },
   organiser: {
     pattern: 'organiser:today | organiser:entries',
-    access: 'Organisers only.',
-    backend: 'Private Realtime channel; authorised by the organiser role. `referee` comes from Realtime presence of the scorer.',
+    access: 'Organisers only. Nobody may send.',
+    backend: 'Private channel; `select` on `realtime.messages` for the organiser role. `referee` comes from the `heartbeat` Edge Function (presence is not used: a client could fake it), `pin_lockout` from `referee-login`.',
   },
 };
 

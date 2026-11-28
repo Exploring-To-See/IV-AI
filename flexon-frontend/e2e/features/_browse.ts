@@ -206,22 +206,24 @@ export async function actor(page: Page, role: Role): Promise<Actor> {
   }
   const finish = async (matchId: string, winner: 0 | 1) => {
     const deviceId = `e2e-${matchId}`;
-    let state = await call<{ lastSeq: number | null; score: { matchOver: boolean } }>(
+    const claim = await call<{ lastSeq: number | null; scorerToken: string; score: { matchOver: boolean } }>(
       'scoring',
       'claim',
       { matchId, deviceId, force: true },
     );
+    const { scorerToken } = claim;
+    let state: { lastSeq: number | null; score: { matchOver: boolean } } = claim;
     let seq = (state.lastSeq ?? -1) + 1;
     const at = await tab.evaluate(() => globalThis.__FLEXON_MOCK__?.clock.now());
     while (!state.score.matchOver) {
       state = await call('scoring', 'submit', {
         matchId,
-        deviceId,
-        events: [{ type: 'rally', winner, clientId: `${deviceId}:${seq}`, seq, at }],
+        scorerToken,
+        events: [{ type: 'rally', winner, clientId: `e2e-${matchId}:${seq}`, seq, at }],
       });
       seq += 1;
     }
-    await call('scoring', 'confirm', { matchId, deviceId });
+    await call('scoring', 'confirm', { matchId, scorerToken });
   };
   // Closing waits out the mock's save debounce, so the tab's last writes reach storage for the next tab.
   const close = async () => {

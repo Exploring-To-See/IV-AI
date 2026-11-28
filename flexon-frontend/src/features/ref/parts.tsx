@@ -235,7 +235,7 @@ export function Zone(p: ZoneProps) {
           aria-hidden
           variant="meta-strong"
           tone="on-court-muted"
-          className={cx('absolute text-[12px]', inline ? (first || !stack ? 'right-3 top-2.5' : 'bottom-2.5 right-3') : 'left-3.5 top-3')}
+          className={cx('absolute text-[12px]', inline ? (first || !stack ? 'right-3 top-2.5' : 'bottom-2.5 right-3') : first ? 'left-3.5 top-3' : 'right-3.5 top-3')}
         >
           {copy.zoneHint}
         </Text>

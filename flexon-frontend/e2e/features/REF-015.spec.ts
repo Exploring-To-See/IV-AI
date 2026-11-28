@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { evidence, start, watchErrors } from './_play';
-import { auditOf, refLogin, stubWakeLock } from './_ref';
+import { auditOf, expectCall, orgStart, refLogin, stubWakeLock } from './_ref';
 
 test('REF-015 time-outs by kind and allowance; 15 seconds and time in', async ({ page }, info) => {
   test.setTimeout(90_000);
@@ -58,5 +58,37 @@ test('REF-015 time-outs by kind and allowance; 15 seconds and time in', async ({
   const kinds = (await auditOf(page, 'm101')).filter((e) => e.action === 'timeout').map((e) => JSON.stringify(e.after));
   expect(kinds.join(' ')).toContain('medical');
   expect(kinds.join(' ')).toContain('equipment');
+  expect(errors).toEqual([]);
+});
+
+test('REF-015 a category played to 21 allows 3 standard time-outs a game; a fourth is refused', async ({ page }, info) => {
+  test.setTimeout(90_000);
+  const errors = watchErrors(page);
+  await stubWakeLock(page);
+  await start(page, '/ref');
+  // 5. m201, "Men's doubles to 21" (one game to 21, three time-outs), on Court 4.
+  await orgStart(page, 'm201');
+  await refLogin(page, 4);
+  await page.getByTestId('toss-0').click();
+  await page.getByTestId('starting-0-0').click();
+  await page.getByTestId('starting-1-0').click();
+  await page.getByTestId('check-start').click();
+  await expectCall(page, 'Score call 0–0–2, game 1');
+  for (let i = 1; i <= 3; i += 1) {
+    await page.getByTestId('ref-timeout-open').click();
+    await page.getByTestId('timeout-kind-standard').click();
+    await expect(page.getByTestId('timeout-note')).toHaveText('1 minute. 3 a side in each game.');
+    await page.getByTestId('timeout-side-0').click();
+    await page.getByTestId('timeout-start').click();
+    await expect(page.getByTestId('ref-timeout')).toContainText(`(${i} of 3)`);
+  }
+  await page.getByTestId('ref-timeout-open').click();
+  await page.getByTestId('timeout-kind-standard').click();
+  await page.getByTestId('timeout-side-0').click();
+  await page.getByTestId('timeout-start').click();
+  await expect(page.getByTestId('timeout-error')).toHaveText('That side has no time-out left in this game.');
+  await evidence(page, info, 'REF-015', 'fourth-refused');
+  await page.getByTestId('timeout-sheet-close').click();
+  await expect.poll(async () => (await auditOf(page, 'm201')).filter((e) => e.action === 'timeout').length).toBe(3);
   expect(errors).toEqual([]);
 });

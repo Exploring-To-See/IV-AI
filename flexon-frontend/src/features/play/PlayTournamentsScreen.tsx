@@ -3,7 +3,7 @@ import { ScrollView, View } from 'react-native';
 
 import { useApiQuery } from '@/api/hooks';
 import { play } from '@/copy/play';
-import { Chip, Empty, Seg, Text, useHydrated } from '@/ui';
+import { Chip, ChipRow, Empty, Seg, Text, useHydrated } from '@/ui';
 
 import { LiveTournamentTile } from './shared/cards';
 import { ErrorState, PageTitle, Skeleton, Wrap } from './shared/ui';
@@ -71,7 +71,7 @@ export function PlayTournamentsScreen() {
       <Wrap>
         <PageTitle title={play.tournaments.title} sub={play.tournaments.sub} />
 
-        <View role="group" accessibilityLabel={play.tournaments.sport} className="flex-row flex-wrap gap-2" testID="sport-switcher">
+        <ChipRow accessibilityLabel={play.tournaments.sport} testID="sport-switcher">
           {(sports.data ?? []).map((s) => (
             <Chip
               key={s.key}
@@ -83,7 +83,7 @@ export function PlayTournamentsScreen() {
               onPress={() => router.setParams({ sport: s.key === 'pickleball' ? undefined : s.key })}
             />
           ))}
-        </View>
+        </ChipRow>
         <View className="mt-2 flex-row">
           <Chip testID="practice-mode" label={play.tournaments.practice} note={play.tournaments.comingSoon} disabled accessibilityLabel={`${play.tournaments.practice}, ${play.tournaments.comingSoon}`} />
         </View>

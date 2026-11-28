@@ -155,7 +155,7 @@ export const matchCopy = {
   timeoutOf: (kind: string, name: string) => `${kind}, ${name}.`,
   penaltyBy: (label: string, name: string, reason: string) => `${label}, ${name}: ${reason}.`,
   retiredBy: (name: string) => `${name} retired.`,
-  forfeitBy: (what: string, name: string) => `${what} forfeited by ${name}.`,
+  forfeitBy: (what: 'game' | 'match', name: string) => `${what === 'game' ? 'Game' : 'Match'} forfeited by ${name}.`,
   otherEvent: {
     setup: 'Toss and first serve set.',
     game_setup: 'Next game set up.',
@@ -381,6 +381,9 @@ export const entryCopy = {
 export const loginCopy = {
   title: 'Log in',
   intro: 'Enter your mobile or email. We send a 6-digit code.',
+  newName: 'Your name',
+  newNameHint: 'New to FLEXON PLAY: this is the name on your profile and your entries.',
+  newNameMissing: 'Enter your name.',
   mobileTab: 'Mobile',
   emailTab: 'Email',
   modeLabel: 'Log in with',
@@ -425,6 +428,26 @@ export const loginCopy = {
 
 export const meCopy = {
   title: 'Me',
+  editDetails: 'Edit details',
+  edit: {
+    title: 'Edit your details',
+    name: 'Name',
+    area: 'Area',
+    areaHint: 'Shown on your public profile, for example Salt Lake',
+    nameMissing: 'Enter your name.',
+    areaMissing: 'Enter your area.',
+    mobileNote: 'Your mobile number is your login. To change it, ask the organiser at the desk.',
+    save: 'Save',
+    cancel: 'Cancel',
+    saved: 'Your details are saved.',
+    failed: 'Your details were not saved. Try again.',
+    offline: 'You are offline. Your details were not saved.',
+  },
+  hold: {
+    left: (time: string) => `Partner has ${time} to confirm`,
+    until: (when: string) => `Place held until ${when}`,
+    over: 'The partner hold has ended',
+  },
   loading: 'Loading your account',
   error: 'Your account could not be loaded.',
   retry: 'Try again',

@@ -147,8 +147,29 @@ export const oc = {
     fee: 'Fee (₹)',
     who: 'Who may enter',
     eligibility: { men: 'Men', women: 'Women', mixed: 'Mixed pair', open: 'Open' },
-    eligibilityNote:
-      'A mixed pair is one man and one woman. Rating ceilings and age groups need a change to the data first.',
+    eligibilityNote: 'A mixed pair is one man and one woman.',
+    eligible: {
+      ceiling: 'Rating ceiling (optional)',
+      ceilingHint: 'The highest Flexon rating the higher-rated player may have. Empty: no ceiling.',
+      ceilingPlaceholder: '3.50',
+      age: 'Age group (optional)',
+      minAge: 'Youngest age',
+      maxAge: 'Oldest age',
+      ageHint: 'Age in full years on 1 January of the tournament year. Empty: any age.',
+      line: (ceiling: number | null, min: number | null, max: number | null) =>
+        [
+          ceiling ? `Rating up to ${ceiling.toFixed(2)}` : null,
+          min && max
+            ? `Ages ${min} to ${max}`
+            : min
+              ? `Ages ${min} and over`
+              : max
+                ? `Ages up to ${max}`
+                : null,
+        ]
+          .filter(Boolean)
+          .join(', '),
+    },
     add: 'Add a category',
     addTitle: 'Add a category',
     addAction: 'Add',
@@ -199,12 +220,12 @@ export const oc = {
     thirdPlaceOptions: { none: 'None', match: 'A match', consolation: 'Consolation bracket' },
     rest: 'Minimum rest between a side’s matches (minutes)',
     restHint: 'The schedule reports any side that cannot get it.',
-    matchLength: 'Match length',
+    matchLength: 'Match length (minutes)',
     minutes: (n: number) => `${n} min`,
     pointsPerWin: 'Points for a win',
     points: (n: number) => plural(n, 'point', 'points'),
     overrides: 'Scoring for one category',
-    overridesIntro: 'A category can play its own scoring (C-17). Everything else stays as above.',
+    overridesIntro: 'A category can play its own scoring. Everything else stays as above.',
     ownScoring: (name: string) => `${name} plays its own scoring`,
     tieBreakTitle: 'How ties in the table are split',
     tieBreak:
@@ -342,6 +363,9 @@ export const oc = {
       consolation: 'A consolation bracket for every side that loses before the final.',
     },
     restLabel: 'Rest between matches',
+    goldenLabel: 'Golden point',
+    golden: (at: number) => `Golden point at ${at}–${at}.`,
+    goldenTo: (at: number, target: number) => `Games to ${target}: golden point at ${at}–${at}.`,
     rest: (n: number) => `At least ${n} minutes between a side’s matches.`,
   },
 
@@ -358,7 +382,10 @@ export const oc = {
     squad: 'Enter a number of players.',
     squadOrder: 'The fewest players cannot be more than the most.',
     tie: 'Choose at least one match for each tie.',
-    rest: 'Rest must be between 0 and 120 minutes.',
+    rest: 'Rest must be between 0 and 60 minutes.',
+    ceiling: 'A rating ceiling is a number from 2.00 to 6.00.',
+    age: 'An age is a whole number from 5 to 99.',
+    ageOrder: 'The lowest age is above the highest.',
     opensOn: 'Choose the day entries open.',
     closesOn: 'Choose the day entries close.',
     closeAfterOpen: 'Entries must close after they open.',
@@ -494,7 +521,38 @@ export const oc = {
     ends: 'New last day',
     confirm: 'Postpone',
     done: 'New dates saved.',
-    alertGap: 'Players are not alerted yet: the API has no way to send this alert.',
+    alerts: 'Entered players and followers get an alert with the new dates.',
+  },
+
+  announce: {
+    open: 'Send an announcement',
+    title: 'Announcement',
+    intro:
+      'An alert in the web app and the browser to the entered players and followers. Nothing goes by WhatsApp.',
+    message: 'Message',
+    placeholder: 'Play resumes at 2:00 PM after the rain',
+    limit: (n: number) => `${n} of 500 characters`,
+    who: 'Who gets it',
+    all: 'All categories',
+    preview: 'Preview',
+    previewEmpty: 'Write the message to see how it looks and who gets it.',
+    counting: 'Counting who gets it',
+    reach: (n: number) => (n === 1 ? '1 person gets this alert.' : `${n} people get this alert.`),
+    channels: 'In the web app and as a browser alert where it is switched on.',
+    empty: 'Write the message first.',
+    send: 'Send announcement',
+    sendTo: (n: number) => (n === 1 ? 'Send to 1 person' : `Send to ${n} people`),
+    sent: (n: number) =>
+      n === 1 ? 'Announcement sent to 1 person.' : `Announcement sent to ${n} people.`,
+  },
+
+  editCategories: {
+    open: 'Edit categories',
+    title: 'Edit categories',
+    intro:
+      'Change a category’s name, limit, fee or who may enter, or add a category. A category with entries cannot be removed, and scoring is set in the format.',
+    save: 'Save categories',
+    saved: 'Categories saved.',
   },
 
   cancel: {

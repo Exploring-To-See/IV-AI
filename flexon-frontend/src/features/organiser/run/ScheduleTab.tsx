@@ -98,7 +98,7 @@ function Grid({ items, courts }: { items: Item[]; courts: number }) {
         <View role="row" className="flex-row border-b border-line">
           <View className="w-[96px]" />
           {Array.from({ length: courts }, (_, c) => (
-            <Text key={c} role="columnheader" variant="overline" tone="muted" className="flex-1 px-2 py-2">
+            <Text key={c} role="columnheader" variant="meta-strong" tone="muted" className="flex-1 px-2 py-2">
               {run.schedule.court(c + 1)}
             </Text>
           ))}

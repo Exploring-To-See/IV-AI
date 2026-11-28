@@ -54,6 +54,14 @@ test('REF-003 scorer layout: court and category, call, two named tap areas, serv
   await expect(page.getByRole('link')).toHaveCount(0);
   await expect(page.getByText(/Court 2|Court 3|Court 4|Setup|Organiser/)).toHaveCount(0);
 
+  // No label is cut short, the named Undo included (768: api-gaps UI follow-up).
+  const cut = await page.evaluate(() =>
+    [...document.querySelectorAll('[data-testid="ref-scorer"] *')]
+      .filter((el) => el instanceof HTMLElement && getComputedStyle(el).textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 1)
+      .map((el) => el.textContent),
+  );
+  expect(cut).toEqual([]);
+
   await evidence(page, info, 'REF-003', 'scorer');
   expect(errors).toEqual([]);
 });
@@ -78,7 +86,20 @@ test('REF-003 small phone and landscape: one screen, big zones, controls in reac
       expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
       expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(size.height);
     }
+    // At least 24 px between the zones and the controls, so a rally tap never lands on Undo.
+    const zones = await page.getByTestId('ref-zones').boundingBox();
+    const undo = await page.getByTestId('ref-undo').boundingBox();
+    expect((undo?.y ?? 0) - ((zones?.y ?? 0) + (zones?.height ?? 0))).toBeGreaterThanOrEqual(24);
+    // No label on the scorer is cut short.
+    const cut = await page.evaluate(() =>
+      [...document.querySelectorAll('[data-testid="ref-scorer"] *')]
+        .filter((el) => el instanceof HTMLElement && getComputedStyle(el).textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 1)
+        .map((el) => el.textContent),
+    );
+    expect(cut).toEqual([]);
     await page.emulateMedia({ colorScheme: 'light' });
     await page.screenshot({ path: `docs/evidence/REF-003/scorer-${size.width}x${size.height}.png` });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.screenshot({ path: `docs/evidence/REF-003/scorer-${size.width}x${size.height}-dark.png` });
   }
 });

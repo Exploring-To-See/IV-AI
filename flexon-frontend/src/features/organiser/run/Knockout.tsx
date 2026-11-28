@@ -39,7 +39,7 @@ export function KnockoutBoard({ view, editing, selected, onPick, testID = 'knock
   const titleOf = (r: number) => (r === total - 1 ? 'Final' : r === total - 2 ? 'Semi-finals' : r === total - 3 ? 'Quarter-finals' : `Round ${r + 1}`);
   const column = (title: string, cards: readonly BracketCard[], key: string) => (
     <View key={key} role="list" accessibilityLabel={title} className="w-[236px]">
-      <Text variant="overline" tone="muted" className="mb-3">
+      <Text variant="meta-strong" tone="muted" className="mb-3">
         {title}
       </Text>
       <View className="flex-1 justify-around gap-3">

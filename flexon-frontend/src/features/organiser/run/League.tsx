@@ -110,7 +110,7 @@ export function LeagueDraw({ tournament }: { tournament: TournamentView }) {
             <View className="gap-2">
               {po.map((tie) => (
                 <View key={tie.id} className="bg-surface p-3" testID={`playoff-${tie.bracketMatchId ?? tie.id}`}>
-                  <Text variant="overline" tone="muted">
+                  <Text variant="meta-strong" tone="muted">
                     {stageTitle(tie)}
                   </Text>
                   <Text variant="body-strong">{`${tie.teamA?.name ?? run.league.tbd} ${run.league.v} ${tie.teamB?.name ?? run.league.tbd}`}</Text>

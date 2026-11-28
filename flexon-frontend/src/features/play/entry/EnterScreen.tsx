@@ -11,6 +11,7 @@ import { useApiMutation, useApiQuery, useSession, type ApiFailure } from '@/api/
 import { entryCopy } from '@/copy/play-match';
 import type { CategoryView, CodeRequest, EntryView, Order, Payment, RegistrationForm, TournamentView } from '@/contract';
 import { formatDate, formatDateRange, formatPhone } from '@/lib/format';
+import { PrivacyNotice } from '@/features/privacy/PrivacyNotice';
 import { formatInr } from '@/lib/money';
 import { Button, Checkbox, Empty, Field, Icon, PhoneInput, PressScale, ProgressBar, Screen, Select, Steps, Tag, Text, cx, useHydrated } from '@/ui';
 
@@ -359,6 +360,7 @@ function DetailsStep({ draft, set, fields, errors, mobileLocked }: { draft: Draf
       <Text variant="body" tone="muted">
         {entryCopy.detailsHint}
       </Text>
+      <PrivacyNotice what="entry" />
       <Field label={entryCopy.fields.name} value={draft.name} onChangeText={(name) => set({ name })} autoComplete="name" error={errors.name} testID="field-name" />
       <PhoneInput label={entryCopy.fields.mobile} value={draft.mobile} onChangeDigits={(mobile) => set({ mobile })} editable={!mobileLocked} hint={mobileLocked ? entryCopy.mobileLocked : undefined} error={errors.mobile} testID="field-mobile" />
       {fields.map((f) => {
