@@ -46,7 +46,7 @@ test('ORG-074 announcement to a category, with a preview of who gets it', async 
   await expect(page.getByText(`Announcement sent to ${preview} ${preview === 1 ? 'person' : 'people'}.`)).toBeVisible();
   await evidence(page, info, 'ORG-074', 'sent');
   const facts = await peek(page, async (mock) => {
-    await mock.player(AARAV.mobile);
+    await mock.player(`+91${AARAV.mobile}`);
     const alerts = await mock.api.alerts.list({ limit: 50 });
     await mock.organiser();
     const log = await mock.api.audit.list({ tournamentId: 'kol26', limit: 50 });

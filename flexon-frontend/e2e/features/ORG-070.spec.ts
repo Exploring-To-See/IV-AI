@@ -56,6 +56,8 @@ test('ORG-070 match-day check-in: present at the desk, shown on Up next and matc
   await page.getByTestId('checkin-search').locator('input').fill('Pillai');
   await page.getByTestId(`checkin-switch-${jain}`).click();
   await expect(page.getByTestId(`checkin-switch-${jain}`)).toHaveAttribute('aria-checked', 'false');
+  await expect(page.getByTestId(`checkin-switch-${jain}`)).toBeEnabled();
+  await page.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
   const logged = await peek(page, async (mock) => {
     await mock.organiser();
     const log = await mock.api.audit.list({ tournamentId: 'kol26', limit: 100 });

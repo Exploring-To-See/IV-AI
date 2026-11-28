@@ -163,8 +163,12 @@ export async function ownerLoginOutcome(page: Page, mobile: string): Promise<str
 /** Logs the organiser in again when the session ran out (SEC-11), for example after the clock moved days on. */
 export async function ensureOrganiser(page: Page): Promise<void> {
   await page.evaluate(async () => globalThis.__FLEXON_MOCK__?.flush());
-  await page.goto('/organiser');
+  await page.goto('/organiser/today');
+  const tiles = page.getByTestId('today-tiles');
   const email = page.getByTestId('login-email');
-  await Promise.race([email.waitFor().catch(() => undefined), page.waitForURL(/\/organiser\/today/).catch(() => undefined)]);
-  if (await email.isVisible()) await loginOrganiser(page);
+  await expect(tiles.or(email)).toBeVisible({ timeout: 15_000 });
+  // The session is read from the device first: give a kept session the moment it takes to land on Today.
+  await page.waitForTimeout(1000);
+  if (await tiles.isVisible()) return;
+  await loginOrganiser(page);
 }

@@ -43,7 +43,7 @@ test('ORG-077 category eligibility: gender, rating ceiling and age group, checke
   await expect(page).toHaveURL(/\/organiser\/t\/winter-open\?published=1$/);
 
   const facts = await peek(page, async (mock) => {
-    await mock.player(AARAV.mobile);
+    await mock.player(`+91${AARAV.mobile}`);
     const view = await mock.api.tournaments.get({ tournamentId: 'winter-open' });
     if (!view.ok) throw new Error(view.error.message);
     const md = view.data.categories.find((c) => c.name === "Men's doubles");

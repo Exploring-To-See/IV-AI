@@ -10,7 +10,7 @@ test('ORG-064 Players directory: find a player, edit their details, change a mob
   // 1. Name, mobile, area and rating, with a search by name, mobile or area.
   const first = page.getByTestId('dir-list').locator('[data-testid^="dir-player-"]').first();
   await expect(first).toBeVisible();
-  await expect(first).toContainText(/\+91 \d{5} \d{5}/);
+  await expect(first).toContainText(/\+91\s\d{5}\s\d{5}/);
   await evidence(page, info, 'ORG-064', 'list', { full: true });
   await page.getByTestId('dir-search').locator('input').fill('98300 12345'.replace(' ', ''));
   await expect(page.getByTestId('dir-player-as')).toBeVisible();
@@ -19,7 +19,7 @@ test('ORG-064 Players directory: find a player, edit their details, change a mob
   await page.getByTestId('dir-search').locator('input').fill('aarav');
   await page.getByTestId('dir-player-as').click();
   await expect(page.getByTestId('dir-name')).toHaveText('Aarav Sen');
-  await expect(page.getByTestId('dir-mobile')).toHaveText('+91 98300 12345');
+  await expect(page.getByTestId('dir-mobile')).toHaveText(/^\+91\s98300\s12345$/);
   await expect(page.getByTestId('dir-entries')).toContainText('Diwali Doubles Bash 2026');
   await expect(page.getByTestId('dir-entries')).toContainText("Men's doubles 3.5");
   await expect(page.getByTestId('dir-entries')).toContainText('Confirmed');
@@ -66,7 +66,7 @@ test('ORG-064 Players directory: find a player, edit their details, change a mob
   await evidence(page, info, 'ORG-064', 'mobile');
   await page.getByTestId('dir-mobile-save').click();
   await expect(page.getByTestId('dir-mobile-sheet')).toHaveCount(0);
-  await expect(page.getByTestId('dir-mobile')).toHaveText('+91 98300 77777');
+  await expect(page.getByTestId('dir-mobile')).toHaveText(/^\+91\s98300\s77777$/);
   const logins = await peek(page, async (mock) => {
     const old = await mock.api.auth.requestCode({ channel: 'whatsapp', role: 'player', mobile: '+919830040097' });
     const fresh = await mock.api.auth.requestCode({ channel: 'whatsapp', role: 'player', mobile: '+919830077777' });
