@@ -28,6 +28,8 @@ import type { Db } from '../db';
 import { HOUR, iso } from '../time';
 import { isEntryPaid, limitOf, placeEntries } from '../views';
 
+export { ineligibility } from '../views';
+
 /** An entry is over once it is withdrawn or rejected. */
 export const isOver = (entry: Entry): boolean => entry.status === 'withdrawn' || entry.status === 'rejected';
 
@@ -114,15 +116,6 @@ export function findOrCreatePlayer(ctx: Ctx, person: { name: string; mobile: str
 export const hasEntryIn = (db: Db, playerId: string, categoryId: string, exceptEntryId?: string): boolean =>
   db.entries.some((e) => e.categoryId === categoryId && e.id !== exceptEntryId && !isOver(e) && e.playerIds.some((id) => id === playerId));
 
-/** Why these players may not enter the category together, or null (C-16: a mixed pair is one man and one woman). */
-export function ineligibility(db: Db, categoryId: string, playerIds: readonly string[]): string | null {
-  const { category } = categoryOf(db, categoryId);
-  const genders = playerIds.map((id) => db.players.find((p) => p.id === id)?.gender);
-  if (category.eligibility === 'men' && genders.some((g) => g !== 'M')) return 'men_only';
-  if (category.eligibility === 'women' && genders.some((g) => g !== 'F')) return 'women_only';
-  if (category.eligibility === 'mixed' && genders.length === 2 && genders[0] === genders[1]) return 'mixed_needs_man_and_woman';
-  return null;
-}
 
 export function newEntry(ctx: Ctx, fields: Pick<Entry, 'tournamentId' | 'categoryId' | 'playerIds' | 'teamId' | 'status'> & Partial<Entry>): Entry {
   const { db } = ctx;

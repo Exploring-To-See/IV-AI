@@ -20,7 +20,14 @@ const requireOrder = (ctx: Ctx, orderId: string) => {
   const order = need(ctx.db.orders.find((o) => o.id === orderId), 'order');
   return { order, entry: requireEntry(ctx, order.entryId) };
 };
-const payerName = (ctx: Ctx, payment: Payment) => ctx.db.users.find((u) => u.id === payment.paidBy)?.name ?? '';
+/** Who paid. A team owner is named as the organiser registered them (OWN-016), not by the account's first name. */
+function payerName(ctx: Ctx, payment: Payment): string {
+  const user = ctx.db.users.find((u) => u.id === payment.paidBy);
+  const entry = ctx.db.entries.find((e) => e.id === payment.entryId);
+  const owner = ctx.db.teams.find((t) => t.id === entry?.teamId)?.owner;
+  const isOwner = owner !== undefined && owner !== null && (owner.userId === payment.paidBy || (user?.mobile !== undefined && user.mobile === owner.mobile));
+  return isOwner ? owner.name : (user?.name ?? '');
+}
 const feeLine = (ctx: Ctx, entry: Entry) => `${categoryOf(ctx.db, entry.categoryId).category.name}: entry ${entry.number}`;
 const refundView = (ctx: Ctx, refund: Refund) => ({ ...refund, names: [entryName(ctx.db, entryOf(ctx.db, refund.entryId))], tournamentName: tournamentOf(ctx.db, refund.tournamentId).name });
 /** What withdrawing would give back now, by the tournament's refund policy. */
@@ -86,6 +93,7 @@ export const payments: Handlers<'payments'> = {
       paidByName: payerName(ctx, payment),
       tournamentName: tournament.name,
       categoryName: category.name,
+      teamName: ctx.db.teams.find((t) => t.id === entry.teamId)?.name ?? null,
       lines: [{ description: feeLine(ctx, entry), amountPaise: payment.amountPaise }],
       totalPaise: payment.amountPaise,
       method: payment.method,

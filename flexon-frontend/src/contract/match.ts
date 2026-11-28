@@ -30,10 +30,12 @@ import {
 import { TeamRefSchema } from './team-ref';
 
 /**
- * Shown as "Scheduled", "Called to court", "Live, scoring open", "Completed, locked". `called`: the organiser
- * called the match to its court (`calledAt`) and it has not started; the late-arrival clock runs (D-22).
+ * Shown as "Scheduled", "Called to court", "Live, scoring open", "Suspended", "Completed, locked". `called`: the
+ * organiser called the match to its court (`calledAt`) and it has not started; the late-arrival clock runs (D-22).
+ * `suspended`: play was stopped (ORG-075, 21.H, `suspension` says when and why); the score, server and time-outs
+ * are kept, the court stays taken, and `matches.resume` makes it `live` again.
  */
-export const MatchStatusSchema = z.enum(['scheduled', 'called', 'live', 'completed']);
+export const MatchStatusSchema = z.enum(['scheduled', 'called', 'live', 'suspended', 'completed']);
 export type MatchStatus = z.infer<typeof MatchStatusSchema>;
 
 /**
@@ -49,8 +51,8 @@ export const MatchSideSchema = z.object({
 export type MatchSide = z.infer<typeof MatchSideSchema>;
 
 /**
- * ORG-075, rulebook 21.H: play stopped by the organiser (rain, light, safety). The match stays `live`, so the
- * score, the server and the time-outs are kept as the log has them; the scorer takes no tap and the result
+ * ORG-075, rulebook 21.H: play stopped by the organiser (rain, light, safety), while the match is `suspended`.
+ * The score, the server and the time-outs are kept as the log has them; the scorer takes no tap and the result
  * cannot be confirmed until `matches.resume`.
  */
 export const SuspensionSchema = z.object({ at: InstantSchema, reason: z.string().min(3).max(200) });

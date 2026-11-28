@@ -117,6 +117,8 @@ export const playerName = (db: Db, id: string): string => db.players.find((p) =>
 export const logOf = (db: Db, matchId: string) => db.logs[matchId as Match['id']] ?? [];
 /** Not started yet: scheduled, or called to its court (D-22). */
 export const notStarted = (match: Pick<Match, 'status'>): boolean => match.status === 'scheduled' || match.status === 'called';
+/** Started and not finished: live, or suspended (ORG-075). The court is taken either way. */
+export const isOnCourt = (match: Pick<Match, 'status'>): boolean => match.status === 'live' || match.status === 'suspended';
 
 // ---------- who is calling ----------
 
@@ -227,7 +229,11 @@ export const tournamentFollowers = (db: Db, tournamentId: string): string[] =>
 export const usersOfPlayers = (db: Db, playerIds: readonly string[]): string[] => db.users.filter((u) => u.playerId !== null && playerIds.includes(u.playerId)).map((u) => u.id);
 /** The accounts of everyone who plays in an entry, and the account that made it. */
 export const usersOfEntry = (db: Db, entry: Entry): string[] => [entry.createdBy, ...usersOfPlayers(db, entry.playerIds)];
-export const ownerOf = (db: Db, teamId: string | null): string | null => db.teams.find((t) => t.id === teamId)?.owner?.userId ?? null;
+/** The owner's account: the one the team names, else the account of the mobile the organiser registered (before its first login is linked). */
+export const ownerOf = (db: Db, teamId: string | null): string | null => {
+  const owner = db.teams.find((t) => t.id === teamId)?.owner;
+  return owner ? (owner.userId ?? db.users.find((u) => u.mobile === owner.mobile)?.id ?? null) : null;
+};
 
 /** Players and followers of a match hear about it (state machine 2). */
 export function alertMatch(ctx: Ctx, match: Match, body: AlertBody): void {

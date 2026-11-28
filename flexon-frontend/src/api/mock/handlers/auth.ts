@@ -12,7 +12,7 @@ import type { Handler, Handlers } from './types';
 const SECOND = 1000;
 const SESSION_DAYS = 30;
 
-const publicOf = ({ id, channel, sentTo, expiresAt, resendAvailableAt, attemptsLeft, resendsLeft }: CodeRequestRecord) => ({ id, channel, sentTo, expiresAt, resendAvailableAt, attemptsLeft, resendsLeft });
+const publicOf = ({ id, channel, sentTo, expiresAt, resendAvailableAt, attemptsLeft, resendsLeft, isNewAccount }: CodeRequestRecord) => ({ id, channel, sentTo, expiresAt, resendAvailableAt, attemptsLeft, resendsLeft, isNewAccount });
 
 function send(ctx: Ctx, request: CodeRequestRecord): void {
   request.expiresAt = iso(ctx.now + CODE_POLICY.expiresInSeconds * SECOND);
@@ -66,6 +66,8 @@ export const auth: Handlers<'auth'> & { demoCodeHint: Handler<(typeof mockOnlySp
       // shortcut: every demo code is the prototype's 482913 (questions-log 9); the backend makes a new one each time.
       code: DEMO.loginCode,
       isUsed: false,
+      // Ask for the name before the code (PLAY "new mobile"): nobody has logged in or been registered with it.
+      isNewAccount: !db.users.some((u) => (input.channel === 'email' ? u.email?.toLowerCase() === destination : u.mobile === destination)) && !db.contacts.some((c) => (input.channel === 'email' ? c.email?.toLowerCase() === destination : c.mobile === destination)) && !isOwner,
     };
     send(ctx, request);
     db.runtime.codeRequests.push(request);
@@ -100,7 +102,9 @@ export const auth: Handlers<'auth'> & { demoCodeHint: Handler<(typeof mockOnlySp
     if (!user) {
       // A first login makes the account: a profile for a player, an account with no profile for an owner the organiser registered.
       const id = nextId(db, 'player', 'p');
-      const name = input.name ?? request.sentTo;
+      // An owner the organiser registered keeps the name they were registered with.
+      const registered = isEmail ? undefined : db.teams.find((t) => t.owner?.mobile === request.destination)?.owner?.name;
+      const name = input.name ?? registered ?? request.sentTo;
       const playerId = request.role === 'player' ? id : null;
       if (playerId) {
         db.players.push(PlayerSchema.parse({ id, name, area: '', gender: 'M', rating: 3, duprId: null, photoUrl: null, stats: { played: 0, won: 0, titles: 0 }, isMobileVerified: !isEmail, createdAt: ctx.at }));

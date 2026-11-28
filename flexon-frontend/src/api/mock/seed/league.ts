@@ -178,6 +178,9 @@ export function seedLeague(b: Builder): void {
           submittedAt: iso(startMs - 16 * MINUTE),
           // A team without an owner has its lineup entered by the organiser.
           submittedBy: owner ? userOf(owner) : ORGANISER.userId,
+          approvedAt: null,
+          approvedBy: null,
+          clearedMatchIds: [],
           rejectedAt: null,
           rejectedReason: null,
         };

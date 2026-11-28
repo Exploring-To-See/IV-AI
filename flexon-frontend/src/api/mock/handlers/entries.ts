@@ -65,10 +65,10 @@ export const entries: Handlers<'entries'> = {
       .filter((e) => includesText(`${entryName(db, e)} ${e.playerIds.map((id) => playerOf(db, id).name).join(' ')} ${e.number}`, input.query))
       .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
     const { items, ...rest } = page(found, input);
-    return { items: items.map((e) => entryView(db, e)), ...rest };
+    return { items: items.map((e) => entryView(ctx, e)), ...rest };
   },
 
-  get: (input, ctx) => entryView(ctx.db, requireEntry(ctx, input.entryId)),
+  get: (input, ctx) => entryView(ctx, requireEntry(ctx, input.entryId)),
 
   create: (input, ctx) => {
     const { db } = ctx;
@@ -117,18 +117,18 @@ export const entries: Handlers<'entries'> = {
       // Open point 1: nothing is paid on joining the waitlist.
       setStatus(ctx, entry, 'waitlist');
       emit(ctx, channels.organiserEntries, { type: 'review', reviewCount: reviewCount(db) });
-      return { entry: entryView(db, entry), order: null };
+      return { entry: entryView(ctx, entry), order: null };
     }
-    if (controls.collectsFee && category.feePaise > 0) return { entry: entryView(db, entry), order: openOrder(ctx, entry) };
+    if (controls.collectsFee && category.feePaise > 0) return { entry: entryView(ctx, entry), order: openOrder(ctx, entry) };
     settleEntry(ctx, entry);
-    return { entry: entryView(db, entry), order: null };
+    return { entry: entryView(ctx, entry), order: null };
   },
 
   withdraw: (input, ctx) => {
     const entry = requireEntry(ctx, input.entryId);
     withdrawEntry(ctx, entry, 'withdrawn', input.reason ?? 'Withdrawn', 'policy');
     audit(ctx, 'entry_withdraw', { tournamentId: entry.tournamentId, entryId: entry.id, teamId: entry.teamId, reason: input.reason ?? null });
-    return entryView(ctx.db, entry);
+    return entryView(ctx, entry);
   },
 
   getPartnerInvite: (input, ctx) => {
@@ -152,7 +152,7 @@ export const entries: Handlers<'entries'> = {
     const me = need(db.players.find((p) => p.id === ctx.session?.playerId), 'player profile');
     const entry = entryOf(db, need(db.runtime.partnerTokens[input.token], 'invite for this link'));
     const invite = need(entry.partnerInvite, 'invite for this link');
-    if (invite.confirmedAt !== null && entry.playerIds.includes(me.id)) return entryView(db, entry);
+    if (invite.confirmedAt !== null && entry.playerIds.includes(me.id)) return entryView(ctx, entry);
     // D-18: after the hold ends the partner may still confirm; the entry keeps its waitlist position.
     const isLate = isHoldEnded(db, entry);
     if (!isLate && (entry.status !== 'pending_partner' || invite.confirmedAt !== null || ctx.now >= Date.parse(invite.holdUntil))) fail('invalid_state', 'This invite is no longer open');
@@ -174,7 +174,7 @@ export const entries: Handlers<'entries'> = {
       emit(ctx, channels.organiserToday, { type: 'board' });
     } else admit(ctx, entry);
     emitReviews(ctx);
-    return entryView(db, entry);
+    return entryView(ctx, entry);
   },
 
   listPartnerRequests: (input, ctx) => {
@@ -217,7 +217,7 @@ export const entries: Handlers<'entries'> = {
       if (entry.status !== 'confirmed') confirmEntry(ctx, entry);
     }
     emitPlaces(ctx, entry);
-    return entryView(db, entry);
+    return entryView(ctx, entry);
   },
 
   edit: (input, ctx) => {
@@ -253,7 +253,7 @@ export const entries: Handlers<'entries'> = {
     audit(ctx, 'entry_edit', { tournamentId: entry.tournamentId, entryId: entry.id, reason: input.reason ?? null, before, after: { status: entry.status, playerIds: entry.playerIds } });
     emitPlaces(ctx, entry);
     emitReviews(ctx);
-    return entryView(db, entry);
+    return entryView(ctx, entry);
   },
 
   decide: (input, ctx) => {
@@ -264,7 +264,7 @@ export const entries: Handlers<'entries'> = {
       try {
         const entry = entryOf(ctx.db, entryId);
         decide(ctx, entry, input.decision, input.reason ?? '');
-        decided.push(entryView(ctx.db, entry));
+        decided.push(entryView(ctx, entry));
       } catch (error) {
         // Each entry is decided by itself: a guard that refuses one changes nothing for it and the rest go on.
         if (!(error instanceof Fail)) throw error;
@@ -291,7 +291,7 @@ export const entries: Handlers<'entries'> = {
     audit(ctx, 'waitlist_promote', { tournamentId: entry.tournamentId, entryId: entry.id });
     emitPlaces(ctx, entry);
     emitReviews(ctx);
-    return entryView(db, entry);
+    return entryView(ctx, entry);
   },
 
   pair: (input, ctx) => {
@@ -310,7 +310,7 @@ export const entries: Handlers<'entries'> = {
     audit(ctx, 'entry_edit', { tournamentId: entry.tournamentId, entryId: entry.id, after: { pairedWith: other.id } });
     emitPlaces(ctx, entry);
     emitReviews(ctx);
-    return entryView(db, entry);
+    return entryView(ctx, entry);
   },
 
   listReviews: (input, ctx) => {

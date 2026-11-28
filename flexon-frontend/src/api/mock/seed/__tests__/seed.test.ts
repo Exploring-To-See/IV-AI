@@ -354,7 +354,7 @@ describe('seed: rally logs replay to the seeded scores', () => {
 describe('seed: the Kolkata Open at 12:06 PM on day 3', () => {
   const day = seed.anchor.matchday;
   const today = seed.matches.filter((m) => m.tournamentId === 'kol26' && onDay(m.scheduledAt, day));
-  const status: Record<MatchStatus, 'upcoming' | 'live' | 'done'> = { scheduled: 'upcoming', called: 'upcoming', live: 'live', completed: 'done' };
+  const status: Record<MatchStatus, 'upcoming' | 'live' | 'done'> = { scheduled: 'upcoming', called: 'upcoming', live: 'live', suspended: 'live', completed: 'done' };
 
   it('has played 19 of the day\'s 42 matches, with three on court and the next at 12:30 PM', () => {
     const summary = daySummary(today.map((m) => ({ id: m.id, status: status[m.status], startsAt: m.scheduledAt, court: m.court })), seed.anchor.snapshotAt);

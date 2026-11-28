@@ -30,7 +30,7 @@ const root = join(__dirname, '../../..');
 const adapters: Record<ApiClient['adapter'], ApiClient> = { mock: mockClient, supabase: supabaseClient };
 export const typedEvents = (client: ApiClient) => [
   client.realtime.subscribe(channels.match('m101'), (event) => {
-    const type: 'score' | 'status' | 'result' | 'moved' | 'scorer' = event.type;
+    const type: 'score' | 'status' | 'result' | 'moved' | 'scorer' | 'suspension' = event.type;
     return type;
   }),
   client.realtime.subscribe(channels.organiserToday, (event) => (event.type === 'referee' ? event.referee.queuedCount : 0)),

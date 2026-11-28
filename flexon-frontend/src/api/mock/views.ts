@@ -9,6 +9,7 @@ import type {
   CategoryViewSchema,
   Entry,
   EntryViewSchema,
+  IneligibleReason,
   Match,
   MatchEvent,
   MatchState,
@@ -34,7 +35,7 @@ import { replay } from '../../lib/scoring';
 import { tieResult } from '../../lib/standings';
 import { forfeitState, walkoverState, windowState } from '../../lib/window';
 
-import { type Ctx, categoryOf, formOf, isOrganiser, logOf, notStarted, ownsTeam, playerName } from './ctx';
+import { type Ctx, categoryOf, formOf, isOnCourt, isOrganiser, logOf, notStarted, ownsTeam, playerName } from './ctx';
 import type { Db } from './db';
 import { mediaRefById, photoUrlOf } from './domain/media';
 import { daysBetween, venueDate } from './time';
@@ -74,6 +75,36 @@ export const entryNameById = (db: Db, entryId: string | null): string | null => 
 
 // ---------- entries and places ----------
 
+/** Full years on 1 January of `year` (the IPA age cut-off, G-22), from a `YYYY-MM-DD` birth date. */
+const ageOnFirstJanuary = (dateOfBirth: string, year: number): number => year - Number(dateOfBirth.slice(0, 4)) - (dateOfBirth.slice(5) === '01-01' ? 0 : 1);
+
+/**
+ * Why these players may not enter the category together, or null: gender (C-16: a mixed pair is one man and
+ * one woman), the rating ceiling for the higher-rated player (15.A.3.b) and the age group by date of birth on
+ * 1 January of the year the tournament starts (15.A.3.c, 15.A.4). One player alone is checked as far as one can be.
+ */
+export function ineligibility(db: Db, categoryId: string, playerIds: readonly string[], startsOn?: string): IneligibleReason | null {
+  const { tournament, category } = categoryOf(db, categoryId);
+  const players = playerIds.map((id) => db.players.find((p) => p.id === id));
+  const genders = players.map((p) => p?.gender);
+  if (category.eligibility === 'men' && genders.some((g) => g !== 'M')) return 'men_only';
+  if (category.eligibility === 'women' && genders.some((g) => g !== 'F')) return 'women_only';
+  if (category.eligibility === 'mixed' && genders.length === 2 && genders[0] === genders[1]) return 'mixed_needs_man_and_woman';
+  if (category.ratingCeiling != null && Math.max(...players.map((p) => p?.rating ?? 0)) > category.ratingCeiling) return 'rating_above_ceiling';
+  const group = category.ageGroup;
+  if (group) {
+    const year = Number((startsOn ?? tournament.startsOn).slice(0, 4));
+    for (const id of playerIds) {
+      const born = db.contacts.find((c) => c.playerId === id)?.dateOfBirth;
+      if (!born) return 'date_of_birth_missing';
+      const age = ageOnFirstJanuary(born, year);
+      if (group.minAge !== null && age < group.minAge) return 'age_below_minimum';
+      if (group.maxAge !== null && age > group.maxAge) return 'age_above_maximum';
+    }
+  }
+  return null;
+}
+
 /** The flag the clock sets when an entry's partner hold ends (D-18). */
 export const holdEndedFlag = (entryId: string) => `hold-ended:${entryId}`;
 /** A waitlisted entry whose partner hold ended and whose partner has still not confirmed (D-18). */
@@ -90,7 +121,15 @@ export function phaseOf(ctx: Ctx, tournamentId: string) {
   return entryPhase(ctx.at, { opensAt: controls.opensAt, closesAt: controls.closesAt, closedByHand: controls.closedByOrganiserAt !== null });
 }
 
-export function entryView(db: Db, entry: Entry): In<typeof EntryViewSchema> {
+/** ORG-070: a check-in counts on the venue day it was made. */
+export function isCheckedIn(ctx: Ctx, entry: Pick<Entry, 'checkedInAt' | 'tournamentId'> | undefined): boolean {
+  if (!entry?.checkedInAt) return false;
+  const zone = ctx.db.tournaments.find((t) => t.id === entry.tournamentId)?.venue.timeZone ?? ctx.db.anchor.timeZone;
+  return venueDate(entry.checkedInAt, zone) === venueDate(ctx.now, zone);
+}
+
+export function entryView(ctx: Ctx, entry: Entry): In<typeof EntryViewSchema> {
+  const { db } = ctx;
   const { tournament, category } = categoryOf(db, entry.categoryId);
   const position = entry.status === 'waitlist' ? waitlist(placeEntries(db, tournament.id), category.id).findIndex((e) => e.id === entry.id) + 1 : 0;
   return {
@@ -101,6 +140,9 @@ export function entryView(db: Db, entry: Entry): In<typeof EntryViewSchema> {
     categoryName: category.name,
     feePaise: category.feePaise,
     waitlistPosition: position > 0 ? position : null,
+    tournamentStatus: tournament.status,
+    mobiles: entry.playerIds.map((id) => (isOrganiser(ctx) ? (db.contacts.find((c) => c.playerId === id)?.mobile ?? null) : null)),
+    isCheckedIn: isCheckedIn(ctx, entry),
   };
 }
 
@@ -136,14 +178,19 @@ export function matchView(ctx: Ctx, match: Match): In<typeof MatchViewSchema> {
     refereeName: court?.refereeName ?? null,
     streamUrl: court?.streamUrl ?? null,
     walkover: notStarted(match) ? walkoverState(ctx.at, match.calledAt ?? match.scheduledAt, { afterMinutes: tournament.format.walkoverAfterMinutes }) : null,
-    forfeit: match.status === 'called' && match.calledAt ? forfeitState(ctx.at, match.calledAt, match.rules) : null,
+    forfeit: lateArrivalOf(ctx, match),
     isFollowed: isMatchFollowed(ctx, match),
+    checkIn: [isCheckedIn(ctx, db.entries.find((e) => e.id === match.sides[0].entryId)), isCheckedIn(ctx, db.entries.find((e) => e.id === match.sides[1].entryId))],
   };
 }
 
-/** Live first, then by time (the Matches list, research 4.5). */
+/** D-22: the late-arrival clock of a called match, moved by the organiser's extension (16.M); null otherwise. */
+export const lateArrivalOf = (ctx: Ctx, match: Match) =>
+  match.status === 'called' && match.calledAt ? forfeitState(ctx.at, match.calledAt, match.rules, { extendedMinutes: match.callExtendedMinutes }) : null;
+
+/** Live (or suspended) first, then by time (the Matches list, research 4.5). */
 export const byLiveThenTime = (a: Match, b: Match): number =>
-  Number(b.status === 'live') - Number(a.status === 'live') || Date.parse(a.scheduledAt) - Date.parse(b.scheduledAt) || (a.id < b.id ? -1 : 1);
+  Number(isOnCourt(b)) - Number(isOnCourt(a)) || Date.parse(a.scheduledAt) - Date.parse(b.scheduledAt) || (a.id < b.id ? -1 : 1);
 
 // ---------- courts ----------
 
@@ -231,7 +278,7 @@ export function playerView(db: Db, player: Player): In<typeof PlayerViewSchema> 
     form: resultsOf(db, player.id)
       .slice(0, 5)
       .map(({ match, side }) => (match.result?.winner === side ? 'W' : 'L')),
-    liveMatchId: db.matches.find((m) => m.status === 'live' && m.sides.some((s) => s.playerIds.includes(player.id)))?.id ?? null,
+    liveMatchId: db.matches.find((m) => isOnCourt(m) && m.sides.some((s) => s.playerIds.includes(player.id)))?.id ?? null,
   };
 }
 
@@ -279,6 +326,7 @@ export function tournamentView(ctx: Ctx, tournament: Tournament): In<typeof Tour
   const { controls } = formOf(db, tournament.id);
   const phase = phaseOf(ctx, tournament.id);
   const counted = placeEntries(db, tournament.id);
+  const me = ctx.session?.role === 'player' ? ctx.session.playerId : null;
   const byCategory = places(counted, tournament.categories.map(limitOf)).byCategory;
   const total = places(counted, tournament.categories.filter((c) => c.isOffered).map(limitOf)).total;
   const categories = tournament.categories.map((category) => {
@@ -287,9 +335,17 @@ export function tournamentView(ctx: Ctx, tournament: Tournament): In<typeof Tour
       ...category,
       places: place,
       offer: category.isOffered ? entryOffer(phase, place.isFull, controls.whenFull) : ('closed' as const),
-      hasDraw: db.draws.some((d) => d.categoryId === category.id && d.status === 'confirmed'),
+      // A league's standings and bracket are its ties (C-19): they exist once the ties are made.
+      hasDraw: tournament.type === 'league' ? db.ties.some((t) => t.tournamentId === tournament.id) : db.draws.some((d) => d.categoryId === category.id && d.status === 'confirmed'),
+      ineligibleReason: me ? ineligibility(db, category.id, [me], tournament.startsOn) : null,
     };
   });
+  const champions = tournament.champions.map((champion) => ({
+    ...champion,
+    categoryName: tournament.categories.find((c) => c.id === champion.categoryId)?.name ?? '',
+    players: champion.playerIds.map((id) => playerRef(db, id)),
+    teamName: db.teams.find((t) => t.id === champion.teamId)?.name ?? null,
+  }));
   const today = venueDate(ctx.now, tournament.venue.timeZone);
   const of = daysBetween(tournament.startsOn, tournament.endsOn) + 1;
   const { coverPhotoId, galleryIds, ...stored } = tournament;
@@ -302,6 +358,7 @@ export function tournamentView(ctx: Ctx, tournament: Tournament): In<typeof Tour
     links: { page: `/play/t/${path}`, entry: `/play/enter/${path}` },
     share: { name: tournament.name, startsOn: tournament.startsOn, endsOn: tournament.endsOn, venueName: tournament.venue.name, feeFromPaise: cheapest?.feePaise ?? null, feeUnit: cheapest?.feeUnit ?? null },
     categories,
+    champions,
     places: total,
     entryPhase: phase,
     entriesOpenAt: controls.opensAt,
