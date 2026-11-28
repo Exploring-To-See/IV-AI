@@ -1644,8 +1644,8 @@
       "5. Open /play/t/league1?tab=standings: the league table is shown with Salt Lake Smashers on played 1, won 1, 2 points.",
       "6. Negative: /play/t/diwali offers no Standings tab (C-23)."
     ],
-    "status": "built",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-012/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §11",
@@ -1955,8 +1955,8 @@
       "3. Through the test hook finish and confirm m101 with Sen / Mehta winning: after a reload matches reads 42, won 32, the rating is above 4.21 and the banner is gone.",
       "4. Negative: the page shows no \"DUPR\" rating (L-08, C-07), and /play/p/does-not-exist shows the not-found state."
     ],
-    "status": "built",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-023/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §2",
@@ -3261,8 +3261,8 @@
       "4. Change another field and leave without saving: after a reload the old value is shown and the entry flow is unchanged.",
       "5. Negative: set the close date before the open date and save: refused with \"Entries must close after they open.\"."
     ],
-    "status": "built",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-027/",
     "owner": "flexon-ui-builder",
     "source": [
       "proposal §6",
@@ -4160,7 +4160,7 @@
       "7. Recent changes lists the three changes newest first, and the activity log (test hook audit.list, action site_edit) holds the new order, VENUES and EVENTS with before and after.",
       "8. Negative: a visitor, a player, a team owner and a referee are refused site.updateBusiness and site.reorderBusinesses (unauthenticated or forbidden, test hook), and site.updateBusiness with PLAY set to Enquire or Coming soon answers play_status_locked."
     ],
-    "status": "built",
+    "status": "verified",
     "evidence": "docs/evidence/ORG-HOME/",
     "owner": "flexon-ui-builder",
     "source": [
@@ -6414,8 +6414,8 @@
       "4. Negative: the change does not happen without the code, and a mobile that another player already uses is refused.",
       "5. Negative: no other player's details can be edited from this view (forbidden through the test hook)."
     ],
-    "status": "built",
-    "evidence": null,
+    "status": "verified",
+    "evidence": "docs/evidence/PLAY-045/",
     "owner": "flexon-ui-builder",
     "source": [
       "walkthrough p.25",
