@@ -1,6 +1,6 @@
 # Tile pictures (D-31)
 
-Generated on 28 Nov 2026 with HeyGen's image tool (GPT Image 2.6, 1024x768, 2 credits each, 8 in all), at Ishan's request ("real-looking photos"). No real people or places are depicted as named subjects; the PLAY picture has a building resembling the Victoria Memorial in the background. Check usage rights in HeyGen's terms before public launch.
+Generated on 28 Nov 2026 with HeyGen's image tool (1024x768, 2 credits each, 8 in all), at Ishan's request ("real-looking photos"). No real people or places are depicted as named subjects; the PLAY picture has a building resembling the Victoria Memorial in the background. Check usage rights in HeyGen's terms before public launch.
 
 | File | Business | Prompt summary |
 |---|---|---|
