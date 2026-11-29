@@ -21,6 +21,7 @@ import {
 import { BUSINESS_ACTION_MAX, BUSINESS_LINE_MAX, BUSINESS_TITLE_MAX, MEDIA_MAX_BYTES, MediaMimeSchema, type BusinessStatus, type MediaRef } from '@/contract';
 import { eco } from '@/copy/eco';
 import { orgOps } from '@/copy/organiser-ops';
+import { chipOf } from '@/features/home/broadcast';
 import { CropSheet, type Picked } from '@/features/organiser/create/PhotosEditor';
 import { imageSize, pickFiles } from '@/features/organiser/create/web';
 import { Button, CourtTopDown, Field, Icon, Screen, Seg, Sheet, Tag, Text, cx, type TagTone } from '@/ui';
@@ -50,13 +51,26 @@ function Thumb({ business, photo, className }: { business: Pick<Business, 'key' 
   );
 }
 
-/** The tile as the home will show it, from the sheet's fields. */
+/**
+ * The tile as the home will show it, from the sheet's fields: the home's chip rule (D-35: "Open now" and "Coming
+ * soon", none on an Enquire tile, whose button says it), and no button on a Coming soon tile.
+ */
 function TilePreview({ draft }: { draft: Draft }) {
   const action = draft.action.trim() || defaultAction(draft.key, draft.status);
   const isPlay = draft.key === 'play';
+  const chip = chipOf(draft.status);
   return (
     <View testID="business-preview" accessibilityLabel={copy.previewLabel(draft.title)} className={cx('overflow-hidden md:flex-row', isPlay ? 'bg-court' : 'bg-surface')}>
-      <Thumb business={draft} photo={draft.photo} className="aspect-video w-full md:aspect-auto md:min-h-[180px] md:w-[44%]" />
+      <View className="relative aspect-video w-full md:aspect-auto md:min-h-[180px] md:w-[44%]">
+        <Thumb business={draft} photo={draft.photo} className="absolute inset-0" />
+        {chip ? (
+          <View className={cx('absolute left-3 top-3 rounded-pill px-2.5 py-1', draft.status === 'active' ? 'bg-ball' : 'bg-slab')} testID="business-preview-chip">
+            <Text variant="label-strong" tone={draft.status === 'active' ? 'on-ball' : 'on-slab'} className="text-[12px]">
+              {chip}
+            </Text>
+          </View>
+        ) : null}
+      </View>
       <View className="flex-1 gap-2 p-4">
         <Text variant="display-lg" tone={isPlay ? 'on-court' : 'default'}>
           {draft.title}
@@ -64,11 +78,13 @@ function TilePreview({ draft }: { draft: Draft }) {
         <Text variant="body-sm" tone={isPlay ? 'on-court' : 'muted'}>
           {draft.line}
         </Text>
-        <View className={cx('mt-1 min-h-[44px] justify-center self-start rounded-pill px-5', isPlay ? 'bg-paper' : 'border-control border-text', draft.status === 'coming_soon' && 'opacity-70')}>
-          <Text variant="label" tone={isPlay ? 'ink' : 'default'} className="font-sans-semibold text-[14px]" testID="business-preview-action">
-            {action}
-          </Text>
-        </View>
+        {draft.status === 'coming_soon' ? null : (
+          <View className={cx('mt-1 min-h-[44px] justify-center self-start rounded-pill px-5', isPlay ? 'bg-paper' : 'border-control border-text')}>
+            <Text variant="label" tone={isPlay ? 'ink' : 'default'} className="font-sans-semibold text-[14px]" testID="business-preview-action">
+              {action}
+            </Text>
+          </View>
+        )}
       </View>
     </View>
   );
@@ -254,7 +270,7 @@ function BusinessSheet({ business, onClose, onSaved }: { business: Business; onC
 }
 
 /** A round 44 px button that moves a business one place. */
-function MoveButton({ up, label, disabled, describedBy, onPress, testID }: { up: boolean; label: string; disabled: boolean; describedBy?: string; onPress: () => void; testID: string }) {
+export function MoveButton({ up, label, disabled, describedBy, onPress, testID }: { up: boolean; label: string; disabled: boolean; describedBy?: string; onPress: () => void; testID: string }) {
   return (
     <Pressable
       role="button"

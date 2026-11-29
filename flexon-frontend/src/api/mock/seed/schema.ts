@@ -29,6 +29,7 @@ import {
   PlayerContactSchema,
   PlayerSchema,
   RefundSchema,
+  TickerSettingsSchema,
   RegistrationFormSchema,
   TeamSchema,
   TieSchema,
@@ -88,6 +89,8 @@ export const SeedSchema = z.object({
   settings: z.object({ loginCodes: LoginCodeSettingsSchema, payments: PaymentsSetupSchema }),
   /** The FLEXON home's four businesses, in order (D-31). */
   site: z.array(BusinessRecordSchema),
+  /** The home's sliding text as the organiser set it (D-35): messages and fact switches, in order. */
+  siteTicker: TickerSettingsSchema,
   /** Uploaded photos (D-25). The seed's are the FLEXON home's four pictures (`seed/site.ts`); tournament tiles show the court art. */
   media: z.array(MediaSchema),
   /** The bytes of each photo as a data URL, by media id: one storage cell each, like a match log. */

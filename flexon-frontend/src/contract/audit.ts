@@ -62,6 +62,8 @@ export const AuditActionSchema = z.enum([
   'enquiry_read',
   // D-31: a business on the FLEXON home changed (name, line, status, picture, action) or the order did
   'site_edit',
+  // D-35: the home's sliding text changed (its messages, fact switches or order)
+  'ticker_edit',
 ]);
 export type AuditAction = z.infer<typeof AuditActionSchema>;
 

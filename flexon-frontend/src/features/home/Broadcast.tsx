@@ -1,44 +1,41 @@
 /**
  * The FLEXON home's first screen on iOS and Android (D-33): the same businesses, statuses, buttons and ticker
- * facts as the web (`Broadcast.web.tsx`), drawn with the kit, with the stills only: no intro, no loops, no crawl.
+ * items as the web (`Broadcast.web.tsx`), drawn with the kit, with the stills only: no intro, no loops, no crawl.
+ * Each tile opens its view (D-35). It scrolls on a phone too small for it, as native has no `dvh`.
  */
-import { useRouter } from 'expo-router';
-import { useRef, type ReactNode, type RefObject } from 'react';
-import { Image, Pressable, ScrollView, View, type ScrollViewInstance } from 'react-native';
+import { useRouter, type Href } from 'expo-router';
+import { Image, Pressable, ScrollView, View } from 'react-native';
 
 import { useHome } from '@/api/hooks';
-import { eco, type ServicePillar } from '@/copy/eco';
+import { eco } from '@/copy/eco';
 import { kit } from '@/copy/en';
 import { pillarHref } from '@/features/eco/EcoShell';
 import { ErrorState } from '@/features/play/shared/ui';
 import { pillarArt } from '@/theme';
 import { Ball, Text, cx } from '@/ui';
 
-import { actionOf, nameOf, statusOf, tilesOf, type Business } from './broadcast';
+import { actionOf, chipOf, nameOf, tilesOf, type Business } from './broadcast';
 import { useTicker } from './useTicker';
 
-export type BroadcastProps = {
-  onEnquire: (pillar: ServicePillar) => void;
-  children: ReactNode;
-  scrollRef?: RefObject<ScrollViewInstance | null>;
-};
-
-function Tile({ b, hero, onEnquire }: { b: Business; hero: boolean; onEnquire: (p: ServicePillar) => void }) {
+function Tile({ b, hero }: { b: Business; hero: boolean }) {
   const router = useRouter();
   const { tag, word } = nameOf(b.title);
   const action = actionOf(b);
   const label = eco.pillarLink(b.title, b.line, action);
   const soon = b.status === 'coming_soon';
   const art = pillarArt[b.key];
+  const chip = chipOf(b.status);
   const body = (
     <View className={cx('overflow-hidden', hero ? '' : 'flex-row')} style={{ backgroundColor: art.play }}>
       <View className={cx('relative bg-slab', hero ? 'h-[220px]' : 'w-[40%]')}>
         {b.photo ? <Image source={{ uri: b.photo.url }} accessibilityIgnoresInvertColors className="absolute inset-0" style={{ width: '100%', height: '100%', opacity: soon ? 0.5 : 1 }} resizeMode="cover" /> : null}
-        <View className={cx('absolute left-3 top-3 rounded-pill px-2.5 py-1', b.status === 'active' ? 'bg-ball' : soon ? 'bg-slab' : 'bg-paper')}>
-          <Text variant="label-strong" tone={b.status === 'active' ? 'on-ball' : soon ? 'on-slab' : 'ink'} className="text-[12px]">
-            {statusOf(b.status)}
-          </Text>
-        </View>
+        {chip ? (
+          <View className={cx('absolute left-3 top-3 rounded-pill px-2.5 py-1', b.status === 'active' ? 'bg-ball' : 'bg-slab')}>
+            <Text variant="label-strong" tone={b.status === 'active' ? 'on-ball' : 'on-slab'} className="text-[12px]">
+              {chip}
+            </Text>
+          </View>
+        ) : null}
       </View>
       {/* The yellow edge where the picture meets the panel, as on the web (top on the hero, left beside the picture). */}
       <View className={cx('flex-1 gap-2 border-ball p-4', hero ? 'border-t-4' : 'border-l-4')}>
@@ -68,27 +65,23 @@ function Tile({ b, hero, onEnquire }: { b: Business; hero: boolean; onEnquire: (
   if (soon) return <View testID={`pillar-${b.key}`}>{body}</View>;
   return (
     <Pressable
-      role={b.status === 'active' ? 'link' : 'button'}
+      role="link"
       accessibilityLabel={label}
       testID={`pillar-${b.key}`}
-      onPress={() => (b.status === 'active' ? router.push(pillarHref[b.key]) : b.key !== 'play' && onEnquire(b.key))}
+      onPress={() => router.push(pillarHref[b.key])}
     >
       {body}
     </Pressable>
   );
 }
 
-export function Broadcast({ onEnquire, children, scrollRef }: BroadcastProps) {
+export function Broadcast() {
+  const router = useRouter();
   const home = useHome();
   const items = useTicker();
-  const bandY = useRef(0);
   const tiles = home.data ? tilesOf(home.data.businesses) : [];
-  const enquire = (p: ServicePillar) => {
-    scrollRef?.current?.scrollTo({ y: bandY.current, animated: true });
-    onEnquire(p);
-  };
   return (
-    <View className="bg-surface" testID="home-broadcast">
+    <ScrollView className="flex-1 bg-surface" contentContainerClassName="min-h-full" testID="home-broadcast">
       <View role="banner" className="h-14 flex-row items-center gap-3 bg-slab px-4">
         <Ball size={26} />
         <Text variant="display-lg" tone="on-slab" heading={1} className="font-display-black text-[27px] leading-[27px]">
@@ -104,7 +97,7 @@ export function Broadcast({ onEnquire, children, scrollRef }: BroadcastProps) {
         {home.isError ? <ErrorState error={home.error} onRetry={() => void home.refetch()} testID="pillars-error" /> : null}
         <View testID="pillars-list" className="gap-1.5">
           {tiles.map((b, i) => (
-            <Tile key={b.key} b={b} hero={i === 0} onEnquire={enquire} />
+            <Tile key={b.key} b={b} hero={i === 0} />
           ))}
         </View>
       </View>
@@ -116,18 +109,19 @@ export function Broadcast({ onEnquire, children, scrollRef }: BroadcastProps) {
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="items-center gap-6 px-4 py-3">
           {items.map((x) => (
-            <View key={x.key} className="flex-row items-center gap-2">
-              <Text variant="label-strong" tone={x.kind === 'live' ? 'live-slab' : 'ball'}>
-                {x.title}
-              </Text>
-              <Text variant="label" tone="on-slab">
+            <Pressable key={x.key} disabled={!x.href} role={x.href ? 'link' : undefined} onPress={() => x.href && router.push(x.href as Href)} className="min-h-[44px] flex-row items-center gap-2">
+              {x.title ? (
+                <Text variant="label-strong" tone={x.kind === 'live' ? 'live-slab' : 'ball'}>
+                  {x.title}
+                </Text>
+              ) : null}
+              <Text variant="label" tone="on-slab" className={x.href ? 'underline' : undefined}>
                 {x.detail}
               </Text>
-            </View>
+            </Pressable>
           ))}
         </ScrollView>
       </View>
-      <View onLayout={(e) => (bandY.current = e.nativeEvent.layout.y)}>{children}</View>
-    </View>
+    </ScrollView>
   );
 }

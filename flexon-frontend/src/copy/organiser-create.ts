@@ -635,6 +635,7 @@ export const oc = {
       player_edit: 'Player changed',
       enquiry_read: 'Enquiry read',
       site_edit: 'FLEXON home changed',
+      ticker_edit: 'Sliding text changed',
     },
     keys: {
       name: 'Name',

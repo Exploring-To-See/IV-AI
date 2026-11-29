@@ -5,7 +5,7 @@ import { seedHistory } from './history';
 import { seedKolkata, seedPlayedTo21 } from './kolkata';
 import { seedLeague } from './league';
 import type { Seed } from './schema';
-import { seedSite } from './site';
+import { seedSite, seedSiteTicker } from './site';
 import { seedVenue } from './venue';
 
 export { SNAPSHOT_TIME, VENUE_TIME_ZONE, seedClock } from './clock';
@@ -28,5 +28,6 @@ export function buildSeed(now: Date): Seed {
   seedAlerts(builder);
   seedPlayedTo21(builder);
   seedSite(builder);
+  seedSiteTicker(builder);
   return builder.seed;
 }

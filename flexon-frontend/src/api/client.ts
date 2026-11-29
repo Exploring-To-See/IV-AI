@@ -184,7 +184,10 @@ import {
   ReorderBusinessesInputSchema,
   BusinessSchema,
   SiteHomeSchema,
+  SiteTickerSchema,
+  TickerSettingsSchema,
   UpdateBusinessInputSchema,
+  UpdateTickerSettingsInputSchema,
   UpdatePlayerInputSchema,
   UpdateSquadPlayerInputSchema,
   UpdateStreamsInputSchema,
@@ -764,6 +767,21 @@ export const apiSpec = {
     updateBusiness: write(UpdateBusinessInputSchema, BusinessSchema, organiser, ['play_status_locked']),
     /** Puts the four businesses in a new order (each key once) and answers the home. Logged (`site_edit`) and told on `site:home`. Safe to repeat. Organiser only. */
     reorderBusinesses: write(ReorderBusinessesInputSchema, SiteHomeSchema, organiser),
+    /**
+     * What the home's sliding text shows now (D-35), in the organiser's order: each message that is on and inside its
+     * start and end (by the backend's clock), and each automatic fact that is switched on, worked out from FLEXON PLAY's
+     * data (published tournaments only). `watch` names the tournaments to listen to. Anyone, no login.
+     */
+    getTicker: read(None, SiteTickerSchema, anyone),
+    /** The sliding text as the organiser set it: every message (on or off, any time) and every fact switch, in order. Organiser only. */
+    getTickerSettings: read(None, TickerSettingsSchema, organiser),
+    /**
+     * Saves the whole order of messages and fact switches and answers it. Each fact once, each message id once, at most
+     * 20 messages of 1 to 120 characters, an end after its start (`validation` naming the field, as `items.2.endsAt`).
+     * Logged (`ticker_edit`, before and after) and told on `site:home` (`ticker`). Safe to repeat: the same order is no
+     * change and logs nothing. Organiser only.
+     */
+    updateTickerSettings: write(UpdateTickerSettingsInputSchema, TickerSettingsSchema, organiser),
   },
 } as const satisfies Record<string, Record<string, MethodSpec>>;
 

@@ -8,7 +8,8 @@ import { eco, type ServicePillar } from '@/copy/eco';
 import { nameOf, type Business } from '@/features/home/broadcast';
 
 export type BusinessKey = Business['key'];
-export type BusinessInfo = { key: BusinessKey; title: string; line: string; status: Business['status']; short: string };
+/** `picture`: the organiser's picture of the business (its URL), or null for none (D-35: its view shows it). */
+export type BusinessInfo = { key: BusinessKey; title: string; line: string; status: Business['status']; short: string; picture: string | null };
 
 /** "FLEXON BUILDS" → "Builds": the word after FLEXON, in sentence case, for the enquiry choices. */
 export function shortOf(title: string): string {
@@ -25,13 +26,15 @@ const fallback = (key: BusinessKey): BusinessInfo => ({
   line: eco.pillars[key].line,
   status: key === 'play' ? 'active' : 'enquire',
   short: shortOf(eco.pillars[key].title),
+  picture: null,
 });
 
-export function businessesOf(list: readonly Pick<Business, 'key' | 'title' | 'line' | 'status'>[] | undefined): Record<BusinessKey, BusinessInfo> {
+type Row = Pick<Business, 'key' | 'title' | 'line' | 'status'> & { photo?: Business['photo'] };
+export function businessesOf(list: readonly Row[] | undefined): Record<BusinessKey, BusinessInfo> {
   const out = {} as Record<BusinessKey, BusinessInfo>;
   for (const key of KEYS) {
     const b = list?.find((x) => x.key === key);
-    out[key] = b ? { key, title: b.title, line: b.line, status: b.status, short: shortOf(b.title) } : fallback(key);
+    out[key] = b ? { key, title: b.title, line: b.line, status: b.status, short: shortOf(b.title), picture: b.photo?.url ?? null } : fallback(key);
   }
   return out;
 }

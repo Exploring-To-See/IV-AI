@@ -1,8 +1,9 @@
 /**
  * The FLEXON home's first screen on the web (D-33): a night match broadcast. The bar with the mark and its scorebug
- * strip (no logins, D-31), PLAY big with "Open now", the other businesses as the organiser set them, the ticker of
- * live facts from FLEXON PLAY with its Pause, then the page below (the enquiry band). Design:
- * `docs/design/directions/home-v4/home-v4.html` and its README.
+ * strip (no logins, D-31), PLAY big with "Open now", the other businesses as the organiser set them (each opens its
+ * own view, D-35), and the organiser's sliding text with its Pause. One screen that never scrolls (D-35): the bar,
+ * the four tiles and the ticker fill the viewport at every size. Design: `docs/design/directions/home-v4/home-v4.html`
+ * and its README.
  *
  * The first pass (the static export and hydration) is the final layout: the bar, four tile slots and the ticker
  * have their sizes before any data is in, so nothing below moves when it arrives (CLS). The "Serve" intro plays
@@ -10,32 +11,23 @@
  * After it: the picture loops (on screen only, never under reduced motion or Save-Data), the ticker's crawl and
  * the floodlight flicker, all stopped by Pause.
  */
-import { useRouter } from 'expo-router';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
-import type { ScrollViewInstance } from 'react-native';
+import { useRouter, type Href } from 'expo-router';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react';
 
 import { useHome } from '@/api/hooks';
-import { eco, type ServicePillar } from '@/copy/eco';
+import { eco } from '@/copy/eco';
 import { kit } from '@/copy/en';
 import { pillarHref } from '@/features/eco/EcoShell';
 import { ErrorState } from '@/features/play/shared/ui';
 import { broadcast, useReducedMotion } from '@/theme';
 import { Ball } from '@/ui';
 
-import { actionOf, nameOf, statusOf, tilesOf, type Business, type TickerItem } from './broadcast';
+import { actionOf, chipOf, nameOf, tilesOf, type Business, type TickerItem } from './broadcast';
 import { broadcastCss } from './broadcastCss';
 import { playIntro, sweep, type Intro } from './intro.web';
 import { firstStill, playableSrc, shippedOf } from './loops.web';
 import { useTicker } from './useTicker';
 
-export type BroadcastProps = {
-  /** An Enquire tile was chosen: the page opens the enquiry for that business. */
-  onEnquire: (pillar: ServicePillar) => void;
-  /** The page under the first screen (the enquiry band). */
-  children: ReactNode;
-  /** The page's scroller (native scrolls it to the enquiry; the web scrolls the band into view itself). */
-  scrollRef?: RefObject<ScrollViewInstance | null>;
-};
 
 type Phase = 'pending' | 'waiting' | 'intro' | 'settled';
 
@@ -119,8 +111,18 @@ function Loop({ src, poster, play }: { src: string; poster: string; play: boolea
   );
 }
 
-function Tile({ b, hero, loops, onEnquire }: { b: Business; hero: boolean; loops: boolean; onEnquire: (p: ServicePillar) => void }) {
+/** A click that the web app handles itself (not a new tab or window): `router.push` instead of a page load. */
+function useGo() {
   const router = useRouter();
+  return (href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    router.push(href as Href);
+  };
+}
+
+function Tile({ b, hero, loops }: { b: Business; hero: boolean; loops: boolean }) {
+  const go = useGo();
   const { tag, word } = nameOf(b.title);
   const action = actionOf(b);
   const label = eco.pillarLink(b.title, b.line, action);
@@ -146,32 +148,25 @@ function Tile({ b, hero, loops, onEnquire }: { b: Business; hero: boolean; loops
       </span>
     </>
   );
-  const go = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    router.push(pillarHref[b.key]);
-  };
-  // The whole tile is the target: one link or button over it, named with the title, the line and the action.
-  const act =
-    b.status === 'active' ? (
-      <a className="fx-act" href={href} aria-label={label} onClick={go} />
-    ) : b.status === 'enquire' && b.key !== 'play' ? (
-      <button type="button" className="fx-act" aria-label={label} onClick={() => b.key !== 'play' && onEnquire(b.key)} />
-    ) : null;
+  // The whole tile is the target: one link over it, named with the title, the line and the action. PLAY opens /play;
+  // BUILDS, EVENTS and VENUES open their own views, where the details and the enquiry form are (D-35).
+  const act = soon ? null : <a className="fx-act" href={href} aria-label={label} onClick={go(href)} />;
   const pill = soon ? null : (
     <span className="fx-pill" aria-hidden="true">
       {action}
       <Arrow />
     </span>
   );
-  const chips = (
+  // "Open now" and "Coming soon" only: an Enquire tile's button already says it (D-35).
+  const chip = chipOf(b.status);
+  const chips = chip ? (
     <div className="fx-chips">
       <span className={`fx-chip fx-chip--${b.status}`}>
         <i aria-hidden="true" />
-        {statusOf(b.status)}
+        {chip}
       </span>
     </div>
-  );
+  ) : null;
   return (
     <article
       className={`fx-tile fx-tile--${hero ? 'hero' : 'svc'}${soon ? ' fx-tile--soon' : ''}`}
@@ -230,7 +225,10 @@ function Tile({ b, hero, loops, onEnquire }: { b: Business; hero: boolean; loops
 }
 
 function Ticker({ items, paused, calm, crawl, onPause }: { items: TickerItem[]; paused: boolean; calm: boolean; crawl: boolean; onPause: () => void }) {
+  const go = useGo();
   const track = useRef<HTMLDivElement>(null);
+  // The crawl holds still under a mouse or while a link in it has the focus, so a message's link can be taken.
+  const [hold, setHold] = useState(false);
   const anim = useRef<Animation | null>(null);
   const signature = items.map((i) => `${i.key}:${i.detail}`).join('|');
   useEffect(() => {
@@ -247,22 +245,37 @@ function Ticker({ items, paused, calm, crawl, onPause }: { items: TickerItem[]; 
     };
   }, [crawl, signature]);
   useEffect(() => {
-    if (paused) anim.current?.pause();
+    if (paused || hold) anim.current?.pause();
     else anim.current?.play();
-  }, [paused, crawl, signature]);
+  }, [paused, hold, crawl, signature]);
   const list = (hidden: boolean) => (
     <ul className="fx-tick-list" aria-hidden={hidden ? 'true' : undefined}>
       {items.map((x) => (
-        <li key={x.key}>
-          <span className={`fx-tk fx-tk--${x.kind}`}>{x.title}</span>
-          <span>{x.detail}</span>
+        <li key={x.key} className={x.kind === 'message' ? 'fx-tick-msg' : undefined}>
+          {x.title ? <span className={`fx-tk fx-tk--${x.kind}`}>{x.title}</span> : null}
+          {x.href ? (
+            <a className="fx-tick-a" href={x.href} onClick={go(x.href)} tabIndex={hidden ? -1 : undefined} data-testid={hidden ? undefined : `ticker-link-${x.key}`}>
+              {x.detail}
+              <Arrow />
+            </a>
+          ) : (
+            <span>{x.detail}</span>
+          )}
         </li>
       ))}
     </ul>
   );
   const t = eco.home.ticker;
   return (
-    <section className="fx-tick" aria-label={t.label} data-testid="home-ticker">
+    <section
+      className="fx-tick"
+      aria-label={t.label}
+      data-testid="home-ticker"
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHold(true)}
+      onPointerLeave={() => setHold(false)}
+      onFocus={(e) => setHold(e.target instanceof HTMLAnchorElement)}
+      onBlur={() => setHold(false)}
+    >
       <span className="fx-tick-tag" aria-hidden="true">
         {t.tag}
       </span>
@@ -282,12 +295,11 @@ function Ticker({ items, paused, calm, crawl, onPause }: { items: TickerItem[]; 
   );
 }
 
-export function Broadcast({ onEnquire, children }: BroadcastProps) {
+export function Broadcast() {
   const home = useHome();
   const items = useTicker();
   const forced = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
-  const band = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>('pending');
   const [paused, setPaused] = useState(false);
   const [calm, setCalm] = useState(false);
@@ -406,11 +418,6 @@ export function Broadcast({ onEnquire, children }: BroadcastProps) {
     void Promise.all(anims.map((an) => an.finished)).finally(() => sweeping.current.delete(nm));
   };
 
-  const enquire = (p: ServicePillar) => {
-    band.current?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-    onEnquire(p);
-  };
-
   const settled = phase === 'settled';
   const still = calm || forced;
   const tiles = data ? tilesOf(data.businesses) : [];
@@ -449,7 +456,7 @@ export function Broadcast({ onEnquire, children }: BroadcastProps) {
             return (
               <li key={i} className={i === 0 ? 'fx-li-hero' : undefined}>
                 {b ? (
-                  <Tile b={b} hero={i === 0} loops={loops} onEnquire={enquire} />
+                  <Tile b={b} hero={i === 0} loops={loops} />
                 ) : (
                   <div className={`fx-tile fx-tile--${i === 0 ? 'hero' : 'svc'} fx-tile--empty`} aria-hidden={home.isError ? undefined : 'true'}>
                     {i === 0 && still0 ? (
@@ -471,9 +478,6 @@ export function Broadcast({ onEnquire, children }: BroadcastProps) {
         </ul>
         <Ticker items={items} paused={paused} calm={still} crawl={settled && !still} onPause={() => setPaused((p) => !p)} />
       </section>
-      <div ref={band} style={{ scrollMarginTop: 'var(--bar)' }}>
-        {children}
-      </div>
       {phase === 'waiting' || phase === 'intro' ? (
         <button type="button" className="fx-skip" data-testid="intro-skip" onClick={skipNow}>
           {eco.home.skipIntro}

@@ -1,5 +1,5 @@
 import { Link, useRouter } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import Svg, { Rect } from 'react-native-svg';
 
 import { useSession } from '@/api/hooks';
@@ -20,7 +20,7 @@ import {
 
 import { enquirable, useBusinesses, type BusinessInfo } from './businesses';
 import { Column, EcoShell, pillarClass } from './EcoShell';
-import { EnquiryForm, type EnquiryChoice } from './EnquiryForm';
+import { EnquiryForm } from './EnquiryForm';
 
 /** A solid fill in the pillar's court surround colour (the court art's own token), behind the header. */
 function PillarFill({ pillar }: { pillar: ServicePillar }) {
@@ -37,13 +37,28 @@ function PillarFill({ pillar }: { pillar: ServicePillar }) {
   );
 }
 
-/** The pillar's header: the title in the big condensed face on the pillar colour, its line, its court art. */
+/** The business's picture as the organiser set it on the home (D-35), or its court art where there is none. */
+function PillarPicture({ pillar, business, crop }: { pillar: ServicePillar; business: BusinessInfo; crop: 'full' | 'close' }) {
+  if (!business.picture) return <CourtTopDown pillar={pillar} crop={crop} margin={crop === 'full' ? 2 : undefined} motif={pillar} />;
+  return (
+    <Image
+      source={{ uri: business.picture }}
+      accessibilityIgnoresInvertColors
+      resizeMode="cover"
+      testID="pillar-picture"
+      className="absolute inset-0 h-full w-full"
+      style={{ opacity: business.status === 'coming_soon' ? 0.55 : 1 }}
+    />
+  );
+}
+
+/** The pillar's header: the title in the big condensed face on the pillar colour, its line, its picture. */
 function PillarHeader({ pillar, business }: { pillar: ServicePillar; business: BusinessInfo }) {
   return (
     <View testID="pillar-header" className="relative overflow-hidden">
       <PillarFill pillar={pillar} />
-      <View aria-hidden className="absolute bottom-0 right-0 top-0 hidden w-[36%] lg:flex">
-        <CourtTopDown pillar={pillar} crop="full" margin={2} motif={pillar} />
+      <View aria-hidden className="absolute bottom-0 right-0 top-0 hidden w-[36%] border-l-4 border-ball lg:flex">
+        <PillarPicture pillar={pillar} business={business} crop="full" />
       </View>
       <Column className="pb-8 pt-4 md:pb-12 md:pt-6 lg:pb-20">
         <Link href="/" asChild>
@@ -76,8 +91,8 @@ function PillarHeader({ pillar, business }: { pillar: ServicePillar; business: B
           {business.line}
         </Text>
       </Column>
-      <View aria-hidden className="relative h-[110px] md:h-[150px] lg:hidden">
-        <CourtTopDown pillar={pillar} crop="close" motif={pillar} />
+      <View aria-hidden className={cx('relative border-t-4 border-ball lg:hidden', business.picture ? 'h-[180px] md:h-[260px]' : 'h-[110px] md:h-[150px]')}>
+        <PillarPicture pillar={pillar} business={business} crop="close" />
       </View>
     </View>
   );
@@ -228,31 +243,18 @@ function Photos({ pillar }: { pillar: ServicePillar }) {
   );
 }
 
-/** The enquiry band: heading on the left from 1024, the form on the right, a muted court at its foot. */
-export function EnquiryBand({
-  pillar,
-  choose,
-  title,
-  sub,
-  flush = false,
-  testID = 'enquiry-band',
-}: {
-  pillar: ServicePillar | null;
-  /** The home's Enquire tiles: the business chosen (D-33). */
-  choose?: EnquiryChoice | null;
-  title: string;
-  sub: string;
-  /** Flush under what is above it (the home's ticker), with no light gap. */
-  flush?: boolean;
-  testID?: string;
-}) {
+/**
+ * The enquiry band of a business's view: heading on the left from 1024, the form on the right (set to this business)
+ * with the WhatsApp and call links, a muted court at its foot. It is no longer on the home (D-35).
+ */
+function EnquiryBand({ pillar, title, sub, testID = 'enquiry-band' }: { pillar: ServicePillar; title: string; sub: string; testID?: string }) {
   const { all, ready } = useBusinesses();
   // No business takes enquiries (all three Coming soon): no form to offer.
   if (ready && enquirable(all).length === 0) return null;
   return (
     <View
       testID={testID}
-      className={cx('relative overflow-hidden bg-slab pb-[150px] pt-10 md:pb-[200px] md:pt-14', !flush && 'mt-12 md:mt-16')}
+      className="relative mt-12 overflow-hidden bg-slab pb-[150px] pt-10 md:mt-16 md:pb-[200px] md:pt-14"
     >
       <CourtPerspective fit="band" muted />
       <Column className="gap-6 lg:flex-row lg:gap-12">
@@ -270,7 +272,7 @@ export function EnquiryBand({
           </Text>
         </View>
         <View className="lg:flex-1">
-          <EnquiryForm pillar={pillar} choose={choose} />
+          <EnquiryForm pillar={pillar} />
         </View>
       </Column>
     </View>

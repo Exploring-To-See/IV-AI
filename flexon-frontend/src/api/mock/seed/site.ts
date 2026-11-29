@@ -1,4 +1,6 @@
-import { type BusinessKey, MediaIdSchema, MediaSchema } from '../../../contract';
+import { type BusinessKey, MediaIdSchema, MediaSchema, TickerSettingsSchema } from '../../../contract';
+
+import { venueDate } from '../time';
 
 import type { Builder } from './builder';
 import { ORGANISER } from './people';
@@ -34,4 +36,25 @@ export function seedSite(b: Builder): void {
     seed.media.push(MediaSchema.parse({ id, purpose: 'site_photo', ownerId: business.key, mime: 'image/webp', bytes, width: 1024, height: 768, createdBy: ORGANISER.userId, createdAt: at }));
     seed.site.push({ ...business, photoId: id, actionLabel: null, updatedAt: at });
   }
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** "2026-10-18" → "18 Oct". */
+const dayMonth = (date: string) => `${Number(date.slice(8, 10))} ${MONTHS[Number(date.slice(5, 7)) - 1] ?? ''}`;
+
+/**
+ * The home's sliding text (D-35): every automatic fact on, in the order the home had them (D-33), then one message of
+ * the organiser's, from the seed's own facts: the day Diwali Doubles Bash 2026's entries close (its form's `closesAt`,
+ * 18 days after the matchday), linked to its page.
+ */
+export function seedSiteTicker(b: Builder): void {
+  const { seed } = b;
+  const diwali = seed.tournaments.find((t) => t.id === 'diwali');
+  const closes = seed.forms.find((f) => f.tournamentId === 'diwali')?.form.controls.closesAt;
+  const facts = (['live_courts', 'matches_today', 'upcoming', 'entries_open'] as const).map((fact) => ({ kind: 'fact' as const, fact, enabled: true }));
+  const message =
+    diwali && closes
+      ? [{ kind: 'message' as const, id: 'seed-diwali-entries', text: `${diwali.name}: entries close ${dayMonth(venueDate(closes, diwali.venue.timeZone))}`, link: { type: 'tournament' as const, tournamentId: diwali.id }, enabled: true, startsAt: null, endsAt: null }]
+      : [];
+  seed.siteTicker = TickerSettingsSchema.parse({ items: [...facts, ...message], updatedAt: null });
 }

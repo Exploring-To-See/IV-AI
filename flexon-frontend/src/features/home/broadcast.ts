@@ -1,6 +1,6 @@
 /**
  * What the FLEXON home's first screen shows (D-31, D-32, D-33), worked out from the API's answers: the tile
- * order, each business's name, status and button, and the ticker's facts. Pure: no reads, no clock.
+ * order, each business's name, status chip and button, and the ticker's items in words. Pure: no reads, no clock.
  */
 import type { OutputOf } from '@/api/hooks';
 import { eco } from '@/copy/eco';
@@ -8,8 +8,6 @@ import { play } from '@/copy/play';
 import { fee, roundName } from '@/features/play/shared/format';
 
 export type Business = OutputOf<'site', 'getHome'>['businesses'][number];
-type TournamentView = OutputOf<'tournaments', 'get'>;
-type MatchView = OutputOf<'matches', 'get'>;
 
 /** The first open business takes the big tile; the others follow in the organiser's order (D-33). */
 export function tilesOf<B extends Pick<Business, 'status'>>(list: readonly B[]): B[] {
@@ -27,58 +25,48 @@ export function nameOf(title: string): { tag: string | null; word: string } {
 
 export const statusOf = (status: Business['status']): string => eco.home.status[status];
 
+/**
+ * The chip a tile wears (D-35): "Open now" and "Coming soon". An Enquire tile wears none: its Enquire button says it.
+ * The home and the editor's preview both follow this.
+ */
+export const chipOf = (status: Business['status']): string | null => (status === 'enquire' ? null : statusOf(status));
+
 /** The tile's button: the organiser's own label, or the status's (D-31). */
 export const actionOf = (b: Pick<Business, 'key' | 'status' | 'actionLabel'>): string =>
   b.actionLabel ??
   (b.status === 'active' ? (b.key === 'play' ? eco.home.action.play : eco.home.action.active) : eco.home.action[b.status]);
 
-/** Whole calendar days from one venue date to another (`YYYY-MM-DD`). */
-export function daysBetween(from: string, to: string): number {
-  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
-}
+export type SiteTickerItem = OutputOf<'site', 'getTicker'>['items'][number];
+/** One item of the crawl, in words. A message may lead somewhere inside the web app (`href`). */
+export type TickerItem = { key: string; kind: 'event' | 'live' | 'message'; title: string | null; detail: string; href: string | null };
 
-export type TickerTournament = Pick<TournamentView, 'name' | 'status' | 'entryPhase' | 'liveMatchCount' | 'startsOn' | 'day'> & {
-  id: string;
-  venue: Pick<TournamentView['venue'], 'name'>;
-  places: Pick<TournamentView['places'], 'left' | 'isFull'>;
-  share: Pick<TournamentView['share'], 'feeFromPaise' | 'feeUnit'>;
-};
-export type TickerMatch = Pick<MatchView, 'status' | 'court' | 'categoryName' | 'round'> & { id: string; tournamentId: string };
-export type TickerItem = { key: string; kind: 'event' | 'live'; title: string; detail: string };
+/** Where a message's link goes: a view, or a tournament's page. */
+export const hrefOf = (link: Extract<SiteTickerItem, { type: 'message' }>['link']): string | null =>
+  link === null ? null : link.type === 'route' ? link.path : `/play/t/${link.tournamentId}`;
 
 /**
- * The ticker's facts, all from FLEXON PLAY's API: each live tournament (busiest first) with its day and venue,
- * the busiest one's live courts and how many of today's matches are played, then each upcoming tournament with
- * when it starts and, while entries are open, its fee and places. Nothing that was not read is said.
+ * The ticker's items in words (D-33, D-35), from `site.getTicker`, in the order it answers (the organiser's): each
+ * live tournament with its day and venue, its live courts, today's matches played, what is next and when, the
+ * tournaments open for entry with their fee and places, and the organiser's own messages. Nothing is added here.
  */
-export function tickerOf({
-  tournaments,
-  live,
-  today,
-  venueDate,
-}: {
-  tournaments: readonly TickerTournament[];
-  live: readonly TickerMatch[];
-  /** Today's matches of the busiest live tournament: played and in all. */
-  today: { done: number; of: number } | null;
-  venueDate: string | null;
-}): TickerItem[] {
+export function tickerOf(items: readonly SiteTickerItem[]): TickerItem[] {
   const t = eco.home.ticker;
-  const items: TickerItem[] = [];
-  const onNow = tournaments.filter((x) => x.status === 'live').sort((a, b) => b.liveMatchCount - a.liveMatchCount);
-  onNow.forEach((x, i) => {
-    items.push({ key: `t-${x.id}`, kind: 'event', title: x.name, detail: x.day ? t.day(play.day.ofEvent(x.day.number, x.day.of), x.venue.name) : x.venue.name });
-    for (const m of live.filter((m) => m.status === 'live' && m.tournamentId === x.id).sort((a, b) => a.court - b.court)) {
-      items.push({ key: `m-${m.id}`, kind: 'live', title: t.live, detail: t.court(m.court, m.categoryName, roundName(m.round)) });
+  return items.map((x): TickerItem => {
+    switch (x.type) {
+      case 'message':
+        return { key: `msg-${x.id}`, kind: 'message', title: null, detail: x.text, href: hrefOf(x.link) };
+      case 'live_event':
+        return { key: `t-${x.tournamentId}`, kind: 'event', title: x.name, detail: x.day ? t.day(play.day.ofEvent(x.day.number, x.day.of), x.venueName) : x.venueName, href: null };
+      case 'live_court':
+        return { key: `m-${x.matchId}`, kind: 'live', title: t.live, detail: t.court(x.court, x.categoryName, roundName(x.round)), href: null };
+      case 'matches_today':
+        return { key: `d-${x.tournamentId}`, kind: 'event', title: t.today, detail: t.played(x.done, x.of), href: null };
+      case 'upcoming':
+        return { key: `n-${x.tournamentId}`, kind: 'event', title: t.nextUp, detail: t.startsIn(x.name, x.startsInDays), href: null };
+      case 'entries_open': {
+        const price = x.feeFromPaise !== null && x.feeUnit ? fee(x.feeFromPaise, x.feeUnit) : null;
+        return { key: `e-${x.tournamentId}`, kind: 'event', title: t.entriesOpen, detail: `${x.name} · ${x.isFull ? t.full(price) : t.places(price, x.placesLeft)}`, href: null };
+      }
     }
-    if (i === 0 && today && today.of > 0) items.push({ key: `d-${x.id}`, kind: 'event', title: t.today, detail: t.played(today.done, today.of) });
   });
-  const next = tournaments.filter((x) => x.status === 'upcoming').sort((a, b) => a.startsOn.localeCompare(b.startsOn));
-  for (const x of next) {
-    items.push({ key: `n-${x.id}`, kind: 'event', title: t.nextUp, detail: venueDate ? t.startsIn(x.name, daysBetween(venueDate, x.startsOn)) : x.name });
-    if (x.entryPhase !== 'open') continue;
-    const price = x.share.feeFromPaise !== null && x.share.feeUnit ? fee(x.share.feeFromPaise, x.share.feeUnit) : null;
-    items.push({ key: `e-${x.id}`, kind: 'event', title: t.entriesOpen, detail: x.places.isFull ? t.full(price) : t.places(price, x.places.left) });
-  }
-  return items;
 }

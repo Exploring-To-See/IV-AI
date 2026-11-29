@@ -21,6 +21,14 @@ describe('businessesOf', () => {
     const all = businessesOf([row('play', 'FLEXON PLAY', 'active'), row('builds', 'FLEXON BUILDS', 'enquire'), row('events', 'FLEXON EVENTS', 'enquire', 'Leagues and corporate sports days.'), row('venues', 'FLEXON VENUES', 'coming_soon')]);
     expect(all.events.line).toBe('Leagues and corporate sports days.');
     expect(all.venues.status).toBe('coming_soon');
+    expect(all.events.picture).toBeNull();
+  });
+
+  it('takes the picture of each business (D-35: its view shows it)', () => {
+    const photo = { id: 'media-home-builds', url: '/assets/images/home/builds.webp' } as never;
+    const all = businessesOf([{ ...row('builds', 'FLEXON BUILDS', 'enquire'), photo }]);
+    expect(all.builds.picture).toBe('/assets/images/home/builds.webp');
+    expect(all.venues.picture).toBeNull();
   });
 });
 

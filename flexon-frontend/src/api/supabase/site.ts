@@ -2,7 +2,7 @@ import type { SiteApi } from '../client';
 
 import { NotImplemented } from './not-implemented';
 
-/** The FLEXON home's four businesses (D-31). */
+/** The FLEXON home's four businesses (D-31) and its sliding text (D-35). */
 export const site = {
   /**
    * Tables: `site_businesses` ordered by `position`, with each `photo_media_id`'s public URL from the `site-media`
@@ -27,5 +27,31 @@ export const site = {
    */
   reorderBusinesses: () => {
     throw new NotImplemented('site.reorderBusinesses');
+  },
+  /**
+   * RPC `site_ticker()` (security definer, stable): reads `site_ticker_items` in `position` order, keeps messages that
+   * are enabled and inside `starts_at` and `ends_at` by `now()`, and expands each enabled fact from published
+   * tournaments (`tournaments`, `matches`, the entries summary). Access: anyone (`execute` for `anon` and
+   * `authenticated`; the table itself is organiser only). Realtime: `site:home` (`ticker`), and each `watch`
+   * tournament's `tournament:{id}` channel.
+   */
+  getTicker: () => {
+    throw new NotImplemented('site.getTicker');
+  },
+  /**
+   * Table: `site_ticker_items` ordered by `position`, every row. Access: organiser role (`select` with
+   * `is_organiser()`). Realtime: `site:home` (`ticker`).
+   */
+  getTickerSettings: () => {
+    throw new NotImplemented('site.getTickerSettings');
+  },
+  /**
+   * RPC `update_site_ticker(items jsonb)` (security definer): checks the order (each fact once, messages unique, ends
+   * after starts), replaces the rows of `site_ticker_items` in one statement, and writes `audit_log` (`ticker_edit`,
+   * before and after) when anything changed. Access: organiser role (`is_organiser()`). Realtime: `site:home`
+   * (`ticker`, from the table's trigger).
+   */
+  updateTickerSettings: () => {
+    throw new NotImplemented('site.updateTickerSettings');
   },
 } satisfies SiteApi;

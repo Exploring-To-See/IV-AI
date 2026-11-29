@@ -134,6 +134,7 @@ export function createBuilder(now: Date) {
     audit: [],
     enquiries: [],
     site: [],
+    siteTicker: { items: [], updatedAt: null },
     media: [],
     mediaData: {},
     settings: {

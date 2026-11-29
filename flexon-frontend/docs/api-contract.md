@@ -4,7 +4,7 @@
 
 Every view of the web app reads and writes through one typed client, `ApiClient` (`src/api/client.ts`), with two adapters: the mock (in memory, seeded with the Kolkata data) and Supabase (a stub: every method signed and documented, none written yet). This file lists every method and realtime channel with its request and response shapes. The Zod schemas in `src/contract` are the source of truth; this file is generated from them, and a test fails when it is out of date.
 
-156 methods in 18 namespaces, 1 mock-only method, 7 realtime channel families, 350 schemas, 35 error codes.
+159 methods in 18 namespaces, 1 mock-only method, 7 realtime channel families, 359 schemas, 35 error codes.
 
 ## Conventions
 
@@ -591,6 +591,9 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
 | `site.getHome` | read | anyone | nothing | SiteHome |  |
 | `site.updateBusiness` | write | organiser | UpdateBusinessInput | Business | `play_status_locked` |
 | `site.reorderBusinesses` | write | organiser | ReorderBusinessesInput | SiteHome |  |
+| `site.getTicker` | read | anyone | nothing | SiteTicker |  |
+| `site.getTickerSettings` | read | organiser | nothing | TickerSettings |  |
+| `site.updateTickerSettings` | write | organiser | UpdateTickerSettingsInput | TickerSettings |  |
 
 - **`site.getHome`** The FLEXON home's four businesses in the organiser's order (D-31): name, one line, status, picture, action label. Anyone, no login.
   - Backend: Tables: `site_businesses` ordered by `position`, with each `photo_media_id`'s public URL from the `site-media` bucket. Access: anyone (`select` for `anon` and `authenticated`). Realtime: `site:home` (`home`).
@@ -598,6 +601,12 @@ Every view of the web app reads and writes through one typed client, `ApiClient`
   - Backend: RPC `update_site_business(key, title, line, status, photo_id, action_label)` (security definer): refuses a status other than `active` for `play` (`play_status_locked`, also a check constraint), checks the photo is a `site_photo` of the key, updates the row and writes `audit_log` (`site_edit`, before and after). Access: organiser role (`is_organiser()`). Realtime: `site:home` (`home`, from the table's trigger).
 - **`site.reorderBusinesses`** Puts the four businesses in a new order (each key once) and answers the home. Logged (`site_edit`) and told on `site:home`. Safe to repeat. Organiser only.
   - Backend: RPC `reorder_site_businesses(keys)` (security definer): sets `position` for the four keys in one statement (each key once) and writes `audit_log` (`site_edit`, the order before and after). Access: organiser role (`is_organiser()`). Realtime: `site:home` (`home`, from the table's trigger).
+- **`site.getTicker`** What the home's sliding text shows now (D-35), in the organiser's order: each message that is on and inside its start and end (by the backend's clock), and each automatic fact that is switched on, worked out from FLEXON PLAY's data (published tournaments only). `watch` names the tournaments to listen to. Anyone, no login.
+  - Backend: RPC `site_ticker()` (security definer, stable): reads `site_ticker_items` in `position` order, keeps messages that are enabled and inside `starts_at` and `ends_at` by `now()`, and expands each enabled fact from published tournaments (`tournaments`, `matches`, the entries summary). Access: anyone (`execute` for `anon` and `authenticated`; the table itself is organiser only). Realtime: `site:home` (`ticker`), and each `watch` tournament's `tournament:{id}` channel.
+- **`site.getTickerSettings`** The sliding text as the organiser set it: every message (on or off, any time) and every fact switch, in order. Organiser only.
+  - Backend: Table: `site_ticker_items` ordered by `position`, every row. Access: organiser role (`select` with `is_organiser()`). Realtime: `site:home` (`ticker`).
+- **`site.updateTickerSettings`** Saves the whole order of messages and fact switches and answers it. Each fact once, each message id once, at most 20 messages of 1 to 120 characters, an end after its start (`validation` naming the field, as `items.2.endsAt`). Logged (`ticker_edit`, before and after) and told on `site:home` (`ticker`). Safe to repeat: the same order is no change and logs nothing. Organiser only.
+  - Backend: RPC `update_site_ticker(items jsonb)` (security definer): checks the order (each fact once, messages unique, ends after starts), replaces the rows of `site_ticker_items` in one statement, and writes `audit_log` (`ticker_edit`, before and after) when anything changed. Access: organiser role (`is_organiser()`). Realtime: `site:home` (`ticker`, from the table's trigger).
 
 ### Mock only
 
@@ -771,6 +780,9 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 | `site.getHome` | yes | yes | yes | yes | yes |
 | `site.updateBusiness` | no | no | no | no | yes |
 | `site.reorderBusinesses` | no | no | no | no | yes |
+| `site.getTicker` | yes | yes | yes | yes | yes |
+| `site.getTickerSettings` | no | no | no | no | yes |
+| `site.updateTickerSettings` | no | no | no | no | yes |
 
 ## Realtime
 
@@ -864,11 +876,12 @@ Whether a role may call a method at all. "yes" still means the row rule in the m
 ### `site:home`
 
 - Who may listen: Anyone may listen (`select` for `anon` and `authenticated` on the topic `site:home`). Nobody may send.
-- Backend: Private channel. Broadcast from a trigger on `site_businesses` (`realtime.broadcast_changes`) after `site.updateBusiness` or `site.reorderBusinesses`.
+- Backend: Private channel. `home` from a trigger on `site_businesses` (`realtime.broadcast_changes`) after `site.updateBusiness` or `site.reorderBusinesses`; `ticker` from a trigger on `site_ticker_items` after `site.updateTickerSettings`.
 
 | Event | Payload |
 |---|---|
 | `home` | none |
+| `ticker` | none |
 
 ## Schemas
 
@@ -1028,7 +1041,7 @@ string
 #### `AuditAction`
 
 ```ts
-'match_call' | 'match_start' | 'scorer_takeover' | 'undo' | 'timeout' | 'confirm' | 'correct' | 'move' | 'walkover' | 'penalty' | 'retirement' | 'forfeit' | 'entry_approve' | 'entry_reject' | 'entry_withdraw' | 'entry_edit' | 'entry_add' | 'waitlist_promote' | 'refund_request' | 'refund' | 'payment_desk' | 'pin_reset' | 'court_change' | 'access_change' | 'owner_assign' | 'squad_change' | 'team_edit' | 'lineup_submit' | 'lineup_reject' | 'tournament_publish' | 'tournament_edit' | 'tournament_cancel' | 'entries_close' | 'entries_reopen' | 'draw_confirm' | 'draw_edit' | 'ties_generate' | 'tie_move' | 'schedule_publish' | 'results_publish' | 'settings_change' | 'announcement' | 'match_suspend' | 'match_resume' | 'call_extend' | 'check_in' | 'lineup_approve' | 'player_edit' | 'enquiry_read' | 'site_edit'
+'match_call' | 'match_start' | 'scorer_takeover' | 'undo' | 'timeout' | 'confirm' | 'correct' | 'move' | 'walkover' | 'penalty' | 'retirement' | 'forfeit' | 'entry_approve' | 'entry_reject' | 'entry_withdraw' | 'entry_edit' | 'entry_add' | 'waitlist_promote' | 'refund_request' | 'refund' | 'payment_desk' | 'pin_reset' | 'court_change' | 'access_change' | 'owner_assign' | 'squad_change' | 'team_edit' | 'lineup_submit' | 'lineup_reject' | 'tournament_publish' | 'tournament_edit' | 'tournament_cancel' | 'entries_close' | 'entries_reopen' | 'draw_confirm' | 'draw_edit' | 'ties_generate' | 'tie_move' | 'schedule_publish' | 'results_publish' | 'settings_change' | 'announcement' | 'match_suspend' | 'match_resume' | 'call_extend' | 'check_in' | 'lineup_approve' | 'player_edit' | 'enquiry_read' | 'site_edit' | 'ticker_edit'
 ```
 
 #### `AuditEntry`
@@ -3290,7 +3303,7 @@ string
 #### `SiteEvent`
 
 ```ts
-{ type: 'home' }
+{ type: 'home' } | { type: 'ticker' }
 ```
 
 #### `SiteHome`
@@ -3298,6 +3311,21 @@ string
 ```ts
 {
   businesses: Business[];
+}
+```
+
+#### `SiteTickerItem`
+
+```ts
+{ type: 'message'; id: TickerMessageId; text: string; link: TickerLink | null } | { type: 'live_event'; tournamentId: TournamentId; name: string; venueName: string; day: { number: number; of: number } | null } | { type: 'live_court'; tournamentId: TournamentId; matchId: MatchId; court: number; categoryName: string; round: Round } | { type: 'matches_today'; tournamentId: TournamentId; name: string; done: number; of: number } | { type: 'upcoming'; tournamentId: TournamentId; name: string; startsInDays: number } | { type: 'entries_open'; tournamentId: TournamentId; name: string; feeFromPaise: Paise | null; feeUnit: FeeUnit | null; placesLeft: number; isFull: boolean }
+```
+
+#### `SiteTicker`
+
+```ts
+{
+  items: SiteTickerItem[];
+  watch: TournamentId[];
 }
 ```
 
@@ -3518,6 +3546,45 @@ string
   squadMax: number;
   feeState: FeeState | null;
 }
+```
+
+#### `TickerFact`
+
+```ts
+'live_courts' | 'matches_today' | 'upcoming' | 'entries_open'
+```
+
+#### `TickerLink`
+
+```ts
+{ type: 'route'; path: TickerRoute } | { type: 'tournament'; tournamentId: TournamentId }
+```
+
+#### `TickerMessageId`
+
+```ts
+string
+```
+
+#### `TickerRoute`
+
+```ts
+'/play' | '/play/tournaments' | '/play/matches' | '/play/players' | '/play/rules' | '/builds' | '/events' | '/venues'
+```
+
+#### `TickerSettings`
+
+```ts
+{
+  items: TickerSlot[];
+  updatedAt: Instant | null;
+}
+```
+
+#### `TickerSlot`
+
+```ts
+{ kind: 'fact'; fact: TickerFact; enabled: boolean } | { kind: 'message'; id: TickerMessageId; text: string; link: TickerLink | null; enabled: boolean; startsAt: Instant | null; endsAt: Instant | null }
 ```
 
 #### `TieBreakOrder`
@@ -3929,6 +3996,14 @@ string
   teamId: TeamId;
   name?: string;
   crest?: Crest;
+}
+```
+
+#### `UpdateTickerSettingsInput`
+
+```ts
+{
+  items: TickerSlot[];
 }
 ```
 
