@@ -118,6 +118,31 @@ function audit(screen) {
     const imgs = Object.entries(r.screens).flatMap(([k, v]) => v.onImage.map((c) => k + ': ' + c));
     console.log(`\n${id}\n  errors: ${r.errors.length ? r.errors.join('\n    ') : 'none'}\n  clipped: ${clips.length ? '\n    ' + clips.join('\n    ') : 'none'}\n  contrast fails: ${fails.length ? '\n    ' + fails.join('\n    ') : 'none'}\n  lowest: ${Object.entries(r.screens).map(([k, v]) => k + ' ' + v.minContrast).join(', ')}\n  text on image/gradient without data-bg: ${imgs.length ? '\n    ' + imgs.join('\n    ') : 'none'}`);
   }
+  // The founder presentation, both builds: errors, sideways scroll, frames loaded; shots of index.html only.
+  if (!only.length) {
+    for (const f of ['index.html', 'index-inline.html']) {
+      for (const [w, h] of [[1440, 900], [390, 844]]) {
+        const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+        const page = await ctx.newPage();
+        const errs = [];
+        page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); });
+        page.on('pageerror', (e) => errs.push(e.message));
+        await page.goto('file://' + path.join(dir, f), { waitUntil: 'load' });
+        await page.waitForTimeout(2500);
+        const sideways = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+        const tag = `${f.replace('.html', '')}-${w}`;
+        if (!noShots && f === 'index.html') await page.screenshot({ path: path.join(out, `${tag}.png`), fullPage: w === 1440 });
+        await page.click('[data-mode="compare"]');
+        await page.waitForTimeout(2500);
+        let frames = 0;
+        for (const fr of page.frames().slice(1)) if (await fr.evaluate(() => !!document.querySelector('html[data-only] .frame')).catch(() => false)) frames += 1;
+        if (!noShots && f === 'index.html') await page.screenshot({ path: path.join(out, `${tag}-compare.png`) });
+        report[tag] = { errors: errs, sideways, framesLoaded: frames };
+        console.log(`${tag}: errors ${errs.length ? errs.join('; ') : 'none'}, sideways scroll ${sideways}, frames loaded ${frames}`);
+        await ctx.close();
+      }
+    }
+  }
   fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 1));
   await browser.close();
 })();

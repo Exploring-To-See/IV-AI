@@ -193,7 +193,7 @@ const css = String.raw`
 .sb-srv .b{width:24px;height:24px}
 .sb-srv .dots{display:flex;gap:4px}.sb-srv .dots i{width:8px;height:8px;border-radius:50%;background:var(--ball)}
 .mt-call{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--on-slab-2)}
-.mt-call b{font:900 40px/1 var(--f-d);color:#fff}
+.mt-call b{font:900 40px/1 var(--f-d);color:#fff;white-space:nowrap;margin-left:12px}
 .mt-act{display:flex;gap:10px;margin-top:14px}
 .sec{padding:18px 16px}
 .sec h2{font:900 32px/1 var(--f-d);margin-bottom:12px}

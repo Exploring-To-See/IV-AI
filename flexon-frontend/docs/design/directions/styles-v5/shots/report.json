@@ -1,4 +1,486 @@
 {
+ "style-1-original-plus": {
+  "errors": [],
+  "screens": {
+   "home": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.44,
+    "lowest": [
+     {
+      "label": ".t-line \"Tournaments, player profiles, registrati\"",
+      "ratio": 5.44,
+      "need": 4.5,
+      "size": 14
+     },
+     {
+      "label": ".t-nm \"EVENTS\"",
+      "ratio": 5.49,
+      "need": 3,
+      "size": 31
+     },
+     {
+      "label": ".t-line \"Tournament planning, leagues, competitio\"",
+      "ratio": 5.49,
+      "need": 4.5,
+      "size": 13
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Big Shoulders Display",
+     "Instrument Sans"
+    ]
+   },
+   "play": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.1,
+    "lowest": [
+     {
+      "label": ".gm \"5\"",
+      "ratio": 5.1,
+      "need": 4.5,
+      "size": 17
+     },
+     {
+      "label": ".livep \"Live\"",
+      "ratio": 5.57,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": ".bd \"3\"",
+      "ratio": 5.57,
+      "need": 4.5,
+      "size": 11
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Big Shoulders Display",
+     "Instrument Sans"
+    ]
+   },
+   "tournament": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.2,
+    "lowest": [
+     {
+      "label": ".lv \"Live\"",
+      "ratio": 5.2,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": ".lv \"Live\"",
+      "ratio": 5.2,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": ".lv \"Live\"",
+      "ratio": 5.2,
+      "need": 4.5,
+      "size": 13
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Big Shoulders Display",
+     "Instrument Sans"
+    ]
+   },
+   "match": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.1,
+    "lowest": [
+     {
+      "label": ".sb-g \"5\"",
+      "ratio": 5.1,
+      "need": 4.5,
+      "size": 15
+     },
+     {
+      "label": ".bd \"3\"",
+      "ratio": 5.57,
+      "need": 4.5,
+      "size": 11
+     },
+     {
+      "label": ".tab \"Home\"",
+      "ratio": 6.77,
+      "need": 4.5,
+      "size": 12
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Big Shoulders Display",
+     "Instrument Sans"
+    ]
+   },
+   "organiser": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.57,
+    "lowest": [
+     {
+      "label": ".cnt \"2\"",
+      "ratio": 5.57,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": ".bd \"2\"",
+      "ratio": 5.57,
+      "need": 4.5,
+      "size": 11
+     },
+     {
+      "label": ".gm \"5\"",
+      "ratio": 5.8,
+      "need": 4.5,
+      "size": 14
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Big Shoulders Display",
+     "Instrument Sans"
+    ]
+   },
+   "referee": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.61,
+    "lowest": [
+     {
+      "label": ".z-hint \"Tap if they won the rally\"",
+      "ratio": 5.61,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": "SMALL \"Serving, second server\"",
+      "ratio": 5.61,
+      "need": 4.5,
+      "size": 13.5
+     },
+     {
+      "label": ".z-who \"Aarav SenKabir MehtaServing, second serv\"",
+      "ratio": 6.78,
+      "need": 4.5,
+      "size": 17
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Big Shoulders Display",
+     "Instrument Sans"
+    ]
+   },
+   "home-desktop": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.44,
+    "lowest": [
+     {
+      "label": ".t-line \"Tournaments, player profiles, registrati\"",
+      "ratio": 5.44,
+      "need": 4.5,
+      "size": 17
+     },
+     {
+      "label": ".t-nm \"EVENTS\"",
+      "ratio": 5.49,
+      "need": 3,
+      "size": 64
+     },
+     {
+      "label": ".t-line \"Tournament planning, leagues, competitio\"",
+      "ratio": 5.49,
+      "need": 4.5,
+      "size": 14.5
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Big Shoulders Display",
+     "Instrument Sans"
+    ]
+   },
+   "match-desktop": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.1,
+    "lowest": [
+     {
+      "label": ".sb-g \"5\"",
+      "ratio": 5.1,
+      "need": 4.5,
+      "size": 15
+     },
+     {
+      "label": ".bd \"3\"",
+      "ratio": 5.57,
+      "need": 4.5,
+      "size": 11
+     },
+     {
+      "label": ".rn \"Home\"",
+      "ratio": 6.77,
+      "need": 4.5,
+      "size": 15
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Big Shoulders Display",
+     "Instrument Sans"
+    ]
+   }
+  }
+ },
+ "style-2-broadcast": {
+  "errors": [],
+  "screens": {
+   "home": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.35,
+    "lowest": [
+     {
+      "label": ".lt \"Live\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 14
+     },
+     {
+      "label": ".crawl-t \"FLEXON PLAY\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": ".c \"C1\"",
+      "ratio": 7.12,
+      "need": 4.5,
+      "size": 13
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Archivo"
+    ]
+   },
+   "play": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.35,
+    "lowest": [
+     {
+      "label": ".bd \"3\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 11
+     },
+     {
+      "label": "SMALL \"CT\"",
+      "ratio": 7.12,
+      "need": 4.5,
+      "size": 9.5
+     },
+     {
+      "label": "SMALL \"CT\"",
+      "ratio": 7.12,
+      "need": 4.5,
+      "size": 9.5
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Archivo"
+    ]
+   },
+   "tournament": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.35,
+    "lowest": [
+     {
+      "label": ".tag \"Live\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 12
+     },
+     {
+      "label": ".bd \"3\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 11
+     },
+     {
+      "label": "SMALL \"matches\"",
+      "ratio": 7.12,
+      "need": 4.5,
+      "size": 10.5
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Archivo"
+    ]
+   },
+   "match": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.35,
+    "lowest": [
+     {
+      "label": ".tag \"Live\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 12
+     },
+     {
+      "label": ".bd \"3\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 11
+     },
+     {
+      "label": ".r \"Game 2\"",
+      "ratio": 8.17,
+      "need": 4.5,
+      "size": 12
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Archivo"
+    ]
+   },
+   "organiser": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.35,
+    "lowest": [
+     {
+      "label": ".tag \"Live\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 12
+     },
+     {
+      "label": ".tag \"Live\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 12
+     },
+     {
+      "label": ".tag \"Live\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 12
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Archivo"
+    ]
+   },
+   "referee": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 7.12,
+    "lowest": [
+     {
+      "label": "SMALL \"2 left each\"",
+      "ratio": 7.12,
+      "need": 4.5,
+      "size": 11.5
+     },
+     {
+      "label": ".onl \"Online\"",
+      "ratio": 8.2,
+      "need": 4.5,
+      "size": 12
+     },
+     {
+      "label": "SPAN \"Aarav Sen, Kabir Mehta\"",
+      "ratio": 8.67,
+      "need": 4.5,
+      "size": 13
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Archivo"
+    ]
+   },
+   "home-desktop": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.35,
+    "lowest": [
+     {
+      "label": ".lt \"Live\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 14
+     },
+     {
+      "label": ".crawl-t \"FLEXON PLAY\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": ".l \"Live\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 13
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Archivo"
+    ]
+   },
+   "match-desktop": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.35,
+    "lowest": [
+     {
+      "label": ".tag \"Live\"",
+      "ratio": 5.35,
+      "need": 4.5,
+      "size": 12
+     },
+     {
+      "label": "SMALL \"CT\"",
+      "ratio": 7.12,
+      "need": 4.5,
+      "size": 9.5
+     },
+     {
+      "label": "SMALL \"CT\"",
+      "ratio": 7.12,
+      "need": 4.5,
+      "size": 9.5
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Archivo"
+    ]
+   }
+  }
+ },
  "style-3-club": {
   "errors": [],
   "screens": {
@@ -480,5 +962,25 @@
     ]
    }
   }
+ },
+ "index-1440": {
+  "errors": [],
+  "sideways": false,
+  "framesLoaded": 12
+ },
+ "index-390": {
+  "errors": [],
+  "sideways": false,
+  "framesLoaded": 12
+ },
+ "index-inline-1440": {
+  "errors": [],
+  "sideways": false,
+  "framesLoaded": 12
+ },
+ "index-inline-390": {
+  "errors": [],
+  "sideways": false,
+  "framesLoaded": 12
  }
 }

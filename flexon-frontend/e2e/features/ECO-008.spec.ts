@@ -16,6 +16,7 @@ test('ECO-008 The enquiry lives on the business views, not on the home', async (
   expect(fit.scroll).toBeLessThanOrEqual(fit.height);
   const tick = await page.getByTestId('home-ticker').boundingBox();
   expect(tick && tick.y + tick.height <= fit.height + 0.5).toBe(true);
+  await shoot(page, info, 'ECO-008', 'home-one-screen');
 
   // 2. Enquire on BUILDS opens /builds with the form set to Builds.
   await tapEnquire(page, 'builds');

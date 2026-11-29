@@ -322,7 +322,7 @@ const organiser = () => `${top('org')}<div class="body" data-scroll>
 <section class="nds"><h2>Up next</h2>${D.upNext.slice(0, 2).map((u) => `<div class="nd"><span><b>${u.t} · Court ${u.c}</b><small>${esc(u.a)} v ${esc(u.b)} · ${esc(u.cat)}</small></span></div>`).join('')}</section>
 </div>${nav('Today', [['clock', 'Today'], ['cal', 'Tournaments'], ['ticket', 'Entries'], ['gear', 'Setup']], { Entries: 2 })}`;
 
-const referee = () => `<div class="rf"><header class="rf-h"><span class="ib" aria-label="Close">${ic('plus', 'ic" style="transform:rotate(45deg)')}</span><span class="t"><b>Court 1</b><small>${esc(m1.cat)}, ${esc(m1.round)} · earlier game 11–5</small></span><span class="stk"><i></i>Online</span></header>
+const referee = () => `<div class="rf"><header class="rf-h"><span class="ib" aria-label="Close">${ic('plus', 'ic" style="transform:rotate(45deg)')}</span><span class="t"><b>Court 1</b><small>${esc(m1.round)} · earlier game 11–5</small></span><span class="stk"><i></i>Online</span></header>
 <div class="rz"><button class="zn a" aria-label="Rally to Sen / Mehta" data-bg="#2B44FF"><span><h2>Sen / Mehta</h2><span class="pl">Aarav Sen and Kabir Mehta</span><span class="stk">Serving · second server</span></span><span class="pts">6</span><span class="hint">Tap if they won the rally</span></button>
 <div class="call"><b>${m1.call}</b><small>Score call, game 2</small></div>
 <button class="zn b" aria-label="Rally to Rao / Nair" data-bg="#EFEFEA"><span><h2>Rao / Nair</h2><span class="pl">Vikram Rao and Arjun Nair</span><span class="pl" style="margin-top:10px;font-weight:800">Receiving</span></span><span class="pts">6</span><span class="hint">Tap if they won the rally</span></button></div>
