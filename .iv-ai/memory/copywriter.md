@@ -14,3 +14,6 @@
 - 2026-11-29: a title claim must hold for every case in the fact row: Hafele-Keating's west clocks gained, so "differently", never "slower" on a plane (F13).
 - 2026-11-29: read the pinned comment against the Part's own ending: Part 3 answers its "Kyun?" at 3.08, so "Part 2 mein jawaab hai" pointed the wrong way.
 - 2026-11-29: put both covers' accent phrases on the same title line (line 2) so one Ishu eye-line serves A and B.
+- 2026-11-30: a shared caption sentence must stay true for both covers: "Very, very slightly" is true for the head-vs-feet hook but overclaims after "Gravity slows time" (black holes), so qualify it ("On Earth, very, very slightly").
+- 2026-11-30: with a two-clause title, each cover can echo one clause; say which one the cover repeats and whether it sits inside the 40-character mobile cut before picking the last-frame cover.
+- 2026-11-30: when a fact row's source can't be re-opened, don't add wording to the row; back the title by logic from the row and the voiced line, and leave the row edit to the fact-checker.

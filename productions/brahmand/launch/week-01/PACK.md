@@ -26,7 +26,7 @@ Written 2026-11-07 IST, social strategist desk (nightly run); bridge lines and S
 | Part 1: Hawking's party that nobody came to | Sunday | Evening, 19:00 IST (proposed) | 109.98 s | The party nobody came to | Built: cover A and B (parts/ep01-part1/cover/), safe box passes |
 | Part 2: A moving clock runs slow | Monday | Evening, 19:00 IST (proposed) | 117.13 s | A moving clock runs slow | Built: cover A and B (parts/ep01-part2/cover/), safe box: see build-report.json |
 | Part 3: The proof: planes, clocks and muons | Tuesday | Evening, 19:00 IST (proposed) | 114.89 s | Clocks flew. Time changed. | Built: cover A and B (parts/ep01-part3/cover/), safe box: see build-report.json |
-| Part 4: Gravity slows time too | Wednesday | Evening, 19:00 IST (proposed) | 107.95 s | Your head ages faster | To build (designer): same cover.html template, same safe box |
+| Part 4: Gravity slows time too | Wednesday | Evening, 19:00 IST (proposed) | 107.95 s | Your head ages faster | Built: cover A and B (parts/ep01-part4/cover/), safe box: see build-report.json |
 | Part 5: Your phone runs on Einstein | Thursday | Evening, 19:00 IST (proposed) | 113.56 s | Your phone runs on Einstein | To build (designer): same cover.html template, same safe box |
 | Part 6: A ticket to the future | Friday | Evening, 19:00 IST (proposed) | 117.67 s | A ticket to the future | To build (designer): same cover.html template, same safe box |
 | Part 7: Back to the past? And you see the past every night | Saturday | Morning, 09:00 IST (proposed) | 109.78 s | Every star is old light | To build (designer): same cover.html template, same safe box |
@@ -307,7 +307,7 @@ Pinned comment: Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs
 | Post | Wednesday, Evening, 19:00 IST (proposed) |
 | File | 1080x1920, 107.95 s (106.95 s + 1 s cover) |
 | Cover / last frame | This Part's cover as the last frame |
-| Title (61 chars) | Your Head Ages Faster Than Your Feet (by Nanoseconds) \| Hindi |
+| Title (64 chars) | Gravity Slows Time: Your Head Ages Faster Than Your Feet \| Hindi |
 | Hashtags (3, max 3 shown) | #Gravity #Einstein #Shorts |
 | Related video | Part 1 Short (public by then). Saturday evening, once the long video is public: switch to the long video. |
 | AI disclosure | No (see section 3) |
@@ -337,16 +337,17 @@ Pinned comment: Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time 
 |---|---|
 | Post | Wednesday, Evening, 19:00 IST (proposed) |
 | File | the same 1080x1920 master, 107.95 s |
-| Cover | This Part's cover PNG, custom upload |
+| Cover | Default pending Ishan's answer to the Trial Reels question (IMPROVE.md section 6): cover A with caption A (the Part's frame-0 hook words). If he says yes, post A and B as two trials (parts/ep01-part4/cover/TITLES.md section 2); if an earlier Part's test has run, its winning style sets the default |
+| Trial variant (the other cover) | cover "GRAVITY SLOWS TIME"; caption first line "Gravity slows time. On Earth, very, very slightly. You won't feel it." |
 | Hashtags (5 of 5) | #gravity #einstein #physics #scienceinhindi #ivaibrahmand |
 | Link | No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set |
 | AI info label | AI info: On (see section 3) |
 | Share to Facebook toggle | Off (Facebook gets its own native upload) |
 | Comment keyword | None |
 
-Caption (396 chars):
+Caption (428 chars):
 ```
-Your head is older than your feet. Very, very slightly.
+Your head ages faster than your feet. On Earth, very, very slightly. You won't feel it.
 Clocks run faster higher up: NIST measured it with clocks just 33 cm apart.
 Over a lifetime the difference is a few hundred billionths of a second.
 Part 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.
@@ -368,9 +369,9 @@ Pinned comment: Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time 
 | AI info label | AI info: On (see section 3) |
 | Income | None claimed or planned |
 
-Caption (396 chars):
+Caption (428 chars):
 ```
-Your head is older than your feet. Very, very slightly.
+Your head ages faster than your feet. On Earth, very, very slightly. You won't feel it.
 Clocks run faster higher up: NIST measured it with clocks just 33 cm apart.
 Over a lifetime the difference is a few hundred billionths of a second.
 Part 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.

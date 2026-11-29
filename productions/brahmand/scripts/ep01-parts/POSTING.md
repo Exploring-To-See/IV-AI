@@ -148,7 +148,7 @@ Same method as Parts 1 and 2: both as trial Reels in the same hour, auto-share o
 
 ## Part 4 · 107 s · Wednesday
 
-**YouTube Shorts title:** Your Head Ages Faster Than Your Feet (by Nanoseconds) | Hindi
+**YouTube Shorts title:** Gravity Slows Time: Your Head Ages Faster Than Your Feet | Hindi
 Hinglish option: Aapka Sir Aapke Pairon Se Zyada Boodha Hai. Bahut Thoda, Par Sach
 
 **Description:**
@@ -167,9 +167,9 @@ Characters are fictional; voices are AI-generated.
 ```
 **Pinned comment:** Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
-**Instagram Reel caption:**
+**Instagram Reel caption** (the first line changes with the cover; see the Trial Reels test below):
 ```
-Your head is older than your feet. Very, very slightly.
+Your head ages faster than your feet. On Earth, very, very slightly. You won't feel it.
 Clocks run faster higher up: NIST measured it with clocks just 33 cm apart.
 Over a lifetime the difference is a few hundred billionths of a second.
 Part 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.
@@ -177,6 +177,14 @@ Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #gravity #einstein #physics #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** Your head ages faster
+
+**Instagram A/B with Trial Reels (needs Ishan's yes and an Instagram professional account):**
+| | Cover (designer, `../../parts/ep01-part4/cover/`) | Caption first line (the rest of the caption stays word for word the same) |
+|---|---|---|
+| A, the hook (frame-0 words) | YOUR HEAD AGES FASTER | Your head ages faster than your feet. On Earth, very, very slightly. You won't feel it. |
+| B, the rule behind it | GRAVITY SLOWS TIME | Gravity slows time. On Earth, very, very slightly. You won't feel it. |
+
+Same method as Parts 1 to 3: both as trial Reels in the same hour, auto-share off; at 24 h the winner needs at least 1.2× the other's views (our rule of thumb, not a platform figure), otherwise call it a tie and keep A. If an earlier Part's test has run by then, its winning style sets the default instead (topic or mechanism named: B; mystery or hook: A). Full steps: `../../parts/ep01-part4/cover/TITLES.md`.
 
 ---
 

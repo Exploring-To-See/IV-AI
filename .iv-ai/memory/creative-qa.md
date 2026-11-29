@@ -61,3 +61,6 @@
 - 2026-11-29: gen_parts.py ignores probe flags (`--help`) and writes in place; run it only in scratch, never to "check" it in the repo.
 - 2026-11-29: a cover's shared title size is set by its longest line, punctuation included ("TIME CHANGED." = 13 chars shrank A and B to 107 px).
 - 2026-11-29: a scratch cover rebuild needs productions/brahmand/brand/ (fonts) too; without it build.mjs hangs to its 60 s timeout.
+- 2026-11-30: a "frame-0 hook" label is a word claim: compare the cover with the `hook:` line and the spoken hook, not with the `cover:` line (Part 4 A says "ages faster", the hook says "is older").
+- 2026-11-30: mutate each new pack field (`trial_variant.cover`, `cover_text`) with `check-pack.mjs --pack <scratch copy>`; a field checked only for Devanagari drifts silently, and titles and captions have no em-dash rule.
+- 2026-11-30: with a two-clause title, time each clause's first said and shown second separately (Part 4: "gravity" about 7 s, "time dheema" about 24 s).
