@@ -272,13 +272,13 @@ function FeaturePlayer({ p }: { p: PlayerView }) {
       </View>
       <View className="mt-4 flex-row border-y border-slab-line">
         <View className="flex-1 py-2">
-          <StatTile onSlab label={play.home.matchesLabel} value={p.stats.played} />
+          <StatTile onSlab compact label={play.home.matchesLabel} value={p.stats.played} />
         </View>
         <View className="flex-1 border-l border-slab-line py-2 pl-3">
-          <StatTile onSlab label={play.home.wonLabel} value={p.stats.won} />
+          <StatTile onSlab compact label={play.home.wonLabel} value={p.stats.won} />
         </View>
         <View className="flex-1 border-l border-slab-line py-2 pl-3">
-          <StatTile onSlab label={play.home.winRateLabel} value={`${rate}%`} />
+          <StatTile onSlab compact label={play.home.winRateLabel} value={`${rate}%`} />
         </View>
       </View>
       <View className="mt-3 flex-row items-center justify-between">

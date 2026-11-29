@@ -182,6 +182,11 @@ export function DataSection({ onLayoutY }: SectionHook) {
             <StatTile label="Matches" value={41} onSlab />
             <StatTile label="Win rate" value="76%" onSlab highlight />
           </View>
+          <View className="mt-2 flex-row gap-2">
+            <StatTile label="Matches" value={42} onSlab compact />
+            <StatTile label="Won" value={32} onSlab compact />
+            <StatTile label="Win rate" value="78%" onSlab compact />
+          </View>
         </Specimen>
         <Specimen label="Avatar: blue, green, black; sizes; photo">
           <Wrap>

@@ -13,17 +13,19 @@ export type StatTileProps = {
   onSlab?: boolean;
   /** Draw the number in ball yellow (a rating). */
   highlight?: boolean;
+  /** In a row of three inside a card: no minimum width and less padding, so a phone fits all three. */
+  compact?: boolean;
   testID?: string;
 };
 
 /** One big number with its label: player stats, money totals. */
-export function StatTile({ label, value, note, noteTone = 'muted', onSlab = false, highlight = false, testID }: StatTileProps) {
+export function StatTile({ label, value, note, noteTone = 'muted', onSlab = false, highlight = false, compact = false, testID }: StatTileProps) {
   return (
     <View
       testID={testID}
       accessible
       accessibilityLabel={`${label}: ${value}${note ? `, ${note}` : ''}`}
-      className={cx('min-w-[120px] flex-1 p-4', onSlab ? 'bg-slab-2' : 'bg-surface')}
+      className={cx(compact ? 'min-w-0 flex-1 px-2 py-2' : 'min-w-[120px] flex-1 p-4', onSlab ? 'bg-slab-2' : 'bg-surface')}
     >
       <Text variant="meta" tone={onSlab ? 'on-slab-muted' : 'muted'}>
         {label}

@@ -57,13 +57,13 @@ export function AppBar({
     <View
       testID={testID}
       role="banner"
-      className="h-14 flex-row items-center gap-2.5 bg-slab px-4 md:px-6 lg:h-[60px] lg:px-8"
+      className="h-14 flex-row items-center gap-2 bg-slab px-3 md:gap-2.5 md:px-6 lg:h-[60px] lg:px-8"
     >
       <Pressable
         role="link"
         accessibilityLabel={kit.appBar.home(brandLabel)}
         onPress={onHome}
-        className="min-h-[44px] flex-row items-center gap-2"
+        className="min-h-[44px] flex-row items-center gap-1.5 md:gap-2"
       >
         <Ball size={26} />
         <Text
