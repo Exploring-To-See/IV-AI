@@ -151,15 +151,16 @@ export function CourtCard({
       </View>
       {free ? (
         onStart || onManage ? (
-          <View className="flex-row gap-2 px-3 pb-3">
+          // Side by side when both labels fit; on a narrow card Manage wraps under Start, so no label is cut.
+          <View className="flex-row flex-wrap gap-2 px-3 pb-3">
             {onStart ? (
-              <View className="min-w-0 flex-1">
+              <View className="grow">
                 <Button label={startLabel} accessibilityLabel={`${startLabel}, ${title}`} variant="yellow" size="sm" fullWidth onPress={onStart} />
               </View>
             ) : null}
             {onManage ? (
-              <View className={onStart ? undefined : 'min-w-0 flex-1'}>
-                <Button label={kit.court.manage} accessibilityLabel={`${kit.court.manage}, ${title}`} variant="outline" size="sm" fullWidth={!onStart} onPress={onManage} />
+              <View className={onStart ? 'grow' : 'min-w-0 flex-1'}>
+                <Button label={kit.court.manage} accessibilityLabel={`${kit.court.manage}, ${title}`} variant="outline" size="sm" fullWidth onPress={onManage} />
               </View>
             ) : null}
           </View>

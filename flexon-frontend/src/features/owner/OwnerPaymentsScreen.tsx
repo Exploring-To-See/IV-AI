@@ -14,7 +14,7 @@ import { InvoiceSheet } from '@/features/play/account/PaperSheets';
 import { Checkout } from '@/features/play/entry/Checkout';
 import { formatDate } from '@/lib/format';
 import { formatInr } from '@/lib/money';
-import { Button, Empty, Screen, SectionHead, Tag, Text, Toast, useHydrated } from '@/ui';
+import { Button, Empty, Screen, SectionHead, Tag, Text, Toast, ToastLayer, useHydrated } from '@/ui';
 
 import { OwnerReceiptSheet } from './OwnerReceiptSheet';
 import { OwnerGate } from './OwnerShell';
@@ -201,14 +201,14 @@ function PaymentsView() {
         ) : null}
       </Screen>
       {toast ? (
-        <View className="absolute bottom-4 left-4 right-4 items-center" pointerEvents="box-none">
+        <ToastLayer>
           <Toast
             message={toast.message}
             tone={toast.tone}
             onDismiss={() => setToast(null)}
             testID="payments-toast"
           />
-        </View>
+        </ToastLayer>
       ) : null}
     </View>
   );

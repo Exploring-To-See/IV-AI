@@ -247,6 +247,10 @@ ${WAIT} :is(.fx-rig){opacity:0}
   .fx-line{display:none}
   .fx-tile--hero .fx-body{gap:6px}
 }
+/* A phone under about 780 px tall (a framed web app, a short phone): the three smaller tiles drop their line first, so PLAY keeps its picture. */
+@media (max-width:${breakpoints.md - 1}px) and (max-height:779px){
+  .fx-tile--svc .fx-line{display:none}
+}
 @media ${SHORT}{
   .fx{overflow-y:auto}
   .fx-first,.fx-tiles{flex:0 0 auto}

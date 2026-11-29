@@ -26,7 +26,6 @@ test('ORG-HOME The organiser edits the FLEXON home and an open home updates with
   await expect(home.getByTestId('pillar-play')).toContainText('Tournaments, player profiles, registrations, live scores and rankings.');
   await expect(home.getByTestId('pillar-play')).toContainText('Enter PLAY');
   await expect(home.getByTestId('pillar-venues')).toContainText('Enquire');
-  await expect(home.getByTestId('enquiry-pillar-venues')).toBeVisible();
   expect(await homeOrder(home)).toEqual(['play', 'builds', 'events', 'venues']);
 
   // 2. Set-up, FLEXON home: the four businesses in order, each with its picture.
@@ -56,7 +55,10 @@ test('ORG-HOME The organiser edits the FLEXON home and an open home updates with
   // 4. EVENTS: a new line, counted as it is typed and shown in the preview; an over-long line is refused and announced.
   await page.getByTestId('home-edit-events').click();
   await expect(page.getByTestId('business-status').getByRole('radio')).toHaveText(['Open now', 'Taking enquiries', 'Coming soon']);
-  await expect(page.getByTestId('business-sheet')).toContainText('Visitors tap Enquire and get the enquiry form on the home, with this business chosen.');
+  await expect(page.getByTestId('business-sheet')).toContainText('Visitors tap the tile or Enquire and open its view, with the details and the enquiry form set to this business.');
+  // D-35: the preview follows the home: no status chip on an Enquire tile, its button says Enquire.
+  await expect(page.getByTestId('business-preview-chip')).toHaveCount(0);
+  await expect(page.getByTestId('business-preview-action')).toHaveText('Enquire');
   const line = page.getByTestId('business-line').locator('textarea');
   await line.fill('x'.repeat(150));
   await expect(page.getByTestId('business-line-count')).toHaveText('150 of 140 characters, 10 too many');
@@ -78,7 +80,9 @@ test('ORG-HOME The organiser edits the FLEXON home and an open home updates with
   // 5. VENUES: Coming soon. The preview and, after saving, the home say so, and the tile opens nothing.
   await page.getByTestId('home-edit-venues').click();
   await page.getByTestId('business-status').getByRole('radio', { name: 'Coming soon' }).click();
-  await expect(page.getByTestId('business-preview-action')).toHaveText('Coming soon');
+  // The preview follows the home (D-35): the Coming soon chip, and no button.
+  await expect(page.getByTestId('business-preview-chip')).toHaveText('Coming soon');
+  await expect(page.getByTestId('business-preview-action')).toHaveCount(0);
   await page.getByTestId('business-save').click();
   await expect(page.getByTestId('org-toast')).toContainText('Saved');
   await expect(page.getByTestId('home-status-venues')).toContainText('Coming soon');
@@ -86,10 +90,8 @@ test('ORG-HOME The organiser edits the FLEXON home and an open home updates with
   await expect(home.getByRole('link', { name: /^FLEXON VENUES\./ })).toHaveCount(0);
   await expect(home.getByRole('button', { name: /^FLEXON VENUES\./ })).toHaveCount(0);
   await expect(home.getByTestId('pillar-venues').locator('a, button')).toHaveCount(0);
-  // The edits reach every place a business appears (D-32): the enquiry form no longer offers VENUES ...
-  await expect(home.getByTestId('enquiry-pillar-venues')).toHaveCount(0);
-  await expect(home.getByTestId('enquiry-pillar-events')).toBeVisible();
-  // ... /venues says Coming soon with no form, /events has the new line, and the Play side rail drops VENUES.
+  // The edits reach every place a business appears (D-32): /venues says Coming soon with no form, /events has the
+  // new line and its enquiry form no longer offers VENUES, and the Play side rail drops VENUES.
   const visitor = await context.newPage();
   const visitorErrors = watchErrors(visitor);
   await visitor.goto('/venues');
@@ -99,6 +101,7 @@ test('ORG-HOME The organiser edits the FLEXON home and an open home updates with
   await evidence(visitor, info, 'ORG-HOME', 'venues-coming-soon');
   await visitor.goto('/events');
   await expect(visitor.getByTestId('pillar-line')).toHaveText(EVENTS_LINE);
+  await expect(visitor.getByTestId('enquiry-pillar-events')).toBeVisible();
   await expect(visitor.getByTestId('enquiry-pillar-venues')).toHaveCount(0);
   await visitor.goto('/play');
   await expect(visitor.getByTestId('play-shell')).toBeVisible();

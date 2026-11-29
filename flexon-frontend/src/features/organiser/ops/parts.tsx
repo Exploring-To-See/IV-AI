@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, View } from 'react-native';
 import type { ApiFailure } from '@/api/hooks';
 import { orgOps } from '@/copy/organiser-ops';
 import { formatTime } from '@/lib/format';
-import { Empty, Text, Toast, type ToastTone } from '@/ui';
+import { Empty, Text, Toast, ToastLayer, type ToastTone } from '@/ui';
 
 import { auditSentence, type AuditEntry } from './model';
 
@@ -25,9 +25,9 @@ export function useNotice() {
     return () => clearTimeout(t);
   }, [note]);
   const view = note ? (
-    <View pointerEvents="box-none" className="absolute bottom-4 left-0 right-0 items-center px-4">
+    <ToastLayer>
       <Toast key={note.id} message={note.message} tone={note.tone} onDismiss={() => setNote(null)} testID="org-toast" />
-    </View>
+    </ToastLayer>
   ) : null;
   return { show, view };
 }

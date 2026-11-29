@@ -1,8 +1,9 @@
+import { useEffect, useRef } from 'react';
 import { Pressable, View } from 'react-native';
 import type { CSSAnimationKeyframes } from 'react-native-reanimated';
 
 import { kit } from '@/copy/en';
-import { motion, useReducedMotion } from '@/theme';
+import { breakpoints, motion, useReducedMotion } from '@/theme';
 
 import { Icon, type IconName } from './art/Icon';
 import { cx } from './cx';
@@ -14,6 +15,12 @@ const rise: CSSAnimationKeyframes = {
   from: { transform: [{ translateY: 8 }], opacity: 0 },
   to: { transform: [{ translateY: 0 }], opacity: 1 },
 };
+
+/** How far up `ToastLayer` puts a toast: on phones over the tab bar (60 px and its hairline) with a gap; from lg there is none. */
+export const toastLift = (width: number) => (width >= breakpoints.lg ? 24 : 76);
+
+/** A toast with a close control and no action goes by itself after this long. */
+export const TOAST_MS = 6000;
 
 export type ToastTone = 'default' | 'ok' | 'live';
 
@@ -29,11 +36,21 @@ export type ToastProps = {
 };
 
 /**
- * A short confirmation on the dark slab. Announced politely. The screen decides
- * where it sits and when it goes; it never replaces doing the action.
+ * A short confirmation on the dark slab. Announced politely. It sits in a `ToastLayer`; with `onDismiss` and no
+ * action it goes by itself after `TOAST_MS`. It never replaces doing the action.
  */
 export function Toast({ message, tone = 'default', icon, actionLabel, onAction, onDismiss, testID }: ToastProps) {
   const reduced = useReducedMotion();
+  const dismiss = useRef(onDismiss);
+  useEffect(() => {
+    dismiss.current = onDismiss;
+  });
+  const timed = Boolean(onDismiss) && !actionLabel;
+  useEffect(() => {
+    if (!timed) return undefined;
+    const t = setTimeout(() => dismiss.current?.(), TOAST_MS);
+    return () => clearTimeout(t);
+  }, [timed, message]);
   const glyph: IconName | undefined = icon ?? (tone === 'ok' ? 'tick' : tone === 'live' ? 'warn' : undefined);
   return (
     <AnimatedView

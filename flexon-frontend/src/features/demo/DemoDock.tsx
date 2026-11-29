@@ -435,15 +435,24 @@ export function DemoDock({ where }: DemoDockProps) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const [open, setOpen] = useState(false);
-  if (
-    !hydrated ||
+  const shown =
+    hydrated &&
     dockPlacement({
       adapter: client.adapter,
       hasDemoHelper: demoCodeHint !== undefined,
       pathname,
-    }) !== where
-  )
-    return null;
+    }) === where;
+  // Below lg a toast spans the width over the tab bar, where the floating dock sits: ask `ToastLayer` to sit above it.
+  const lift = shown && where === 'float' && width < breakpoints.lg;
+  useEffect(() => {
+    if (!lift || typeof document === 'undefined') return undefined;
+    const root = document.documentElement;
+    root.style.setProperty('--toast-lift', '48px');
+    return () => {
+      root.style.removeProperty('--toast-lift');
+    };
+  }, [lift]);
+  if (!shown) return null;
 
   // A phone's scorer header holds the close control, the court and category, and the connection pill: there the
   // dock is the gear alone (44 px), so the referee's title is not squeezed by a demo-only control (REF-003).

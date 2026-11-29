@@ -106,6 +106,11 @@ describe('the mock adapter: every response', () => {
     expect((await must(api.site.getHome())).businesses).toHaveLength(4);
     expect((await must(api.site.updateBusiness({ key: 'venues', title: 'FLEXON VENUES', line: 'Venue listings, court discovery, bookings and venue partnerships.', status: 'coming_soon', photoId: 'media-home-venues' }))).status).toBe('coming_soon');
     expect((await must(api.site.reorderBusinesses({ keys: ['builds', 'play', 'events', 'venues'] }))).businesses[0]?.key).toBe('builds');
+    // D-35: the home's sliding text.
+    expect((await must(api.site.getTicker())).items.at(-1)).toMatchObject({ type: 'message', id: 'seed-diwali-entries' });
+    const ticker = await must(api.site.getTickerSettings());
+    expect(ticker.items).toHaveLength(5);
+    expect((await must(api.site.updateTickerSettings({ items: ticker.items.map((s) => (s.kind === 'fact' && s.fact === 'matches_today' ? { ...s, enabled: false } : s)) }))).updatedAt).not.toBeNull();
     expect((await must(api.audit.list({ action: 'move' }))).total).toBe(2);
     const board = await must(api.organiser.getDayBoard({}));
     expect([board.tournamentId, board.summary.played, board.summary.total, board.courts.map((c) => c.state)]).toEqual(['kol26', 19, 42, ['live', 'live', 'live', 'free']]);
@@ -329,6 +334,6 @@ describe('the mock adapter: every response', () => {
 
     expect(misfits).toEqual([]);
     expect([...specs.keys()].filter((id) => !succeeded.has(id))).toEqual([]);
-    expect(specs.size).toBe(157);
+    expect(specs.size).toBe(160);
   });
 });

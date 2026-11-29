@@ -43,6 +43,7 @@ export { Tabs, type TabItem, type TabsProps } from './Tabs';
 export { Badge, LivePill, LiveStatus, Tag, type BadgeProps, type LivePillProps, type LiveStatusProps, type TagProps, type TagTone } from './Tag';
 export { Text, type TextProps, type TextTone, type TextVariant } from './Text';
 export { Toast, type ToastProps, type ToastTone } from './Toast';
+export { ToastLayer } from './ToastLayer';
 export { TournamentTile, type DateStamp, type TileArt, type TournamentTileProps } from './TournamentTile';
 export { useHydrated } from './useHydrated';
 export { webStyle } from './webStyle';

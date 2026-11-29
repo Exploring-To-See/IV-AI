@@ -10,8 +10,8 @@ const facts = (page: import('@playwright/test').Page) =>
     .locator('.fx-tick-list:not([aria-hidden]) li')
     .evaluateAll((lis) => lis.map((li) => Array.from(li.children).map((c) => c.textContent ?? '')));
 
-// D-33: what is on now is the home's ticker, built from FLEXON PLAY's API (no invented numbers): the live tournament,
-// its live courts, today's matches played, and what is next with its entries.
+// D-33, D-35: what is on now is the home's ticker, built from FLEXON PLAY's API (no invented numbers): the live
+// tournaments and their live courts, today's matches played, what is next and its entries, then the organiser's message.
 test('NEW-005 The home shows what is on now, from the live API', async ({ page }, info) => {
   const errors = watchErrors(page);
   // 1. Kolkata Open 2026 is live: its day and venue, then its three live courts, then today's matches played.
@@ -28,8 +28,7 @@ test('NEW-005 The home shows what is on now, from the live API', async ({ page }
     ['Live', 'Court 2'],
     ['Live', 'Court 3'],
   ]);
-  expect(list[4]?.[0]).toBe('Today');
-  expect(list[4]?.[1]).toMatch(/^\d+ of \d+ matches played$/);
+  expect(list[at('Today')]?.[1]).toBe('19 of 42 matches played');
   // The ticker sits under the businesses, on the first screen.
   const tick = await ticker.boundingBox();
   const tiles = await page.getByTestId('pillars-list').boundingBox();
@@ -38,7 +37,9 @@ test('NEW-005 The home shows what is on now, from the live API', async ({ page }
 
   // 2. Next up: Diwali Doubles Bash 2026, with entries open: ₹1,400 per pair and 30 places left.
   expect(list[at('Next up')]?.[1]).toMatch(/^Diwali Doubles Bash 2026 · in \d+ days$/);
-  expect(list[at('Entries open')]).toEqual(['Entries open', '₹1,400 per pair · 30 places left']);
+  expect(list[at('Entries open')]).toEqual(['Entries open', 'Diwali Doubles Bash 2026 · ₹1,400 per pair · 30 places left']);
+  // The organiser's seeded message closes the order, from the seed's own date (D-35).
+  expect(list.at(-1)?.join('')).toMatch(/^Diwali Doubles Bash 2026: entries close \d{1,2} [A-Z][a-z]{2}$/);
 
   // 3. A desk entry to Diwali: the ticker reads 29 places left, without a reload.
   const org = await actor(page, 'organiser');
@@ -53,7 +54,7 @@ test('NEW-005 The home shows what is on now, from the live API', async ({ page }
     isPaidAtDesk: true,
   });
   await org.close();
-  await expect.poll(async () => (await facts(page)).find(([t]) => t === 'Entries open')?.[1], { timeout: 10_000 }).toBe('₹1,400 per pair · 29 places left');
+  await expect.poll(async () => (await facts(page)).find(([t]) => t === 'Entries open')?.[1], { timeout: 10_000 }).toBe('Diwali Doubles Bash 2026 · ₹1,400 per pair · 29 places left');
   // 4. Nothing live and nothing next: covered by src/features/home/broadcast.test.ts (tickerOf).
   expect(errors).toEqual([]);
 });

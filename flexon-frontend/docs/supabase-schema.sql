@@ -1031,7 +1031,7 @@ create table audit_log (
     'entries_close', 'entries_reopen', 'draw_confirm', 'draw_edit', 'ties_generate', 'tie_move',
     'schedule_publish', 'results_publish', 'settings_change', 'announcement', 'match_suspend',
     'match_resume', 'call_extend', 'check_in', 'lineup_approve', 'player_edit', 'enquiry_read',
-    'site_edit'
+    'site_edit', 'ticker_edit'
   )),
   tournament_id app_id,
   match_id app_id,
@@ -1101,6 +1101,58 @@ create table site_businesses (
 create trigger site_businesses_updated_at before update on site_businesses for each row execute function set_updated_at();
 -- TODO(engineer): an AFTER trigger broadcasts `home` on the site:home topic
 -- (realtime.broadcast_changes or realtime.send), as for matches.
+
+-- TickerSlotSchema (D-35): the home's sliding text, in `position` order: one
+-- row per automatic fact (each of the four once) and one per organiser
+-- message. Saved whole by update_site_ticker(items jsonb) (security definer:
+-- checks the order, replaces the rows in one statement, writes audit_log
+-- ticker_edit with before and after when anything changed). Organisers read
+-- the rows (site.getTickerSettings); anyone reads what the home shows through
+-- site_ticker() (security definer, stable; site.getTicker), which keeps the
+-- messages that are on and inside starts_at and ends_at by now(), expands each
+-- fact that is on from published tournaments, and drops a tournament link
+-- while that tournament is not published.
+create table site_ticker_items (
+  -- A fact's row is 'fact-<fact>'; a message's id is made by the editor.
+  id text primary key check (id ~ '^[a-z0-9_-]{4,60}$'),
+  -- Four facts and at most TICKER_MESSAGES_MAX (20) messages. Deferred, so a
+  -- reorder rewrites positions in one statement.
+  position smallint not null check (position between 1 and 24) unique deferrable initially deferred,
+  kind text not null check (kind in ('fact', 'message')),
+  fact text unique check (fact in ('live_courts', 'matches_today', 'upcoming', 'entries_open')),
+  -- TICKER_TEXT_MAX.
+  body text check (char_length(btrim(body)) between 1 and 120),
+  link_type text check (link_type in ('route', 'tournament')),
+  -- TickerRouteSchema: public views only.
+  link_path text check (link_path in ('/play', '/play/tournaments', '/play/matches', '/play/players', '/play/rules', '/builds', '/events', '/venues')),
+  link_tournament_id app_id references tournaments (id) on delete set null,
+  enabled boolean not null default true,
+  starts_at timestamptz,
+  ends_at timestamptz,
+  updated_at timestamptz not null default now(),
+  updated_by uuid references users (id) on delete set null,
+  check ((kind = 'fact') = (fact is not null)),
+  check ((kind = 'message') = (body is not null)),
+  check (kind = 'message' or (link_type is null and starts_at is null and ends_at is null)),
+  check (
+    (link_type is null and link_path is null and link_tournament_id is null)
+    or (link_type = 'route' and link_path is not null and link_tournament_id is null)
+    or (link_type = 'tournament' and link_path is null)
+  ),
+  check (ends_at is null or starts_at is null or ends_at > starts_at)
+);
+create trigger site_ticker_items_updated_at before update on site_ticker_items for each row execute function set_updated_at();
+-- The four facts, all on (D-35). The seed's own message (the day Diwali
+-- Doubles Bash 2026's entries close) is demo data, not part of the schema.
+insert into site_ticker_items (id, position, kind, fact) values
+  ('fact-live_courts', 1, 'fact', 'live_courts'),
+  ('fact-matches_today', 2, 'fact', 'matches_today'),
+  ('fact-upcoming', 3, 'fact', 'upcoming'),
+  ('fact-entries_open', 4, 'fact', 'entries_open');
+-- TODO(engineer): an AFTER statement trigger on site_ticker_items broadcasts
+-- `ticker` on the site:home topic, as site_businesses does `home`; write
+-- update_site_ticker(items jsonb) and site_ticker() as the stub describes, and
+-- grant execute on site_ticker() to anon and authenticated.
 
 -- =============================================================================
 -- Keeping derived columns in step
@@ -1339,6 +1391,7 @@ alter table razorpay_events enable row level security;
 alter table audit_log enable row level security;
 alter table enquiries enable row level security;
 alter table site_businesses enable row level security;
+alter table site_ticker_items enable row level security;
 
 -- Service-role-only tables get no policy at all, so no client role can read
 -- or write them: court_pins, court_pin_attempts, referee_sessions,
@@ -1445,6 +1498,11 @@ create policy media_read on media for select to anon, authenticated
 -- The FLEXON home (D-31): anyone reads it, only organisers change it.
 create policy site_businesses_read on site_businesses for select to anon, authenticated using (true);
 create policy site_businesses_write on site_businesses for update to authenticated
+  using (is_organiser()) with check (is_organiser());
+-- D-35: the rows are the organiser's (messages switched off or not started yet
+-- stay private); the public reads only the resolved list through site_ticker().
+create policy site_ticker_items_read on site_ticker_items for select to authenticated using (is_organiser());
+create policy site_ticker_items_write on site_ticker_items for all to authenticated
   using (is_organiser()) with check (is_organiser());
 
 -- ---------- organiser only ----------

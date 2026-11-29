@@ -75,7 +75,7 @@ async function sweep(page: Page, role: string, routes: readonly string[], width:
 }
 
 const VISITOR = ['/', '/builds', '/events', '/venues', '/play', '/play/matches', '/play/tournaments', '/play/players', '/play/t/kol26', '/play/match/m101', '/play/rules', '/play/login', '/organiser', '/ref', '/owner'];
-const ORGANISER = ['/organiser/today', '/organiser/board', '/organiser/t/kol26', '/organiser/new'];
+const ORGANISER = ['/organiser/today', '/organiser/board', '/organiser/t/kol26', '/organiser/new', '/organiser/setup/ticker'];
 const REFEREE = ['/ref/court/1'];
 const OWNER = ['/owner/tie', '/owner/lineup'];
 

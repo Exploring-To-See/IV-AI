@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 
 import type { ApiFailure } from '@/api/hooks';
 import { oc } from '@/copy/organiser-create';
-import { Empty, Icon, Text, Toast, cx, webStyle, type ToastTone } from '@/ui';
+import { Empty, Icon, Text, Toast, ToastLayer, cx, type ToastTone } from '@/ui';
 
 /** The page column: centred, the content width, the page gutters. */
 export function Page({
@@ -186,11 +186,7 @@ export function useNotice(): {
     [],
   );
   const notice = current ? (
-    <View
-      pointerEvents="box-none"
-      className="absolute bottom-20 left-4 right-4 z-50 items-center lg:bottom-6"
-      style={webStyle({ position: 'fixed' })}
-    >
+    <ToastLayer>
       <Toast
         key={current.key}
         testID="oc-notice"
@@ -198,7 +194,7 @@ export function useNotice(): {
         tone={current.tone}
         onDismiss={() => setCurrent(null)}
       />
-    </View>
+    </ToastLayer>
   ) : null;
   return { notice, show };
 }

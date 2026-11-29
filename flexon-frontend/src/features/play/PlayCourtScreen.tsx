@@ -4,7 +4,7 @@ import { ScrollView, View } from 'react-native';
 
 import { useApiQuery, useFollows } from '@/api/hooks';
 import { play } from '@/copy/play';
-import { Button, Empty, SectionHead, Text, Toast, useHydrated, webStyle } from '@/ui';
+import { Button, Empty, SectionHead, Text, Toast, ToastLayer, useHydrated } from '@/ui';
 
 import { useNotificationPermission } from './notifications';
 import { LiveMatchRow } from './shared/cards';
@@ -69,9 +69,9 @@ function NextOnCourt({ court }: { court: number }) {
         )}
       </View>
       {permission.notice ? (
-        <View className="absolute bottom-0 left-0 right-0 items-center" style={webStyle({ position: 'fixed', bottom: '96px' })}>
+        <ToastLayer>
           <Toast message={permission.notice} onDismiss={permission.dismiss} />
-        </View>
+        </ToastLayer>
       ) : null}
     </View>
   );

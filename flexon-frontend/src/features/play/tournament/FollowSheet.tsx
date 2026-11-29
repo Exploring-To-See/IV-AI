@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { useFollows } from '@/api/hooks';
 import { play } from '@/copy/play';
-import { Button, Checkbox, Sheet, Text, Toast, webStyle } from '@/ui';
+import { Button, Checkbox, Sheet, Text, Toast, ToastLayer } from '@/ui';
 
 import { useNotificationPermission } from '../notifications';
 import type { TournamentView } from '../shared/types';
@@ -119,7 +119,7 @@ export function FollowControl({ t }: { t: TournamentView }) {
         ) : null}
       </Sheet>
       {toast || permission.notice ? (
-        <View className="absolute bottom-24 left-4 right-4 z-50 items-center lg:bottom-8" style={webStyle({ position: 'fixed' })} pointerEvents="box-none">
+        <ToastLayer>
           <Toast
             testID="follow-toast"
             message={permission.notice ?? toast ?? ''}
@@ -129,7 +129,7 @@ export function FollowControl({ t }: { t: TournamentView }) {
               permission.dismiss();
             }}
           />
-        </View>
+        </ToastLayer>
       ) : null}
     </>
   );

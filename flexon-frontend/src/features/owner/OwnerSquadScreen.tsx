@@ -23,6 +23,7 @@ import {
   Tag,
   Text,
   Toast,
+  ToastLayer,
 } from '@/ui';
 
 import { OwnerGate } from './OwnerShell';
@@ -553,9 +554,9 @@ function SquadView() {
         {adding ? <AddSheet team={t} onClose={() => setAdding(false)} onDone={done} /> : null}
       </Screen>
       {toast ? (
-        <View className="absolute bottom-4 left-4 right-4 items-center" pointerEvents="box-none">
+        <ToastLayer>
           <Toast message={toast} tone="ok" onDismiss={() => setToast(null)} testID="squad-toast" />
-        </View>
+        </ToastLayer>
       ) : null}
     </View>
   );

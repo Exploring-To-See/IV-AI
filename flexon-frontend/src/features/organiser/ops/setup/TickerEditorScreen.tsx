@@ -204,9 +204,9 @@ function CrawlPreview({ items }: { items: TickerItem[] }) {
     return () => run.stop();
   }, [still, width, x]);
   const row = (hidden: boolean) => (
-    <View className="flex-row items-center" aria-hidden={hidden || undefined} onLayout={hidden ? undefined : (e) => setWidth(Math.round(e.nativeEvent.layout.width))}>
+    <View className="shrink-0 flex-row items-center" aria-hidden={hidden || undefined} onLayout={hidden ? undefined : (e) => setWidth(Math.round(e.nativeEvent.layout.width))}>
       {items.map((i) => (
-        <View key={i.key} className="flex-row items-center gap-2 px-3.5">
+        <View key={i.key} className="shrink-0 flex-row items-center gap-2 px-3.5">
           {i.title ? (
             <Text variant="label-strong" tone={i.kind === 'live' ? 'live-slab' : 'ball'}>
               {i.title}
@@ -232,7 +232,7 @@ function CrawlPreview({ items }: { items: TickerItem[] }) {
         </ScrollView>
       ) : (
         <View className="min-h-[46px] flex-1 justify-center overflow-hidden">
-          <Animated.View className="flex-row" style={{ transform: [{ translateX: x }] }}>
+          <Animated.View style={{ flexDirection: 'row', alignSelf: 'flex-start', transform: [{ translateX: x }] }}>
             {row(false)}
             {row(true)}
           </Animated.View>

@@ -70,6 +70,11 @@ test('the one-file artifact runs from a deep path under the artifact CSP', async
   const family = await page
     .getByTestId('flexon-home')
     .evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family));
+  // D-35: one screen, no enquiry band, and nothing scrolls (the artifact frame included).
+  await expect(page.getByTestId('enquiry-band')).toHaveCount(0);
+  const fit = await page.evaluate(() => ({ scroll: document.scrollingElement?.scrollHeight ?? 0, height: innerHeight, ticker: document.querySelector('[data-testid="home-ticker"]')?.getBoundingClientRect().bottom ?? Infinity }));
+  expect(fit.scroll).toBeLessThanOrEqual(fit.height);
+  expect(fit.ticker).toBeLessThanOrEqual(fit.height + 0.5);
   await shot(page, info, '1-home');
 
   // 2. Into Play, by the pillar.

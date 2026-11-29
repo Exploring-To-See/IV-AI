@@ -1156,9 +1156,12 @@
     ],
     "acceptance": [
       "1. Open /: four pillars are named FLEXON PLAY, FLEXON BUILDS, FLEXON EVENTS and FLEXON VENUES, each with its line as the FLEXON home has it (site.getHome); Play's seeded line reads \"Tournaments, player profiles, registrations, live scores and rankings.\" (D-32).",
-      "2. Activate each pillar in turn: the URL is /play, /builds, /events and /venues.",
-      "3. Each pillar link has an accessible name that includes its title and works with the keyboard.",
-      "4. Negative: the single word \"App\" appears nowhere on / (L-15)."
+      "2. PLAY wears the \"Open now\" chip and says Enter PLAY; BUILDS, EVENTS and VENUES say Enquire and wear no status chip, and \"Taking enquiries\" appears nowhere on / (D-35).",
+      "3. Activate each pillar in turn, by the whole tile or by its Enquire button: the URL is /play, /builds, /events and /venues (D-35).",
+      "4. Each of /builds, /events and /venues shows the business's title, line and picture as the FLEXON home has them, and the enquiry form with that business chosen.",
+      "5. Each pillar link has an accessible name that includes its title and works with the keyboard.",
+      "6. A business the organiser set to Coming soon wears the \"Coming soon\" chip, opens nothing, and its view says Coming soon with no form.",
+      "7. Negative: the single word \"App\" appears nowhere on / (L-15)."
     ],
     "status": "verified",
     "evidence": "docs/evidence/ECO-002/",
@@ -4174,6 +4177,37 @@
     "proposed": false
   },
   {
+    "id": "ORG-TICKER",
+    "view": "organiser",
+    "route": "/organiser/setup/ticker",
+    "title": "Setup: the organiser manages the home's sliding text (own messages with link and schedule, switches for the live facts, order), logged and live on the home",
+    "phase": 8,
+    "deps": [
+      "ORG-049",
+      "ORG-HOME",
+      "NEW-005"
+    ],
+    "acceptance": [
+      "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday. Log in at /organiser as organiser and open / in another tab of the same browser: the ticker shows the live facts and the seeded Diwali message.",
+      "2. Setup offers Sliding text; it opens /organiser/setup/ticker with the four automatic facts (live courts, matches played today, upcoming tournaments, entries open), all on, and the seeded message, each with a switch and move up and move down buttons of at least 44 px, and a live preview of the crawl.",
+      "3. Add message: type 121 characters; the count reads \"121 of 120 characters, 1 too many\" and Save announces \"Keep it to 120 characters.\". Type a shorter message, choose the link Live and recent matches, and Save: \"Saved\" shows, the message leads the list, and the home tab shows it without a reload.",
+      "4. Turn off Matches played today: the home tab no longer shows today's matches played, and still shows the other facts.",
+      "5. Move the new message down one place: the list and the home tab follow without a reload.",
+      "6. On the home tab press Pause and activate the message: /play/matches opens.",
+      "7. Recent changes and the activity log (test hook audit.list, action ticker_edit) hold the three changes.",
+      "8. Negative: a visitor, a player, a team owner and a referee are refused site.getTickerSettings and site.updateTickerSettings (unauthenticated or forbidden), and an end before its start, a text over 120 characters or a fact left out is refused with the field named (unit tests)."
+    ],
+    "status": "verified",
+    "evidence": "docs/evidence/ORG-TICKER/",
+    "owner": "flexon-ui-builder",
+    "source": [
+      "decision D-35",
+      "Ishan's marked screenshot, 28 Nov"
+    ],
+    "prototypeStatus": "missing",
+    "proposed": false
+  },
+  {
     "id": "ORG-057",
     "view": "organiser",
     "route": "/organiser/t/[id]",
@@ -5455,10 +5489,10 @@
     ],
     "acceptance": [
       "1. Reset the mock to the seed and freeze its clock at 12:10 PM on the matchday. Open /: the ticker names Kolkata Open 2026, Day 3 of 4, each live court with its match, and '19 of 42 matches played'.",
-      "2. The ticker names Diwali Doubles Bash 2026 with 'Entries open', ₹1,400 per pair and 30 places left.",
+      "2. The ticker names Diwali Doubles Bash 2026 with 'Entries open', ₹1,400 per pair and 30 places left, and the organiser's seeded message on when its entries close (D-35).",
       "3. Through the test hook add a desk entry to Diwali: the ticker shows 29 places left without a reload.",
       "4. Press Pause: the crawl, the picture loops and the floodlight flicker stop; press Play: they resume.",
-      "5. Every fact comes from the API; nothing is invented."
+      "5. Every fact comes from the API (site.getTicker); nothing is invented."
     ],
     "status": "verified",
     "evidence": "docs/evidence/NEW-005/",
@@ -6807,7 +6841,7 @@
     "id": "ECO-008",
     "view": "home",
     "route": "/",
-    "title": "FLEXON home enquiry band below the four businesses, with WhatsApp and call links",
+    "title": "Enquiry on the business views (no band on the home), with WhatsApp and call links (D-35)",
     "phase": 8,
     "deps": [
       "ECO-002",
@@ -6815,10 +6849,11 @@
       "NEW-005"
     ],
     "acceptance": [
-      "1. Open / and scroll below the four tiles: the only band is the enquiry band with the enquiry form, a WhatsApp link and a call link.",
-      "2. Enquire on a business tile scrolls to the form with that business chosen.",
-      "3. Send a valid enquiry for Venues: a confirmation shows and the organiser's enquiry list has it.",
-      "4. The WhatsApp link waits for the number from Ishan (fixme until then)."
+      "1. Open /: there is no enquiry band and no enquiry form, and the page does not scroll: the four tiles and the ticker are the whole page (D-35).",
+      "2. Activate Enquire on the BUILDS tile: /builds opens with the enquiry form set to Builds.",
+      "3. On /builds, send the empty form: an error shows on each required field and nothing is saved.",
+      "4. On /venues the form is set to Venues: send a valid enquiry; a confirmation shows and the organiser's enquiry list has it as Venues.",
+      "5. The WhatsApp and call links sit with the form on each business view and wait for the number from Ishan (fixme until then)."
     ],
     "status": "verified",
     "evidence": "docs/evidence/ECO-008/",
@@ -6827,7 +6862,8 @@
       "decision D-12",
       "research §4.3",
       "research §1.1",
-      "decision L-01"
+      "decision L-01",
+      "decision D-35"
     ],
     "prototypeStatus": "missing",
     "proposed": false

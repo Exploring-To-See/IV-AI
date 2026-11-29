@@ -99,22 +99,15 @@ function Loaded({
     >
       <Header t={t} />
       <Page className="mt-4">
-        <View className="-mx-4 overflow-hidden md:mx-0">
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerClassName="min-w-full px-4 md:px-0"
-          >
-            <View className="min-w-[540px] flex-1 md:min-w-full">
-              <Tabs
-                testID="org-tournament-tabs"
-                accessibilityLabel={oc.view.tabsLabel}
-                items={items}
-                value={tab}
-                onChange={(next) => router.setParams({ tab: next })}
-              />
-            </View>
-          </ScrollView>
+        {/* Tabs scrolls sideways itself below md, with a fade while there is more: no outer scroller hiding it. */}
+        <View className="-mx-4 md:mx-0">
+          <Tabs
+            testID="org-tournament-tabs"
+            accessibilityLabel={oc.view.tabsLabel}
+            items={items}
+            value={tab}
+            onChange={(next) => router.setParams({ tab: next })}
+          />
         </View>
         <View className="pt-2">
           {tab === 'overview' ? (

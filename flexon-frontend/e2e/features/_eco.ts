@@ -34,6 +34,13 @@ export async function settleHome(page: Page): Promise<void> {
 
 export const form = (page: Page) => page.getByTestId('enquiry-form');
 
+/** Taps a tile's Enquire button where a visitor sees it (the tile's one link lies over the whole tile, D-35). */
+export async function tapEnquire(page: Page, key: 'builds' | 'events' | 'venues'): Promise<void> {
+  const box = await page.getByTestId(`pillar-${key}`).locator('.fx-pill').boundingBox();
+  if (!box) throw new Error(`no Enquire button on ${key}`);
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+}
+
 export async function fillEnquiry(page: Page, v: Partial<EnquiryValues>): Promise<void> {
   const f = form(page);
   if (v.name !== undefined) await f.getByTestId('enquiry-name').locator('input').fill(v.name);

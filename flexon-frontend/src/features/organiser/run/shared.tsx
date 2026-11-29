@@ -3,13 +3,13 @@
  * loads every page, the loading, error and notice states, and the category picker.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useApiInfiniteQuery, useApiQuery, type ApiFailure, type OutputOf } from '@/api/hooks';
 import { isRated } from '@/contract';
 import { run } from '@/copy/organiser-run';
 import { pairName } from '@/lib/format';
-import { Chip, Empty, Icon, Text, Toast, cx, useHydrated, webStyle, type ToastTone } from '@/ui';
+import { Chip, ChipRow, Empty, Icon, Text, Toast, ToastLayer, cx, useHydrated, type ToastTone } from '@/ui';
 
 export type TournamentView = OutputOf<'tournaments', 'get'>;
 export type CategoryView = TournamentView['categories'][number];
@@ -86,23 +86,21 @@ export function useNotice(): { notice: ReactNode; show: (message: string, tone?:
   }, []);
   useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
   const notice = current ? (
-    <View pointerEvents="box-none" className="absolute bottom-4 left-4 right-4 z-50 items-center" style={webStyle({ position: 'fixed' })}>
+    <ToastLayer>
       <Toast key={current.key} testID="run-notice" message={current.message} tone={current.tone} onDismiss={() => setCurrent(null)} />
-    </View>
+    </ToastLayer>
   ) : null;
   return { notice, show };
 }
 
-/** The category picker: one pill for each category, with its count. Scrolls sideways on phones. */
+/** The category picker: one pill for each category, with its count. Scrolls sideways, with a fade at the edge, when the pills do not fit. */
 export function CategoryPicker({ categories, value, onChange, count }: { categories: readonly CategoryView[]; value: string | null; onChange: (id: string) => void; count?: (c: CategoryView) => string }) {
   return (
-    <View role="group" accessibilityLabel={run.categories} className="-mx-4 md:mx-0">
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2 px-4 md:flex-wrap md:px-0">
-        {categories.map((c) => (
-          <Chip key={c.id} testID={`run-cat-${c.id}`} label={c.name} note={count?.(c)} selected={c.id === value} onPress={() => onChange(c.id)} />
-        ))}
-      </ScrollView>
-    </View>
+    <ChipRow accessibilityLabel={run.categories}>
+      {categories.map((c) => (
+        <Chip key={c.id} testID={`run-cat-${c.id}`} label={c.name} note={count?.(c)} selected={c.id === value} onPress={() => onChange(c.id)} />
+      ))}
+    </ChipRow>
   );
 }
 

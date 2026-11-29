@@ -1,0 +1,484 @@
+{
+ "style-3-club": {
+  "errors": [],
+  "screens": {
+   "home": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 6.1,
+    "lowest": [
+     {
+      "label": ".mk-s \"The sports ecosystem\"",
+      "ratio": 6.1,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": "SPAN \"FLEXON\"",
+      "ratio": 6.1,
+      "need": 3,
+      "size": 27
+     },
+     {
+      "label": "P \"Tournaments, player profiles, registrati\"",
+      "ratio": 6.1,
+      "need": 4.5,
+      "size": 14
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Manrope"
+    ]
+   },
+   "play": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 4.93,
+    "lowest": [
+     {
+      "label": ".chip \"Live\"",
+      "ratio": 4.93,
+      "need": 4.5,
+      "size": 12.5
+     },
+     {
+      "label": ".chip \"Live\"",
+      "ratio": 4.93,
+      "need": 4.5,
+      "size": 12.5
+     },
+     {
+      "label": ".search \"Search tournaments and players\"",
+      "ratio": 5.63,
+      "need": 4.5,
+      "size": 14.5
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Manrope"
+    ]
+   },
+   "tournament": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.44,
+    "lowest": [
+     {
+      "label": ".day \"Sun29\"",
+      "ratio": 5.44,
+      "need": 4.5,
+      "size": 11.5
+     },
+     {
+      "label": "SPAN \"Overview\"",
+      "ratio": 5.63,
+      "need": 4.5,
+      "size": 13.5
+     },
+     {
+      "label": "SPAN \"Results\"",
+      "ratio": 5.63,
+      "need": 4.5,
+      "size": 13.5
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Manrope"
+    ]
+   },
+   "match": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 4.93,
+    "lowest": [
+     {
+      "label": ".chip \"Live\"",
+      "ratio": 4.93,
+      "need": 4.5,
+      "size": 12.5
+     },
+     {
+      "label": "SPAN \"Points won on serve\"",
+      "ratio": 5.63,
+      "need": 4.5,
+      "size": 12.5
+     },
+     {
+      "label": "SPAN \"Longest run of rallies\"",
+      "ratio": 5.63,
+      "need": 4.5,
+      "size": 12.5
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Manrope"
+    ]
+   },
+   "organiser": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 4.93,
+    "lowest": [
+     {
+      "label": ".chip \"Live\"",
+      "ratio": 4.93,
+      "need": 4.5,
+      "size": 12.5
+     },
+     {
+      "label": ".chip \"Live\"",
+      "ratio": 4.93,
+      "need": 4.5,
+      "size": 12.5
+     },
+     {
+      "label": ".chip \"Live\"",
+      "ratio": 4.93,
+      "need": 4.5,
+      "size": 12.5
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Manrope"
+    ]
+   },
+   "referee": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 4.72,
+    "lowest": [
+     {
+      "label": ".onl \"Online\"",
+      "ratio": 4.72,
+      "need": 4.5,
+      "size": 12.5
+     },
+     {
+      "label": "SMALL \"Score call, game 2\"",
+      "ratio": 5.63,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": ".hint \"Tap if they won the rally\"",
+      "ratio": 5.64,
+      "need": 4.5,
+      "size": 12.5
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Manrope"
+    ]
+   },
+   "home-desktop": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 6.1,
+    "lowest": [
+     {
+      "label": ".mk-s \"The sports ecosystem\"",
+      "ratio": 6.1,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": "SPAN \"FLEXON\"",
+      "ratio": 6.1,
+      "need": 3,
+      "size": 40
+     },
+     {
+      "label": "P \"Tournaments, player profiles, registrati\"",
+      "ratio": 6.1,
+      "need": 4.5,
+      "size": 16
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Manrope"
+    ]
+   },
+   "match-desktop": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 4.93,
+    "lowest": [
+     {
+      "label": ".chip \"Live\"",
+      "ratio": 4.93,
+      "need": 4.5,
+      "size": 12.5
+     },
+     {
+      "label": ".mh \"Kolkata Open 2026 · Men's doubles open\"",
+      "ratio": 5.63,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": ".mk-s \"PLAY\"",
+      "ratio": 6.1,
+      "need": 4.5,
+      "size": 13
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Manrope"
+    ]
+   }
+  }
+ },
+ "style-4-street": {
+  "errors": [],
+  "screens": {
+   "home": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.37,
+    "lowest": [
+     {
+      "label": "SMALL \"FLEXON\"",
+      "ratio": 5.37,
+      "need": 4.5,
+      "size": 11
+     },
+     {
+      "label": "H2 \"FLEXONVENUES\"",
+      "ratio": 5.37,
+      "need": 3,
+      "size": 30
+     },
+     {
+      "label": "P \"Venue listings, court discovery, booking\"",
+      "ratio": 5.37,
+      "need": 4.5,
+      "size": 12.5
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Figtree",
+     "Unbounded"
+    ]
+   },
+   "play": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.33,
+    "lowest": [
+     {
+      "label": ".stk \"Live · Day 3 of 4\"",
+      "ratio": 5.33,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": ".stk \"Live\"",
+      "ratio": 5.33,
+      "need": 4.5,
+      "size": 11
+     },
+     {
+      "label": ".bd \"3\"",
+      "ratio": 5.33,
+      "need": 4.5,
+      "size": 11
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Figtree",
+     "Unbounded"
+    ]
+   },
+   "tournament": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.33,
+    "lowest": [
+     {
+      "label": ".stk \"Live\"",
+      "ratio": 5.33,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": ".bd \"3\"",
+      "ratio": 5.33,
+      "need": 4.5,
+      "size": 11
+     },
+     {
+      "label": ".back \"Tournaments\"",
+      "ratio": 6.22,
+      "need": 4.5,
+      "size": 13.5
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Figtree",
+     "Unbounded"
+    ]
+   },
+   "match": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.33,
+    "lowest": [
+     {
+      "label": ".bd \"3\"",
+      "ratio": 5.33,
+      "need": 4.5,
+      "size": 11
+     },
+     {
+      "label": "H2 \"Sen / Mehta\"",
+      "ratio": 6.22,
+      "need": 3,
+      "size": 26
+     },
+     {
+      "label": ".pl \"Aarav Sen and Kabir Mehta\"",
+      "ratio": 6.22,
+      "need": 4.5,
+      "size": 13
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Figtree",
+     "Unbounded"
+    ]
+   },
+   "organiser": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.33,
+    "lowest": [
+     {
+      "label": ".stk \"Live\"",
+      "ratio": 5.33,
+      "need": 4.5,
+      "size": 11.5
+     },
+     {
+      "label": ".stk \"Live\"",
+      "ratio": 5.33,
+      "need": 4.5,
+      "size": 11.5
+     },
+     {
+      "label": ".stk \"Live\"",
+      "ratio": 5.33,
+      "need": 4.5,
+      "size": 11.5
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Figtree",
+     "Unbounded"
+    ]
+   },
+   "referee": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 6.22,
+    "lowest": [
+     {
+      "label": "H2 \"Sen / Mehta\"",
+      "ratio": 6.22,
+      "need": 3,
+      "size": 22
+     },
+     {
+      "label": ".pl \"Aarav Sen and Kabir Mehta\"",
+      "ratio": 6.22,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": ".pts \"6\"",
+      "ratio": 6.22,
+      "need": 3,
+      "size": 150
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Figtree",
+     "Unbounded"
+    ]
+   },
+   "home-desktop": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 5.33,
+    "lowest": [
+     {
+      "label": ".l \"Live\"",
+      "ratio": 5.33,
+      "need": 4.5,
+      "size": 10.5
+     },
+     {
+      "label": ".l \"Live\"",
+      "ratio": 5.33,
+      "need": 4.5,
+      "size": 10.5
+     },
+     {
+      "label": ".l \"Live\"",
+      "ratio": 5.33,
+      "need": 4.5,
+      "size": 10.5
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Figtree",
+     "Unbounded"
+    ]
+   },
+   "match-desktop": {
+    "clip": [],
+    "contrastFails": [],
+    "minContrast": 6.22,
+    "lowest": [
+     {
+      "label": "H2 \"Sen / Mehta\"",
+      "ratio": 6.22,
+      "need": 3,
+      "size": 34
+     },
+     {
+      "label": ".pl \"Aarav Sen and Kabir Mehta\"",
+      "ratio": 6.22,
+      "need": 4.5,
+      "size": 13
+     },
+     {
+      "label": ".pt \"6\"",
+      "ratio": 6.22,
+      "need": 3,
+      "size": 176
+     }
+    ],
+    "onImage": [],
+    "fonts": [
+     "Figtree",
+     "Unbounded"
+    ]
+   }
+  }
+ }
+}

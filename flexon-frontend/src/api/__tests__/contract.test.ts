@@ -81,7 +81,8 @@ describe('the client', () => {
   });
 
   it('pages every list that can grow', () => {
-    const paged = methods.filter(({ spec }) => 'items' in ((spec.output._zod.def as { shape?: object }).shape ?? {}));
+    // A page is `{ items, nextCursor, total }`; a bounded list that is not a page (the home's ticker, D-35) is not one.
+    const paged = methods.filter(({ spec }) => 'nextCursor' in ((spec.output._zod.def as { shape?: object }).shape ?? {}));
     expect(paged.length).toBeGreaterThan(15);
     for (const { id, spec } of paged) {
       const input = Object.keys((spec.input._zod.def as unknown as { shape: object }).shape);
