@@ -64,3 +64,5 @@
 - 2026-11-30: a "frame-0 hook" label is a word claim: compare the cover with the `hook:` line and the spoken hook, not with the `cover:` line (Part 4 A says "ages faster", the hook says "is older").
 - 2026-11-30: mutate each new pack field (`trial_variant.cover`, `cover_text`) with `check-pack.mjs --pack <scratch copy>`; a field checked only for Devanagari drifts silently, and titles and captions have no em-dash rule.
 - 2026-11-30: with a two-clause title, time each clause's first said and shown second separately (Part 4: "gravity" about 7 s, "time dheema" about 24 s).
+- 2026-12-01: a spoken "all sources in the description" is a claim: check every used fact row has a listed URL, not only the list count.
+- 2026-12-01: when a line moves between shots, check every row behind it, quote rows too (F4), not only the rows the desk names.

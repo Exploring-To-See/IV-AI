@@ -8,21 +8,26 @@
 # All on-screen text is English/Roman (Ishan, 27 Oct): labels, chips, hook text, pills, chapter titles, captions.
 
 # COLD | Cold open (long video only) | Cold open: one party, one big question
-## C.01 | Flash-forward montage | hold=0.3 | kit=globe-flight,cosmic-sky,phone-map | from=new
-V [MG] Three 3 to 4 s flash-forwards cut on IV-AI's three clauses, each a shot from later in the week: the two airliners looping the lit globe with clock icons (Part 3), cosmic-ray tracks raining over the town (Part 3), the phone map pin sliding off the road with "+10 km / day" (Part 5). No text on the flashes except the burned-in captions.
+# Cold open rewritten 1 Dec 2026 (hook-writer, RAYN order: result, objection, proof, sources, honest loop, story). Holds tuned so the cold open stays 26.45 s and nothing downstream moves.
+## C.01 | The result: future time travel is proven | hold=0.2 | kit=globe-flight,info-card | from=new
+V [MG] Frame 0 is the payoff from Part 3, no greeting or logo: the two airliners loop the lit globe, a clock icon riding each; IV-AI's voice over it. Chip "1971 · ATOMIC CLOCKS FLOWN ROUND THE WORLD" fades in on "साबित" (F12). No other text except the burned-in captions.
 R Long video only, no 9:16 version.
-IVAI[L,N]: घड़ियाँ, जो हवाई जहाज़ में दुनिया घूमकर लौटीं, और उनका टाइम बदल चुका था। कण, जिन्हें ज़मीन तक पहुँचना ही नहीं चाहिए था। और तुम्हारा फ़ोन, जो आइंस्टीन के बिना रोज़ भटक जाता।
-~ Ghadiyan jo *hawai jahaz* mein duniya ghoomkar lautin, aur unka time badal chuka tha. Kan jinhe zameen tak *pahunchna hi nahi* chahiye tha. Aur tumhara *phone*, jo Einstein ke bina roz bhatak jaata.
-## C.02 | The big question | hold=0.3 | kit=ticket,time-door,ishu | from=1.2
-V [MG] The "→ FUTURE" ticket flips to "← PAST" with a "?" stamp; the PAST door opens a crack (Part 6 and 7 assets). [CHAR] Ishu leans in, serious.
+IVAI[L,N]: फ़्यूचर में टाइम ट्रैवल, साबित हो चुका है।
+~ *Future* mein time travel *saabit* ho chuka hai.
+## C.02 | Filmi? No, measured | hold=0.2 | kit=ishu,ivai,globe-flight,phone-map,info-card | from=new
+V [CHAR] Ishu cuts in, one eyebrow up, sceptical. [MG] Then flash-forwards cut on IV-AI's clauses: the globe's two planes land and their clocks no longer match the ground clock (Part 3); the phone map pin sliding off the road with "+10 km / day" (Part 5). On "सोर्स" a small info card "SOURCES: IN THE DESCRIPTION" in the lower third for about 2 s.
 R Long video only.
-ISHU[L,N]: और सबसे बड़ा सवाल? क्या कोई पीछे जा सकता है?
-~ Aur sabse bada sawaal? Kya koi *peeche* ja sakta hai?
-## C.03 | Into the party, title card | hold=2.5 | kit=rooftop,ivai,party-room,title-card | from=1.2
-V [CHAR] IV-AI on the rooftop, talk pose; on "पार्टी" the frame dissolves into the empty party room. On the 2.5 s hold the title card "TIME TRAVEL: IS IT REAL?" builds with the BRAHMAND wordmark small (Roman lockup), ambient swell.
+ISHU[L,N]: सच में? या फ़िल्मी बात?
+~ Sach mein? Ya *filmi* baat?
+IVAI[L,N]: फ़िल्मी नहीं, नापी हुई। हवाई जहाज़ में घूमी घड़ियों का टाइम बदल गया। और तुम्हारा फ़ोन, आइंस्टीन के बिना रोज़ भटक जाता। सारे सोर्स, डिस्क्रिप्शन में।
+~ Filmi nahi, *naapi hui*. *Hawai jahaz* mein ghoomi ghadiyon ka time badal gaya. Aur tumhara *phone*, Einstein ke bina roz bhatak jaata. Saare *source* description mein.
+## C.03 | The past, honestly; into the party, title card | hold=2.5082 | kit=ticket,time-door,ishu,rooftop,ivai,party-room,title-card | from=1.2
+V [MG] The "→ FUTURE" ticket flips to "← PAST" with a "?" stamp; the PAST door stays shut (no crack: the video does not promise a way back). [CHAR] Ishu leans in, serious. Then IV-AI on the rooftop, talk pose; on "पार्टी" the frame dissolves into the empty party room. On the 2.5 s hold the title card "TIME TRAVEL: IS IT REAL?" builds with the BRAHMAND wordmark small (Roman lockup), ambient swell.
 R Long video only.
-IVAI[L,N]: चलो इशू, शुरू करते हैं एक पार्टी से, जिसमें कोई नहीं आया।
-~ Chalo Ishu, shuru karte hain ek *party* se, jismein *koi nahi aaya*.
+ISHU[L,N]: और पीछे जाना?
+~ Aur *peeche* jaana?
+IVAI[L,N]: उसका ईमानदार जवाब, आख़िर में। पहले, एक पार्टी, जिसमें कोई नहीं आया।
+~ Uska *imaandaar jawaab*, aakhir mein. Pehle, ek *party* jismein *koi nahi aaya*.
 
 # PART 1 | Hawking's party that nobody came to
 title: Hawking Threw a Party for Time Travellers. Nobody Came. | Time Travel, Part 1 | Hindi

@@ -32,7 +32,7 @@
   "gate_a_beat": "8.3",
   "source": "https://www.nbcnews.com/science/science-news/stephen-hawking-keeping-his-eyes-prize-nobel-prize-f832621 ; https://www.sciencealert.com/stephen-hawking-s-memorial-service-is-open-to-time-travellers",
   "status": "read (NBC News Cosmic Log, Alan Boyle, report from the pre-talk press Q&A at Seattle's Paramount Theater, Seattle Science Festival symposium; page shows no date, describes a Father's Day weekend visit; year 2012 rests on the ScienceAlert row and KUOW 16 Mar 2018 'in 2012, Hawking came to Seattle'). ScienceAlert not re-opened this run (permission prompt).",
-  "used": "1.01 (\"not a single guest came\"), 7.09 (long cut only)",
+  "used": "1.01 (\"not a single guest came\"), 7.09 (long cut only), C.03 (\"koi nahi aaya\")",
   "change": "The 2012 quote is now spoken only in the long cut; the Gate A line \"unke liye ye ek mazaakiya saboot tha...\" is cut. 16 Nov 2026: sources upgraded (primary found); claim wording tightened to what the opened pages state."
  },
  {
@@ -104,7 +104,7 @@
   "gate_a_beat": "3.1",
   "source": "https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html ; https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment",
   "status": "read",
-  "used": "3.01, 3.02, C.01",
+  "used": "3.01, 3.02, C.01 (chip), C.02",
   "change": "The US Naval Observatory comparison moved from the voice to an on-screen label."
  },
  {
@@ -113,7 +113,7 @@
   "gate_a_beat": "3.2",
   "source": "same as F12",
   "status": "read",
-  "used": "3.03, 3.05",
+  "used": "3.03, 3.05, C.02 (\"time badal gaya\")",
   "change": ""
  },
  {
@@ -257,7 +257,7 @@
   "gate_a_beat": "5.4",
   "source": "same as F25",
   "status": "read",
-  "used": "5.01, 5.06, C.01",
+  "used": "5.01, 5.06, C.02",
   "change": ""
  },
  {
@@ -284,7 +284,7 @@
   "gate_a_beat": "6.1",
   "source": "F12–F22 (all read)",
   "status": "verified by the experiments above",
-  "used": "1.05, 6.02",
+  "used": "1.05, 6.02, C.01",
   "change": "Trimmed wording in 6.02; same claim."
  },
  {

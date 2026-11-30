@@ -23,3 +23,6 @@
 - 2026-11-24: to turn two payoffs into one, let the curious character misread the hook; his wrong guess is the setup, its answer the turn into the real payoff.
 - 2026-11-24: re-point to the hook before the setup's answer lands; foreshadow a bigger payoff with a no-number line so the number still surprises.
 - 2026-11-24: test a ready-to-paste block on a scratch copy of the repo and report its exact Short length, so the later pack update is one number.
+- 2026-12-01: to change cold-open words with no ripple, keep the old total (words/2.45 + 0.3 per line + holds) by tuning the title-card hold; replace it with measured times at voicing.
+- 2026-12-01: say "saare source description mein" only after checking every used fact row has a URL in the description.
+- 2026-12-01: gen_parts.py checks kit ids only for non-cold shots; check cold-open kit ids against kit.json by hand.

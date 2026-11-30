@@ -7,3 +7,5 @@
 - 2026-11-24: count hook words with gen_parts.py words(), not by eye ("Tum har raat ateet dekhte ho" = 6 words, 2.45 s).
 - 2026-11-24: a "?" inside a *key* span stops chunks() splitting the sentence; keep "?" outside the span.
 - 2026-11-24: a spoken bridge must stay true for years: name where the long video is, not when, with a verb ("ek lambe video mein").
+- 2026-12-01: a long video's cold open says the title's result word for word in the first line (under 4 s), then the curious character voices the obvious doubt and it is answered in four words (RAYN order).
+- 2026-12-01: a visual can overpromise when the words don't (the PAST door opening a crack); keep visuals as honest as the lines.

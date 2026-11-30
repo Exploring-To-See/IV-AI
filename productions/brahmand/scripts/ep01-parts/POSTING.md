@@ -333,6 +333,7 @@ CHAPTERS
 
 SOURCES (we opened every link)
 - Hawking's party for time travellers, 28 June 2009 (Live Science): https://www.livescience.com/62562-stephen-hawking-interment-time-travelers.html
+- The party's balloons, champagne and nibbles (Euronews, 27 Jun 2023): https://euronews.com/culture/2023/06/28/culture-re-view-the-day-stephen-hawking-threw-a-time-traveller-party
 - Hawking: no guests was "experimental evidence that time travel is not possible" (BBC News, via RNZ): https://www.rnz.co.nz/news/top/357222/stephen-hawking-service-time-travellers-welcome
 - Hawking quotes, Seattle Science Festival 2012 (NBC News, Alan Boyle): https://www.nbcnews.com/science/science-news/stephen-hawking-keeping-his-eyes-prize-nobel-prize-f832621
 - Speed of light, exact value (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c
