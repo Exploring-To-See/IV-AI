@@ -11,6 +11,7 @@ import crypto from 'crypto';
 import { execFileSync } from 'child_process';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
+import { openStage, exitStageFailure } from '../kit/stage-ready.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const loadPlaywright = () => { try { return createRequire(path.join(ROOT, 'productions/brahmand/brand/src/package.json'))('playwright'); } catch { const g = execFileSync('npm', ['root', '-g'], { encoding: 'utf8', shell: process.platform === 'win32' }).trim(); return createRequire(path.join(g, 'noop.js'))('playwright'); } };
@@ -39,7 +40,8 @@ const url = `${base}/templates/brahmand-kit/kit/stage.html?part=${encodeURICompo
 async function session() {
   const page = await browser.newPage({ viewport: { width: 400, height: 300 } });
   page.on('pageerror', (e) => console.log('[page] error', e.message));
-  await page.goto(url); await page.waitForFunction(() => window.ready === true, null, { timeout: 600000 });
+  // Fails fast (exit 1, the cause and the part path) on the first page error or failed request before window.ready: kit/stage-ready.mjs.
+  await openStage(page, url, { part: rel(path.join(partDir, mod)), timeout: 600000 }).catch((e) => exitStageFailure(e, async () => { await browser.close(); server.close(); }));
   return page;
 }
 const md5 = (dataURL) => crypto.createHash('md5').update(Buffer.from(dataURL.split(',')[1], 'base64')).digest('hex');

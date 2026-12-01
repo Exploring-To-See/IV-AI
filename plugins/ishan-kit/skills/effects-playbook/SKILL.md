@@ -54,6 +54,12 @@ New techniques arrive through `link-learn` and `creator-study`. Add them in the 
 - **Rebuild:** each cutout as its own layer with a slow GSAP x/y/rotation drift (sine.inOut, 3 to 6 s); new pieces enter on the keyword.
 - **Use when:** voiceover reels made from stills or archive material.
 
+### Match cut on momentum
+- **Looks like:** one round thing spins or scales toward the viewer and, at the fastest point of the move, the picture cuts to a different round thing in the same place, still moving the same way; the eye doesn't register the cut.
+- **Seen in:** School of Motion, "Seamless Storytelling: The Power of Match Cuts in Animation" (schoolofmotion.com/blog/match-cuts, undated, read 2 Dec 2026): a twelve-frame move cut on frame six, the next shot picked up on frame seven, subject at the same position, shape matched across the cut. Method only.
+- **Rebuild:** shot A's move runs frames 0 to 11 on one ease; cut after frame 5. Key shot B so its frame 0 matches A's frame 6: same screen centre (`toScreen()` of both subjects in the Brahmand kit), similar size, same direction and speed of spin or scale; B finishes the move on the second half of the same ease. Line subjects up from projected centres and radii, not by eye; check the cut frame by frame at 540x960 before any final.
+- **Use when:** joining scenes or Parts through a shape that repeats (clock face to Earth to Saturn), or holding one thing constant while the backdrop jumps forward in time. Not for text, logos or UI (no-overshoot rule; type reads better on a plain cut).
+
 ## Text and captions
 
 ### One huge keyword, the rest small

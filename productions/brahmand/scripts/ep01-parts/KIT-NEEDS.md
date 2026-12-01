@@ -48,7 +48,7 @@ Rules for every asset (from the decision log and the style frame):
 | 35 | Time ticket (`ticket`) | 5.08 | 4 shots (5.08, 6.02, 6.07, C.03) | One-way ticket '→ FUTURE' that gets punched and flips to '← PAST' with a '?' stamp. | new | own work |
 | 36 | Lit rocket (`rocket`) | 6.01 | 3 shots (6.01, 6.05, 6.06) | Generic lit rocket (no agency marks) streaking past the starfield; twin silhouettes (Ishu and grey-haired twin). | new | own work |
 | 37 | Energy wall (`energy-wall`) | 6.06 | 1 shots (6.06) | Energy bar steepening toward the 'c' wall; the rocket never touches it. | new | own work |
-| 38 | Time door + wedding photo (`time-door`) | 6.07 | 3 shots (6.07, 7.03, C.03) | Door labelled PAST opening onto darkness; sepia illustrated wedding photo (fictional couple), flicker-out outline, loop arrow. | new | own work |
+| 38 | Time door + wedding photo (`time-door`) | 6.07 | 3 shots (6.07, 7.03, C.03) | Door labelled PAST: shut in C.03 (no crack), creaks open onto darkness in 6.07, Ishu's silhouette steps through it in 7.03; sepia illustrated wedding photo (fictional couple), flicker-out outline, loop arrow. | new | own work |
 | 39 | Wormhole funnels (`wormhole`) | 7.02 | 1 shots (7.02) | Two funnel mouths through a folded sheet of space with a giant 'IF'. | new | own work |
 | 40 | Stamp (`stamp`) | 7.04 | 1 shots (7.04) | Rubber-stamp effect: CONJECTURE (an educated guess, not proof). | new (info-card family) | own work |
 | 41 | Lit Sun (`sun`) | 7.05 | 3 shots (7.05, 7.08, O.01) | Shader Sun (or NASA/SDO image, credit NASA/SDO) with a photon leaving it and an 8.3 min timer; blink-out variant for the Episode 2 tease. | new (planet module variant) | own shader or NASA/SDO |

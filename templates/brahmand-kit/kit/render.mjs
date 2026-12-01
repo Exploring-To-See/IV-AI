@@ -9,6 +9,7 @@ import crypto from 'crypto';
 import { execFileSync } from 'child_process';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
+import { openStage, exitStageFailure } from './stage-ready.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 // Playwright is pinned in productions/brahmand/brand/src; without its node_modules, fall back to a global install.
@@ -47,8 +48,9 @@ const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--ena
 const page = await browser.newPage({ viewport: { width: 400, height: 300 } });
 page.on('console', (m) => { if (m.type() === 'error') console.log('[page]', m.text().slice(0, 300)); });
 page.on('pageerror', (e) => console.log('[page] error', e.message));
-await page.goto(`${base}/templates/brahmand-kit/kit/stage.html?part=${encodeURIComponent(rel(path.join(partDir, mod)))}&work=${encodeURIComponent(rel(path.join(partDir, 'work')))}&w=${W}&h=${H}`);
-await page.waitForFunction(() => window.ready === true, null, { timeout: 600000 });
+// Fails fast (exit 1, the cause and the part path) on the first page error or failed request before window.ready: kit/stage-ready.mjs.
+await openStage(page, `${base}/templates/brahmand-kit/kit/stage.html?part=${encodeURIComponent(rel(path.join(partDir, mod)))}&work=${encodeURIComponent(rel(path.join(partDir, 'work')))}&w=${W}&h=${H}`, { part: rel(path.join(partDir, mod)), timeout: 600000 })
+  .catch((e) => exitStageFailure(e, async () => { await browser.close(); server.close(); }));
 const total = await page.evaluate(() => window.total);
 const save = (file, dataURL) => fs.writeFileSync(file, Buffer.from(dataURL.split(',')[1], 'base64'));
 

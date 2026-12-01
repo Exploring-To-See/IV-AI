@@ -66,3 +66,6 @@
 - 2026-11-30: with a two-clause title, time each clause's first said and shown second separately (Part 4: "gravity" about 7 s, "time dheema" about 24 s).
 - 2026-12-01: a spoken "all sources in the description" is a claim: check every used fact row has a listed URL, not only the list count.
 - 2026-12-01: when a line moves between shots, check every row behind it, quote rows too (F4), not only the rows the desk names.
+- 2026-12-02: when a fail-fast rule has a grace window, test the harmless case with slow setup after it (a handled optional 404 then 3 s of setup); a fast setup hides the false positive.
+- 2026-12-02: put HEAD versions of the tools next to the new ones in the same scratch copy (render-old.mjs), so old and new runs share ROOT and inputs.
+- 2026-12-02: when timing a multi-session tool like determinism.mjs, set the cap above its total runtime (5 sessions x about 7 s); a 124 at 30 s can come from the cap, not a hang.
