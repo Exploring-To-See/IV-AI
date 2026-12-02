@@ -47,7 +47,7 @@ def sprite(n): return f"assets/img/td{(n * 7 + 2) % 12:02d}.png"
 
 # choreography: per player a list of moves (time, to_xy, face_at_end, walk_dur)
 P = {n: {"start": None, "moves": []} for n in range(1, 19)}
-GATHER = {n: (130 + ((n - 1) % 9) * 102, 1800 if n <= 9 else 1880) for n in range(1, 19)}
+GATHER = {n: (130 + ((n - 1) % 9) * 102, 1205 if n <= 9 else 1288) for n in range(1, 19)}
 for n in P: P[n]["start"] = (GATHER[n][0], 2050)   # off-frame below
 def move(n, at, to, face, d=1.1): P[n]["moves"].append([round(at, 3), [round(to[0], 1), round(to[1], 1)], face, d])
 
