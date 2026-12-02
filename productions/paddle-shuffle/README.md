@@ -12,7 +12,7 @@ A 9:16 rules explainer (~75 s) for Paddle Shuffle, Sunday 20 Dec 2026 at Breathe
 | `options/STORYBOARDS.md` | Gate 3 + 4: three directions (A Court Map, B Rule Cards, C 3D Arena), beat tables, shared voiceover |
 | `options/frames/` | Style-frame sources (`style-a.html`, `style-b.html`, `style-c.html` three.js); `?beat=N` renders a still |
 | `options/stills/`, `options/board-style-*.png` | 540×960 stills and one board per direction |
-| `decisions.md`, `ledger.md` | Decision log and paid-call ledger |
+| `build/` | The video: `src/make.py` builds `index.html` (HyperFrames) from `vo/vo.json` and `src/template.html`; `clips/` HeyGen film shots; `vo/` voice clips; `renders/` previews, `.srt` |
 
 Options page (private artifact): https://claude.ai/artifact/2Hsa3FC5Z1Bx4BiEFHocAv
 
@@ -28,6 +28,9 @@ Options page (private artifact): https://claude.ai/artifact/2Hsa3FC5Z1Bx4BiEFHoc
 | 2 Dec 2026 | Rebuild every asset from scratch: the first frames looked basic. Painted plates, players, props and keyframes generated in the poster's style; directions now A Broadcast Board (recommended), B Poster Comes Alive, C Animated Film | Ishan: "Recreate assets from scratch, looks unprofessional and basic" | Ishan |
 | 2 Dec 2026 | Video says ₹15,000 prize pool only, no per-place split | Ishan's answer | Ishan |
 | 2 Dec 2026 | Voice: HeyGen AI voice, English, one test line first | Ishan's answer | Ishan |
+| 2 Dec 2026 | Build Mix A + C: film shots (hook, walk-on, toss, prize) + broadcast-board scenes for the rules | Ishan's pick | Ishan |
+| 2 Dec 2026 | Voice: HeyGen Reyansh (Dynamic & Punchy, en-IN), 13 clips, one per beat | Energetic sports read; test line checked first | IV-AI |
+| 2 Dec 2026 | Preview is voice-only: no music until a licensed bed is chosen (music-sourcing rule 3) | HeyGen catalogue licence outside HeyGen not confirmed | IV-AI, asking Ishan |
 | 2 Dec 2026 | HyperFrames and paid credits approved for this production | Ishan: "u can use hyperframe and credits if needed" | Ishan |
 
 ## Paid-call ledger
@@ -43,4 +46,8 @@ Options page (private artifact): https://claude.ai/artifact/2Hsa3FC5Z1Bx4BiEFHoc
 | 2 Dec 2026 | HeyGen create_image | Walk-on keyframe ×2 | 6 credits | Used `key-walkon-b` |
 | 2 Dec 2026 | HeyGen create_image | Coin-toss keyframe | 3 credits | Used |
 
-HeyGen balance before: 786 premium credits; image calls charged 36 web credits in total.
+| 2 Dec 2026 | HeyGen create_speech | Test line v01 + 12 voice clips (Reyansh) | in premium total below | All used |
+| 2 Dec 2026 | HeyGen image_to_video (1080p) | Walk-on 6 s (test shot), then establishing 7 s, coin toss 5 s, prize 5 s | in premium total below | All four first takes used |
+| 2 Dec 2026 | Adobe Photoshop generative expand | Poster to 9:16 | 1 Adobe call | Used on the date beat and end card |
+
+HeyGen premium credits: 786 before, 718 after the four film shots and the voice (68 used). Image calls charged 36 web credits on top.

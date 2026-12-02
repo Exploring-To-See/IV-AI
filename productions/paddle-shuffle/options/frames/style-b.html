@@ -46,4 +46,5 @@ if (beat === 3) {
     <div class="ps" style="position:absolute;top:440px;left:0;right:0;text-align:center;font-size:84px"><span class="y">Prize pool</span></div>
     <div class="pcap" style="top:1400px;font-size:62px">Play everyone.<br><span class="y">Top of the final 18 wins.</span></div>`;
 }
+if (new URLSearchParams(location.search).get("notext")) document.querySelectorAll(".ps,.pcap").forEach(e => e.remove());
 </script></body></html>

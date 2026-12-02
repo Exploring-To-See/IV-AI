@@ -1,0 +1,122 @@
+{
+ "total": 89.072,
+ "scenes": [
+  {
+   "id": "hook",
+   "kind": "film",
+   "vo": "v01",
+   "start": 0.0,
+   "dur": 6.552,
+   "voStart": 0.25,
+   "caps": true
+  },
+  {
+   "id": "date",
+   "kind": "board",
+   "vo": "v02",
+   "start": 6.552,
+   "dur": 6.498,
+   "voStart": 6.802,
+   "caps": false
+  },
+  {
+   "id": "route",
+   "kind": "board",
+   "vo": "v03",
+   "start": 13.05,
+   "dur": 10.337,
+   "voStart": 13.3,
+   "caps": true
+  },
+  {
+   "id": "draw",
+   "kind": "board",
+   "vo": "v04",
+   "start": 23.387,
+   "dur": 7.325,
+   "voStart": 23.637,
+   "caps": true
+  },
+  {
+   "id": "walkon",
+   "kind": "film",
+   "vo": "v05",
+   "start": 30.712,
+   "dur": 5.075,
+   "voStart": 30.962,
+   "caps": true
+  },
+  {
+   "id": "toss",
+   "kind": "film",
+   "vo": "v06",
+   "start": 35.787,
+   "dur": 4.868,
+   "voStart": 36.037,
+   "caps": true
+  },
+  {
+   "id": "example",
+   "kind": "board",
+   "vo": "v07",
+   "start": 40.655,
+   "dur": 12.088,
+   "voStart": 40.905,
+   "caps": true
+  },
+  {
+   "id": "streak",
+   "kind": "board",
+   "vo": "v08",
+   "start": 52.743,
+   "dur": 4.562,
+   "voStart": 52.993,
+   "caps": true
+  },
+  {
+   "id": "score",
+   "kind": "board",
+   "vo": "v09",
+   "start": 57.305,
+   "dur": 9.125,
+   "voStart": 57.555,
+   "caps": true
+  },
+  {
+   "id": "rank",
+   "kind": "board",
+   "vo": "v10",
+   "start": 66.43,
+   "dur": 5.556,
+   "voStart": 66.68,
+   "caps": true
+  },
+  {
+   "id": "seed",
+   "kind": "board",
+   "vo": "v11",
+   "start": 71.986,
+   "dur": 6.652,
+   "voStart": 72.236,
+   "caps": true
+  },
+  {
+   "id": "prize",
+   "kind": "film",
+   "vo": "v12",
+   "start": 78.638,
+   "dur": 3.85,
+   "voStart": 78.888,
+   "caps": true
+  },
+  {
+   "id": "end",
+   "kind": "board",
+   "vo": "v13",
+   "start": 82.488,
+   "dur": 6.584,
+   "voStart": 82.738,
+   "caps": false
+  }
+ ]
+}
