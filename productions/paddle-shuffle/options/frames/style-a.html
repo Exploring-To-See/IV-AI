@@ -1,88 +1,105 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Style A: Court Map</title>
+<html><head><meta charset="utf-8"><title>Style A: Broadcast Board</title>
 <link rel="stylesheet" href="common.css">
 <link rel="stylesheet" href="poster.css">
-<script>
-  // Court diagrams in the poster's colours over a blurred poster plate.
-  window.PAL = { surface: "#1f4a8e", kitchen: "#b5dc1e", line: "#fff4cf", net: "#120f26", label: "#fff4cf", token: "#fff4cf", hl: "#ee6784" };
-</script>
-<script src="court.js"></script>
 <style>
-  svg { position: absolute; inset: 0; }
-  .chips { position: absolute; left: 110px; right: 110px; display: grid; gap: 22px; }
-  .chip { display: flex; justify-content: space-between; align-items: center; padding: 6px 32px 10px; font-size: 56px; }
-  .chip b { font-size: 76px; }
-  .chip.w { background: var(--yellow); } .chip.l { background: #f3d9e6; }
-  .score { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 26px; align-items: center; }
-  .score span { padding: 0 30px 8px; font-size: 140px; line-height: 1.05; }
-  .score span.w { background: var(--yellow); }
-  .dash { font-size: 120px; }
-  .court-shadow { filter: drop-shadow(10px 14px 0 rgba(18,15,38,.6)); }
+  /* Sports-broadcast graphics over the painted three-court aerial: player chips with faces and numbers, a glass queue rail. */
+  .bg { position: absolute; inset: -40px; background: url(../../assets/plates/three-courts.jpg) center/cover; filter: blur(22px) brightness(.55) saturate(1.2); }
+  .board { position: absolute; border: 6px solid var(--ink); border-radius: 30px; box-shadow: 0 0 0 6px var(--gold), 0 30px 60px rgba(0,0,0,.55); overflow: hidden; }
+  .board .img { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .chip { position: absolute; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; border: 5px solid var(--cream);
+    background-size: cover; box-shadow: 0 0 0 4px var(--ink), 0 10px 18px rgba(0,0,0,.45); }
+  .chip b { position: absolute; right: -16px; bottom: -10px; min-width: 50px; height: 50px; padding: 0 8px; border-radius: 25px; background: var(--cream); color: var(--ink);
+    border: 4px solid var(--ink); font-family: Rubik; font-weight: 900; font-style: italic; font-size: 30px; display: grid; place-items: center; }
+  .chip.win { border-color: var(--yellow); } .chip.win b { background: var(--yellow); }
+  .chip.lose { border-color: var(--pink); filter: saturate(.6); } .chip.lose b { background: var(--pink); color: #fff; }
+  .chip.new { border-color: #fff; box-shadow: 0 0 0 4px var(--ink), 0 0 0 12px rgba(233,245,58,.45), 0 10px 18px rgba(0,0,0,.45); }
+  .chip.s { width: 84px; height: 84px; margin: -42px 0 0 -42px; } .chip.s b { min-width: 40px; height: 40px; font-size: 24px; right: -12px; bottom: -8px; }
+  .rail { position: absolute; background: rgba(18,15,38,.72); border: 3px solid rgba(255,244,207,.35); border-radius: 26px; backdrop-filter: blur(8px); }
+  .rail .lbl { font-family: Rubik; font-weight: 900; font-style: italic; text-transform: uppercase; color: var(--yellow); font-size: 26px; letter-spacing: 1px; text-align: center; }
+  .ctag { position: absolute; font-family: Rubik; font-weight: 900; font-style: italic; font-size: 26px; color: var(--cream); text-transform: uppercase;
+    background: var(--ink); padding: 4px 14px 6px; border-radius: 10px; letter-spacing: 1px; }
+  svg.ov { position: absolute; inset: 0; overflow: visible; }
+  .lt { position: absolute; left: 50px; right: 50px; padding: 18px 28px 22px; display: flex; gap: 20px; align-items: center; }
+  .lt .num { font-size: 64px; color: var(--ink); background: var(--yellow); border: 5px solid var(--ink); border-radius: 18px; padding: 0 18px 4px; }
+  .table { position: absolute; left: 60px; right: 60px; }
+  .tr { display: grid; grid-template-columns: 1.6fr .8fr .8fr 1fr; align-items: center; padding: 12px 26px; font-family: Rubik; font-weight: 800; font-size: 40px; color: var(--cream); }
+  .tr.h { font-size: 24px; color: var(--yellow); letter-spacing: 2px; font-style: italic; font-weight: 900; text-transform: uppercase; }
+  .tr + .tr { border-top: 2px solid rgba(255,244,207,.18); }
+  .tr.tot { font-weight: 900; }
 </style></head>
-<body><div class="plate" style="background-image:url(../../plates/poster-blur-1080x1920.jpg)"></div><div class="frame" id="f"></div>
+<body><div class="bg"></div><div class="frame" id="f"></div>
 <script>
 const beat = +(new URLSearchParams(location.search).get("beat") || 1);
 const f = document.getElementById("f");
-const C = window.Court;
-const ink = "#120f26";
-const tok = (x, y, n, o = {}) => C.token(x, y, n, { ink, ...o });
+const AV = ["pa-m-cap", "pa-w-pony", "pa-m-beard", "pa-w-cap", "pb-m-cap", "pb-w-pony", "pb-m-beard", "pb-w-cap"];
+const av = (n) => `../../assets/avatars/${AV[(n * 5 + 3) % 8]}.png`;
+const chip = (x, y, n, cls = "") => `<div class="chip ${cls}" style="left:${x}px;top:${y}px;background-image:url(${av(n)})"><b>${n}</b></div>`;
+// board = a window onto the 1080x1920 plate: s = scale, (px, py) = plate point at the board's top-left
+function board(x, y, w, h, s, px, py) {
+  const map = (X, Y) => [x + (X - px) * s, y + (Y - py) * s];
+  const html = `<div class="board" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><img class="img" src="../../assets/plates/three-courts.jpg" style="width:1080px;transform:translate(${-px * s}px,${-py * s}px) scale(${s})"></div>`;
+  return { html, map };
+}
+// player spots on the plate (team one left of the net, team two right)
+const SPOTS = [
+  [[300, 430], [300, 590], [780, 430], [780, 590]],
+  [[290, 890], [290, 1075], [790, 890], [790, 1075]],
+  [[260, 1440], [260, 1620], [820, 1440], [820, 1620]],
+];
 if (beat === 1) {
-  const box = { x: 90, y: 830, w: 900 };
-  const p = (fx, fy) => C.at(box, fx, fy);
+  const B = board(40, 330, 790, 1080, .74, 0, 300);
+  let chips = "";
+  SPOTS.forEach((c, i) => c.forEach(([X, Y], j) => { const [x, y] = B.map(X, Y); chips += chip(x, y, i * 4 + j + 1, "s"); }));
+  const tags = [[190, 355, "Court 1"], [160, 800, "Court 2"], [120, 1325, "Court 3"]].map(([X, Y, t]) => { const [x, y] = B.map(X, Y); return `<div class="ctag" style="left:${x + 6}px;top:${y - 46}px">${t}</div>`; }).join("");
   f.innerHTML = `
-    <img src="../../brand/paddle-shuffle-logo-poster.png" style="position:absolute;top:226px;left:50%;transform:translateX(-50%);width:600px">
-    <svg viewBox="0 0 1080 1920" class="court-shadow">
-      ${C.svg(box)}
-      <path d="M ${p(10, 5).join(" ")} Q ${p(6, 12)[0]} ${p(6, 12)[1] + 40} ${p(10, 15).join(" ")}" stroke="#e9f53a" stroke-width="6" stroke-dasharray="12 12" fill="none"/>
-      ${tok(...p(10, 5), "7", { fill: "#e9f53a", tag: "YOU" })}
-      ${tok(...p(10, 15), "?", { fill: "#ffffff" })}
-      ${tok(...p(34, 5), "3")}
-      ${tok(...p(34, 15), "12")}
-      ${[13, 14, 15, 16, 17, 18].map((n, i) => tok(315 + i * 90, 1340, n, { r: 30, ghost: i > 1 })).join("")}
-    </svg>
-    <div class="pcap" style="top:1430px">Enter alone.<br><span class="y">New partner every game.</span></div>`;
+    <div class="ps" style="position:absolute;top:220px;left:0;right:0;text-align:center;font-size:92px">12 play. <span class="y">6 wait.</span></div>
+    ${B.html}${tags}${chips}
+    <div class="rail" style="left:852px;top:330px;width:196px;height:1080px;padding-top:22px">
+      <div class="lbl">Paddle<br>queue</div>
+      ${[13, 14, 15, 16, 17, 18].map((n, i) => chip(98, 180 + i * 148, n)).join("")}
+      <div class="lbl" style="position:absolute;bottom:18px;left:0;right:0;font-size:20px;color:var(--cream);opacity:.7">↓ back</div>
+    </div>
+    <div class="pcap" style="top:1440px;font-size:62px">Draw a number, 1 to 18.<br><span class="y">That's your starting spot.</span></div>`;
 }
 if (beat === 2) {
-  const boxes = [{ x: 80, y: 440, w: 580 }, { x: 80, y: 770, w: 580 }, { x: 80, y: 1100, w: 580 }];
-  const p = (i, fx, fy) => C.at(boxes[i], fx, fy);
-  const q = (i) => [880, 500 + i * 112];
-  f.innerHTML = `
-    <div class="ps" style="position:absolute;top:230px;left:0;right:0;text-align:center;font-size:108px">Winners <span class="y">split.</span></div>
-    <svg viewBox="0 0 1080 1920" class="court-shadow">
-      ${C.svg({ ...boxes[0], label: "COURT 1" })}
-      ${C.svg({ ...boxes[1], label: "COURT 2", glow: true })}
-      ${C.svg({ ...boxes[2], label: "COURT 3" })}
-      <text x="880" y="446" text-anchor="middle" font-family="Rubik" font-style="italic" font-weight="900" font-size="34" fill="#fff4cf" stroke="#120f26" stroke-width="6" paint-order="stroke">QUEUE</text>
-      ${[1, 2, 3, 4].map(i => tok(...p(0, i < 3 ? 10 : 34, i % 2 ? 5 : 15), i, { r: 26 })).join("")}
-      ${[9, 10, 11, 12].map((n, i) => tok(...p(2, i < 2 ? 10 : 34, i % 2 ? 15 : 5), n, { r: 26 })).join("")}
-      ${tok(...p(1, 10, 5), 5, { r: 30, fill: "#e9f53a" })}
-      ${tok(...p(1, 10, 15), 6, { r: 30, fill: "#e9f53a" })}
-      <path d="M ${p(1, 37, 6).join(" ")} C 720 790, 780 1130, 860 1180" stroke="#ee6784" stroke-width="7" fill="none" stroke-dasharray="14 12"/>
-      <path d="M 860 500 C 760 500, 700 730, ${p(1, 34, 5)[0] + 40} ${p(1, 34, 5)[1] - 20}" stroke="#fff4cf" stroke-width="7" fill="none"/>
-      ${[15, 16, 17, 18].map((n, i) => tok(...q(i), n, { r: 32 })).join("")}
-      ${tok(...q(4), 7, { r: 32, fill: "#ee6784" })}
-      ${tok(...q(5), 8, { r: 32, fill: "#ee6784" })}
-      ${tok(...p(1, 30, 5), 13, { r: 30, fill: "#ffffff", ring: "#e9f53a" })}
-      ${tok(...p(1, 38, 13), 14, { r: 30, fill: "#ffffff", ring: "#e9f53a" })}
+  const B = board(0, 0, 1080, 1920, 1.42, 160, 403);
+  const P = (X, Y) => B.map(X, Y);
+  const [w1, w2, l1, l2] = SPOTS[1].map(([X, Y]) => P(X, Y));
+  f.innerHTML = `<div class="board" style="left:0;top:0;width:1080px;height:1920px;border:0;border-radius:0;box-shadow:none"><img class="img" src="../../assets/plates/three-courts.jpg" style="width:1080px;transform:translate(${-160 * 1.42}px,${-403 * 1.42}px) scale(1.42)"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,15,38,.75) 0%,rgba(18,15,38,0) 22%,rgba(18,15,38,0) 62%,rgba(18,15,38,.85) 80%)"></div>
+    <svg class="ov" viewBox="0 0 1080 1920">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e9f53a"/></marker>
+      <marker id="ap" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ee6784"/></marker></defs>
+      <path d="M ${l2[0] + 60} ${l2[1] + 30} C 1050 1050, 1060 1250, 980 1360" stroke="#ee6784" stroke-width="10" fill="none" stroke-dasharray="22 16" marker-end="url(#ap)"/>
+      <path d="M 300 1390 C 420 1250, 600 1160, ${l2[0] - 90} ${l2[1] + 40}" stroke="#e9f53a" stroke-width="12" fill="none" marker-end="url(#ah)"/>
+      <path d="M 520 1390 C 640 1240, 700 1000, ${l1[0] - 90} ${l1[1] + 30}" stroke="#e9f53a" stroke-width="12" fill="none" marker-end="url(#ah)"/>
     </svg>
-    <div class="pcap" style="top:1440px;font-size:66px">Losers to the back.<br><span class="y">Front two come in.</span></div>`;
+    ${chip(...w1, 5, "win")}${chip(...w2, 6, "win")}${chip(...l1, 7, "lose")}${chip(...l2, 8, "lose")}
+    ${chip(300, 1440, 13, "new")}${chip(520, 1440, 14, "new")}
+    <div class="ps" style="position:absolute;top:230px;left:0;right:0;text-align:center;font-size:96px">Court 2: <span class="y">game over</span></div>
+    <div class="rail" style="left:640px;top:1380px;width:400px;height:120px;display:flex;align-items:center;gap:6px;padding:0 14px">
+      ${[15, 16, 17, 18].map((n) => `<div style="position:relative;width:62px;height:62px;border-radius:50%;background:url(${av(n)}) center/cover;border:3px solid #fff4cf;flex:none"></div>`).join("")}
+      ${[7, 8].map((n) => `<div style="position:relative;width:62px;height:62px;border-radius:50%;background:url(${av(n)}) center/cover;border:3px solid #ee6784;flex:none"></div>`).join("")}
+    </div>
+    <div class="pcap" style="top:345px;font-size:54px">Losers to the back.<br><span class="y">Front two walk on.</span></div>`;
 }
 if (beat === 3) {
-  const box = { x: 140, y: 600, w: 800 };
-  const p = (fx, fy) => C.at(box, fx, fy);
   f.innerHTML = `
-    <div class="ps" style="position:absolute;top:226px;left:0;right:0;text-align:center;font-size:96px">How a game <span class="y">counts</span></div>
-    <div class="score" style="top:370px"><span class="pbox w">11</span><span class="ps dash">–</span><span class="pbox">9</span></div>
-    <svg viewBox="0 0 1080 1920" class="court-shadow">
-      ${C.svg(box)}
-      ${tok(...p(10, 5), 5, { fill: "#e9f53a" })} ${tok(...p(10, 15), 14, { fill: "#e9f53a" })}
-      ${tok(...p(34, 5), 6)} ${tok(...p(34, 15), 13)}
-    </svg>
-    <div class="chips" style="top:1010px">
-      <div class="chip pbox w"><span>Win</span><b>3</b></div>
-      <div class="chip pbox"><span>Lose by 1–2</span><b>1</b></div>
-      <div class="chip pbox l"><span>Lose by 3+</span><b>0</b></div>
+    <div class="ps" style="position:absolute;top:220px;left:0;right:0;text-align:center;font-size:92px">How you <span class="y">rank</span></div>
+    <div class="rail" style="left:60px;right:60px;top:380px;padding:26px 0 18px">
+      <div style="display:flex;align-items:center;gap:18px;padding:0 26px 14px"><div class="chip" style="position:relative;left:auto;top:auto;margin:0;flex:none;background-image:url(../../assets/avatars/pa-w-pony.png)"></div><span style="font-family:Rubik;font-weight:900;font-style:italic;font-size:40px;color:var(--cream);text-transform:uppercase">One player, two games</span></div>
+      <div class="tr h"><span>Result</span><span>For</span><span>Against</span><span>Points</span></div>
+      <div class="tr"><span>Win 11–6</span><span>11</span><span>6</span><span style="color:var(--yellow)">3</span></div>
+      <div class="tr"><span>Lose 5–11</span><span>5</span><span>11</span><span>0</span></div>
+      <div class="tr tot"><span>Total</span><span>16</span><span>17</span><span>3</span></div>
     </div>
-    <div class="pcap" style="top:1470px;font-size:62px">Lose by 1 or 2? <span class="y">Still 1 point.</span></div>`;
+    <div class="lt pbox" style="top:930px"><span class="num">1.50</span><span style="font-size:44px;line-height:1">points per game<br><small style="font-size:30px;font-style:italic">3 ÷ 2 games = 50%</small></span></div>
+    <div class="lt pbox" style="top:1110px"><span class="num" style="background:var(--pink);color:#fff">−1</span><span style="font-size:44px;line-height:1">point difference<br><small style="font-size:30px;font-style:italic">16 − 17, the tiebreak</small></span></div>
+    <div style="position:absolute;left:60px;right:60px;top:1290px;display:flex;gap:16px">
+      <div class="pbox" style="flex:1;text-align:center;padding:8px 0 12px;font-size:34px;background:var(--yellow)">Win<br><span style="font-size:70px">3</span></div>
+      <div class="pbox" style="flex:1;text-align:center;padding:8px 0 12px;font-size:34px">Lose by 1–2<br><span style="font-size:70px">1</span></div>
+      <div class="pbox" style="flex:1;text-align:center;padding:8px 0 12px;font-size:34px">Lose by 3+<br><span style="font-size:70px">0</span></div></div>
+    <div style="position:absolute;left:24px;top:60px;font-family:Inter;font-size:18px;color:rgba(255,255,255,.5)">Rulebook p.3 two-game example</div>`;
 }
 </script></body></html>
