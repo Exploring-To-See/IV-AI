@@ -1,0 +1,23 @@
+/* Paddle Shuffle poster look (Ishan, 2 Dec): sunset sky, palms, navy court with a lime kitchen,
+   cream heavy italic type with a thick ink outline and offset shadow, yellow highlights, cream pill boxes with ink borders. */
+@font-face { font-family: "Rubik"; font-weight: 300 900; src: url("../../brand/fonts/Rubik-VF.ttf"); }
+@font-face { font-family: "Rubik"; font-weight: 300 900; font-style: italic; src: url("../../brand/fonts/Rubik-Italic-VF.ttf"); }
+:root {
+  --ink: #120f26; --cream: #fff4cf; --yellow: #e9f53a; --lime: #b5dc1e; --navy: #1f4a8e; --navy-2: #173a73;
+  --pink: #ee6784; --orange: #fd8a5e; --gold: #ffd38a; --purple: #5b3aa8;
+}
+body { background: #2a1640; }
+.plate { position: absolute; inset: 0; background-size: cover; background-position: center; }
+/* poster headline: cream, ink outline, hard offset shadow */
+.ps { font-family: Rubik, sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase; color: var(--cream);
+  -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; text-shadow: 7px 9px 0 var(--ink); letter-spacing: -1px; line-height: .95; }
+.ps .y { color: var(--yellow); }
+/* caption: poster tagline style (bold italic, cream, ink outline) */
+.pcap { position: absolute; left: 60px; right: 60px; top: 1420px; text-align: center; font-family: Rubik; font-weight: 800; font-style: italic;
+  font-size: 74px; line-height: 1.02; color: var(--cream); -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; text-shadow: 5px 6px 0 var(--ink); }
+.pcap .y { color: var(--yellow); }
+/* cream box with ink border and gold rim, like REGISTER NOW */
+.pbox { background: var(--cream); color: var(--ink); border: 6px solid var(--ink); border-radius: 26px; box-shadow: 0 0 0 6px var(--gold), 8px 12px 0 6px rgba(18,15,38,.55);
+  font-family: Rubik; font-weight: 900; font-style: italic; text-transform: uppercase; }
+.partners { position: absolute; top: 236px; left: 60px; display: flex; gap: 26px; align-items: center; }
+.partners img { height: 64px; }

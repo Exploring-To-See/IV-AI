@@ -1,0 +1,33 @@
+# Paddle Shuffle explainer reel
+
+A 9:16 rules explainer (~75 s) for Paddle Shuffle, Sunday 20 Dec 2026 at Breathe Pickleball, Kolkata (Breathe Pickleball × Kendu Entertainment). Run under `gated-production`.
+
+| Path | What |
+|---|---|
+| `brief-rulebook-review-edition.pdf` | The brief: player rulebook, organiser review edition. Scripts use pp.1–4 only; p.5 rulings are unconfirmed |
+| `brand/` | Logos cut from the poster with real pixels (`paddle-shuffle-logo-poster.png`, `breathe-logo-poster.png`, `kendu-logo-poster.png`); Rubik and Barlow Condensed (OFL). The rulebook's own logo files are not used |
+| `plates/` | `poster-9x16-expanded.png` (Adobe generative expand of the poster to 9:16), 1080×1920 and blurred plates, sky band, skyline strip |
+| `references/` | `poster-design-source.png` (the design source, Ishan 2 Dec); contact sheets of Ishan's three reference reels (rallysesh + Dinks & Drinks flat courts; Dinks & Drinks rally-scoring cards; EngineeringBit3s 3D gym) |
+| `options/STORYBOARDS.md` | Gate 3 + 4: three directions (A Court Map, B Rule Cards, C 3D Arena), beat tables, shared voiceover |
+| `options/frames/` | Style-frame sources (`style-a.html`, `style-b.html`, `style-c.html` three.js); `?beat=N` renders a still |
+| `options/stills/`, `options/board-style-*.png` | 540×960 stills and one board per direction |
+| `decisions.md`, `ledger.md` | Decision log and paid-call ledger |
+
+Options page (private artifact): https://claude.ai/artifact/2Hsa3FC5Z1Bx4BiEFHocAv
+
+## Decisions
+
+| Date | Decision | Why | Who |
+|---|---|---|---|
+| 2 Dec 2026 | Brief = rulebook review edition; scripts use pp.1–4 only, nothing from the p.5 "to confirm" list | No invented or unconfirmed facts | IV-AI |
+| 2 Dec 2026 | Three directions from Ishan's three references: A Court Map (recommended), B Rule Cards, C 3D Arena | One per reference style | IV-AI |
+| 2 Dec 2026 | The rulebook theme is for the text only; each direction takes its look from its reference reel (frames redone) | Ishan's correction | Ishan |
+| 2 Dec 2026 | Design follows the tournament poster (sunset, palms, navy court with lime kitchen, cream outlined type, poster logos) | Ishan sent the poster: "for design use this tournament poster style and logo" | Ishan |
+| 2 Dec 2026 | Prize line on hold: poster says ₹15,000 pool, rulebook ₹13,200 cash | Sources disagree; no invented figure | IV-AI, asking Ishan |
+| 2 Dec 2026 | HyperFrames and paid credits approved for this production | Ishan: "u can use hyperframe and credits if needed" | Ishan |
+
+## Paid-call ledger
+
+| Date | Tool | Shot | Cost | Result |
+|---|---|---|---|---|
+| 2 Dec 2026 | Adobe Photoshop generative expand | Poster 1122×1402 → 1122×1995 (top 300, bottom 293, seed 2012) | 1 generative call (Adobe credits) | Seamless sky and ground; used as `plates/poster-9x16-expanded.png` |

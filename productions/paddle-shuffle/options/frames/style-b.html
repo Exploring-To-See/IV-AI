@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Style B: Poster Comes Alive</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="poster.css">
+<style>
+  /* The poster itself is the set: the camera pushes and pans across the 9:16 expanded poster; rule cards land on top. */
+  .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  .cam img { width: 1080px; height: 1920px; display: block; }
+  .shade { position: absolute; inset: 0; }
+  .tag { position: absolute; padding: 2px 18px 6px; font-size: 44px; border-radius: 16px; border-width: 5px; box-shadow: 0 0 0 5px var(--gold), 5px 7px 0 5px rgba(18,15,38,.5); }
+  .tag.y { background: var(--yellow); }
+  .rows { position: absolute; left: 70px; right: 70px; display: grid; gap: 16px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 6px 28px 10px; font-size: 50px; }
+  .row b { font-size: 64px; }
+  .row.y { background: var(--yellow); }
+</style></head>
+<body><div class="frame" id="f"></div>
+<script>
+const beat = +(new URLSearchParams(location.search).get("beat") || 1);
+const f = document.getElementById("f");
+// poster plate coords: original poster px * 0.9626, shifted down 289 px by the expand
+const P = (x, y) => [x * 0.9626, y * 0.9626 + 289];
+function cam(s, cx, cy, tx = 540, ty = 960) { return { s, ox: tx - cx * s, oy: ty - cy * s, map: ([x, y]) => [x * s + tx - cx * s, y * s + ty - cy * s] }; }
+const camEl = (c, extra = "") => `<div class="cam" style="transform:translate(${c.ox}px,${c.oy}px) scale(${c.s});${extra}"><img src="../../plates/poster-1080x1920.jpg"></div>`;
+if (beat === 1) {
+  // the full poster is the hook; the caption sits in the sky Adobe generated above it
+  const c = cam(1, 540, 960);
+  f.innerHTML = camEl(c) + `<div class="pcap" style="top:200px;font-size:64px">No team? <span class="y">No problem.</span></div>`;
+}
+if (beat === 2) {
+  const c = cam(1.75, ...P(780, 450), 540, 900);
+  const tag = (pt, n, cls = "") => { const [x, y] = c.map(P(...pt)); return `<div class="tag pbox ${cls}" style="left:${x - 40}px;top:${y - 70}px">${n}</div>`; };
+  f.innerHTML = camEl(c) + `<div class="shade" style="background:linear-gradient(180deg,rgba(18,15,38,.55) 0%,rgba(18,15,38,0) 26%,rgba(18,15,38,0) 70%,rgba(18,15,38,.6) 90%)"></div>
+    ${tag([680, 195], 5, "y")}${tag([985, 190], 14)}${tag([600, 620], 6, "y")}${tag([915, 605], 13)}
+    <div class="ps" style="position:absolute;top:236px;left:0;right:0;text-align:center;font-size:112px">5 picks <span class="y">14</span></div>
+    <div class="pcap" style="top:1440px;font-size:66px">Winners split.<br><span class="y">Toss winner picks a partner.</span></div>`;
+}
+if (beat === 3) {
+  const c = cam(1.5, ...P(760, 700), 540, 1000);
+  f.innerHTML = camEl(c, "filter:blur(16px) brightness(.55)") + `
+    <div class="ps" style="position:absolute;top:240px;left:0;right:0;text-align:center;font-size:100px">Every rally<br><span class="y">counts</span></div>
+    <div class="rows" style="top:560px">
+      <div class="row pbox"><span>Rally scoring to</span><b>11</b></div>
+      <div class="row pbox y"><span>Win</span><b>3 pts</b></div>
+      <div class="row pbox"><span>Lose by 1–2</span><b>1 pt</b></div>
+      <div class="row pbox"><span>Lose by 3+</span><b>0</b></div>
+    </div>
+    <div class="pcap" style="top:1240px;font-size:60px">Ranked on points per game,<br><span class="y">then point difference.</span></div>`;
+}
+</script></body></html>

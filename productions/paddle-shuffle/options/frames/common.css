@@ -1,0 +1,30 @@
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("../../brand/fonts/BarlowCondensed-Bold.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("../../brand/fonts/BarlowCondensed-ExtraBold.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; font-style: italic; src: url("../../brand/fonts/BarlowCondensed-ExtraBoldItalic.ttf"); }
+
+:root {
+  --plum: #251637;
+  --plum-2: #33204a;
+  --plum-3: #4a3366;
+  --lime: #d8f541;
+  --lav: #c2a7ea;
+  --lav-pale: #f1ecf8;
+  --cream: #fbf3e6;
+  --ink: #1a0f27;
+  --red: #ff5a5f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { font-family: Inter, sans-serif; background: var(--plum); color: var(--cream); position: relative; }
+.frame { position: absolute; inset: 0; overflow: hidden; }
+.cond { font-family: "Barlow Condensed", sans-serif; }
+.slant { font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: -0.5px; }
+/* word-group caption, sits above Instagram's bottom UI band */
+.cap { position: absolute; left: 80px; right: 80px; top: 1390px; text-align: center; font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800; font-size: 84px; line-height: 1; text-transform: uppercase; color: var(--cream);
+  text-shadow: 0 4px 0 rgba(0,0,0,.35); }
+.cap em { font-style: normal; color: var(--lime); }
+/* safe-area guides, hidden in renders */
+.guides::before, .guides::after { content: ""; position: absolute; left: 0; right: 0; background: rgba(255,0,0,.12); }
+.guides::before { top: 0; height: 220px; }
+.guides::after { bottom: 0; height: 380px; }

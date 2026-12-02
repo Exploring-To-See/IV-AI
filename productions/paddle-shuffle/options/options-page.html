@@ -1,0 +1,161 @@
+<title>Paddle Shuffle Explainer Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,800;0,900;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Layout: one phone-width column; each direction is a band with a snap row of three 9:16 frames, then its beat table */
+  :root {
+    --plum: #1a1233; --plum-2: #2a1c4d; --plum-3: #3a2a66; --lime: #e9f53a; --lav: #ffb3c4; --cream: #fff4cf; --muted: #c9b8dc; --line: rgba(255,179,196,.25);
+    --display: Rubik, "Arial Black", sans-serif; --body: Inter, system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: linear-gradient(180deg, #3a2470 0%, var(--plum) 420px); color: var(--cream); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+  .wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .eyebrow { font-family: var(--body); font-weight: 800; font-size: 12px; letter-spacing: .18em; color: var(--lime); text-transform: uppercase; }
+  h1 { font-family: var(--display); font-weight: 900; font-style: italic; -webkit-text-stroke: 0; text-transform: uppercase; font-size: clamp(40px, 9vw, 76px); line-height: .92; margin: 10px 0 14px; text-wrap: balance; }
+  h1 span { color: var(--lime); }
+  .lede { color: var(--muted); max-width: 62ch; margin: 0; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .facts li { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--lav); }
+  .dir { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .dir-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .letter { font-family: var(--display); font-weight: 800; font-size: 64px; line-height: .8; color: var(--lime); }
+  h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 40px; line-height: 1; margin: 0; letter-spacing: .01em; }
+  .rec { background: var(--lime); color: var(--plum); font-weight: 800; font-size: 11px; letter-spacing: .14em; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; }
+  .pitch { margin: 10px 0 0; max-width: 64ch; }
+  .meta { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+  .frames { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 18px 0 0; padding-bottom: 8px; }
+  .frames figure { margin: 0; scroll-snap-align: start; min-width: 0; }
+  .frames img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); background: var(--plum-2); }
+  .frames figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .pc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .pc div { background: var(--plum-2); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+  .pc b { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+  .pc .pro b { color: var(--lime); } .pc .con b { color: var(--lav); }
+  @media (max-width: 560px) { .pc { grid-template-columns: 1fr; } .frames { grid-auto-columns: 72%; } }
+  details { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0,0,0,.15); }
+  summary { cursor: pointer; padding: 12px 14px; font-weight: 700; font-size: 14px; }
+  summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; border-radius: 12px; }
+  .tbl { overflow-x: auto; padding: 0 14px 14px; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 13px; }
+  th { text-align: left; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); padding: 8px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 8px; border-bottom: 1px solid rgba(194,167,234,.1); vertical-align: top; }
+  td:first-child { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .script td:last-child { color: var(--muted); white-space: nowrap; }
+  .note { margin-top: 44px; padding: 16px 18px; border-radius: 14px; border: 1px dashed var(--lav); color: var(--lav); font-size: 14px; }
+  .note b { color: var(--cream); }
+  .pick { margin-top: 18px; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 28px; }
+  .pick span { color: var(--lime); }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">IV-AI · Gate 3 + 4 · Options</div>
+  <h1>Paddle Shuffle,<br><span>explained in 75 s</span></h1>
+  <p class="lede">Three ways to turn the rulebook into one vertical reel. All three use the same script, written from the rulebook, and all three now live in the tournament poster's world: sunset sky, palms, the navy court with its lime kitchen, cream outlined type and the real logos cut from the poster. What differs is how the rules are shown. The frames are real renders, not mock-ups.</p>
+  <ul class="facts">
+    <li>9:16 · 1080×1920</li><li>~75 s · 12 beats</li><li>Burned-in captions + .srt</li><li>Facts from rulebook pp.1–4 only</li>
+  </ul>
+
+  <section class="dir" id="a">
+    <div class="dir-head"><span class="letter">A</span><h2>Court Map</h2><span class="rec">Recommended</span></div>
+    <p class="pitch">Top-down court diagrams in the poster's navy and lime, over a soft-focus poster background. You are the yellow disc. Every player is a numbered disc, so the viewer watches 13 and 14 walk on and 7 and 8 drop to the back of the queue. The shuffle is a moving-pieces idea, and this shows it exactly.</p>
+    <p class="meta">Teaching method from reference 1 (flat court diagrams). Engine: HyperFrames.</p>
+    <div class="frames">
+      <figure><img src="stills/style-a-1.jpg" alt="Style A hook: Paddle Shuffle logo, navy court with lime kitchen, yellow player 7 tagged YOU, queue discs, caption Enter alone"><figcaption>Beat 1 · Hook</figcaption></figure>
+      <figure><img src="stills/style-a-2.jpg" alt="Style A shuffle: Winners split headline, three courts, 13 and 14 entering court 2, 7 and 8 sent to the back of the queue"><figcaption>Beat 5 · When a game ends</figcaption></figure>
+      <figure><img src="stills/style-a-3.jpg" alt="Style A scoring: 11 to 9 score boxes, court, cards Win 3, Lose by 1 to 2 is 1, Lose by 3 plus is 0"><figcaption>Beat 8 · How a game counts</figcaption></figure>
+    </div>
+    <div class="pc"><div class="pro"><b>Why</b>Clearest for the queue rotation. Cheapest to change if a ruling changes. Fast to render.</div><div class="con"><b>Watch</b>Least cinematic of the three. Needs a strong voice and sound design to feel alive.</div></div>
+    <details><summary>Beat-by-beat storyboard</summary><div class="tbl"><table>
+      <tr><th>Time</th><th>Picture</th><th>On screen</th><th>Motion</th></tr>
+      <tr><td>0–4 s</td><td>One court, disc 7 tagged YOU; partner disc swaps</td><td>ENTER ALONE. / NEW PARTNER EVERY GAME</td><td>Partner swaps 3× on the beat</td></tr>
+      <tr><td>4–9</td><td>Title pill, date and venue chips</td><td>SUN 20 DEC · BREATHE PICKLEBALL · ₹1,200</td><td>Chips slide in</td></tr>
+      <tr><td>9–19</td><td>54 discs collapse to 36, then 18</td><td>54 → 36 → 18</td><td>Discs fly, counter ticks</td></tr>
+      <tr><td>19–26</td><td>Three courts + queue column 13–18</td><td>COURTS 1–3 · PADDLE QUEUE</td><td>Discs drop into place</td></tr>
+      <tr><td>26–38</td><td>Court 2 glows; losers to the back; front two walk on; coin toss</td><td>1 RECORD · 2 CALL NEXT TWO · 3 TOSS</td><td>Path moves, coin flip</td></tr>
+      <tr><td>38–45</td><td>5 + 14 vs 6 + 13; queue reads 15 16 17 18 7 8</td><td>5 PICKS 14</td><td>Discs swap sides</td></tr>
+      <tr><td>45–49</td><td>One disc wins 3 in a row and leaves</td><td>3 IN A ROW = STRAIGHT TO ROUND 2</td><td>Win counter 1-2-3</td></tr>
+      <tr><td>49–57</td><td>Scoreboard 11–9; result chips</td><td>WIN 3 · LOSE BY 1–2: 1 · LOSE BY 3+: 0</td><td>Chips stack in</td></tr>
+      <tr><td>57–62</td><td>Two-game example</td><td>3 ÷ 2 = 1.50 PER GAME · DIFF −1</td><td>Numbers count</td></tr>
+      <tr><td>62–66</td><td>Seeded court 1 + 18 vs 6 + 13</td><td>ROUND 2 IS SEEDED</td><td>Seeds pop</td></tr>
+      <tr><td>66–72</td><td>Prize ladder</td><td>PRIZE POOL (figure to confirm)</td><td>Bars grow</td></tr>
+      <tr><td>72–76</td><td>Poster logo + Breathe × Kendu</td><td>REGISTER NOW · 7439010356 • 7003268862</td><td>Hold</td></tr>
+    </table></div></details>
+  </section>
+
+  <section class="dir" id="b">
+    <div class="dir-head"><span class="letter">B</span><h2>Poster Comes Alive</h2></div>
+    <p class="pitch">The poster itself is the set. Adobe extended it to a full 9:16 frame; the camera opens on the whole poster, then pushes into the court, tags the four illustrated players with numbers and lands poster-style rule cards on top. Optional: animate the four players with an AI image-to-video pass (paid, one test shot first).</p>
+    <p class="meta">Card system from reference 2 (tags, tick rows, rule chips). Engine: HyperFrames camera moves on the poster plate.</p>
+    <div class="frames">
+      <figure><img src="stills/style-b-1.jpg" alt="Style B hook: the full poster extended to 9:16 with the caption No team? No problem in the sky"><figcaption>Beat 1 · The poster</figcaption></figure>
+      <figure><img src="stills/style-b-2.jpg" alt="Style B shuffle: camera pushed into the poster court, players tagged 5 and 14 against 6 and 13, headline 5 picks 14"><figcaption>Beat 6 · 5 picks 14</figcaption></figure>
+      <figure><img src="stills/style-b-3.jpg" alt="Style B scoring card over the blurred poster: rally scoring to 11, win 3, lose by 1 to 2 is 1, lose by 3 plus is 0"><figcaption>Beat 8 · Every rally counts</figcaption></figure>
+    </div>
+    <div class="pc"><div class="pro"><b>Why</b>Instant recognition: it is the poster people already saw, now moving. Strongest tie to registrations.</div><div class="con"><b>Watch</b>The poster's players are fixed in one pose unless we pay for AI motion; the queue and three courts are explained with cards rather than shown.</div></div>
+    <details><summary>Beat-by-beat storyboard</summary><div class="tbl"><table>
+      <tr><th>Time</th><th>Camera on the poster</th><th>Overlay</th></tr>
+      <tr><td>0–4 s</td><td>Whole poster, slow push-in</td><td>NO TEAM? NO PROBLEM. (in the sky)</td></tr>
+      <tr><td>4–9</td><td>Glide down to the date and venue</td><td>Date and venue already on the poster; underline sweeps</td></tr>
+      <tr><td>9–19</td><td>Pull back to the full court</td><td>Card: 54 → 36 → 18, three tick rows</td></tr>
+      <tr><td>19–26</td><td>Court, darkened</td><td>Card: 12 PLAY · 6 WAIT, queue chips 13–18 slide in from the edge</td></tr>
+      <tr><td>26–38</td><td>Push into the four players</td><td>Number tags pop on; WINNERS SPLIT; tick rows: losers to the back, front two come in, toss</td></tr>
+      <tr><td>38–45</td><td>Hold on the court</td><td>5 PICKS 14 · 5 + 14 vs 6 + 13</td></tr>
+      <tr><td>45–49</td><td>Whip pan to a top player</td><td>3 IN A ROW = STRAIGHT TO ROUND 2</td></tr>
+      <tr><td>49–57</td><td>Court blurred</td><td>Card: rally scoring to 11 · 3 / 1 / 0</td></tr>
+      <tr><td>57–66</td><td>Slow drift</td><td>POINTS PER GAME, THEN DIFFERENCE · ROUND 2 IS SEEDED</td></tr>
+      <tr><td>66–72</td><td>Push into the prize line</td><td>The poster's prize figure</td></tr>
+      <tr><td>72–76</td><td>Push into REGISTER NOW</td><td>Phone numbers glow; hold</td></tr>
+    </table></div></details>
+  </section>
+
+  <section class="dir" id="c">
+    <div class="dir-head"><span class="letter">C</span><h2>3D Arena</h2></div>
+    <p class="pitch">The poster's court rebuilt in 3D at sunset: navy court with a lime kitchen, palms, the skyline and helicopter from the poster on the horizon, players in navy and white with numbered bibs, yellow floor arrows, cream outlined captions, camera pushes and orbits, and a blurred end card. Feels like a broadcast.</p>
+    <p class="meta">Camera language from reference 3 (3D explainer). Engine: the IV-AI three.js stage (Brahmand kit), rendered frame by frame.</p>
+    <div class="frames">
+      <figure><img src="stills/style-c-1.jpg" alt="Style C hook: 3D sunset court with palms and skyline, player 7 with a yellow ring and a question-mark partner, Enter alone caption"><figcaption>Beat 1 · Hook</figcaption></figure>
+      <figure><img src="stills/style-c-2.jpg" alt="Style C queue: high angle over the 3D court, six numbered players in line, yellow arrows bringing the front two on"><figcaption>Beat 5 · The paddle queue</figcaption></figure>
+      <figure><img src="stills/style-c-3.jpg" alt="Style C end card: Breathe and Kendu logos, Paddle Shuffle logo, Sun 20 Dec 2026, Register now with two phone numbers"><figcaption>Beat 12 · Register</figcaption></figure>
+    </div>
+    <div class="pc"><div class="pro"><b>Why</b>Most eye-catching and premium. Stands out in the feed.</div><div class="con"><b>Watch</b>Longest build and render. Players are stylised mannequins. Changes cost more time.</div></div>
+    <details><summary>Beat-by-beat storyboard</summary><div class="tbl"><table>
+      <tr><th>Time</th><th>Camera</th><th>Picture</th><th>On screen</th></tr>
+      <tr><td>0–4 s</td><td>Low push-in</td><td>YOU (lime bib) with a "?" partner</td><td>ENTER ALONE. / NEW PARTNER EVERY GAME</td></tr>
+      <tr><td>4–9</td><td>Rise up the hall</td><td>Wide of three courts</td><td>SUN 20 DEC · BREATHE · KOLKATA</td></tr>
+      <tr><td>9–19</td><td>Top-down crane</td><td>Courts fill, then thin out</td><td>54 → 36 → 18</td></tr>
+      <tr><td>19–26</td><td>High wide</td><td>12 on court, 6 in the queue</td><td>THE PADDLE QUEUE</td></tr>
+      <tr><td>26–38</td><td>Orbit court 2</td><td>Losers walk back, front two walk on, coin toss</td><td>FRONT TWO COME IN · TOSS</td></tr>
+      <tr><td>38–45</td><td>Push in</td><td>5 + 14 vs 6 + 13</td><td>5 PICKS 14</td></tr>
+      <tr><td>45–49</td><td>Follow</td><td>Streak player jogs off to ROUND 2</td><td>3 IN A ROW</td></tr>
+      <tr><td>49–57</td><td>Wall scoreboard</td><td>11–9; chips 3 / 1 / 0</td><td>EVERY RALLY COUNTS</td></tr>
+      <tr><td>57–66</td><td>Slow dolly</td><td>Seeded bibs</td><td>ROUND 2 IS SEEDED · FINAL 18</td></tr>
+      <tr><td>66–72</td><td>Rise</td><td>Prize ladder over the net</td><td>PRIZE POOL (figure to confirm)</td></tr>
+      <tr><td>72–76</td><td>Blur</td><td>Poster logos, date, venue</td><td>REGISTER NOW · two phone numbers</td></tr>
+    </table></div></details>
+  </section>
+
+  <section class="dir" id="script">
+    <div class="eyebrow">Shared by all three</div>
+    <h2 style="margin-top:8px">The voiceover</h2>
+    <details open><summary>12 lines · about 190 words · English</summary><div class="tbl"><table class="script">
+      <tr><th>#</th><th>Line</th><th>Source</th></tr>
+      <tr><td>1</td><td>No team? No problem. At Paddle Shuffle you enter alone, and your partner changes every game.</td><td>p.1</td></tr>
+      <tr><td>2</td><td>Sunday 20 December, Breathe Pickleball, Kolkata. ₹1,200 per player.</td><td>p.1</td></tr>
+      <tr><td>3</td><td>54 players start. Round 1: three groups of 18, twelve from each go through. Round 2: two groups, nine from each. Then 18 play the final.</td><td>p.1</td></tr>
+      <tr><td>4</td><td>Each group draws numbers 1 to 18. Twelve start on three courts. Six wait in the paddle queue.</td><td>p.2</td></tr>
+      <tr><td>5</td><td>When a game ends, both losers go to the back of the queue. The front two walk on. The winners split up and toss. The toss winner picks a new partner.</td><td>p.2</td></tr>
+      <tr><td>6</td><td>Court 2: 5 and 6 beat 7 and 8. 13 and 14 come in. 5 wins the toss and picks 14. Next game: 5 and 14 against 6 and 13.</td><td>p.2</td></tr>
+      <tr><td>7</td><td>Win three in a row on the same court and you go straight to Round 2.</td><td>p.2</td></tr>
+      <tr><td>8</td><td>Games are rally scoring to 11. A win gets each player 3 points. Lose by 1 or 2, you still get 1. Lose by 3 or more, zero.</td><td>p.3</td></tr>
+      <tr><td>9</td><td>You're ranked on points per game, then point difference. So every rally counts.</td><td>p.3</td></tr>
+      <tr><td>10</td><td>Round 2 is seeded: top seeds pair with lower seeds. The final 18 play for the top spot.</td><td>p.4</td></tr>
+      <tr><td>11</td><td>Prize line: wait for the confirmed figure (poster ₹15,000 pool; rulebook ₹13,200 cash: ₹4,800 / ₹3,600 / ₹2,400 / ₹1,200 × 2).</td><td>poster / p.1</td></tr>
+      <tr><td>12</td><td>Enter solo. Play everyone. Register now: 7439010356 or 7003268862.</td><td>poster</td></tr>
+    </table></div></details>
+  </section>
+
+  <div class="note"><b>Two things to settle before it goes public.</b> 1) Prize money: the poster says a ₹15,000 prize pool, the rulebook lists ₹13,200 in cash (₹4,800, ₹3,600, ₹2,400, ₹1,200 × 2). The video will show whichever you confirm. 2) The PDF is the organiser review edition: page 5 rulings (11–10, the horn, Round 2 streaks, tiebreaks) are left out of the script.</div>
+  <div class="pick">Pick <span>A</span>, <span>B</span> or <span>C</span> in the chat.</div>
+</div>
