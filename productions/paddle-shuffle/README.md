@@ -31,6 +31,7 @@ Options page (private artifact): https://claude.ai/artifact/2Hsa3FC5Z1Bx4BiEFHoc
 | 2 Dec 2026 | Build Mix A + C: film shots (hook, walk-on, toss, prize) + broadcast-board scenes for the rules | Ishan's pick | Ishan |
 | 2 Dec 2026 | Voice: HeyGen Reyansh (Dynamic & Punchy, en-IN), 13 clips, one per beat | Energetic sports read; test line checked first | IV-AI |
 | 2 Dec 2026 | Preview is voice-only: no music until a licensed bed is chosen (music-sourcing rule 3) | HeyGen catalogue licence outside HeyGen not confirmed | IV-AI, asking Ishan |
+| 2 Dec 2026 | Polish pass from two skill-led reviews (art direction: impeccable, frontend-design, design-dna, hyperframes-creative, effects-playbook; motion: hyperframes-animation, review-animations, emil-design-eng, motion-design): transitions, no overshoot, sunset backdrop, poster box system, type roles, queue strip, streak and seed recomposed | Ishan: "use all design skills to make it look perfect" | Ishan |
 | 2 Dec 2026 | HyperFrames and paid credits approved for this production | Ishan: "u can use hyperframe and credits if needed" | Ishan |
 
 ## Paid-call ledger
@@ -51,3 +52,12 @@ Options page (private artifact): https://claude.ai/artifact/2Hsa3FC5Z1Bx4BiEFHoc
 | 2 Dec 2026 | Adobe Photoshop generative expand | Poster to 9:16 | 1 Adobe call | Used on the date beat and end card |
 
 HeyGen premium credits: 786 before, 718 after the four film shots and the voice (68 used). Image calls charged 36 web credits on top.
+
+## QA (v2, 2 Dec 2026)
+
+- Length 89.2 s, 1080×1920, 30 fps. `hyperframes lint`: 0 errors (15 structure warnings: monolithic composition, by design).
+- Audio master: two-pass measure, +1.34 dB and a true-peak limiter → **-14.0 LUFS, -1.7 dBTP** (target -14, ≤ -1.5).
+- Determinism: 5 frames (3.3, 25.6, 47.2, 62.4, 80.0 s) rendered twice, byte-identical.
+- Captions burned in (81 chunks, max 2 starts per second) + `.srt` (83 cues, includes the date and end-card lines).
+- Music: none. A licensed bed is still open (music-sourcing rule 3); the voice-only mix also lets Instagram's in-app music sit under it.
+- Facts on screen: rulebook pp.1–4 and the poster (₹15,000 pool, phone numbers). Nothing from the p.5 unconfirmed rulings.
