@@ -1,0 +1,96 @@
+{
+ "total": 93.972,
+ "beats": {
+  "hook": {
+   "id": "hook",
+   "vo": "v01",
+   "start": 0.0,
+   "dur": 6.652,
+   "voStart": 0.25
+  },
+  "date": {
+   "id": "date",
+   "vo": "v02",
+   "start": 6.652,
+   "dur": 6.598,
+   "voStart": 6.902
+  },
+  "route": {
+   "id": "route",
+   "vo": "v03",
+   "start": 13.25,
+   "dur": 10.437,
+   "voStart": 13.5
+  },
+  "draw": {
+   "id": "draw",
+   "vo": "v04",
+   "start": 23.687,
+   "dur": 8.025,
+   "voStart": 23.937
+  },
+  "ends": {
+   "id": "ends",
+   "vo": "v05",
+   "start": 31.712,
+   "dur": 5.975,
+   "voStart": 31.962
+  },
+  "toss": {
+   "id": "toss",
+   "vo": "v06",
+   "start": 37.687,
+   "dur": 5.768,
+   "voStart": 37.937
+  },
+  "example": {
+   "id": "example",
+   "vo": "v07",
+   "start": 43.455,
+   "dur": 12.388,
+   "voStart": 43.705
+  },
+  "streak": {
+   "id": "streak",
+   "vo": "v08",
+   "start": 55.843,
+   "dur": 5.262,
+   "voStart": 56.093
+  },
+  "score": {
+   "id": "score",
+   "vo": "v09",
+   "start": 61.105,
+   "dur": 9.225,
+   "voStart": 61.355
+  },
+  "rank": {
+   "id": "rank",
+   "vo": "v10",
+   "start": 70.33,
+   "dur": 5.556,
+   "voStart": 70.58
+  },
+  "seed": {
+   "id": "seed",
+   "vo": "v11",
+   "start": 75.886,
+   "dur": 7.552,
+   "voStart": 76.136
+  },
+  "prize": {
+   "id": "prize",
+   "vo": "v12",
+   "start": 83.438,
+   "dur": 3.95,
+   "voStart": 83.688
+  },
+  "end": {
+   "id": "end",
+   "vo": "v13",
+   "start": 87.388,
+   "dur": 6.584,
+   "voStart": 87.638
+  }
+ }
+}
