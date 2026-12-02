@@ -1,5 +1,5 @@
 {
- "total": 89.072,
+ "total": 89.172,
  "scenes": [
   {
    "id": "hook",
@@ -69,7 +69,7 @@
    "kind": "board",
    "vo": "v08",
    "start": 52.743,
-   "dur": 4.562,
+   "dur": 4.662,
    "voStart": 52.993,
    "caps": true
   },
@@ -77,45 +77,45 @@
    "id": "score",
    "kind": "board",
    "vo": "v09",
-   "start": 57.305,
+   "start": 57.405,
    "dur": 9.125,
-   "voStart": 57.555,
+   "voStart": 57.655,
    "caps": true
   },
   {
    "id": "rank",
    "kind": "board",
    "vo": "v10",
-   "start": 66.43,
+   "start": 66.53,
    "dur": 5.556,
-   "voStart": 66.68,
+   "voStart": 66.78,
    "caps": true
   },
   {
    "id": "seed",
    "kind": "board",
    "vo": "v11",
-   "start": 71.986,
+   "start": 72.086,
    "dur": 6.652,
-   "voStart": 72.236,
+   "voStart": 72.336,
    "caps": true
   },
   {
    "id": "prize",
    "kind": "film",
    "vo": "v12",
-   "start": 78.638,
+   "start": 78.738,
    "dur": 3.85,
-   "voStart": 78.888,
+   "voStart": 78.988,
    "caps": true
   },
   {
    "id": "end",
    "kind": "board",
    "vo": "v13",
-   "start": 82.488,
+   "start": 82.588,
    "dur": 6.584,
-   "voStart": 82.738,
+   "voStart": 82.838,
    "caps": false
   }
  ]
