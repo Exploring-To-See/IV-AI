@@ -23,38 +23,62 @@
   {
    "who": "ivai",
    "tts": [
-    "घड़ियाँ, जो हवाई जहाज़ में दुनिया घूमकर लौटीं, और उनका टाइम बदल चुका था।",
-    "कण, जिन्हें ज़मीन तक पहुँचना ही नहीं चाहिए था।",
-    "और तुम्हारा फ़ोन, जो आइंस्टीन के बिना रोज़ भटक जाता।"
+    "फ़्यूचर में टाइम ट्रैवल, साबित हो चुका है।"
    ],
    "caption": [
-    "Ghadiyan jo *hawai jahaz* mein duniya ghoomkar lautin, aur unka time badal chuka tha.",
-    "Kan jinhe zameen tak *pahunchna hi nahi* chahiye tha.",
-    "Aur tumhara *phone*, jo Einstein ke bina roz bhatak jaata."
+    "*Future* mein time travel *saabit* ho chuka hai."
    ],
-   "hold_after": 0.3
+   "hold_after": 0.2
   },
   {
    "who": "ishu",
    "tts": [
-    "और सबसे बड़ा सवाल?",
-    "क्या कोई पीछे जा सकता है?"
+    "सच में?",
+    "या फ़िल्मी बात?"
    ],
    "caption": [
-    "Aur sabse bada sawaal?",
-    "Kya koi *peeche* ja sakta hai?"
+    "Sach mein?",
+    "Ya *filmi* baat?"
    ],
-   "hold_after": 0.3
+   "hold_after": 0.0
   },
   {
    "who": "ivai",
    "tts": [
-    "चलो इशू, शुरू करते हैं एक पार्टी से, जिसमें कोई नहीं आया।"
+    "फ़िल्मी नहीं, नापी हुई।",
+    "हवाई जहाज़ में घूमी घड़ियों का टाइम बदल गया।",
+    "और तुम्हारा फ़ोन, आइंस्टीन के बिना रोज़ भटक जाता।",
+    "सारे सोर्स, डिस्क्रिप्शन में।"
    ],
    "caption": [
-    "Chalo Ishu, shuru karte hain ek *party* se, jismein *koi nahi aaya*."
+    "Filmi nahi, *naapi hui*.",
+    "*Hawai jahaz* mein ghoomi ghadiyon ka time badal gaya.",
+    "Aur tumhara *phone*, Einstein ke bina roz bhatak jaata.",
+    "Saare *source* description mein."
    ],
-   "hold_after": 2.5
+   "hold_after": 0.2
+  },
+  {
+   "who": "ishu",
+   "tts": [
+    "और पीछे जाना?"
+   ],
+   "caption": [
+    "Aur *peeche* jaana?"
+   ],
+   "hold_after": 0.0
+  },
+  {
+   "who": "ivai",
+   "tts": [
+    "उसका ईमानदार जवाब, आख़िर में।",
+    "पहले, एक पार्टी, जिसमें कोई नहीं आया।"
+   ],
+   "caption": [
+    "Uska *imaandaar jawaab*, aakhir mein.",
+    "Pehle, ek *party* jismein *koi nahi aaya*."
+   ],
+   "hold_after": 2.51
   },
   {
    "who": "ivai",

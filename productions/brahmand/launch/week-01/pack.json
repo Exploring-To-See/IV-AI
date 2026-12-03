@@ -245,17 +245,17 @@
       "length_s": 114.89,
       "day": "Tuesday",
       "slot": "Evening, 19:00 IST (proposed)",
-      "cover_text": "Clocks that flew and changed",
-      "cover_status": "To build (designer): same cover.html template, same safe box",
+      "cover_text": "Clocks flew. Time changed.",
+      "cover_status": "Built: cover A and B (parts/ep01-part3/cover/), safe box: see build-report.json",
       "youtube_short": {
-        "title": "In 1971, Four Clocks Flew Around the World and Came Back Changed | Hindi",
-        "description": "October 1971: Hafele and Keating flew four atomic clocks around the world on ordinary airliners, east and then west. Eastward the flying clocks lost about 59 nanoseconds; westward they gained about 273, close to Einstein's predictions. And muons made high in the atmosphere should die out after about 660 m, yet they reach the ground. Part 3 of 7.\n\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n\nSources:\n- Hafele–Keating experiment (HyperPhysics, Georgia State University): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html\n- Hafele–Keating experiment (overview): https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment\n- Rossi and Hall, muon decay and moving clocks, Phys. Rev. 59, 223 (1941) (NASA ADS): https://ui.adsabs.harvard.edu/abs/1941PhRv...59..223R/abstract\n- Muon mean life, 2.197 microseconds (Particle Data Group, 2026): https://pdglive.lbl.gov/view/S004T\n- Speed of light (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c\n\nCharacters are fictional; voices are AI-generated.\n#Einstein #Physics #Shorts",
+        "title": "Time Runs Differently on a Plane: Atomic Clocks Flew Around the World in 1971 | Hindi",
+        "description": "Time runs differently on a plane, and atomic clocks have measured it. October 1971: Hafele and Keating flew four atomic clocks around the world on ordinary airliners, east and then west. Eastward the flying clocks lost about 59 nanoseconds; westward they gained about 273, close to Einstein's predictions. And muons made high in the atmosphere should die out after about 660 m, yet they reach the ground. Part 3 of 7.\n\nPart 4 tomorrow: why the top floor ages faster.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n\nSources:\n- Hafele–Keating experiment (HyperPhysics, Georgia State University): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html\n- Hafele–Keating experiment (overview): https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment\n- Rossi and Hall, muon decay and moving clocks, Phys. Rev. 59, 223 (1941) (NASA ADS): https://ui.adsabs.harvard.edu/abs/1941PhRv...59..223R/abstract\n- Muon mean life, 2.197 microseconds (Particle Data Group, 2026): https://pdglive.lbl.gov/view/S004T\n- Speed of light (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c\n\nCharacters are fictional; voices are AI-generated.\n#Einstein #Physics #Shorts",
         "hashtags": [
           "#Einstein",
           "#Physics",
           "#Shorts"
         ],
-        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
+        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Jawaab video ke end mein hai; chalti ghadi dheemi kyun hoti hai, woh Part 2 mein 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
         "related_video": "Part 1 Short (public by then). Saturday evening, once the long video is public: switch to the long video.",
         "ai_disclosure": {
           "value": "No",
@@ -273,7 +273,7 @@
         "cover": "This Part's cover as the last frame"
       },
       "instagram_reel": {
-        "caption": "In 1971, four atomic clocks flew around the world. They came back changed.\nEast: about 59 billionths of a second behind. West: about 273 ahead.\nAnd tiny particles that should decay within about 660 m reach the ground anyway.\nPart 3 of 7. Part 4 tomorrow: why the top floor ages faster.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#einstein #physics #space #scienceinhindi #ivaibrahmand",
+        "caption": "Clocks flew. Time changed. You can't feel it, but in 1971 four atomic clocks went around the world and caught it.\nEast: about 59 billionths of a second behind. West: about 273 ahead.\nAnd tiny particles that should decay within about 660 m reach the ground anyway.\nPart 3 of 7. Part 4 tomorrow: why the top floor ages faster.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#einstein #physics #space #scienceinhindi #ivaibrahmand",
         "hashtags": [
           "#einstein",
           "#physics",
@@ -281,9 +281,12 @@
           "#scienceinhindi",
           "#ivaibrahmand"
         ],
-        "cover": "This Part's cover PNG, custom upload",
-        "trial_variant": null,
-        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
+        "cover": "Default pending Ishan's answer to the Trial Reels question (IMPROVE.md section 6): cover A with caption A (the Part's frame-0 hook words). If he says yes, post A and B as two trials (parts/ep01-part3/cover/TITLES.md section 2); if an earlier Part's test has run, its winning style sets the default",
+        "trial_variant": {
+          "cover": "TIME RUNS DIFFERENTLY ON A PLANE",
+          "caption_first_line": "Time runs differently on a plane. You can't feel it, but in 1971 four atomic clocks went around the world and caught it."
+        },
+        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Jawaab video ke end mein hai; chalti ghadi dheemi kyun hoti hai, woh Part 2 mein 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
         "link": "No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set",
         "ai_disclosure": {
           "value": "AI info: On",
@@ -297,7 +300,7 @@
         "share_to_facebook_toggle": "Off (Facebook gets its own native upload)"
       },
       "facebook_reel": {
-        "caption": "In 1971, four atomic clocks flew around the world. They came back changed.\nEast: about 59 billionths of a second behind. West: about 273 ahead.\nAnd tiny particles that should decay within about 660 m reach the ground anyway.\nPart 3 of 7. Part 4 tomorrow: why the top floor ages faster.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#einstein #physics #space #scienceinhindi #ivaibrahmand",
+        "caption": "Clocks flew. Time changed. You can't feel it, but in 1971 four atomic clocks went around the world and caught it.\nEast: about 59 billionths of a second behind. West: about 273 ahead.\nAnd tiny particles that should decay within about 660 m reach the ground anyway.\nPart 3 of 7. Part 4 tomorrow: why the top floor ages faster.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#einstein #physics #space #scienceinhindi #ivaibrahmand",
         "hashtags": [
           "#einstein",
           "#physics",
@@ -306,7 +309,7 @@
           "#ivaibrahmand"
         ],
         "adapted_from": "Instagram caption, word for word",
-        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
+        "pinned_comment": "Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Jawaab video ke end mein hai; chalti ghadi dheemi kyun hoti hai, woh Part 2 mein 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
         "link": "Saturday evening, once the long video is public: reply under the pinned comment with the switch line and paste the long video's URL after it (section 'Saturday 19:00 switch'; Facebook comments allow links; check in app)",
         "ai_disclosure": {
           "value": "AI info: On",
@@ -328,9 +331,9 @@
       "day": "Wednesday",
       "slot": "Evening, 19:00 IST (proposed)",
       "cover_text": "Your head ages faster",
-      "cover_status": "To build (designer): same cover.html template, same safe box",
+      "cover_status": "Built: cover A and B (parts/ep01-part4/cover/), safe box: see build-report.json",
       "youtube_short": {
-        "title": "Your Head Ages Faster Than Your Feet (by Nanoseconds) | Hindi",
+        "title": "Gravity Slows Time: Your Head Ages Faster Than Your Feet | Hindi",
         "description": "Gravity slows time. In 2010 NIST lifted one atomic clock by just 33 cm and it ran faster: two steps up a staircase adds about 90 billionths of a second over a 79-year life. In 2022, JILA measured the effect across 1 millimetre. Your head vs your feet: a few hundred nanoseconds in a lifetime (our arithmetic). Part 4 of 7.\n\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n\nSources:\n- A very brief history of relativity, 1915 (Physics World): https://physicsworld.com/a/a-very-brief-history-of-relativity/\n- NIST 2010, clocks 33 cm apart: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale\n- JILA 2022, time dilation over 1 mm (NIST): https://www.nist.gov/node/1693351\n\nCharacters are fictional; voices are AI-generated.\n#Gravity #Einstein #Shorts",
         "hashtags": [
           "#Gravity",
@@ -355,7 +358,7 @@
         "cover": "This Part's cover as the last frame"
       },
       "instagram_reel": {
-        "caption": "Your head is older than your feet. Very, very slightly.\nClocks run faster higher up: NIST measured it with clocks just 33 cm apart.\nOver a lifetime the difference is a few hundred billionths of a second.\nPart 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#gravity #einstein #physics #scienceinhindi #ivaibrahmand",
+        "caption": "Your head ages faster than your feet. On Earth, very, very slightly. You won't feel it.\nClocks run faster higher up: NIST measured it with clocks just 33 cm apart.\nOver a lifetime the difference is a few hundred billionths of a second.\nPart 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#gravity #einstein #physics #scienceinhindi #ivaibrahmand",
         "hashtags": [
           "#gravity",
           "#einstein",
@@ -363,8 +366,11 @@
           "#scienceinhindi",
           "#ivaibrahmand"
         ],
-        "cover": "This Part's cover PNG, custom upload",
-        "trial_variant": null,
+        "cover": "Default pending Ishan's answer to the Trial Reels question (IMPROVE.md section 6): cover A with caption A (the Part's frame-0 hook words). If he says yes, post A and B as two trials (parts/ep01-part4/cover/TITLES.md section 2); if an earlier Part's test has run, its winning style sets the default",
+        "trial_variant": {
+          "cover": "GRAVITY SLOWS TIME",
+          "caption_first_line": "Gravity slows time. On Earth, very, very slightly. You won't feel it."
+        },
         "pinned_comment": "Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.",
         "link": "No clickable link in captions; 'link in bio' goes to youtube.com/@IVAIBrahmand once the bio link is set",
         "ai_disclosure": {
@@ -379,7 +385,7 @@
         "share_to_facebook_toggle": "Off (Facebook gets its own native upload)"
       },
       "facebook_reel": {
-        "caption": "Your head is older than your feet. Very, very slightly.\nClocks run faster higher up: NIST measured it with clocks just 33 cm apart.\nOver a lifetime the difference is a few hundred billionths of a second.\nPart 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#gravity #einstein #physics #scienceinhindi #ivaibrahmand",
+        "caption": "Your head ages faster than your feet. On Earth, very, very slightly. You won't feel it.\nClocks run faster higher up: NIST measured it with clocks just 33 cm apart.\nOver a lifetime the difference is a few hundred billionths of a second.\nPart 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.\nPoori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.\n#gravity #einstein #physics #scienceinhindi #ivaibrahmand",
         "hashtags": [
           "#gravity",
           "#einstein",
@@ -666,7 +672,7 @@
     "slot": "Evening, 19:00 IST (proposed)",
     "thumbnail_text": "TIME TRAVEL: REAL?",
     "thumbnail": "A (thumb-ep01-a-time-travel-real.png). Test & Compare: titles 1-3 with thumbnail A first (TITLES.md section 3)",
-    "description": "Is time travel possible? One kind is already proven: in planes, in labs and in the GPS in your phone. Going back? The honest answer: science does not know yet. Brahmand's first story, told by Ishu and IV-AI.\n\nCHAPTERS\n0:00 Cold open: one party, one big question\n0:26 1. Hawking's party that nobody came to\n2:08 2. A moving clock runs slow\n4:05 3. The proof: planes, clocks and muons\n5:57 4. Gravity slows time too\n7:46 5. Your phone runs on Einstein\n9:36 6. A ticket to the future\n11:32 7. Back to the past? And you see the past every night\n13:21 Outro: a question for you\n\nSOURCES (we opened every link)\n- Hawking's party for time travellers, 28 June 2009 (Live Science): https://www.livescience.com/62562-stephen-hawking-interment-time-travelers.html\n- Hawking: no guests was \"experimental evidence that time travel is not possible\" (BBC News, via RNZ): https://www.rnz.co.nz/news/top/357222/stephen-hawking-service-time-travellers-welcome\n- Hawking quotes, Seattle Science Festival 2012 (NBC News, Alan Boyle): https://www.nbcnews.com/science/science-news/stephen-hawking-keeping-his-eyes-prize-nobel-prize-f832621\n- Speed of light, exact value (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c\n- Earth fact sheet, equatorial radius (NASA): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\n- A very brief history of relativity (Physics World): https://physicsworld.com/a/a-very-brief-history-of-relativity/\n- Newton on absolute time (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/newton-stm/\n- Hafele–Keating experiment, 1971 (HyperPhysics): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html\n- Rossi and Hall, muon decay and moving clocks, Phys. Rev. 59, 223 (1941) (NASA ADS): https://ui.adsabs.harvard.edu/abs/1941PhRv...59..223R/abstract\n- Muon mean life, 2.197 microseconds (Particle Data Group, 2026): https://pdglive.lbl.gov/view/S004T\n- NIST 2010, clocks 33 cm apart: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale\n- JILA 2022, time dilation over 1 mm: https://www.nist.gov/node/1693351\n- GPS and relativity (R. Pogge, Ohio State University): https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html\n- GPS space segment (GPS.gov): https://www.gps.gov/space-segment\n- International Space Station facts (NASA): https://www.nasa.gov/international-space-station/space-station-facts-and-figures/\n- The Special Theory of Relativity, ch 15 (The Feynman Lectures on Physics, Caltech): https://www.feynmanlectures.caltech.edu/I_15.html\n- The twin paradox, ch 16 (The Feynman Lectures on Physics, Caltech): https://www.feynmanlectures.caltech.edu/I_16.html\n- Constancy of the speed of light (Einstein Online, Max Planck Institute for Gravitational Physics): https://www.einstein-online.info/en/explandict/constancy-of-the-speed-of-light/\n- Wormholes, time machines and the weak energy condition, 1988 (Caltech): https://authors.library.caltech.edu/records/m644f-tbz27\n- Time travel (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/time-travel/\n- Hawking, chronology protection conjecture, Phys. Rev. D 46, 603 (1992) (NASA ADS): https://ui.adsabs.harvard.edu/abs/1992PhRvD..46..603H/abstract\n- What is a light-year? (NASA Space Place): https://spaceplace.nasa.gov/light-year/en/\n- Andromeda (NASA Night Sky Network): https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/\nNumbers marked \"our arithmetic\" (ISS, head vs feet, 660 m, 99.5% of light speed) are our own calculations; formulas in the pinned comment.\n\nCREDITS\nImages: NASA, GPS.gov (US Government); Andromeda (M31), if the photo is used: NASA, ESA, J. Dalcanton (University of Washington, USA), B. F. Williams (University of Washington, USA), L. C. Johnson (University of Washington, USA), the PHAT team, and R. Gendler (CC BY 4.0, esahubble.org/images/heic1502a), also shown in full on screen. NASA does not endorse this channel.\nCharacters, animation and script: IV-AI Brahmand. Characters are fictional; voices are AI-generated (no real person's voice). Illustrated scenes are labelled on screen.\n\n#TimeTravel #Einstein #Hindi #Science #IVAIBrahmand",
+    "description": "Is time travel possible? One kind is already proven: in planes, in labs and in the GPS in your phone. Going back? The honest answer: science does not know yet. Brahmand's first story, told by Ishu and IV-AI.\n\nCHAPTERS\n0:00 Cold open: one party, one big question\n0:26 1. Hawking's party that nobody came to\n2:08 2. A moving clock runs slow\n4:05 3. The proof: planes, clocks and muons\n5:57 4. Gravity slows time too\n7:46 5. Your phone runs on Einstein\n9:36 6. A ticket to the future\n11:32 7. Back to the past? And you see the past every night\n13:21 Outro: a question for you\n\nSOURCES (we opened every link)\n- Hawking's party for time travellers, 28 June 2009 (Live Science): https://www.livescience.com/62562-stephen-hawking-interment-time-travelers.html\n- The party's balloons, champagne and nibbles (Euronews, 27 Jun 2023): https://euronews.com/culture/2023/06/28/culture-re-view-the-day-stephen-hawking-threw-a-time-traveller-party\n- Hawking: no guests was \"experimental evidence that time travel is not possible\" (BBC News, via RNZ): https://www.rnz.co.nz/news/top/357222/stephen-hawking-service-time-travellers-welcome\n- Hawking quotes, Seattle Science Festival 2012 (NBC News, Alan Boyle): https://www.nbcnews.com/science/science-news/stephen-hawking-keeping-his-eyes-prize-nobel-prize-f832621\n- Speed of light, exact value (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c\n- Earth fact sheet, equatorial radius (NASA): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html\n- A very brief history of relativity (Physics World): https://physicsworld.com/a/a-very-brief-history-of-relativity/\n- Newton on absolute time (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/newton-stm/\n- Hafele–Keating experiment, 1971 (HyperPhysics): https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html\n- Rossi and Hall, muon decay and moving clocks, Phys. Rev. 59, 223 (1941) (NASA ADS): https://ui.adsabs.harvard.edu/abs/1941PhRv...59..223R/abstract\n- Muon mean life, 2.197 microseconds (Particle Data Group, 2026): https://pdglive.lbl.gov/view/S004T\n- NIST 2010, clocks 33 cm apart: https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale\n- JILA 2022, time dilation over 1 mm: https://www.nist.gov/node/1693351\n- GPS and relativity (R. Pogge, Ohio State University): https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html\n- GPS space segment (GPS.gov): https://www.gps.gov/space-segment\n- International Space Station facts (NASA): https://www.nasa.gov/international-space-station/space-station-facts-and-figures/\n- The Special Theory of Relativity, ch 15 (The Feynman Lectures on Physics, Caltech): https://www.feynmanlectures.caltech.edu/I_15.html\n- The twin paradox, ch 16 (The Feynman Lectures on Physics, Caltech): https://www.feynmanlectures.caltech.edu/I_16.html\n- Constancy of the speed of light (Einstein Online, Max Planck Institute for Gravitational Physics): https://www.einstein-online.info/en/explandict/constancy-of-the-speed-of-light/\n- Wormholes, time machines and the weak energy condition, 1988 (Caltech): https://authors.library.caltech.edu/records/m644f-tbz27\n- Time travel (Stanford Encyclopedia of Philosophy): https://plato.stanford.edu/entries/time-travel/\n- Hawking, chronology protection conjecture, Phys. Rev. D 46, 603 (1992) (NASA ADS): https://ui.adsabs.harvard.edu/abs/1992PhRvD..46..603H/abstract\n- What is a light-year? (NASA Space Place): https://spaceplace.nasa.gov/light-year/en/\n- Andromeda (NASA Night Sky Network): https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/\nNumbers marked \"our arithmetic\" (ISS, head vs feet, 660 m, 99.5% of light speed) are our own calculations; formulas in the pinned comment.\n\nCREDITS\nImages: NASA, GPS.gov (US Government); Andromeda (M31), if the photo is used: NASA, ESA, J. Dalcanton (University of Washington, USA), B. F. Williams (University of Washington, USA), L. C. Johnson (University of Washington, USA), the PHAT team, and R. Gendler (CC BY 4.0, esahubble.org/images/heic1502a), also shown in full on screen. NASA does not endorse this channel.\nCharacters, animation and script: IV-AI Brahmand. Characters are fictional; voices are AI-generated (no real person's voice). Illustrated scenes are labelled on screen.\n\n#TimeTravel #Einstein #Hindi #Science #IVAIBrahmand",
     "hashtags": [
       "#TimeTravel",
       "#Einstein",

@@ -54,6 +54,18 @@ New techniques arrive through `link-learn` and `creator-study`. Add them in the 
 - **Rebuild:** each cutout as its own layer with a slow GSAP x/y/rotation drift (sine.inOut, 3 to 6 s); new pieces enter on the keyword.
 - **Use when:** voiceover reels made from stills or archive material.
 
+### Match cut on momentum
+- **Looks like:** one round thing spins or scales toward the viewer and, at the fastest point of the move, the picture cuts to a different round thing in the same place, still moving the same way; the eye doesn't register the cut.
+- **Seen in:** School of Motion, "Seamless Storytelling: The Power of Match Cuts in Animation" (schoolofmotion.com/blog/match-cuts, undated, read 2 Dec 2026): a twelve-frame move cut on frame six, the next shot picked up on frame seven, subject at the same position, shape matched across the cut. Method only.
+- **Rebuild:** shot A's move runs frames 0 to 11 on one ease; cut after frame 5. Key shot B so its frame 0 matches A's frame 6: same screen centre (`toScreen()` of both subjects in the Brahmand kit), similar size, same direction and speed of spin or scale; B finishes the move on the second half of the same ease. Line subjects up from projected centres and radii, not by eye; check the cut frame by frame at 540x960 before any final.
+- **Use when:** joining scenes or Parts through a shape that repeats (clock face to Earth to Saturn), or holding one thing constant while the backdrop jumps forward in time. Not for text, logos or UI (no-overshoot rule; type reads better on a plain cut).
+
+### Sound roles: whoosh, riser, impact, click
+- **Looks like (sounds like):** each sound effect has one job tied to the picture: a whoosh follows something moving (a pan, zoom, glide or throw), a riser holds the viewer before a reveal or scene change, an impact lands on the moment that matters, a click ticks each item of a fast sequence. Weight sets tone: heavy and slow is serious, light and high is fun, a short whip is comic or sudden, a soft long wind whoosh is gliding.
+- **Seen in:** Tim Runia, "The ONLY 3 Sound Effects You Need to Tell Any Story" (YouTube JOm_EqBoW0M, 4 Mar 2026), captions read 3 Dec 2026: riser into impact ("build and drop") for reveals; a low rumble riser layered with a cymbal riser before a smash cut that drops into silence; music cut out and a deep impact on the new shot's first frame; a whoosh into an impact to make a cut stand out; "three or four related shots, each one hitting on a click". The video sells his SFX pack; method only.
+- **Rebuild:** keep a ledger row per sound (file, licence, role, cue). In HyperFrames, place each sound by its cue, not by ear: a whoosh's loudest point on the fastest frame of its tween (Gavin Herman, 19 Nov), a riser's end and the bed's cut on the reveal's first word time, a deep impact on the new shot's frame 0, a click on each item's entry frame. Render a 0 to 10 s SFX-only stem and check every hit against the ledger before the mux, then run the full-length loudness check.
+- **Use when:** a Part has a twist or reveal, a camera glide, or a list that fills in. Not on every cut (Brahmand BRAND keep-out "whoosh on every cut"), not on caption chunks, and not more than one deep impact per Part on a calm brand.
+
 ## Text and captions
 
 ### One huge keyword, the rest small

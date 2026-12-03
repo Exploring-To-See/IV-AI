@@ -58,3 +58,19 @@
 - 2026-11-27: a geometric eye-line check is not a gaze check; look at the pupils.
 - 2026-11-27: when a checker gains a skip rule, test a stray file, an empty folder and a built Part stripped to the skipped shape.
 - 2026-11-27: when a title leads with a search term, find the second the term is first said and shown.
+- 2026-11-29: gen_parts.py ignores probe flags (`--help`) and writes in place; run it only in scratch, never to "check" it in the repo.
+- 2026-11-29: a cover's shared title size is set by its longest line, punctuation included ("TIME CHANGED." = 13 chars shrank A and B to 107 px).
+- 2026-11-29: a scratch cover rebuild needs productions/brahmand/brand/ (fonts) too; without it build.mjs hangs to its 60 s timeout.
+- 2026-11-30: a "frame-0 hook" label is a word claim: compare the cover with the `hook:` line and the spoken hook, not with the `cover:` line (Part 4 A says "ages faster", the hook says "is older").
+- 2026-11-30: mutate each new pack field (`trial_variant.cover`, `cover_text`) with `check-pack.mjs --pack <scratch copy>`; a field checked only for Devanagari drifts silently, and titles and captions have no em-dash rule.
+- 2026-11-30: with a two-clause title, time each clause's first said and shown second separately (Part 4: "gravity" about 7 s, "time dheema" about 24 s).
+- 2026-12-01: a spoken "all sources in the description" is a claim: check every used fact row has a listed URL, not only the list count.
+- 2026-12-01: when a line moves between shots, check every row behind it, quote rows too (F4), not only the rows the desk names.
+- 2026-12-02: when a fail-fast rule has a grace window, test the harmless case with slow setup after it (a handled optional 404 then 3 s of setup); a fast setup hides the false positive.
+- 2026-12-02: put HEAD versions of the tools next to the new ones in the same scratch copy (render-old.mjs), so old and new runs share ROOT and inputs.
+- 2026-12-02: when timing a multi-session tool like determinism.mjs, set the cap above its total runtime (5 sessions x about 7 s); a 124 at 30 s can come from the cap, not a hang.
+- 2026-12-03: mutate a percentile gate with one big outlier and with drift local to one line; p90 over 52 chunks passed a chunk 1.0 s late.
+- 2026-12-03: feed a prompted ASR tool pure silence; Whisper with the script as initial_prompt "heard" 46 of 229 words, so demand a minimum matched-word share.
+- 2026-12-03: run Python tools that print Devanagari with PYTHONIOENCODING=cp1252 to simulate Ishan's Windows pipes.
+- 2026-12-03: check which audio and voices file an auto-hook picks after re-voicing; a resolve order preferring the committed mp3 measures stale audio silently.
+- 2026-12-03: prove an ASR onset independently with ffmpeg silencedetect plus a no-prompt transcript of the pause-bounded slice.

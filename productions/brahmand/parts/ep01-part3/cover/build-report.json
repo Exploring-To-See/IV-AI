@@ -1,0 +1,267 @@
+{
+  "built": "2026-11-28T23:32:57.987Z",
+  "template": "productions/brahmand/parts/ep01-part1/cover/cover.html (shared with Parts 1 and 2; unchanged for Part 3, which only passes URL params)",
+  "shared_params": {
+    "part": "PART 3 / 7",
+    "series": "TIME TRAVEL",
+    "tag": "HINDI",
+    "bg": "../../../cast-v3/page/assets/bg-portrait-deep.png",
+    "ishu": "../../../cast-v3/page/assets/ishu-think.png",
+    "ivai": "../../../cast-v3/page/assets/ivai-present.png",
+    "tagx": 348,
+    "tagy": 380
+  },
+  "safe_box": {
+    "x": 60,
+    "y": 600,
+    "w": 900,
+    "h": 720
+  },
+  "surfaces": {
+    "band_3x2": {
+      "x": 0,
+      "y": 600,
+      "w": 1080,
+      "h": 720
+    },
+    "shorts_ui_window": {
+      "x": 60,
+      "y": 380,
+      "w": 900,
+      "h": 1160
+    },
+    "ig_grid_3x4": {
+      "x": 0,
+      "y": 240,
+      "w": 1080,
+      "h": 1440
+    },
+    "shown_width_px": {
+      "shelf": 200,
+      "grid": 128,
+      "phone": 390
+    }
+  },
+  "title_px": 107,
+  "title_cap_height_px": 69,
+  "title_cap_height_on_surface_px": {
+    "shelf": 12.8,
+    "grid": 8.2,
+    "phone": 24.9
+  },
+  "covers": {
+    "a": {
+      "idea": "the event, frame-0 hook",
+      "text": "CLOCKS FLEW. TIME CHANGED.",
+      "key": "TIME CHANGED.",
+      "fitted_px": 107,
+      "title": {
+        "x": 72,
+        "y": 614,
+        "w": 868,
+        "h": 193
+      },
+      "title_lines": [
+        {
+          "x": 72,
+          "y": 614,
+          "w": 780,
+          "h": 96
+        },
+        {
+          "x": 72,
+          "y": 710,
+          "w": 868,
+          "h": 96
+        }
+      ],
+      "key_box": {
+        "x": 72,
+        "y": 667,
+        "w": 868,
+        "h": 182
+      },
+      "tag": {
+        "x": 408,
+        "y": 980,
+        "w": 226,
+        "h": 82
+      },
+      "ishu_face": {
+        "x": 72,
+        "y": 1034,
+        "w": 288,
+        "h": 272
+      },
+      "ivai_face": {
+        "x": 737,
+        "y": 1151,
+        "w": 150,
+        "h": 150
+      },
+      "all_inside_safe_box": true,
+      "tag_clear_of_title_and_faces": true,
+      "tag_gap_px": {
+        "to_title_bottom": 173,
+        "to_ishu_face": 48,
+        "to_ivai_face": 103
+      },
+      "tag_cast_pixels_within_16px": {
+        "ishu": 0,
+        "ivai": 0,
+        "margin_px": 16
+      },
+      "tag_clear_of_cast_pixels": true,
+      "eye_line": {
+        "from_ishu_face_centre": {
+          "x": 216,
+          "y": 1170
+        },
+        "to_key_centre": {
+          "x": 506,
+          "y": 758
+        },
+        "key_is_up_and_right": true,
+        "eyes_midpoint": {
+          "x": 171,
+          "y": 1172
+        },
+        "key_spans_eye_x": true,
+        "key_above_eyes": true,
+        "key_on_title_line_2": true,
+        "angle_from_vertical_deg": 39,
+        "pupils": {
+          "measured_on": "ishu-think.png 900x900, open eye (viewer's right); the other eye is a squint",
+          "iris_offset_px": {
+            "x": -1,
+            "y": -6
+          },
+          "opening_px": {
+            "w": 41,
+            "h": 25
+          },
+          "reads": "pupils raised, horizontally centred: he looks UP; the head is turned slightly to the viewer's left, so the up-and-right read comes from placement, not from the pupils"
+        }
+      }
+    },
+    "b": {
+      "idea": "the rule named",
+      "text": "TIME RUNS DIFFERENTLY ON A PLANE",
+      "key": "DIFFERENTLY",
+      "fitted_px": 126,
+      "title": {
+        "x": 72,
+        "y": 614,
+        "w": 743,
+        "h": 289
+      },
+      "title_lines": [
+        {
+          "x": 72,
+          "y": 614,
+          "w": 607,
+          "h": 96
+        },
+        {
+          "x": 72,
+          "y": 710,
+          "w": 743,
+          "h": 96
+        },
+        {
+          "x": 72,
+          "y": 807,
+          "w": 665,
+          "h": 96
+        }
+      ],
+      "key_box": {
+        "x": 72,
+        "y": 667,
+        "w": 743,
+        "h": 182
+      },
+      "tag": {
+        "x": 408,
+        "y": 980,
+        "w": 226,
+        "h": 82
+      },
+      "ishu_face": {
+        "x": 72,
+        "y": 1034,
+        "w": 288,
+        "h": 272
+      },
+      "ivai_face": {
+        "x": 737,
+        "y": 1151,
+        "w": 150,
+        "h": 150
+      },
+      "all_inside_safe_box": true,
+      "tag_clear_of_title_and_faces": true,
+      "tag_gap_px": {
+        "to_title_bottom": 77,
+        "to_ishu_face": 48,
+        "to_ivai_face": 103
+      },
+      "tag_cast_pixels_within_16px": {
+        "ishu": 0,
+        "ivai": 0,
+        "margin_px": 16
+      },
+      "tag_clear_of_cast_pixels": true,
+      "eye_line": {
+        "from_ishu_face_centre": {
+          "x": 216,
+          "y": 1170
+        },
+        "to_key_centre": {
+          "x": 444,
+          "y": 758
+        },
+        "key_is_up_and_right": true,
+        "eyes_midpoint": {
+          "x": 171,
+          "y": 1172
+        },
+        "key_spans_eye_x": true,
+        "key_above_eyes": true,
+        "key_on_title_line_2": true,
+        "angle_from_vertical_deg": 33,
+        "pupils": {
+          "measured_on": "ishu-think.png 900x900, open eye (viewer's right); the other eye is a squint",
+          "iris_offset_px": {
+            "x": -1,
+            "y": -6
+          },
+          "opening_px": {
+            "w": 41,
+            "h": 25
+          },
+          "reads": "pupils raised, horizontally centred: he looks UP; the head is turned slightly to the viewer's left, so the up-and-right read comes from placement, not from the pupils"
+        }
+      }
+    }
+  },
+  "ab_pixel_diff": {
+    "x": 65,
+    "y": 599,
+    "w": 879,
+    "h": 284,
+    "pixels_changed": 140635,
+    "note": "every pixel that differs between cover A and cover B lies in this box"
+  },
+  "before": {
+    "part3": "no cover: pack.json said \"To build (designer)\"; YouTube Studio would pick a frame from the video",
+    "reference": "productions/brahmand/parts/ep01-part2/cover/cover-a-1080x1920.png",
+    "desk_sheet": ".iv-ai/teams/2026-10-26-brahmand/agents/designer/out/part3-cover-before-after-540-2026-11-29.png"
+  },
+  "determinism": {
+    "cover_a_render_1": "62f31df8f3fdfd87be5a328001e9333188daf4d22924ee65358a30872a8a8c90",
+    "cover_a_render_2": "62f31df8f3fdfd87be5a328001e9333188daf4d22924ee65358a30872a8a8c90",
+    "cover_a_render_3": "62f31df8f3fdfd87be5a328001e9333188daf4d22924ee65358a30872a8a8c90",
+    "identical": true
+  }
+}

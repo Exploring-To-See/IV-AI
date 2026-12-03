@@ -525,7 +525,7 @@ function render() {
     o.push(`| Post | ${p.day}, ${esc(p.slot)} |`);
     o.push(`| File | the same 1080x1920 master, ${p.length_s} s |`);
     o.push(`| Cover | ${esc(g.cover)} |`);
-    if (g.trial_variant) o.push(`| Trial variant A | cover "${esc(g.trial_variant.cover)}"; caption first line "${esc(g.trial_variant.caption_first_line)}" |`);
+    if (g.trial_variant) o.push(`| Trial variant (the other cover) | cover "${esc(g.trial_variant.cover)}"; caption first line "${esc(g.trial_variant.caption_first_line)}" |`);
     o.push(`| Hashtags (${g.hashtags.length} of ${L.ig_hashtags_max}) | ${g.hashtags.join(" ")} |`);
     o.push(`| Link | ${esc(g.link)} |`);
     o.push(`| AI info label | ${esc(g.ai_disclosure.value)} (see section 3) |`);

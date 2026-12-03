@@ -35,3 +35,8 @@
 - 2026-11-27: `ishu-think` looks up and to the viewer's right: stand him bottom-left, accent word upper-right, record the key-word box vs face centre.
 - 2026-11-27: in an A/B the longer copy sets the shared title size; count the on-surface cap height before accepting it.
 - 2026-11-27: Playwright deviceScaleFactor 0.5 renders a true 540x960 preview from the 1080 template, so the preview comes first.
+- 2026-11-29: check pupils, not head angle: `ishu-think`'s iris sits 6 px above centre of a 41x25 opening and 1 px left, head turned to the viewer's left, so he looks UP; put the accent above his eyes and spanning their x (eyes at about x 171, y 1172 in the cover).
+- 2026-11-29: check the tag against the cast's real pixels (canvas alpha within a 16 px margin), not only face boxes; face boxes passed in Part 2 while the pill covered IV-AI's solar panel. Clear spot on this layout: x 408-634, y 980-1062 (tagx 348, tagy 380).
+- 2026-11-29: punctuation costs shelf size: the full stops in CLOCKS FLEW. / TIME CHANGED. drop the fit from 111 to 107 px (13.1 to 12.8 px cap on the 200 px shelf); flag it to the copy desk rather than editing the words.
+- 2026-11-30: two cover lines of 11 characters or fewer with no punctuation fit 125 px (80 px cap, 14.8 px on the 200 px shelf) against Part 3's 107 px; write cover copy to that budget before building.
+- 2026-11-30: a top-aligned title block puts every Part's line 2 accent above `ishu-think`'s eyes with no layout change, so Part 3's tag spot (tagx 348, tagy 380) and eye-line checks carry over; the title glow still spills 1 to 3 px outside the safe box in the A/B diff (max delta 9/255), so report it rather than call the diff "inside the box".

@@ -1,0 +1,224 @@
+IV-AI Brahmand kit fail-fast: before/after terminal logs, 2 Dec 2026 (scratch tar copy without .git; old = committed render.mjs/determinism.mjs, new = with kit/stage-ready.mjs). Old runs capped with 'timeout 60' (exit 124 = still waiting when killed). Playwright's 'Target page closed' stack after a 124 is the SIGTERM, not the tool. Browser dbus noise removed.
+
+=== old render / break: nopack
+[page] Failed to load resource: the server responded with a status of 404 (Not Found)
+[page] error part1: /productions/brahmand/launch/week-01/pack.json 404
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.057697237
+
+=== old det / break: nopack
+[page] error part1: /productions/brahmand/launch/week-01/pack.json 404
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.061563327
+
+=== new render / break: nopack
+[page] Failed to load resource: the server responded with a status of 404 (Not Found)
+[page] error part1: /productions/brahmand/launch/week-01/pack.json 404
+stage setup failed before window.ready (1.7 s) for part /productions/brahmand/parts/ep01-part1/part1.js
+  page error: Error: part1: /productions/brahmand/launch/week-01/pack.json 404
+  failed request: 404 /productions/brahmand/launch/week-01/pack.json (fetch)
+exit=1 seconds=2.697426196
+
+=== new det / break: nopack
+[page] error part1: /productions/brahmand/launch/week-01/pack.json 404
+stage setup failed before window.ready (1.5 s) for part /productions/brahmand/parts/ep01-part1/part1.js
+  page error: Error: part1: /productions/brahmand/launch/week-01/pack.json 404
+  failed request: 404 /productions/brahmand/launch/week-01/pack.json (fetch)
+exit=1 seconds=2.240510152
+
+=== old render / break: syntax
+[page] error Unexpected token ';'
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.178189214
+
+=== old det / break: syntax
+[page] error Unexpected token ';'
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.192522578
+
+=== new render / break: syntax
+[page] error Unexpected token ';'
+stage setup failed before window.ready (0.3 s) for part /productions/brahmand/parts/ep01-break-syntax/part1.js
+  page error: SyntaxError: Unexpected token ';'
+exit=1 seconds=.661560395
+
+=== new det / break: syntax
+[page] error Unexpected token ';'
+stage setup failed before window.ready (0.3 s) for part /productions/brahmand/parts/ep01-break-syntax/part1.js
+  page error: SyntaxError: Unexpected token ';'
+exit=1 seconds=.625608204
+
+=== old render / break: throw
+[page] error break-throw: setup failed on purpose
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.205926134
+
+=== old det / break: throw
+[page] error break-throw: setup failed on purpose
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.200523467
+
+=== new render / break: throw
+[page] error break-throw: setup failed on purpose
+stage setup failed before window.ready (0.5 s) for part /productions/brahmand/parts/ep01-break-throw/part1.js
+  page error: Error: break-throw: setup failed on purpose
+exit=1 seconds=.858307207
+
+=== new det / break: throw
+[page] error break-throw: setup failed on purpose
+stage setup failed before window.ready (0.5 s) for part /productions/brahmand/parts/ep01-break-throw/part1.js
+  page error: Error: break-throw: setup failed on purpose
+exit=1 seconds=.886905434
+
+=== old render / break: badimport
+[page] Failed to load resource: the server responded with a status of 404 (Not Found)
+[page] error Failed to fetch dynamically imported module: http://127.0.0.1:45869/productions/brahmand/parts/ep01-break-badimport/part1.js
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.177911656
+
+=== old det / break: badimport
+[page] error Failed to fetch dynamically imported module: http://127.0.0.1:35753/productions/brahmand/parts/ep01-break-badimport/part1.js
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.183979425
+
+=== new render / break: badimport
+[page] Failed to load resource: the server responded with a status of 404 (Not Found)
+[page] error Failed to fetch dynamically imported module: http://127.0.0.1:45997/productions/brahmand/parts/ep01-break-badimport/part1.js
+stage setup failed before window.ready (1.2 s) for part /productions/brahmand/parts/ep01-break-badimport/part1.js
+  page error: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:45997/productions/brahmand/parts/ep01-break-badimport/part1.js
+  failed request: 404 /templates/brahmand-kit/kit/propz.js (script)
+exit=1 seconds=1.498078310
+
+=== new det / break: badimport
+[page] error Failed to fetch dynamically imported module: http://127.0.0.1:35629/productions/brahmand/parts/ep01-break-badimport/part1.js
+stage setup failed before window.ready (1.1 s) for part /productions/brahmand/parts/ep01-break-badimport/part1.js
+  page error: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:35629/productions/brahmand/parts/ep01-break-badimport/part1.js
+  failed request: 404 /templates/brahmand-kit/kit/propz.js (script)
+exit=1 seconds=1.486221408
+
+=== old render / break: novoices
+[page] Failed to load resource: the server responded with a status of 404 (Not Found)
+[page] error Unexpected end of JSON input
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.196938854
+
+=== old det / break: novoices
+[page] error Failed to execute 'json' on 'Response': Unexpected end of JSON input
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.194627569
+
+=== new render / break: novoices
+[page] Failed to load resource: the server responded with a status of 404 (Not Found)
+[page] error Failed to execute 'json' on 'Response': Unexpected end of JSON input
+stage setup failed before window.ready (1.1 s) for part /productions/brahmand/parts/ep01-break-novoices/part1.js
+  page error: SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input
+  failed request: 404 /productions/brahmand/parts/ep01-break-novoices/work/voices.json (fetch)
+exit=1 seconds=1.465654583
+
+=== new det / break: novoices
+[page] error Failed to execute 'json' on 'Response': Unexpected end of JSON input
+stage setup failed before window.ready (1.1 s) for part /productions/brahmand/parts/ep01-break-novoices/part1.js
+  page error: SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input
+  failed request: 404 /productions/brahmand/parts/ep01-break-novoices/work/voices.json (fetch)
+exit=1 seconds=1.456293492
+
+=== old render / break: noimage
+[page] Failed to load resource: the server responded with a status of 404 (Not Found)
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.027075703
+
+=== old det / break: noimage
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.039701022
+
+=== new render / break: noimage
+[page] Failed to load resource: the server responded with a status of 404 (Not Found)
+stage setup failed before window.ready (2.1 s) for part /productions/brahmand/parts/ep01-part1/part1.js
+  failed request: 404 /templates/brahmand-kit/assets/photos/hawking-card.jpg (image)
+exit=1 seconds=3.074738102
+
+=== new det / break: noimage
+stage setup failed before window.ready (1.8 s) for part /productions/brahmand/parts/ep01-part1/part1.js
+  failed request: 404 /templates/brahmand-kit/assets/photos/hawking-card.jpg (image)
+exit=1 seconds=2.411953021
+
+=== old render / break: nokitmodule
+[page] Failed to load resource: the server responded with a status of 404 (Not Found)
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.031518319
+
+=== old det / break: nokitmodule
+node:internal/modules/run_main:123
+page.waitForFunction: Target page, context or browser has been closed
+exit=124 seconds=60.037648864
+
+=== new render / break: nokitmodule
+[page] Failed to load resource: the server responded with a status of 404 (Not Found)
+stage setup failed before window.ready (1.2 s) for part /productions/brahmand/parts/ep01-part1/part1.js
+  failed request: 404 /productions/brahmand/cast-v3/src/ishu.js (script)
+exit=1 seconds=1.831471735
+
+=== new det / break: nokitmodule
+stage setup failed before window.ready (1.1 s) for part /productions/brahmand/parts/ep01-part1/part1.js
+  failed request: 404 /productions/brahmand/cast-v3/src/ishu.js (script)
+exit=1 seconds=1.404283978
+
+=== healthy old render --still 4,101,1,19 (540x960)
+still 4 3651 ms
+still 101 2815 ms
+still 1 199 ms
+still 19 210 ms
+exit=0 seconds=7.661060292
+
+=== healthy old determinism (default stills)
+t        forward    reverse    alone      twice      same
+1        884d166734 884d166734 884d166734 884d166734 yes
+2.733    e6c6688156 e6c6688156 e6c6688156 e6c6688156 yes
+4        4665749630 4665749630 4665749630 4665749630 yes
+19       2c1c76c3bf 2c1c76c3bf 2c1c76c3bf 2c1c76c3bf yes
+91.5     6ad4ac24d4 6ad4ac24d4 6ad4ac24d4 6ad4ac24d4 yes
+5/5 stills identical in 4 orders (540x960, 28 s)
+exit=0
+
+=== healthy new render --still 4,101,1,19 (540x960)
+still 4 2594 ms
+still 101 1603 ms
+still 1 219 ms
+still 19 212 ms
+exit=0 seconds=5.535535737
+
+=== healthy new determinism (default stills)
+t        forward    reverse    alone      twice      same
+1        884d166734 884d166734 884d166734 884d166734 yes
+2.733    e6c6688156 e6c6688156 e6c6688156 e6c6688156 yes
+4        4665749630 4665749630 4665749630 4665749630 yes
+19       2c1c76c3bf 2c1c76c3bf 2c1c76c3bf 2c1c76c3bf yes
+91.5     6ad4ac24d4 6ad4ac24d4 6ad4ac24d4 6ad4ac24d4 yes
+5/5 stills identical in 4 orders (540x960, 28 s)
+exit=0
+
+=== backstop (helper with timeout 4000, setup awaits forever, no error)
+REJECTED 4.149 s
+stage not ready after 4.1 s with no page error or failed request, for part /productions/brahmand/parts/ep01-break-hang/part1.js
+
+=== optional 404 caught by the part (fetch('/optional-missing.json').catch)
+READY 0.425 s
+
+=== timing re-check, --still 4,101, alternating
+still 4 2596 ms still 101 1578 ms new total 5.068185546
+still 4 2620 ms still 101 1566 ms old total 5.113676070
+still 4 2585 ms still 101 1634 ms new total 5.062013640
+still 4 2581 ms still 101 1542 ms old total 4.968536494

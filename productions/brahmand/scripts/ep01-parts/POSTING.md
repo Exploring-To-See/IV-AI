@@ -103,13 +103,14 @@ Same method as Part 1: both as trial Reels in the same hour, auto-share off; at 
 
 ## Part 3 · 114 s · Tuesday
 
-**YouTube Shorts title:** In 1971, Four Clocks Flew Around the World and Came Back Changed | Hindi
+**YouTube Shorts title:** Time Runs Differently on a Plane: Atomic Clocks Flew Around the World in 1971 | Hindi
 Hinglish option: 1971 Mein Ghadiyan Duniya Ghoomkar Aayin, Aur Unka Time Badal Gaya
 
 **Description:**
 ```
-October 1971: Hafele and Keating flew four atomic clocks around the world on ordinary airliners, east and then west. Eastward the flying clocks lost about 59 nanoseconds; westward they gained about 273, close to Einstein's predictions. And muons made high in the atmosphere should die out after about 660 m, yet they reach the ground. Part 3 of 7.
+Time runs differently on a plane, and atomic clocks have measured it. October 1971: Hafele and Keating flew four atomic clocks around the world on ordinary airliners, east and then west. Eastward the flying clocks lost about 59 nanoseconds; westward they gained about 273, close to Einstein's predictions. And muons made high in the atmosphere should die out after about 660 m, yet they reach the ground. Part 3 of 7.
 
+Part 4 tomorrow: why the top floor ages faster.
 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
 Sources:
@@ -122,24 +123,32 @@ Sources:
 Characters are fictional; voices are AI-generated.
 #Einstein #Physics #Shorts
 ```
-**Pinned comment:** Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Part 2 mein jawaab hai 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
+**Pinned comment:** Hamara hisaab: muon bina time dilation = 299,792 km/s × 2.2 µs ≈ 660 m. Phir bhi woh zameen tak pahunchte hain. Kyun? Jawaab video ke end mein hai; chalti ghadi dheemi kyun hoti hai, woh Part 2 mein 😉 Galti dikhe toh batao. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
-**Instagram Reel caption:**
+**Instagram Reel caption** (the first line changes with the cover; see the Trial Reels test below):
 ```
-In 1971, four atomic clocks flew around the world. They came back changed.
+Clocks flew. Time changed. You can't feel it, but in 1971 four atomic clocks went around the world and caught it.
 East: about 59 billionths of a second behind. West: about 273 ahead.
 And tiny particles that should decay within about 660 m reach the ground anyway.
 Part 3 of 7. Part 4 tomorrow: why the top floor ages faster.
 Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #einstein #physics #space #scienceinhindi #ivaibrahmand
 ```
-**Cover text:** Clocks that flew and changed
+**Cover text:** Clocks flew. Time changed.
+
+**Instagram A/B with Trial Reels (needs Ishan's yes and an Instagram professional account):**
+| | Cover (designer, `../../parts/ep01-part3/cover/`) | Caption first line (the rest of the caption stays word for word the same) |
+|---|---|---|
+| A, the event (frame-0 hook) | CLOCKS FLEW. TIME CHANGED. | Clocks flew. Time changed. You can't feel it, but in 1971 four atomic clocks went around the world and caught it. |
+| B, the rule named | TIME RUNS DIFFERENTLY ON A PLANE | Time runs differently on a plane. You can't feel it, but in 1971 four atomic clocks went around the world and caught it. |
+
+Same method as Parts 1 and 2: both as trial Reels in the same hour, auto-share off; at 24 h the winner needs at least 1.2× the other's views (our rule of thumb, not a platform figure), otherwise call it a tie and keep A. If an earlier Part's test has run by then, its winning style sets the default instead (topic or mechanism named: B; mystery: A). Full steps: `../../parts/ep01-part3/cover/TITLES.md`.
 
 ---
 
 ## Part 4 · 107 s · Wednesday
 
-**YouTube Shorts title:** Your Head Ages Faster Than Your Feet (by Nanoseconds) | Hindi
+**YouTube Shorts title:** Gravity Slows Time: Your Head Ages Faster Than Your Feet | Hindi
 Hinglish option: Aapka Sir Aapke Pairon Se Zyada Boodha Hai. Bahut Thoda, Par Sach
 
 **Description:**
@@ -158,9 +167,9 @@ Characters are fictional; voices are AI-generated.
 ```
 **Pinned comment:** Hamara hisaab (sir vs pair, ~1.75 m, 79 saal): g·h/c² × time ≈ 476 ns. NIST ka 33 cm = 90 ns, wahi formula. Galti dikhe toh batao, hum sudhaarenge. Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 
-**Instagram Reel caption:**
+**Instagram Reel caption** (the first line changes with the cover; see the Trial Reels test below):
 ```
-Your head is older than your feet. Very, very slightly.
+Your head ages faster than your feet. On Earth, very, very slightly. You won't feel it.
 Clocks run faster higher up: NIST measured it with clocks just 33 cm apart.
 Over a lifetime the difference is a few hundred billionths of a second.
 Part 4 of 7. Tomorrow: the machine in your pocket that can't ignore this.
@@ -168,6 +177,14 @@ Poori kahani, ek video mein. Saturday, 7 pm IST, on YouTube.
 #gravity #einstein #physics #scienceinhindi #ivaibrahmand
 ```
 **Cover text:** Your head ages faster
+
+**Instagram A/B with Trial Reels (needs Ishan's yes and an Instagram professional account):**
+| | Cover (designer, `../../parts/ep01-part4/cover/`) | Caption first line (the rest of the caption stays word for word the same) |
+|---|---|---|
+| A, the hook (frame-0 words) | YOUR HEAD AGES FASTER | Your head ages faster than your feet. On Earth, very, very slightly. You won't feel it. |
+| B, the rule behind it | GRAVITY SLOWS TIME | Gravity slows time. On Earth, very, very slightly. You won't feel it. |
+
+Same method as Parts 1 to 3: both as trial Reels in the same hour, auto-share off; at 24 h the winner needs at least 1.2× the other's views (our rule of thumb, not a platform figure), otherwise call it a tie and keep A. If an earlier Part's test has run by then, its winning style sets the default instead (topic or mechanism named: B; mystery or hook: A). Full steps: `../../parts/ep01-part4/cover/TITLES.md`.
 
 ---
 
@@ -316,6 +333,7 @@ CHAPTERS
 
 SOURCES (we opened every link)
 - Hawking's party for time travellers, 28 June 2009 (Live Science): https://www.livescience.com/62562-stephen-hawking-interment-time-travelers.html
+- The party's balloons, champagne and nibbles (Euronews, 27 Jun 2023): https://euronews.com/culture/2023/06/28/culture-re-view-the-day-stephen-hawking-threw-a-time-traveller-party
 - Hawking: no guests was "experimental evidence that time travel is not possible" (BBC News, via RNZ): https://www.rnz.co.nz/news/top/357222/stephen-hawking-service-time-travellers-welcome
 - Hawking quotes, Seattle Science Festival 2012 (NBC News, Alan Boyle): https://www.nbcnews.com/science/science-news/stephen-hawking-keeping-his-eyes-prize-nobel-prize-f832621
 - Speed of light, exact value (NIST): https://physics.nist.gov/cgi-bin/cuu/Value?c

@@ -73,11 +73,11 @@ What changes between a part and its chapter (re-timed, not concatenated):
 
 ## 3. Lines: what is Gate A, what is new
 
-135 line entries in `src/parts.src`: **73** word for word from Gate A, **43** edited (trimmed, merged, "Ishu" or his catchphrase "ruko, ruko" added), **19** new. 21 are Short-only and 23 long-only. Every edited and new line is marked in `STORYBOARD.md` so Ishan can read just those. New lines and what they are for:
+137 line entries in `src/parts.src`: **73** word for word from Gate A, **43** edited (trimmed, merged, "Ishu" or his catchphrase "ruko, ruko" added), **21** new. 21 are Short-only and 25 long-only. Every edited and new line is marked in `STORYBOARD.md` so Ishan can read just those. New lines and what they are for:
 
 | Shot | New line (caption) | Why |
 |---|---|---|
-| C.01 to C.03 | Ghadiyan jo hawai jahaz mein... / Aur sabse bada sawaal? / Chalo Ishu, shuru karte hain ek party se... | the long-video cold open (flash-forwards, the big question, into the party) |
+| C.01 to C.03 | Future mein time travel saabit ho chuka hai. / Sach mein? Ya filmi baat? / Filmi nahi, naapi hui... / Aur peeche jaana? / Uska imaandaar jawaab, aakhir mein. Pehle, ek party... | the long-video cold open (1 Dec 2026: the title's result first, the sci-fi objection answered, plane and phone proof, sources line, an honest loop about the past, into the party) |
 | 1.01 | Stephen Hawking ne ek party rakhi. Aur ek bhi mehmaan nahi aaya. | Part 1 hook inside 2 s (Gate A opened on the date) |
 | 3.01 (Short) | Ghadiyan udin. Time badal gaya. | Part 3 hook inside 2 s; the Gate A line stays in the long cut (`L`), and the Short's 3.02 now speaks the year ("1971 mein...") |
 | 5.01 (Short) | Map roz 10 km bhatakta, bina Einstein. | Part 5 hook: the number by about 1.6 s, the condition in the same sentence and on the frame-0 "EINSTEIN: OFF" chip; the Gate A line stays in the long cut (`L`) |

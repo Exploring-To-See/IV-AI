@@ -37,7 +37,7 @@
  "rocket":        {"name": "Lit rocket", "what": "Generic lit rocket (no agency marks) streaking past the starfield; twin silhouettes (Ishu and grey-haired twin).", "status": "new", "credit": "own work"},
  "speed-bar":     {"name": "Speed bar", "what": "Bar from 0 to c with Parker's sliver (< 1/1,500).", "status": "new (info-card family)", "credit": "own work"},
  "energy-wall":   {"name": "Energy wall", "what": "Energy bar steepening toward the 'c' wall; the rocket never touches it.", "status": "new", "credit": "own work"},
- "time-door":     {"name": "Time door + wedding photo", "what": "Door labelled PAST opening onto darkness; sepia illustrated wedding photo (fictional couple), flicker-out outline, loop arrow.", "status": "new", "credit": "own work"},
+ "time-door":     {"name": "Time door + wedding photo", "what": "Door labelled PAST: shut in C.03 (no crack), creaks open onto darkness in 6.07, Ishu's silhouette steps through it in 7.03; sepia illustrated wedding photo (fictional couple), flicker-out outline, loop arrow.", "status": "new", "credit": "own work"},
  "wormhole":      {"name": "Wormhole funnels", "what": "Two funnel mouths through a folded sheet of space with a giant 'IF'.", "status": "new", "credit": "own work"},
  "stamp":         {"name": "Stamp", "what": "Rubber-stamp effect: CONJECTURE (an educated guess, not proof).", "status": "new (info-card family)", "credit": "own work"},
  "sun":           {"name": "Lit Sun", "what": "Shader Sun (or NASA/SDO image, credit NASA/SDO) with a photon leaving it and an 8.3 min timer; blink-out variant for the Episode 2 tease.", "status": "new (planet module variant)", "credit": "own shader or NASA/SDO"},

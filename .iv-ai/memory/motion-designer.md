@@ -31,3 +31,8 @@
 - 2026-11-25: day and hour wording lives in kit/bridge.js (no imports) so stage and checkers share it; never type a day or hour in part code.
 - 2026-11-25: a secondary end card goes in space the shot has vacated, keyed to a word time, never over a face; range renders run master.mjs, so do them in a tar copy without .git and cmp loudness.json after.
 - 2026-11-25: a 24 fps preview frame f<n> has the same md5 as --still n/24, so caches and determinism stills cross-check directly.
+- 2026-12-02: `kit/stage-ready.mjs` `openStage()` makes render.mjs and determinism.mjs exit 1 within about 3 s on the first page error or failed request before `window.ready`; any new Node tool that loads stage.html should use it instead of `waitForFunction(ready)`.
+- 2026-12-02: Playwright's page error gives a module SyntaxError with an empty stack; the window `error` event (init script, capture phase) has filename, line and column.
+- 2026-12-02: a 404 on a statically imported module, or an image loaded through a promise with no onerror (`loadImg`), fires no page error; only the failed request shows it, so failed requests before ready are fatal. Never fetch an optional file in setup().
+- 2026-12-02: to compare old and new tool code, put a `.new.mjs` (or `-old.mjs`) copy next to the original in one scratch tree; ROOT comes from the file's folder, so both serve the same tree.
+- 2026-12-02 (3Blue1Brown lesson): anything that is time on screen (clock hands, light pulses, counters) runs linear at rates 1 and 1/gamma; text, chips and camera keep ease-out.
