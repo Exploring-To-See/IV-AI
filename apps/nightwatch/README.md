@@ -62,4 +62,8 @@ Result: no sideways scrolling and no console errors on 13 views; every control h
 
 ## Design links learned (3 Dec 2026)
 
-The 18 design links went through `link-learn` and into the library (`design-ui-taste`, `motion-animation`, `social-marketing`, `dev-workflow`, `video-reel-production`). Applied here: a share image for every event (`app/event/[slug]/opengraph-image.tsx`), from posts.design's teaser and OG examples. Queued: beUI (needs vetting before use), Motionin cursor spotlight (paid), landddding.com and the 2 X posts (need Ishan's browser).
+The 18 design links went through `link-learn` into the library (and the library web app). Applied here:
+- **Share image for every event** (`app/event/[slug]/opengraph-image.tsx`), from posts.design's teaser and OG examples. Poster colours, title in Archivo extra-condensed black, date and venue in Geist Mono (static fonts in `assets/fonts/`, OFL).
+- **Tilting posters** on the city feed's featured night and the full event page: beUI's `TiltCard` (MIT, vetted, copied from a pinned commit into `components/vendor/beui/`). Mouse and trackpad only; off on touch and with reduced motion.
+
+Waiting: landddding.com and the 2 X posts (need Ishan's browser); Motionin's cursor spotlight (paid).

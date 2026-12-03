@@ -5,6 +5,7 @@ import type { City, EventFilters, Genre, NightEvent } from "@/lib/types";
 import { EventCard } from "./event-card";
 import { FilterBar } from "./filter-bar";
 import { Poster } from "./poster";
+import { TiltCard } from "./vendor/beui/tilt-card";
 import { Badge } from "./ui/badge";
 import { SectionHead } from "./rail";
 import { FollowButton } from "./follow-button";
@@ -56,14 +57,16 @@ export async function CityFeed({ city, genre, search }: { city: City; genre?: Ge
           <FollowButton kind="city" id={city.slug} label={city.name} text={[`Get the weekly ${city.name} digest`, "Digest on"]} className="w-max" />
         </div>
         {featured[0] && (
+          <TiltCard max={8} className="rounded-xl">
           <Link href={`/event/${featured[0].slug}`} scroll={false} className="group relative block aspect-[4/3] overflow-hidden rounded-xl md:aspect-[5/4]">
-            <Poster title={featured[0].title} palette={featured[0].palette} size="lg" seed={Number(featured[0].id.slice(1))} image={featured[0].images[0]} className="transition-transform duration-700 group-hover:scale-[1.02]" />
+            <Poster title={featured[0].title} palette={featured[0].palette} size="lg" seed={Number(featured[0].id.slice(1))} image={featured[0].images[0]} />
             <div className="absolute inset-x-0 bottom-0 grid gap-1.5 bg-gradient-to-b from-transparent via-ink/80 to-ink p-4 pt-16">
               <Badge tone={featured[0].featured ? "uv" : "mint"}>{featured[0].featured ? "Featured" : "Our pick"}</Badge>
               <div className="display-wide text-2xl">{featured[0].title}</div>
               <div className="text-[13px] text-smoke">{fmtNight(featured[0].startsAt)} · {featured[0].venueName} · {featured[0].artistIds.map((id) => lookup.artist(id)?.name).join(", ")}</div>
             </div>
           </Link>
+          </TiltCard>
         )}
       </section>
 

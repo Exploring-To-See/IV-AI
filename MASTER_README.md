@@ -589,12 +589,14 @@ Reach for it when you are planning, building, debugging, reviewing or auditing c
 - Tags: audit, security, prompt, review
 
 ### beUI
-- Type: Library · Entry: [library/dev-workflow/beui-dev.md](library/dev-workflow/beui-dev.md) · Status: not yet read
+- Type: Library · Entry: [library/dev-workflow/beui-dev.md](library/dev-workflow/beui-dev.md)
 - Link: https://beui.dev
-- What it is: Copy-paste animated components for React, Next.js and React Native (Framer Motion + Tailwind), installed via the shadcn CLI. Free library is MIT; beUI Pro is paid.
+- What it is: Animated React components (Motion + Tailwind), about 150 of them: tilt card, bottom sheet, dynamic island, card folder, notification bell, follow button and more. Free library is MIT (github.com/starc007/ui-components); beUI Pro is paid.
 - Use when: A React/Next project wants a ready animated component (magnetic button, expanding card, before-after slider).
-- How to use: Vet first (skill-vetting) and pin the commit; copy the component source rather than running a remote install.
-- Compared with alternatives: MIT and shadcn-compatible, so it fits Nightwatch's stack; not yet vetted.
+- How to use: Copy the component source by hand from the pinned commit (see apps/nightwatch/components/vendor/beui/README.md), inline its small helpers (lib/ease, use-hover-capable), keep LICENSE.upstream beside it. Needs the `motion` package. Do not use its shadcn registry, MCP or skill: they serve the newest version, not a pinned one.
+- Compared with alternatives: Vetted 3 Dec 2026: MIT, active, no network calls or installer scripts in the components read. Its bundled skill installs from a live registry, so it is not installed as a skill. First use: TiltCard on Nightwatch posters.
+- In this repo: `apps/nightwatch/components/vendor/beui/tilt-card.tsx`
+- Repo health: 2068 stars, last commit 2026-12-02, MIT, pinned 149769a
 - Tags: react, components, framer-motion, shadcn
 
 ### Graphify (codebase knowledge graph)

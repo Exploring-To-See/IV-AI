@@ -5,6 +5,7 @@ import { calendarUrl, fmtAgo, fmtDate, fmtNight, fmtTime, rupees } from "@/lib/t
 import { cityName, genreName } from "@/lib/data/catalog";
 import type { NightEvent } from "@/lib/types";
 import { Poster } from "./poster";
+import { TiltCard } from "./vendor/beui/tilt-card";
 import { Badge, StatusBadge } from "./ui/badge";
 import { BookingActions } from "./event-actions";
 import { FollowButton } from "./follow-button";
@@ -33,10 +34,18 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
   return (
     <div className={inSheet ? "" : "lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12"}>
       {/* Art */}
-      <div className={inSheet ? "relative h-[200px] overflow-hidden" : "relative aspect-[4/5] overflow-hidden rounded-xl lg:sticky lg:top-20 lg:self-start"}>
-        <Poster title={e.title} subtitle={artistLine(e)} palette={e.palette} image={e.images[0]} size={inSheet ? "lg" : "xl"} seed={Number(e.id.slice(1))} bare={inSheet} />
-        {inSheet && <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-ink" />}
-      </div>
+      {inSheet ? (
+        <div className="relative h-[200px] overflow-hidden">
+          <Poster title={e.title} subtitle={artistLine(e)} palette={e.palette} image={e.images[0]} size="lg" seed={Number(e.id.slice(1))} bare />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-ink" />
+        </div>
+      ) : (
+        <div className="lg:sticky lg:top-20 lg:self-start">
+          <TiltCard max={10} className="aspect-[4/5] rounded-xl">
+            <Poster title={e.title} subtitle={artistLine(e)} palette={e.palette} image={e.images[0]} size="xl" seed={Number(e.id.slice(1))} />
+          </TiltCard>
+        </div>
+      )}
 
       {/* Body */}
       <div className={inSheet ? "relative -mt-6 grid gap-6 px-5 pb-10" : "mt-6 grid gap-7 lg:mt-0"}>
