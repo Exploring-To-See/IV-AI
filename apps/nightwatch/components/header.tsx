@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Bell, ChevronDown, MapPin, Search } from "lucide-react";
+import { ChevronDown, MapPin, Search } from "lucide-react";
+import { RingingBell } from "./vendor/beui/ringing-bell";
 import { useEffect, useRef, useState } from "react";
 import { CITY_OPTIONS } from "@/lib/nav";
 import { useStore } from "./store";
@@ -85,7 +86,7 @@ export function Header({ unread }: { unread: number }) {
 
         <Link href="/search" aria-label="Search" className="grid h-10 w-10 flex-none place-items-center rounded-full border border-line md:hidden"><Search className="h-4 w-4" /></Link>
         <Link href="/following" aria-label={`Notifications${unread ? `, ${unread} new` : ""}`} className="relative grid h-10 w-10 flex-none place-items-center rounded-full border border-line hover:border-smoke">
-          <Bell className="h-4 w-4" />
+          <RingingBell count={unread} />
           {unread > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-ember px-1.5 font-mono text-[10px] leading-4 text-ink">{unread}</span>}
         </Link>
         {!user && (

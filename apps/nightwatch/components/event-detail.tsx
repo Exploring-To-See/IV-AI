@@ -9,7 +9,8 @@ import { TiltCard } from "./vendor/beui/tilt-card";
 import { Badge, StatusBadge } from "./ui/badge";
 import { BookingActions } from "./event-actions";
 import { FollowButton } from "./follow-button";
-import { artistLine } from "./event-card";
+import { artistLine, priceLabel } from "./event-card";
+import { StickyBook } from "./sticky-book";
 
 const SOURCE_LABEL: Record<string, string> = {
   ticketing: "Ticket page",
@@ -41,7 +42,7 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
         </div>
       ) : (
         <div className="lg:sticky lg:top-20 lg:self-start">
-          <TiltCard max={10} className="aspect-[4/5] rounded-xl">
+          <TiltCard max={10} className="aspect-[5/4] rounded-xl sm:aspect-[4/5]">
             <Poster title={e.title} subtitle={artistLine(e)} palette={e.palette} image={e.images[0]} size="xl" seed={Number(e.id.slice(1))} />
           </TiltCard>
         </div>
@@ -91,7 +92,7 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
         </dl>
 
         {/* Tickets */}
-        <section className="grid gap-3" aria-label="Tickets">
+        <section id="tickets" className="grid scroll-mt-24 gap-3" aria-label="Tickets">
           <div className="flex items-baseline justify-between">
             <h2 className="display-wide text-lg">Tickets</h2>
             {e.status === "few-left" && <span className="font-mono text-[11px] uppercase tracking-[.1em] text-uv">Selling fast</span>}
@@ -193,6 +194,7 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
           <Link href={`/partners?event=${e.slug}#claim`} className="w-max text-smoke underline underline-offset-2 hover:text-bone">Something wrong? Organisers can fix it</Link>
         </section>
       </div>
+      {!inSheet && <StickyBook price={priceLabel(e)} when={`${fmtNight(e.startsAt)} · ${fmtTime(e.startsAt)} · ${e.venueName}`} soldOut={e.status === "sold-out"} />}
     </div>
   );
 }

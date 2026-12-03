@@ -66,4 +66,8 @@ The 18 design links went through `link-learn` into the library (and the library 
 - **Share image for every event** (`app/event/[slug]/opengraph-image.tsx`), from posts.design's teaser and OG examples. Poster colours, title in Archivo extra-condensed black, date and venue in Geist Mono (static fonts in `assets/fonts/`, OFL).
 - **Tilting posters** on the city feed's featured night and the full event page: beUI's `TiltCard` (MIT, vetted, copied from a pinned commit into `components/vendor/beui/`). Mouse and trackpad only; off on touch and with reduced motion.
 
+- **Second showcase pass:** the header bell swings with a lagging clapper and strobe ring waves when there is something unread (beUI's notification bell); follow buttons morph plus into a tick (beUI's follow glyph) and press in on tap.
+- **Ticket flow on phone:** the poster is shorter on phone (5:4) so the title shows on the first screen, and a bar above the tabs keeps the price and a Tickets button in reach until the tickets section scrolls in.
+- `/search` now has a screen-reader heading (it had none).
+
 Waiting: landddding.com and the 2 X posts (need Ishan's browser); Motionin's cursor spotlight (paid).
