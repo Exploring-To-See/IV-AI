@@ -38,16 +38,16 @@ export default async function Home() {
           <HomeCityRedirectHint />
 
           {/* City picker: the main action on the home page */}
-          <nav aria-label="Choose your city" className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
+          <nav aria-label="Choose your city" className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-4">
             {cities.map((c) => {
               const n = all.filter((e) => e.city === c.slug && nightDay(new Date(e.startsAt)) - today <= 7).length;
               return (
-                <Link key={c.slug} href={`/${c.slug}`} className="group flex items-end justify-between gap-2 bg-ink p-4 transition-colors hover:bg-slab sm:p-5">
-                  <div>
-                    <div className="display text-[clamp(28px,4vw,44px)] group-hover:text-strobe">{c.name}</div>
-                    <div className="font-mono text-[11px] text-smoke">{n} nights this week</div>
+                <Link key={c.slug} href={`/${c.slug}`} className="@container group relative flex min-w-0 items-end bg-ink p-4 transition-colors hover:bg-slab sm:p-5 sm:pr-12">
+                  <div className="min-w-0">
+                    <div className="display text-[clamp(22px,19cqw,52px)] group-hover:text-strobe">{c.name}</div>
+                    <div className="whitespace-nowrap font-mono text-[11px] text-smoke">{n} <span className="hidden @[190px]:inline">nights </span>this week</div>
                   </div>
-                  <ArrowUpRight className="h-5 w-5 flex-none text-smoke transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-bone" />
+                  <ArrowUpRight className="absolute right-3 top-4 hidden h-5 w-5 text-smoke sm:block transition-transform sm:right-5 sm:top-5 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-bone" />
                 </Link>
               );
             })}

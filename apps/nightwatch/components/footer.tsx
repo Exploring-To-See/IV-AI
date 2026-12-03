@@ -8,10 +8,10 @@ export function Footer() {
   return (
     <footer className="mt-24 border-t border-line pb-[calc(84px+env(safe-area-inset-bottom,0px))] md:pb-10">
       <div className="gutter mx-auto grid max-w-[1320px] gap-12 pt-14">
-        <div className="display select-none text-[clamp(64px,17vw,240px)] text-slab-2" aria-hidden>
+        <div className="display select-none text-[clamp(56px,16vw,240px)] text-slab-2" aria-hidden>
           Night<span className="text-uv/25">watch</span>
         </div>
-        <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 text-sm sm:grid-cols-4 [&>div]:min-w-0">
           <div className="grid content-start gap-2">
             <div className="eyebrow mb-1">Cities</div>
             {CITY_OPTIONS.map((c) => <Link key={c.slug} href={`/${c.slug}`} className="py-1.5 text-smoke hover:text-bone sm:py-0.5">{c.name} nightlife</Link>)}

@@ -35,17 +35,18 @@ export function Header({ unread }: { unread: number }) {
 
   return (
     <header className="sticky top-[env(safe-area-inset-top,0px)] z-40 border-b border-line bg-ink/85 backdrop-blur-xl">
-      <div className="gutter mx-auto flex h-14 max-w-[1320px] items-center gap-3 sm:gap-5">
+      <div className="gutter mx-auto flex h-14 max-w-[1320px] items-center gap-2 min-[380px]:gap-3 sm:gap-5">
         <div className="relative" ref={menu}>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-haspopup="listbox"
-            className="flex h-10 items-center gap-1.5 rounded-full border border-line px-3 text-[13px] hover:border-smoke"
+            aria-label={`City: ${CITY_OPTIONS.find((c) => c.slug === current)?.name ?? "All India"}`}
+            className="flex h-10 flex-none items-center gap-1.5 rounded-full border border-line px-3 text-[13px] hover:border-smoke"
           >
             <MapPin className="h-3.5 w-3.5 text-uv" />
-            <span className="max-w-[92px] truncate">{CITY_OPTIONS.find((c) => c.slug === current)?.name ?? "All India"}</span>
+            <span className="hidden max-w-[92px] truncate min-[380px]:inline">{CITY_OPTIONS.find((c) => c.slug === current)?.name ?? "All India"}</span>
             <ChevronDown className="h-3.5 w-3.5 text-smoke" />
           </button>
           {open && (

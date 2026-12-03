@@ -27,12 +27,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const total = events.length + a.length + v.length + p.length;
 
   return (
-    <div className="gutter mx-auto grid max-w-[960px] gap-8 pt-8">
+    <div className="gutter mx-auto grid max-w-[960px] grid-cols-[minmax(0,1fr)] gap-8 pt-8">
       <h1 className="sr-only">{query ? `Search results for ${query}` : "Search Nightwatch"}</h1>
       <form action="/search" className="flex items-center gap-3 rounded-2xl border border-line bg-slab px-4 focus-within:border-uv" role="search">
         <Search className="h-5 w-5 flex-none text-smoke" />
         <input name="q" defaultValue={query} autoFocus placeholder="Artist, venue, promoter, area or genre" aria-label="Search" className="h-14 min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-smoke" />
-        <select name="city" defaultValue={c ?? ""} aria-label="City" className="h-9 rounded-full border border-line bg-ink px-3 text-[13px]">
+        <select name="city" defaultValue={c ?? ""} aria-label="City" className="h-9 w-[104px] flex-none rounded-full border border-line bg-ink px-3 text-[13px]">
           <option value="">All India</option>
           {CITIES.map((x) => <option key={x.slug} value={x.slug}>{x.name}</option>)}
         </select>
