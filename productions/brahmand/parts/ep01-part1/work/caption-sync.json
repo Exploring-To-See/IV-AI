@@ -1,0 +1,5771 @@
+{
+ "apply": {
+  "check_after": "PASS",
+  "check_after_reasons": [],
+  "chunk_onset_error_after": {
+   "max_abs_s": 0.003,
+   "mean_signed_s": 0.0,
+   "median_abs_s": 0.0,
+   "n": 53,
+   "p90_abs_s": 0.0,
+   "share_over_0.10": 0.0,
+   "share_over_0.20": 0.0
+  },
+  "chunk_onset_error_anchored_after": {
+   "max_abs_s": 0.003,
+   "mean_signed_s": 0.0,
+   "median_abs_s": 0.0,
+   "n": 32,
+   "p90_abs_s": 0.0,
+   "share_over_0.10": 0.0,
+   "share_over_0.20": 0.0
+  },
+  "chunks_after": [
+   {
+    "at": 0.0,
+    "err": 0.0,
+    "line": 0,
+    "text": "*Stephen Hawking* ne ek party"
+   },
+   {
+    "at": 1.64,
+    "err": 0.0,
+    "line": 0,
+    "text": "rakhi. Aur *ek bhi mehmaan*"
+   },
+   {
+    "at": 3.8,
+    "err": 0.0,
+    "line": 0,
+    "text": "*nahi* aaya."
+   },
+   {
+    "at": 4.763,
+    "line": 1,
+    "text": "*28 June 2009*, Cambridge."
+   },
+   {
+    "anchored": true,
+    "at": 8.01,
+    "err": 0.0,
+    "line": 1,
+    "text": "Gubbare, champagne, khaana,"
+   },
+   {
+    "anchored": true,
+    "at": 10.91,
+    "err": 0.0,
+    "line": 1,
+    "text": "sab taiyaar tha."
+   },
+   {
+    "anchored": true,
+    "at": 13.3,
+    "err": 0.0,
+    "line": 2,
+    "text": "*Kyun?*"
+   },
+   {
+    "anchored": true,
+    "at": 13.78,
+    "err": 0.0,
+    "line": 2,
+    "text": "Itne bade vaigyanik ki party"
+   },
+   {
+    "at": 15.418,
+    "err": 0.0,
+    "line": 2,
+    "text": "mein koi nahi?"
+   },
+   {
+    "anchored": true,
+    "at": 16.39,
+    "err": 0.0,
+    "line": 3,
+    "text": "Kyunki invitation *party ke*"
+   },
+   {
+    "at": 18.798,
+    "err": 0.0,
+    "line": 3,
+    "text": "*baad* bheja gaya."
+   },
+   {
+    "at": 19.678,
+    "line": 3,
+    "text": "Aa sakta tha sirf woh"
+   },
+   {
+    "anchored": true,
+    "at": 22.54,
+    "err": 0.0,
+    "line": 3,
+    "text": "jo *future se* time travel"
+   },
+   {
+    "at": 24.238,
+    "err": 0.0,
+    "line": 3,
+    "text": "karke aaye."
+   },
+   {
+    "at": 25.658,
+    "line": 4,
+    "text": "Oh! Toh ye party asal mein"
+   },
+   {
+    "at": 28.298,
+    "err": 0.0,
+    "line": 4,
+    "text": "ek *experiment* tha!"
+   },
+   {
+    "anchored": true,
+    "at": 29.62,
+    "err": 0.0,
+    "line": 5,
+    "text": "Toh baat khatam?"
+   },
+   {
+    "at": 30.203,
+    "err": 0.0,
+    "line": 5,
+    "text": "Time travel *naamumkin* hai?"
+   },
+   {
+    "anchored": true,
+    "at": 33.0,
+    "err": 0.0,
+    "line": 6,
+    "text": "Itni jaldi nahi, *Ishu*."
+   },
+   {
+    "anchored": true,
+    "at": 34.72,
+    "err": 0.0,
+    "line": 6,
+    "text": "Ek tarah ka time travel"
+   },
+   {
+    "at": 36.141,
+    "err": 0.0,
+    "line": 6,
+    "text": "*saabit* ho chuka hai:"
+   },
+   {
+    "anchored": true,
+    "at": 37.6,
+    "err": 0.0,
+    "line": 6,
+    "text": "hawai jahaz mein,"
+   },
+   {
+    "anchored": true,
+    "at": 39.15,
+    "err": 0.0,
+    "line": 6,
+    "text": "lab mein,"
+   },
+   {
+    "anchored": true,
+    "at": 40.23,
+    "err": 0.0,
+    "line": 6,
+    "text": "aur tumhari jeb ke *phone*"
+   },
+   {
+    "at": 41.741,
+    "err": 0.0,
+    "line": 6,
+    "text": "mein bhi."
+   },
+   {
+    "anchored": true,
+    "at": 42.56,
+    "err": 0.0,
+    "line": 7,
+    "text": "Mere *phone* mein?"
+   },
+   {
+    "anchored": true,
+    "at": 44.17,
+    "err": 0.0,
+    "line": 8,
+    "text": "Par pehle ye batao:"
+   },
+   {
+    "anchored": true,
+    "at": 45.37,
+    "err": 0.0,
+    "line": 8,
+    "text": "*time toh time hai* na?"
+   },
+   {
+    "anchored": true,
+    "at": 46.54,
+    "err": 0.0,
+    "line": 8,
+    "text": "Meri ghadi aur tumhari ghadi"
+   },
+   {
+    "anchored": true,
+    "at": 48.12,
+    "err": 0.0,
+    "line": 8,
+    "text": "ek hi raftaar se chalti hain."
+   },
+   {
+    "anchored": true,
+    "at": 49.62,
+    "err": 0.0,
+    "line": 9,
+    "text": "*Newton* bhi yahi maante the:"
+   },
+   {
+    "at": 51.896,
+    "err": 0.0,
+    "line": 9,
+    "text": "poore brahmand mein jaise"
+   },
+   {
+    "anchored": true,
+    "at": 53.33,
+    "err": 0.0,
+    "line": 9,
+    "text": "ek hi badi ghadi hai,"
+   },
+   {
+    "anchored": true,
+    "at": 55.25,
+    "err": 0.0,
+    "line": 9,
+    "text": "jo har jagah ek saath"
+   },
+   {
+    "at": 57.096,
+    "err": 0.0,
+    "line": 9,
+    "text": "tik-tik karti hai."
+   },
+   {
+    "anchored": true,
+    "at": 59.1,
+    "err": 0.0,
+    "line": 10,
+    "text": "Aur ye *galat* hai?"
+   },
+   {
+    "at": 60.465,
+    "line": 11,
+    "text": "*1905* mein Albert Einstein"
+   },
+   {
+    "at": 62.805,
+    "err": 0.0,
+    "line": 11,
+    "text": "ne ek paper chhapa."
+   },
+   {
+    "anchored": true,
+    "at": 64.46,
+    "err": 0.0,
+    "line": 11,
+    "text": "Usmein ek seedha sa niyam"
+   },
+   {
+    "at": 66.445,
+    "err": 0.0,
+    "line": 11,
+    "text": "tha jisne poori tasveer ulat di."
+   },
+   {
+    "anchored": true,
+    "at": 70.17,
+    "err": 0.0,
+    "line": 12,
+    "text": "Kaun sa *niyam*?"
+   },
+   {
+    "anchored": true,
+    "at": 71.172,
+    "err": 0.002,
+    "line": 13,
+    "text": "*Light ki speed* har dekhne"
+   },
+   {
+    "at": 72.802,
+    "err": 0.0,
+    "line": 13,
+    "text": "waale ke liye ek jaisi hai."
+   },
+   {
+    "at": 74.862,
+    "err": 0.0,
+    "line": 13,
+    "text": "Khade ho ya rocket mein"
+   },
+   {
+    "at": 76.622,
+    "err": 0.0,
+    "line": 13,
+    "text": "bhaag rahe ho,"
+   },
+   {
+    "anchored": true,
+    "at": 77.67,
+    "err": 0.0,
+    "line": 13,
+    "text": "light hamesha lagbhag *3 lakh*"
+   },
+   {
+    "at": 80.89,
+    "err": 0.0,
+    "line": 13,
+    "text": "*km/s* se chalti dikhegi."
+   },
+   {
+    "anchored": true,
+    "at": 84.25,
+    "err": 0.0,
+    "line": 14,
+    "text": "Ruko, ruko."
+   },
+   {
+    "at": 85.745,
+    "line": 14,
+    "text": "3 lakh km,"
+   },
+   {
+    "anchored": true,
+    "at": 87.44,
+    "err": 0.0,
+    "line": 14,
+    "text": "*ek second* mein?"
+   },
+   {
+    "anchored": true,
+    "at": 88.48,
+    "err": 0.0,
+    "line": 15,
+    "text": "Haan. Ek second mein dharti ke"
+   },
+   {
+    "at": 91.177,
+    "err": 0.0,
+    "line": 15,
+    "text": "lagbhag *7.5 chakkar*."
+   },
+   {
+    "anchored": true,
+    "at": 94.333,
+    "err": 0.003,
+    "line": 16,
+    "text": "Aur yahin se *time khinchne*"
+   },
+   {
+    "at": 96.083,
+    "err": 0.0,
+    "line": 16,
+    "text": "lagta hai. *Kal*,"
+   },
+   {
+    "at": 97.633,
+    "line": 16,
+    "text": "*Part 2*:"
+   },
+   {
+    "anchored": true,
+    "at": 98.55,
+    "err": 0.0,
+    "line": 16,
+    "text": "ek train,"
+   },
+   {
+    "anchored": true,
+    "at": 99.66,
+    "err": 0.0,
+    "line": 16,
+    "text": "ek torch,"
+   },
+   {
+    "anchored": true,
+    "at": 100.9,
+    "err": 0.0,
+    "line": 16,
+    "text": "aur ek ghadi jo *dheemi*"
+   },
+   {
+    "at": 102.823,
+    "err": 0.0,
+    "line": 16,
+    "text": "ho jaati hai."
+   }
+  ],
+  "files": [
+   "voices.asr.json",
+   "voices.asr.uncut.json"
+  ],
+  "problems": [],
+  "rechunk_check": "PASS",
+  "rechunk_stats": {
+   "chunks": 59,
+   "lines": 17,
+   "max_starts_in_1s": 2,
+   "problems": 0,
+   "shortest_chunk_s": 0.48
+  }
+ },
+ "asr": {
+  "beam_size": 5,
+  "compute_type": "int8",
+  "cpu_threads": 2,
+  "engine": "faster-whisper",
+  "language": "hi",
+  "model": "fw-small",
+  "pad_s": 0.15,
+  "temperature": 0.0
+ },
+ "audio": "voice-mix.mp3",
+ "check": "FAIL",
+ "check_reasons": [
+  "anchored chunk-onset p90 0.667 s > 0.12 s",
+  "an anchored chunk is 1.432 s off its true onset (max 0.25 s)",
+  "all-chunk onset p90 0.865 s > 0.25 s",
+  "line 1 chunk-onset p90 0.883 s > 0.25 s",
+  "line 3 chunk-onset p90 0.434 s > 0.25 s",
+  "line 4 chunk-onset p90 0.41 s > 0.25 s",
+  "line 5 chunk-onset p90 0.621 s > 0.25 s",
+  "line 6 chunk-onset p90 0.565 s > 0.25 s",
+  "line 8 chunk-onset p90 0.44 s > 0.25 s",
+  "line 9 chunk-onset p90 0.332 s > 0.25 s",
+  "line 13 chunk-onset p90 1.396 s > 0.25 s",
+  "line 14 chunk-onset p90 0.797 s > 0.25 s",
+  "line 16 chunk-onset p90 0.344 s > 0.25 s"
+ ],
+ "lines": [
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.07,
+     "est_err": 0.04,
+     "heard": "और",
+     "onset": 2.73,
+     "word": "Aur"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.05,
+    "mean_signed_s": 0.027,
+    "median_abs_s": 0.02,
+    "n": 3,
+    "p90_abs_s": 0.044,
+    "share_over_0.10": 0.0,
+    "share_over_0.20": 0.0
+   },
+   "chunks": [
+    {
+     "anchored": false,
+     "asr": 0.0,
+     "at": 0.01,
+     "err": 0.01,
+     "first_word": "*Stephen",
+     "text": "*Stephen Hawking* ne ek party"
+    },
+    {
+     "anchored": false,
+     "asr": 1.64,
+     "at": 1.69,
+     "err": 0.05,
+     "first_word": "rakhi.",
+     "text": "rakhi. Aur *ek bhi mehmaan*"
+    },
+    {
+     "anchored": false,
+     "asr": 3.8,
+     "at": 3.82,
+     "err": 0.02,
+     "first_word": "nahi*",
+     "text": "*nahi* aaya."
+    }
+   ],
+   "end": 4.453,
+   "heard": "स्टीफ़न हूकिंग ने एक पार्टी रखी और एक भी मेहमान नहीं आया",
+   "heard_words": [
+    {
+     "at": 0.0,
+     "end": 0.5,
+     "p": 0.46,
+     "raw": 0.0,
+     "w": "स्टीफ़न"
+    },
+    {
+     "at": 0.5,
+     "end": 1.0,
+     "p": 0.38,
+     "raw": 0.5,
+     "w": "हूकिंग"
+    },
+    {
+     "at": 1.0,
+     "end": 1.12,
+     "p": 0.41,
+     "raw": 1.0,
+     "w": "ने"
+    },
+    {
+     "at": 1.12,
+     "end": 1.26,
+     "p": 0.83,
+     "raw": 1.12,
+     "w": "एक"
+    },
+    {
+     "at": 1.32,
+     "end": 1.64,
+     "p": 0.79,
+     "raw": 1.26,
+     "w": "पार्टी"
+    },
+    {
+     "at": 1.64,
+     "end": 2.66,
+     "p": 0.62,
+     "raw": 1.64,
+     "w": "रखी"
+    },
+    {
+     "at": 2.73,
+     "end": 2.92,
+     "p": 0.87,
+     "raw": 2.66,
+     "w": "और"
+    },
+    {
+     "at": 2.92,
+     "end": 3.12,
+     "p": 0.83,
+     "raw": 2.92,
+     "w": "एक"
+    },
+    {
+     "at": 3.12,
+     "end": 3.32,
+     "p": 0.93,
+     "raw": 3.12,
+     "w": "भी"
+    },
+    {
+     "at": 3.32,
+     "end": 3.8,
+     "p": 0.58,
+     "raw": 3.32,
+     "w": "मेहमान"
+    },
+    {
+     "at": 3.8,
+     "end": 4.12,
+     "p": 0.94,
+     "raw": 3.8,
+     "w": "नहीं"
+    },
+    {
+     "at": 4.12,
+     "end": 4.46,
+     "p": 0.89,
+     "raw": 4.12,
+     "w": "आया"
+    }
+   ],
+   "line": 0,
+   "matched": "12/12",
+   "start": 0.0,
+   "who": "ivai",
+   "word_error": {
+    "max_abs_s": 0.11,
+    "mean_signed_s": 0.009,
+    "median_abs_s": 0.05,
+    "n": 12,
+    "p90_abs_s": 0.109,
+    "share_over_0.10": 0.167,
+    "share_over_0.20": 0.0
+   },
+   "words": [
+    {
+     "asr": 0.0,
+     "asr_raw": 0.0,
+     "err": 0.01,
+     "est": 0.01,
+     "heard": "स्टीफ़न",
+     "p": 0.46,
+     "tts": "स्टीफ़न",
+     "w": "*Stephen"
+    },
+    {
+     "asr": 0.5,
+     "asr_raw": 0.5,
+     "err": -0.06,
+     "est": 0.44,
+     "heard": "हूकिंग",
+     "p": 0.38,
+     "tts": "हॉकिंग",
+     "w": "Hawking*"
+    },
+    {
+     "asr": 1.0,
+     "asr_raw": 1.0,
+     "err": -0.11,
+     "est": 0.89,
+     "heard": "ने",
+     "p": 0.41,
+     "tts": "ने",
+     "w": "ne"
+    },
+    {
+     "asr": 1.12,
+     "asr_raw": 1.12,
+     "err": -0.08,
+     "est": 1.04,
+     "heard": "एक",
+     "p": 0.83,
+     "tts": "एक",
+     "w": "ek"
+    },
+    {
+     "asr": 1.32,
+     "asr_raw": 1.26,
+     "err": 0.03,
+     "est": 1.35,
+     "heard": "पार्टी",
+     "p": 0.79,
+     "tts": "पार्टी",
+     "w": "party"
+    },
+    {
+     "asr": 1.64,
+     "asr_raw": 1.64,
+     "err": 0.05,
+     "est": 1.69,
+     "heard": "रखी",
+     "p": 0.62,
+     "tts": "रखी",
+     "w": "rakhi."
+    },
+    {
+     "asr": 2.73,
+     "asr_raw": 2.66,
+     "err": 0.04,
+     "est": 2.77,
+     "heard": "और",
+     "p": 0.87,
+     "tts": "और",
+     "w": "Aur"
+    },
+    {
+     "asr": 2.92,
+     "asr_raw": 2.92,
+     "err": 0.05,
+     "est": 2.97,
+     "heard": "एक",
+     "p": 0.83,
+     "tts": "एक",
+     "w": "*ek"
+    },
+    {
+     "asr": 3.12,
+     "asr_raw": 3.12,
+     "err": 0.11,
+     "est": 3.23,
+     "heard": "भी",
+     "p": 0.93,
+     "tts": "भी",
+     "w": "bhi"
+    },
+    {
+     "asr": 3.32,
+     "asr_raw": 3.32,
+     "err": 0.1,
+     "est": 3.42,
+     "heard": "मेहमान",
+     "p": 0.58,
+     "tts": "मेहमान",
+     "w": "mehmaan"
+    },
+    {
+     "asr": 3.8,
+     "asr_raw": 3.8,
+     "err": 0.02,
+     "est": 3.82,
+     "heard": "नहीं",
+     "p": 0.94,
+     "tts": "नहीं",
+     "w": "nahi*"
+    },
+    {
+     "asr": 4.12,
+     "asr_raw": 4.12,
+     "err": -0.05,
+     "est": 4.07,
+     "heard": "आया",
+     "p": 0.89,
+     "tts": "आया",
+     "w": "aaya."
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.157,
+     "heard": "28",
+     "onset": 4.76
+    },
+    {
+     "asr_raw_err": -0.167,
+     "est_err": -1.107,
+     "heard": "कैम्ब्रिज",
+     "onset": 6.97,
+     "word": "Cambridge."
+    },
+    {
+     "asr_raw_err": -0.187,
+     "est_err": -0.907,
+     "heard": "गुब्बारे",
+     "onset": 8.01,
+     "word": "Gubbare,"
+    },
+    {
+     "asr_raw_err": 0.093,
+     "est_err": -0.767,
+     "heard": "शैम्पेन",
+     "onset": 9.03,
+     "word": "champagne,"
+    },
+    {
+     "asr_raw_err": 0.013,
+     "est_err": -0.677,
+     "heard": "खाना",
+     "onset": 10.05,
+     "word": "khaana,"
+    },
+    {
+     "asr_raw_err": 0.193,
+     "est_err": -0.667,
+     "heard": "सब",
+     "onset": 10.91,
+     "word": "sab"
+    },
+    {
+     "asr_raw_err": -0.437,
+     "est_err": -0.817,
+     "heard": "तैयार",
+     "onset": 11.8,
+     "word": "taiyaar"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.907,
+    "mean_signed_s": -0.787,
+    "median_abs_s": 0.787,
+    "n": 2,
+    "p90_abs_s": 0.883,
+    "share_over_0.10": 1.0,
+    "share_over_0.20": 1.0
+   },
+   "chunks": [
+    {
+     "at": 4.763,
+     "first_word": "*28",
+     "text": "*28 June 2009*, Cambridge."
+    },
+    {
+     "anchored": true,
+     "asr": 8.01,
+     "at": 7.103,
+     "err": -0.907,
+     "first_word": "Gubbare,",
+     "text": "Gubbare, champagne, khaana,"
+    },
+    {
+     "anchored": true,
+     "asr": 10.91,
+     "at": 10.243,
+     "err": -0.667,
+     "first_word": "sab",
+     "text": "sab taiyaar tha."
+    }
+   ],
+   "end": 12.568,
+   "heard": "28 जून 2009 कैम्ब्रिज गुब्बारे शैम्पेन खाना सब तैयार था",
+   "heard_words": [
+    {
+     "at": 4.76,
+     "end": 5.103,
+     "p": 0.29,
+     "raw": 4.603,
+     "w": "28"
+    },
+    {
+     "at": 5.103,
+     "end": 5.603,
+     "p": 0.67,
+     "raw": 5.103,
+     "w": "जून"
+    },
+    {
+     "at": 5.603,
+     "end": 6.383,
+     "p": 0.97,
+     "raw": 5.603,
+     "w": "2009"
+    },
+    {
+     "at": 6.97,
+     "end": 7.823,
+     "p": 0.43,
+     "raw": 6.803,
+     "w": "कैम्ब्रिज"
+    },
+    {
+     "at": 8.01,
+     "end": 8.783,
+     "p": 0.74,
+     "raw": 7.823,
+     "w": "गुब्बारे"
+    },
+    {
+     "at": 9.03,
+     "end": 9.743,
+     "p": 0.64,
+     "raw": 9.123,
+     "w": "शैम्पेन"
+    },
+    {
+     "at": 10.05,
+     "end": 10.503,
+     "p": 0.86,
+     "raw": 10.063,
+     "w": "खाना"
+    },
+    {
+     "at": 10.91,
+     "end": 11.363,
+     "p": 0.92,
+     "raw": 11.103,
+     "w": "सब"
+    },
+    {
+     "at": 11.8,
+     "end": 12.283,
+     "p": 0.74,
+     "raw": 11.363,
+     "w": "तैयार"
+    },
+    {
+     "at": 12.283,
+     "end": 12.643,
+     "p": 0.68,
+     "raw": 12.283,
+     "w": "था"
+    }
+   ],
+   "line": 1,
+   "matched": "8/10",
+   "start": 4.753,
+   "who": "ivai",
+   "word_error": {
+    "max_abs_s": 1.107,
+    "mean_signed_s": -0.636,
+    "median_abs_s": 0.722,
+    "n": 8,
+    "p90_abs_s": 0.967,
+    "share_over_0.10": 0.875,
+    "share_over_0.20": 0.75
+   },
+   "words": [
+    {
+     "est": 4.763,
+     "w": "*28"
+    },
+    {
+     "asr": 5.103,
+     "asr_raw": 5.103,
+     "err": 0.0,
+     "est": 5.103,
+     "heard": "जून",
+     "p": 0.67,
+     "tts": "जून",
+     "w": "June"
+    },
+    {
+     "est": 5.463,
+     "w": "2009*,"
+    },
+    {
+     "asr": 6.97,
+     "asr_raw": 6.803,
+     "err": -1.107,
+     "est": 5.863,
+     "heard": "कैम्ब्रिज",
+     "p": 0.43,
+     "tts": "कैम्ब्रिज",
+     "w": "Cambridge."
+    },
+    {
+     "asr": 8.01,
+     "asr_raw": 7.823,
+     "err": -0.907,
+     "est": 7.103,
+     "heard": "गुब्बारे",
+     "p": 0.74,
+     "tts": "गुब्बारे",
+     "w": "Gubbare,"
+    },
+    {
+     "asr": 9.03,
+     "asr_raw": 9.123,
+     "err": -0.767,
+     "est": 8.263,
+     "heard": "शैम्पेन",
+     "p": 0.64,
+     "tts": "शैम्पेन",
+     "w": "champagne,"
+    },
+    {
+     "asr": 10.05,
+     "asr_raw": 10.063,
+     "err": -0.677,
+     "est": 9.373,
+     "heard": "खाना",
+     "p": 0.86,
+     "tts": "खाना",
+     "w": "khaana,"
+    },
+    {
+     "asr": 10.91,
+     "asr_raw": 11.103,
+     "err": -0.667,
+     "est": 10.243,
+     "heard": "सब",
+     "p": 0.92,
+     "tts": "सब",
+     "w": "sab"
+    },
+    {
+     "asr": 11.8,
+     "asr_raw": 11.363,
+     "err": -0.817,
+     "est": 10.983,
+     "heard": "तैयार",
+     "p": 0.74,
+     "tts": "तैयार",
+     "w": "taiyaar"
+    },
+    {
+     "asr": 12.283,
+     "asr_raw": 12.283,
+     "err": -0.15,
+     "est": 12.133,
+     "heard": "था",
+     "p": 0.68,
+     "tts": "था",
+     "w": "tha."
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.182,
+     "est_err": -0.002,
+     "heard": "क्यों",
+     "onset": 13.3,
+     "word": "*Kyun?*"
+    },
+    {
+     "asr_raw_err": -0.022,
+     "est_err": -0.262,
+     "heard": "इत्रे",
+     "onset": 13.78,
+     "word": "Itne"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.232,
+    "mean_signed_s": -0.117,
+    "median_abs_s": 0.117,
+    "n": 2,
+    "p90_abs_s": 0.209,
+    "share_over_0.10": 0.5,
+    "share_over_0.20": 0.5
+   },
+   "chunks": [
+    {
+     "anchored": true,
+     "asr": 13.3,
+     "at": 13.298,
+     "err": -0.002,
+     "first_word": "*Kyun?*",
+     "text": "*Kyun?* Itne bade vaigyanik"
+    },
+    {
+     "anchored": false,
+     "asr": 14.97,
+     "at": 14.738,
+     "err": -0.232,
+     "first_word": "ki",
+     "text": "ki party mein koi nahi?"
+    }
+   ],
+   "end": 16.088,
+   "heard": "क्यों इत्रे बग्यानिक की पार्टी में कोई नहीं",
+   "heard_words": [
+    {
+     "at": 13.3,
+     "end": 13.758,
+     "p": 0.65,
+     "raw": 13.118,
+     "w": "क्यों"
+    },
+    {
+     "at": 13.78,
+     "end": 14.178,
+     "p": 0.63,
+     "raw": 13.758,
+     "w": "इत्रे"
+    },
+    {
+     "at": 14.178,
+     "end": 14.958,
+     "p": 0.77,
+     "raw": 14.178,
+     "w": "बग्यानिक"
+    },
+    {
+     "at": 14.97,
+     "end": 15.098,
+     "p": 0.68,
+     "raw": 14.958,
+     "w": "की"
+    },
+    {
+     "at": 15.098,
+     "end": 15.418,
+     "p": 0.86,
+     "raw": 15.098,
+     "w": "पार्टी"
+    },
+    {
+     "at": 15.418,
+     "end": 15.618,
+     "p": 0.92,
+     "raw": 15.418,
+     "w": "में"
+    },
+    {
+     "at": 15.64,
+     "end": 15.818,
+     "p": 0.76,
+     "raw": 15.618,
+     "w": "कोई"
+    },
+    {
+     "at": 15.818,
+     "end": 16.098,
+     "p": 0.92,
+     "raw": 15.818,
+     "w": "नहीं"
+    }
+   ],
+   "line": 2,
+   "matched": "7/9",
+   "start": 13.268,
+   "who": "ishu",
+   "word_error": {
+    "max_abs_s": 0.262,
+    "mean_signed_s": -0.15,
+    "median_abs_s": 0.15,
+    "n": 7,
+    "p90_abs_s": 0.244,
+    "share_over_0.10": 0.714,
+    "share_over_0.20": 0.429
+   },
+   "words": [
+    {
+     "asr": 13.3,
+     "asr_raw": 13.118,
+     "err": -0.002,
+     "est": 13.298,
+     "heard": "क्यों",
+     "p": 0.65,
+     "tts": "क्यों",
+     "w": "*Kyun?*"
+    },
+    {
+     "asr": 13.78,
+     "asr_raw": 13.758,
+     "err": -0.262,
+     "est": 13.518,
+     "heard": "इत्रे",
+     "p": 0.63,
+     "tts": "इतने",
+     "w": "Itne"
+    },
+    {
+     "est": 14.068,
+     "w": "bade"
+    },
+    {
+     "est": 14.298,
+     "w": "vaigyanik"
+    },
+    {
+     "asr": 14.97,
+     "asr_raw": 14.958,
+     "err": -0.232,
+     "est": 14.738,
+     "heard": "की",
+     "p": 0.68,
+     "tts": "की",
+     "w": "ki"
+    },
+    {
+     "asr": 15.098,
+     "asr_raw": 15.098,
+     "err": -0.22,
+     "est": 14.878,
+     "heard": "पार्टी",
+     "p": 0.86,
+     "tts": "पार्टी",
+     "w": "party"
+    },
+    {
+     "asr": 15.418,
+     "asr_raw": 15.418,
+     "err": -0.15,
+     "est": 15.268,
+     "heard": "में",
+     "p": 0.92,
+     "tts": "में",
+     "w": "mein"
+    },
+    {
+     "asr": 15.64,
+     "asr_raw": 15.618,
+     "err": -0.132,
+     "est": 15.508,
+     "heard": "कोई",
+     "p": 0.76,
+     "tts": "कोई",
+     "w": "koi"
+    },
+    {
+     "asr": 15.818,
+     "asr_raw": 15.818,
+     "err": -0.05,
+     "est": 15.768,
+     "heard": "नहीं",
+     "p": 0.92,
+     "tts": "नहीं",
+     "w": "nahi?"
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.152,
+     "est_err": 0.008,
+     "heard": "किंकि",
+     "onset": 16.39,
+     "word": "Kyunki"
+    },
+    {
+     "asr_raw_err": 0.028,
+     "est_err": 0.118,
+     "heard": "आसकता",
+     "onset": 20.09,
+     "word": "sakta"
+    },
+    {
+     "asr_raw_err": -0.042,
+     "est_err": -0.522,
+     "heard": "जो",
+     "onset": 22.54,
+     "word": "jo"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.522,
+    "mean_signed_s": -0.213,
+    "median_abs_s": 0.17,
+    "n": 4,
+    "p90_abs_s": 0.434,
+    "share_over_0.10": 0.75,
+    "share_over_0.20": 0.5
+   },
+   "chunks": [
+    {
+     "anchored": true,
+     "asr": 16.39,
+     "at": 16.398,
+     "err": 0.008,
+     "first_word": "Kyunki",
+     "text": "Kyunki invitation *party ke*"
+    },
+    {
+     "anchored": false,
+     "asr": 18.798,
+     "at": 18.568,
+     "err": -0.23,
+     "first_word": "baad*",
+     "text": "*baad* bheja gaya."
+    },
+    {
+     "at": 19.678,
+     "first_word": "Aa",
+     "text": "Aa sakta tha sirf woh"
+    },
+    {
+     "anchored": true,
+     "asr": 22.54,
+     "at": 22.018,
+     "err": -0.522,
+     "first_word": "jo",
+     "text": "jo *future se* time travel"
+    },
+    {
+     "anchored": false,
+     "asr": 24.238,
+     "at": 24.128,
+     "err": -0.11,
+     "first_word": "karke",
+     "text": "karke aaye."
+    }
+   ],
+   "end": 25.048,
+   "heard": "किंकि इनविटेशन पार्टी ख़त्म होने के बाद भेजा गया आसकता था सिर्फ वो जो भविष्य से टाइम ट्रैवल करके आए",
+   "heard_words": [
+    {
+     "at": 16.39,
+     "end": 16.718,
+     "p": 0.41,
+     "raw": 16.238,
+     "w": "किंकि"
+    },
+    {
+     "at": 16.718,
+     "end": 17.578,
+     "p": 0.58,
+     "raw": 16.718,
+     "w": "इनविटेशन"
+    },
+    {
+     "at": 17.578,
+     "end": 18.058,
+     "p": 0.86,
+     "raw": 17.578,
+     "w": "पार्टी"
+    },
+    {
+     "at": 18.058,
+     "end": 18.378,
+     "p": 0.6,
+     "raw": 18.058,
+     "w": "ख़त्म"
+    },
+    {
+     "at": 18.378,
+     "end": 18.678,
+     "p": 0.82,
+     "raw": 18.378,
+     "w": "होने"
+    },
+    {
+     "at": 18.678,
+     "end": 18.798,
+     "p": 0.84,
+     "raw": 18.678,
+     "w": "के"
+    },
+    {
+     "at": 18.798,
+     "end": 19.138,
+     "p": 0.85,
+     "raw": 18.798,
+     "w": "बाद"
+    },
+    {
+     "at": 19.138,
+     "end": 19.538,
+     "p": 0.75,
+     "raw": 19.138,
+     "w": "भेजा"
+    },
+    {
+     "at": 19.538,
+     "end": 20.118,
+     "p": 0.73,
+     "raw": 19.538,
+     "w": "गया"
+    },
+    {
+     "at": 20.09,
+     "end": 20.858,
+     "p": 0.77,
+     "raw": 20.118,
+     "w": "आसकता"
+    },
+    {
+     "at": 20.858,
+     "end": 21.058,
+     "p": 0.64,
+     "raw": 20.858,
+     "w": "था"
+    },
+    {
+     "at": 21.058,
+     "end": 21.718,
+     "p": 0.68,
+     "raw": 21.058,
+     "w": "सिर्फ"
+    },
+    {
+     "at": 21.77,
+     "end": 22.298,
+     "p": 0.91,
+     "raw": 21.718,
+     "w": "वो"
+    },
+    {
+     "at": 22.54,
+     "end": 22.758,
+     "p": 0.86,
+     "raw": 22.498,
+     "w": "जो"
+    },
+    {
+     "at": 22.758,
+     "end": 23.278,
+     "p": 0.8,
+     "raw": 22.758,
+     "w": "भविष्य"
+    },
+    {
+     "at": 23.278,
+     "end": 23.518,
+     "p": 0.88,
+     "raw": 23.278,
+     "w": "से"
+    },
+    {
+     "at": 23.518,
+     "end": 23.818,
+     "p": 0.48,
+     "raw": 23.518,
+     "w": "टाइम"
+    },
+    {
+     "at": 23.818,
+     "end": 24.238,
+     "p": 0.67,
+     "raw": 23.818,
+     "w": "ट्रैवल"
+    },
+    {
+     "at": 24.238,
+     "end": 24.658,
+     "p": 0.78,
+     "raw": 24.238,
+     "w": "करके"
+    },
+    {
+     "at": 24.658,
+     "end": 25.058,
+     "p": 0.65,
+     "raw": 24.658,
+     "w": "आए"
+    }
+   ],
+   "line": 3,
+   "matched": "16/19",
+   "start": 16.388,
+   "who": "ivai",
+   "word_error": {
+    "max_abs_s": 0.522,
+    "mean_signed_s": -0.13,
+    "median_abs_s": 0.225,
+    "n": 16,
+    "p90_abs_s": 0.371,
+    "share_over_0.10": 0.875,
+    "share_over_0.20": 0.625
+   },
+   "words": [
+    {
+     "asr": 16.39,
+     "asr_raw": 16.238,
+     "err": 0.008,
+     "est": 16.398,
+     "heard": "किंकि",
+     "p": 0.41,
+     "tts": "क्योंकि",
+     "w": "Kyunki"
+    },
+    {
+     "asr": 16.718,
+     "asr_raw": 16.718,
+     "err": 0.33,
+     "est": 17.048,
+     "heard": "इनविटेशन",
+     "p": 0.58,
+     "tts": "इनविटेशन",
+     "w": "invitation"
+    },
+    {
+     "asr": 17.578,
+     "asr_raw": 17.578,
+     "err": 0.31,
+     "est": 17.888,
+     "heard": "पार्टी",
+     "p": 0.86,
+     "tts": "पार्टी",
+     "w": "*party"
+    },
+    {
+     "asr": 18.678,
+     "asr_raw": 18.678,
+     "err": -0.3,
+     "est": 18.378,
+     "heard": "के",
+     "p": 0.84,
+     "tts": "के",
+     "w": "ke"
+    },
+    {
+     "asr": 18.798,
+     "asr_raw": 18.798,
+     "err": -0.23,
+     "est": 18.568,
+     "heard": "बाद",
+     "p": 0.85,
+     "tts": "बाद",
+     "w": "baad*"
+    },
+    {
+     "asr": 19.138,
+     "asr_raw": 19.138,
+     "err": -0.22,
+     "est": 18.918,
+     "heard": "भेजा",
+     "p": 0.75,
+     "tts": "भेजा",
+     "w": "bheja"
+    },
+    {
+     "asr": 19.538,
+     "asr_raw": 19.538,
+     "err": -0.21,
+     "est": 19.328,
+     "heard": "गया",
+     "p": 0.73,
+     "tts": "गया",
+     "w": "gaya."
+    },
+    {
+     "est": 19.678,
+     "w": "Aa"
+    },
+    {
+     "asr": 20.09,
+     "asr_raw": 20.118,
+     "err": 0.118,
+     "est": 20.208,
+     "heard": "आसकता",
+     "p": 0.77,
+     "tts": "सकता",
+     "w": "sakta"
+    },
+    {
+     "asr": 20.858,
+     "asr_raw": 20.858,
+     "err": -0.13,
+     "est": 20.728,
+     "heard": "था",
+     "p": 0.64,
+     "tts": "था",
+     "w": "tha"
+    },
+    {
+     "asr": 21.058,
+     "asr_raw": 21.058,
+     "err": -0.02,
+     "est": 21.038,
+     "heard": "सिर्फ",
+     "p": 0.68,
+     "tts": "सिर्फ़",
+     "w": "sirf"
+    },
+    {
+     "asr": 21.77,
+     "asr_raw": 21.718,
+     "err": -0.412,
+     "est": 21.358,
+     "heard": "वो",
+     "p": 0.91,
+     "tts": "वो",
+     "w": "woh"
+    },
+    {
+     "asr": 22.54,
+     "asr_raw": 22.498,
+     "err": -0.522,
+     "est": 22.018,
+     "heard": "जो",
+     "p": 0.86,
+     "tts": "जो",
+     "w": "jo"
+    },
+    {
+     "est": 22.558,
+     "w": "*future"
+    },
+    {
+     "asr": 23.278,
+     "asr_raw": 23.278,
+     "err": -0.24,
+     "est": 23.038,
+     "heard": "से",
+     "p": 0.88,
+     "tts": "से",
+     "w": "se*"
+    },
+    {
+     "asr": 23.518,
+     "asr_raw": 23.518,
+     "err": -0.28,
+     "est": 23.238,
+     "heard": "टाइम",
+     "p": 0.48,
+     "tts": "टाइम",
+     "w": "time"
+    },
+    {
+     "asr": 23.818,
+     "asr_raw": 23.818,
+     "err": -0.17,
+     "est": 23.648,
+     "heard": "ट्रैवल",
+     "p": 0.67,
+     "tts": "ट्रैवल",
+     "w": "travel"
+    },
+    {
+     "asr": 24.238,
+     "asr_raw": 24.238,
+     "err": -0.11,
+     "est": 24.128,
+     "heard": "करके",
+     "p": 0.78,
+     "tts": "करके",
+     "w": "karke"
+    },
+    {
+     "est": 24.628,
+     "w": "aaye."
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.162,
+     "est_err": 0.178,
+     "heard": "तो",
+     "onset": 25.66,
+     "word": "Toh"
+    },
+    {
+     "asr_raw_err": 0.358,
+     "est_err": -0.792,
+     "heard": "पार्टी",
+     "onset": 27.06,
+     "word": "party"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.41,
+    "mean_signed_s": -0.41,
+    "median_abs_s": 0.41,
+    "n": 1,
+    "p90_abs_s": 0.41,
+    "share_over_0.10": 1.0,
+    "share_over_0.20": 1.0
+   },
+   "chunks": [
+    {
+     "at": 25.658,
+     "first_word": "Oh!",
+     "text": "Oh! Toh ye party asal mein"
+    },
+    {
+     "anchored": false,
+     "asr": 28.298,
+     "at": 27.888,
+     "err": -0.41,
+     "first_word": "ek",
+     "text": "ek *experiment* tha!"
+    }
+   ],
+   "end": 29.293,
+   "heard": "तो ये पार्टी असल में एक एक्सपेरिमेंट था",
+   "heard_words": [
+    {
+     "at": 25.66,
+     "end": 26.438,
+     "p": 0.5,
+     "raw": 25.498,
+     "w": "तो"
+    },
+    {
+     "at": 26.438,
+     "end": 27.418,
+     "p": 0.63,
+     "raw": 26.438,
+     "w": "ये"
+    },
+    {
+     "at": 27.06,
+     "end": 27.818,
+     "p": 0.83,
+     "raw": 27.418,
+     "w": "पार्टी"
+    },
+    {
+     "at": 27.818,
+     "end": 28.078,
+     "p": 0.71,
+     "raw": 27.818,
+     "w": "असल"
+    },
+    {
+     "at": 28.078,
+     "end": 28.298,
+     "p": 0.91,
+     "raw": 28.078,
+     "w": "में"
+    },
+    {
+     "at": 28.298,
+     "end": 28.378,
+     "p": 0.85,
+     "raw": 28.298,
+     "w": "एक"
+    },
+    {
+     "at": 28.378,
+     "end": 29.018,
+     "p": 0.59,
+     "raw": 28.378,
+     "w": "एक्सपेरिमेंट"
+    },
+    {
+     "at": 29.018,
+     "end": 29.178,
+     "p": 0.64,
+     "raw": 29.018,
+     "w": "था"
+    }
+   ],
+   "line": 4,
+   "matched": "8/9",
+   "start": 25.648,
+   "who": "ishu",
+   "word_error": {
+    "max_abs_s": 0.792,
+    "mean_signed_s": -0.37,
+    "median_abs_s": 0.38,
+    "n": 8,
+    "p90_abs_s": 0.686,
+    "share_over_0.10": 1.0,
+    "share_over_0.20": 0.75
+   },
+   "words": [
+    {
+     "est": 25.658,
+     "w": "Oh!"
+    },
+    {
+     "asr": 25.66,
+     "asr_raw": 25.498,
+     "err": 0.178,
+     "est": 25.838,
+     "heard": "तो",
+     "p": 0.5,
+     "tts": "तो",
+     "w": "Toh"
+    },
+    {
+     "asr": 26.438,
+     "asr_raw": 26.438,
+     "err": -0.35,
+     "est": 26.088,
+     "heard": "ये",
+     "p": 0.63,
+     "tts": "ये",
+     "w": "ye"
+    },
+    {
+     "asr": 27.06,
+     "asr_raw": 27.418,
+     "err": -0.792,
+     "est": 26.268,
+     "heard": "पार्टी",
+     "p": 0.83,
+     "tts": "पार्टी",
+     "w": "party"
+    },
+    {
+     "asr": 27.818,
+     "asr_raw": 27.818,
+     "err": -0.64,
+     "est": 27.178,
+     "heard": "असल",
+     "p": 0.71,
+     "tts": "असल",
+     "w": "asal"
+    },
+    {
+     "asr": 28.078,
+     "asr_raw": 28.078,
+     "err": -0.53,
+     "est": 27.548,
+     "heard": "में",
+     "p": 0.91,
+     "tts": "में",
+     "w": "mein"
+    },
+    {
+     "asr": 28.298,
+     "asr_raw": 28.298,
+     "err": -0.41,
+     "est": 27.888,
+     "heard": "एक",
+     "p": 0.85,
+     "tts": "एक",
+     "w": "ek"
+    },
+    {
+     "asr": 28.378,
+     "asr_raw": 28.378,
+     "err": -0.3,
+     "est": 28.078,
+     "heard": "एक्सपेरिमेंट",
+     "p": 0.59,
+     "tts": "एक्सपेरिमेंट",
+     "w": "*experiment*"
+    },
+    {
+     "asr": 29.018,
+     "asr_raw": 29.018,
+     "err": -0.12,
+     "est": 28.898,
+     "heard": "था",
+     "p": 0.64,
+     "tts": "था",
+     "w": "tha!"
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.177,
+     "est_err": 0.003,
+     "heard": "तो",
+     "onset": 29.62,
+     "word": "Toh"
+    },
+    {
+     "asr_raw_err": 0.233,
+     "est_err": 0.283,
+     "heard": "ट्रैवल",
+     "onset": 30.81,
+     "word": "travel"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.69,
+    "mean_signed_s": 0.346,
+    "median_abs_s": 0.346,
+    "n": 2,
+    "p90_abs_s": 0.621,
+    "share_over_0.10": 0.5,
+    "share_over_0.20": 0.5
+   },
+   "chunks": [
+    {
+     "anchored": true,
+     "asr": 29.62,
+     "at": 29.623,
+     "err": 0.003,
+     "first_word": "Toh",
+     "text": "Toh baat khatam?"
+    },
+    {
+     "anchored": false,
+     "asr": 30.203,
+     "at": 30.893,
+     "err": 0.69,
+     "first_word": "Time",
+     "text": "Time travel *naamumkin* hai?"
+    }
+   ],
+   "end": 32.191,
+   "heard": "तो बात ख़त्म ताइम ट्रैवल नामुमकिन है",
+   "heard_words": [
+    {
+     "at": 29.62,
+     "end": 29.723,
+     "p": 0.76,
+     "raw": 29.443,
+     "w": "तो"
+    },
+    {
+     "at": 29.723,
+     "end": 29.923,
+     "p": 0.76,
+     "raw": 29.723,
+     "w": "बात"
+    },
+    {
+     "at": 29.923,
+     "end": 30.203,
+     "p": 0.42,
+     "raw": 29.923,
+     "w": "ख़त्म"
+    },
+    {
+     "at": 30.203,
+     "end": 31.043,
+     "p": 0.5,
+     "raw": 30.203,
+     "w": "ताइम"
+    },
+    {
+     "at": 30.81,
+     "end": 31.383,
+     "p": 0.49,
+     "raw": 31.043,
+     "w": "ट्रैवल"
+    },
+    {
+     "at": 31.383,
+     "end": 31.963,
+     "p": 0.61,
+     "raw": 31.383,
+     "w": "नामुमकिन"
+    },
+    {
+     "at": 31.963,
+     "end": 32.103,
+     "p": 0.96,
+     "raw": 31.963,
+     "w": "है"
+    }
+   ],
+   "line": 5,
+   "matched": "7/7",
+   "start": 29.593,
+   "who": "ishu",
+   "word_error": {
+    "max_abs_s": 0.69,
+    "mean_signed_s": 0.161,
+    "median_abs_s": 0.06,
+    "n": 7,
+    "p90_abs_s": 0.446,
+    "share_over_0.10": 0.429,
+    "share_over_0.20": 0.286
+   },
+   "words": [
+    {
+     "asr": 29.62,
+     "asr_raw": 29.443,
+     "err": 0.003,
+     "est": 29.623,
+     "heard": "तो",
+     "p": 0.76,
+     "tts": "तो",
+     "w": "Toh"
+    },
+    {
+     "asr": 29.723,
+     "asr_raw": 29.723,
+     "err": 0.06,
+     "est": 29.783,
+     "heard": "बात",
+     "p": 0.76,
+     "tts": "बात",
+     "w": "baat"
+    },
+    {
+     "asr": 29.923,
+     "asr_raw": 29.923,
+     "err": 0.13,
+     "est": 30.053,
+     "heard": "ख़त्म",
+     "p": 0.42,
+     "tts": "ख़त्म",
+     "w": "khatam?"
+    },
+    {
+     "asr": 30.203,
+     "asr_raw": 30.203,
+     "err": 0.69,
+     "est": 30.893,
+     "heard": "ताइम",
+     "p": 0.5,
+     "tts": "टाइम",
+     "w": "Time"
+    },
+    {
+     "asr": 30.81,
+     "asr_raw": 31.043,
+     "err": 0.283,
+     "est": 31.093,
+     "heard": "ट्रैवल",
+     "p": 0.49,
+     "tts": "ट्रैवल",
+     "w": "travel"
+    },
+    {
+     "asr": 31.383,
+     "asr_raw": 31.383,
+     "err": 0.0,
+     "est": 31.383,
+     "heard": "नामुमकिन",
+     "p": 0.61,
+     "tts": "नामुमकिन",
+     "w": "*naamumkin*"
+    },
+    {
+     "asr": 31.963,
+     "asr_raw": 31.963,
+     "err": -0.04,
+     "est": 31.923,
+     "heard": "है",
+     "p": 0.96,
+     "tts": "है",
+     "w": "hai?"
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.159,
+     "est_err": 0.001,
+     "heard": "इतनी",
+     "onset": 33.0,
+     "word": "Itni"
+    },
+    {
+     "asr_raw_err": -0.039,
+     "est_err": -0.589,
+     "heard": "एक",
+     "onset": 34.72,
+     "word": "Ek"
+    },
+    {
+     "asr_raw_err": 0.021,
+     "est_err": 0.161,
+     "heard": "हवाई",
+     "onset": 37.6,
+     "word": "hawai"
+    },
+    {
+     "asr_raw_err": -0.089,
+     "est_err": 0.031,
+     "heard": "लैब",
+     "onset": 39.15,
+     "word": "lab"
+    },
+    {
+     "asr_raw_err": -0.069,
+     "est_err": -0.549,
+     "heard": "और",
+     "onset": 40.23,
+     "word": "aur"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.589,
+    "mean_signed_s": -0.136,
+    "median_abs_s": 0.12,
+    "n": 7,
+    "p90_abs_s": 0.565,
+    "share_over_0.10": 0.714,
+    "share_over_0.20": 0.286
+   },
+   "chunks": [
+    {
+     "anchored": true,
+     "asr": 33.0,
+     "at": 33.001,
+     "err": 0.001,
+     "first_word": "Itni",
+     "text": "Itni jaldi nahi, *Ishu*."
+    },
+    {
+     "anchored": true,
+     "asr": 34.72,
+     "at": 34.131,
+     "err": -0.589,
+     "first_word": "Ek",
+     "text": "Ek tarah ka time travel"
+    },
+    {
+     "anchored": false,
+     "asr": 36.141,
+     "at": 36.251,
+     "err": 0.11,
+     "first_word": "*saabit*",
+     "text": "*saabit* ho chuka hai:"
+    },
+    {
+     "anchored": true,
+     "asr": 37.6,
+     "at": 37.761,
+     "err": 0.161,
+     "first_word": "hawai",
+     "text": "hawai jahaz mein,"
+    },
+    {
+     "anchored": true,
+     "asr": 39.15,
+     "at": 39.181,
+     "err": 0.031,
+     "first_word": "lab",
+     "text": "lab mein,"
+    },
+    {
+     "anchored": true,
+     "asr": 40.23,
+     "at": 39.681,
+     "err": -0.549,
+     "first_word": "aur",
+     "text": "aur tumhari jeb ke *phone*"
+    },
+    {
+     "anchored": false,
+     "asr": 41.741,
+     "at": 41.621,
+     "err": -0.12,
+     "first_word": "mein",
+     "text": "mein bhi."
+    }
+   ],
+   "end": 42.233,
+   "heard": "इतनी जल्दी नहीं इशू एक तरह का टाइम ट्रैवल साबित हो चुका है हवाई जहाज में लैब में और तुमहारी जेब के फ़ोन में भी",
+   "heard_words": [
+    {
+     "at": 33.0,
+     "end": 33.321,
+     "p": 0.68,
+     "raw": 32.841,
+     "w": "इतनी"
+    },
+    {
+     "at": 33.321,
+     "end": 33.641,
+     "p": 0.77,
+     "raw": 33.321,
+     "w": "जल्दी"
+    },
+    {
+     "at": 33.641,
+     "end": 33.901,
+     "p": 0.94,
+     "raw": 33.641,
+     "w": "नहीं"
+    },
+    {
+     "at": 33.901,
+     "end": 34.681,
+     "p": 0.58,
+     "raw": 33.901,
+     "w": "इशू"
+    },
+    {
+     "at": 34.72,
+     "end": 34.961,
+     "p": 0.81,
+     "raw": 34.681,
+     "w": "एक"
+    },
+    {
+     "at": 34.961,
+     "end": 35.221,
+     "p": 0.54,
+     "raw": 34.961,
+     "w": "तरह"
+    },
+    {
+     "at": 35.221,
+     "end": 35.441,
+     "p": 0.69,
+     "raw": 35.221,
+     "w": "का"
+    },
+    {
+     "at": 35.441,
+     "end": 35.761,
+     "p": 0.49,
+     "raw": 35.441,
+     "w": "टाइम"
+    },
+    {
+     "at": 35.761,
+     "end": 36.141,
+     "p": 0.51,
+     "raw": 35.761,
+     "w": "ट्रैवल"
+    },
+    {
+     "at": 36.141,
+     "end": 36.661,
+     "p": 0.66,
+     "raw": 36.141,
+     "w": "साबित"
+    },
+    {
+     "at": 36.661,
+     "end": 36.821,
+     "p": 0.91,
+     "raw": 36.661,
+     "w": "हो"
+    },
+    {
+     "at": 36.821,
+     "end": 37.121,
+     "p": 0.73,
+     "raw": 36.821,
+     "w": "चुका"
+    },
+    {
+     "at": 37.121,
+     "end": 37.421,
+     "p": 0.95,
+     "raw": 37.121,
+     "w": "है"
+    },
+    {
+     "at": 37.6,
+     "end": 37.941,
+     "p": 0.84,
+     "raw": 37.621,
+     "w": "हवाई"
+    },
+    {
+     "at": 37.941,
+     "end": 38.341,
+     "p": 0.66,
+     "raw": 37.941,
+     "w": "जहाज"
+    },
+    {
+     "at": 38.341,
+     "end": 39.061,
+     "p": 0.92,
+     "raw": 38.341,
+     "w": "में"
+    },
+    {
+     "at": 39.15,
+     "end": 39.561,
+     "p": 0.75,
+     "raw": 39.061,
+     "w": "लैब"
+    },
+    {
+     "at": 39.561,
+     "end": 40.161,
+     "p": 0.97,
+     "raw": 39.561,
+     "w": "में"
+    },
+    {
+     "at": 40.23,
+     "end": 40.441,
+     "p": 0.92,
+     "raw": 40.161,
+     "w": "और"
+    },
+    {
+     "at": 40.441,
+     "end": 40.921,
+     "p": 0.74,
+     "raw": 40.441,
+     "w": "तुमहारी"
+    },
+    {
+     "at": 40.921,
+     "end": 41.241,
+     "p": 0.76,
+     "raw": 40.921,
+     "w": "जेब"
+    },
+    {
+     "at": 41.241,
+     "end": 41.421,
+     "p": 0.94,
+     "raw": 41.241,
+     "w": "के"
+    },
+    {
+     "at": 41.421,
+     "end": 41.741,
+     "p": 0.5,
+     "raw": 41.421,
+     "w": "फ़ोन"
+    },
+    {
+     "at": 41.741,
+     "end": 41.961,
+     "p": 0.88,
+     "raw": 41.741,
+     "w": "में"
+    },
+    {
+     "at": 41.961,
+     "end": 42.241,
+     "p": 0.8,
+     "raw": 41.961,
+     "w": "भी"
+    }
+   ],
+   "line": 6,
+   "matched": "25/25",
+   "start": 32.991,
+   "who": "ivai",
+   "word_error": {
+    "max_abs_s": 0.589,
+    "mean_signed_s": -0.05,
+    "median_abs_s": 0.11,
+    "n": 25,
+    "p90_abs_s": 0.176,
+    "share_over_0.10": 0.56,
+    "share_over_0.20": 0.08
+   },
+   "words": [
+    {
+     "asr": 33.0,
+     "asr_raw": 32.841,
+     "err": 0.001,
+     "est": 33.001,
+     "heard": "इतनी",
+     "p": 0.68,
+     "tts": "इतनी",
+     "w": "Itni"
+    },
+    {
+     "asr": 33.321,
+     "asr_raw": 33.321,
+     "err": -0.02,
+     "est": 33.301,
+     "heard": "जल्दी",
+     "p": 0.77,
+     "tts": "जल्दी",
+     "w": "jaldi"
+    },
+    {
+     "asr": 33.641,
+     "asr_raw": 33.641,
+     "err": -0.03,
+     "est": 33.611,
+     "heard": "नहीं",
+     "p": 0.94,
+     "tts": "नहीं",
+     "w": "nahi,"
+    },
+    {
+     "asr": 33.901,
+     "asr_raw": 33.901,
+     "err": -0.03,
+     "est": 33.871,
+     "heard": "इशू",
+     "p": 0.58,
+     "tts": "इशू",
+     "w": "*Ishu*."
+    },
+    {
+     "asr": 34.72,
+     "asr_raw": 34.681,
+     "err": -0.589,
+     "est": 34.131,
+     "heard": "एक",
+     "p": 0.81,
+     "tts": "एक",
+     "w": "Ek"
+    },
+    {
+     "asr": 34.961,
+     "asr_raw": 34.961,
+     "err": -0.1,
+     "est": 34.861,
+     "heard": "तरह",
+     "p": 0.54,
+     "tts": "तरह",
+     "w": "tarah"
+    },
+    {
+     "asr": 35.221,
+     "asr_raw": 35.221,
+     "err": 0.11,
+     "est": 35.331,
+     "heard": "का",
+     "p": 0.69,
+     "tts": "का",
+     "w": "ka"
+    },
+    {
+     "asr": 35.441,
+     "asr_raw": 35.441,
+     "err": 0.16,
+     "est": 35.601,
+     "heard": "टाइम",
+     "p": 0.49,
+     "tts": "टाइम",
+     "w": "time"
+    },
+    {
+     "asr": 35.761,
+     "asr_raw": 35.761,
+     "err": 0.13,
+     "est": 35.891,
+     "heard": "ट्रैवल",
+     "p": 0.51,
+     "tts": "ट्रैवल",
+     "w": "travel"
+    },
+    {
+     "asr": 36.141,
+     "asr_raw": 36.141,
+     "err": 0.11,
+     "est": 36.251,
+     "heard": "साबित",
+     "p": 0.66,
+     "tts": "साबित",
+     "w": "*saabit*"
+    },
+    {
+     "asr": 36.661,
+     "asr_raw": 36.661,
+     "err": 0.0,
+     "est": 36.661,
+     "heard": "हो",
+     "p": 0.91,
+     "tts": "हो",
+     "w": "ho"
+    },
+    {
+     "asr": 36.821,
+     "asr_raw": 36.821,
+     "err": -0.01,
+     "est": 36.811,
+     "heard": "चुका",
+     "p": 0.73,
+     "tts": "चुका",
+     "w": "chuka"
+    },
+    {
+     "asr": 37.121,
+     "asr_raw": 37.121,
+     "err": 0.08,
+     "est": 37.201,
+     "heard": "है",
+     "p": 0.95,
+     "tts": "है",
+     "w": "hai:"
+    },
+    {
+     "asr": 37.6,
+     "asr_raw": 37.621,
+     "err": 0.161,
+     "est": 37.761,
+     "heard": "हवाई",
+     "p": 0.84,
+     "tts": "हवाई",
+     "w": "hawai"
+    },
+    {
+     "asr": 37.941,
+     "asr_raw": 37.941,
+     "err": 0.13,
+     "est": 38.071,
+     "heard": "जहाज",
+     "p": 0.66,
+     "tts": "जहाज़",
+     "w": "jahaz"
+    },
+    {
+     "asr": 38.341,
+     "asr_raw": 38.341,
+     "err": 0.09,
+     "est": 38.431,
+     "heard": "में",
+     "p": 0.92,
+     "tts": "में",
+     "w": "mein,"
+    },
+    {
+     "asr": 39.15,
+     "asr_raw": 39.061,
+     "err": 0.031,
+     "est": 39.181,
+     "heard": "लैब",
+     "p": 0.75,
+     "tts": "लैब",
+     "w": "lab"
+    },
+    {
+     "asr": 39.561,
+     "asr_raw": 39.561,
+     "err": -0.17,
+     "est": 39.391,
+     "heard": "में",
+     "p": 0.97,
+     "tts": "में",
+     "w": "mein,"
+    },
+    {
+     "asr": 40.23,
+     "asr_raw": 40.161,
+     "err": -0.549,
+     "est": 39.681,
+     "heard": "और",
+     "p": 0.92,
+     "tts": "और",
+     "w": "aur"
+    },
+    {
+     "asr": 40.441,
+     "asr_raw": 40.441,
+     "err": -0.14,
+     "est": 40.301,
+     "heard": "तुमहारी",
+     "p": 0.74,
+     "tts": "तुम्हारी",
+     "w": "tumhari"
+    },
+    {
+     "asr": 40.921,
+     "asr_raw": 40.921,
+     "err": -0.11,
+     "est": 40.811,
+     "heard": "जेब",
+     "p": 0.76,
+     "tts": "जेब",
+     "w": "jeb"
+    },
+    {
+     "asr": 41.241,
+     "asr_raw": 41.241,
+     "err": -0.18,
+     "est": 41.061,
+     "heard": "के",
+     "p": 0.94,
+     "tts": "के",
+     "w": "ke"
+    },
+    {
+     "asr": 41.421,
+     "asr_raw": 41.421,
+     "err": -0.12,
+     "est": 41.301,
+     "heard": "फ़ोन",
+     "p": 0.5,
+     "tts": "फ़ोन",
+     "w": "*phone*"
+    },
+    {
+     "asr": 41.741,
+     "asr_raw": 41.741,
+     "err": -0.12,
+     "est": 41.621,
+     "heard": "में",
+     "p": 0.88,
+     "tts": "में",
+     "w": "mein"
+    },
+    {
+     "asr": 41.961,
+     "asr_raw": 41.961,
+     "err": -0.08,
+     "est": 41.881,
+     "heard": "भी",
+     "p": 0.8,
+     "tts": "भी",
+     "w": "bhi."
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.177,
+     "est_err": 0.003,
+     "heard": "मेरी",
+     "onset": 42.56,
+     "word": "Mere"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.003,
+    "mean_signed_s": 0.003,
+    "median_abs_s": 0.003,
+    "n": 1,
+    "p90_abs_s": 0.003,
+    "share_over_0.10": 0.0,
+    "share_over_0.20": 0.0
+   },
+   "chunks": [
+    {
+     "anchored": true,
+     "asr": 42.56,
+     "at": 42.563,
+     "err": 0.003,
+     "first_word": "Mere",
+     "text": "Mere *phone* mein?"
+    }
+   ],
+   "end": 43.447,
+   "heard": "मेरी फ़ोन में",
+   "heard_words": [
+    {
+     "at": 42.56,
+     "end": 42.863,
+     "p": 0.83,
+     "raw": 42.383,
+     "w": "मेरी"
+    },
+    {
+     "at": 42.863,
+     "end": 43.103,
+     "p": 0.28,
+     "raw": 42.863,
+     "w": "फ़ोन"
+    },
+    {
+     "at": 43.103,
+     "end": 43.383,
+     "p": 0.79,
+     "raw": 43.103,
+     "w": "में"
+    }
+   ],
+   "line": 7,
+   "matched": "3/3",
+   "start": 42.533,
+   "who": "ishu",
+   "word_error": {
+    "max_abs_s": 0.05,
+    "mean_signed_s": 0.001,
+    "median_abs_s": 0.05,
+    "n": 3,
+    "p90_abs_s": 0.05,
+    "share_over_0.10": 0.0,
+    "share_over_0.20": 0.0
+   },
+   "words": [
+    {
+     "asr": 42.56,
+     "asr_raw": 42.383,
+     "err": 0.003,
+     "est": 42.563,
+     "heard": "मेरी",
+     "p": 0.83,
+     "tts": "मेरे",
+     "w": "Mere"
+    },
+    {
+     "asr": 42.863,
+     "asr_raw": 42.863,
+     "err": -0.05,
+     "est": 42.813,
+     "heard": "फ़ोन",
+     "p": 0.28,
+     "tts": "फ़ोन",
+     "w": "*phone*"
+    },
+    {
+     "asr": 43.103,
+     "asr_raw": 43.103,
+     "err": 0.05,
+     "est": 43.153,
+     "heard": "में",
+     "p": 0.79,
+     "tts": "में",
+     "w": "mein?"
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.173,
+     "est_err": 0.017,
+     "heard": "पर",
+     "onset": 44.17,
+     "word": "Par"
+    },
+    {
+     "asr_raw_err": -0.153,
+     "est_err": -0.433,
+     "heard": "टाइम",
+     "onset": 45.37,
+     "word": "*time"
+    },
+    {
+     "asr_raw_err": -0.003,
+     "est_err": -0.363,
+     "heard": "मेरी",
+     "onset": 46.54,
+     "word": "Meri"
+    },
+    {
+     "asr_raw_err": -0.283,
+     "est_err": -0.443,
+     "heard": "एक",
+     "onset": 48.12,
+     "word": "ek"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.443,
+    "mean_signed_s": -0.305,
+    "median_abs_s": 0.398,
+    "n": 4,
+    "p90_abs_s": 0.44,
+    "share_over_0.10": 0.75,
+    "share_over_0.20": 0.75
+   },
+   "chunks": [
+    {
+     "anchored": true,
+     "asr": 44.17,
+     "at": 44.187,
+     "err": 0.017,
+     "first_word": "Par",
+     "text": "Par pehle ye batao:"
+    },
+    {
+     "anchored": true,
+     "asr": 45.37,
+     "at": 44.937,
+     "err": -0.433,
+     "first_word": "*time",
+     "text": "*time toh time hai* na?"
+    },
+    {
+     "anchored": true,
+     "asr": 46.54,
+     "at": 46.177,
+     "err": -0.363,
+     "first_word": "Meri",
+     "text": "Meri ghadi aur tumhari ghadi"
+    },
+    {
+     "anchored": true,
+     "asr": 48.12,
+     "at": 47.677,
+     "err": -0.443,
+     "first_word": "ek",
+     "text": "ek hi raftaar se chalti hain."
+    }
+   ],
+   "end": 49.306,
+   "heard": "पर पहले ये बताओ टाइम तो टाइम हैं ना मेरी गड़ी और तुम्हारी गड़ी एक ही रफ़ार से चलती हैं",
+   "heard_words": [
+    {
+     "at": 44.17,
+     "end": 44.257,
+     "p": 0.39,
+     "raw": 43.997,
+     "w": "पर"
+    },
+    {
+     "at": 44.257,
+     "end": 44.537,
+     "p": 0.84,
+     "raw": 44.257,
+     "w": "पहले"
+    },
+    {
+     "at": 44.537,
+     "end": 44.657,
+     "p": 0.73,
+     "raw": 44.537,
+     "w": "ये"
+    },
+    {
+     "at": 44.657,
+     "end": 44.917,
+     "p": 0.76,
+     "raw": 44.657,
+     "w": "बताओ"
+    },
+    {
+     "at": 45.37,
+     "end": 45.617,
+     "p": 0.56,
+     "raw": 45.217,
+     "w": "टाइम"
+    },
+    {
+     "at": 45.617,
+     "end": 45.737,
+     "p": 0.85,
+     "raw": 45.617,
+     "w": "तो"
+    },
+    {
+     "at": 45.737,
+     "end": 45.997,
+     "p": 0.87,
+     "raw": 45.737,
+     "w": "टाइम"
+    },
+    {
+     "at": 45.997,
+     "end": 46.117,
+     "p": 0.59,
+     "raw": 45.997,
+     "w": "हैं"
+    },
+    {
+     "at": 46.117,
+     "end": 46.257,
+     "p": 0.41,
+     "raw": 46.117,
+     "w": "ना"
+    },
+    {
+     "at": 46.54,
+     "end": 46.817,
+     "p": 0.79,
+     "raw": 46.537,
+     "w": "मेरी"
+    },
+    {
+     "at": 46.817,
+     "end": 47.017,
+     "p": 0.69,
+     "raw": 46.817,
+     "w": "गड़ी"
+    },
+    {
+     "at": 47.017,
+     "end": 47.177,
+     "p": 0.79,
+     "raw": 47.017,
+     "w": "और"
+    },
+    {
+     "at": 47.177,
+     "end": 47.517,
+     "p": 0.75,
+     "raw": 47.177,
+     "w": "तुम्हारी"
+    },
+    {
+     "at": 47.517,
+     "end": 47.837,
+     "p": 0.95,
+     "raw": 47.517,
+     "w": "गड़ी"
+    },
+    {
+     "at": 48.12,
+     "end": 48.317,
+     "p": 0.89,
+     "raw": 47.837,
+     "w": "एक"
+    },
+    {
+     "at": 48.317,
+     "end": 48.377,
+     "p": 0.48,
+     "raw": 48.317,
+     "w": "ही"
+    },
+    {
+     "at": 48.377,
+     "end": 48.697,
+     "p": 0.64,
+     "raw": 48.377,
+     "w": "रफ़ार"
+    },
+    {
+     "at": 48.697,
+     "end": 48.817,
+     "p": 0.78,
+     "raw": 48.697,
+     "w": "से"
+    },
+    {
+     "at": 48.817,
+     "end": 49.077,
+     "p": 0.85,
+     "raw": 48.817,
+     "w": "चलती"
+    },
+    {
+     "at": 49.077,
+     "end": 49.357,
+     "p": 0.65,
+     "raw": 49.077,
+     "w": "हैं"
+    }
+   ],
+   "line": 8,
+   "matched": "20/20",
+   "start": 44.147,
+   "who": "ishu",
+   "word_error": {
+    "max_abs_s": 0.443,
+    "mean_signed_s": -0.105,
+    "median_abs_s": 0.09,
+    "n": 20,
+    "p90_abs_s": 0.37,
+    "share_over_0.10": 0.35,
+    "share_over_0.20": 0.15
+   },
+   "words": [
+    {
+     "asr": 44.17,
+     "asr_raw": 43.997,
+     "err": 0.017,
+     "est": 44.187,
+     "heard": "पर",
+     "p": 0.39,
+     "tts": "पर",
+     "w": "Par"
+    },
+    {
+     "asr": 44.257,
+     "asr_raw": 44.257,
+     "err": 0.11,
+     "est": 44.367,
+     "heard": "पहले",
+     "p": 0.84,
+     "tts": "पहले",
+     "w": "pehle"
+    },
+    {
+     "asr": 44.537,
+     "asr_raw": 44.537,
+     "err": 0.06,
+     "est": 44.597,
+     "heard": "ये",
+     "p": 0.73,
+     "tts": "ये",
+     "w": "ye"
+    },
+    {
+     "asr": 44.657,
+     "asr_raw": 44.657,
+     "err": 0.05,
+     "est": 44.707,
+     "heard": "बताओ",
+     "p": 0.76,
+     "tts": "बताओ",
+     "w": "batao:"
+    },
+    {
+     "asr": 45.37,
+     "asr_raw": 45.217,
+     "err": -0.433,
+     "est": 44.937,
+     "heard": "टाइम",
+     "p": 0.56,
+     "tts": "टाइम",
+     "w": "*time"
+    },
+    {
+     "asr": 45.617,
+     "asr_raw": 45.617,
+     "err": -0.05,
+     "est": 45.567,
+     "heard": "तो",
+     "p": 0.85,
+     "tts": "तो",
+     "w": "toh"
+    },
+    {
+     "asr": 45.737,
+     "asr_raw": 45.737,
+     "err": -0.02,
+     "est": 45.717,
+     "heard": "टाइम",
+     "p": 0.87,
+     "tts": "टाइम",
+     "w": "time"
+    },
+    {
+     "asr": 45.997,
+     "asr_raw": 45.997,
+     "err": -0.09,
+     "est": 45.907,
+     "heard": "हैं",
+     "p": 0.59,
+     "tts": "है",
+     "w": "hai*"
+    },
+    {
+     "asr": 46.117,
+     "asr_raw": 46.117,
+     "err": -0.06,
+     "est": 46.057,
+     "heard": "ना",
+     "p": 0.41,
+     "tts": "ना",
+     "w": "na?"
+    },
+    {
+     "asr": 46.54,
+     "asr_raw": 46.537,
+     "err": -0.363,
+     "est": 46.177,
+     "heard": "मेरी",
+     "p": 0.79,
+     "tts": "मेरी",
+     "w": "Meri"
+    },
+    {
+     "asr": 46.817,
+     "asr_raw": 46.817,
+     "err": -0.09,
+     "est": 46.727,
+     "heard": "गड़ी",
+     "p": 0.69,
+     "tts": "घड़ी",
+     "w": "ghadi"
+    },
+    {
+     "asr": 47.017,
+     "asr_raw": 47.017,
+     "err": -0.06,
+     "est": 46.957,
+     "heard": "और",
+     "p": 0.79,
+     "tts": "और",
+     "w": "aur"
+    },
+    {
+     "asr": 47.177,
+     "asr_raw": 47.177,
+     "err": -0.06,
+     "est": 47.117,
+     "heard": "तुम्हारी",
+     "p": 0.75,
+     "tts": "तुम्हारी",
+     "w": "tumhari"
+    },
+    {
+     "asr": 47.517,
+     "asr_raw": 47.517,
+     "err": -0.07,
+     "est": 47.447,
+     "heard": "गड़ी",
+     "p": 0.95,
+     "tts": "घड़ी",
+     "w": "ghadi"
+    },
+    {
+     "asr": 48.12,
+     "asr_raw": 47.837,
+     "err": -0.443,
+     "est": 47.677,
+     "heard": "एक",
+     "p": 0.89,
+     "tts": "एक",
+     "w": "ek"
+    },
+    {
+     "asr": 48.317,
+     "asr_raw": 48.317,
+     "err": -0.17,
+     "est": 48.147,
+     "heard": "ही",
+     "p": 0.48,
+     "tts": "ही",
+     "w": "hi"
+    },
+    {
+     "asr": 48.377,
+     "asr_raw": 48.377,
+     "err": -0.12,
+     "est": 48.257,
+     "heard": "रफ़ार",
+     "p": 0.64,
+     "tts": "रफ़्तार",
+     "w": "raftaar"
+    },
+    {
+     "asr": 48.697,
+     "asr_raw": 48.697,
+     "err": -0.1,
+     "est": 48.597,
+     "heard": "से",
+     "p": 0.78,
+     "tts": "से",
+     "w": "se"
+    },
+    {
+     "asr": 48.817,
+     "asr_raw": 48.817,
+     "err": -0.11,
+     "est": 48.707,
+     "heard": "चलती",
+     "p": 0.85,
+     "tts": "चलती",
+     "w": "chalti"
+    },
+    {
+     "asr": 49.077,
+     "asr_raw": 49.077,
+     "err": -0.1,
+     "est": 48.977,
+     "heard": "हैं",
+     "p": 0.65,
+     "tts": "हैं",
+     "w": "hain."
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.164,
+     "est_err": -0.004,
+     "heard": "न्यूटन",
+     "onset": 49.62,
+     "word": "*Newton*"
+    },
+    {
+     "asr_raw_err": 0.056,
+     "heard": "जैसे",
+     "onset": 51.54
+    },
+    {
+     "asr_raw_err": 0.046,
+     "est_err": 0.186,
+     "heard": "एक",
+     "onset": 53.33,
+     "word": "ek"
+    },
+    {
+     "asr_raw_err": -0.034,
+     "est_err": 0.016,
+     "heard": "जो",
+     "onset": 55.25,
+     "word": "jo"
+    },
+    {
+     "asr_raw_err": 0.266,
+     "heard": "टिक",
+     "onset": 57.61
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.43,
+    "mean_signed_s": -0.08,
+    "median_abs_s": 0.17,
+    "n": 5,
+    "p90_abs_s": 0.332,
+    "share_over_0.10": 0.6,
+    "share_over_0.20": 0.2
+   },
+   "chunks": [
+    {
+     "anchored": true,
+     "asr": 49.62,
+     "at": 49.616,
+     "err": -0.004,
+     "first_word": "*Newton*",
+     "text": "*Newton* bhi yahi maante the:"
+    },
+    {
+     "anchored": false,
+     "asr": 51.896,
+     "at": 51.726,
+     "err": -0.17,
+     "first_word": "poore",
+     "text": "poore brahmand mein jaise"
+    },
+    {
+     "anchored": true,
+     "asr": 53.33,
+     "at": 53.516,
+     "err": 0.186,
+     "first_word": "ek",
+     "text": "ek hi badi ghadi hai,"
+    },
+    {
+     "anchored": true,
+     "asr": 55.25,
+     "at": 55.266,
+     "err": 0.016,
+     "first_word": "jo",
+     "text": "jo har jagah ek saath"
+    },
+    {
+     "anchored": false,
+     "asr": 57.096,
+     "at": 56.666,
+     "err": -0.43,
+     "first_word": "tik-tik",
+     "text": "tik-tik karti hai."
+    }
+   ],
+   "end": 58.773,
+   "heard": "न्यूटन भी यही मानते थे जैसे पूरे ब्रह्मांड में एक ही बड़ी गड़ी है जो हर जगह एक साथ टिक टिक करती है",
+   "heard_words": [
+    {
+     "at": 49.62,
+     "end": 50.056,
+     "p": 0.55,
+     "raw": 49.456,
+     "w": "न्यूटन"
+    },
+    {
+     "at": 50.056,
+     "end": 50.256,
+     "p": 0.93,
+     "raw": 50.056,
+     "w": "भी"
+    },
+    {
+     "at": 50.256,
+     "end": 50.496,
+     "p": 0.87,
+     "raw": 50.256,
+     "w": "यही"
+    },
+    {
+     "at": 50.496,
+     "end": 50.936,
+     "p": 0.79,
+     "raw": 50.496,
+     "w": "मानते"
+    },
+    {
+     "at": 50.936,
+     "end": 51.376,
+     "p": 0.59,
+     "raw": 50.936,
+     "w": "थे"
+    },
+    {
+     "at": 51.54,
+     "end": 51.896,
+     "p": 0.85,
+     "raw": 51.596,
+     "w": "जैसे"
+    },
+    {
+     "at": 51.896,
+     "end": 52.356,
+     "p": 0.83,
+     "raw": 51.896,
+     "w": "पूरे"
+    },
+    {
+     "at": 52.356,
+     "end": 52.896,
+     "p": 0.53,
+     "raw": 52.356,
+     "w": "ब्रह्मांड"
+    },
+    {
+     "at": 52.896,
+     "end": 53.376,
+     "p": 0.89,
+     "raw": 52.896,
+     "w": "में"
+    },
+    {
+     "at": 53.33,
+     "end": 53.656,
+     "p": 0.88,
+     "raw": 53.376,
+     "w": "एक"
+    },
+    {
+     "at": 53.656,
+     "end": 53.836,
+     "p": 0.76,
+     "raw": 53.656,
+     "w": "ही"
+    },
+    {
+     "at": 53.836,
+     "end": 54.116,
+     "p": 0.76,
+     "raw": 53.836,
+     "w": "बड़ी"
+    },
+    {
+     "at": 54.116,
+     "end": 54.476,
+     "p": 0.71,
+     "raw": 54.116,
+     "w": "गड़ी"
+    },
+    {
+     "at": 54.476,
+     "end": 54.676,
+     "p": 0.97,
+     "raw": 54.476,
+     "w": "है"
+    },
+    {
+     "at": 55.25,
+     "end": 55.436,
+     "p": 0.85,
+     "raw": 55.216,
+     "w": "जो"
+    },
+    {
+     "at": 55.436,
+     "end": 55.736,
+     "p": 0.74,
+     "raw": 55.436,
+     "w": "हर"
+    },
+    {
+     "at": 55.736,
+     "end": 56.116,
+     "p": 0.73,
+     "raw": 55.736,
+     "w": "जगह"
+    },
+    {
+     "at": 56.116,
+     "end": 56.576,
+     "p": 0.88,
+     "raw": 56.116,
+     "w": "एक"
+    },
+    {
+     "at": 56.576,
+     "end": 57.096,
+     "p": 0.86,
+     "raw": 56.576,
+     "w": "साथ"
+    },
+    {
+     "at": 57.096,
+     "end": 57.876,
+     "p": 0.72,
+     "raw": 57.096,
+     "w": "टिक"
+    },
+    {
+     "at": 57.61,
+     "end": 58.136,
+     "p": 0.78,
+     "raw": 57.876,
+     "w": "टिक"
+    },
+    {
+     "at": 58.16,
+     "end": 58.536,
+     "p": 0.89,
+     "raw": 58.136,
+     "w": "करती"
+    },
+    {
+     "at": 58.536,
+     "end": 58.856,
+     "p": 0.77,
+     "raw": 58.536,
+     "w": "है"
+    }
+   ],
+   "line": 9,
+   "matched": "21/22",
+   "start": 49.606,
+   "who": "ivai",
+   "word_error": {
+    "max_abs_s": 0.474,
+    "mean_signed_s": -0.091,
+    "median_abs_s": 0.06,
+    "n": 21,
+    "p90_abs_s": 0.43,
+    "share_over_0.10": 0.381,
+    "share_over_0.20": 0.19
+   },
+   "words": [
+    {
+     "asr": 49.62,
+     "asr_raw": 49.456,
+     "err": -0.004,
+     "est": 49.616,
+     "heard": "न्यूटन",
+     "p": 0.55,
+     "tts": "न्यूटन",
+     "w": "*Newton*"
+    },
+    {
+     "asr": 50.056,
+     "asr_raw": 50.056,
+     "err": -0.03,
+     "est": 50.026,
+     "heard": "भी",
+     "p": 0.93,
+     "tts": "भी",
+     "w": "bhi"
+    },
+    {
+     "asr": 50.256,
+     "asr_raw": 50.256,
+     "err": -0.02,
+     "est": 50.236,
+     "heard": "यही",
+     "p": 0.87,
+     "tts": "यही",
+     "w": "yahi"
+    },
+    {
+     "asr": 50.496,
+     "asr_raw": 50.496,
+     "err": 0.01,
+     "est": 50.506,
+     "heard": "मानते",
+     "p": 0.79,
+     "tts": "मानते",
+     "w": "maante"
+    },
+    {
+     "asr": 50.936,
+     "asr_raw": 50.936,
+     "err": 0.06,
+     "est": 50.996,
+     "heard": "थे",
+     "p": 0.59,
+     "tts": "थे",
+     "w": "the:"
+    },
+    {
+     "asr": 51.896,
+     "asr_raw": 51.896,
+     "err": -0.17,
+     "est": 51.726,
+     "heard": "पूरे",
+     "p": 0.83,
+     "tts": "पूरे",
+     "w": "poore"
+    },
+    {
+     "asr": 52.356,
+     "asr_raw": 52.356,
+     "err": -0.2,
+     "est": 52.156,
+     "heard": "ब्रह्मांड",
+     "p": 0.53,
+     "tts": "ब्रह्मांड",
+     "w": "brahmand"
+    },
+    {
+     "asr": 52.896,
+     "asr_raw": 52.896,
+     "err": -0.21,
+     "est": 52.686,
+     "heard": "में",
+     "p": 0.89,
+     "tts": "में",
+     "w": "mein"
+    },
+    {
+     "est": 52.946,
+     "w": "jaise"
+    },
+    {
+     "asr": 53.33,
+     "asr_raw": 53.376,
+     "err": 0.186,
+     "est": 53.516,
+     "heard": "एक",
+     "p": 0.88,
+     "tts": "एक",
+     "w": "ek"
+    },
+    {
+     "asr": 53.656,
+     "asr_raw": 53.656,
+     "err": 0.06,
+     "est": 53.716,
+     "heard": "ही",
+     "p": 0.76,
+     "tts": "ही",
+     "w": "hi"
+    },
+    {
+     "asr": 53.836,
+     "asr_raw": 53.836,
+     "err": 0.04,
+     "est": 53.876,
+     "heard": "बड़ी",
+     "p": 0.76,
+     "tts": "बड़ी",
+     "w": "badi"
+    },
+    {
+     "asr": 54.116,
+     "asr_raw": 54.116,
+     "err": 0.03,
+     "est": 54.146,
+     "heard": "गड़ी",
+     "p": 0.71,
+     "tts": "घड़ी",
+     "w": "ghadi"
+    },
+    {
+     "asr": 54.476,
+     "asr_raw": 54.476,
+     "err": 0.01,
+     "est": 54.486,
+     "heard": "है",
+     "p": 0.97,
+     "tts": "है",
+     "w": "hai,"
+    },
+    {
+     "asr": 55.25,
+     "asr_raw": 55.216,
+     "err": 0.016,
+     "est": 55.266,
+     "heard": "जो",
+     "p": 0.85,
+     "tts": "जो",
+     "w": "jo"
+    },
+    {
+     "asr": 55.436,
+     "asr_raw": 55.436,
+     "err": -0.01,
+     "est": 55.426,
+     "heard": "हर",
+     "p": 0.74,
+     "tts": "हर",
+     "w": "har"
+    },
+    {
+     "asr": 55.736,
+     "asr_raw": 55.736,
+     "err": -0.09,
+     "est": 55.646,
+     "heard": "जगह",
+     "p": 0.73,
+     "tts": "जगह",
+     "w": "jagah"
+    },
+    {
+     "asr": 56.116,
+     "asr_raw": 56.116,
+     "err": -0.15,
+     "est": 55.966,
+     "heard": "एक",
+     "p": 0.88,
+     "tts": "एक",
+     "w": "ek"
+    },
+    {
+     "asr": 56.576,
+     "asr_raw": 56.576,
+     "err": -0.45,
+     "est": 56.126,
+     "heard": "साथ",
+     "p": 0.86,
+     "tts": "साथ",
+     "w": "saath"
+    },
+    {
+     "asr": 57.096,
+     "asr_raw": 57.096,
+     "err": -0.43,
+     "est": 56.666,
+     "heard": "टिक",
+     "p": 0.72,
+     "tts": "टिक-टिक",
+     "w": "tik-tik"
+    },
+    {
+     "asr": 58.16,
+     "asr_raw": 58.136,
+     "err": -0.474,
+     "est": 57.686,
+     "heard": "करती",
+     "p": 0.89,
+     "tts": "करती",
+     "w": "karti"
+    },
+    {
+     "asr": 58.536,
+     "asr_raw": 58.536,
+     "err": -0.09,
+     "est": 58.446,
+     "heard": "है",
+     "p": 0.77,
+     "tts": "है",
+     "w": "hai."
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.177,
+     "est_err": 0.003,
+     "heard": "और",
+     "onset": 59.1,
+     "word": "Aur"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.003,
+    "mean_signed_s": 0.003,
+    "median_abs_s": 0.003,
+    "n": 1,
+    "p90_abs_s": 0.003,
+    "share_over_0.10": 0.0,
+    "share_over_0.20": 0.0
+   },
+   "chunks": [
+    {
+     "anchored": true,
+     "asr": 59.1,
+     "at": 59.103,
+     "err": 0.003,
+     "first_word": "Aur",
+     "text": "Aur ye *galat* hai?"
+    }
+   ],
+   "end": 59.855,
+   "heard": "और ये गलत है",
+   "heard_words": [
+    {
+     "at": 59.1,
+     "end": 59.263,
+     "p": 0.81,
+     "raw": 58.923,
+     "w": "और"
+    },
+    {
+     "at": 59.263,
+     "end": 59.423,
+     "p": 0.76,
+     "raw": 59.263,
+     "w": "ये"
+    },
+    {
+     "at": 59.423,
+     "end": 59.643,
+     "p": 0.76,
+     "raw": 59.423,
+     "w": "गलत"
+    },
+    {
+     "at": 59.643,
+     "end": 59.783,
+     "p": 0.91,
+     "raw": 59.643,
+     "w": "है"
+    }
+   ],
+   "line": 10,
+   "matched": "4/4",
+   "start": 59.073,
+   "who": "ishu",
+   "word_error": {
+    "max_abs_s": 0.05,
+    "mean_signed_s": -0.024,
+    "median_abs_s": 0.025,
+    "n": 4,
+    "p90_abs_s": 0.047,
+    "share_over_0.10": 0.0,
+    "share_over_0.20": 0.0
+   },
+   "words": [
+    {
+     "asr": 59.1,
+     "asr_raw": 58.923,
+     "err": 0.003,
+     "est": 59.103,
+     "heard": "और",
+     "p": 0.81,
+     "tts": "और",
+     "w": "Aur"
+    },
+    {
+     "asr": 59.263,
+     "asr_raw": 59.263,
+     "err": -0.01,
+     "est": 59.253,
+     "heard": "ये",
+     "p": 0.76,
+     "tts": "ये",
+     "w": "ye"
+    },
+    {
+     "asr": 59.423,
+     "asr_raw": 59.423,
+     "err": -0.05,
+     "est": 59.373,
+     "heard": "गलत",
+     "p": 0.76,
+     "tts": "ग़लत",
+     "w": "*galat*"
+    },
+    {
+     "asr": 59.643,
+     "asr_raw": 59.643,
+     "err": -0.04,
+     "est": 59.603,
+     "heard": "है",
+     "p": 0.91,
+     "tts": "है",
+     "w": "hai?"
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.165,
+     "heard": "उन्नीस",
+     "onset": 60.47
+    },
+    {
+     "asr_raw_err": -0.035,
+     "est_err": 0.085,
+     "heard": "उसमें",
+     "onset": 64.46,
+     "word": "Usmein"
+    },
+    {
+     "asr_raw_err": 0.085,
+     "est_err": 0.045,
+     "heard": "जिसने",
+     "onset": 66.98,
+     "word": "jisne"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.17,
+    "mean_signed_s": -0.025,
+    "median_abs_s": 0.085,
+    "n": 3,
+    "p90_abs_s": 0.153,
+    "share_over_0.10": 0.333,
+    "share_over_0.20": 0.0
+   },
+   "chunks": [
+    {
+     "at": 60.465,
+     "first_word": "*1905*",
+     "text": "*1905* mein Albert Einstein"
+    },
+    {
+     "anchored": false,
+     "asr": 62.805,
+     "at": 62.635,
+     "err": -0.17,
+     "first_word": "ne",
+     "text": "ne ek paper chhapa."
+    },
+    {
+     "anchored": true,
+     "asr": 64.46,
+     "at": 64.545,
+     "err": 0.085,
+     "first_word": "Usmein",
+     "text": "Usmein ek seedha sa niyam"
+    },
+    {
+     "anchored": false,
+     "asr": 66.445,
+     "at": 66.455,
+     "err": 0.01,
+     "first_word": "tha",
+     "text": "tha jisne poori tasveer ulat di."
+    }
+   ],
+   "end": 69.542,
+   "heard": "उन्नीस सौ पाँच में अल्बर्ट आइंस्टीन ने एक पेपर छापा उसमें एक सीधा सा नियम था जिसने ये पूरी तस्वीर उलड दी",
+   "heard_words": [
+    {
+     "at": 60.47,
+     "end": 60.785,
+     "p": 0.34,
+     "raw": 60.305,
+     "w": "उन्नीस"
+    },
+    {
+     "at": 60.785,
+     "end": 60.945,
+     "p": 0.17,
+     "raw": 60.785,
+     "w": "सौ"
+    },
+    {
+     "at": 60.945,
+     "end": 61.325,
+     "p": 0.67,
+     "raw": 60.945,
+     "w": "पाँच"
+    },
+    {
+     "at": 61.325,
+     "end": 61.725,
+     "p": 0.94,
+     "raw": 61.325,
+     "w": "में"
+    },
+    {
+     "at": 61.74,
+     "end": 62.205,
+     "p": 0.63,
+     "raw": 61.725,
+     "w": "अल्बर्ट"
+    },
+    {
+     "at": 62.205,
+     "end": 62.805,
+     "p": 0.63,
+     "raw": 62.205,
+     "w": "आइंस्टीन"
+    },
+    {
+     "at": 62.805,
+     "end": 63.065,
+     "p": 0.73,
+     "raw": 62.805,
+     "w": "ने"
+    },
+    {
+     "at": 63.065,
+     "end": 63.325,
+     "p": 0.94,
+     "raw": 63.065,
+     "w": "एक"
+    },
+    {
+     "at": 63.35,
+     "end": 63.645,
+     "p": 0.83,
+     "raw": 63.325,
+     "w": "पेपर"
+    },
+    {
+     "at": 63.645,
+     "end": 64.425,
+     "p": 0.57,
+     "raw": 63.645,
+     "w": "छापा"
+    },
+    {
+     "at": 64.46,
+     "end": 65.065,
+     "p": 0.7,
+     "raw": 64.425,
+     "w": "उसमें"
+    },
+    {
+     "at": 65.065,
+     "end": 65.285,
+     "p": 0.95,
+     "raw": 65.065,
+     "w": "एक"
+    },
+    {
+     "at": 65.285,
+     "end": 65.905,
+     "p": 0.72,
+     "raw": 65.285,
+     "w": "सीधा"
+    },
+    {
+     "at": 65.905,
+     "end": 66.125,
+     "p": 0.68,
+     "raw": 65.905,
+     "w": "सा"
+    },
+    {
+     "at": 66.125,
+     "end": 66.445,
+     "p": 0.67,
+     "raw": 66.125,
+     "w": "नियम"
+    },
+    {
+     "at": 66.445,
+     "end": 66.725,
+     "p": 0.69,
+     "raw": 66.445,
+     "w": "था"
+    },
+    {
+     "at": 66.98,
+     "end": 67.445,
+     "p": 0.82,
+     "raw": 67.065,
+     "w": "जिसने"
+    },
+    {
+     "at": 67.445,
+     "end": 67.765,
+     "p": 0.91,
+     "raw": 67.445,
+     "w": "ये"
+    },
+    {
+     "at": 67.765,
+     "end": 68.325,
+     "p": 0.82,
+     "raw": 67.765,
+     "w": "पूरी"
+    },
+    {
+     "at": 68.325,
+     "end": 68.905,
+     "p": 0.84,
+     "raw": 68.325,
+     "w": "तस्वीर"
+    },
+    {
+     "at": 68.905,
+     "end": 69.245,
+     "p": 0.75,
+     "raw": 68.905,
+     "w": "उलड"
+    },
+    {
+     "at": 69.245,
+     "end": 69.625,
+     "p": 0.33,
+     "raw": 69.245,
+     "w": "दी"
+    }
+   ],
+   "line": 11,
+   "matched": "18/19",
+   "start": 60.455,
+   "who": "ivai",
+   "word_error": {
+    "max_abs_s": 0.53,
+    "mean_signed_s": -0.153,
+    "median_abs_s": 0.15,
+    "n": 18,
+    "p90_abs_s": 0.382,
+    "share_over_0.10": 0.611,
+    "share_over_0.20": 0.444
+   },
+   "words": [
+    {
+     "est": 60.465,
+     "w": "*1905*"
+    },
+    {
+     "asr": 61.325,
+     "asr_raw": 61.325,
+     "err": -0.53,
+     "est": 60.795,
+     "heard": "में",
+     "p": 0.94,
+     "tts": "में",
+     "w": "mein"
+    },
+    {
+     "asr": 61.74,
+     "asr_raw": 61.725,
+     "err": -0.525,
+     "est": 61.215,
+     "heard": "अल्बर्ट",
+     "p": 0.63,
+     "tts": "अल्बर्ट",
+     "w": "Albert"
+    },
+    {
+     "asr": 62.205,
+     "asr_raw": 62.205,
+     "err": -0.32,
+     "est": 61.885,
+     "heard": "आइंस्टीन",
+     "p": 0.63,
+     "tts": "आइंस्टीन",
+     "w": "Einstein"
+    },
+    {
+     "asr": 62.805,
+     "asr_raw": 62.805,
+     "err": -0.17,
+     "est": 62.635,
+     "heard": "ने",
+     "p": 0.73,
+     "tts": "ने",
+     "w": "ne"
+    },
+    {
+     "asr": 63.065,
+     "asr_raw": 63.065,
+     "err": -0.23,
+     "est": 62.835,
+     "heard": "एक",
+     "p": 0.94,
+     "tts": "एक",
+     "w": "ek"
+    },
+    {
+     "asr": 63.35,
+     "asr_raw": 63.325,
+     "err": -0.275,
+     "est": 63.075,
+     "heard": "पेपर",
+     "p": 0.83,
+     "tts": "पेपर",
+     "w": "paper"
+    },
+    {
+     "asr": 63.645,
+     "asr_raw": 63.645,
+     "err": 0.04,
+     "est": 63.685,
+     "heard": "छापा",
+     "p": 0.57,
+     "tts": "छापा",
+     "w": "chhapa."
+    },
+    {
+     "asr": 64.46,
+     "asr_raw": 64.425,
+     "err": 0.085,
+     "est": 64.545,
+     "heard": "उसमें",
+     "p": 0.7,
+     "tts": "उसमें",
+     "w": "Usmein"
+    },
+    {
+     "asr": 65.065,
+     "asr_raw": 65.065,
+     "err": 0.1,
+     "est": 65.165,
+     "heard": "एक",
+     "p": 0.95,
+     "tts": "एक",
+     "w": "ek"
+    },
+    {
+     "asr": 65.285,
+     "asr_raw": 65.285,
+     "err": 0.11,
+     "est": 65.395,
+     "heard": "सीधा",
+     "p": 0.72,
+     "tts": "सीधा",
+     "w": "seedha"
+    },
+    {
+     "asr": 65.905,
+     "asr_raw": 65.905,
+     "err": -0.05,
+     "est": 65.855,
+     "heard": "सा",
+     "p": 0.68,
+     "tts": "सा",
+     "w": "sa"
+    },
+    {
+     "asr": 66.125,
+     "asr_raw": 66.125,
+     "err": -0.07,
+     "est": 66.055,
+     "heard": "नियम",
+     "p": 0.67,
+     "tts": "नियम",
+     "w": "niyam"
+    },
+    {
+     "asr": 66.445,
+     "asr_raw": 66.445,
+     "err": 0.01,
+     "est": 66.455,
+     "heard": "था",
+     "p": 0.69,
+     "tts": "था",
+     "w": "tha"
+    },
+    {
+     "asr": 66.98,
+     "asr_raw": 67.065,
+     "err": 0.045,
+     "est": 67.025,
+     "heard": "जिसने",
+     "p": 0.82,
+     "tts": "जिसने",
+     "w": "jisne"
+    },
+    {
+     "asr": 67.765,
+     "asr_raw": 67.765,
+     "err": -0.3,
+     "est": 67.465,
+     "heard": "पूरी",
+     "p": 0.82,
+     "tts": "पूरी",
+     "w": "poori"
+    },
+    {
+     "asr": 68.325,
+     "asr_raw": 68.325,
+     "err": -0.3,
+     "est": 68.025,
+     "heard": "तस्वीर",
+     "p": 0.84,
+     "tts": "तस्वीर",
+     "w": "tasveer"
+    },
+    {
+     "asr": 68.905,
+     "asr_raw": 68.905,
+     "err": -0.24,
+     "est": 68.665,
+     "heard": "उलड",
+     "p": 0.75,
+     "tts": "उलट",
+     "w": "ulat"
+    },
+    {
+     "asr": 69.245,
+     "asr_raw": 69.245,
+     "err": -0.13,
+     "est": 69.115,
+     "heard": "दी",
+     "p": 0.33,
+     "tts": "दी",
+     "w": "di."
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.178,
+     "est_err": 0.002,
+     "heard": "कौन",
+     "onset": 70.17,
+     "word": "Kaun"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.002,
+    "mean_signed_s": 0.002,
+    "median_abs_s": 0.002,
+    "n": 1,
+    "p90_abs_s": 0.002,
+    "share_over_0.10": 0.0,
+    "share_over_0.20": 0.0
+   },
+   "chunks": [
+    {
+     "anchored": true,
+     "asr": 70.17,
+     "at": 70.172,
+     "err": 0.002,
+     "first_word": "Kaun",
+     "text": "Kaun sa *niyam*?"
+    }
+   ],
+   "end": 70.872,
+   "heard": "कौन सा नियम",
+   "heard_words": [
+    {
+     "at": 70.17,
+     "end": 70.352,
+     "p": 0.17,
+     "raw": 69.992,
+     "w": "कौन"
+    },
+    {
+     "at": 70.352,
+     "end": 70.512,
+     "p": 0.2,
+     "raw": 70.352,
+     "w": "सा"
+    },
+    {
+     "at": 70.512,
+     "end": 70.752,
+     "p": 0.58,
+     "raw": 70.512,
+     "w": "नियम"
+    }
+   ],
+   "line": 12,
+   "matched": "3/3",
+   "start": 70.142,
+   "who": "ishu",
+   "word_error": {
+    "max_abs_s": 0.03,
+    "mean_signed_s": 0.011,
+    "median_abs_s": 0.002,
+    "n": 3,
+    "p90_abs_s": 0.024,
+    "share_over_0.10": 0.0,
+    "share_over_0.20": 0.0
+   },
+   "words": [
+    {
+     "asr": 70.17,
+     "asr_raw": 69.992,
+     "err": 0.002,
+     "est": 70.172,
+     "heard": "कौन",
+     "p": 0.17,
+     "tts": "कौन",
+     "w": "Kaun"
+    },
+    {
+     "asr": 70.352,
+     "asr_raw": 70.352,
+     "err": 0.03,
+     "est": 70.382,
+     "heard": "सा",
+     "p": 0.2,
+     "tts": "सा",
+     "w": "sa"
+    },
+    {
+     "asr": 70.512,
+     "asr_raw": 70.512,
+     "err": 0.0,
+     "est": 70.512,
+     "heard": "नियम",
+     "p": 0.58,
+     "tts": "नियम",
+     "w": "*niyam*?"
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.148,
+     "est_err": 0.012,
+     "heard": "लाइट",
+     "onset": 71.17,
+     "word": "*Light"
+    },
+    {
+     "asr_raw_err": -0.018,
+     "heard": "तुम",
+     "onset": 74.68
+    },
+    {
+     "asr_raw_err": -0.178,
+     "est_err": 0.872,
+     "heard": "या",
+     "onset": 75.78,
+     "word": "ya"
+    },
+    {
+     "asr_raw_err": 0.032,
+     "est_err": 1.432,
+     "heard": "लाइट",
+     "onset": 77.67,
+     "word": "light"
+    },
+    {
+     "asr_raw_err": -0.308,
+     "heard": "तीन",
+     "onset": 80.07
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 1.432,
+    "mean_signed_s": 0.874,
+    "median_abs_s": 1.011,
+    "n": 6,
+    "p90_abs_s": 1.396,
+    "share_over_0.10": 0.833,
+    "share_over_0.20": 0.833
+   },
+   "chunks": [
+    {
+     "anchored": true,
+     "asr": 71.17,
+     "at": 71.182,
+     "err": 0.012,
+     "first_word": "*Light",
+     "text": "*Light ki speed* har dekhne"
+    },
+    {
+     "anchored": false,
+     "asr": 72.802,
+     "at": 73.222,
+     "err": 0.42,
+     "first_word": "waale",
+     "text": "waale ke liye ek jaisi hai."
+    },
+    {
+     "anchored": false,
+     "asr": 74.862,
+     "at": 75.932,
+     "err": 1.07,
+     "first_word": "Khade",
+     "text": "Khade ho ya rocket mein"
+    },
+    {
+     "anchored": false,
+     "asr": 76.622,
+     "at": 77.982,
+     "err": 1.36,
+     "first_word": "bhaag",
+     "text": "bhaag rahe ho,"
+    },
+    {
+     "anchored": true,
+     "asr": 77.67,
+     "at": 79.102,
+     "err": 1.432,
+     "first_word": "light",
+     "text": "light hamesha lagbhag *3 lakh*"
+    },
+    {
+     "anchored": false,
+     "asr": 80.89,
+     "at": 81.842,
+     "err": 0.952,
+     "first_word": "km/s*",
+     "text": "*km/s* se chalti dikhegi."
+    }
+   ],
+   "end": 83.625,
+   "heard": "लाइट की स्पीड हर देखने वाले किलिए एक जैसी है तुम खडे हो या रॉकेट में भाग रहे हो लाइट तुमहें हमेशा लगभग तीन लाख किलोमीटर प्रति सेकंड से ही चलती दिखेगी",
+   "heard_words": [
+    {
+     "at": 71.17,
+     "end": 71.562,
+     "p": 0.65,
+     "raw": 71.022,
+     "w": "लाइट"
+    },
+    {
+     "at": 71.562,
+     "end": 71.742,
+     "p": 0.79,
+     "raw": 71.562,
+     "w": "की"
+    },
+    {
+     "at": 71.742,
+     "end": 72.162,
+     "p": 0.71,
+     "raw": 71.742,
+     "w": "स्पीड"
+    },
+    {
+     "at": 72.162,
+     "end": 72.422,
+     "p": 0.68,
+     "raw": 72.162,
+     "w": "हर"
+    },
+    {
+     "at": 72.422,
+     "end": 72.802,
+     "p": 0.88,
+     "raw": 72.422,
+     "w": "देखने"
+    },
+    {
+     "at": 72.802,
+     "end": 73.102,
+     "p": 0.84,
+     "raw": 72.802,
+     "w": "वाले"
+    },
+    {
+     "at": 73.102,
+     "end": 73.542,
+     "p": 0.77,
+     "raw": 73.102,
+     "w": "किलिए"
+    },
+    {
+     "at": 73.61,
+     "end": 73.882,
+     "p": 0.9,
+     "raw": 73.542,
+     "w": "एक"
+    },
+    {
+     "at": 73.882,
+     "end": 74.222,
+     "p": 0.87,
+     "raw": 73.882,
+     "w": "जैसी"
+    },
+    {
+     "at": 74.222,
+     "end": 74.422,
+     "p": 0.98,
+     "raw": 74.222,
+     "w": "है"
+    },
+    {
+     "at": 74.68,
+     "end": 74.862,
+     "p": 0.88,
+     "raw": 74.662,
+     "w": "तुम"
+    },
+    {
+     "at": 74.862,
+     "end": 75.202,
+     "p": 0.71,
+     "raw": 74.862,
+     "w": "खडे"
+    },
+    {
+     "at": 75.202,
+     "end": 75.602,
+     "p": 0.91,
+     "raw": 75.202,
+     "w": "हो"
+    },
+    {
+     "at": 75.78,
+     "end": 75.962,
+     "p": 0.83,
+     "raw": 75.602,
+     "w": "या"
+    },
+    {
+     "at": 75.962,
+     "end": 76.442,
+     "p": 0.59,
+     "raw": 75.962,
+     "w": "रॉकेट"
+    },
+    {
+     "at": 76.442,
+     "end": 76.622,
+     "p": 0.86,
+     "raw": 76.442,
+     "w": "में"
+    },
+    {
+     "at": 76.622,
+     "end": 76.882,
+     "p": 0.86,
+     "raw": 76.622,
+     "w": "भाग"
+    },
+    {
+     "at": 76.882,
+     "end": 77.142,
+     "p": 0.91,
+     "raw": 76.882,
+     "w": "रहे"
+    },
+    {
+     "at": 77.142,
+     "end": 77.362,
+     "p": 0.95,
+     "raw": 77.142,
+     "w": "हो"
+    },
+    {
+     "at": 77.67,
+     "end": 78.182,
+     "p": 0.97,
+     "raw": 77.702,
+     "w": "लाइट"
+    },
+    {
+     "at": 78.26,
+     "end": 78.622,
+     "p": 0.73,
+     "raw": 78.182,
+     "w": "तुमहें"
+    },
+    {
+     "at": 78.622,
+     "end": 79.162,
+     "p": 0.85,
+     "raw": 78.622,
+     "w": "हमेशा"
+    },
+    {
+     "at": 79.162,
+     "end": 79.762,
+     "p": 0.63,
+     "raw": 79.162,
+     "w": "लगभग"
+    },
+    {
+     "at": 80.07,
+     "end": 80.422,
+     "p": 0.67,
+     "raw": 79.762,
+     "w": "तीन"
+    },
+    {
+     "at": 80.422,
+     "end": 80.862,
+     "p": 0.59,
+     "raw": 80.422,
+     "w": "लाख"
+    },
+    {
+     "at": 80.89,
+     "end": 81.502,
+     "p": 0.68,
+     "raw": 80.862,
+     "w": "किलोमीटर"
+    },
+    {
+     "at": 81.502,
+     "end": 81.922,
+     "p": 0.71,
+     "raw": 81.502,
+     "w": "प्रति"
+    },
+    {
+     "at": 81.922,
+     "end": 82.402,
+     "p": 0.48,
+     "raw": 81.922,
+     "w": "सेकंड"
+    },
+    {
+     "at": 82.402,
+     "end": 82.562,
+     "p": 0.77,
+     "raw": 82.402,
+     "w": "से"
+    },
+    {
+     "at": 82.562,
+     "end": 82.742,
+     "p": 0.81,
+     "raw": 82.562,
+     "w": "ही"
+    },
+    {
+     "at": 82.742,
+     "end": 83.082,
+     "p": 0.85,
+     "raw": 82.742,
+     "w": "चलती"
+    },
+    {
+     "at": 83.082,
+     "end": 83.642,
+     "p": 0.64,
+     "raw": 83.082,
+     "w": "दिखेगी"
+    }
+   ],
+   "line": 13,
+   "matched": "26/28",
+   "start": 71.172,
+   "who": "ivai",
+   "word_error": {
+    "max_abs_s": 1.76,
+    "mean_signed_s": 0.743,
+    "median_abs_s": 0.876,
+    "n": 26,
+    "p90_abs_s": 1.396,
+    "share_over_0.10": 0.962,
+    "share_over_0.20": 0.846
+   },
+   "words": [
+    {
+     "asr": 71.17,
+     "asr_raw": 71.022,
+     "err": 0.012,
+     "est": 71.182,
+     "heard": "लाइट",
+     "p": 0.65,
+     "tts": "लाइट",
+     "w": "*Light"
+    },
+    {
+     "asr": 71.562,
+     "asr_raw": 71.562,
+     "err": 0.12,
+     "est": 71.682,
+     "heard": "की",
+     "p": 0.79,
+     "tts": "की",
+     "w": "ki"
+    },
+    {
+     "asr": 71.742,
+     "asr_raw": 71.742,
+     "err": 0.25,
+     "est": 71.992,
+     "heard": "स्पीड",
+     "p": 0.71,
+     "tts": "स्पीड",
+     "w": "speed*"
+    },
+    {
+     "asr": 72.162,
+     "asr_raw": 72.162,
+     "err": 0.23,
+     "est": 72.392,
+     "heard": "हर",
+     "p": 0.68,
+     "tts": "हर",
+     "w": "har"
+    },
+    {
+     "asr": 72.422,
+     "asr_raw": 72.422,
+     "err": 0.26,
+     "est": 72.682,
+     "heard": "देखने",
+     "p": 0.88,
+     "tts": "देखने",
+     "w": "dekhne"
+    },
+    {
+     "asr": 72.802,
+     "asr_raw": 72.802,
+     "err": 0.42,
+     "est": 73.222,
+     "heard": "वाले",
+     "p": 0.84,
+     "tts": "वाले",
+     "w": "waale"
+    },
+    {
+     "asr": 73.102,
+     "asr_raw": 73.102,
+     "err": 0.68,
+     "est": 73.782,
+     "heard": "किलिए",
+     "p": 0.77,
+     "tts": "के",
+     "w": "ke"
+    },
+    {
+     "est": 73.982,
+     "w": "liye"
+    },
+    {
+     "asr": 73.61,
+     "asr_raw": 73.542,
+     "err": 0.712,
+     "est": 74.322,
+     "heard": "एक",
+     "p": 0.9,
+     "tts": "एक",
+     "w": "ek"
+    },
+    {
+     "asr": 73.882,
+     "asr_raw": 73.882,
+     "err": 1.04,
+     "est": 74.922,
+     "heard": "जैसी",
+     "p": 0.87,
+     "tts": "जैसी",
+     "w": "jaisi"
+    },
+    {
+     "asr": 74.222,
+     "asr_raw": 74.222,
+     "err": 1.1,
+     "est": 75.322,
+     "heard": "है",
+     "p": 0.98,
+     "tts": "है",
+     "w": "hai."
+    },
+    {
+     "asr": 74.862,
+     "asr_raw": 74.862,
+     "err": 1.07,
+     "est": 75.932,
+     "heard": "खडे",
+     "p": 0.71,
+     "tts": "खड़े",
+     "w": "Khade"
+    },
+    {
+     "asr": 75.202,
+     "asr_raw": 75.202,
+     "err": 1.25,
+     "est": 76.452,
+     "heard": "हो",
+     "p": 0.91,
+     "tts": "हो",
+     "w": "ho"
+    },
+    {
+     "asr": 75.78,
+     "asr_raw": 75.602,
+     "err": 0.872,
+     "est": 76.652,
+     "heard": "या",
+     "p": 0.83,
+     "tts": "या",
+     "w": "ya"
+    },
+    {
+     "asr": 75.962,
+     "asr_raw": 75.962,
+     "err": 0.89,
+     "est": 76.852,
+     "heard": "रॉकेट",
+     "p": 0.59,
+     "tts": "रॉकेट",
+     "w": "rocket"
+    },
+    {
+     "asr": 76.442,
+     "asr_raw": 76.442,
+     "err": 0.88,
+     "est": 77.322,
+     "heard": "में",
+     "p": 0.86,
+     "tts": "में",
+     "w": "mein"
+    },
+    {
+     "asr": 76.622,
+     "asr_raw": 76.622,
+     "err": 1.36,
+     "est": 77.982,
+     "heard": "भाग",
+     "p": 0.86,
+     "tts": "भाग",
+     "w": "bhaag"
+    },
+    {
+     "asr": 76.882,
+     "asr_raw": 76.882,
+     "err": 1.68,
+     "est": 78.562,
+     "heard": "रहे",
+     "p": 0.91,
+     "tts": "रहे",
+     "w": "rahe"
+    },
+    {
+     "asr": 77.142,
+     "asr_raw": 77.142,
+     "err": 1.76,
+     "est": 78.902,
+     "heard": "हो",
+     "p": 0.95,
+     "tts": "हो",
+     "w": "ho,"
+    },
+    {
+     "asr": 77.67,
+     "asr_raw": 77.702,
+     "err": 1.432,
+     "est": 79.102,
+     "heard": "लाइट",
+     "p": 0.97,
+     "tts": "लाइट",
+     "w": "light"
+    },
+    {
+     "asr": 78.622,
+     "asr_raw": 78.622,
+     "err": 0.88,
+     "est": 79.502,
+     "heard": "हमेशा",
+     "p": 0.85,
+     "tts": "हमेशा",
+     "w": "hamesha"
+    },
+    {
+     "asr": 79.162,
+     "asr_raw": 79.162,
+     "err": 1.26,
+     "est": 80.422,
+     "heard": "लगभग",
+     "p": 0.63,
+     "tts": "लगभग",
+     "w": "lagbhag"
+    },
+    {
+     "est": 81.092,
+     "w": "*3"
+    },
+    {
+     "asr": 80.422,
+     "asr_raw": 80.422,
+     "err": 0.87,
+     "est": 81.292,
+     "heard": "लाख",
+     "p": 0.59,
+     "tts": "लाख",
+     "w": "lakh"
+    },
+    {
+     "asr": 80.89,
+     "asr_raw": 80.862,
+     "err": 0.952,
+     "est": 81.842,
+     "heard": "किलोमीटर",
+     "p": 0.68,
+     "tts": "किलोमीटर",
+     "w": "km/s*"
+    },
+    {
+     "asr": 82.402,
+     "asr_raw": 82.402,
+     "err": -0.19,
+     "est": 82.212,
+     "heard": "से",
+     "p": 0.77,
+     "tts": "से",
+     "w": "se"
+    },
+    {
+     "asr": 82.742,
+     "asr_raw": 82.742,
+     "err": -0.32,
+     "est": 82.422,
+     "heard": "चलती",
+     "p": 0.85,
+     "tts": "चलती",
+     "w": "chalti"
+    },
+    {
+     "asr": 83.082,
+     "asr_raw": 83.082,
+     "err": -0.15,
+     "est": 82.932,
+     "heard": "दिखेगी",
+     "p": 0.64,
+     "tts": "दिखेगी",
+     "w": "dikhegi."
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.175,
+     "est_err": 0.005,
+     "heard": "रुको",
+     "onset": 84.25,
+     "word": "Ruko,"
+    },
+    {
+     "asr_raw_err": -0.145,
+     "est_err": 0.015,
+     "heard": "रुको",
+     "onset": 85.18,
+     "word": "ruko."
+    },
+    {
+     "asr_raw_err": -0.075,
+     "heard": "तीन",
+     "onset": 85.71
+    },
+    {
+     "asr_raw_err": -0.245,
+     "est_err": -0.885,
+     "heard": "एक",
+     "onset": 87.44,
+     "word": "*ek"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.885,
+    "mean_signed_s": -0.44,
+    "median_abs_s": 0.445,
+    "n": 2,
+    "p90_abs_s": 0.797,
+    "share_over_0.10": 0.5,
+    "share_over_0.20": 0.5
+   },
+   "chunks": [
+    {
+     "anchored": true,
+     "asr": 84.25,
+     "at": 84.255,
+     "err": 0.005,
+     "first_word": "Ruko,",
+     "text": "Ruko, ruko."
+    },
+    {
+     "at": 85.745,
+     "first_word": "3",
+     "text": "3 lakh km,"
+    },
+    {
+     "anchored": true,
+     "asr": 87.44,
+     "at": 86.555,
+     "err": -0.885,
+     "first_word": "*ek",
+     "text": "*ek second* mein?"
+    }
+   ],
+   "end": 88.167,
+   "heard": "रुको रुको तीन लाख किलोमीटर एक सेकंड में",
+   "heard_words": [
+    {
+     "at": 84.25,
+     "end": 84.535,
+     "p": 0.72,
+     "raw": 84.075,
+     "w": "रुको"
+    },
+    {
+     "at": 85.18,
+     "end": 85.475,
+     "p": 0.94,
+     "raw": 85.035,
+     "w": "रुको"
+    },
+    {
+     "at": 85.71,
+     "end": 85.955,
+     "p": 0.64,
+     "raw": 85.635,
+     "w": "तीन"
+    },
+    {
+     "at": 85.955,
+     "end": 86.275,
+     "p": 0.57,
+     "raw": 85.955,
+     "w": "लाख"
+    },
+    {
+     "at": 86.35,
+     "end": 86.875,
+     "p": 0.63,
+     "raw": 86.275,
+     "w": "किलोमीटर"
+    },
+    {
+     "at": 87.44,
+     "end": 87.635,
+     "p": 0.9,
+     "raw": 87.195,
+     "w": "एक"
+    },
+    {
+     "at": 87.635,
+     "end": 87.975,
+     "p": 0.51,
+     "raw": 87.635,
+     "w": "सेकंड"
+    },
+    {
+     "at": 87.975,
+     "end": 88.155,
+     "p": 0.87,
+     "raw": 87.975,
+     "w": "में"
+    }
+   ],
+   "line": 14,
+   "matched": "7/8",
+   "start": 84.225,
+   "who": "ishu",
+   "word_error": {
+    "max_abs_s": 0.89,
+    "mean_signed_s": -0.284,
+    "median_abs_s": 0.03,
+    "n": 7,
+    "p90_abs_s": 0.887,
+    "share_over_0.10": 0.429,
+    "share_over_0.20": 0.429
+   },
+   "words": [
+    {
+     "asr": 84.25,
+     "asr_raw": 84.075,
+     "err": 0.005,
+     "est": 84.255,
+     "heard": "रुको",
+     "p": 0.72,
+     "tts": "रुको",
+     "w": "Ruko,"
+    },
+    {
+     "asr": 85.18,
+     "asr_raw": 85.035,
+     "err": 0.015,
+     "est": 85.195,
+     "heard": "रुको",
+     "p": 0.94,
+     "tts": "रुको",
+     "w": "ruko."
+    },
+    {
+     "est": 85.745,
+     "w": "3"
+    },
+    {
+     "asr": 85.955,
+     "asr_raw": 85.955,
+     "err": -0.03,
+     "est": 85.925,
+     "heard": "लाख",
+     "p": 0.57,
+     "tts": "लाख",
+     "w": "lakh"
+    },
+    {
+     "asr": 86.35,
+     "asr_raw": 86.275,
+     "err": 0.015,
+     "est": 86.365,
+     "heard": "किलोमीटर",
+     "p": 0.63,
+     "tts": "किलोमीटर",
+     "w": "km,"
+    },
+    {
+     "asr": 87.44,
+     "asr_raw": 87.195,
+     "err": -0.885,
+     "est": 86.555,
+     "heard": "एक",
+     "p": 0.9,
+     "tts": "एक",
+     "w": "*ek"
+    },
+    {
+     "asr": 87.635,
+     "asr_raw": 87.635,
+     "err": -0.89,
+     "est": 86.745,
+     "heard": "सेकंड",
+     "p": 0.51,
+     "tts": "सेकंड",
+     "w": "second*"
+    },
+    {
+     "asr": 87.975,
+     "asr_raw": 87.975,
+     "err": -0.22,
+     "est": 87.755,
+     "heard": "में",
+     "p": 0.87,
+     "tts": "में",
+     "w": "mein?"
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.163,
+     "est_err": 0.017,
+     "heard": "हाँ",
+     "onset": 88.48,
+     "word": "Haan."
+    },
+    {
+     "asr_raw_err": -0.083,
+     "est_err": -0.853,
+     "heard": "एक",
+     "onset": 89.66,
+     "word": "Ek"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.04,
+    "mean_signed_s": 0.029,
+    "median_abs_s": 0.029,
+    "n": 2,
+    "p90_abs_s": 0.038,
+    "share_over_0.10": 0.0,
+    "share_over_0.20": 0.0
+   },
+   "chunks": [
+    {
+     "anchored": true,
+     "asr": 88.48,
+     "at": 88.497,
+     "err": 0.017,
+     "first_word": "Haan.",
+     "text": "Haan. Ek second mein dharti ke"
+    },
+    {
+     "anchored": false,
+     "asr": 91.177,
+     "at": 91.217,
+     "err": 0.04,
+     "first_word": "lagbhag",
+     "text": "lagbhag *7.5 chakkar*."
+    }
+   ],
+   "end": 92.833,
+   "heard": "हाँ एक सेकंड में दरती के लगभग साढ़े सात चक्कर",
+   "heard_words": [
+    {
+     "at": 88.48,
+     "end": 89.577,
+     "p": 0.48,
+     "raw": 88.317,
+     "w": "हाँ"
+    },
+    {
+     "at": 89.66,
+     "end": 89.977,
+     "p": 0.81,
+     "raw": 89.577,
+     "w": "एक"
+    },
+    {
+     "at": 89.977,
+     "end": 90.417,
+     "p": 0.6,
+     "raw": 89.977,
+     "w": "सेकंड"
+    },
+    {
+     "at": 90.417,
+     "end": 90.597,
+     "p": 0.85,
+     "raw": 90.417,
+     "w": "में"
+    },
+    {
+     "at": 90.597,
+     "end": 90.957,
+     "p": 0.69,
+     "raw": 90.597,
+     "w": "दरती"
+    },
+    {
+     "at": 90.957,
+     "end": 91.177,
+     "p": 0.9,
+     "raw": 90.957,
+     "w": "के"
+    },
+    {
+     "at": 91.177,
+     "end": 91.597,
+     "p": 0.64,
+     "raw": 91.177,
+     "w": "लगभग"
+    },
+    {
+     "at": 91.597,
+     "end": 91.977,
+     "p": 0.6,
+     "raw": 91.597,
+     "w": "साढ़े"
+    },
+    {
+     "at": 91.977,
+     "end": 92.317,
+     "p": 0.65,
+     "raw": 91.977,
+     "w": "सात"
+    },
+    {
+     "at": 92.317,
+     "end": 92.857,
+     "p": 0.55,
+     "raw": 92.317,
+     "w": "चक्कर"
+    }
+   ],
+   "line": 15,
+   "matched": "8/9",
+   "start": 88.467,
+   "who": "ivai",
+   "word_error": {
+    "max_abs_s": 0.853,
+    "mean_signed_s": -0.222,
+    "median_abs_s": 0.2,
+    "n": 8,
+    "p90_abs_s": 0.494,
+    "share_over_0.10": 0.625,
+    "share_over_0.20": 0.5
+   },
+   "words": [
+    {
+     "asr": 88.48,
+     "asr_raw": 88.317,
+     "err": 0.017,
+     "est": 88.497,
+     "heard": "हाँ",
+     "p": 0.48,
+     "tts": "हाँ",
+     "w": "Haan."
+    },
+    {
+     "asr": 89.66,
+     "asr_raw": 89.577,
+     "err": -0.853,
+     "est": 88.807,
+     "heard": "एक",
+     "p": 0.81,
+     "tts": "एक",
+     "w": "Ek"
+    },
+    {
+     "asr": 89.977,
+     "asr_raw": 89.977,
+     "err": -0.32,
+     "est": 89.657,
+     "heard": "सेकंड",
+     "p": 0.6,
+     "tts": "सेकंड",
+     "w": "second"
+    },
+    {
+     "asr": 90.417,
+     "asr_raw": 90.417,
+     "err": -0.28,
+     "est": 90.137,
+     "heard": "में",
+     "p": 0.85,
+     "tts": "में",
+     "w": "mein"
+    },
+    {
+     "asr": 90.597,
+     "asr_raw": 90.597,
+     "err": -0.12,
+     "est": 90.477,
+     "heard": "दरती",
+     "p": 0.69,
+     "tts": "धरती",
+     "w": "dharti"
+    },
+    {
+     "asr": 90.957,
+     "asr_raw": 90.957,
+     "err": 0.08,
+     "est": 91.037,
+     "heard": "के",
+     "p": 0.9,
+     "tts": "के",
+     "w": "ke"
+    },
+    {
+     "asr": 91.177,
+     "asr_raw": 91.177,
+     "err": 0.04,
+     "est": 91.217,
+     "heard": "लगभग",
+     "p": 0.64,
+     "tts": "लगभग",
+     "w": "lagbhag"
+    },
+    {
+     "est": 91.727,
+     "w": "*7.5"
+    },
+    {
+     "asr": 92.317,
+     "asr_raw": 92.317,
+     "err": -0.34,
+     "est": 91.977,
+     "heard": "चक्कर",
+     "p": 0.55,
+     "tts": "चक्कर",
+     "w": "chakkar*."
+    }
+   ]
+  },
+  {
+   "anchors": [
+    {
+     "asr_raw_err": -0.147,
+     "est_err": 0.003,
+     "heard": "और",
+     "onset": 94.33,
+     "word": "Aur"
+    },
+    {
+     "asr_raw_err": -0.057,
+     "est_err": 0.393,
+     "heard": "कल",
+     "onset": 97.0,
+     "word": "*Kal,"
+    },
+    {
+     "asr_raw_err": -0.007,
+     "est_err": 0.023,
+     "heard": "एक",
+     "onset": 98.55,
+     "word": "ek"
+    },
+    {
+     "asr_raw_err": 0.023,
+     "est_err": 0.013,
+     "heard": "एक",
+     "onset": 99.66,
+     "word": "ek"
+    },
+    {
+     "asr_raw_err": -0.137,
+     "est_err": -0.237,
+     "heard": "टॉर्च",
+     "onset": 100.1,
+     "word": "torch,"
+    },
+    {
+     "asr_raw_err": 0.023,
+     "est_err": -0.397,
+     "heard": "और",
+     "onset": 100.9,
+     "word": "aur"
+    },
+    {
+     "asr_raw_err": -0.227,
+     "est_err": 0.003,
+     "heard": "जो",
+     "onset": 102.09,
+     "word": "jo"
+    }
+   ],
+   "chunk_onset_error": {
+    "max_abs_s": 0.397,
+    "mean_signed_s": -0.021,
+    "median_abs_s": 0.041,
+    "n": 6,
+    "p90_abs_s": 0.344,
+    "share_over_0.10": 0.333,
+    "share_over_0.20": 0.333
+   },
+   "chunks": [
+    {
+     "anchored": true,
+     "asr": 94.33,
+     "at": 94.333,
+     "err": 0.003,
+     "first_word": "Aur",
+     "text": "Aur yahin se *time khinchne*"
+    },
+    {
+     "anchored": false,
+     "asr": 96.083,
+     "at": 96.373,
+     "err": 0.29,
+     "first_word": "lagta",
+     "text": "lagta hai. *Kal*,"
+    },
+    {
+     "at": 97.633,
+     "first_word": "Part",
+     "text": "*Part 2*:"
+    },
+    {
+     "anchored": true,
+     "asr": 98.55,
+     "at": 98.573,
+     "err": 0.023,
+     "first_word": "ek",
+     "text": "ek train,"
+    },
+    {
+     "anchored": true,
+     "asr": 99.66,
+     "at": 99.673,
+     "err": 0.013,
+     "first_word": "ek",
+     "text": "ek torch,"
+    },
+    {
+     "anchored": true,
+     "asr": 100.9,
+     "at": 100.503,
+     "err": -0.397,
+     "first_word": "aur",
+     "text": "aur ek ghadi jo *dheemi*"
+    },
+    {
+     "anchored": false,
+     "asr": 102.823,
+     "at": 102.763,
+     "err": -0.06,
+     "first_word": "ho",
+     "text": "ho jaati hai."
+    }
+   ],
+   "end": 103.674,
+   "heard": "और यही से टाइम खिचने लगता है कल भाग दो में एक ट्रेन एक टॉर्च और एक खडी जो दीमी हो जाती है",
+   "heard_words": [
+    {
+     "at": 94.33,
+     "end": 94.543,
+     "p": 0.79,
+     "raw": 94.183,
+     "w": "और"
+    },
+    {
+     "at": 94.543,
+     "end": 94.863,
+     "p": 0.87,
+     "raw": 94.543,
+     "w": "यही"
+    },
+    {
+     "at": 94.863,
+     "end": 95.123,
+     "p": 0.81,
+     "raw": 94.863,
+     "w": "से"
+    },
+    {
+     "at": 95.123,
+     "end": 95.563,
+     "p": 0.49,
+     "raw": 95.123,
+     "w": "टाइम"
+    },
+    {
+     "at": 95.563,
+     "end": 96.083,
+     "p": 0.75,
+     "raw": 95.563,
+     "w": "खिचने"
+    },
+    {
+     "at": 96.083,
+     "end": 96.483,
+     "p": 0.68,
+     "raw": 96.083,
+     "w": "लगता"
+    },
+    {
+     "at": 96.483,
+     "end": 96.943,
+     "p": 0.73,
+     "raw": 96.483,
+     "w": "है"
+    },
+    {
+     "at": 97.0,
+     "end": 97.223,
+     "p": 0.72,
+     "raw": 96.943,
+     "w": "कल"
+    },
+    {
+     "at": 97.323,
+     "end": 97.623,
+     "p": 0.74,
+     "raw": 97.323,
+     "w": "भाग"
+    },
+    {
+     "at": 97.623,
+     "end": 97.863,
+     "p": 0.59,
+     "raw": 97.623,
+     "w": "दो"
+    },
+    {
+     "at": 97.863,
+     "end": 98.543,
+     "p": 0.88,
+     "raw": 97.863,
+     "w": "में"
+    },
+    {
+     "at": 98.55,
+     "end": 98.863,
+     "p": 0.81,
+     "raw": 98.543,
+     "w": "एक"
+    },
+    {
+     "at": 98.91,
+     "end": 99.343,
+     "p": 0.62,
+     "raw": 98.863,
+     "w": "ट्रेन"
+    },
+    {
+     "at": 99.66,
+     "end": 99.963,
+     "p": 0.96,
+     "raw": 99.683,
+     "w": "एक"
+    },
+    {
+     "at": 100.1,
+     "end": 100.523,
+     "p": 0.59,
+     "raw": 99.963,
+     "w": "टॉर्च"
+    },
+    {
+     "at": 100.9,
+     "end": 101.163,
+     "p": 0.97,
+     "raw": 100.923,
+     "w": "और"
+    },
+    {
+     "at": 101.163,
+     "end": 101.463,
+     "p": 0.96,
+     "raw": 101.163,
+     "w": "एक"
+    },
+    {
+     "at": 101.463,
+     "end": 101.863,
+     "p": 0.7,
+     "raw": 101.463,
+     "w": "खडी"
+    },
+    {
+     "at": 102.09,
+     "end": 102.323,
+     "p": 0.73,
+     "raw": 101.863,
+     "w": "जो"
+    },
+    {
+     "at": 102.323,
+     "end": 102.823,
+     "p": 0.79,
+     "raw": 102.323,
+     "w": "दीमी"
+    },
+    {
+     "at": 102.823,
+     "end": 103.003,
+     "p": 0.92,
+     "raw": 102.823,
+     "w": "हो"
+    },
+    {
+     "at": 103.003,
+     "end": 103.403,
+     "p": 0.67,
+     "raw": 103.003,
+     "w": "जाती"
+    },
+    {
+     "at": 103.403,
+     "end": 103.783,
+     "p": 0.93,
+     "raw": 103.403,
+     "w": "है"
+    }
+   ],
+   "line": 16,
+   "matched": "20/22",
+   "start": 94.333,
+   "who": "ivai",
+   "word_error": {
+    "max_abs_s": 0.63,
+    "mean_signed_s": 0.019,
+    "median_abs_s": 0.05,
+    "n": 20,
+    "p90_abs_s": 0.393,
+    "share_over_0.10": 0.3,
+    "share_over_0.20": 0.25
+   },
+   "words": [
+    {
+     "asr": 94.33,
+     "asr_raw": 94.183,
+     "err": 0.003,
+     "est": 94.333,
+     "heard": "और",
+     "p": 0.79,
+     "tts": "और",
+     "w": "Aur"
+    },
+    {
+     "asr": 94.543,
+     "asr_raw": 94.543,
+     "err": 0.03,
+     "est": 94.573,
+     "heard": "यही",
+     "p": 0.87,
+     "tts": "यहीं",
+     "w": "yahin"
+    },
+    {
+     "asr": 94.863,
+     "asr_raw": 94.863,
+     "err": 0.08,
+     "est": 94.943,
+     "heard": "से",
+     "p": 0.81,
+     "tts": "से",
+     "w": "se"
+    },
+    {
+     "asr": 95.123,
+     "asr_raw": 95.123,
+     "err": 0.0,
+     "est": 95.123,
+     "heard": "टाइम",
+     "p": 0.49,
+     "tts": "टाइम",
+     "w": "*time"
+    },
+    {
+     "asr": 95.563,
+     "asr_raw": 95.563,
+     "err": -0.03,
+     "est": 95.533,
+     "heard": "खिचने",
+     "p": 0.75,
+     "tts": "खिंचने",
+     "w": "khinchne*"
+    },
+    {
+     "asr": 96.083,
+     "asr_raw": 96.083,
+     "err": 0.29,
+     "est": 96.373,
+     "heard": "लगता",
+     "p": 0.68,
+     "tts": "लगता",
+     "w": "lagta"
+    },
+    {
+     "asr": 96.483,
+     "asr_raw": 96.483,
+     "err": 0.63,
+     "est": 97.113,
+     "heard": "है",
+     "p": 0.73,
+     "tts": "है",
+     "w": "hai."
+    },
+    {
+     "asr": 97.0,
+     "asr_raw": 96.943,
+     "err": 0.393,
+     "est": 97.393,
+     "heard": "कल",
+     "p": 0.72,
+     "tts": "कल",
+     "w": "*Kal,"
+    },
+    {
+     "est": 97.633,
+     "w": "Part"
+    },
+    {
+     "est": 98.013,
+     "w": "2*:"
+    },
+    {
+     "asr": 98.55,
+     "asr_raw": 98.543,
+     "err": 0.023,
+     "est": 98.573,
+     "heard": "एक",
+     "p": 0.81,
+     "tts": "एक",
+     "w": "ek"
+    },
+    {
+     "asr": 98.91,
+     "asr_raw": 98.863,
+     "err": 0.013,
+     "est": 98.923,
+     "heard": "ट्रेन",
+     "p": 0.62,
+     "tts": "ट्रेन",
+     "w": "train,"
+    },
+    {
+     "asr": 99.66,
+     "asr_raw": 99.683,
+     "err": 0.013,
+     "est": 99.673,
+     "heard": "एक",
+     "p": 0.96,
+     "tts": "एक",
+     "w": "ek"
+    },
+    {
+     "asr": 100.1,
+     "asr_raw": 99.963,
+     "err": -0.237,
+     "est": 99.863,
+     "heard": "टॉर्च",
+     "p": 0.59,
+     "tts": "टॉर्च",
+     "w": "torch,"
+    },
+    {
+     "asr": 100.9,
+     "asr_raw": 100.923,
+     "err": -0.397,
+     "est": 100.503,
+     "heard": "और",
+     "p": 0.97,
+     "tts": "और",
+     "w": "aur"
+    },
+    {
+     "asr": 101.163,
+     "asr_raw": 101.163,
+     "err": -0.07,
+     "est": 101.093,
+     "heard": "एक",
+     "p": 0.96,
+     "tts": "एक",
+     "w": "ek"
+    },
+    {
+     "asr": 101.463,
+     "asr_raw": 101.463,
+     "err": -0.18,
+     "est": 101.283,
+     "heard": "खडी",
+     "p": 0.7,
+     "tts": "घड़ी",
+     "w": "ghadi"
+    },
+    {
+     "asr": 102.09,
+     "asr_raw": 101.863,
+     "err": 0.003,
+     "est": 102.093,
+     "heard": "जो",
+     "p": 0.73,
+     "tts": "जो",
+     "w": "jo"
+    },
+    {
+     "asr": 102.323,
+     "asr_raw": 102.323,
+     "err": -0.04,
+     "est": 102.283,
+     "heard": "दीमी",
+     "p": 0.79,
+     "tts": "धीमी",
+     "w": "*dheemi*"
+    },
+    {
+     "asr": 102.823,
+     "asr_raw": 102.823,
+     "err": -0.06,
+     "est": 102.763,
+     "heard": "हो",
+     "p": 0.92,
+     "tts": "हो",
+     "w": "ho"
+    },
+    {
+     "asr": 103.003,
+     "asr_raw": 103.003,
+     "err": -0.06,
+     "est": 102.943,
+     "heard": "जाती",
+     "p": 0.67,
+     "tts": "जाती",
+     "w": "jaati"
+    },
+    {
+     "asr": 103.403,
+     "asr_raw": 103.403,
+     "err": -0.02,
+     "est": 103.383,
+     "heard": "है",
+     "p": 0.93,
+     "tts": "है",
+     "w": "hai."
+    }
+   ]
+  }
+ ],
+ "min_matched_share": 0.8,
+ "summary": {
+  "asr_raw_vs_silence_onsets": {
+   "max_abs_s": 0.437,
+   "mean_signed_s": -0.078,
+   "median_abs_s": 0.148,
+   "n": 55,
+   "p90_abs_s": 0.24,
+   "share_over_0.10": 0.564,
+   "share_over_0.20": 0.145
+  },
+  "chunk_onset_error": {
+   "max_abs_s": 1.432,
+   "mean_signed_s": -0.013,
+   "median_abs_s": 0.115,
+   "n": 52,
+   "p90_abs_s": 0.865,
+   "share_over_0.10": 0.538,
+   "share_over_0.20": 0.404
+  },
+  "chunk_onset_error_anchored": {
+   "max_abs_s": 1.432,
+   "mean_signed_s": -0.121,
+   "median_abs_s": 0.023,
+   "n": 31,
+   "p90_abs_s": 0.667,
+   "share_over_0.10": 0.419,
+   "share_over_0.20": 0.355
+  },
+  "chunk_onset_error_whisper_only": {
+   "max_abs_s": 1.36,
+   "mean_signed_s": 0.147,
+   "median_abs_s": 0.17,
+   "n": 21,
+   "p90_abs_s": 0.952,
+   "share_over_0.10": 0.714,
+   "share_over_0.20": 0.476
+  },
+  "estimate_vs_silence_onsets": {
+   "max_abs_s": 1.432,
+   "mean_signed_s": -0.152,
+   "median_abs_s": 0.169,
+   "n": 48,
+   "p90_abs_s": 0.859,
+   "share_over_0.10": 0.542,
+   "share_over_0.20": 0.458
+  },
+  "matched_share": 0.93,
+  "silence_onsets": 55,
+  "word_error": {
+   "max_abs_s": 1.76,
+   "mean_signed_s": -0.01,
+   "median_abs_s": 0.12,
+   "n": 213,
+   "p90_abs_s": 0.787,
+   "share_over_0.10": 0.554,
+   "share_over_0.20": 0.366
+  },
+  "words": 229,
+  "words_matched": 213
+ },
+ "threshold_anchored_max_s": 0.25,
+ "threshold_chunk_onset_p90_all_s": 0.25,
+ "threshold_chunk_onset_p90_s": 0.12,
+ "threshold_line_p90_s": 0.25,
+ "timeline": "uncut (cuts.json present)",
+ "tool": "templates/brahmand-kit/tools/caption_sync.py",
+ "voices": "voices.uncut.json"
+}

@@ -69,3 +69,8 @@
 - 2026-12-02: when a fail-fast rule has a grace window, test the harmless case with slow setup after it (a handled optional 404 then 3 s of setup); a fast setup hides the false positive.
 - 2026-12-02: put HEAD versions of the tools next to the new ones in the same scratch copy (render-old.mjs), so old and new runs share ROOT and inputs.
 - 2026-12-02: when timing a multi-session tool like determinism.mjs, set the cap above its total runtime (5 sessions x about 7 s); a 124 at 30 s can come from the cap, not a hang.
+- 2026-12-03: mutate a percentile gate with one big outlier and with drift local to one line; p90 over 52 chunks passed a chunk 1.0 s late.
+- 2026-12-03: feed a prompted ASR tool pure silence; Whisper with the script as initial_prompt "heard" 46 of 229 words, so demand a minimum matched-word share.
+- 2026-12-03: run Python tools that print Devanagari with PYTHONIOENCODING=cp1252 to simulate Ishan's Windows pipes.
+- 2026-12-03: check which audio and voices file an auto-hook picks after re-voicing; a resolve order preferring the committed mp3 measures stale audio silently.
+- 2026-12-03: prove an ASR onset independently with ffmpeg silencedetect plus a no-prompt transcript of the pause-bounded slice.

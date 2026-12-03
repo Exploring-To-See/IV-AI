@@ -29,3 +29,9 @@
 - 2026-11-19: Sarvam TTS needs no noise reduction, gate, low-pass or de-esser (digital-silence pauses, sibilance 8+ dB under the full band); measure per-speaker loudness instead (Part 1: Ishu 2.9 LU over IV-AI).
 - 2026-11-19: judge lip sync only where the speaker is on screen; most late-opening mouths sit in wide shots or under cards.
 - 2026-11-19: render.mjs reuses cached frames blindly; after a code change render stills every 0.5 s, md5 against the cache, re-render only the ranges that differ.
+- 2026-12-03: the letter-count caption estimate drifts up to 1.4 s inside a line where captions are shorter than speech (digits, km/s, dropped words); line starts stay exact. Measure with tools/caption_sync.py after voicing.
+- 2026-12-03: Whisper small word starts after a pause sit about 0.15 s early; snap to voice onsets after 0.15 s or more of digital silence (exact, independent reference).
+- 2026-12-03: give faster-whisper the known Devanagari as initial_prompt for timing work, but drop heard words with no voiced hop and refuse corrections under 80 % coverage.
+- 2026-12-03: a p90 gate cannot see one bad chunk; pair it with max-abs on anchored chunks and a per-line p90.
+- 2026-12-03: faster-whisper with beam 5, temperature 0, fixed cpu_threads, num_workers 1, no VAD is byte-deterministic; load the model from a local folder (HF API rate-limits cloud machines).
+- 2026-12-03: SFX roles (Tim Runia): whoosh = motion, riser = tension (stops with the bed on the twist's first word), impact = emphasis on the new shot's frame 0, click = one per entering item; never on caption chunks.

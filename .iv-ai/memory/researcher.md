@@ -38,3 +38,7 @@
 - 2026-12-02: yt-dlp 2026.11.23 (pip -U found nothing newer) hit HTTP 429, then the bot check, on the first per-video caption read (YxQ7JqVmqgY); it also warns "no supported JavaScript runtime".
 - 2026-12-02: rosetta.to/u/<channel>/<slug> pages carry full YouTube transcripts with date and video id (no timestamps; skip the generated "Questions answered" block): a written fallback when yt-dlp is blocked.
 - 2026-12-02: 3blue1brown.com/lessons/<slug> gives date and code link only; schoolofmotion.com/blog articles load in WebFetch but carry no publish date and are often course promos with the method in an embedded video.
+- 2026-12-03: yt-dlp 2026.11.23 read captions and info.json of JOm_EqBoW0M with no 429 or bot check (no login).
+- 2026-12-03: use upload_date from info.json; a results listing's approximate date was off by a month.
+- 2026-12-03: on caption and sound topics most web results are vendor blogs with unsourced numbers; a this-year YouTube results filter surfaced named editors' lessons faster.
+- 2026-12-03: editors' SFX lessons often launch a paid pack; check the description for affiliate links and mark "method only".

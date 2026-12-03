@@ -119,6 +119,33 @@ def main():
            "stage": {"speak_s": round(t_speak, 1), "characters_sent": chars, "approx_cost_inr": round(chars / 1000, 2)}}
     (work / "voices.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"total_s": total, "lines": len(placed), **out["stage"]}))
+    caption_sync(work)
+
+
+def caption_sync(work):
+    """Optional, free, local: measure the caption timing against the speech (tools/caption_sync.py, faster-whisper).
+    Never fails voicing: skipped when faster-whisper is not installed or IVAI_CAPTION_SYNC=0; any error is printed only."""
+    if os.environ.get("IVAI_CAPTION_SYNC", "1") == "0":
+        return
+    try:
+        import importlib.util
+        if importlib.util.find_spec("faster_whisper") is None:
+            print("caption sync skipped: faster-whisper not installed (pip install faster-whisper)"); return
+        # measure exactly what was just voiced: the fresh voices.json and voice-mix.wav, never an older committed
+        # voice-mix.mp3 or voices.uncut.json. UTF-8 both ways: a piped stdout on Windows is cp1252 otherwise.
+        r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "caption_sync.py"), str(work),
+                            "--voices", str(Path(work) / "voices.json"), "--audio", str(Path(work) / "voice-mix.wav")],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800,
+                           env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        lines = r.stdout.strip().splitlines()
+        if r.returncode == 0:
+            print((lines or ["caption sync: no output"])[-1])
+        elif lines and lines[-1].startswith("FAIL"):
+            print("caption sync measured, " + lines[-1] + " (see work/caption-sync.json; voicing is fine)")
+        else:
+            print("caption sync did not run: " + (r.stderr.strip().splitlines() or ["unknown error"])[-1])
+    except Exception as e:  # noqa: BLE001  (voicing must never fail because of the sync measure)
+        print(f"caption sync did not run: {e}")
 
 
 if __name__ == "__main__":
