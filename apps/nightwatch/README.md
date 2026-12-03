@@ -59,3 +59,7 @@ One pass with the repo's `impeccable` checklist (quality floor, polish, audit), 
 - The city feed is one continuous poster wall with a date tile for each night, sized to fit at every width.
 
 Result: no sideways scrolling and no console errors on 13 views; every control has a name; one main heading per page. Still under 40 px: inline text links and footer links, which are spaced apart.
+
+## Design links learned (3 Dec 2026)
+
+The 18 design links went through `link-learn` and into the library (`design-ui-taste`, `motion-animation`, `social-marketing`, `dev-workflow`, `video-reel-production`). Applied here: a share image for every event (`app/event/[slug]/opengraph-image.tsx`), from posts.design's teaser and OG examples. Queued: beUI (needs vetting before use), Motionin cursor spotlight (paid), landddding.com and the 2 X posts (need Ishan's browser).

@@ -69,7 +69,8 @@ The viewer state in `components/store.tsx` uses localStorage today. Swap its per
 
 - URLs: `/[city]`, `/[city]/[genre]`, `/event/[slug]`, `/artist/[slug]`, `/tours/[slug]`, `/festivals/[slug]`, `/nights/[hub]`.
 - JSON-LD: `MusicEvent` with `AggregateOffer`, `ItemList`, `BreadcrumbList`, `WebSite` `SearchAction`. Plus `sitemap.xml` and `robots.txt`.
-- To add: incremental revalidation per city (`revalidateTag('city:mumbai')` after each publish), an OG image per event, and `llms.txt`.
+- Done: a share image per event (`app/event/[slug]/opengraph-image.tsx`). It uses the default font; load Archivo from the CDN for the poster look.
+- To add: incremental revalidation per city (`revalidateTag('city:mumbai')` after each publish) and `llms.txt`.
 
 ## 8. Phase-2 hooks already in the UI (don't build yet)
 
