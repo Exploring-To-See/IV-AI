@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Sparkle } from "lucide-react";
 import { getAllUpcoming, getCities, getFestivals, getHubs, getTours } from "@/lib/api";
 import { nightDay, todayNight } from "@/lib/time";
 import { cityName } from "@/lib/data/catalog";
@@ -30,8 +30,8 @@ export default async function Home() {
         <div className="pointer-events-none absolute inset-0 -z-10 opacity-70" aria-hidden style={{ background: "radial-gradient(60% 50% at 80% 0%, #a38bff33, transparent 70%), radial-gradient(40% 40% at 10% 30%, #ff4f7b1f, transparent 70%)" }} />
         <div className="gutter mx-auto grid max-w-[1320px] gap-8 pb-10 pt-10 md:pt-16">
           <div className="grid gap-5 animate-rise">
-            <div className="eyebrow flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-strobe animate-pulse-dot" />{tonight.length} nights on tonight across India</div>
             <h1 className="display text-[clamp(64px,13vw,184px)]">Every night<br />out in <span className="text-uv">India</span></h1>
+            <p className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[.1em] text-strobe"><span className="h-2 w-2 rounded-full bg-strobe animate-pulse-dot" />{tonight.length} nights on tonight across India</p>
             <p className="max-w-[54ch] text-[17px] text-smoke">Club nights, DJ sets, festivals and artist tours from every ticket site, venue page and promoter's Instagram. With the cover charge and entry rules up front.</p>
           </div>
 
@@ -58,39 +58,39 @@ export default async function Home() {
         <div className="overflow-hidden border-y border-line bg-slab py-3" aria-hidden>
           <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-mono text-[12px] uppercase tracking-[.12em] text-smoke">
             {[...marquee, ...marquee].map((t, i) => (
-              <span key={i} className="flex items-center gap-10">{t}<span className="text-strobe">✦</span></span>
+              <span key={i} className="flex items-center gap-10">{t}<Sparkle className="h-3 w-3 fill-strobe text-strobe" /></span>
             ))}
           </div>
         </div>
       </section>
 
       <div className="gutter mx-auto grid max-w-[1320px] gap-20 pt-14">
-        <Rail title="Big this week" eyebrow="Featured & our picks">
+        <Rail title="Big this week" note="Featured nights and our picks">
           {featured.map((e) => <EventCard key={e.id} e={e} className="w-[230px] flex-none snap-start sm:w-[250px]" />)}
         </Rail>
 
         {tonight.length > 0 && (
-          <Rail title="Tonight, everywhere" eyebrow={`${tonight.length} nights`}>
+          <Rail title="Tonight, everywhere" note={`${tonight.length} nights in ${new Set(tonight.map((e) => e.city)).size} cities`}>
             {tonight.map((e) => <EventCard key={e.id} e={e} className="w-[200px] flex-none snap-start" />)}
           </Rail>
         )}
 
         <section className="grid gap-4">
-          <SectionHead title="Touring India" eyebrow="Follow a tour, get every new city" href="/tours" linkLabel="All tours" />
+          <SectionHead title="Touring India" note="Follow a tour and hear about every new city" href="/tours" linkLabel="All tours" />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {tours.map((t) => <TourCard key={t.id} t={t} />)}
           </div>
         </section>
 
         <section className="grid gap-4">
-          <SectionHead title="Festivals" eyebrow="This season" href="/festivals" linkLabel="All festivals" />
+          <SectionHead title="Festivals this season" href="/festivals" linkLabel="All festivals" />
           <div className="grid gap-4 md:grid-cols-2">
             {festivals.slice(0, 4).map((f) => <FestivalCard key={f.id} f={f} />)}
           </div>
         </section>
 
         <section className="grid gap-4">
-          <SectionHead title="Plan ahead" eyebrow="Seasonal guides" />
+          <SectionHead title="Plan ahead" note="Seasonal guides, city by city" />
           <div className="grid gap-4 md:grid-cols-3">
             {hubs.map((h, i) => (
               <Link key={h.slug} href={`/nights/${h.slug}`} className="group grid gap-3">
@@ -113,18 +113,25 @@ export default async function Home() {
           </ul>
         </section>
 
-        {/* Partner strip: phase-2 hooks */}
-        <section className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
-          {[
-            ["Run a venue or a party?", "List your night for free, or claim your page to fix details and see who follows you.", "/partners#list", "List your night"],
-            ["Get featured", "Put your night at the top of your city and genre pages.", "/partners#featured", "Join the waitlist"],
-            ["Brands & sponsors", "Reach people who actually go out, in the cities and genres you pick.", "/partners#brands", "Talk to us"],
-          ].map(([t, d, href, cta]) => (
-            <Link key={t} href={href} className="group grid content-between gap-6 bg-slab p-6 hover:bg-slab-2">
-              <div className="grid gap-1.5"><b className="display-wide text-xl">{t}</b><span className="text-sm text-smoke">{d}</span></div>
-              <span className="text-sm text-uv group-hover:underline">{cta} →</span>
-            </Link>
-          ))}
+        {/* Partner band: phase-2 hooks, one statement and three doors */}
+        <section className="grid gap-8 border-t border-line pt-12 md:grid-cols-[1.3fr_1fr] md:items-end">
+          <div className="grid gap-3">
+            <h2 className="display text-[clamp(44px,7vw,96px)]">Run a venue<br />or a <span className="text-uv">party?</span></h2>
+            <p className="max-w-[46ch] text-smoke">List your night for free. Claim your page to fix details and see who follows you. Brands can reach people who actually go out.</p>
+          </div>
+          <nav aria-label="For partners" className="grid divide-y divide-line border-y border-line">
+            {[
+              ["/partners#list", "List your night, free"],
+              ["/partners#claim", "Claim your page"],
+              ["/partners#featured", "Get featured"],
+              ["/partners#brands", "Brands & sponsors"],
+            ].map(([href, label]) => (
+              <Link key={href} href={href} className="group flex h-14 items-center justify-between text-[15px] hover:text-uv">
+                {label}
+                <ArrowRight className="h-4 w-4 text-smoke transition-transform group-hover:translate-x-1 group-hover:text-uv" />
+              </Link>
+            ))}
+          </nav>
         </section>
       </div>
     </div>

@@ -48,6 +48,9 @@
     -webkit-font-smoothing: antialiased;
   }
   ::selection { background: var(--color-uv); color: var(--color-ink); }
+  html { scrollbar-color: var(--color-line) var(--color-ink); accent-color: var(--color-uv); caret-color: var(--color-uv); }
+  a { text-underline-offset: 4px; }
+  .tabular, td, dd { font-variant-numeric: tabular-nums; }
   :focus-visible { outline: 2px solid var(--color-uv); outline-offset: 2px; border-radius: 4px; }
   h1, h2, h3, h4 { text-wrap: balance; }
   button { cursor: pointer; }
@@ -67,6 +70,12 @@
   }
 }
 
+/* Reduced motion: keep state changes (colour, opacity) but drop movement. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .animate-marquee { animation: none; flex-wrap: wrap; width: auto; }
+  .animate-rise { animation-name: fade; }
+  .animate-pulse-dot { animation: none; }
+  [class*="group-hover:scale"], [class*="group-hover:translate"], [class*="active:scale"] { transform: none !important; }
+  html { scroll-behavior: auto; }
 }
+@keyframes fade { from { opacity: .001 } to { opacity: 1 } }

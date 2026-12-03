@@ -5,13 +5,15 @@ import type { Palette } from "@/lib/types";
  * Event artwork. Real listings carry verified images; when a listing has none we draw a
  * typographic flyer from the title so the poster wall never has a grey hole.
  */
-export function Poster({ title, subtitle, palette, image, size = "md", seed = 0, className }: {
+export function Poster({ title, subtitle, palette, image, size = "md", seed = 0, bare, className }: {
   title: string;
   subtitle?: string;
   palette: Palette;
   image?: string;
   size?: "sm" | "md" | "lg" | "xl";
   seed?: number;
+  /** Art only, no lettering: used where the title is set right below. */
+  bare?: boolean;
   className?: string;
 }) {
   const [bg, glow, ink] = palette;
@@ -31,12 +33,12 @@ export function Poster({ title, subtitle, palette, image, size = "md", seed = 0,
         color: ink,
       }}
     >
-      <div className={cn("display opacity-95 mix-blend-screen", fs)}>
+      {!bare && <div className={cn("display opacity-95 mix-blend-screen", fs)}>
         {words.map((w, i) => (
           <span key={i} className="block">{w}</span>
         ))}
-      </div>
-      {subtitle && <div className="mt-2 font-mono text-[10px] uppercase tracking-[.12em] opacity-80">{subtitle}</div>}
+      </div>}
+      {subtitle && !bare && <div className="mt-2 font-mono text-[10px] uppercase tracking-[.12em] opacity-80">{subtitle}</div>}
     </div>
   );
 }

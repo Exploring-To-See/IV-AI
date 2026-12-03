@@ -15,7 +15,7 @@ export function FollowButton({ kind, id, label, compact, className, text }: { ki
       aria-pressed={on}
       className={cn(
         "inline-flex items-center justify-center gap-1.5 rounded-full border text-[13px] font-medium transition-colors",
-        compact ? "h-8 px-3" : "h-10 px-4",
+        compact ? "h-10 px-3.5 sm:h-9" : "h-11 px-4",
         on ? "border-uv bg-uv text-ink" : "border-uv/70 text-uv hover:bg-uv/10",
         className,
       )}

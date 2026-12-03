@@ -35,7 +35,7 @@ export function EventCard({ e, className, priority }: { e: NightEvent; className
         <div className="absolute left-2 top-2"><StatusBadge e={e} /></div>
         <span className="sr-only">{e.title}</span>
       </Link>
-      <div className="absolute right-2 top-2"><SaveButton id={e.id} /></div>
+      <div className="absolute right-1.5 top-1.5"><SaveButton id={e.id} /></div>
       <div className="font-mono text-[11px] uppercase tracking-[.08em] text-strobe">
         {fmtNight(e.startsAt)} · {fmtTime(e.startsAt)}{e.timeTentative && <span className="text-smoke"> (tbc)</span>}
       </div>

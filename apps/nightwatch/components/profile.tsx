@@ -26,16 +26,16 @@ export function Profile({ kind, id, name, eyebrow, palette, followers, instagram
       <section className="relative overflow-hidden border-b border-line">
         <div className="absolute inset-0 -z-10 grain" aria-hidden style={{ background: `radial-gradient(70% 120% at 85% 0%, ${palette[1]}66, transparent 60%), linear-gradient(180deg, ${palette[0]}, var(--color-ink))` }} />
         <div className="gutter mx-auto grid max-w-[1320px] gap-5 pb-8 pt-16 md:pt-28">
+          <h1 className="display text-[clamp(56px,11vw,150px)]">{name}</h1>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="eyebrow !text-bone/70">{eyebrow}</span>
+            <span className="text-bone/85">{eyebrow}</span>
             {claimed && <Badge tone="mint"><ShieldCheck className="h-3 w-3" /> Official page</Badge>}
           </div>
-          <h1 className="display text-[clamp(56px,11vw,150px)]">{name}</h1>
           <div className="flex flex-wrap items-center gap-3">
             <FollowButton kind={kind} id={id} label={name} />
-            <span className="font-mono text-[12px] text-bone/70">{followers.toLocaleString("en-IN")} following</span>
+            <span className="font-mono text-[12px] text-bone/85">{followers.toLocaleString("en-IN")} following</span>
             {instagram && (
-              <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-mono text-[12px] text-bone/70 hover:text-bone"><Instagram className="h-3.5 w-3.5" />@{instagram}</a>
+              <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-1.5 font-mono text-[12px] text-bone/85 hover:text-bone"><Instagram className="h-3.5 w-3.5" />@{instagram}</a>
             )}
           </div>
         </div>

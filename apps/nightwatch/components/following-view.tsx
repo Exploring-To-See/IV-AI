@@ -44,10 +44,10 @@ export function FollowingView({ notifications, directory, suggestions, events }:
     <div className="gutter mx-auto grid max-w-[960px] gap-8 pt-10">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="grid gap-2">
-          <div className="eyebrow">Signed in as {user.phone}</div>
           <h1 className="display text-[clamp(48px,9vw,96px)]">Your nights</h1>
+          <p className="font-mono text-[12px] text-smoke">Signed in as {user.phone}</p>
         </div>
-        <button onClick={signOut} className="text-sm text-smoke hover:text-bone">Sign out</button>
+        <button onClick={signOut} className="h-10 text-sm text-smoke hover:text-bone">Sign out</button>
       </header>
 
       <div role="tablist" className="flex gap-1 rounded-full border border-line p-1">

@@ -38,9 +38,8 @@ export function FilterBar({ city, genres, counts, activeGenre, areas }: {
     const s = sp.toString();
     return `/${city}${g ? `/${g}` : ""}${s ? `?${s}` : ""}`;
   };
-  const total = Object.values(counts).reduce((a, b) => Math.max(a, b), 0);
 
-  const chip = "flex-none inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[13px] transition-colors";
+  const chip = "flex-none inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[13px] transition-colors";
   const on = "border-bone bg-bone text-ink";
   const off = "border-line text-bone hover:border-smoke";
 
@@ -57,14 +56,14 @@ export function FilterBar({ city, genres, counts, activeGenre, areas }: {
         ))}
       </div>
       <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 pb-3 sm:px-0" role="toolbar" aria-label="Genre">
-        <Link href={genreHref()} scroll={false} className={cn(chip, "h-8", !activeGenre ? on : off)}>All</Link>
+        <Link href={genreHref()} scroll={false} className={cn(chip, "sm:h-9", !activeGenre ? on : off)}>All</Link>
         {genres.map((g) => (
-          <Link key={g.slug} href={genreHref(g.slug)} scroll={false} className={cn(chip, "h-8", activeGenre === g.slug ? on : off, !counts[g.slug] && activeGenre !== g.slug && "opacity-40")}>
+          <Link key={g.slug} href={genreHref(g.slug)} scroll={false} className={cn(chip, "sm:h-9", activeGenre === g.slug ? on : off, !counts[g.slug] && activeGenre !== g.slug && "border-dashed text-smoke")}>
             {g.name}
-            <span className={cn("font-mono text-[11px]", activeGenre === g.slug ? "text-ink/60" : "text-smoke")}>{counts[g.slug] ?? 0}</span>
+            <span className={cn("font-mono text-[11px]", activeGenre === g.slug ? "text-ink/70" : "text-smoke")}>{counts[g.slug] ?? 0}</span>
           </Link>
         ))}
-        <span className="sr-only">{total}</span>
+        
       </div>
     </div>
   );

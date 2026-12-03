@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { getArtists, getEvents, getPromoters, getVenues } from "@/lib/api";
 import { CITIES, GENRES, cityName } from "@/lib/data/catalog";
 import { EventRow } from "@/components/event-card";
@@ -40,11 +40,11 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       {!query && (
         <div className="grid gap-8">
           <div className="grid gap-3">
-            <div className="eyebrow">Try</div>
+            <h2 className="display-wide text-lg">Try</h2>
             <div className="flex flex-wrap gap-2">{TRY.map((t) => <Link key={t} href={`/search?q=${encodeURIComponent(t)}`} className="rounded-full border border-line px-3.5 py-2 text-sm hover:border-smoke">{t}</Link>)}</div>
           </div>
           <div className="grid gap-3">
-            <div className="eyebrow">Browse by genre</div>
+            <h2 className="display-wide text-lg">Browse by genre</h2>
             <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
               {GENRES.map((g) => <Link key={g.slug} href={`/${c ?? "mumbai"}/${g.slug}`} className="display bg-ink p-4 text-[30px] hover:bg-slab hover:text-strobe">{g.name}</Link>)}
             </div>
@@ -83,7 +83,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         <div className="grid gap-2 rounded-xl border border-dashed border-line p-6">
           <b className="display-wide text-xl">Nothing found yet</b>
           <p className="text-sm text-smoke">If it's a night you know about, tell us and we'll add it.</p>
-          <Link href="/partners#list" className="w-max text-sm text-uv hover:underline">Suggest a night →</Link>
+          <Link href="/partners#list" className="inline-flex h-10 w-max items-center gap-1 text-sm text-uv hover:underline">Suggest a night<ArrowRight className="h-3.5 w-3.5" /></Link>
         </div>
       )}
     </div>

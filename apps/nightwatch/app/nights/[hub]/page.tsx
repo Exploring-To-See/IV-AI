@@ -27,9 +27,8 @@ export default async function HubPage({ params }: { params: Promise<{ hub: strin
       <section className="relative overflow-hidden border-b border-line">
         <div className="grain absolute inset-0 -z-10" aria-hidden style={{ background: `radial-gradient(70% 110% at 70% 0%, ${h.palette[1]}77, transparent 60%), linear-gradient(180deg, ${h.palette[0]}, var(--color-ink))` }} />
         <div className="gutter mx-auto grid max-w-[1320px] gap-4 pb-8 pt-16 md:pt-28">
-          <div className="eyebrow !text-bone/70">Seasonal guide · {list.length} nights</div>
           <h1 className="display text-[clamp(56px,11vw,150px)]">{h.name}</h1>
-          <p className="max-w-[52ch] text-bone/80">{h.blurb}</p>
+          <p className="max-w-[52ch] text-bone/85">{h.blurb} {list.length} nights listed so far.</p>
           <nav className="flex flex-wrap gap-2 pt-2" aria-label="Jump to city">
             {byCity.map(([c, l]) => <a key={c.slug} href={`#${c.slug}`} className="rounded-full border border-white/20 px-3 py-1.5 text-[13px] hover:bg-white/10">{c.name} <span className="font-mono text-[11px] text-bone/60">{l.length}</span></a>)}
           </nav>

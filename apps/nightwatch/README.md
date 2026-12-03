@@ -43,3 +43,19 @@ npm run build; npm run start   # production check
 - Posters lead. When a listing has no art, `Poster` draws a typographic flyer.
 - Always show the cover charge, entry rules, source and last-checked time. Never invent a value: show "Not announced".
 - Mobile first: bottom tabs, sheets, sticky filters, swipeable rails.
+
+## Design review (3 Dec 2026)
+
+One pass with the repo's `impeccable` checklist (quality floor, polish, audit), checked by script at 360 px and on desktop:
+- Removed small labels above headings; the counts now sit in the sentence under each heading.
+- Replaced the big-number stats block on city pages with one sentence.
+- Replaced ✦ and → text glyphs with Lucide icons.
+- Turned the three identical partner cards into one statement with a list of links.
+- Tap targets are now 40 px or more on phone: chips, save, follow and header buttons.
+- Genres with no nights get a dashed outline instead of being faded out.
+- Reduced motion now stops movement but keeps fades.
+- Scrollbar, caret and checkbox colours come from the palette.
+- The event sheet poster drops its lettering, since the title is set right below it.
+- The city feed is one continuous poster wall with a date tile for each night, sized to fit at every width.
+
+Result: no sideways scrolling and no console errors on 13 views; every control has a name; one main heading per page. Still under 40 px: inline text links and footer links, which are spaced apart.

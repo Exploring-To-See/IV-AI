@@ -22,16 +22,15 @@ export default function PartnersPage() {
   return (
     <div className="gutter mx-auto grid max-w-[1100px] gap-14 pt-10 md:pt-16">
       <header className="grid gap-4">
-        <div className="eyebrow">For venues, promoters, artists & brands</div>
         <h1 className="display text-[clamp(56px,11vw,140px)]">Fill the<br /><span className="text-uv">room</span></h1>
-        <p className="max-w-[56ch] text-lg text-smoke">People come to Nightwatch to decide where to go tonight. Make sure your night is there, correct, and easy to book.</p>
+        <p className="max-w-[56ch] text-lg text-smoke">For venues, promoters, artists and brands. People come to Nightwatch to decide where to go tonight. Make sure your night is there, correct, and easy to book.</p>
       </header>
       <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
         {SECTIONS.map((s) => (
           <section key={s.id} id={s.id} className="grid scroll-mt-24 gap-6 bg-ink p-6 sm:p-8 md:grid-cols-[1fr_1fr] md:gap-12">
             <div className="grid content-start gap-2">
-              <div className="eyebrow text-uv">{s.eyebrow}</div>
               <h2 className="display text-[clamp(36px,5vw,56px)]">{s.title}</h2>
+              <span className="w-max rounded-full border border-uv/50 px-2.5 py-0.5 text-[12px] text-uv">{s.eyebrow}</span>
               <p className="text-smoke">{s.body}</p>
             </div>
             <LeadForm intent={s.intent} cta={s.cta} fields={s.fields} />

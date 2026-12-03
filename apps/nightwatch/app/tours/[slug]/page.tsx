@@ -28,11 +28,11 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
       <section className="relative overflow-hidden border-b border-line">
         <div className="grain absolute inset-0 -z-10" aria-hidden style={{ background: `radial-gradient(80% 120% at 75% 10%, ${t.palette[1]}88, transparent 60%), linear-gradient(180deg, ${t.palette[0]}, var(--color-ink))` }} />
         <div className="gutter mx-auto grid max-w-[1320px] gap-5 pb-8 pt-16 md:pt-28">
-          <div className="eyebrow !text-bone/70">India tour · {t.stops.length} cities{promoter ? ` · presented by ${promoter.name}` : ""}</div>
           <h1 className="display text-[clamp(60px,12vw,170px)]">{a.name}</h1>
+          <p className="text-bone/85">India tour, {t.stops.length} cities{promoter ? `, presented by ${promoter.name}` : ""}.</p>
           <div className="flex flex-wrap items-center gap-3">
             <FollowButton kind="tour" id={t.id} label={a.name} text={["Alert me for new cities", "Tour alerts on"]} />
-            <Link href={`/artist/${a.slug}`} className="text-sm text-bone/70 underline underline-offset-4 hover:text-bone">Artist page</Link>
+            <Link href={`/artist/${a.slug}`} className="inline-flex h-10 items-center text-sm text-bone/85 underline underline-offset-4 hover:text-bone">Artist page</Link>
           </div>
         </div>
       </section>

@@ -41,7 +41,7 @@ export function Header({ unread }: { unread: number }) {
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-haspopup="listbox"
-            className="flex h-8 items-center gap-1.5 rounded-full border border-line px-3 text-[13px] hover:border-smoke"
+            className="flex h-10 items-center gap-1.5 rounded-full border border-line px-3 text-[13px] hover:border-smoke"
           >
             <MapPin className="h-3.5 w-3.5 text-uv" />
             <span className="max-w-[92px] truncate">{CITY_OPTIONS.find((c) => c.slug === current)?.name ?? "All India"}</span>
@@ -65,11 +65,11 @@ export function Header({ unread }: { unread: number }) {
           )}
         </div>
 
-        <Link href="/" aria-label="Nightwatch home" className="mr-auto md:mr-0"><Logo /></Link>
+        <Link href="/" aria-label="Nightwatch home" className="mr-auto flex h-10 items-center md:mr-0"><Logo /></Link>
 
         <form
           action="/search"
-          className="hidden min-w-0 flex-1 items-center gap-2 rounded-full border border-line px-3.5 py-2 text-[13px] text-smoke focus-within:border-smoke md:flex"
+          className="hidden h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-line px-3.5 text-[13px] text-smoke focus-within:border-smoke md:flex"
           role="search"
         >
           <Search className="h-4 w-4 flex-none" />
@@ -83,13 +83,13 @@ export function Header({ unread }: { unread: number }) {
           ))}
         </nav>
 
-        <Link href="/search" aria-label="Search" className="grid h-9 w-9 place-items-center rounded-full border border-line md:hidden"><Search className="h-4 w-4" /></Link>
-        <Link href="/following" aria-label={`Notifications${unread ? `, ${unread} new` : ""}`} className="relative grid h-9 w-9 place-items-center rounded-full border border-line hover:border-smoke">
+        <Link href="/search" aria-label="Search" className="grid h-10 w-10 flex-none place-items-center rounded-full border border-line md:hidden"><Search className="h-4 w-4" /></Link>
+        <Link href="/following" aria-label={`Notifications${unread ? `, ${unread} new` : ""}`} className="relative grid h-10 w-10 flex-none place-items-center rounded-full border border-line hover:border-smoke">
           <Bell className="h-4 w-4" />
           {unread > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-ember px-1.5 font-mono text-[10px] leading-4 text-ink">{unread}</span>}
         </Link>
         {!user && (
-          <button onClick={() => openAuth()} className="hidden h-9 rounded-full bg-bone px-4 text-[13px] font-medium text-ink sm:block">Sign in</button>
+          <button onClick={() => openAuth()} className="hidden h-10 rounded-full bg-bone px-4 text-[13px] font-medium text-ink sm:block">Sign in</button>
         )}
       </div>
     </header>

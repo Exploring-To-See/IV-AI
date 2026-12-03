@@ -35,7 +35,7 @@ export function TourMap({ tours }: { tours: Tour[] }) {
                   return (
                     <td key={c.slug} className="px-3 py-3">
                       {ev ? (
-                        <Link href={`/event/${ev.slug}`} scroll={false} className="inline-flex rounded bg-strobe px-1.5 py-0.5 font-mono text-[11px] text-ink">{d.day} {d.mon}</Link>
+                        <Link href={`/event/${ev.slug}`} scroll={false} className="inline-flex h-9 items-center rounded bg-strobe px-2 font-mono text-[11px] text-ink">{d.day} {d.mon}</Link>
                       ) : (
                         <span className="inline-flex rounded border border-line px-1.5 py-0.5 font-mono text-[11px] text-smoke">{d.day} {d.mon}</span>
                       )}

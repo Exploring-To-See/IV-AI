@@ -14,7 +14,7 @@ export function SaveButton({ id, className, large }: { id: string; className?: s
       aria-label={on ? "Remove from saved" : "Save this night"}
       className={cn(
         "grid place-items-center rounded-full border transition-colors",
-        large ? "h-12 w-12 border-line" : "h-8 w-8 border-white/10 bg-ink/60 backdrop-blur",
+        large ? "h-12 w-12 border-line" : "h-10 w-10 border-white/10 bg-ink/60 backdrop-blur",
         on ? "text-ember" : "text-bone hover:text-ember",
         className,
       )}

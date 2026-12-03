@@ -33,8 +33,8 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
   return (
     <div className={inSheet ? "" : "lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12"}>
       {/* Art */}
-      <div className={inSheet ? "relative h-[300px] overflow-hidden" : "relative aspect-[4/5] overflow-hidden rounded-xl lg:sticky lg:top-20 lg:self-start"}>
-        <Poster title={e.title} subtitle={artistLine(e)} palette={e.palette} image={e.images[0]} size={inSheet ? "lg" : "xl"} seed={Number(e.id.slice(1))} />
+      <div className={inSheet ? "relative h-[200px] overflow-hidden" : "relative aspect-[4/5] overflow-hidden rounded-xl lg:sticky lg:top-20 lg:self-start"}>
+        <Poster title={e.title} subtitle={artistLine(e)} palette={e.palette} image={e.images[0]} size={inSheet ? "lg" : "xl"} seed={Number(e.id.slice(1))} bare={inSheet} />
         {inSheet && <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-ink" />}
       </div>
 
@@ -126,7 +126,7 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
 
         {(tour || festival) && (
           <Link href={tour ? `/tours/${tour.slug}` : `/festivals/${festival!.slug}`} className="flex items-center justify-between gap-3 rounded-xl border border-line p-3.5 hover:border-smoke">
-            <div><div className="eyebrow">{tour ? "Part of a tour" : "Part of a festival"}</div><div className="display-wide text-lg">{tour?.title ?? festival!.name}</div></div>
+            <div><div className="display-wide text-lg">{tour?.title ?? festival!.name}</div><div className="text-[13px] text-smoke">{tour ? "This night is one stop on the tour" : "This night is part of the festival"}</div></div>
             <ArrowUpRight className="h-5 w-5 text-smoke" />
           </Link>
         )}

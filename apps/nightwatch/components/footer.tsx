@@ -14,29 +14,29 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-4">
           <div className="grid content-start gap-2">
             <div className="eyebrow mb-1">Cities</div>
-            {CITY_OPTIONS.map((c) => <Link key={c.slug} href={`/${c.slug}`} className="text-smoke hover:text-bone">{c.name} nightlife</Link>)}
+            {CITY_OPTIONS.map((c) => <Link key={c.slug} href={`/${c.slug}`} className="py-1.5 text-smoke hover:text-bone sm:py-0.5">{c.name} nightlife</Link>)}
           </div>
           <div className="grid content-start gap-2">
             <div className="eyebrow mb-1">Explore</div>
-            <Link href="/tours" className="text-smoke hover:text-bone">India tours</Link>
-            <Link href="/festivals" className="text-smoke hover:text-bone">Music festivals</Link>
-            <Link href="/nights/new-years-eve" className="text-smoke hover:text-bone">New Year's Eve</Link>
-            <Link href="/nights/goa-december" className="text-smoke hover:text-bone">Goa in December</Link>
-            {GENRE_LINKS.map(([s, n]) => <Link key={s} href={`/mumbai/${s}`} className="text-smoke hover:text-bone">{n} in Mumbai</Link>)}
+            <Link href="/tours" className="py-1.5 text-smoke hover:text-bone sm:py-0.5">India tours</Link>
+            <Link href="/festivals" className="py-1.5 text-smoke hover:text-bone sm:py-0.5">Music festivals</Link>
+            <Link href="/nights/new-years-eve" className="py-1.5 text-smoke hover:text-bone sm:py-0.5">New Year's Eve</Link>
+            <Link href="/nights/goa-december" className="py-1.5 text-smoke hover:text-bone sm:py-0.5">Goa in December</Link>
+            {GENRE_LINKS.map(([s, n]) => <Link key={s} href={`/mumbai/${s}`} className="py-1.5 text-smoke hover:text-bone sm:py-0.5">{n} in Mumbai</Link>)}
           </div>
           <div className="grid content-start gap-2">
             <div className="eyebrow mb-1">For venues & promoters</div>
-            <Link href="/partners#list" className="text-smoke hover:text-bone">List your night, free</Link>
-            <Link href="/partners#claim" className="text-smoke hover:text-bone">Claim your page</Link>
-            <Link href="/partners#featured" className="text-smoke hover:text-bone">Get featured</Link>
-            <Link href="/partners#ticketing" className="text-smoke hover:text-bone">Sell tickets & tables</Link>
+            <Link href="/partners#list" className="py-1.5 text-smoke hover:text-bone sm:py-0.5">List your night, free</Link>
+            <Link href="/partners#claim" className="py-1.5 text-smoke hover:text-bone sm:py-0.5">Claim your page</Link>
+            <Link href="/partners#featured" className="py-1.5 text-smoke hover:text-bone sm:py-0.5">Get featured</Link>
+            <Link href="/partners#ticketing" className="py-1.5 text-smoke hover:text-bone sm:py-0.5">Sell tickets & tables</Link>
           </div>
           <div className="grid content-start gap-2">
             <div className="eyebrow mb-1">For brands</div>
-            <Link href="/partners#brands" className="text-smoke hover:text-bone">Advertise with us</Link>
-            <Link href="/partners#brands" className="text-smoke hover:text-bone">Audience & data</Link>
-            <Link href="/partners#brands" className="text-smoke hover:text-bone">Sponsor a night</Link>
-            <Link href="/about" className="text-smoke hover:text-bone">How we find nights</Link>
+            <Link href="/partners#brands" className="py-1.5 text-smoke hover:text-bone sm:py-0.5">Advertise with us</Link>
+            <Link href="/partners#brands" className="py-1.5 text-smoke hover:text-bone sm:py-0.5">Audience & data</Link>
+            <Link href="/partners#brands" className="py-1.5 text-smoke hover:text-bone sm:py-0.5">Sponsor a night</Link>
+            <Link href="/about" className="py-1.5 text-smoke hover:text-bone sm:py-0.5">How we find nights</Link>
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-line pt-6 font-mono text-[11px] text-smoke">
