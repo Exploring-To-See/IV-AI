@@ -13,6 +13,12 @@ Ishan's live work, so IV-AI knows what it is producing for. One row per producti
 | **Kendu Entertainment** brand (@kendu.entertainment) | Memory; posters in earlier chats | "YOU KENDU IT" posters; Buy 1 Give 1 tee with SOKO, 100 pieces via Instagram DM (27 Sep) | Reels and posts for the tee campaign from the reel templates |
 | **Hashtag Fridays** party IP (name open: Desi House, Desi Warehouse, Bolly Rot, Ufff) | Memory | Pitching an 8-event alternate-Friday run at Hashtag, Kolkata, with Reverb; budget under ₹2L per event (31 Aug) | The 2 to 3 page pitch deck, then the DJ desk, backdrop and lighting concept |
 
+## Products
+
+| Production | Lives in | Last known stage | Next deliverable for IV-AI |
+|---|---|---|---|
+| **Nightwatch** (nightwatch.in placeholder): India nightlife guide. Club nights, DJ sets, festivals and artist tours from ticket sites, venue and promoter Instagram; search, follow, book. Phase 2: featured listings, brand marketing, first-party tickets and tables, premium | This repo, branch `nightwatch`, `apps/nightwatch/` (Next.js frontend, `BACKEND.md` for the engineer), `research/nightwatch/`. Design preview https://claude.ai/artifact/DWrVbsq9o3eN9mTvdktLp2 (private). Earlier Kolkata v3 lives in ChatGPT Sites (handover zip, 25 Nov) | 3 Dec: phase-1 frontend built on sample data (14 views, 8 cities, OTP sign-in, alerts, tours grid, SEO). Ishan's picks: poster-led after-dark look, 8 metros + Goa, all nightlife music, phone OTP + WhatsApp, B2B hooks only, Next.js | Ishan reviews the screenshots and runs it locally; engineer builds the backend from `BACKEND.md`. Then harness loop: traffic and SEO improvements |
+
 ## Client builds
 
 | Production | Lives in | Last known stage | Next deliverable for IV-AI |
