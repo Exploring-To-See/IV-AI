@@ -94,7 +94,7 @@ export const PROMOTERS: Promoter[] = [
 ];
 
 export const HUBS: Hub[] = [
-  { slug: "new-years-eve", name: "New Year's Eve 2027", from: "2026-12-31T06:00:00+05:30", to: "2027-01-01T06:00:00+05:30", blurb: "Every NYE party, rave and countdown in India, sorted by city, price and vibe.", palette: pal(8) },
+  { slug: "new-years-eve", name: "New Year's Eve 2026", from: "2026-12-31T06:00:00+05:30", to: "2027-01-01T06:00:00+05:30", blurb: "Every NYE party, rave and countdown in India, sorted by city, price and vibe.", palette: pal(8) },
   { slug: "goa-december", name: "Goa in December", from: "2026-12-01T00:00:00+05:30", to: "2027-01-05T06:00:00+05:30", blurb: "Festival season in Goa: beach raves, sundowners and the big three-day weekends.", palette: pal(9) },
   { slug: "christmas-weekend", name: "Christmas Weekend", from: "2026-12-24T06:00:00+05:30", to: "2026-12-28T06:00:00+05:30", blurb: "Christmas Eve to Sunday: the nights worth going out for.", palette: pal(1) },
 ];
