@@ -1,0 +1,109 @@
+"use client";
+import { CalendarPlus, Copy, MessageCircle, Phone, Share2, Instagram, ArrowUpRight, BellRing } from "lucide-react";
+import { useStore } from "./store";
+import { SaveButton } from "./save-button";
+import type { BookingOption, EventStatus } from "@/lib/types";
+import { cn } from "@/lib/cn";
+
+export function ShareButton({ title, path }: { title: string; path: string }) {
+  const { notify } = useStore();
+  return (
+    <button
+      type="button"
+      aria-label="Share"
+      onClick={async () => {
+        const url = location.origin + path;
+        try {
+          if (navigator.share) await navigator.share({ title, url });
+          else { await navigator.clipboard.writeText(url); notify("Link copied"); }
+        } catch { /* cancelled */ }
+      }}
+      className="grid h-12 w-12 place-items-center rounded-full border border-line hover:border-smoke"
+    >
+      <Share2 className="h-5 w-5" />
+    </button>
+  );
+}
+
+export function CalendarButton({ href }: { href: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label="Add to calendar" className="grid h-12 w-12 place-items-center rounded-full border border-line hover:border-smoke">
+      <CalendarPlus className="h-5 w-5" />
+    </a>
+  );
+}
+
+/** Primary booking area. Ticket link first; otherwise contact the venue or promoter directly. */
+export function BookingActions({ booking, status, eventId, title, shareTitle, path, calendarHref }: {
+  booking: BookingOption[];
+  status: EventStatus;
+  eventId: string;
+  title: string;
+  shareTitle: string;
+  path: string;
+  calendarHref: string;
+}) {
+  const { notify, user, openAuth, saved, toggleSave } = useStore();
+  const primary = booking[0];
+  const waitlist = status === "sold-out" || status === "announced" || !primary;
+  const copy = async (t: string) => {
+    try { await navigator.clipboard.writeText(t); notify("Copied " + t); } catch { notify(t); }
+  };
+  const mainCls = "flex h-12 flex-1 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold transition active:scale-[.98]";
+
+  return (
+    <div className="grid gap-3">
+      <div className="flex gap-2">
+        {waitlist ? (
+          <button
+            type="button"
+            className={cn(mainCls, "bg-uv text-ink")}
+            onClick={() => {
+              if (!user) return openAuth(status === "sold-out" ? "Sign in to join the waitlist" : "Sign in to get the ticket alert");
+              if (!saved.has(eventId)) toggleSave(eventId);
+              notify(status === "sold-out" ? "You're on the waitlist. We'll ping you if tickets come back." : "We'll message you the moment tickets drop.");
+            }}
+          >
+            <BellRing className="h-4 w-4" />
+            {status === "sold-out" ? "Join the waitlist" : "Alert me when tickets drop"}
+          </button>
+        ) : primary.kind === "ticket-link" || primary.kind === "guestlist" ? (
+          <a href={primary.url} target="_blank" rel="noopener noreferrer" className={cn(mainCls, "bg-bone text-ink hover:bg-white")}>
+            {primary.kind === "ticket-link" ? `Get tickets on ${primary.seller}` : primary.label}
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        ) : primary.kind === "whatsapp" ? (
+          <a href={`https://wa.me/${primary.number.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi, I found "${title}" on Nightwatch. I'd like to book.`)}`} target="_blank" rel="noopener noreferrer" className={cn(mainCls, "bg-mint text-ink")}>
+            <MessageCircle className="h-4 w-4" /> Book on WhatsApp
+          </a>
+        ) : primary.kind === "instagram-dm" ? (
+          <a href={`https://ig.me/m/${primary.handle}`} target="_blank" rel="noopener noreferrer" className={cn(mainCls, "bg-bone text-ink")}>
+            <Instagram className="h-4 w-4" /> DM @{primary.handle}
+          </a>
+        ) : (
+          <a href={`tel:${primary.number.replace(/\s/g, "")}`} className={cn(mainCls, "bg-bone text-ink")}><Phone className="h-4 w-4" /> Call to book</a>
+        )}
+        <SaveButton id={eventId} large />
+        <ShareButton title={shareTitle} path={path} />
+        <CalendarButton href={calendarHref} />
+      </div>
+
+      {booking.length > 0 && booking.some((b) => b.kind !== "ticket-link") && (
+        <div className="grid gap-2 rounded-xl border border-line p-3">
+          <div className="eyebrow">Book directly</div>
+          {booking.filter((b) => b.kind !== "ticket-link").map((b, i) => (
+            <div key={i} className="flex items-center justify-between gap-3 text-sm">
+              <span className="text-smoke">{b.label}</span>
+              {"number" in b ? (
+                <button onClick={() => copy(b.number)} className="inline-flex items-center gap-1.5 font-mono text-bone hover:text-uv"><span className="select-all">{b.number}</span><Copy className="h-3.5 w-3.5" /></button>
+              ) : "handle" in b ? (
+                <a href={`https://instagram.com/${b.handle}`} target="_blank" rel="noopener noreferrer" className="font-mono hover:text-uv">@{b.handle}</a>
+              ) : null}
+            </div>
+          ))}
+          <p className="text-[12px] text-smoke">This night isn't on a ticket site. Mention Nightwatch when you message; it helps us list more nights like it.</p>
+        </div>
+      )}
+    </div>
+  );
+}

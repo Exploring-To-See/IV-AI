@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/*
+  Nightwatch design tokens. Dark-only by design: it's a night product.
+  ink      violet-biased black, the page
+  slab     raised surface (sheets, inputs)
+  line     hairlines
+  bone     primary text
+  smoke    secondary text
+  uv       brand + "follow" actions
+  strobe   "tonight / live" only; never decoration
+  ember    sold out, alerts, errors
+*/
+@theme {
+  --color-ink: #08070b;
+  --color-slab: #121019;
+  --color-slab-2: #1a1724;
+  --color-line: #262231;
+  --color-bone: #f2eef6;
+  --color-smoke: #8f889c;
+  --color-uv: #a38bff;
+  --color-strobe: #f4ff5c;
+  --color-ember: #ff5a4e;
+  --color-mint: #3dffb0;
+
+  --font-display: var(--font-archivo), "Arial Narrow", system-ui, sans-serif;
+  --font-sans: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+
+  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes pulse-dot { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
+@keyframes rise { from { opacity: .001; transform: translateY(10px) } to { opacity: 1; transform: none } }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+@layer base {
+  :root { color-scheme: dark; }
+  html { background: var(--color-ink); -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--color-uv); color: var(--color-ink); }
+  html { scrollbar-color: var(--color-line) var(--color-ink); accent-color: var(--color-uv); caret-color: var(--color-uv); }
+  a { text-underline-offset: 4px; }
+  .tabular, td, dd { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--color-uv); outline-offset: 2px; border-radius: 4px; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  /* Poster-style condensed display type. Width axis 62 = tall and narrow like a flyer. */
+  .display { font-family: var(--font-display); font-variation-settings: "wdth" 62; font-weight: 900; text-transform: uppercase; line-height: .86; letter-spacing: -0.005em; }
+  .display-wide { font-family: var(--font-display); font-variation-settings: "wdth" 78; font-weight: 800; text-transform: uppercase; line-height: 1; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-smoke); }
+  .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .grain::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+/* Reduced motion: keep state changes (colour, opacity) but drop movement. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; flex-wrap: wrap; width: auto; }
+  .animate-rise { animation-name: fade; }
+  .animate-pulse-dot { animation: none; }
+  [class*="group-hover:scale"], [class*="group-hover:translate"], [class*="active:scale"] { transform: none !important; }
+  html { scroll-behavior: auto; }
+}
+@keyframes fade { from { opacity: .001 } to { opacity: 1 } }
