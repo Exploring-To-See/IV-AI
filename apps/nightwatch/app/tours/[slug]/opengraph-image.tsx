@@ -3,6 +3,7 @@ import { cityName } from "@/lib/data/catalog";
 import { OG_SIZE, shareCard } from "@/lib/og";
 
 export const size = OG_SIZE;
+export const dynamicParams = false;
 export const contentType = "image/png";
 export const alt = "India tour on Nightwatch";
 
