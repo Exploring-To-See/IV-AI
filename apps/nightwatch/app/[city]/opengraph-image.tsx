@@ -3,6 +3,7 @@ import { OG_SIZE, shareCard } from "@/lib/og";
 import type { CitySlug, Palette } from "@/lib/types";
 
 export const size = OG_SIZE;
+export const dynamicParams = false;
 export const contentType = "image/png";
 export const alt = "Nightlife in this city on Nightwatch";
 

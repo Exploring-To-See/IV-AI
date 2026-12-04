@@ -4,6 +4,7 @@ import { fmtRange } from "@/lib/time";
 import { OG_SIZE, shareCard } from "@/lib/og";
 
 export const size = OG_SIZE;
+export const dynamicParams = false;
 export const contentType = "image/png";
 export const alt = "Music festival on Nightwatch";
 
