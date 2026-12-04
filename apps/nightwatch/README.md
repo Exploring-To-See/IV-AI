@@ -32,7 +32,8 @@ npm run build; npm run start   # production check
 
 - `lib/types.ts`: the data contract. `lib/api.ts` is the only data entry point (swap for real API calls).
 - `lib/time.ts`: IST and "night runs 6 AM to 6 AM" rules.
-- `lib/seo.tsx`: JSON-LD. `app/sitemap.ts`, `app/robots.ts`.
+- `lib/seo.tsx`: JSON-LD. `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt/route.ts`.
+- `lib/og.tsx`: one share-card renderer; each shareable route has an `opengraph-image.tsx` next to its page.
 - `components/store.tsx`: viewer state (sign-in, follows, saved, channels); localStorage for now.
 - `app/@modal/(.)event/[slug]`: intercepted route that opens the event sheet.
 - Design tokens are in `app/globals.css` (`@theme`). Fonts: Archivo (width axis), Geist, Geist Mono.

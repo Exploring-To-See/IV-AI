@@ -69,8 +69,8 @@ The viewer state in `components/store.tsx` uses localStorage today. Swap its per
 
 - URLs: `/[city]`, `/[city]/[genre]`, `/event/[slug]`, `/artist/[slug]`, `/tours/[slug]`, `/festivals/[slug]`, `/nights/[hub]`.
 - JSON-LD: `MusicEvent` with `AggregateOffer`, `ItemList`, `BreadcrumbList`, `WebSite` `SearchAction`. Plus `sitemap.xml` and `robots.txt`.
-- Done: a share image per event (`app/event/[slug]/opengraph-image.tsx`). Fonts are read from `assets/fonts/`.
-- To add: incremental revalidation per city (`revalidateTag('city:mumbai')` after each publish) and `llms.txt`.
+- Done: share images for home, each city, event, artist, tour and festival (`lib/og.tsx`, fonts in `assets/fonts/`), and `/llms.txt` (a plain map of the site for AI search).
+- To add: incremental revalidation per city (`revalidateTag('city:mumbai')` after each publish) so share images and `llms.txt` refresh with the data.
 
 ## 8. Phase-2 hooks already in the UI (don't build yet)
 
