@@ -51,3 +51,6 @@ The demo backend keeps its data in the browser (IndexedDB, else memory). A reloa
 
 ## Limits of the artifact viewer
 The claude.ai artifact viewer gives pages no download permission, so exports (CSV, calendar files, receipts) do nothing inside it; they work in the real deploy. A reload starts again at the link's view (the data is kept). Separate artifacts do not share data; all role links are the same page so they do.
+
+## Shareable user and admin builds (5 Dec 2026)
+`ARTIFACT_SCOPE=user DIST_DIR=dist-artifact-user node scripts/build-artifact.mjs` builds the user view (home, Play, Builds, Events, Venues, player and captain; `#organiser`, `#referee` and `#tools` fall back to home). `ARTIFACT_SCOPE=admin DIST_DIR=dist-artifact-admin node scripts/build-artifact.mjs` builds the admin view (opens on the organiser login; `#referee` for the scorer; public hashes fall back to the organiser). Published: user https://claude.ai/artifact/P2KYSkUBBkAjjosvTnQcdQ, admin https://claude.ai/artifact/NiTaEfrMvTRPSZENXPmPCo. They are separate artifacts, so they do not share data: an organiser change in the admin link does not show in the user link. For changes to flow between roles, use the single all-roles link (D-30).

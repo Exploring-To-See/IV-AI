@@ -128,7 +128,16 @@ const fontFaces = FONTS.map(
 // 4. Before the bundle: the saved light or dark choice (as app/+html.tsx does), then the route. The artifact is
 //    served from a path Expo Router does not know, and a reload of a deep path is not served, so the router always
 //    starts at "/" or at the route a plain #name asks for (#organiser, #ref, #owner, #play ...).
-const ROUTES = {
+// ARTIFACT_SCOPE: 'all' (one page for every role, D-30), 'user' (home, Play, Builds, Events, Venues, player and
+// captain) or 'admin' (organiser console and referee). Separate artifacts do not share data.
+const SCOPE = process.env.ARTIFACT_SCOPE || 'all';
+const SCOPES = {
+  all: { start: '/', title: 'FLEXON', drop: [] },
+  user: { start: '/', title: 'FLEXON', drop: ['organiser', 'ref', 'referee', 'tools'] },
+  admin: { start: '/organiser', title: 'FLEXON organiser console', drop: ['home', 'play', 'player', 'matches', 'tournaments', 'players', 'owner', 'captain', 'builds', 'events', 'venues'] },
+};
+if (!SCOPES[SCOPE]) throw new Error(`ARTIFACT_SCOPE must be one of ${Object.keys(SCOPES).join(', ')}`);
+const ALL_ROUTES = {
   home: '/',
   play: '/play',
   matches: '/play/matches',
@@ -144,6 +153,7 @@ const ROUTES = {
   events: '/events',
   venues: '/venues',
 };
+const ROUTES = Object.fromEntries(Object.entries(ALL_ROUTES).filter(([k]) => !SCOPES[SCOPE].drop.includes(k)));
 const boot = `(function () {
   try {
     var t = window.localStorage.getItem('flexon/theme');
@@ -151,17 +161,17 @@ const boot = `(function () {
   } catch (e) {}
   var routes = ${JSON.stringify(ROUTES)};
   var name = /^#([a-z-]+)$/.test(location.hash) ? location.hash.slice(1) : '';
-  if (name === 'tools') {
+  if (name === 'tools' && ${SCOPE !== 'user'}) {
     try { window.sessionStorage.setItem('flexon/review-tools', '1'); } catch (e) {}
     name = 'home';
   }
   try {
-    history.replaceState(null, '', Object.prototype.hasOwnProperty.call(routes, name) ? routes[name] : '/');
+    history.replaceState(null, '', Object.prototype.hasOwnProperty.call(routes, name) ? routes[name] : ${JSON.stringify(SCOPES[SCOPE].start)});
   } catch (e) {}
 })();`;
 
 const page = [
-  '<title>FLEXON</title>',
+  `<title>${SCOPES[SCOPE].title}</title>`,
   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
   '<meta name="color-scheme" content="light dark">',
   reset,
