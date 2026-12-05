@@ -27,7 +27,7 @@ export default async function Home() {
 
       {/* Hero */}
       <section className="relative">
-        <div className="pointer-events-none absolute inset-0 -z-10 opacity-70" aria-hidden style={{ background: "radial-gradient(60% 50% at 80% 0%, #a38bff33, transparent 70%), radial-gradient(40% 40% at 10% 30%, #ff4f7b1f, transparent 70%)" }} />
+        <div className="pointer-events-none absolute inset-0 -z-10 opacity-70" aria-hidden style={{ background: "radial-gradient(60% 50% at 80% 0%, #ff593833, transparent 70%), radial-gradient(40% 40% at 10% 30%, #ffc3871f, transparent 70%)" }} />
         <div className="gutter mx-auto grid max-w-[1320px] gap-8 pb-10 pt-10 md:pt-16">
           <div className="grid gap-5 animate-rise">
             <h1 className="display text-[clamp(64px,13vw,184px)]">Every night<br />out in <span className="text-uv">India</span></h1>

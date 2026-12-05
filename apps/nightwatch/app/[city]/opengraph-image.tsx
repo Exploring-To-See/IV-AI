@@ -11,7 +11,7 @@ export async function generateStaticParams() {
   return (await getCities()).map((c) => ({ city: c.slug }));
 }
 
-const UV: Palette = ["#0e0a1c", "#a38bff", "#f2eef6"];
+const UV: Palette = ["#0e1430", "#ff5938", "#f4f0e7"];
 
 export default async function Image({ params }: { params: Promise<{ city: string }> }) {
   const c = await getCity((await params).city);

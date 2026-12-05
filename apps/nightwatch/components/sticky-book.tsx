@@ -26,8 +26,8 @@ export function StickyBook({ price, when, soldOut, target = "tickets" }: { price
         <div className="truncate font-mono text-[13px] tabular-nums text-bone">{price}</div>
         <div className="truncate text-[11px] text-smoke">{when}</div>
       </div>
-      <a href={`#${target}`} tabIndex={hidden ? -1 : 0} className={cn("inline-flex h-11 flex-none items-center gap-1.5 rounded-full px-5 text-[14px] font-medium", soldOut ? "border border-line text-bone" : "bg-bone text-ink")}>
-        {soldOut ? "Waitlist" : "Tickets"}<ArrowDown className="h-4 w-4" />
+      <a href={`#${target}`} tabIndex={hidden ? -1 : 0} className={cn("inline-flex h-11 flex-none items-center gap-1.5 px-5 text-[17px]", soldOut ? "rounded-full border border-line font-sans text-[14px] font-medium text-bone" : "ticket")}>
+        {soldOut ? "Waitlist" : "Book"}<ArrowDown className="h-4 w-4" />
       </a>
     </div>
   );

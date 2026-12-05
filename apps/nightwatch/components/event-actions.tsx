@@ -3,6 +3,7 @@ import { CalendarPlus, Copy, MessageCircle, Phone, Share2, Instagram, ArrowUpRig
 import { useStore } from "./store";
 import { SaveButton } from "./save-button";
 import type { BookingOption, EventStatus } from "@/lib/types";
+import { eye } from "@/lib/eye";
 import { cn } from "@/lib/cn";
 
 export function ShareButton({ title, path }: { title: string; path: string }) {
@@ -34,8 +35,9 @@ export function CalendarButton({ href }: { href: string }) {
 }
 
 /** Primary booking area. Ticket link first; otherwise contact the venue or promoter directly. */
-export function BookingActions({ booking, status, eventId, title, shareTitle, path, calendarHref }: {
+export function BookingActions({ booking, status, eventId, title, shareTitle, path, calendarHref, price }: {
   booking: BookingOption[];
+  price?: string;
   status: EventStatus;
   eventId: string;
   title: string;
@@ -68,12 +70,16 @@ export function BookingActions({ booking, status, eventId, title, shareTitle, pa
             {status === "sold-out" ? "Join the waitlist" : "Alert me when tickets drop"}
           </button>
         ) : primary.kind === "ticket-link" || primary.kind === "guestlist" ? (
-          <a href={primary.url} target="_blank" rel="noopener noreferrer" className={cn(mainCls, "bg-bone text-ink hover:bg-white")}>
-            {primary.kind === "ticket-link" ? `Get tickets on ${primary.seller}` : primary.label}
-            <ArrowUpRight className="h-4 w-4" />
+          <a href={primary.url} target="_blank" rel="noopener noreferrer" onClick={() => eye("book")} aria-label={primary.kind === "ticket-link" ? `Book on ${primary.seller}${price ? `, ${price}` : ""}` : primary.label} className="ticket h-12 flex-1 pl-5 pr-4 text-[19px] active:scale-[.98]">
+            <span className="flex min-w-0 flex-1 flex-col leading-none">
+              <span>{primary.kind === "ticket-link" ? "Book" : primary.label}</span>
+              {primary.kind === "ticket-link" && <span className="mt-1 truncate font-sans text-[11px] font-medium normal-case tracking-normal opacity-75">on {primary.seller}</span>}
+            </span>
+            <span className="ticket-perf" />
+            <span className="flex items-center gap-1 whitespace-nowrap tabular-nums"><span className="hidden min-[400px]:inline">{price?.replace(/^From /, "") ?? ""}</span><ArrowUpRight className="h-4 w-4" /></span>
           </a>
         ) : primary.kind === "whatsapp" ? (
-          <a href={`https://wa.me/${primary.number.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi, I found "${title}" on Nightwatch. I'd like to book.`)}`} target="_blank" rel="noopener noreferrer" className={cn(mainCls, "bg-mint text-ink")}>
+          <a href={`https://wa.me/${primary.number.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi, I found "${title}" on Nightwatch. I'd like to book.`)}`} target="_blank" rel="noopener noreferrer" onClick={() => eye("book")} className={cn(mainCls, "bg-mint text-ink")}>
             <MessageCircle className="h-4 w-4" /> Book on WhatsApp
           </a>
         ) : primary.kind === "instagram-dm" ? (

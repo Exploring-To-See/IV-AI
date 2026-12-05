@@ -11,6 +11,7 @@ import { BookingActions } from "./event-actions";
 import { FollowButton } from "./follow-button";
 import { artistLine, priceLabel } from "./event-card";
 import { StickyBook } from "./sticky-book";
+import { EyeMoodOnMount } from "./eye-mood";
 
 const SOURCE_LABEL: Record<string, string> = {
   ticketing: "Ticket page",
@@ -119,6 +120,7 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
             shareTitle={`${e.title} · ${fmtNight(e.startsAt)} at ${e.venueName}`}
             path={`/event/${e.slug}`}
             calendarHref={calendarUrl(e.title, e.startsAt, e.endsAt, where)}
+            price={e.status === "sold-out" ? undefined : priceLabel(e)}
           />
           <p className="flex items-center gap-1.5 text-[12px] text-smoke"><Users className="h-3.5 w-3.5" />{e.interested.toLocaleString("en-IN")} people saved this</p>
         </section>
@@ -194,6 +196,7 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
           <Link href={`/partners?event=${e.slug}#claim`} className="w-max text-smoke underline underline-offset-2 hover:text-bone">Something wrong? Organisers can fix it</Link>
         </section>
       </div>
+      {e.status === "sold-out" && <EyeMoodOnMount mood="sleepy" />}
       {!inSheet && <StickyBook price={priceLabel(e)} when={`${fmtNight(e.startsAt)} · ${fmtTime(e.startsAt)} · ${e.venueName}`} soldOut={e.status === "sold-out"} />}
     </div>
   );
