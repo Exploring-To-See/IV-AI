@@ -61,11 +61,12 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
   const verified = e.sources.some((s) => s.kind !== "listing-site");
   const lastChecked = e.sources.map((s) => s.checkedAt).sort().at(-1);
   const where = [e.venueName, e.area, cityName(e.city)].filter(Boolean).join(", ");
+  const venueTba = /^venue (to be announced|tba)|^tba$/i.test(e.venueName);
   const mapHref = venue?.geo
     ? `https://www.google.com/maps/search/?api=1&query=${venue.geo.lat},${venue.geo.lng}`
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}`;
   const soldOut = e.status === "sold-out";
-  const entry = e.entry.known === false ? "Not announced" : [e.entry.minAge ? `${e.entry.minAge}+` : null, e.entry.cover ? `${rupees(e.entry.cover)} cover` : "No cover"].filter(Boolean).join(" · ");
+  const entry = e.entry.known === false ? "Not announced" : [e.entry.minAge ? `${e.entry.minAge}+` : null, e.entry.cover ? `${rupees(e.entry.cover)} cover` : e.live && e.entry.cover !== 0 ? null : "No cover"].filter(Boolean).join(" · ");
 
   return (
     <div className={inSheet ? "" : "pb-28 md:pb-16 lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12"}>
@@ -95,7 +96,7 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
             <dt className="text-smoke">Venue</dt>
             <dd className="min-w-0 truncate text-right font-semibold">
               {venue ? <Link href={`/venue/${venue.slug}`} className="hover:text-uv">{e.venueName}</Link> : e.venueName}, {cityName(e.city)}
-              <a href={mapHref} target="_blank" rel="noopener noreferrer" className="ml-2 text-[13px] font-normal text-uv">Map</a>
+              {!venueTba && <a href={mapHref} target="_blank" rel="noopener noreferrer" className="ml-2 text-[13px] font-normal text-uv">Map</a>}
             </dd>
           </div>
         </dl>
@@ -130,7 +131,7 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
           <ul className="grid gap-2 text-[14px] text-bone/90">
             {e.entry.known === false && <li>Not announced by the organiser. Check the listing before you go.</li>}
             {e.entry.minAge && <li>{e.entry.minAge}+ with valid ID</li>}
-            {e.entry.known !== false && <li>{e.entry.cover ? `${rupees(e.entry.cover)} cover at the door${e.entry.coverNote ? ` (${e.entry.coverNote.toLowerCase()})` : ""}` : "No cover charge"}</li>}
+            {e.entry.known !== false && !(e.live && e.entry.cover === undefined) && <li>{e.entry.cover ? `${rupees(e.entry.cover)} cover at the door${e.entry.coverNote ? ` (${e.entry.coverNote.toLowerCase()})` : ""}` : "No cover charge"}</li>}
             {e.entry.policy && <li>{e.entry.policy}</li>}
             {e.entry.dressCode && <li>Dress code: {e.entry.dressCode}</li>}
           </ul>

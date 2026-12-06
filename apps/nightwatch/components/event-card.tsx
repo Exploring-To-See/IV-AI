@@ -18,6 +18,8 @@ export function priceLabel(e: NightEvent) {
 
 export function coverLabel(e: NightEvent) {
   if (e.entry.known === false) return "Entry not announced";
+  // Real listings: no cover in the source means we don't know, not that there is none.
+  if (e.live && e.entry.cover === undefined && !e.entry.policy) return "Cover tbc";
   if (e.entry.cover) return `+${rupees(e.entry.cover)} cover`;
   if (e.entry.policy) return e.entry.policy;
   return "No cover";

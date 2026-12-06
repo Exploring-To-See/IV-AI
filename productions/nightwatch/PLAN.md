@@ -20,7 +20,7 @@ Updated 6 Dec 2026. Owner: Ishan. Built and run by the Nightwatch build loop (`L
 | Area | Done | Left |
 |---|---|---|
 | Frontend | 14 views, 8 cities, poster look, swipe deck, Explore tiles, Atlas search, Book sheet, follow/save, SEO, share images | Wordmark choice, eye v2, PWA install + push, real images |
-| Data | Live for Bengaluru, Goa, Hyderabad, Mumbai (HighApe, 6 Dec); sample elsewhere. Data contract (`lib/types.ts`), backend brief (`BACKEND.md`) | Database, source registry, ingest pipeline, review queue, admin |
+| Data | Real nights in all 8 cities (229 on 6 Dec: HighApe + Ishan's ChatGPT run); tours, festivals and profiles still sample, labelled. Data contract (`lib/types.ts`), backend brief (`BACKEND.md`) | Database, source registry, ingest pipeline, review queue, admin |
 | Sources | Research done; 89 starter venues/promoters (79 verified) | Ishan's missing Kolkata handles, partner emails sent, Meta app |
 | Accounts | none | Neon, Meta app + IG business, Claude API key, Vercel Pro, domain |
 | Users | OTP dialog (UI only) | Real OTP (WhatsApp auth template), sessions, consent records, follows in DB |

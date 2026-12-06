@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTour, getTours, lookup } from "@/lib/api";
+import { getTour, getTours, liveCities, lookup } from "@/lib/api";
 import { cityName } from "@/lib/data/catalog";
 import { fmtDayMonth, fmtTime } from "@/lib/time";
 import { FollowButton } from "@/components/follow-button";
@@ -29,6 +29,7 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
         <div className="grain absolute inset-0 -z-10" aria-hidden style={{ background: `radial-gradient(80% 120% at 75% 10%, ${t.palette[1]}88, transparent 60%), linear-gradient(180deg, ${t.palette[0]}, var(--color-ink))` }} />
         <div className="gutter mx-auto grid max-w-[1320px] gap-5 pb-8 pt-16 md:pt-28">
           <h1 className="display text-[clamp(60px,12vw,170px)]">{a.name}</h1>
+          {liveCities().size > 0 && <p className="mt-3 text-[13px] text-smoke">Sample tour for the preview. Real nights are in the city views.</p>}
           <p className="text-bone/85">India tour, {t.stops.length} cities{promoter ? `, presented by ${promoter.name}` : ""}.</p>
           <div className="flex flex-wrap items-center gap-3">
             <FollowButton kind="tour" id={t.id} label={a.name} text={["Alert me for new cities", "Tour alerts on"]} />

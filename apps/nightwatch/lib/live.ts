@@ -39,6 +39,7 @@ export interface LiveRow {
   minAge?: number | null;
   entryPolicy?: string | null;
   cover?: number | null;
+  coverNote?: string | null;
   dressCode?: string | null;
   /** Which run added this row ("chatgpt", "highape"...). A new file replaces only its own run's rows. */
   run?: string;
@@ -76,7 +77,7 @@ const GENRE_WORDS: [RegExp, GenreSlug][] = [
   [/hip[\s-]?hop|rap|r&b|rnb|trap/i, "hip-hop"],
   [/bolly|punjabi|desi|tolly|telugu|tamil|bengali|bhangra|retro/i, "bollywood"],
   [/live|band|gig|concert|acoustic|sufi|jazz|indie|rock|karaoke/i, "live"],
-  [/commercial|edm|edm|top 40|english|holly|ladies night|party|club night|dj night/i, "commercial"],
+  [/commercial|edm|top 40|english|holly|ladies night|party|club night|dj night/i, "commercial"],
 ];
 
 const STATUS: Record<string, EventStatus> = {
@@ -221,7 +222,7 @@ export function toNightEvent(r: LiveRow, palettes: Palette[], fallbackCheckedAt:
     status: STATUS[r.status?.trim().toLowerCase() ?? ""] ?? (book ? "on-sale" : "announced"),
     tiers: price !== undefined && !Number.isNaN(price) ? [{ name: price === 0 ? "Entry" : "From", price }] : [],
     entry: entryKnown
-      ? { minAge: r.minAge ?? undefined, policy: r.entryPolicy ?? undefined, cover: r.cover ?? undefined, dressCode: r.dressCode ?? undefined }
+      ? { minAge: r.minAge ?? undefined, policy: r.entryPolicy ?? undefined, cover: r.cover ?? undefined, coverNote: r.coverNote ?? undefined, dressCode: r.dressCode ?? undefined }
       : { known: false },
     booking,
     sources: [source],
@@ -233,21 +234,38 @@ export function toNightEvent(r: LiveRow, palettes: Palette[], fallbackCheckedAt:
   };
 }
 
+function fill(a: NightEvent, b: NightEvent) {
+  a.area ??= b.area;
+  a.endsAt ??= b.endsAt;
+  a.organiser ??= b.organiser;
+  a.lineup ??= b.lineup;
+  a.description ??= b.description;
+  if (!a.genres.length) a.genres = b.genres;
+  if (!a.tiers.length) a.tiers = b.tiers;
+  if (a.entry.known === false) a.entry = b.entry;
+  else if (b.entry.known !== false) a.entry = { ...b.entry, ...Object.fromEntries(Object.entries(a.entry).filter(([, v]) => v !== undefined)) };
+}
+
 /** The whole file: every row converted, duplicates merged, problems listed. */
 export function readLive(file: LiveFile | undefined, palettes: Palette[], now = new Date()): LiveResult {
   const problems: string[] = [];
   const byId = new Map<string, NightEvent>();
+  // The same listing link on the same date is the same night, even when two runs word the title differently.
+  const byLink = new Map<string, NightEvent>();
+  const linkKey = (e: NightEvent) => `${e.sources[0].url.replace(/\/$/, "")}|${e.startsAt.slice(0, 10)}`;
   const fallback = file?.generatedAt && !Number.isNaN(Date.parse(file.generatedAt)) ? new Date(file.generatedAt).toISOString() : now.toISOString();
   for (const r of file?.events ?? []) {
     const e = toNightEvent(r, palettes, fallback);
     if (typeof e === "string") { problems.push(e); continue; }
-    const prev = byId.get(e.id);
+    const prev = byId.get(e.id) ?? byLink.get(linkKey(e));
     if (prev) {
-      // Same night from two sources: keep one, list both sources (that is what "confirmed by 2 sources" means).
+      // Same night twice: keep the first row, list every source, fill only what it left empty.
       for (const s of e.sources) if (!prev.sources.some((p) => p.url === s.url)) prev.sources.push(s);
+      fill(prev, e);
       continue;
     }
     byId.set(e.id, e);
+    byLink.set(linkKey(e), e);
   }
   const events = [...byId.values()].sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   return { events, cities: [...new Set(events.map((e) => e.city))], problems };

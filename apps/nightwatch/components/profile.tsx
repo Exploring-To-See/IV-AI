@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, Instagram, ShieldCheck } from "lucide-react";
 import type { FollowKind, NightEvent, Palette } from "@/lib/types";
+import { liveCities } from "@/lib/api";
 import { FollowButton } from "./follow-button";
 import { Poster } from "./poster";
 import { fmtNight, fmtTime } from "@/lib/time";
@@ -31,6 +32,7 @@ export function Profile({ kind, id, name, eyebrow, palette, followers, instagram
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#08070bf2_0%,#08070b66_32%,transparent_60%)]" />
         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
           <h1 className="display text-[clamp(56px,10vw,120px)] leading-[.86] text-bone">{name}</h1>
+          {liveCities().size > 0 && <p className="mt-2 text-[13px] text-smoke">Sample profile for the preview. Real nights are in the city views.</p>}
           <p className="mt-3 flex flex-wrap items-center gap-x-2 text-[15px] text-bone/85">
             {eyebrow}
             {claimed && <span className="inline-flex items-center gap-1 text-mint"><ShieldCheck className="h-4 w-4" />Official</span>}

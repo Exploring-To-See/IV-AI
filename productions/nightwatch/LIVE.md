@@ -14,6 +14,11 @@ Since 6 Dec 2026 the web app shows real nights from `apps/nightwatch/data/live/e
 
 Fields the web app can't verify stay empty and show as "Not announced" or "(tbc)". Nothing is filled with a guess. We link to posters and never copy them.
 
+## Runs so far
+- 6 Dec, HighApe (Claude): 193 nights, Bengaluru, Goa, Hyderabad, Mumbai.
+- 6 Dec, ChatGPT (Ishan): two files, 40 rows, all 8 cities, from District and BookMyShow pages; 36 new nights after merging duplicates (same link and date). Artwork URLs were left out: rights unclear, we link to the listing instead. Claude did not reopen District or BookMyShow pages (their terms ban automated reading), so these rows carry ChatGPT's check time.
+- ChatGPT's "handoff" format (city names, `time`, `price` text, `ticketUrl`, `lastChecked`) is converted with `python3 scripts/live-handoff.py <handoff.json> [run.json] > out.json` before `live:add`; source notes in its descriptions are dropped, not shown.
+
 ## Sources Claude may read itself
 - **HighApe** (Bengaluru, Mumbai, Goa, Hyderabad): no scraping clause in its terms, robots allows crawling, one page a second. HighApe sends Kolkata, Delhi and Chennai to its Bengaluru page, and its Pune page lists no events.
 - Not District, Swiggy Scenes, AllEvents, thumpN (their terms ban it), BookMyShow or SortMyScene (they block bots), or Instagram (official API only). Ishan's ChatGPT run covers those cities from what he can see.

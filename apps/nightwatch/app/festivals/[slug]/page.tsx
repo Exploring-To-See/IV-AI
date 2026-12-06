@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
-import { getEventsForFestival, getFestival, getFestivals, lookup } from "@/lib/api";
+import { getEventsForFestival, getFestival, getFestivals, liveCities, lookup } from "@/lib/api";
 import { cityName, genreName } from "@/lib/data/catalog";
 import { fmtAgo, fmtRange, rupees } from "@/lib/time";
 import { Poster } from "@/components/poster";
@@ -37,6 +37,7 @@ export default async function FestivalPage({ params }: { params: Promise<{ slug:
           {f.genres.map((g) => <Badge key={g}>{genreName(g)}</Badge>)}
         </div>
         <h1 className="display text-[clamp(52px,8vw,96px)]">{f.name}</h1>
+        {liveCities().size > 0 && <p className="mt-3 text-[13px] text-smoke">Sample festival for the preview. Real nights are in the city views.</p>}
         <p className="text-lg text-bone/90">{f.blurb}</p>
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line [&>div]:grid [&>div]:gap-0.5 [&>div]:bg-ink [&>div]:px-3.5 [&>div]:py-3">
           <div><dt className="eyebrow !text-[10px]">Dates</dt><dd>{fmtRange(f.startDate, f.endDate)}</dd></div>
