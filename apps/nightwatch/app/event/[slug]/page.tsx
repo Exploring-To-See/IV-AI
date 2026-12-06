@@ -29,7 +29,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   if (!e) notFound();
   const more = (await getEvents({ city: e.city, when: "month" })).filter((x) => x.id !== e.id).slice(0, 8);
   return (
-    <div className="gutter mx-auto max-w-[1320px] pt-6">
+    <div className="gutter mx-auto max-w-[1200px] pt-4">
       <JsonLd data={eventJsonLd(e)} />
       <nav aria-label="Breadcrumb" className="mb-5 flex gap-2 font-mono text-[11px] uppercase tracking-[.1em] text-smoke">
         <Link href={`/${e.city}`} className="hover:text-bone">{cityName(e.city)}</Link><span>/</span><span className="truncate text-bone">{e.title}</span>

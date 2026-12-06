@@ -10,7 +10,7 @@ function item(e: NightEvent, showCity: boolean): DeckItem {
   const artists = e.artistIds.map((id) => lookup.artist(id)?.name).filter(Boolean).join(", ");
   const city = cityName(e.city);
   return {
-    slug: e.slug, title: e.title, genre, artists, image: e.images[0],
+    slug: e.slug, title: e.title, genre, artists, image: e.images[0], palette: e.palette, seed: Number(e.id.slice(1)) || 0,
     when: `${fmtNight(e.startsAt)} · ${fmtTime(e.startsAt)}`,
     where: showCity ? `${e.venueName}, ${city}` : e.venueName,
     price: e.status === "sold-out" ? "Sold out" : priceLabel(e).replace(/^From /, ""),

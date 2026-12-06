@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
 /*
-  Nightwatch design tokens (rebrand 5 Dec: logo L1 Beams, ground G1 Midnight, buttons B1 ticket stub).
-  ink      Midnight, the page (not black)
+  Nightwatch design tokens. Dark-only by design: it's a night product.
+  (6 Dec: back to the original after-dark look; layout follows ChatGPT Direction A.)
+  ink      violet-biased black, the page
   slab     raised surface (sheets, inputs)
   line     hairlines
-  bone     Paper, primary text
+  bone     primary text
   smoke    secondary text
-  uv       Signal orange: the brand, Book and Follow (name kept so every view picks it up)
-  strobe   Gold: "tonight / live" only; never decoration
+  uv       brand, Book and Follow
+  strobe   "tonight / live" only; never decoration
   ember    sold out, alerts, errors
 */
 @theme {
-  --color-ink: #0e1430;
-  --color-slab: #151b3b;
-  --color-slab-2: #1c2348;
-  --color-line: #283058;
-  --color-bone: #f4f0e7;
-  --color-smoke: #aab0cc;
-  --color-uv: #ff5938;
-  --color-strobe: #ffc387;
-  --color-ember: #ff5d7a;
+  --color-ink: #08070b;
+  --color-slab: #121019;
+  --color-slab-2: #1a1724;
+  --color-line: #262231;
+  --color-bone: #f2eef6;
+  --color-smoke: #8f889c;
+  --color-uv: #a38bff;
+  --color-strobe: #f4ff5c;
+  --color-ember: #ff5a4e;
   --color-mint: #3dffb0;
 
   --font-display: var(--font-archivo), "Arial Narrow", system-ui, sans-serif;
@@ -68,17 +69,15 @@
   .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
-  /* B1 ticket stub: notches on both short sides, a dashed perforation before the price. */
+  /* The one Book action: a solid pill (brand book "poster edge"). Class name kept so every view uses it. */
   .ticket {
-    display: inline-flex; align-items: center; gap: .75rem; border-radius: 6px; background: var(--color-uv); color: var(--color-ink);
-    font-family: var(--font-display); font-variation-settings: "wdth" 78; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
-    -webkit-mask: radial-gradient(circle 7px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
-    mask: radial-gradient(circle 7px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+    display: inline-flex; align-items: center; justify-content: space-between; gap: .75rem; border-radius: 999px;
+    background: var(--color-uv); color: var(--color-ink); font-weight: 600; font-size: 15px;
     transition: filter .2s, transform .2s;
   }
   .ticket:hover { filter: brightness(1.08); }
-  .ticket-perf { align-self: stretch; margin-block: 9px; border-left: 2px dashed color-mix(in srgb, var(--color-ink) 45%, transparent); }
-  .tag { border: 1px dashed color-mix(in srgb, var(--color-bone) 40%, transparent); }
+  .ticket-perf { display: none; }
+  .tag { border: 0; }
 
   /* The live eye (components/logo.tsx). */
   .nw-lid { transform-box: fill-box; transform-origin: center; transition: transform .09s ease-in; }
