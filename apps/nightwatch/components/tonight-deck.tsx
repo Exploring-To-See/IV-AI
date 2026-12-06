@@ -52,8 +52,8 @@ export function TonightDeck({ items, heading, place, stamp }: { items: DeckItem[
   const up = Array.from({ length: Math.min(4, n - 1) }, (_, k) => (i + k + 1) % n);
 
   return (
-    <section className="gutter mx-auto max-w-[1560px] pb-4" aria-label={`${heading} in ${place}`}>
-      <div className="flex items-end justify-between gap-4 py-4 md:py-5">
+    <section className="gutter mx-auto flex h-[calc(100dvh-57px-64px-env(safe-area-inset-bottom,0px))] max-w-[1560px] flex-col pb-3 md:h-[calc(100dvh-65px)] md:pb-5" aria-label={`${heading} in ${place}`}>
+      <div className="flex flex-none items-end justify-between gap-4 py-3 md:py-4">
         <div className="min-w-0">
           <div className="truncate font-mono text-[11px] uppercase tracking-[.14em] text-smoke">{place}</div>
           <h1 className="display text-[clamp(44px,8vw,76px)] leading-[.9]">{heading}</h1>
@@ -63,13 +63,13 @@ export function TonightDeck({ items, heading, place, stamp }: { items: DeckItem[
         </div>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_27%]">
+      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_27%]">
         <article
           ref={deck}
           tabIndex={0}
           aria-roledescription="carousel slide"
           aria-label={`${e.title}, ${i + 1} of ${n}`}
-          className="relative h-[max(440px,calc(100dvh-56px-108px-76px-env(safe-area-inset-bottom,0px)))] touch-pan-y select-none overflow-hidden rounded-[10px] md:h-[max(520px,calc(100dvh-56px-120px-40px))]"
+          className="relative h-full min-h-0 touch-pan-y select-none overflow-hidden rounded-[10px]"
           onPointerDown={(ev) => {
             if (!ev.isPrimary || ev.button !== 0 || (ev.target as HTMLElement).closest("a,button")) return;
             swipe.current = { x: ev.clientX, y: ev.clientY, id: ev.pointerId };
@@ -100,7 +100,7 @@ export function TonightDeck({ items, heading, place, stamp }: { items: DeckItem[
           </div>
 
           <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-            <h2 className="display text-[clamp(52px,14vw,112px)] leading-[.86] text-bone">
+            <h2 className="display text-[clamp(44px,min(14vw,9dvh),112px)] leading-[.86] text-bone">
               <span className="block">{l1}</span>
               {l2 && <span className="block">{num ? <>{l2.slice(0, -num.length)}<span className="text-uv">{num}</span></> : l2}</span>}
             </h2>
@@ -118,7 +118,7 @@ export function TonightDeck({ items, heading, place, stamp }: { items: DeckItem[
           </div>
         </article>
 
-        <aside className="hidden lg:block" aria-label="Up next">
+        <aside className="hidden min-h-0 overflow-hidden lg:block" aria-label="Up next">
           <h2 className="display text-[30px]">Up next</h2>
           <ul className="mt-2 divide-y divide-line">
             {up.map((k) => {

@@ -107,3 +107,12 @@
   html { scroll-behavior: auto; }
 }
 @keyframes fade { from { opacity: .001 } to { opacity: 1 } }
+
+/* Lab A (Atlas): city count labels on the night map. */
+.nw-city { display: flex; align-items: baseline; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: #08070bcc; border: 1px solid #ffffff1f; color: var(--color-bone); font: 600 13px/1 var(--font-sans, system-ui); backdrop-filter: blur(8px); cursor: pointer; transition: transform .3s, opacity .4s; }
+.nw-city b { color: var(--color-strobe); font-size: 15px; }
+.nw-city:hover { transform: scale(1.08); }
+.nw-in .nw-city { opacity: 0; pointer-events: none; }
+.maplibregl-ctrl-attrib { background: #08070bb3 !important; color: #8f889c; font-size: 10px; }
+.maplibregl-ctrl-attrib a { color: #8f889c !important; }
+.nw-city.nw-west { flex-direction: row-reverse; padding: 4px 8px 4px 10px; }

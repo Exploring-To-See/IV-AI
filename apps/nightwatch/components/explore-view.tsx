@@ -22,7 +22,7 @@ export function ExploreView({ nights, genres, wide }: { nights: Night[]; genres:
     .filter((n) => (!city || n.city === city.slug) && (genre === "all" || n.genres.includes(genre)) && (when === "all" || (when === "tonight" ? n.tonight : n.weekend)))
     .slice(0, 24);
   const extras = genre === "all" && when === "all" ? wide.filter((w) => !city || w.cities.includes(city.slug)) : [];
-  const pill = (on: boolean) => cn("h-10 flex-none rounded-full px-4 text-[14px] font-medium transition", on ? "bg-bone text-ink" : "border border-line text-bone hover:border-smoke");
+  const pill = (on: boolean) => cn("h-10 min-w-0 truncate rounded-full px-2 text-[13px] font-medium transition sm:flex-none sm:px-4 sm:text-[14px]", on ? "bg-bone text-ink" : "border border-line text-bone hover:border-smoke");
   const [lead, ...rest] = list;
 
   return (
@@ -34,12 +34,12 @@ export function ExploreView({ nights, genres, wide }: { nights: Night[]; genres:
         </div>
       </div>
 
-      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
-        {([["tonight", "Tonight"], ["weekend", "This weekend"], ["all", "All dates"]] as const).map(([k, l]) => (
+      <div className="grid grid-cols-4 gap-1.5 sm:flex sm:gap-2" role="group" aria-label="Filters">
+        {([["tonight", "Tonight"], ["weekend", "Weekend"], ["all", "All dates"]] as const).map(([k, l]) => (
           <button key={k} type="button" aria-pressed={when === k} onClick={() => setWhen(k)} className={pill(when === k)}>{l}</button>
         ))}
-        <label className={cn(pill(genre !== "all"), "relative flex items-center gap-1.5 pr-3")}>
-          <span>{genre === "all" ? "Genres" : genres.find((g) => g.slug === genre)?.name}</span><ChevronDown className="h-4 w-4" />
+        <label className={cn(pill(genre !== "all"), "relative flex items-center justify-center gap-1 sm:pr-3")}>
+          <span className="truncate">{genre === "all" ? "Genre" : genres.find((g) => g.slug === genre)?.name}</span><ChevronDown className="h-4 w-4 flex-none" />
           <select value={genre} onChange={(e) => setGenre(e.target.value)} aria-label="Genre" className="absolute inset-0 cursor-pointer opacity-0">
             <option value="all">All genres</option>
             {genres.map((g) => <option key={g.slug} value={g.slug}>{g.name}</option>)}
