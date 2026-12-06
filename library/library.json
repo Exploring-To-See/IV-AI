@@ -11051,6 +11051,43 @@
       "archivedAt": null,
       "archivedReason": null,
       "storedFiles": []
+    },
+    {
+      "id": "instagram-business-discovery",
+      "title": "Instagram Business Discovery API: read public business accounts officially",
+      "url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/business_discovery",
+      "kind": "connector",
+      "bucket": "dev-workflow",
+      "status": "active",
+      "summary": "Meta Graph API field that lets our own Instagram professional account read another Business/Creator account's public posts (caption, permalink, timestamp, media_url). Standard Access is enough when only our account uses the app. Personal accounts are not readable; scraping Instagram is banned.",
+      "useWhen": "A product needs posts from venues, promoters or brands on Instagram without scraping.",
+      "howToUse": "Facebook Login setup with a linked Page (or Unified Login with a business portfolio); token with instagram_basic, pages_read_engagement, instagram_manage_insights. GET /{our-ig-id}?fields=business_discovery.username(handle){media{caption,permalink,timestamp}}. Code: apps/nightwatch/lib/ingest/instagram.ts.",
+      "install": "",
+      "compare": "Only official route; oEmbed is display-only. Research: research/nightwatch/data/SOURCES-ACCESS.md",
+      "tags": [
+        "instagram",
+        "api",
+        "data",
+        "nightwatch"
+      ],
+      "priority": 0,
+      "kit": null,
+      "repoPaths": [
+        "apps/nightwatch/lib/ingest/instagram.ts"
+      ],
+      "basis": "read",
+      "confidence": "high",
+      "health": null,
+      "overlap": null,
+      "content": "",
+      "origin": "claude",
+      "addedBy": "nightwatch-data",
+      "addedAt": 1796561132781,
+      "updatedAt": 1796561132916,
+      "prevStatus": null,
+      "archivedAt": null,
+      "archivedReason": null,
+      "storedFiles": []
     }
   ]
 }
