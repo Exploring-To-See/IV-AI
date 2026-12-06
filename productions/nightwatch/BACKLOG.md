@@ -1,0 +1,38 @@
+# Nightwatch backlog
+
+The build loop takes the top open job each run (`LOOP.md`). One job per run, done end to end: build, test, check live, log. Mark `[x]` with the date and PR. Ishan can reorder by editing this file.
+
+## Now: foundations
+- [x] 6 Dec: plan, backlog, loop, questions, partner emails, setup steps
+- [x] 6 Dec: database schema `apps/nightwatch/db/schema.sql`
+- [x] 6 Dec: ingest core with tests (normalise, JSON-LD, dedupe, diff, lifecycle) in `apps/nightwatch/lib/ingest/`
+- [x] 6 Dec: source registry seeded from research (`lib/data/sources.ts`)
+- [x] 6 Dec: admin view `/admin` (sources by city, kind and status; add link; weekly vetting list), locked by `ADMIN_PASSWORD`
+- [x] 6 Dec: ingest endpoint `/api/cron/ingest` + GitHub Actions schedule at 12 PM and 12 AM IST
+- [x] 6 Dec: sign-up consent: separate unticked promo tick with a perk, itemised notice
+- [ ] Database wiring: `lib/db.ts` (Neon serverless), `lib/api.ts` reads the DB when `DATABASE_URL` is set, sample data otherwise; migration script
+- [ ] Admin writes: add/approve/pause sources and review queue actions saved to the DB
+- [ ] Instagram adapter live test once the Meta token exists (Business Discovery), then Claude extraction with the review queue
+- [ ] Wordmark board: 4 lowercase stretched wordmarks with the live eye, for Ishan's pick
+- [ ] Eye v2 lab: 3 directions for a wow, interactive watcher that can become the AI character (WebGL or canvas, reacts to time of night, scroll, the music genre, Book and Follow)
+
+## Next: launch Kolkata
+- [ ] Real OTP: WhatsApp authentication template (Meta Cloud API), SMS fallback later; sessions; consent records table
+- [ ] Follows, saves and alert settings in the DB (`components/store.tsx` swaps localStorage for `/me/*`)
+- [ ] PWA: manifest, install prompt on Android, Add to Home Screen guide on iPhone, service worker, web push for followed venues and promoters
+- [ ] Booking rules: ticket link when a platform lists it, else organiser's Instagram post, else DM; claimed organisers' own Book
+- [ ] Organiser claim flow and submissions into the review queue
+- [ ] Privacy policy, terms, grievance officer, 18+ notice, consent log export
+- [ ] Analytics: Book clicks, follows, opt-in rate (PostHog or Vercel Analytics)
+- [ ] Image re-hosting (R2) only with the organiser's OK; otherwise show the post link
+- [ ] Kolkata data QA: every night this weekend checked against the venue's own post
+- [ ] Weekly source vetting digest for Ishan (Monday), with MCQ decisions
+
+## Later
+- [ ] AllEvents official API adapter (needs their key)
+- [ ] Partner feed adapters as deals land (District, SortMyScene, HighApe, Skillbox)
+- [ ] Featured listings: pricing page, payments (Razorpay), invoices with GST
+- [ ] WhatsApp marketing to opted-in users, frequency caps, STOP handling
+- [ ] Atlas: live layer (tonight's crowd pulse from Book clicks), deck.gl columns
+- [ ] Next cities: Mumbai, Bengaluru, Delhi NCR, Goa, Pune, Hyderabad, Chennai, then Chandigarh, Jaipur
+- [ ] The eye as an AI guide ("what's good tonight near me?")

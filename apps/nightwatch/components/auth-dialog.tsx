@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, X } from "lucide-react";
+import { Gift, X } from "lucide-react";
 import { useStore } from "./store";
 import { Button } from "./ui/button";
 import { Logo } from "./logo";
@@ -8,13 +8,25 @@ import { Logo } from "./logo";
 /**
  * Phone OTP sign-in. Phase 1 accepts any 6 digits so the flow can be clicked through.
  * Backend: POST /auth/otp {phone} then POST /auth/verify {phone, code} (BACKEND.md).
+ *
+ * Consent (DPDP Act s.6): the number is needed for the account and the alerts the person asks for.
+ * Offers from featured nights are a separate, optional, unticked choice with its own notice, and
+ * every choice is recorded with the notice version (sent to POST /me/consents once the backend lands).
  */
+export const CONSENT_NOTICE = "2026-12-06";
+function recordConsent(phone: string, marketing: boolean) {
+  try {
+    const log = JSON.parse(localStorage.getItem("nw_consents") ?? "[]");
+    log.push({ phone, purpose: "marketing-whatsapp", granted: marketing, notice: CONSENT_NOTICE, at: new Date().toISOString() });
+    localStorage.setItem("nw_consents", JSON.stringify(log));
+  } catch { /* private mode: the server copy is the record */ }
+}
 export function AuthDialog() {
-  const { authOpen, authReason, closeAuth, signIn } = useStore();
+  const { authOpen, authReason, closeAuth, signIn, channels, setChannels } = useStore();
   const [step, setStep] = useState<"phone" | "code">("phone");
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
-  const [wa, setWa] = useState(true);
+  const [offers, setOffers] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -39,7 +51,7 @@ export function AuthDialog() {
         <Logo />
         <div className="grid gap-1.5">
           <h2 className="display-wide text-[26px]">{authReason ?? "Never miss a night"}</h2>
-          <p className="text-sm text-smoke">Follow artists, venues and promoters. We'll message you when they post a night, when tickets drop and when anything changes.</p>
+          <p className="text-sm text-smoke">Follow artists, venues and promoters. We'll alert you here when they post a night, when tickets drop and when a night you saved changes.</p>
         </div>
 
         {step === "phone" ? (
@@ -57,9 +69,12 @@ export function AuthDialog() {
               <span className="font-mono text-sm text-smoke">+91</span>
               <input id="auth-phone" inputMode="numeric" autoComplete="tel-national" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="98765 43210" className="h-12 min-w-0 flex-1 bg-transparent font-mono tracking-wider outline-none placeholder:text-smoke/60" />
             </div>
-            <label className="flex items-start gap-2.5 text-sm text-smoke">
-              <input id="auth-wa" type="checkbox" checked={wa} onChange={(e) => setWa(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[var(--color-uv)]" />
-              <span><MessageCircle className="mr-1 inline h-3.5 w-3.5 text-mint" />Send my alerts on WhatsApp. Max one message a day, unless something you saved changes.</span>
+            <label className="flex items-start gap-2.5 rounded-xl bg-ink/60 p-3 text-sm">
+              <input id="auth-offers" type="checkbox" checked={offers} onChange={(e) => setOffers(e.target.checked)} className="mt-0.5 h-4 w-4 flex-none accent-[var(--color-uv)]" />
+              <span className="grid gap-1">
+                <span className="font-medium text-bone"><Gift className="mr-1 inline h-3.5 w-3.5 text-strobe" />Get guest-list spots and early tickets</span>
+                <span className="text-[12px] text-smoke">Nightwatch may send you offers from featured venues and promoters on WhatsApp or SMS, at most twice a week. Optional: you can sign up without it and turn it off any time in Following, or reply STOP.</span>
+              </span>
             </label>
             {error && <p role="alert" className="text-sm text-ember">{error}</p>}
             <Button type="submit" size="lg">Send code</Button>
@@ -70,6 +85,8 @@ export function AuthDialog() {
             onSubmit={(e) => {
               e.preventDefault();
               if (!/^\d{6}$/.test(code)) return setError("Enter the 6-digit code we sent.");
+              recordConsent("+91 " + digits, offers);
+              setChannels({ ...channels, whatsapp: offers });
               signIn({ phone: "+91 " + digits });
             }}
           >
@@ -81,7 +98,7 @@ export function AuthDialog() {
             <p className="text-center font-mono text-[10px] uppercase tracking-[.1em] text-smoke/70">Preview: any 6 digits work</p>
           </form>
         )}
-        <p className="text-[11px] text-smoke">By continuing you agree to the Terms and Privacy Policy. We never share your number with venues without asking.</p>
+        <p className="text-[11px] text-smoke">We use your number to sign you in and to send the alerts you choose. By continuing you agree to the Terms and Privacy Policy. We never share your number with venues or promoters.</p>
       </div>
     </dialog>
   );

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "tsc --noEmit",
     "prebuild": "node scripts/copy-maplibre-worker.mjs",
-    "predev": "node scripts/copy-maplibre-worker.mjs"
+    "predev": "node scripts/copy-maplibre-worker.mjs",
+    "test": "node --experimental-strip-types --test lib/ingest/*.test.ts"
   },
   "dependencies": {
     "clsx": "2.1.1",
