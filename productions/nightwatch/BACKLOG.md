@@ -10,10 +10,11 @@ The build loop takes the top open job each run (`LOOP.md`). One job per run, don
 - [x] 6 Dec: admin view `/admin` (sources by city, kind and status; add link; weekly vetting list), locked by `ADMIN_PASSWORD`
 - [x] 6 Dec: ingest endpoint `/api/cron/ingest` + GitHub Actions schedule at 12 PM and 12 AM IST
 - [x] 6 Dec: sign-up consent: separate unticked promo tick with a perk, itemised notice
-- [ ] Database wiring: `lib/db.ts` (Neon serverless), `lib/api.ts` reads the DB when `DATABASE_URL` is set, sample data otherwise; migration script
+- [ ] Database wiring (after the wordmark): `lib/db.ts` (Neon serverless), `lib/api.ts` reads the DB when `DATABASE_URL` is set, sample data otherwise; migration script
 - [ ] Admin writes: add/approve/pause sources and review queue actions saved to the DB
 - [ ] Instagram adapter live test once the Meta token exists (Business Discovery), then Claude extraction with the review queue
-- [ ] Wordmark board: 4 lowercase stretched wordmarks with the live eye, for Ishan's pick
+- [x] 6 Dec: wordmark board (`research/nightwatch/brand/wordmark-board.html`); Ishan picked **C**
+- [ ] Apply wordmark C site-wide: Syne ExtraBold lowercase "nightwatch" with the live eye as the dot on the i (header, share images, icons, `brand/logo.cjs` + `node brand/build.cjs`, Syne is OFL: keep its licence in `brand/`)
 - [ ] Eye v2 lab: 3 directions for a wow, interactive watcher that can become the AI character (WebGL or canvas, reacts to time of night, scroll, the music genre, Book and Follow)
 
 ## Next: launch Kolkata

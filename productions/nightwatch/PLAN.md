@@ -11,6 +11,8 @@ Updated 6 Dec 2026. Owner: Ishan. Built and run by the Nightwatch build loop (`L
 - Sign-up is phone OTP only. Promo messages are a **separate tick, nudged with a perk**, not compulsory (DPDP Act s.6; `research/nightwatch/data/LAW-AND-COSTS.md`).
 - Accounts approved: Neon Postgres (free), Meta developer app + Nightwatch Instagram business account, Claude API for reading posters, Vercel Pro at launch.
 - The loop may merge its own work when build, tests and live checks pass.
+- Wordmark: **C**, lowercase Syne with the live eye as the dot on the i (6 Dec).
+- The eye gets a v2 with a real wow factor, built to become an AI guide character later.
 
 ## Status (6 Dec 2026)
 | Area | Done | Left |
