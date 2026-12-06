@@ -10,20 +10,21 @@ import { SaveButton } from "./save-button";
 export function priceLabel(e: NightEvent) {
   const open = e.tiers.filter((t) => !t.soldOut);
   const list = open.length ? open : e.tiers;
-  if (!list.length) return "Price not announced";
+  if (!list.length) return "Price tbc";
   const min = Math.min(...list.map((t) => t.price));
   if (min === 0) return "Free entry";
   return list.length > 1 ? `From ${rupees(min)}` : rupees(min);
 }
 
 export function coverLabel(e: NightEvent) {
+  if (e.entry.known === false) return "Entry not announced";
   if (e.entry.cover) return `+${rupees(e.entry.cover)} cover`;
   if (e.entry.policy) return e.entry.policy;
   return "No cover";
 }
 
 export function artistLine(e: NightEvent) {
-  return e.artistIds.map((id) => lookup.artist(id)?.name).filter(Boolean).join(", ");
+  return lookup.lineup(e).join(", ");
 }
 
 /** Poster card for grids and rails. */

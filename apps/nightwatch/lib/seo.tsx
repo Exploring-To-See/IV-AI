@@ -32,8 +32,8 @@ export function eventJsonLd(e: NightEvent) {
       name: e.venueName,
       address: { "@type": "PostalAddress", addressLocality: e.area ?? cityName(e.city), addressRegion: cityName(e.city), addressCountry: "IN", ...(venue?.address && { streetAddress: venue.address }) },
     },
-    performer: e.artistIds.map((id) => ({ "@type": "MusicGroup", name: lookup.artist(id)?.name })),
-    ...(e.promoterIds[0] && { organizer: { "@type": "Organization", name: lookup.promoter(e.promoterIds[0])?.name } }),
+    performer: lookup.lineup(e).map((name) => ({ "@type": "MusicGroup", name })),
+    ...((e.promoterIds[0] || e.organiser) && { organizer: { "@type": "Organization", name: e.promoterIds[0] ? lookup.promoter(e.promoterIds[0])?.name : e.organiser } }),
     ...(prices.length && {
       offers: {
         "@type": "AggregateOffer",

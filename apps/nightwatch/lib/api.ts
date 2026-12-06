@@ -4,10 +4,18 @@
  * Every function is async so that swap needs no component changes.
  */
 import { ARTISTS, CITIES, GENRES, HUBS, PROMOTERS, VENUES } from "./data/catalog";
-import { EVENTS, FESTIVALS, TOURS } from "./data/events";
+import { EVENTS as SAMPLE_EVENTS, FESTIVALS, TOURS } from "./data/events";
+import { LIVE_CITIES, LIVE_EVENTS } from "./data/live";
 import { NOTIFICATIONS } from "./data/notifications";
 import { isWeekendNight, nightDay, todayNight } from "./time";
 import type { EventFilters, NightEvent } from "./types";
+
+/** Live rows win: a city with live data shows only real nights; other cities keep the sample. */
+const EVENTS: NightEvent[] = [
+  ...LIVE_EVENTS,
+  ...SAMPLE_EVENTS.filter((e) => !LIVE_CITIES.has(e.city)).map((e) => (LIVE_CITIES.size ? { ...e, sample: true } : e)),
+];
+export const liveCities = () => LIVE_CITIES;
 
 const byStart = (a: NightEvent, b: NightEvent) => a.startsAt.localeCompare(b.startsAt);
 const upcoming = (e: NightEvent) => nightDay(new Date(e.startsAt)) >= todayNight() && e.status !== "cancelled";
@@ -28,7 +36,7 @@ export function matches(e: NightEvent, f: EventFilters) {
   }
   if (f.q) {
     const q = f.q.toLowerCase();
-    const hay = [e.title, e.venueName, e.area, ...e.artistIds.map((id) => ARTISTS.find((a) => a.id === id)?.name), ...e.promoterIds.map((id) => PROMOTERS.find((p) => p.id === id)?.name), ...e.genres]
+    const hay = [e.title, e.venueName, e.area, e.organiser, ...(e.lineup ?? []), ...e.artistIds.map((id) => ARTISTS.find((a) => a.id === id)?.name), ...e.promoterIds.map((id) => PROMOTERS.find((p) => p.id === id)?.name), ...e.genres]
       .join(" ")
       .toLowerCase();
     if (!hay.includes(q)) return false;
@@ -94,4 +102,6 @@ export const lookup = {
   tour: (id?: string) => (id ? TOURS.find((t) => t.id === id) : undefined),
   festival: (id?: string) => (id ? FESTIVALS.find((f) => f.id === id) : undefined),
   event: (id?: string) => (id ? EVENTS.find((e) => e.id === id) : undefined),
+  /** Artist names for a night: registry artists, else the names from the live listing. */
+  lineup: (e: NightEvent) => (e.artistIds.length ? e.artistIds.map((id) => ARTISTS.find((a) => a.id === id)?.name).filter((n): n is string => !!n) : e.lineup ?? []),
 };

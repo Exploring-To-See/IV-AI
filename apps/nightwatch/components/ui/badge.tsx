@@ -21,6 +21,7 @@ export function Badge({ tone = "outline", className, children }: { tone?: keyof 
 
 /** The one badge a card shows, in priority order. */
 export function StatusBadge({ e }: { e: NightEvent }) {
+  if (e.sample) return <Badge>Sample</Badge>;
   if (e.status === "sold-out") return <Badge tone="ember">Sold out</Badge>;
   if (e.status === "postponed") return <Badge tone="ember">Postponed</Badge>;
   if (e.featured) return <Badge tone="uv">Featured</Badge>;

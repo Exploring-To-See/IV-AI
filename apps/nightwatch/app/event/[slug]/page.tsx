@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const e = await getEvent((await params).slug);
   if (!e) return {};
-  const artists = e.artistIds.map((id) => lookup.artist(id)?.name).filter(Boolean).join(", ");
+  const artists = lookup.lineup(e).join(", ");
   return {
     title: `${e.title} at ${e.venueName}, ${cityName(e.city)}`,
     description: `${fmtNight(e.startsAt)} ${fmtTime(e.startsAt)} · ${artists}. Tickets, cover charge, entry rules and lineup.`,

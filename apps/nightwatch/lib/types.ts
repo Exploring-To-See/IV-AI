@@ -93,6 +93,8 @@ export interface EntryRules {
   cover?: number;
   coverNote?: string; // "Redeemable on food and drinks"
   dressCode?: string;
+  /** False when the source says nothing about entry: the UI shows "Not announced", never "No cover". */
+  known?: boolean;
 }
 
 /** One material change, shown on the event and used to trigger follower alerts. */
@@ -114,6 +116,10 @@ export interface NightEvent {
   venueName: string;
   promoterIds: string[];
   artistIds: string[];
+  /** Artist names from the listing when they aren't in our registry yet (live data). */
+  lineup?: string[];
+  /** Organiser name from the listing when they aren't in our registry yet. */
+  organiser?: string;
   genres: GenreSlug[];
   /** ISO date-time in India time (+05:30). */
   startsAt: string;
@@ -139,6 +145,10 @@ export interface NightEvent {
   interested: number;
   /** For the generated poster when `images` is empty. */
   palette: Palette;
+  /** Read from a real source today (data/live), not sample data. */
+  live?: boolean;
+  /** Invented for the design preview. Set once any city has live data, so the two never look alike. */
+  sample?: boolean;
 }
 
 export type Palette = [bg: string, glow: string, ink: string];

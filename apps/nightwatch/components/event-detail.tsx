@@ -57,6 +57,7 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
   const festival = lookup.festival(e.festivalId);
   const artists = e.artistIds.map((id) => lookup.artist(id)).filter((a) => !!a);
   const promoters = e.promoterIds.map((id) => lookup.promoter(id)).filter((p) => !!p);
+  const names = artists.length ? [] : e.lineup ?? [];
   const verified = e.sources.some((s) => s.kind !== "listing-site");
   const lastChecked = e.sources.map((s) => s.checkedAt).sort().at(-1);
   const where = [e.venueName, e.area, cityName(e.city)].filter(Boolean).join(", ");
@@ -64,7 +65,7 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
     ? `https://www.google.com/maps/search/?api=1&query=${venue.geo.lat},${venue.geo.lng}`
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}`;
   const soldOut = e.status === "sold-out";
-  const entry = [e.entry.minAge ? `${e.entry.minAge}+` : null, e.entry.cover ? `${rupees(e.entry.cover)} cover` : "No cover"].filter(Boolean).join(" · ");
+  const entry = e.entry.known === false ? "Not announced" : [e.entry.minAge ? `${e.entry.minAge}+` : null, e.entry.cover ? `${rupees(e.entry.cover)} cover` : "No cover"].filter(Boolean).join(" · ");
 
   return (
     <div className={inSheet ? "" : "pb-28 md:pb-16 lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12"}>
@@ -78,7 +79,8 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
             {[genreName(e.genres[0]), tour && "Tour stop", soldOut && "Sold out"].filter(Boolean).join(" · ")}
           </div>
           <h1 className="display text-[clamp(52px,9vw,104px)] leading-[.86] text-bone"><TitleLines title={e.title} /></h1>
-          {artists.length > 0 && <p className="mt-3 text-[15px] text-bone/85">{artistLine(e)}</p>}
+          {e.sample && <p className="mt-3 text-[13px] text-smoke">Sample listing for the preview. Real nights for {cityName(e.city)} are on the way.</p>}
+          {(artists.length > 0 || names.length > 0) && <p className="mt-3 text-[15px] text-bone/85">{artistLine(e)}</p>}
         </div>
       </div>
 
@@ -99,8 +101,8 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
         </dl>
 
         {/* Folded rows */}
-        {(artists.length > 0 || promoters.length > 0) && (
-          <Fold title="Line-up" hint={`${artists.length} ${artists.length === 1 ? "artist" : "artists"}`}>
+        {(artists.length > 0 || promoters.length > 0 || names.length > 0 || e.organiser) && (
+          <Fold title="Line-up" hint={`${artists.length + names.length} ${artists.length + names.length === 1 ? "artist" : "artists"}`}>
             <ul className="grid gap-1">
               {artists.map((a) => (
                 <li key={a.id} className="flex items-center justify-between gap-3 py-1.5">
@@ -108,6 +110,12 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
                   <FollowButton kind="artist" id={a.id} label={a.name} compact />
                 </li>
               ))}
+              {names.map((n) => (
+                <li key={n} className="py-1.5"><span className="block truncate font-medium">{n}</span><span className="text-[12px] text-smoke">Artist</span></li>
+              ))}
+              {e.organiser && promoters.length === 0 && (
+                <li className="py-1.5"><span className="block truncate font-medium">{e.organiser}</span><span className="text-[12px] text-smoke">Organiser</span></li>
+              )}
               {promoters.map((p) => (
                 <li key={p.id} className="flex items-center justify-between gap-3 py-1.5">
                   <Link href={`/promoter/${p.slug}`} className="min-w-0 hover:text-uv"><span className="block truncate font-medium">{p.name}</span><span className="text-[12px] text-smoke">Promoter</span></Link>
@@ -120,8 +128,9 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
 
         <Fold title="Entry rules" hint={entry}>
           <ul className="grid gap-2 text-[14px] text-bone/90">
+            {e.entry.known === false && <li>Not announced by the organiser. Check the listing before you go.</li>}
             {e.entry.minAge && <li>{e.entry.minAge}+ with valid ID</li>}
-            <li>{e.entry.cover ? `${rupees(e.entry.cover)} cover at the door${e.entry.coverNote ? ` (${e.entry.coverNote.toLowerCase()})` : ""}` : "No cover charge"}</li>
+            {e.entry.known !== false && <li>{e.entry.cover ? `${rupees(e.entry.cover)} cover at the door${e.entry.coverNote ? ` (${e.entry.coverNote.toLowerCase()})` : ""}` : "No cover charge"}</li>}
             {e.entry.policy && <li>{e.entry.policy}</li>}
             {e.entry.dressCode && <li>Dress code: {e.entry.dressCode}</li>}
           </ul>

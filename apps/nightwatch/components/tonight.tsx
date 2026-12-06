@@ -6,8 +6,9 @@ import { GENRES, cityName } from "@/lib/data/catalog";
 import { TonightDeck, type DeckItem } from "./tonight-deck";
 
 function item(e: NightEvent, showCity: boolean): DeckItem {
-  const genre = GENRES.find((g) => g.slug === e.genres[0])?.name ?? "";
-  const artists = e.artistIds.map((id) => lookup.artist(id)?.name).filter(Boolean).join(", ");
+  const name = GENRES.find((g) => g.slug === e.genres[0])?.name ?? "";
+  const genre = e.sample ? `Sample${name ? ` · ${name}` : ""}` : name;
+  const artists = lookup.lineup(e).join(", ");
   const city = cityName(e.city);
   return {
     slug: e.slug, title: e.title, genre, artists, image: e.images[0], palette: e.palette, seed: Number(e.id.slice(1)) || 0,
