@@ -90,7 +90,7 @@ export function TonightDeck({ items, heading, place, stamp }: { items: DeckItem[
 
           <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-3 sm:px-6 sm:pt-4">
             <span className="flex items-center gap-2 text-[13px] font-medium text-bone">
-              <span className={cn("h-2 w-2 rounded-full", e.tonight ? "bg-strobe" : "bg-uv")} />{e.genre}{e.tonight && <span className="text-strobe">· Tonight</span>}
+              {(e.genre || e.tonight) && <span className={cn("h-2 w-2 rounded-full", e.tonight ? "bg-strobe" : "bg-uv")} />}{e.genre}{e.tonight && <span className="text-strobe">{e.genre ? "· " : ""}Tonight</span>}
             </span>
             <div className="-mr-2 flex items-center text-[13px] tabular-nums text-bone">
               <button type="button" onClick={() => step(-1)} aria-label="Previous night" className="grid h-10 w-10 place-items-center"><ChevronLeft className="h-5 w-5" /></button>
@@ -128,7 +128,7 @@ export function TonightDeck({ items, heading, place, stamp }: { items: DeckItem[
                   <button type="button" onClick={() => { setDir(1); setI(k); }} className="group flex w-full items-center gap-4 py-4 text-left">
                     <span className="relative h-16 w-16 flex-none overflow-hidden rounded-[6px]"><Poster title={u.title} image={u.image} palette={u.palette} seed={u.seed} bare /></span>
                     <span className="min-w-0 flex-1">
-                      <small className="block truncate text-[12px] text-smoke">{u.genre} · {u.when}</small>
+                      <small className="block truncate text-[12px] text-smoke">{u.genre ? `${u.genre} · ` : ""}{u.when}</small>
                       <b className="block truncate font-display text-[20px] font-extrabold uppercase leading-tight [font-variation-settings:'wdth'_70]">{u.title}</b>
                     </span>
                     <ChevronRight className="h-4 w-4 flex-none text-smoke transition group-hover:translate-x-0.5 group-hover:text-bone" />

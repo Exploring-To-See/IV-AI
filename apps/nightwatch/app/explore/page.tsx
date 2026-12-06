@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAllUpcoming, getFestivals, getGenres, getTours, lookup } from "@/lib/api";
+import { getAllUpcoming, getFestivals, getGenres, getTours, liveCities, lookup } from "@/lib/api";
 import { fmtNight, fmtRange, fmtTime, isWeekendNight, nightDay, todayNight } from "@/lib/time";
 import { cityName } from "@/lib/data/catalog";
 import { ExploreView } from "@/components/explore-view";
@@ -23,9 +23,11 @@ export default async function Explore() {
       tonight: d === 0, weekend: d <= 7 && isWeekendNight(e.startsAt),
     };
   });
+  // Tours and festivals are still sample data; say so once real nights are showing.
+  const s = liveCities().size ? "Sample · " : "";
   const wide = [
-    ...tours.map((t) => ({ href: `/tours/${t.slug}`, title: lookup.artist(t.artistId)?.name ?? t.title, label: "India tour", meta: `${t.stops.length} cities`, palette: t.palette, cities: t.stops.map((s) => s.city) })),
-    ...festivals.map((f) => ({ href: `/festivals/${f.slug}`, title: f.name, label: `Festival · ${cityName(f.city)}`, meta: fmtRange(f.startDate, f.endDate), palette: f.palette, cities: [f.city] })),
+    ...tours.map((t) => ({ href: `/tours/${t.slug}`, title: lookup.artist(t.artistId)?.name ?? t.title, label: `${s}India tour`, meta: `${t.stops.length} cities`, palette: t.palette, cities: t.stops.map((s) => s.city) })),
+    ...festivals.map((f) => ({ href: `/festivals/${f.slug}`, title: f.name, label: `${s}Festival · ${cityName(f.city)}`, meta: fmtRange(f.startDate, f.endDate), palette: f.palette, cities: [f.city] })),
   ];
   return <ExploreView nights={nights} genres={genres} wide={wide} />;
 }

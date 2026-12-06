@@ -59,3 +59,14 @@ test("genre words map to our genres", () => {
   assert.deepEqual(genresFrom(null, "Afro House Sunday"), ["melodic"]);
   assert.deepEqual(genresFrom(["Techno", "Hip Hop"]), ["techno", "hip-hop"]);
 });
+
+test("two runs with the same ticket link and date are one night, gaps filled", () => {
+  const a: LiveRow = { ...row, title: "NRG INDIA ft. Restricted | Delhi NCR", city: "delhi-ncr", venue: "Venue to be announced", artists: ["Restricted"], description: null };
+  const b: LiveRow = { ...row, title: "NRG INDIA ft. Restricted", city: "Delhi NCR", venue: "Venue to be announced, Delhi", description: "Hard techno.", cover: 1500, coverNote: "Redeemable" };
+  const r = readLive({ events: [a, b] }, P);
+  assert.equal(r.events.length, 1);
+  assert.equal(r.events[0].title, "NRG INDIA ft. Restricted | Delhi NCR");
+  assert.equal(r.events[0].description, "Hard techno.");
+  assert.equal(r.events[0].entry.cover, 1500);
+  assert.equal(r.events[0].entry.coverNote, "Redeemable");
+});
