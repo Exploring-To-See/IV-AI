@@ -63,7 +63,7 @@ export async function CityFeed({ city, genre, search }: { city: City; genre?: Ge
             <div className="absolute inset-x-0 bottom-0 grid gap-1.5 bg-gradient-to-b from-transparent via-ink/80 to-ink p-4 pt-16">
               <Badge tone={featured[0].featured ? "uv" : "mint"}>{featured[0].featured ? "Featured" : "Our pick"}</Badge>
               <div className="display-wide text-2xl">{featured[0].title}</div>
-              <div className="text-[13px] text-smoke">{fmtNight(featured[0].startsAt)} · {featured[0].venueName} · {featured[0].artistIds.map((id) => lookup.artist(id)?.name).join(", ")}</div>
+              <div className="text-[13px] text-smoke">{fmtNight(featured[0].startsAt)} · {featured[0].venueName} · {lookup.lineup(featured[0]).join(", ")}</div>
             </div>
           </Link>
           </TiltCard>

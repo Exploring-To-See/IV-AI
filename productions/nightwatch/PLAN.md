@@ -12,6 +12,7 @@ Updated 6 Dec 2026. Owner: Ishan. Built and run by the Nightwatch build loop (`L
 - Accounts approved: Neon Postgres (free), Meta developer app + Nightwatch Instagram business account, Claude API for reading posters, Vercel Pro at launch.
 - The loop may merge its own work when build, tests and live checks pass.
 - Backend, accounts and data are handled by Ishan's engineer; he and Ishan decide together. Handover: https://claude.ai/artifact/L1FAV4E3MEn5QodLekPL1J. The build loop does frontend, brand, audits and growth only.
+- Until the backend exists, real nights come from `data/live/events.json`: Claude reads HighApe (allowed), Ishan's ChatGPT run covers the rest (`LIVE.md`). Sample nights are marked "Sample" (6 Dec).
 - Wordmark: **C**, lowercase Syne with the live eye as the dot on the i (6 Dec).
 - The eye gets a v2 with a real wow factor, built to become an AI guide character later.
 
@@ -19,7 +20,7 @@ Updated 6 Dec 2026. Owner: Ishan. Built and run by the Nightwatch build loop (`L
 | Area | Done | Left |
 |---|---|---|
 | Frontend | 14 views, 8 cities, poster look, swipe deck, Explore tiles, Atlas search, Book sheet, follow/save, SEO, share images | Wordmark choice, eye v2, PWA install + push, real images |
-| Data | Sample data only. Data contract (`lib/types.ts`), backend brief (`BACKEND.md`) | Database, source registry, ingest pipeline, review queue, admin |
+| Data | Live for Bengaluru, Goa, Hyderabad, Mumbai (HighApe, 6 Dec); sample elsewhere. Data contract (`lib/types.ts`), backend brief (`BACKEND.md`) | Database, source registry, ingest pipeline, review queue, admin |
 | Sources | Research done; 89 starter venues/promoters (79 verified) | Ishan's missing Kolkata handles, partner emails sent, Meta app |
 | Accounts | none | Neon, Meta app + IG business, Claude API key, Vercel Pro, domain |
 | Users | OTP dialog (UI only) | Real OTP (WhatsApp auth template), sessions, consent records, follows in DB |

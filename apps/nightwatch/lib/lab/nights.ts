@@ -23,7 +23,7 @@ export async function labNights(limit = 120): Promise<LabNight[]> {
     return {
       slug: e.slug, title: e.title, city: e.city, cityName: cityName(e.city), venue: e.venueName, area: e.area ?? "",
       genre: GENRES.find((g) => g.slug === e.genres[0])?.name ?? "",
-      artists: e.artistIds.map((id) => lookup.artist(id)?.name).filter(Boolean).join(", "),
+      artists: lookup.lineup(e).join(", "),
       when: `${fmtNight(e.startsAt)} · ${fmtTime(e.startsAt)}`, day: nightDay(new Date(e.startsAt)) - today, hour: p.h + p.min / 60, startsAt: e.startsAt,
       price: e.status === "sold-out" ? "Sold out" : priceLabel(e), soldOut: e.status === "sold-out",
       palette: e.palette, image: e.images[0], lat: base[0] + jl, lng: base[1] + jg,
