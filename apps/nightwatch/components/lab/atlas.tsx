@@ -2,7 +2,8 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, Search, X, Minus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Search, X, Minus } from "lucide-react";
+import { useRouter } from "next/navigation";
 import type { Map as MLMap, Marker, GeoJSONSource } from "maplibre-gl";
 import type { LabNight } from "@/lib/lab/nights";
 import { CITY_GEO } from "@/lib/data/geo";
@@ -10,6 +11,7 @@ import { Poster } from "../poster";
 import { LabSwitch, FILL } from "./lab-switch";
 import { cn } from "@/lib/cn";
 import { eye } from "@/lib/eye";
+import { NightDial, toNight } from "./night-dial";
 
 /*
   Direction A, "Atlas". India from space at night: NASA Black Marble city lights (GIBS, no key)
@@ -24,7 +26,10 @@ type When = "tonight" | "week" | "all";
 /** Room for the search bar on top and the card at the bottom. */
 const indiaPad = () => (innerWidth < 640 ? { top: 190, bottom: 40, left: 70, right: 30 } : { top: 150, bottom: 60, left: 80, right: 80 });
 
-export function Atlas({ nights }: { nights: LabNight[] }) {
+export function Atlas({ nights, mode = "lab" }: { nights: LabNight[]; mode?: "lab" | "search" }) {
+  const router = useRouter();
+  const lab = mode === "lab";
+  const [from, setFrom] = useState(0); // hours after 4 PM; 0 = any time
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MLMap | null>(null);
   const markers = useRef<Marker[]>([]);
@@ -34,11 +39,13 @@ export function Atlas({ nights }: { nights: LabNight[] }) {
   const [pick, setPick] = useState<LabNight | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
 
-  const shown = useMemo(() => {
+  // Day and search filters first; the dial shows these, then trims by start time.
+  const pool = useMemo(() => {
     const s = q.trim().toLowerCase();
     return nights.filter((n) => (when === "all" || (when === "tonight" ? n.day === 0 : n.day <= 7))
       && (!s || `${n.title} ${n.venue} ${n.area} ${n.cityName} ${n.genre} ${n.artists}`.toLowerCase().includes(s)));
   }, [nights, q, when]);
+  const shown = useMemo(() => from === 0 ? pool : pool.filter((n) => toNight(n.hour) >= from && toNight(n.hour) <= 12), [pool, from]);
 
   // Build the map once.
   useEffect(() => {
@@ -145,10 +152,10 @@ export function Atlas({ nights }: { nights: LabNight[] }) {
           <div className="pointer-events-auto w-full max-w-[420px]">
             <label className="flex h-12 items-center gap-2.5 rounded-full border border-white/10 bg-ink/75 px-4 backdrop-blur-xl focus-within:border-uv">
               <Search className="h-4 w-4 flex-none text-smoke" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a night, artist or area" aria-label="Search the map" className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-smoke" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && q.trim() && !lab) router.push(`/search?q=${encodeURIComponent(q.trim())}`); }} placeholder="Find a night, artist or area" aria-label="Search the map" className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-smoke" />
               {q && <button type="button" aria-label="Clear" onClick={() => setQ("")}><X className="h-4 w-4 text-smoke" /></button>}
             </label>
-            {results.length > 0 && (
+            {q.trim() && (results.length > 0 || !lab) && (
               <ul className="mt-2 overflow-hidden rounded-[14px] border border-white/10 bg-ink/85 backdrop-blur-xl">
                 {results.map((n) => (
                   <li key={n.slug}><button type="button" onClick={() => { flyToNight(n); setQ(""); }} className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-white/5">
@@ -156,10 +163,11 @@ export function Atlas({ nights }: { nights: LabNight[] }) {
                     <span className="min-w-0"><b className="block truncate text-[14px]">{n.title}</b><small className="block truncate text-[12px] text-smoke">{n.when} · {n.cityName}</small></span>
                   </button></li>
                 ))}
+                {!lab && <li><Link href={`/search?q=${encodeURIComponent(q.trim())}`} className="flex items-center justify-between border-t border-white/10 px-3 py-3 text-[13px] text-uv hover:bg-white/5">All results for “{q.trim()}”: artists, venues, promoters<ArrowRight className="h-4 w-4" /></Link></li>}
               </ul>
             )}
           </div>
-          <LabSwitch className="hidden md:flex" />
+          {lab && <LabSwitch className="hidden md:flex" />}
         </div>
         <div className="pointer-events-auto flex items-center gap-1.5">
           {([["tonight", "Tonight"], ["week", "This week"], ["all", "All"]] as const).map(([k, l]) => (
@@ -168,14 +176,18 @@ export function Atlas({ nights }: { nights: LabNight[] }) {
           ))}
           <span className="ml-1 text-[12px] text-bone/70">{shown.length} nights</span>
         </div>
-        <LabSwitch className="w-max md:hidden" />
+        {lab && <LabSwitch className="w-max md:hidden" />}
       </div>
 
       {focus && (
-        <button type="button" onClick={out} className="absolute right-3 top-[164px] z-10 flex h-10 items-center gap-1.5 rounded-full border border-white/10 bg-ink/75 px-4 text-[13px] backdrop-blur-xl sm:right-4 md:top-20">
+        <button type="button" onClick={out} className={cn("absolute right-3 z-10 flex h-10 items-center gap-1.5 rounded-full border border-white/10 bg-ink/75 px-4 text-[13px] backdrop-blur-xl sm:right-4 md:top-20", lab ? "top-[164px]" : "top-[118px]")}>
           <Minus className="h-4 w-4" />All India
         </button>
       )}
+
+      {/* Radar's clock, now a time filter: drag the hand to "starts from". */}
+      <NightDial nights={pool} from={from} onFrom={setFrom}
+        className={cn("absolute bottom-10 left-3 z-10 transition duration-500 sm:bottom-12 sm:left-4", pick && "max-sm:pointer-events-none max-sm:opacity-0")} />
 
       {/* night card */}
       <div className={cn("absolute inset-x-3 bottom-3 z-10 transition duration-500 ease-[cubic-bezier(.2,.8,.2,1)] sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-[360px]", pick ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-8 opacity-0")}>
