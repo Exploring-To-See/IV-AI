@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
+import { labNights } from "@/lib/lab/nights";
+import { Atlas } from "@/components/lab/atlas";
 import { getArtists, getEvents, getPromoters, getVenues } from "@/lib/api";
-import { CITIES, GENRES, cityName } from "@/lib/data/catalog";
+import { CITIES, cityName } from "@/lib/data/catalog";
 import { Panel, Row } from "@/components/row";
 import { fmtNight } from "@/lib/time";
 import type { CitySlug } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Search", robots: { index: false } };
 
-const TRY = ["techno", "Bandra", "rooftop", "free entry", "Desi Drop", "Goa"];
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string; city?: string }> }) {
   const { q = "", city } = await searchParams;
   const query = q.trim();
+  // No query: Search opens on the Atlas, India at night with every party on it.
+  if (!query) return <Atlas nights={await labNights()} mode="search" />;
   const ql = query.toLowerCase();
   const c = CITIES.find((x) => x.slug === city)?.slug as CitySlug | undefined;
   const freeOnly = ql === "free entry" || ql === "free";
@@ -28,27 +31,14 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
   return (
     <Panel place={c ? cityName(c) : "All India"} title="Search">
-      <h2 className="sr-only">{query ? `Results for ${query}` : "Search Nightwatch"}</h2>
+      <h2 className="sr-only">Results for {query}</h2>
       <form action="/search" role="search" className="flex items-center gap-3 border-b-2 border-bone/80 focus-within:border-uv">
         <Search className="h-5 w-5 flex-none text-smoke" />
         <input name="q" defaultValue={query} autoFocus placeholder="Artist, venue, area or genre" aria-label="Search" className="h-14 min-w-0 flex-1 bg-transparent text-[19px] outline-none placeholder:text-smoke" />
         {c && <input type="hidden" name="city" value={c} />}
       </form>
 
-      {!query && (
-        <>
-          <div className="mt-5 flex flex-wrap gap-2">{TRY.map((t) => <Link key={t} href={`/search?q=${encodeURIComponent(t)}`} className="rounded-full border border-line px-4 py-2 text-sm hover:border-smoke">{t}</Link>)}</div>
-          <ul className="mt-8 divide-y divide-line border-t border-line">
-            {GENRES.map((g) => (
-              <li key={g.slug}><Link href={`/${c ?? "mumbai"}/${g.slug}`} className="group flex items-center justify-between py-4">
-                <span className="display text-[32px] leading-none group-hover:text-uv">{g.name}</span><ArrowRight className="h-4 w-4 text-smoke group-hover:text-uv" />
-              </Link></li>
-            ))}
-          </ul>
-        </>
-      )}
-
-      {query && <p className="mt-4 text-[14px] text-smoke">{total} {total === 1 ? "result" : "results"}{c ? ` in ${cityName(c)}` : " across India"}</p>}
+      <p className="mt-4 text-[14px] text-smoke">{total} {total === 1 ? "result" : "results"}{c ? ` in ${cityName(c)}` : " across India"}</p>
 
       {total > 0 && (
         <ul className="mt-2 divide-y divide-line">
