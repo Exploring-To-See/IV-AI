@@ -7,7 +7,7 @@ import { fmtAgo, fmtNight, fmtTime } from "@/lib/time";
 import type { FollowKind, Notification, Palette } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { Panel, Row } from "./row";
-import { PrintArt } from "./print-art";
+import { Poster } from "./poster";
 
 type Entry = { key: string; kind: FollowKind; id: string; name: string; sub: string; href: string; pal: Palette };
 
@@ -27,7 +27,7 @@ export function FollowingView({ notifications, directory, suggestions, events }:
     return (
       <Panel place="Alerts" title="Following">
         <p className="max-w-[46ch] text-[17px] leading-relaxed text-smoke">Follow artists, venues and promoters. When they post a night in your city, or a saved night changes, you hear first on WhatsApp.</p>
-        <button onClick={() => openAuth()} className="ticket mt-7 flex h-12 items-center px-6 text-[17px]">Sign in with phone</button>
+        <button onClick={() => openAuth()} className="mt-7 flex h-12 w-max items-center rounded-full bg-uv px-6 text-[15px] font-semibold text-ink">Sign in with phone</button>
         <h2 className="mt-12 font-mono text-[11px] uppercase tracking-[.14em] text-smoke">Start with</h2>
         <ul className="divide-y divide-line">{suggestions.map((d) => <Followable key={d.key} d={d} />)}</ul>
       </Panel>
@@ -94,7 +94,7 @@ export function FollowingView({ notifications, directory, suggestions, events }:
 function Followable({ d }: { d: Entry }) {
   return (
     <li className="flex items-center gap-4 py-3.5">
-      <span className="relative h-12 w-12 flex-none overflow-hidden rounded-full"><PrintArt seed={d.key} className="absolute inset-0 h-full w-full" /></span>
+      <span className="relative h-12 w-12 flex-none overflow-hidden rounded-full"><Poster title={d.name} palette={d.pal} bare /></span>
       <Link href={d.href} className="min-w-0 flex-1"><small className="block text-[12px] capitalize text-smoke">{d.kind} · {d.sub}</small><b className="block truncate font-display text-[19px] font-extrabold uppercase leading-tight [font-variation-settings:'wdth'_70]">{d.name}</b></Link>
       <FollowButton kind={d.kind} id={d.id} label={d.name} compact />
     </li>

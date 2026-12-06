@@ -47,7 +47,7 @@ export function Header() {
         <div className="mt-4 flex flex-wrap gap-2">
           {[{ slug: "", name: "All India" }, ...CITY_OPTIONS].map((c) => (
             <button key={c.slug || "all"} type="button" onClick={() => pick(c.slug)} aria-pressed={c.slug === current}
-              className={cn("h-10 rounded-full px-4 text-[14px]", c.slug === current ? "bg-bone text-ink" : "tag hover:bg-bone/10")}>{c.name}</button>
+              className={cn("h-10 rounded-full px-4 text-[14px]", c.slug === current ? "bg-bone text-ink" : "border border-line hover:border-smoke")}>{c.name}</button>
           ))}
         </div>
       </dialog>

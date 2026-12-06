@@ -1,13 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import type { Palette } from "@/lib/types";
 import { Poster } from "./poster";
 import { cn } from "@/lib/cn";
 import { eye } from "@/lib/eye";
 
 export interface DeckItem {
-  slug: string; title: string; genre: string; artists: string; image?: string;
+  slug: string; title: string; genre: string; artists: string; image?: string; palette: Palette; seed: number;
   when: string; where: string; price: string; from: boolean; soldOut: boolean; tonight: boolean;
 }
 
@@ -83,18 +84,18 @@ export function TonightDeck({ items, heading, place, stamp }: { items: DeckItem[
           }}
         >
           <div key={e.slug} className="absolute inset-0 animate-[deal_.42s_cubic-bezier(.2,.75,.22,1)_both]" style={{ ["--deal" as string]: `${dir * 18}px` }}>
-            <Poster title={e.title} image={e.image} bare className="pointer-events-none" />
+            <Poster title={e.title} image={e.image} palette={e.palette} seed={e.seed} bare className="pointer-events-none" />
           </div>
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#0e1430f2_0%,#0e1430b3_32%,transparent_62%),linear-gradient(to_bottom,#0e143066,transparent_22%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#08070bf0_0%,#08070b99_34%,transparent_64%),linear-gradient(to_bottom,#08070b80,transparent_20%)]" />
 
-          <div className="absolute inset-x-0 top-0 flex items-center justify-between p-3 sm:p-4">
-            <span className="tag inline-flex h-8 items-center gap-1.5 rounded-full bg-ink/70 px-3 text-[13px] font-medium backdrop-blur">
-              {e.tonight && <span className="h-1.5 w-1.5 rounded-full bg-strobe" />}{e.genre}
+          <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-3 sm:px-6 sm:pt-4">
+            <span className="flex items-center gap-2 text-[13px] font-medium text-bone">
+              <span className={cn("h-2 w-2 rounded-full", e.tonight ? "bg-strobe" : "bg-uv")} />{e.genre}{e.tonight && <span className="text-strobe">· Tonight</span>}
             </span>
-            <div className="flex items-center rounded-full bg-ink/70 text-[13px] tabular-nums backdrop-blur">
-              <button type="button" onClick={() => step(-1)} aria-label="Previous night" className="grid h-9 w-9 place-items-center"><ChevronLeft className="h-4 w-4" /></button>
-              <span aria-live="polite">{i + 1} / {n}</span>
-              <button type="button" onClick={() => step(1)} aria-label="Next night" className="grid h-9 w-9 place-items-center"><ChevronRight className="h-4 w-4" /></button>
+            <div className="-mr-2 flex items-center text-[13px] tabular-nums text-bone">
+              <button type="button" onClick={() => step(-1)} aria-label="Previous night" className="grid h-10 w-10 place-items-center"><ChevronLeft className="h-5 w-5" /></button>
+              <span aria-live="polite" className="text-bone/80">{i + 1} / {n}</span>
+              <button type="button" onClick={() => step(1)} aria-label="Next night" className="grid h-10 w-10 place-items-center"><ChevronRight className="h-5 w-5" /></button>
             </div>
           </div>
 
@@ -103,15 +104,15 @@ export function TonightDeck({ items, heading, place, stamp }: { items: DeckItem[
               <span className="block">{l1}</span>
               {l2 && <span className="block">{num ? <>{l2.slice(0, -num.length)}<span className="text-uv">{num}</span></> : l2}</span>}
             </h2>
-            <p className="mt-3 truncate text-[15px] text-bone/90">{e.when} · {e.where}</p>
+            <p className="mt-3 truncate text-[15px] text-bone/90">{e.when} <span className="text-uv">•</span> {e.where}</p>
             <div className="mt-4 flex items-end justify-between gap-3 border-t border-bone/20 pt-4">
               <div className="min-w-0">
-                {e.from && <div className="text-[12px] text-smoke">From</div>}
-                <div className={cn("font-mono text-[22px] leading-none tabular-nums", e.soldOut && "text-ember")}>{e.price}</div>
+                {e.from && <div className="mb-1 text-[12px] text-bone/70">From</div>}
+                <div className={cn("text-[24px] font-semibold leading-none tabular-nums", e.soldOut && "text-ember")}>{e.price}</div>
               </div>
               <Link href={`/event/${e.slug}`} scroll={false} onClick={() => !e.soldOut && eye("book")}
-                className={cn("flex h-12 flex-none items-center gap-2 px-6 text-[19px]", e.soldOut ? "rounded-full border border-bone/60 font-sans text-[15px] font-medium" : "ticket")}>
-                {e.soldOut ? "Waitlist" : "Book"}<ChevronRight className="h-4 w-4" />
+                className={cn("flex h-12 w-[150px] flex-none items-center justify-between rounded-full px-6 text-[15px] font-semibold", e.soldOut ? "border border-bone/60 text-bone" : "bg-uv text-ink")}>
+                {e.soldOut ? "Waitlist" : "Book"}<ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -125,7 +126,7 @@ export function TonightDeck({ items, heading, place, stamp }: { items: DeckItem[
               return (
                 <li key={u.slug}>
                   <button type="button" onClick={() => { setDir(1); setI(k); }} className="group flex w-full items-center gap-4 py-4 text-left">
-                    <span className="relative h-16 w-16 flex-none overflow-hidden rounded-[6px]"><Poster title={u.title} image={u.image} bare /></span>
+                    <span className="relative h-16 w-16 flex-none overflow-hidden rounded-[6px]"><Poster title={u.title} image={u.image} palette={u.palette} seed={u.seed} bare /></span>
                     <span className="min-w-0 flex-1">
                       <small className="block truncate text-[12px] text-smoke">{u.genre} · {u.when}</small>
                       <b className="block truncate font-display text-[20px] font-extrabold uppercase leading-tight [font-variation-settings:'wdth'_70]">{u.title}</b>

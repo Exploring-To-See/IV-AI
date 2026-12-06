@@ -37,7 +37,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
       {!query && (
         <>
-          <div className="mt-5 flex flex-wrap gap-2">{TRY.map((t) => <Link key={t} href={`/search?q=${encodeURIComponent(t)}`} className="tag rounded-full px-3.5 py-2 text-sm hover:text-uv">{t}</Link>)}</div>
+          <div className="mt-5 flex flex-wrap gap-2">{TRY.map((t) => <Link key={t} href={`/search?q=${encodeURIComponent(t)}`} className="rounded-full border border-line px-4 py-2 text-sm hover:border-smoke">{t}</Link>)}</div>
           <ul className="mt-8 divide-y divide-line border-t border-line">
             {GENRES.map((g) => (
               <li key={g.slug}><Link href={`/${c ?? "mumbai"}/${g.slug}`} className="group flex items-center justify-between py-4">
