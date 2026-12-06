@@ -1,18 +1,16 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { Bell, CalendarClock, Mail, MessageCircle, Smartphone, Sparkles, TicketCheck, TriangleAlert, Route } from "lucide-react";
 import { useStore } from "./store";
 import { FollowButton } from "./follow-button";
 import { fmtAgo, fmtNight, fmtTime } from "@/lib/time";
 import type { FollowKind, Notification, Palette } from "@/lib/types";
 import { cn } from "@/lib/cn";
+import { Panel, Row } from "./row";
+import { PrintArt } from "./print-art";
 
 type Entry = { key: string; kind: FollowKind; id: string; name: string; sub: string; href: string; pal: Palette };
 
-const ICON: Record<Notification["kind"], typeof Bell> = {
-  "new-event": Sparkles, "on-sale": TicketCheck, change: TriangleAlert, "tour-stop": Route, "few-left": Bell, digest: CalendarClock,
-};
 
 export function FollowingView({ notifications, directory, suggestions, events }: {
   notifications: Notification[];
@@ -27,108 +25,77 @@ export function FollowingView({ notifications, directory, suggestions, events }:
 
   if (!user) {
     return (
-      <div className="gutter mx-auto grid max-w-[720px] gap-8 pt-14">
-        <h1 className="display text-[clamp(56px,11vw,120px)]">Never miss<br /><span className="text-uv">a night</span></h1>
-        <ul className="grid gap-4 text-[15px]">
-          <li className="flex gap-3"><Sparkles className="mt-0.5 h-5 w-5 flex-none text-uv" />Your favourite venue posts a night: you hear first.</li>
-          <li className="flex gap-3"><Route className="mt-0.5 h-5 w-5 flex-none text-uv" />An artist adds an India date in your city: we message you.</li>
-          <li className="flex gap-3"><TriangleAlert className="mt-0.5 h-5 w-5 flex-none text-uv" />A night you saved changes time, venue or price: you know before you leave.</li>
-          <li className="flex gap-3"><MessageCircle className="mt-0.5 h-5 w-5 flex-none text-mint" />On WhatsApp or as a browser notification. One digest a week, max one ping a day.</li>
-        </ul>
-        <button onClick={() => openAuth()} className="h-12 w-max rounded-full bg-bone px-6 font-semibold text-ink">Sign in with your phone</button>
-      </div>
+      <Panel place="Alerts" title="Following">
+        <p className="max-w-[46ch] text-[17px] leading-relaxed text-smoke">Follow artists, venues and promoters. When they post a night in your city, or a saved night changes, you hear first on WhatsApp.</p>
+        <button onClick={() => openAuth()} className="ticket mt-7 flex h-12 items-center px-6 text-[17px]">Sign in with phone</button>
+        <h2 className="mt-12 font-mono text-[11px] uppercase tracking-[.14em] text-smoke">Start with</h2>
+        <ul className="divide-y divide-line">{suggestions.map((d) => <Followable key={d.key} d={d} />)}</ul>
+      </Panel>
     );
   }
 
   return (
-    <div className="gutter mx-auto grid max-w-[960px] gap-8 pt-10">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="grid gap-2">
-          <h1 className="display text-[clamp(48px,9vw,96px)]">Your nights</h1>
-          <p className="font-mono text-[12px] text-smoke">Signed in as {user.phone}</p>
-        </div>
-        <button onClick={signOut} className="h-10 text-sm text-smoke hover:text-bone">Sign out</button>
-      </header>
-
-      <div role="tablist" className="flex gap-1 rounded-full border border-line p-1">
-        {([["alerts", `Alerts`], ["following", `Following · ${followed.length}`], ["saved", `Saved · ${savedEvents.length}`]] as const).map(([k, l]) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("h-9 flex-1 rounded-full text-[13px]", tab === k ? "bg-bone text-ink" : "text-smoke hover:text-bone")}>{l}</button>
+    <Panel place={user.phone} title="Following">
+      <div role="tablist" className="flex gap-6 border-b border-line">
+        {([["alerts", "Alerts"], ["following", `Following ${followed.length}`], ["saved", `Saved ${savedEvents.length}`]] as const).map(([k, l]) => (
+          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("-mb-px h-11 border-b-2 text-[15px]", tab === k ? "border-uv text-bone" : "border-transparent text-smoke hover:text-bone")}>{l}</button>
         ))}
       </div>
 
       {tab === "alerts" && (
-        <div className="grid gap-8">
-          <ul className="grid divide-y divide-line rounded-xl border border-line">
-            {notifications.map((n) => {
-              const I = ICON[n.kind];
-              return (
-                <li key={n.id}>
-                  <Link href={n.href} className="flex gap-3 px-4 py-3.5 hover:bg-slab">
-                    <span className={cn("mt-0.5 grid h-8 w-8 flex-none place-items-center rounded-full", n.read ? "bg-slab text-smoke" : "bg-uv/15 text-uv")}><I className="h-4 w-4" /></span>
-                    <span className="min-w-0 flex-1">
-                      <span className={cn("block text-[15px]", !n.read && "font-medium")}>{n.title}</span>
-                      <span className="block text-[13px] text-smoke">{n.body}</span>
-                    </span>
-                    <span className="flex-none font-mono text-[11px] text-smoke">{fmtAgo(n.at)}</span>
-                  </Link>
-                </li>
-              );
-            })}
+        <>
+          <ul className="divide-y divide-line">
+            {notifications.map((n) => (
+              <li key={n.id}>
+                <Link href={n.href} scroll={false} className="flex items-baseline gap-3 py-4">
+                  <span className={cn("mt-1.5 h-2 w-2 flex-none rounded-full", n.read ? "bg-line" : "bg-uv")} />
+                  <span className="min-w-0 flex-1"><b className={cn("block text-[15px]", n.read && "font-normal")}>{n.title}</b><span className="block text-[13px] text-smoke">{n.body}</span></span>
+                  <span className="flex-none font-mono text-[11px] text-smoke">{fmtAgo(n.at)}</span>
+                </Link>
+              </li>
+            ))}
           </ul>
-
-          <section className="grid gap-3">
-            <h2 className="display-wide text-xl">How we reach you</h2>
-            <div className="grid divide-y divide-line rounded-xl border border-line">
-              {([["whatsapp", "WhatsApp", "New nights, on-sales and changes", MessageCircle], ["push", "Browser notifications", "On this device", Smartphone], ["email", "Email", "Add an email in settings", Mail], ["digest", "Weekly digest", "Thursday evening: your weekend, sorted", CalendarClock]] as const).map(([k, label, sub, I]) => (
-                <label key={k} htmlFor={`ch-${k}`} className="flex cursor-pointer items-center gap-3 px-4 py-3.5">
-                  <I className="h-4 w-4 text-smoke" />
+          <details className="group mt-6 border-t border-line pt-4">
+            <summary className="flex cursor-pointer list-none items-center justify-between text-[15px] font-medium [&::-webkit-details-marker]:hidden">How we reach you<span className="text-[22px] leading-none text-uv transition group-open:rotate-45">+</span></summary>
+            <div className="mt-2 divide-y divide-line">
+              {([["whatsapp", "WhatsApp", "New nights, on-sales and changes"], ["push", "Browser notifications", "On this device"], ["email", "Email", "Add an email in settings"], ["digest", "Weekly digest", "Thursday evening: your weekend, sorted"]] as const).map(([k, label, sub]) => (
+                <label key={k} htmlFor={`ch-${k}`} className="flex cursor-pointer items-center gap-3 py-3.5">
                   <span className="flex-1"><span className="block text-[15px]">{label}</span><span className="text-[12px] text-smoke">{sub}</span></span>
                   <input id={`ch-${k}`} type="checkbox" role="switch" checked={channels[k]} onChange={(e) => setChannels({ ...channels, [k]: e.target.checked })} className="peer sr-only" />
                   <span aria-hidden className="relative h-6 w-10 rounded-full bg-line transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-bone after:transition-transform peer-checked:bg-uv peer-checked:after:translate-x-4 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-uv" />
                 </label>
               ))}
             </div>
-          </section>
-        </div>
+          </details>
+          <button onClick={signOut} className="mt-6 text-[13px] text-smoke hover:text-bone">Sign out</button>
+        </>
       )}
 
       {tab === "following" && (
-        <div className="grid gap-8">
-          {followed.length === 0 ? (
-            <p className="text-smoke">You're not following anyone yet. Start with a few of these:</p>
-          ) : (
-            <ul className="grid gap-x-6 sm:grid-cols-2">
-              {followed.map((d) => <Row key={d.key} d={d} />)}
-            </ul>
-          )}
-          <section className="grid gap-3">
-            <h2 className="display-wide text-xl">Suggested for you</h2>
-            <ul className="grid gap-x-6 sm:grid-cols-2">{suggestions.filter((s) => !follows.has(s.key)).map((d) => <Row key={d.key} d={d} />)}</ul>
-          </section>
-        </div>
+        <>
+          {followed.length === 0 && <p className="pt-5 text-smoke">Nobody yet. Start with these:</p>}
+          <ul className="divide-y divide-line">
+            {(followed.length ? followed : suggestions).map((d) => <Followable key={d.key} d={d} />)}
+          </ul>
+        </>
       )}
 
       {tab === "saved" && (
-        savedEvents.length === 0 ? <p className="text-smoke">Tap the heart on any night to save it. We'll remind you on the day and tell you if anything changes.</p> : (
-          <ul className="grid divide-y divide-line rounded-xl border border-line">
-            {savedEvents.map((e) => (
-              <li key={e.id}><Link href={`/event/${e.slug}`} scroll={false} className="flex items-center justify-between gap-3 px-4 py-3.5 hover:bg-slab">
-                <span className="min-w-0"><span className="display-wide block truncate text-lg">{e.title}</span><span className="text-[13px] text-smoke">{e.venue}</span></span>
-                <span className="flex-none font-mono text-[11px] uppercase text-strobe">{fmtNight(e.startsAt)} · {fmtTime(e.startsAt)}</span>
-              </Link></li>
-            ))}
+        savedEvents.length === 0 ? <p className="pt-5 text-smoke">Save a night and we&apos;ll remind you on the day, and tell you if anything changes.</p> : (
+          <ul className="divide-y divide-line">
+            {savedEvents.map((e) => <li key={e.id}><Row href={`/event/${e.slug}`} sheet title={e.title} kicker={`${fmtNight(e.startsAt)} · ${fmtTime(e.startsAt)} · ${e.venue}`} /></li>)}
           </ul>
         )
       )}
-    </div>
+    </Panel>
   );
 }
 
-function Row({ d }: { d: Entry }) {
+function Followable({ d }: { d: Entry }) {
   return (
-    <li className="flex items-center gap-3 border-b border-line py-3">
-      <span className="h-10 w-10 flex-none rounded-full" style={{ background: `radial-gradient(circle at 30% 30%, ${d.pal[1]}, ${d.pal[0]})` }} />
-      <Link href={d.href} className="min-w-0 flex-1"><span className="block truncate font-medium">{d.name}</span><span className="text-[12px] capitalize text-smoke">{d.kind} · {d.sub}</span></Link>
+    <li className="flex items-center gap-4 py-3.5">
+      <span className="relative h-12 w-12 flex-none overflow-hidden rounded-full"><PrintArt seed={d.key} className="absolute inset-0 h-full w-full" /></span>
+      <Link href={d.href} className="min-w-0 flex-1"><small className="block text-[12px] capitalize text-smoke">{d.kind} · {d.sub}</small><b className="block truncate font-display text-[19px] font-extrabold uppercase leading-tight [font-variation-settings:'wdth'_70]">{d.name}</b></Link>
       <FollowButton kind={d.kind} id={d.id} label={d.name} compact />
     </li>
   );

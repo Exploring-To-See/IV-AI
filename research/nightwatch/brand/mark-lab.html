@@ -1,0 +1,243 @@
+<title>Nightwatch Mark Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700;800&family=Big+Shoulders+Display:wght@900&family=DM+Sans:wght@400;600&family=Space+Grotesk:wght@500;700&family=Syne:wght@800&family=Unbounded:wght@800&display=swap">
+<style>
+/* VOICE occasion: a nightlife brand choosing its face
+   IDEA a club's flyer wall: every option pinned up live, coded so Ishan can pick M/W/G/B
+   PICTURE five live characters that watch the pointer and react to taps
+   COLOUR midnight ground, paper ink, signal orange from Direction A, grounds shown as fields
+   TYPE Barlow Condensed for the brand, DM Sans for notes
+   LAYOUT stacked bands; marks as a card grid, wordmarks as full-width rows, grounds and buttons as grids */
+:root{color-scheme:dark;--bg:#0f1020;--card:#171830;--line:#2a2b48;--paper:#f4f0e7;--muted:#a9a8bd;--sig:#ff5938;--gold:#ffc387}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--paper);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(40px,7vw,72px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:6px}
+.lead{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.sub{color:var(--muted);margin:0 0 22px;max-width:70ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.stage{height:210px;width:100%;display:block;cursor:pointer;background:radial-gradient(70% 80% at 50% 40%,#23244a,transparent 70%)}
+.lock{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0b0c19}
+.lock canvas{width:40px;height:40px;flex:none}
+.lock b{font:800 30px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.01em}
+.meta{padding:14px 16px 18px}
+.code{display:inline-block;font:700 13px/1 "Space Grotesk",sans-serif;background:var(--sig);color:#140c0a;border-radius:4px;padding:5px 7px;margin-right:8px}
+.meta h3{display:inline;font:700 18px/1.3 "Space Grotesk",sans-serif;margin:0}
+.meta p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.wm{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.wm .t{font-size:clamp(38px,8vw,92px);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.wm small{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+.w1{font-family:"Barlow Condensed";font-weight:800}
+.w2{font-family:Anton,sans-serif;letter-spacing:.01em}
+.w3{font-family:"Big Shoulders Display";font-weight:900;line-height:.86!important}
+.w4{font-family:Unbounded;font-weight:800;font-size:clamp(24px,5.2vw,62px)!important;letter-spacing:-.02em}
+.w5{overflow:visible!important;padding-top:.2em;font-family:Syne;font-weight:800;letter-spacing:-.03em;text-transform:lowercase}
+.w6{font-family:"Space Grotesk";font-weight:700;letter-spacing:-.04em}
+.w6 i{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--paper)}
+.idot{position:relative;display:inline-block}
+.idot canvas{position:absolute;width:.5em;height:.5em;left:50%;top:-.28em;transform:translateX(-50%)}
+.g{border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;border:1px solid rgba(255,255,255,.08)}
+.g .poster{height:150px;border-radius:10px;padding:12px;display:flex;align-items:flex-end;font:800 30px/.92 "Barlow Condensed",sans-serif;color:var(--paper)}
+.g .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.g .nm{font:700 16px/1.2 "Space Grotesk",sans-serif}
+.g .hx{font-size:13px;opacity:.75}
+.g .bk{background:var(--sig);color:#140c0a;border:0;border-radius:6px;height:40px;padding:0 16px;font:800 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.set{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.set .r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{cursor:pointer;font:inherit}
+button:focus-visible,.stage:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.s1b{height:50px;padding:0 20px 0 18px;display:inline-flex;align-items:center;gap:14px;border:0;background:var(--sig);color:#140c0a;font:800 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;-webkit-mask:radial-gradient(circle 8px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 8px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
+.s1b .pf{align-self:stretch;border-left:2px dashed rgba(20,12,10,.45);margin-block:8px}
+.s1f{height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--paper);background:transparent;color:var(--paper);font:700 15px/1 "Space Grotesk",sans-serif}
+.s1f[aria-pressed=true]{background:var(--paper);color:#140c0a}
+.s1t{font:700 13px/1 "Space Grotesk",sans-serif;padding:8px 10px;border-radius:4px;border:1px dashed rgba(244,240,231,.45);color:var(--paper)}
+.s2b{height:50px;padding:0 18px;border:0;border-radius:2px;background:var(--sig);color:#140c0a;font:800 20px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;display:inline-flex;gap:28px;align-items:center}
+.s2f{height:44px;padding:0 16px;border:0;border-radius:2px;background:var(--paper);color:#140c0a;font:800 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.s2f[aria-pressed=true]{background:#2a2b48;color:var(--paper)}
+.s2t{font:800 15px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:7px 9px;background:#2a2b48;color:var(--paper);border-radius:2px}
+.s3b{height:50px;padding:0 22px;border:0;border-radius:999px;background:linear-gradient(100deg,var(--sig),#ff8a4c 60%,var(--gold));color:#140c0a;font:700 16px/1 "Space Grotesk",sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 8px 28px -6px rgba(255,89,56,.7)}
+.s3f{height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:var(--paper);font:500 15px/1 "Space Grotesk",sans-serif}
+.s3f[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.s3t{font:500 13px/1 "Space Grotesk",sans-serif;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--paper)}
+.live{display:inline-flex;align-items:center;gap:7px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 4px rgba(255,89,56,.25)}
+.note{color:var(--muted);font-size:14px;margin:18px 0 0}
+</style>
+
+<section class="band" style="padding-bottom:8px"><div class="in">
+  <h1>Nightwatch mark lab</h1>
+  <p class="lead">Move your pointer or finger: the characters watch you. Tap one and it reacts. Pick one code from each row (M, W, G, B), or say what to mix.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>The small mark</h2>
+  <p class="sub">Each one is drawn in code, so it can blink, follow the pointer and react to a Follow, a Book or a sold-out night, like Bally on Turf Slam.</p>
+  <div class="grid" id="marks" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>The wordmark</h2>
+  <p class="sub">The name itself, set six ways. All free Google Fonts, so the web app can ship them.</p>
+  <div id="wms">
+    <div class="wm"><span class="code">W1</span><div><div class="t w1">NIGHTWATCH</div><small>Barlow Condensed: ChatGPT's A, cleaned up. Poster-like, safe.</small></div></div>
+    <div class="wm"><span class="code">W2</span><div><div class="t w2">NIGHTWATCH</div><small>Anton: louder and tighter, reads like a club flyer.</small></div></div>
+    <div class="wm"><span class="code">W3</span><div><div class="t w3">NIGHT<br>WATCH</div><small>Big Shoulders, stacked: a square block that works as a sticker or app tile.</small></div></div>
+    <div class="wm"><span class="code">W4</span><div><div class="t w4">NIGHTWATCH</div><small>Unbounded, extended: wide and premium, festival-wristband feel.</small></div></div>
+    <div class="wm"><span class="code">W5</span><div><div class="t w5">n<span class="idot">ı<canvas data-kind="eye" aria-hidden="true"></canvas></span>ghtwatch</div><small>Syne, lowercase: the live mark sits as the dot on the i, so logo and character are one.</small></div></div>
+    <div class="wm"><span class="code">W6</span><div><div class="t w6">NIGHT<i>WATCH</i></div><small>Space Grotesk: night solid, watch in outline. Lighter, more tech.</small></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>The ground</h2>
+  <p class="sub">Instead of black. Each is dark enough for posters to glow, but has a colour of its own.</p>
+  <div class="grid" id="grounds" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Book, Follow and tags</h2>
+  <p class="sub">Three button families. Tap Follow to see the on state.</p>
+  <div class="grid">
+    <div class="set"><div><span class="code">B1</span><h3 style="display:inline;font:700 18px Space Grotesk">Ticket stub</h3></div>
+      <div class="r"><button class="s1b">Book<span class="pf"></span>₹999</button><button class="s1f" aria-pressed="false" data-on="✓ Following" data-off="+ Follow">+ Follow</button></div>
+      <div class="r"><span class="s1t live">Tonight</span><span class="s1t">Techno</span><span class="s1t">Few left</span></div>
+      <p class="note" style="margin:0">Book is cut like a real ticket, the price on the stub.</p></div>
+    <div class="set"><div><span class="code">B2</span><h3 style="display:inline;font:700 18px Space Grotesk">Solid block</h3></div>
+      <div class="r"><button class="s2b">Book <span>₹999 ↗</span></button><button class="s2f" aria-pressed="false" data-on="Following" data-off="Follow">Follow</button></div>
+      <div class="r"><span class="s2t live">Tonight</span><span class="s2t">Techno</span><span class="s2t">Few left</span></div>
+      <p class="note" style="margin:0">Square, heavy, poster type on every button.</p></div>
+    <div class="set"><div><span class="code">B3</span><h3 style="display:inline;font:700 18px Space Grotesk">Glow</h3></div>
+      <div class="r"><button class="s3b">Book · ₹999</button><button class="s3f" aria-pressed="false" data-on="✓ Following" data-off="+ Follow">+ Follow</button></div>
+      <div class="r"><span class="s3t live">Tonight</span><span class="s3t">Techno</span><span class="s3t">Few left</span></div>
+      <p class="note" style="margin:0">Soft pills, warm gradient, glass Follow.</p></div>
+  </div>
+  <p class="note">Sample content. The marks are first drafts in code; the chosen one gets refined, then a proper SVG and motion file.</p>
+</div></section>
+
+<script>
+{
+const R=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const INK="#140c0a",PAPER="#f4f0e7",SIG="#ff5938",GOLD="#ffc387",BPM=124;
+const MARKS=[
+ ["M1","owl","Night owl","Two vinyl-record eyes that watch you. The night creature that never sleeps. Needs a name that isn't ullu."],
+ ["M2","moon","Moon in headphones","A crescent moon nodding at 124 BPM. Warm and friendly, very \"night\"."],
+ ["M3","disco","Living mirrorball","A 3D mirrorball with eyes. Facets catch the light; tap to spin it."],
+ ["M4","eye","The watcher","One eye, its iris a spinning record. The most logo-like: blinks, winks when tapped."],
+ ["M5","pulse","Pulse N (no character)","An N whose diagonal is an equaliser. Rises when you come close. For no mascot."]];
+document.getElementById("marks").innerHTML=MARKS.map(([c,k,n,d])=>`<div class="card"><canvas class="stage" data-kind="${k}" tabindex="0" role="button" aria-label="Tap the ${n}"></canvas><div class="lock"><canvas data-kind="${k}" aria-hidden="true"></canvas><b>NIGHTWATCH</b></div><div class="meta"><span class="code">${c}</span><h3>${n}</h3><p>${d}</p></div></div>`).join("");
+const G=[["G1","Midnight blue","#0e1430","linear-gradient(160deg,#ff5938,#6b2bd9)"],["G2","Aubergine","#1c1024","linear-gradient(160deg,#ff5938,#c0307a)"],["G3","Oxblood","#2a0e12","linear-gradient(160deg,#ffc387,#ff5938)"],["G4","Deep teal","#0a2326","linear-gradient(160deg,#ff5938,#0f8a8a)"],["G5","Smoke violet","#24212c","linear-gradient(160deg,#aab9ff,#ff5938)"],["G6","Paper (day)","#f4f0e7","linear-gradient(160deg,#ff5938,#141412)"]];
+document.getElementById("grounds").innerHTML=G.map(([c,n,h,p])=>`<div class="g" style="background:${h};color:${c==="G6"?INK:PAPER}"><div class="poster" style="background:${p}">WAREHOUSE<br>RITUAL 04</div><div class="row"><div><span class="code">${c}</span><span class="nm">${n}</span><div class="hx">${h}</div></div><button class="bk">Book</button></div></div>`).join("");
+document.querySelectorAll("[aria-pressed]").forEach(b=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.textContent=on?b.dataset.on:b.dataset.off}));
+
+const chars=[];let PX=innerWidth/2,PY=innerHeight/3;
+addEventListener("pointermove",e=>{PX=e.clientX;PY=e.clientY},{passive:true});
+addEventListener("pointerdown",e=>{PX=e.clientX;PY=e.clientY},{passive:true});
+document.querySelectorAll("canvas[data-kind]").forEach(cv=>{
+  const st={cv,kind:cv.dataset.kind,ctx:cv.getContext("2d"),gx:0,gy:0,dx:999,dy:999,blink:-1,blinkAt:performance.now()+600+Math.random()*2500,mood:"idle",until:0,y:0,vy:0,vspin:0,rot:Math.random()*6,u:20};
+  const poke=()=>{st.mood="happy";st.until=performance.now()+1300;if(!R){st.vy=-st.u*4.2;st.vspin=4}};
+  cv.addEventListener("click",poke);cv.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();poke()}});
+  chars.push(st)});
+const clamp=v=>Math.max(-1,Math.min(1,v));
+const beat=now=>R?0:Math.sin(now/1000*BPM/60*Math.PI*2);
+
+function eyeball(c,x,y,rx,ry,st,m,now,o){
+  if(m==="happy"){c.beginPath();c.moveTo(x-rx,y+ry*.15);c.quadraticCurveTo(x,y-ry*1.1,x+rx,y+ry*.15);c.stroke();return}
+  const b=st.blink>=0?Math.abs(1-st.blink*2):1,h=ry*b;
+  if(h<ry*.18){c.beginPath();c.moveTo(x-rx,y);c.quadraticCurveTo(x,y+ry*.25,x+rx,y);c.stroke();return}
+  c.beginPath();c.ellipse(x,y,rx,h,0,0,7);c.fillStyle="#fff7ea";c.fill();
+  c.save();c.clip();
+  const pr=rx*(o.pr||.6),px=x+clamp(st.gx*2.2)*(rx-pr)*.9,py=y+clamp(st.gy*2.2)*(h-pr)*.8;
+  c.beginPath();c.arc(px,py,pr,0,7);c.fillStyle="#141016";c.fill();
+  if(o.vinyl){c.save();c.lineWidth=Math.max(.5,pr*.05);c.strokeStyle="rgba(255,255,255,.18)";for(const k of[.55,.7,.85]){c.beginPath();c.arc(px,py,pr*k,0,7);c.stroke()}c.restore();
+    c.beginPath();c.arc(px,py,pr*.36,0,7);c.fillStyle=o.label||SIG;c.fill();
+    const a=now/(m==="happy"?140:520);c.beginPath();c.arc(px+Math.cos(a)*pr*.2,py+Math.sin(a)*pr*.2,pr*.07,0,7);c.fillStyle="#141016";c.fill()}
+  c.beginPath();c.arc(px-pr*.34,py-pr*.38,pr*.17,0,7);c.fillStyle="rgba(255,255,255,.92)";c.fill();
+  c.restore();c.beginPath();c.ellipse(x,y,rx,h,0,0,7);c.stroke();
+}
+function shadow(c,k,st){const l=Math.min(1,-st.y/(k*1.5));c.beginPath();c.ellipse(0,k*1.02,k*.6*(1-l*.4),k*.08*(1-l*.4),0,0,7);c.fillStyle=`rgba(0,0,0,${.4*(1-l*.6)})`;c.fill()}
+function smile(c,x,y,w,m){c.beginPath();if(m==="happy"){c.moveTo(x-w,y);c.quadraticCurveTo(x,y+w*1.4,x+w,y);c.closePath();c.fillStyle=INK;c.fill();c.stroke()}else{c.moveTo(x-w*.7,y);c.quadraticCurveTo(x,y+w*.7,x+w*.7,y);c.stroke()}}
+
+const DRAW={
+ owl(c,u,st,now,m){const k=u;c.lineJoin=c.lineCap="round";shadow(c,k,st);c.save();c.translate(0,st.y);
+  const s=1+(R?0:Math.sin(now/600)*.02);c.scale(1/s,s);
+  c.beginPath();c.moveTo(-k*.8,-k*.2);c.lineTo(-k*.74,-k*.95);c.lineTo(-k*.38,-k*.64);c.quadraticCurveTo(0,-k*.8,k*.38,-k*.64);c.lineTo(k*.74,-k*.95);c.lineTo(k*.8,-k*.2);
+  c.bezierCurveTo(k*.9,k*.52,k*.5,k*.95,0,k*.95);c.bezierCurveTo(-k*.5,k*.95,-k*.9,k*.52,-k*.8,-k*.2);c.closePath();
+  const g=c.createRadialGradient(-k*.3,-k*.45,k*.05,0,0,k*1.1);g.addColorStop(0,"#ff9a6a");g.addColorStop(.5,SIG);g.addColorStop(1,"#b8331a");
+  c.fillStyle=g;c.fill();c.lineWidth=Math.max(1,k*.06);c.strokeStyle=INK;c.stroke();
+  c.strokeStyle="rgba(20,12,10,.35)";c.lineWidth=Math.max(.8,k*.04);for(let i=0;i<3;i++)for(let j=-1;j<=1;j++){const x=j*k*.24+(i%2)*k*.12-k*.06,y=k*(.45+i*.15);if(Math.abs(x)>k*.5)continue;c.beginPath();c.moveTo(x-k*.07,y);c.quadraticCurveTo(x,y+k*.07,x+k*.07,y);c.stroke()}
+  for(const d of[-1,1]){c.beginPath();c.arc(d*k*.34,-k*.13,k*.37,0,7);c.fillStyle="#ffd9c4";c.fill()}
+  c.strokeStyle=INK;c.lineWidth=Math.max(1,k*.05);
+  for(const d of[-1,1])eyeball(c,d*k*.34,-k*.13,k*.27,k*.27,st,m,now,{vinyl:1,label:GOLD});
+  c.beginPath();c.moveTo(-k*.1,k*.15);c.lineTo(k*.1,k*.15);c.lineTo(0,k*.32);c.closePath();c.fillStyle=GOLD;c.fill();c.stroke();c.restore()},
+ moon(c,u,st,now,m){const k=u*.95,b=beat(now);c.lineJoin=c.lineCap="round";shadow(c,k,st);c.save();c.translate(0,st.y+Math.abs(b)*k*.05);c.rotate(-.12+b*.06);
+  const bx=k*.46,by=-k*.2,br=k*.74;
+  c.lineWidth=Math.max(1.5,k*.1);c.strokeStyle=SIG;c.beginPath();c.arc(-k*.1,-k*.02,k*.98,Math.PI*1.02,Math.PI*1.7);c.stroke();
+  const g=c.createRadialGradient(-k*.5,-k*.4,k*.05,0,0,k);g.addColorStop(0,"#fffbea");g.addColorStop(.6,"#f1e4c2");g.addColorStop(1,"#c9b588");
+  c.save();c.beginPath();c.rect(-k*3,-k*3,k*6,k*6);c.arc(bx,by,br,0,7);c.clip("evenodd");c.beginPath();c.arc(0,0,k*.92,0,7);c.fillStyle=g;c.fill();c.lineWidth=Math.max(1,k*.06);c.strokeStyle=INK;c.stroke();c.restore();
+  c.save();c.beginPath();c.arc(0,0,k*.92,0,7);c.clip();c.beginPath();c.arc(bx,by,br,0,7);c.lineWidth=Math.max(1,k*.06);c.strokeStyle=INK;c.stroke();c.restore();
+  c.save();c.translate(-k*.92,k*.02);c.rotate(.15);c.beginPath();c.roundRect(-k*.13,-k*.22,k*.26,k*.44,k*.09);c.fillStyle=SIG;c.fill();c.lineWidth=Math.max(1,k*.05);c.strokeStyle=INK;c.stroke();c.restore();
+  c.strokeStyle=INK;c.lineWidth=Math.max(1,k*.05);eyeball(c,-k*.45,-k*.12,k*.15,k*.19,st,m,now,{pr:.58});
+  c.beginPath();c.ellipse(-k*.62,k*.12,k*.08,k*.05,0,0,7);c.fillStyle="rgba(255,89,56,.35)";c.fill();
+  smile(c,-k*.42,k*.24,k*.1,m);
+  if(m==="happy"){c.fillStyle=GOLD;c.font=`${k*.32}px serif`;c.fillText("♪",k*.25,-k*.55+Math.sin(now/200)*k*.05);c.fillText("♫",k*.55,-k*.2+Math.cos(now/220)*k*.05)}
+  c.restore()},
+ disco(c,u,st,now,m){const k=u*.82;c.lineJoin=c.lineCap="round";
+  c.strokeStyle="rgba(244,240,231,.45)";c.lineWidth=1.2;c.beginPath();c.moveTo(0,-u*1.6);c.lineTo(0,-k+st.y);c.stroke();
+  shadow(c,k,st);c.save();c.translate(0,st.y);
+  c.beginPath();c.arc(0,0,k,0,7);c.fillStyle="#141226";c.fill();
+  const N=9,M=18,L=[-.45,-.55,.7],nl=Math.hypot(...L);
+  for(let i=0;i<N;i++){const p0=-Math.PI/2+i*Math.PI/N,p1=p0+Math.PI/N,pc=(p0+p1)/2;
+   for(let j=0;j<M;j++){const t0=st.rot+j*2*Math.PI/M,t1=t0+2*Math.PI/M,tc=(t0+t1)/2,nz=Math.cos(pc)*Math.cos(tc);if(nz<=.03)continue;
+    const P=(p,t)=>[k*Math.cos(p)*Math.sin(t),k*Math.sin(p)],q=[P(p0,t0),P(p0,t1),P(p1,t1),P(p1,t0)],cx=(q[0][0]+q[2][0])/2,cy=(q[0][1]+q[2][1])/2;
+    const nx=Math.cos(pc)*Math.sin(tc),ny=Math.sin(pc),br=Math.max(0,(nx*L[0]+ny*L[1]+nz*L[2])/nl);
+    const sp=(i*31+j*17)%7===0?(Math.sin(now/170+i*7.3+j*3.1)+1)/2:0;
+    c.beginPath();q.forEach(([x,y],n)=>{const X=cx+(x-cx)*.86,Y=cy+(y-cy)*.86;n?c.lineTo(X,Y):c.moveTo(X,Y)});c.closePath();
+    c.fillStyle=`hsl(${250+(j%3)*35} ${20+br*25}% ${Math.min(97,14+br*62+sp*30)}%)`;c.fill()}}
+  const rim=c.createRadialGradient(-k*.25,-k*.3,k*.2,0,0,k);rim.addColorStop(0,"rgba(0,0,0,0)");rim.addColorStop(1,"rgba(0,0,0,.5)");c.beginPath();c.arc(0,0,k,0,7);c.fillStyle=rim;c.fill();
+  c.strokeStyle=INK;c.lineWidth=Math.max(1,k*.05);for(const d of[-1,1])eyeball(c,d*k*.3,-k*.02,k*.2,k*.24,st,m,now,{pr:.55});
+  c.strokeStyle="#fff7ea";smile(c,0,k*.32,k*.12,m);
+  const n=m==="happy"?6:3;for(let i=0;i<n;i++){const a=now/(m==="happy"?260:900)+i*Math.PI*2/n,r=k*1.18,x=Math.cos(a)*r,y=Math.sin(a)*r*.55-k*.1,s=k*.09*(1+Math.sin(now/150+i)*.3);
+   c.beginPath();c.moveTo(x,y-s*2);c.quadraticCurveTo(x,y,x+s*2,y);c.quadraticCurveTo(x,y,x,y+s*2);c.quadraticCurveTo(x,y,x-s*2,y);c.quadraticCurveTo(x,y,x,y-s*2);c.fillStyle=GOLD;c.fill()}
+  c.restore()},
+ eye(c,u,st,now,m){const W=u*.95,b=m==="happy"?.1:(st.blink>=0?Math.max(.06,Math.abs(1-st.blink*2)):1),H=u*.46*b;c.lineCap=c.lineJoin="round";
+  c.save();c.translate(0,st.y*.5);
+  for(let i=0;i<5;i++){const a=-Math.PI/2+(i-2)*.38,p=R?1:.8+.2*Math.sin(now/1000*BPM/60*Math.PI*2+i),r0=u*.66,r1=r0+u*.26*p;c.strokeStyle=SIG;c.lineWidth=Math.max(1.2,u*.08);c.beginPath();c.moveTo(Math.cos(a)*r0,Math.sin(a)*r0*.95);c.lineTo(Math.cos(a)*r1,Math.sin(a)*r1*.95);c.stroke()}
+  const path=()=>{c.beginPath();c.moveTo(-W,0);c.quadraticCurveTo(0,-H*2.1,W,0);c.quadraticCurveTo(0,H*2.1,-W,0);c.closePath()};
+  path();c.fillStyle="#fff7ea";c.fill();c.save();path();c.clip();
+  const r=u*.42,x=clamp(st.gx*2.2)*u*.4,y=clamp(st.gy*2.2)*u*.1;
+  c.beginPath();c.arc(x,y,r,0,7);c.fillStyle="#141016";c.fill();
+  c.lineWidth=Math.max(.5,r*.04);c.strokeStyle="rgba(255,255,255,.2)";for(const q of[.55,.68,.82,.94]){c.beginPath();c.arc(x,y,r*q,0,7);c.stroke()}
+  c.beginPath();c.arc(x,y,r*.38,0,7);c.fillStyle=SIG;c.fill();
+  const a=now/(m==="happy"?110:700);c.beginPath();c.arc(x+Math.cos(a)*r*.22,y+Math.sin(a)*r*.22,r*.07,0,7);c.fillStyle="#fff7ea";c.fill();
+  c.beginPath();c.arc(x,y,r*.06,0,7);c.fillStyle="#141016";c.fill();
+  c.beginPath();c.ellipse(x-r*.4,y-r*.42,r*.16,r*.1,-.6,0,7);c.fillStyle="rgba(255,255,255,.85)";c.fill();
+  c.restore();path();c.lineWidth=Math.max(1.2,u*.07);c.strokeStyle=PAPER;c.stroke();c.restore()},
+ pulse(c,u,st,now,m){const k=u*.82,bw=k*.38,prox=Math.max(0,1-Math.hypot(st.dx,st.dy)/380),hp=m==="happy"?1:0;
+  c.save();c.translate(0,st.y*.3);c.fillStyle=PAPER;c.beginPath();c.roundRect(-k,-k,bw,k*2,bw*.2);c.roundRect(k-bw,-k,bw,k*2,bw*.2);c.fill();
+  const n=7,h=k*2/n;for(let i=0;i<n;i++){const t=(i+.5)/n,cx=-k+bw*.5+(k*2-bw)*t,cy=-k+h*(i+.5);
+   const a=R?.55:(.5+.5*Math.sin(now/1000*BPM/60*Math.PI*2+i*.9))*(.55+prox*.6+hp*.7),len=bw*(.8+a*1.1);
+   c.fillStyle=i%2?SIG:GOLD;c.beginPath();c.roundRect(cx-len/2,cy-h*.34,len,h*.68,h*.2);c.fill()}
+  c.restore()}};
+
+function fit(st){const w=st.cv.clientWidth,h=st.cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(st.w!==w||st.h!==h||st.d!==d){st.w=w;st.h=h;st.d=d;st.cv.width=Math.max(1,w*d);st.cv.height=Math.max(1,h*d)}}
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  for(const st of chars){const r=st.cv.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)continue;
+    st.dx=PX-(r.left+r.width/2);st.dy=PY-(r.top+r.height/2);
+    const tx=st.dx/(Math.abs(st.dx)+260),ty=st.dy/(Math.abs(st.dy)+260);st.gx+=(tx-st.gx)*Math.min(1,dt*8);st.gy+=(ty-st.gy)*Math.min(1,dt*8);
+    if(st.blink>=0){st.blink+=dt/.16;if(st.blink>=1){st.blink=-1;st.blinkAt=now+2000+Math.random()*3500}}else if(now>st.blinkAt)st.blink=0;
+    if(!R){st.vy+=st.u*14*dt;st.y+=st.vy*dt;if(st.y>0){st.y=0;st.vy=st.vy>st.u*1.5?-st.vy*.35:0}}
+    st.vspin*=Math.pow(.05,dt);st.rot+=R?0:(.45+st.vspin)*dt;
+    fit(st);const c=st.ctx,m=now<st.until?st.mood:"idle";st.u=Math.min(st.w,st.h)/2*(st.h>100?.62:.82);
+    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,st.cv.width,st.cv.height);c.setTransform(st.d,0,0,st.d,st.w/2*st.d,st.h/2*st.d+(st.h>100?st.u*.15:0));
+    try{DRAW[st.kind](c,st.u,st,now,m)}catch(e){}}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>

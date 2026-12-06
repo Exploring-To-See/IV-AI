@@ -6,9 +6,9 @@ const tones = {
   strobe: "bg-strobe text-ink",
   uv: "bg-uv text-ink",
   ember: "bg-ember text-ink",
-  outline: "border border-line text-smoke bg-ink/70 backdrop-blur",
-  uvline: "border border-uv/60 text-uv bg-ink/70 backdrop-blur",
-  mint: "border border-mint/50 text-mint bg-ink/70 backdrop-blur",
+  outline: "tag text-bone/85 bg-ink/70 backdrop-blur",
+  uvline: "border border-dashed border-uv/70 text-uv bg-ink/70 backdrop-blur",
+  mint: "border border-dashed border-mint/60 text-mint bg-ink/70 backdrop-blur",
 };
 
 export function Badge({ tone = "outline", className, children }: { tone?: keyof typeof tones; className?: string; children: React.ReactNode }) {

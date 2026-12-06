@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import { getArtists, getEvents, getPromoters, getVenues } from "@/lib/api";
 import { CITIES, GENRES, cityName } from "@/lib/data/catalog";
-import { EventRow } from "@/components/event-card";
-import { SectionHead } from "@/components/rail";
+import { Panel, Row } from "@/components/row";
+import { fmtNight } from "@/lib/time";
 import type { CitySlug } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Search", robots: { index: false } };
@@ -27,66 +27,44 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const total = events.length + a.length + v.length + p.length;
 
   return (
-    <div className="gutter mx-auto grid max-w-[960px] grid-cols-[minmax(0,1fr)] gap-8 pt-8">
-      <h1 className="sr-only">{query ? `Search results for ${query}` : "Search Nightwatch"}</h1>
-      <form action="/search" className="flex items-center gap-3 rounded-2xl border border-line bg-slab px-4 focus-within:border-uv" role="search">
+    <Panel place={c ? cityName(c) : "All India"} title="Search">
+      <h2 className="sr-only">{query ? `Results for ${query}` : "Search Nightwatch"}</h2>
+      <form action="/search" role="search" className="flex items-center gap-3 border-b-2 border-bone/80 focus-within:border-uv">
         <Search className="h-5 w-5 flex-none text-smoke" />
-        <input name="q" defaultValue={query} autoFocus placeholder="Artist, venue, promoter, area or genre" aria-label="Search" className="h-14 min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-smoke" />
-        <select name="city" defaultValue={c ?? ""} aria-label="City" className="h-9 w-[104px] flex-none rounded-full border border-line bg-ink px-3 text-[13px]">
-          <option value="">All India</option>
-          {CITIES.map((x) => <option key={x.slug} value={x.slug}>{x.name}</option>)}
-        </select>
+        <input name="q" defaultValue={query} autoFocus placeholder="Artist, venue, area or genre" aria-label="Search" className="h-14 min-w-0 flex-1 bg-transparent text-[19px] outline-none placeholder:text-smoke" />
+        {c && <input type="hidden" name="city" value={c} />}
       </form>
 
       {!query && (
-        <div className="grid gap-8">
-          <div className="grid gap-3">
-            <h2 className="display-wide text-lg">Try</h2>
-            <div className="flex flex-wrap gap-2">{TRY.map((t) => <Link key={t} href={`/search?q=${encodeURIComponent(t)}`} className="rounded-full border border-line px-3.5 py-2 text-sm hover:border-smoke">{t}</Link>)}</div>
-          </div>
-          <div className="grid gap-3">
-            <h2 className="display-wide text-lg">Browse by genre</h2>
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
-              {GENRES.map((g) => <Link key={g.slug} href={`/${c ?? "mumbai"}/${g.slug}`} className="display bg-ink p-4 text-[30px] hover:bg-slab hover:text-strobe">{g.name}</Link>)}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {query && (
-        <p className="text-smoke">{total} {total === 1 ? "result" : "results"} for <b className="text-bone">“{query}”</b>{c ? ` in ${cityName(c)}` : " across India"}</p>
-      )}
-
-      {(a.length > 0 || p.length > 0 || v.length > 0) && (
-        <section className="grid gap-3">
-          <SectionHead title="People & places" />
-          <ul className="grid gap-x-6 sm:grid-cols-2">
-            {[...a.map((x) => ({ k: "Artist", n: x.name, h: `/artist/${x.slug}`, pal: x.palette })),
-              ...p.map((x) => ({ k: "Promoter", n: x.name, h: `/promoter/${x.slug}`, pal: x.palette })),
-              ...v.map((x) => ({ k: `Venue · ${x.area}`, n: x.name, h: `/venue/${x.slug}`, pal: x.palette }))].map((x) => (
-              <li key={x.h}><Link href={x.h} className="flex items-center gap-3 border-b border-line py-3 hover:text-uv">
-                <span className="h-9 w-9 flex-none rounded-full" style={{ background: `radial-gradient(circle at 30% 30%, ${x.pal[1]}, ${x.pal[0]})` }} />
-                <span className="min-w-0"><span className="block truncate font-medium">{x.n}</span><span className="text-[12px] text-smoke">{x.k}</span></span>
+        <>
+          <div className="mt-5 flex flex-wrap gap-2">{TRY.map((t) => <Link key={t} href={`/search?q=${encodeURIComponent(t)}`} className="tag rounded-full px-3.5 py-2 text-sm hover:text-uv">{t}</Link>)}</div>
+          <ul className="mt-8 divide-y divide-line border-t border-line">
+            {GENRES.map((g) => (
+              <li key={g.slug}><Link href={`/${c ?? "mumbai"}/${g.slug}`} className="group flex items-center justify-between py-4">
+                <span className="display text-[32px] leading-none group-hover:text-uv">{g.name}</span><ArrowRight className="h-4 w-4 text-smoke group-hover:text-uv" />
               </Link></li>
             ))}
           </ul>
-        </section>
+        </>
       )}
 
-      {events.length > 0 && (
-        <section className="grid gap-1">
-          <SectionHead title={`Nights · ${events.length}`} />
-          {events.map((e) => <EventRow key={e.id} e={e} showCity={!c} />)}
-        </section>
+      {query && <p className="mt-4 text-[14px] text-smoke">{total} {total === 1 ? "result" : "results"}{c ? ` in ${cityName(c)}` : " across India"}</p>}
+
+      {total > 0 && (
+        <ul className="mt-2 divide-y divide-line">
+          {events.map((e) => <li key={e.id}><Row href={`/event/${e.slug}`} sheet title={e.title} image={e.images[0]} kicker={`${fmtNight(e.startsAt)} · ${e.venueName}${c ? "" : `, ${cityName(e.city)}`}`} /></li>)}
+          {[...a.map((x) => ({ k: "Artist", n: x.name, h: `/artist/${x.slug}` })),
+            ...p.map((x) => ({ k: "Promoter", n: x.name, h: `/promoter/${x.slug}` })),
+            ...v.map((x) => ({ k: `Venue · ${x.area}`, n: x.name, h: `/venue/${x.slug}` }))].map((x) => <li key={x.h}><Row href={x.h} title={x.n} kicker={x.k} /></li>)}
+        </ul>
       )}
 
       {query && total === 0 && (
-        <div className="grid gap-2 rounded-xl border border-dashed border-line p-6">
-          <b className="display-wide text-xl">Nothing found yet</b>
-          <p className="text-sm text-smoke">If it's a night you know about, tell us and we'll add it.</p>
-          <Link href="/partners#list" className="inline-flex h-10 w-max items-center gap-1 text-sm text-uv hover:underline">Suggest a night<ArrowRight className="h-3.5 w-3.5" /></Link>
+        <div className="mt-6 grid gap-2">
+          <p className="text-smoke">Nothing yet. Know the night? Tell us and we&apos;ll add it.</p>
+          <Link href="/partners#list" className="inline-flex w-max items-center gap-1 text-sm text-uv hover:underline">Suggest a night<ArrowRight className="h-3.5 w-3.5" /></Link>
         </div>
       )}
-    </div>
+    </Panel>
   );
 }
