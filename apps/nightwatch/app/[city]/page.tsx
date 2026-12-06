@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCities, getCity } from "@/lib/api";
-import { CityFeed } from "@/components/city-feed";
+import { Tonight } from "@/components/tonight";
+import { getEvents } from "@/lib/api";
+import { JsonLd, itemListJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamicParams = false;
 export async function generateStaticParams() {
@@ -18,8 +20,17 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   };
 }
 
-export default async function CityPage({ params, searchParams }: { params: Promise<{ city: string }>; searchParams: Promise<Record<string, string | undefined>> }) {
+export const revalidate = 3600;
+
+export default async function CityPage({ params }: { params: Promise<{ city: string }> }) {
   const c = await getCity((await params).city);
   if (!c) notFound();
-  return <CityFeed city={c} search={await searchParams} />;
+  const list = await getEvents({ city: c.slug, when: "month" });
+  return (
+    <>
+      <JsonLd data={itemListJsonLd(`${c.name} nightlife`, list)} />
+      <JsonLd data={breadcrumbJsonLd([["Nightwatch", "/"], [c.name, `/${c.slug}`]])} />
+      <Tonight city={c.slug} cityName={c.name} />
+    </>
+  );
 }

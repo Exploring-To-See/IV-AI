@@ -4,9 +4,7 @@ import "./globals.css";
 import { StoreProvider } from "@/components/store";
 import { Header } from "@/components/header";
 import { TabBar } from "@/components/tab-bar";
-import { Footer } from "@/components/footer";
 import { AuthDialog, Toast } from "@/components/auth-dialog";
-import { getNotifications } from "@/lib/api";
 import { SITE } from "@/lib/site";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
@@ -29,15 +27,13 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children, modal }: { children: React.ReactNode; modal: React.ReactNode }) {
-  const unread = (await getNotifications()).filter((n) => !n.read).length;
   return (
     <html lang="en-IN" className={`${archivo.variable} ${geist.variable} ${geistMono.variable}`}>
       <body className="min-h-dvh">
         <StoreProvider>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-bone focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
-          <Header unread={unread} />
-          <main id="main">{children}</main>
-          <Footer />
+          <Header />
+          <main id="main" className="pb-[calc(64px+env(safe-area-inset-bottom,0px))] md:pb-0">{children}</main>
           <TabBar />
           {modal}
           <AuthDialog />

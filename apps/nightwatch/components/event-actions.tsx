@@ -59,7 +59,7 @@ export function BookingActions({ booking, status, eventId, title, shareTitle, pa
         {waitlist ? (
           <button
             type="button"
-            className={cn(mainCls, "bg-uv text-ink")}
+            className={cn(mainCls, "border border-bone/60 text-bone")}
             onClick={() => {
               if (!user) return openAuth(status === "sold-out" ? "Sign in to join the waitlist" : "Sign in to get the ticket alert");
               if (!saved.has(eventId)) toggleSave(eventId);
@@ -78,17 +78,23 @@ export function BookingActions({ booking, status, eventId, title, shareTitle, pa
             <span className="ticket-perf" />
             <span className="flex items-center gap-1 whitespace-nowrap tabular-nums"><span className="hidden min-[400px]:inline">{price?.replace(/^From /, "") ?? ""}</span><ArrowUpRight className="h-4 w-4" /></span>
           </a>
-        ) : primary.kind === "whatsapp" ? (
-          <a href={`https://wa.me/${primary.number.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi, I found "${title}" on Nightwatch. I'd like to book.`)}`} target="_blank" rel="noopener noreferrer" onClick={() => eye("book")} className={cn(mainCls, "bg-mint text-ink")}>
-            <MessageCircle className="h-4 w-4" /> Book on WhatsApp
-          </a>
-        ) : primary.kind === "instagram-dm" ? (
-          <a href={`https://ig.me/m/${primary.handle}`} target="_blank" rel="noopener noreferrer" className={cn(mainCls, "bg-bone text-ink")}>
-            <Instagram className="h-4 w-4" /> DM @{primary.handle}
-          </a>
-        ) : (
-          <a href={`tel:${primary.number.replace(/\s/g, "")}`} className={cn(mainCls, "bg-bone text-ink")}><Phone className="h-4 w-4" /> Call to book</a>
-        )}
+        ) : (() => {
+          // Every way to book wears the same ticket: "Book", then where it happens.
+          const [href, via, ext] = primary.kind === "whatsapp"
+            ? [`https://wa.me/${primary.number.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi, I found "${title}" on Nightwatch. I'd like to book.`)}`, "on WhatsApp", true]
+            : primary.kind === "instagram-dm" ? [`https://ig.me/m/${primary.handle}`, `DM @${primary.handle}`, true]
+            : [`tel:${primary.number.replace(/\s/g, "")}`, "by phone", false];
+          return (
+            <a href={href} target={ext ? "_blank" : undefined} rel={ext ? "noopener noreferrer" : undefined} onClick={() => eye("book")} aria-label={`Book ${via}`} className="ticket h-12 flex-1 pl-5 pr-4 text-[19px] active:scale-[.98]">
+              <span className="flex min-w-0 flex-1 flex-col leading-none">
+                <span>Book</span>
+                <span className="mt-1 truncate font-sans text-[11px] font-medium normal-case tracking-normal opacity-75">{via}</span>
+              </span>
+              <span className="ticket-perf" />
+              <span className="flex items-center gap-1 whitespace-nowrap tabular-nums"><span className="hidden min-[400px]:inline">{price?.replace(/^From /, "") ?? ""}</span><ArrowUpRight className="h-4 w-4" /></span>
+            </a>
+          );
+        })()}
         <SaveButton id={eventId} large />
         <ShareButton title={shareTitle} path={path} />
         <CalendarButton href={calendarHref} />

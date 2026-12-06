@@ -54,64 +54,26 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
         <div className="grid gap-3">
           <div className="flex flex-wrap gap-1.5">
             <StatusBadge e={e} />
-            {e.genres.map((g) => <Badge key={g}>{genreName(g)}</Badge>)}
+            {e.genres.slice(0, 1).map((g) => <Badge key={g}>{genreName(g)}</Badge>)}
             {tour && <Badge tone="uvline">Tour stop</Badge>}
           </div>
           <h1 className="display text-[clamp(44px,7vw,80px)]">{e.title}</h1>
-          <div className="flex flex-wrap gap-x-3 gap-y-1 text-[15px]">
-            {e.artistIds.map((id) => {
-              const a = lookup.artist(id);
-              return a ? <Link key={id} href={`/artist/${a.slug}`} className="underline decoration-line underline-offset-4 hover:decoration-uv">{a.name}</Link> : null;
-            })}
-          </div>
+          <p className="text-[14px] text-smoke">{[artistLine(e), cityName(e.city)].filter(Boolean).join(" · ")}</p>
         </div>
 
-        {/* Facts: the stuff Indian listings usually bury */}
-        <dl className="grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-line [&>div]:bg-ink [&>div]:grid [&>div]:gap-0.5 [&>div]:px-3.5 [&>div]:py-3 gap-px">
-          <div>
-            <dt className="eyebrow !text-[10px]">When</dt>
-            <dd className="text-sm">{fmtNight(e.startsAt)} · {fmtTime(e.startsAt)}{e.timeTentative && <span className="text-strobe"> (tbc)</span>}<span className="block text-[12px] text-smoke">{fmtDate(e.startsAt, true)}</span></dd>
-          </div>
-          <div>
-            <dt className="eyebrow !text-[10px]">Where</dt>
-            <dd className="text-sm">{venue ? <Link href={`/venue/${venue.slug}`} className="hover:text-uv">{e.venueName}</Link> : e.venueName}<a href={mapHref} target="_blank" rel="noopener noreferrer" className="block text-[12px] text-smoke hover:text-bone"><MapPin className="mr-1 inline h-3 w-3" />{e.area ? `${e.area}, ` : ""}{cityName(e.city)} · Map</a></dd>
-          </div>
-          <div>
-            <dt className="eyebrow !text-[10px]">Cover charge</dt>
-            <dd className="text-sm">{e.entry.cover ? rupees(e.entry.cover) : "None"}{e.entry.coverNote && <span className="block text-[12px] text-smoke">{e.entry.coverNote}</span>}</dd>
-          </div>
-          <div>
-            <dt className="eyebrow !text-[10px]">Age</dt>
-            <dd className="text-sm">{e.entry.minAge ? `${e.entry.minAge}+, ID checked` : "Not announced"}</dd>
-          </div>
-          {(e.entry.policy || e.entry.dressCode) && (
-            <div className="col-span-2">
-              <dt className="eyebrow !text-[10px]">Entry rules</dt>
-              <dd className="text-sm">{[e.entry.policy, e.entry.dressCode && `Dress code: ${e.entry.dressCode}`].filter(Boolean).join(" · ")}</dd>
-            </div>
-          )}
+        {/* Direction A booking lines: four facts, nothing else up front */}
+        <dl className="grid [&>div]:flex [&>div]:items-baseline [&>div]:justify-between [&>div]:gap-4 [&>div]:border-b [&>div]:border-line [&>div]:py-3 [&_dt]:text-[14px] [&_dt]:text-smoke [&_dd]:text-right [&_dd]:text-[15px] [&_dd]:font-semibold">
+          <div><dt>When</dt><dd>{fmtNight(e.startsAt)} · {fmtTime(e.startsAt)}{e.timeTentative && <span className="text-strobe"> (tbc)</span>}</dd></div>
+          <div><dt>Where</dt><dd className="min-w-0 truncate">{venue ? <Link href={`/venue/${venue.slug}`} className="hover:text-uv">{e.venueName}</Link> : e.venueName}<a href={mapHref} target="_blank" rel="noopener noreferrer" className="ml-2 text-[13px] font-normal text-uv">Map</a></dd></div>
+          <div><dt>Entry</dt><dd>{[e.entry.minAge ? `${e.entry.minAge}+` : null, e.entry.cover ? `${rupees(e.entry.cover)} cover` : "No cover"].filter(Boolean).join(" · ")}</dd></div>
+          <div><dt>Tickets</dt><dd className={e.status === "sold-out" ? "text-ember" : ""}>{e.status === "sold-out" ? "Sold out" : priceLabel(e)}</dd></div>
         </dl>
 
-        {/* Tickets */}
-        <section id="tickets" className="grid scroll-mt-24 gap-3" aria-label="Tickets">
-          <div className="flex items-baseline justify-between">
-            <h2 className="display-wide text-lg">Tickets</h2>
-            {e.status === "few-left" && <span className="font-mono text-[11px] uppercase tracking-[.1em] text-uv">Selling fast</span>}
-          </div>
-          <ul className="grid divide-y divide-line rounded-xl border border-line">
-            {e.tiers.map((t) => (
-              <li key={t.name} className="flex items-center justify-between gap-3 px-3.5 py-3">
-                <div className="min-w-0">
-                  <div className={t.soldOut ? "text-smoke line-through" : ""}>{t.name}</div>
-                  {t.note && <div className="text-[12px] text-smoke">{t.note}</div>}
-                </div>
-                <div className="flex items-center gap-2 font-mono text-sm tabular-nums">
-                  {t.soldOut && <Badge tone="ember">Gone</Badge>}
-                  <span className={t.soldOut ? "text-smoke" : ""}>{t.price === 0 ? "Free" : rupees(t.price)}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
+        <div className="flex flex-wrap gap-2">
+          {e.artistIds.map((id) => { const a = lookup.artist(id); return a ? <FollowButton key={id} kind="artist" id={a.id} label={a.name} compact text={[`Follow ${a.name}`, `Following ${a.name}`]} /> : null; })}
+        </div>
+
+        <section id="tickets" className="scroll-mt-24" aria-label="Book">
           <BookingActions
             booking={e.booking}
             status={e.status}
@@ -122,18 +84,31 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
             calendarHref={calendarUrl(e.title, e.startsAt, e.endsAt, where)}
             price={e.status === "sold-out" ? undefined : priceLabel(e)}
           />
-          <p className="flex items-center gap-1.5 text-[12px] text-smoke"><Users className="h-3.5 w-3.5" />{e.interested.toLocaleString("en-IN")} people saved this</p>
         </section>
 
-        {e.changes && e.changes.length > 0 && (
-          <section className="grid gap-2 rounded-xl border border-dashed border-uv/50 p-3.5" aria-label="What changed">
-            <div className="flex items-center gap-1.5 text-sm text-uv"><TriangleAlert className="h-4 w-4" /> What changed</div>
-            {e.changes.map((c, i) => (
-              <p key={i} className="text-sm text-smoke"><span className="text-bone capitalize">{c.field}</span> changed from <s>{c.from}</s> to <span className="text-strobe">{c.to}</span> · {fmtAgo(c.at)}. Followers were notified.</p>
-            ))}
-          </section>
-        )}
-
+        <details className="group border-t border-line pt-4">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-[15px] font-medium [&::-webkit-details-marker]:hidden">
+            Tickets, line-up and sources<span className="text-[22px] leading-none text-uv transition group-open:rotate-45">+</span>
+          </summary>
+          <div className="mt-5 grid gap-7">
+            <section className="grid gap-2" aria-label="Ticket tiers">
+              <h2 className="display-wide text-lg">Tickets</h2>
+              <ul className="grid divide-y divide-line rounded-xl border border-line">
+                {e.tiers.map((t) => (
+                  <li key={t.name} className="flex items-center justify-between gap-3 px-3.5 py-3">
+                    <div className="min-w-0">
+                      <div className={t.soldOut ? "text-smoke line-through" : ""}>{t.name}</div>
+                      {t.note && <div className="text-[12px] text-smoke">{t.note}</div>}
+                    </div>
+                    <div className="flex items-center gap-2 font-mono text-sm tabular-nums">
+                      {t.soldOut && <Badge tone="ember">Gone</Badge>}
+                      <span className={t.soldOut ? "text-smoke" : ""}>{t.price === 0 ? "Free" : rupees(t.price)}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            {(e.entry.policy || e.entry.dressCode || e.entry.coverNote) && <p className="text-[14px] text-smoke">{[e.entry.policy, e.entry.coverNote, e.entry.dressCode && `Dress code: ${e.entry.dressCode}`].filter(Boolean).join(" · ")}</p>}
         {e.description && <p className="max-w-[62ch] text-[15px] leading-relaxed text-bone/90">{e.description}</p>}
 
         {(tour || festival) && (
@@ -195,6 +170,8 @@ export function EventDetail({ e, inSheet }: { e: NightEvent; inSheet?: boolean }
           {lastChecked && <div className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" />Last checked {fmtAgo(lastChecked)}</div>}
           <Link href={`/partners?event=${e.slug}#claim`} className="w-max text-smoke underline underline-offset-2 hover:text-bone">Something wrong? Organisers can fix it</Link>
         </section>
+          </div>
+        </details>
       </div>
       {e.status === "sold-out" && <EyeMoodOnMount mood="sleepy" />}
       {!inSheet && <StickyBook price={priceLabel(e)} when={`${fmtNight(e.startsAt)} · ${fmtTime(e.startsAt)} · ${e.venueName}`} soldOut={e.status === "sold-out"} />}
