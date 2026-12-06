@@ -40,10 +40,10 @@ export function TabBar() {
 export function DesktopTabs() {
   const tabs = useTabs();
   return (
-    <nav aria-label="Tabs" className="hidden items-center gap-1 md:flex">
+    <nav aria-label="Tabs" className="hidden min-w-0 items-center gap-0 md:flex lg:gap-1">
       {tabs.map((t) => (
-        <Link key={t.label} href={t.href} aria-current={t.active ? "page" : undefined} className={cn("flex h-10 items-center gap-2 rounded-full px-4 text-[14px] transition", t.active ? "text-uv" : "text-smoke hover:text-bone")}>
-          <t.icon className="h-[18px] w-[18px]" strokeWidth={1.7} />
+        <Link key={t.label} href={t.href} aria-current={t.active ? "page" : undefined} className={cn("flex h-10 items-center gap-2 rounded-full px-2.5 text-[14px] transition lg:px-4", t.active ? "text-uv" : "text-smoke hover:text-bone")}>
+          <t.icon className="hidden h-[18px] w-[18px] lg:block" strokeWidth={1.7} />
           {t.label}
         </Link>
       ))}
