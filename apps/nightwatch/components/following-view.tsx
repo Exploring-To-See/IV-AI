@@ -58,7 +58,7 @@ export function FollowingView({ notifications, directory, suggestions, events }:
           <details className="group mt-6 border-t border-line pt-4">
             <summary className="flex cursor-pointer list-none items-center justify-between text-[15px] font-medium [&::-webkit-details-marker]:hidden">How we reach you<span className="text-[22px] leading-none text-uv transition group-open:rotate-45">+</span></summary>
             <div className="mt-2 divide-y divide-line">
-              {([["whatsapp", "WhatsApp", "New nights, on-sales and changes"], ["push", "Browser notifications", "On this device"], ["email", "Email", "Add an email in settings"], ["digest", "Weekly digest", "Thursday evening: your weekend, sorted"]] as const).map(([k, label, sub]) => (
+              {([["push", "Notifications on this device", "New nights from who you follow, on-sales and changes. On iPhone, add Nightwatch to your Home Screen first."], ["digest", "Weekly digest", "Thursday evening: your weekend, sorted"], ["whatsapp", "Offers from featured nights", "Guest-list spots and early tickets on WhatsApp or SMS, at most twice a week. Optional."]] as const).map(([k, label, sub]) => (
                 <label key={k} htmlFor={`ch-${k}`} className="flex cursor-pointer items-center gap-3 py-3.5">
                   <span className="flex-1"><span className="block text-[15px]">{label}</span><span className="text-[12px] text-smoke">{sub}</span></span>
                   <input id={`ch-${k}`} type="checkbox" role="switch" checked={channels[k]} onChange={(e) => setChannels({ ...channels, [k]: e.target.checked })} className="peer sr-only" />

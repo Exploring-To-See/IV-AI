@@ -50,7 +50,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [follows, setFollows] = useState<Set<string>>(new Set());
   const [saved, setSaved] = useState<Set<string>>(new Set());
-  const [channels, setChannelsState] = useState<Channels>({ whatsapp: true, push: true, email: false, digest: true });
+  const [channels, setChannelsState] = useState<Channels>({ whatsapp: false, push: true, email: false, digest: true });
   const [homeCity, setHomeCityState] = useState<string | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [authReason, setAuthReason] = useState<string | null>(null);
